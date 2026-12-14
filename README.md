@@ -20,6 +20,20 @@
 
 workflow는 기본 권한을 모두 막고 job마다 필요한 권한만 줍니다. 비공개 원본은 범위를 좁힌 저장소 secret으로 읽습니다.
 
+## Cloudflare Pages 미러
+
+`.github/workflows/cloudflare-pages-deploy.yml`(`Cloudflare Pages Deploy`)은 `Pages CI Build and Deploy`가 성공하면 같은 실행의 `github-pages` artifact를 받아 Cloudflare Pages(`buenhyden.pages.dev`)에 그대로 올립니다. 다시 빌드하지 않고 비공개 원본도 읽지 않습니다. 올린 뒤 live `build-manifest.json`의 SHA-256이 artifact와 같은지, 공개 경로 10개가 200인지, 없는 경로가 404인지 확인합니다.
+
+필요한 준비는 다음과 같습니다.
+
+| 항목 | 값 |
+| :-- | :-- |
+| Cloudflare Pages 프로젝트 | `buenhyden` (Direct Upload, production branch `main`) |
+| GitHub environment | `cloudflare-pages` (배포 브랜치 `main`만 허용) |
+| environment secret | `CLOUDFLARE_API_TOKEN` (Account › Cloudflare Pages › Edit만), `CLOUDFLARE_ACCOUNT_ID` |
+
+프로젝트 이름이 이미 쓰여 `buenhyden.pages.dev`를 받지 못하면 workflow의 `CF_PAGES_PROJECT`, `SITE_URL`, environment `url`을 실제 이름으로 바꿉니다.
+
 ## blog-data와의 관계
 
 이 저장소는 `blog-data`에 `site/pages` submodule로 등록되어 있습니다. `blog-data`는 이 저장소의 커밋 하나를 가리킬 뿐 배포에 쓰지 않으며, 배포는 위 흐름대로 이 저장소의 `main`에서만 일어납니다. 배포 절차와 재시도, 인계는 `blog-data`의 `docs/05.operations/03.runbooks/0003-deploy.md`가 정합니다.
