@@ -122,8 +122,20 @@ jobs:
           DICTIONARY_REL: config/content/content-classification-dictionary.json
           BLOG_ENV: production
           TEST_EXPORT: "1"
+          # The build manifest's provenance, as the deploy workflow sets it.
+          BLOG_SOURCE_REPOSITORY: ${{ github.repository }}
+          BLOG_SOURCE_REF_NAME: ${{ github.ref_name }}
+          BLOG_SOURCE_SHA: ${{ github.sha }}
+          BLOG_SOURCE_EVENT: ${{ github.event_name }}
+          BLOG_SOURCE_RUN_ID: ${{ github.run_id }}
+          BLOG_SOURCE_RUN_ATTEMPT: ${{ github.run_attempt }}
+          BLOG_BUILDER_REPOSITORY: ${{ github.repository }}
+          BLOG_BUILDER_RUN_ID: ${{ github.run_id }}
+          BLOG_BUILDER_RUN_ATTEMPT: ${{ github.run_attempt }}
+          BLOG_HTML_SIGNATURE: quiet-editorial-notebook:v1
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${BLOG_SOURCE_SHA}"
           previous_revision="${BASE_SHA:-}"
           if [[ ! "${previous_revision}" =~ ^[0-9a-f]{40}$ ]]; then
             previous_revision="$(git rev-parse HEAD~1)"
