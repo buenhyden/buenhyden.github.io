@@ -2,7 +2,8 @@
 // Published-only guard for content/. Posts reach this repository by a reviewed
 // publication pull request, whose merge is the approval; a draft never enters.
 // With --strict it fails on any Markdown file under content/ whose front
-// matter says `draft: true`; without it, it only reports them.
+// matter does not say `draft: false` exactly (a missing key, `true` or any
+// other value counts as unpublished); without it, it only reports them.
 
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -24,17 +25,17 @@ function markdownFiles(dir) {
   });
 }
 
-/** Paths under content/ that are still marked as drafts. */
+/** Paths under content/ that are not marked `draft: false`. */
 export function collectDrafts({ repoRoot = REPO_ROOT } = {}) {
   return markdownFiles(join(repoRoot, "content"))
-    .filter((file) => matter(readFileSync(file, "utf8"), {}).data.draft === true)
+    .filter((file) => matter(readFileSync(file, "utf8"), {}).data.draft !== false)
     .map((file) => relative(repoRoot, file).replaceAll("\\", "/"))
     .sort();
 }
 
 export function run({ repoRoot = REPO_ROOT, strict = false } = {}) {
   const drafts = collectDrafts({ repoRoot });
-  for (const draft of drafts) console.warn(`draft-guard: draft: true in ${draft}`);
+  for (const draft of drafts) console.warn(`draft-guard: not draft: false in ${draft}`);
   if (drafts.length === 0) {
     console.log("draft-guard: every file under content/ is published.");
     return 0;

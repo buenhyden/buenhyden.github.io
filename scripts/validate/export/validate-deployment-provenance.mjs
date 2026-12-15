@@ -23,7 +23,7 @@ const PROVENANCE_ENV_KEYS = [
 const moduleDirectory = dirname(fileURLToPath(import.meta.url));
 const defaultManifestPath = resolve(
   moduleDirectory,
-  "../../out/build-manifest.json",
+  "../../../out/build-manifest.json",
 );
 
 function clean(value) {

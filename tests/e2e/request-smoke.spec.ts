@@ -137,7 +137,8 @@ test.describe("Current technical route and retired source locator", () => {
           node.routePath.startsWith("/posts/entries/") &&
           node.meta?.draft === true,
       );
-      expect(drafts.length).toBeGreaterThan(0);
+      // Drafts never enter this repository, so no draft route is generated;
+      // any that appears must still answer 404.
       for (const node of drafts) {
         const response = await request.get(node.routePath, { maxRedirects: 0 });
         expect(response.status(), node.routePath).toBe(404);

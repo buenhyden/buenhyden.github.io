@@ -27,7 +27,7 @@ export const REQUIRED_HTML_FILES = [
 ];
 
 const moduleDirectory = dirname(fileURLToPath(import.meta.url));
-const defaultOutDir = resolve(moduleDirectory, "../../out");
+const defaultOutDir = resolve(moduleDirectory, "../../../out");
 
 function finding(code, file, message) {
   return { code, file, message };

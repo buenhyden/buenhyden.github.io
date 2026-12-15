@@ -430,10 +430,19 @@ async function collectPrivateSourceMarkers(sourceRoot) {
     }
   }
 
-  const permanent = await checkedPath("20_ZK/23_Permanent");
-  if (!(await checkedEntry(permanent)).isDirectory())
-    throw new TypeError("Invalid Permanent source directory.");
-  await walk(permanent);
+  // This repository holds no Vault; a private source checkout that has one is
+  // still read for its note markers.
+  let permanent = null;
+  try {
+    permanent = await checkedPath("20_ZK/23_Permanent");
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  if (permanent) {
+    if (!(await checkedEntry(permanent)).isDirectory())
+      throw new TypeError("Invalid Permanent source directory.");
+    await walk(permanent);
+  }
   const dictionary = await checkedPath(privateDictionaryPath);
   await addFile(dictionary);
   async function walkNames(directory) {
