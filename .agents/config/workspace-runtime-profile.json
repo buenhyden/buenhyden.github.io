@@ -1,0 +1,99 @@
+{
+  "profile_id": "buenhyden-github-io-workspace-runtime",
+  "contract_id": "workspace-shared-memory",
+  "contract_version": "2.0.0",
+  "workspace_key": "blog",
+  "supported_platforms": ["win32", "linux"],
+  "root_resolver": "scripts/lib/runtime/workspace-layout.mjs",
+  "identity_module": "scripts/lib/runtime/workspace-identity.mjs",
+  "store_module": "scripts/lib/runtime/contract-store.mjs",
+  "initializer": "scripts/lib/runtime/workspace-init.mjs",
+  "layout_state": "contract",
+  "layout_state_note": "Every store opens only under the contract layout through store_meta and identity.json; no legacy path is read or written outside the one-time migration.",
+  "stores": {
+    "workspace-memory": {
+      "adapter": "scripts/ops/workspace-memory.mjs",
+      "file": ".workspace-memory/memory.sqlite3",
+      "storage_revision": 1,
+      "extensions": {
+        "blog": {
+          "memory_records": ["owner", "sensitivity", "created_at"],
+          "memory_revisions": ["author", "request_hash"],
+          "memory_conflicts": [
+            "author",
+            "payload_bytes",
+            "idempotency_key",
+            "request_hash"
+          ],
+          "memory_sources": ["unresolved_reason"],
+          "store_meta": ["binding_root"]
+        }
+      },
+      "mapping_note": "lifecycle carries the review eligibility (candidate, current, needs-review, superseded, withdrawn); kind is \"memory\"; valid_from is the current revision time; expires_at is null because reviewed memory follows its own validity and sources."
+    },
+    "session-capture": {
+      "adapter": "scripts/lib/runtime/session-store.mjs",
+      "file": ".workspace-memory/sessions.sqlite3",
+      "storage_revision": 1,
+      "extensions": {
+        "blog": {
+          "events": ["record"],
+          "ingest": ["seq", "event_id", "first_observed_at", "occurred_at"],
+          "capture_state": ["key", "value"],
+          "turn_summary": ["session", "turn", "bytes"],
+          "store_meta": ["binding_root"]
+        }
+      },
+      "mapping_note": "events.record keeps the full normalized record the analysis reads; ingest is the shared sequence of events and observations; capture_state holds the identity HMAC key, the purge floor and expiry markers."
+    },
+    "session-analysis": {
+      "adapter": "scripts/lib/runtime/session-analysis.mjs",
+      "file": ".workspace-memory/analysis.sqlite3",
+      "storage_revision": 1,
+      "extensions": {
+        "blog": {
+          "analysis_runs": ["trigger", "windows", "input_status"],
+          "analysis_cursors": [
+            "last_completed_window",
+            "batch",
+            "fencing_token"
+          ],
+          "candidates": ["window", "position", "pattern", "record"],
+          "candidate_reviews": ["state", "record"],
+          "analysis_windows": ["window", "analysis_key", "result"],
+          "analysis_lease": ["id", "lease"],
+          "expired_candidates": ["candidate_id"],
+          "store_meta": ["binding_root"]
+        }
+      },
+      "mapping_note": "the lease stays in this store because a window result, its cursor and the lease check commit in one transaction."
+    }
+  },
+  "runtime_extensions": {
+    "admission": {
+      "adapter": "scripts/lib/runtime/request-brief.mjs",
+      "path": ".workspace-memory/runtime/admission/"
+    },
+    "observations": {
+      "adapter": "scripts/lib/runtime/observation.mjs",
+      "path": ".workspace-memory/runtime/observations/"
+    },
+    "analysis-cancel": {
+      "adapter": "scripts/lib/runtime/session-analysis.mjs",
+      "path": ".workspace-memory/runtime/analysis-cancel-request"
+    },
+    "pending-capture": {
+      "adapter": "scripts/lib/runtime/session-capture.mjs",
+      "path": ".workspace-memory/spool/capture/"
+    }
+  },
+  "migration_sources": {
+    "tool": "scripts/ops/workspace-layout-migration.mjs",
+    "workspace-memory": ".workspace-memory/memory.sqlite3 (legacy meta/memories/revisions/conflicts schema)",
+    "session-capture": ".workspace-sessions/<provider>/<session>.jsonl and .workspace-sessions/runtime.sqlite3",
+    "session-analysis": ".workspace-sessions/analysis/ and runtime.sqlite3 analysis keys",
+    "runtime": ".workspace-sessions/admission/ and .workspace-sessions/observations/"
+  },
+  "scheduler_registration": "scripts/setup/register-session-analysis.mjs",
+  "providers": ["codex", "claude", "antigravity"]
+}

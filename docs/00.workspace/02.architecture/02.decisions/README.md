@@ -1,0 +1,70 @@
+---
+title: "작업환경 아키텍처 결정 색인"
+version: "1.0.0"
+type: "common/stage-readme"
+status: "active"
+owner: "doc-governor"
+updated: "2026-12-15"
+---
+
+# 작업환경 아키텍처 결정 색인
+
+## Responsibility
+
+### Purpose
+
+개발, 검증, 문서 권위, 에이전트 작업환경의 지속적인 선택을 찾는 ADR 진입점입니다. 맥락, 선택, 대안, 근거,
+영향은 개별 결정 본문이 소유합니다. 독자는 설계 근거를 확인하려는 사람과 ADR을 작성·검토하는 `architect`,
+`architecture-reviewer`, `doc-governor` 역할입니다.
+
+### Excluded Responsibilities
+
+현재 구조는 아키텍처 설명, 변경별 구현 상세는 Spec이 소유합니다. 문서 형식과 식별자는 Registry, 승인,
+대체, 종료는 [수명주기 정책](../../03.process/0002-document-lifecycle.md)에서 확인합니다.
+
+## Current Contents
+
+### Paths
+
+현재 이 폴더에는 결정 문서가 없습니다. 첫 결정은 `WS-ADR-0001`로 시작합니다.
+
+Active Documents:
+
+해당 문서가 없습니다.
+
+Review Documents:
+
+해당 문서가 없습니다.
+
+Retired Documents:
+
+종료된 결정은 없습니다.
+
+### Owners
+
+사이트 기능과 배포 구조의 결정은 [Stage 02](../../../02.architecture/README.md)가 소유합니다.
+작업환경 결정은 Registry의 `governance/workspace-architecture-decision` 프로필(`WS-ADR-####`, 허용 상태:
+`proposed`, `accepted`, `rejected`, `superseded`, `retired`)을 따릅니다.
+
+- [문서 레지스트리](../../../99.templates/registry.json)
+- [작업환경 결정 템플릿](../../../99.templates/02.templates/00.workspace/ws-architecture-decision.template.md)
+
+## Usage
+
+### Entry Points
+
+[Registry](../../../99.templates/registry.json)와 템플릿에서 문서 모양, 경로, 식별자, 상태를 확인합니다.
+결정 기준은 [구조 정책](../../03.process/0005-architecture.md)이 소유합니다. 상태나 경로가 바뀌면 이 색인의
+표와 관련 링크를 함께 갱신합니다.
+
+```bash
+node scripts/validation/validate-document-index-parity.mjs --adr-directory docs/00.workspace/02.architecture/02.decisions
+node scripts/validation/validate-cross-links.mjs
+```
+
+- [작업환경 아키텍처](../README.md)
+- [작업환경 아키텍처 설명](../01.descriptions/README.md)
+
+### Checks
+
+수락, 대체, 종료 절차는 [수명주기 정책](../../03.process/0002-document-lifecycle.md)이 소유합니다.

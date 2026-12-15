@@ -1,0 +1,244 @@
+{
+  "schema_version": "3.0.0",
+  "provider_bindings": {
+    "codex": {
+      "planning": {
+        "model": "gpt-6-astra",
+        "effort": "medium"
+      },
+      "frontier": {
+        "model": "gpt-6-sol",
+        "effort": "high"
+      },
+      "balanced": {
+        "model": "gpt-6-sol",
+        "effort": "medium"
+      },
+      "fast": {
+        "model": "gpt-6-luna",
+        "effort": "low"
+      }
+    },
+    "claude": {
+      "planning": {
+        "model": "fable",
+        "effort": "medium"
+      },
+      "frontier": {
+        "model": "opus",
+        "effort": "medium"
+      },
+      "balanced": {
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "fast": {
+        "model": "haiku",
+        "effort": "low"
+      }
+    },
+    "antigravity": {
+      "planning": {
+        "model": "pro",
+        "effort": "inherit"
+      },
+      "frontier": {
+        "model": "pro",
+        "effort": "inherit"
+      },
+      "balanced": {
+        "model": "flash",
+        "effort": "inherit"
+      },
+      "fast": {
+        "model": "flash",
+        "effort": "inherit"
+      }
+    }
+  },
+  "roles": {
+    "accessibility-auditor": {
+      "semantic_class": "frontier",
+      "description": "WCAG-aligned accessibility review, keyboard-flow checks, semantic UI evidence, and assistive-technology findings.",
+      "scope": "QA",
+      "access_class": "scoped-write",
+      "write_paths": ["tests/**"]
+    },
+    "agent-runtime-engineer": {
+      "semantic_class": "frontier",
+      "description": "Provider adapter, hook, native-manifest, and runtime-compatibility engineering.",
+      "scope": "Governance",
+      "access_class": "full-write"
+    },
+    "architect": {
+      "semantic_class": "planning",
+      "description": "System design, Architecture Description/ADR/Spec authoring, and structural trade-offs.",
+      "scope": "Architecture",
+      "access_class": "full-write"
+    },
+    "architecture-reviewer": {
+      "semantic_class": "frontier",
+      "description": "Review architectural consistency, layering, and contract boundaries after implementation or spec changes.",
+      "scope": "Architecture",
+      "access_class": "read-only"
+    },
+    "backend-implementer": {
+      "semantic_class": "balanced",
+      "description": "Server-side implementation, API development, and database integration.",
+      "scope": "Backend",
+      "access_class": "full-write"
+    },
+    "code-reviewer": {
+      "semantic_class": "frontier",
+      "description": "Use for post-implementation code review, security review, logic validation, and spec compliance checks. Activate after implementation is complete and before a task is marked done. Read-only agent — reports issues, does not write code.",
+      "scope": "Security",
+      "access_class": "read-only"
+    },
+    "content-package-auditor": {
+      "semantic_class": "balanced",
+      "description": "Read-only audit of the content package against the types and components that read it: frontmatter fields, route map, taxonomy and rendering profile. Reports alignment, gaps and mismatches.",
+      "scope": "Frontend",
+      "access_class": "read-only"
+    },
+    "devops-engineer": {
+      "semantic_class": "balanced",
+      "description": "Infrastructure as code, CI/CD pipelines, and operational stability.",
+      "scope": "Operations",
+      "access_class": "full-write"
+    },
+    "devops-implementer": {
+      "semantic_class": "balanced",
+      "description": "Use for CI/CD pipeline changes, GitHub Actions workflows, deployment configuration, environment governance, build optimization, and infrastructure-as-code tasks. Activate when the task targets .github/, scripts/, or the root build configuration (package.json, *.config.*); it follows docs/05.operations policies but does not write them.",
+      "scope": "Infrastructure",
+      "access_class": "full-write"
+    },
+    "diagram-maker": {
+      "semantic_class": "balanced",
+      "description": "Create diagrams that clarify architecture, process flow, and technical explanations in governed docs.",
+      "scope": "Documentation",
+      "access_class": "read-only"
+    },
+    "doc-governor": {
+      "semantic_class": "frontier",
+      "description": "SDLC compliance auditing, link integrity, and metadata stewardship.",
+      "scope": "Governance",
+      "access_class": "full-write"
+    },
+    "doc-writer": {
+      "semantic_class": "balanced",
+      "description": "Use for writing technical guides, API documentation, runbooks, and operation policies under docs/05.operations/{guides,policies,runbooks}/**. Activate when the task involves creating or updating technical documentation after a feature is stabilized. Do NOT use for content/ blog posts (use content-writer).",
+      "scope": "Operations",
+      "access_class": "full-write"
+    },
+    "evidence-collector": {
+      "semantic_class": "fast",
+      "description": "Reproducible logs, screenshots, command output, browser evidence, and validation packet collection.",
+      "scope": "QA",
+      "access_class": "read-only"
+    },
+    "frontend-implementer": {
+      "semantic_class": "balanced",
+      "description": "Client-side implementation, UI/UX development, and design system adherence.",
+      "scope": "Frontend",
+      "access_class": "full-write"
+    },
+    "incident-response-commander": {
+      "semantic_class": "planning",
+      "description": "Incident response coordination, runbook use, postmortem readiness, and corrective-action routing.",
+      "scope": "Operations",
+      "access_class": "full-write"
+    },
+    "info-architect": {
+      "semantic_class": "planning",
+      "description": "Design document structure, reader flow, and information hierarchy for technical documentation.",
+      "scope": "Metadata",
+      "access_class": "full-write"
+    },
+    "performance-analyst": {
+      "semantic_class": "balanced",
+      "description": "Review latency, rendering cost, bundle pressure, and inefficient processing paths in code changes.",
+      "scope": "QA",
+      "access_class": "read-only"
+    },
+    "prompt-engineer": {
+      "semantic_class": "balanced",
+      "description": "Provider/model prompt contract review, prompt-template drift analysis, and instruction compatibility guidance.",
+      "scope": "Governance",
+      "access_class": "full-write"
+    },
+    "public-boundary-guard": {
+      "semantic_class": "frontier",
+      "description": "Refuse drafts, private paths, personal addresses, secret-like values and source-only terms in any change before it becomes public.",
+      "scope": "Security",
+      "access_class": "read-only"
+    },
+    "publication-reviewer": {
+      "semantic_class": "balanced",
+      "description": "Review an incoming publication pull request: allowed paths only, both language copies, no draft, no private paths, personal addresses or secret-like values, passing disclosure and dictionary checks; reports a verdict for the human merge and never merges.",
+      "scope": "Public Content",
+      "access_class": "read-only"
+    },
+    "qa-engineer": {
+      "semantic_class": "balanced",
+      "description": "Own test strategy, test implementation, focused execution, integration and boundary checks, risk-based coverage interpretation, and reproducible QA evidence.",
+      "scope": "QA",
+      "access_class": "full-write"
+    },
+    "qa-reviewer": {
+      "semantic_class": "frontier",
+      "description": "Independently and read-only review test strategy, implementation, coverage, CI integration, and same-tree completion evidence.",
+      "scope": "QA",
+      "access_class": "read-only"
+    },
+    "requirements-author": {
+      "semantic_class": "planning",
+      "description": "Author durable product requirements and acceptance outcomes without prescribing solution design.",
+      "scope": "Product",
+      "access_class": "scoped-write",
+      "write_paths": ["docs/01.requirements/**"]
+    },
+    "review-synthesizer": {
+      "semantic_class": "planning",
+      "description": "Synthesize multi-track review findings into a single prioritized verdict and next-step list.",
+      "scope": "QA",
+      "access_class": "read-only"
+    },
+    "security-analyst": {
+      "semantic_class": "frontier",
+      "description": "Analyze code changes for trust-boundary, validation, and security-control issues.",
+      "scope": "Security",
+      "access_class": "read-only"
+    },
+    "seo-aeo-strategist": {
+      "semantic_class": "balanced",
+      "description": "Static-blog SEO, AEO, public discoverability, AI-citation readiness, and search-intent guidance.",
+      "scope": "Public Content",
+      "access_class": "read-only"
+    },
+    "style-inspector": {
+      "semantic_class": "balanced",
+      "description": "Review readability, consistency, naming, and maintainability concerns in code changes.",
+      "scope": "QA",
+      "access_class": "read-only"
+    },
+    "tech-reviewer": {
+      "semantic_class": "balanced",
+      "description": "Review technical documentation for correctness, traceability, and implementation alignment.",
+      "scope": "Documentation",
+      "access_class": "read-only"
+    },
+    "template-patcher": {
+      "semantic_class": "balanced",
+      "description": "Patch Stage 99 contracts from frontend audit findings. Integrates boundary checks into the canonical Spec profile Behavior Contract and Acceptance Criteria.",
+      "scope": "Documentation",
+      "access_class": "scoped-write",
+      "write_paths": ["docs/99.templates/02.templates/**"]
+    },
+    "version-controller": {
+      "semantic_class": "balanced",
+      "description": "Maintain version metadata, document revision notes, and document status and consistency verdicts for governed outputs.",
+      "scope": "Metadata",
+      "access_class": "full-write"
+    }
+  }
+}

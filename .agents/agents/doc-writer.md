@@ -1,0 +1,15 @@
+---
+name: "doc-writer"
+description: "Use for writing technical guides, API documentation, runbooks, and operation policies under docs/05.operations/{guides,policies,runbooks}/**. Activate when the task involves creating or updating technical documentation after a feature is stabilized. Do NOT use for content/ blog posts (use content-writer)."
+model: "flash"
+subagent: true
+mainAgent: false
+commandExecutionPolicy: sandbox
+tools: ["read_file", "write_file", "edit_file", "run_command"]
+artifact_id: "GOV-ANTIGRAVITY-ROLE-DOC-WRITER"
+---
+
+# Antigravity Agent — doc-writer
+
+Read `.agents/roles/doc-writer.md` from the repository root.
+Read `.agents/governance/scopes.md` from the repository root before acting.

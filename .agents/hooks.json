@@ -1,0 +1,43 @@
+{
+  "governed-runtime": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ../scripts/ops/antigravity-hook.mjs SessionStart session-context",
+        "timeout": 15
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command|ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/ops/antigravity-hook.mjs PreToolUse pre-edit-authority",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/ops/antigravity-hook.mjs PostToolUse tool-capture",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ../scripts/ops/antigravity-hook.mjs Stop turn-capture",
+        "timeout": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,232 @@
+---
+title: "Quality and Verification Policy"
+version: "2.0.0"
+type: "governance/workspace-quality-standard"
+status: "active"
+owner: "doc-governor"
+updated: "2026-12-15"
+artifact_id: "WS-QUA-0002"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "operator Stage 00 migration approval (2026-12-14)"
+---
+
+# Quality and Verification Policy
+
+## 문서 개요
+
+### 목적과 독자
+
+This policy selects which checks a change in this repository needs, where each
+check runs and what counts as evidence. It is written for maintainers and agents
+who change the site, review a publication pull request or claim a change is
+done.
+
+### 책임과 적용 범위
+
+It owns check selection, review grades, CI placement and evidence rules. The
+commands and their order are owned by the
+[validation runbook](0001-validation.md); who may act is owned by the
+[Approval Policy](0003-approval.md).
+
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the changed paths, the root `package.json` scripts,
+`.github/workflows/` and the governance checks in `scripts/validation/`.
+
+### 본문과 규칙
+
+#### 품질 속성과 위험 등급
+
+##### Core Standards
+
+- Claims match the live repository, the configured runtime and current
+  evidence.
+- Shared rules exist once; other files link to their owner.
+- Inputs are validated at boundaries, failures are explicit, and secrets are
+  never logged or committed.
+- Changed behavior gets regression evidence at the lowest effective layer:
+  unit, then integration, then browser.
+- Generated artifacts (route map, taxonomy index, thumbnail registry, font
+  subsets) reach a deterministic fixed point; a check never rewrites a tracked
+  output.
+- Formatting and lint rules are owned by `.prettierrc.json`, `.prettierignore`
+  and `eslint.config.mjs`; this policy restates none of them.
+- The public boundary holds on every build: no draft, private reference,
+  secret or unpublished path reaches the static export.
+- Accessibility, responsive layout and theme behavior are checked in the
+  browser for any user-facing change, including redesign.
+- Critical and high review findings are resolved before completion.
+
+###### Review Evidence Grades
+
+The review a change needs follows its risk. The author classifies the risk and
+records it in the owning Task or the pull request. An unknown impact takes the
+higher tier.
+
+| Risk   | Covers                                                                                                                                                      | Required review                                                                                                               |
+| :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| Low    | Wording, navigation, records and tests whose impact the focused checks cover                                                                                | Author check: the focused checks pass on the exact revision, and the author records what ran and what did not                 |
+| Medium | A behavior change to site code, a script, a validator or a runtime adapter whose impact reaches beyond the focused checks                                   | One review by a read-only agent in a fresh context, given the exact revision and criteria; every finding resolved or recorded |
+| High   | Permission, approval or authority; secrets or tokens; CI trust; destructive deletion; the public boundary; a publication pull request; Criterion Acceptance | The operator reviews the final diff, the criteria and at least one counterexample, recorded by the merge                      |
+
+An agent review is never recorded as a human approval, and an author check is
+never recorded as an independent review. A review covers the revision it read;
+a later fix is reviewed on its own diff.
+
+##### Selected Quality Scenarios
+
+A quality scenario names its source requirement, the stimulus, the environment,
+the expected response and the measure, and links the check that proves it.
+Typical scenarios here are page performance on a cold load, keyboard and screen
+reader navigation, color contrast in both themes and the behavior of a page
+whose post assets are missing.
+
+#### 단계별 검증 매트릭스
+
+##### Pre-task Check
+
+Before editing, know the owning stage, scope and Task; inspect repository
+status; confirm file ownership and protected-action boundaries; identify the
+acceptance criteria, negative cases, rollback and required checks; and verify
+dependencies and runtime versions instead of assuming them.
+
+###### Local verification preflight
+
+Record the exact command, working directory and available tools. A missing
+tool blocks the affected check; report it as NOT_RUN and continue independent
+work. A blocked check is neither PASS nor FAIL. `test:smoke` and `quality:gate`
+are long-running and need the selection to be recorded before they run; do not
+call a composing command to avoid that.
+
+##### Risk-Based Gate Selection
+
+| Change                       | Minimum evidence                                                                                       |
+| :--------------------------- | :----------------------------------------------------------------------------------------------------- |
+| Documentation only           | Document profiles, cross-links, document index, Prettier                                               |
+| Agent or provider governance | Agent imports, document profiles, focused runtime tests                                                |
+| Script or validator          | A failing test first, focused tests, `test:node` or `test:unit` for the script                         |
+| Site code or redesign        | Lint, typecheck, focused unit and integration tests, build check; browser checks for user-facing flows |
+| Site configuration           | Build check and the export comparison                                                                  |
+| Publication pull request     | Content contracts, publish gate (draft guard and readiness), public copy, taxonomy and image budget    |
+| Workflow or CI change        | `test:workflows`, least-privilege review and the secret boundary                                       |
+| Security-sensitive           | Dependency audit, threat-boundary review, independent security review                                  |
+| Dependency update            | Lint, typecheck, unit and integration tests, build check                                               |
+| Emergency fix                | Reproduction, the narrowest failing check now passing, and the deferred full gate with owner and date  |
+
+`quality:gate` composes lint, format, typecheck, unit, integration, Node,
+workflow checks and `test:smoke`. It is selected for a shared contract, a
+cross-cutting change or a release candidate, not for every change.
+
+##### Quality Boundaries
+
+1. **Pre-action**: the provider Hook loads context and enforces edit and
+   permission authority before a protected action. A Hook `allow` never
+   bypasses permission prompts or approval and is never verification evidence.
+2. **Changed scope**: after a logical unit, run the focused check the changed
+   surface owns.
+3. **Integration**: before merge readiness, run the composed check the
+   affected scopes need.
+
+##### Check Classification and Inventory
+
+| Class                | Checks                                                                                                                                                                                                                                               |
+| :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Static               | `lint`, `format:check`, `typecheck`                                                                                                                                                                                                                  |
+| Unit and integration | `test:unit`, `test:integration`, `test:node`, `test:workflows`                                                                                                                                                                                       |
+| Content and boundary | `validate:content-contracts`, `validate:publish-gate`, `validate:public-copy`, `validate:taxonomy-*`, `validate:image-budget`                                                                                                                        |
+| Generated artifacts  | `verify:route-map`, `validate:thumbnail-registry`, `validate:taxonomy-index`, `validate:font-subsets`                                                                                                                                                |
+| Build check          | `test:build-check`: production build, build manifest, deployment provenance, HTML signature and the export comparison (`verify:export`)                                                                                                              |
+| Browser and smoke    | `test:browser`, `test:smoke`                                                                                                                                                                                                                         |
+| Governance documents | `scripts/validation/validate-document-profiles.mjs`, `validate-cross-links.mjs`, `validate-document-index-parity.mjs`, `audit-lifecycle-transitions.mjs`, `audit-metadata-revision.mjs`, `audit-package-coherence.mjs`, `validate-agent-imports.mjs` |
+
+##### CI Gate Placement
+
+| Stage      | Owner                    | Runs                                                                                                                                    |
+| :--------- | :----------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| Pre-commit | `.husky/pre-commit`      | Staged format and lint, lifecycle and metadata audits                                                                                   |
+| Commit     | `.husky/commit-msg`      | Commitlint with the shared message contract                                                                                             |
+| PR         | `ci.yml`                 | Path-selected jobs: publication changes run the content and boundary checks; code changes run static, test, governance and build checks |
+| Main push  | `pages-build-deploy.yml` | The production build, the export checks and the Pages deployment                                                                        |
+| Release    | `release.yml`            | Release Please version and changelog                                                                                                    |
+
+All jobs run on GitHub-hosted runners. A pull request from a stranger runs with
+a read-only token and no secrets; the deployment job alone uses the
+`github-pages` environment. A local PASS and a hosted PASS check different
+inputs and are not interchangeable.
+
+###### Check-to-contract map
+
+| Contract                     | Check                                                                    |
+| :--------------------------- | :----------------------------------------------------------------------- |
+| Content package              | `validate:content-contracts`                                             |
+| Public boundary              | `validate:publish-gate`, `validate:public-copy`, `verify:html-signature` |
+| Built site equals the source | `verify:export`, `verify:provenance`                                     |
+| Document profiles and links  | `scripts/validation/*.mjs`                                               |
+| Commit message               | `commitlint.config.ts`                                                   |
+
+##### Stage Gate Check
+
+Before advancing a lifecycle stage confirm that the stage owner and metadata
+agree, exit criteria and trace links are present, required approval is
+recorded, test evidence includes negative cases, rollback is valid and no
+required check is failing or skipped.
+
+##### Postflight Check
+
+Before a completion, merge or release claim confirm that the requested scope is
+satisfied, the diff holds no unrelated files, `git diff --check` and the
+selected checks pass, generated outputs are current, the review
+[Review Evidence Grades](#review-evidence-grades) requires is complete, and the
+remaining approvals are stated.
+
+#### 실패 처리 및 예외 기준
+
+##### Retirement and placement
+
+Keep one formatter and linter configuration and one command per check. Retire
+a check only after naming the route by which its guarantee still holds. Do not
+delete a failing test whose invariant is still required. Add checks only for
+products that exist in this repository.
+
+##### Evidence Rules
+
+Record exact commands, exit status, salient counts and the commit when a check
+is commit-bound. A fixture, checklist tick, stale CI run or earlier branch
+result is not proof of the current tree. An earlier result is reused only when
+its input, tool, configuration and environment are unchanged. A claim without
+evidence is unverified, not a pass. Never change a test to hide an
+implementation failure.
+
+## 적용과 확인
+
+### 적용 방법
+
+Use the [Pre-task Check](#pre-task-check), select checks with
+[Risk-Based Gate Selection](#risk-based-gate-selection) and finish with the
+[Postflight Check](#postflight-check).
+
+### 확인 기준
+
+This policy selects checks rather than running them. Verifying it means
+confirming the selection was applied: the checks the change's risk names ran
+on the current tree, and their evidence is recorded in the Task or the pull
+request.
+
+## 관계와 출처
+
+### 관련 문서
+
+- [Validation runbook](0001-validation.md)
+- [Approval Policy](0003-approval.md)
+- [SDLC](../03.process/0001-sdlc.md)
+- [Git policy](../03.process/0004-git.md)
+- [Environment policy](../05.environment/0002-environment-charter.md)
+
+### 외부 근거
+
+- [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/)

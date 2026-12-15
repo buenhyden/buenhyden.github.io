@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+set -e
+
+# Git does not run pre-commit for a merge; it runs this hook instead. Without it
+# a conflict resolution reaches a commit with no check at all, because the
+# content a person types while resolving exists in no other commit.
+#
+# This stays deliberately small. The staged set of a merge is the whole
+# integrated tree, so running the staged document validators here would report
+# every document the other branch touched rather than the resolution. The guard
+# that matters for newly typed content is the operator's global scan.
+sh "$(git rev-parse --show-toplevel)/scripts/ops/run-global-git-hook.sh" pre-merge-commit
