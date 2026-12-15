@@ -120,14 +120,12 @@ test("no repository secret may be read", () => {
 });
 
 test("actions must be official and pinned to a full SHA", () => {
+  // Read the current pin, so a Dependabot bump does not break this test.
+  const pinned = workflow.match(/actions\/checkout@[0-9a-f]{40}/u)[0];
+  assertRejects(pinned, "actions/checkout@v6", "full commit SHA");
   assertRejects(
-    "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
-    "actions/checkout@v6",
-    "full commit SHA",
-  );
-  assertRejects(
-    "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
-    "someone/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+    pinned,
+    pinned.replace("actions/", "someone/"),
     "official actions",
   );
 });
