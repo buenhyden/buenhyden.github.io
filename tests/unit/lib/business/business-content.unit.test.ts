@@ -38,7 +38,9 @@ Body text.
 
 describe("business content", () => {
   it("names one file per page and language", () => {
-    expect(businessSourcePath("_index", "ko", "ko")).toBe("business-content/_index.md");
+    expect(businessSourcePath("_index", "ko", "ko")).toBe(
+      "business-content/_index.md",
+    );
     expect(businessSourcePath("privacy", "en", "ko")).toBe(
       "business-content/privacy.en.md",
     );

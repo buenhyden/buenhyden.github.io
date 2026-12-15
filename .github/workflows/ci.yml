@@ -95,7 +95,19 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Check published posts
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DICTIONARY_REL: config/content/content-classification-dictionary.json
         run: |
+          set -euo pipefail
+          previous_revision="${BASE_SHA:-}"
+          if [[ ! "${previous_revision}" =~ ^[0-9a-f]{40}$ ]]; then
+            previous_revision="$(git rev-parse HEAD~1)"
+          fi
+          CONTENT_PREVIOUS_DICTIONARY_REVISION="${previous_revision}"
+          CONTENT_EXPECTED_CLASSIFICATION_SHA256="$(sha256sum "${DICTIONARY_REL}" | cut -d' ' -f1)"
+          export CONTENT_PREVIOUS_DICTIONARY_REVISION CONTENT_EXPECTED_CLASSIFICATION_SHA256
           npm run validate:content-contracts
           npm run validate:draft-guard:strict
           npm run verify:route-map
