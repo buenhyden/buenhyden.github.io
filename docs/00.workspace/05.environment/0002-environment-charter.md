@@ -1,0 +1,118 @@
+---
+title: "실행 환경 정책"
+version: "2.0.0"
+type: "governance/workspace-environment-spec"
+status: "active"
+owner: "devops-engineer"
+updated: "2026-12-15"
+artifact_id: "WS-ENV-0002"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "operator Stage 00 migration approval (2026-12-14)"
+---
+
+# 실행 환경 정책
+
+## 문서 개요
+
+### 목적과 독자
+
+블로그 사이트의 로컬 개발, QA, CI가 쓰는 도구 기준과 환경 변경의 승인 경계를 정한다.
+운영자, `devops-engineer`, 그리고 로컬과 CI에서 검증을 실행하는 에이전트를 독자로 한다.
+
+### 책임과 적용 범위
+
+적용 범위는 저장소 루트의 사이트 패키지, `api/`의 `blog-api` Worker, `scripts/`의 검증기,
+`.github/workflows/`의 CI다. 에이전트 실행 권한은 [승인 정책](../04.quality/0003-approval.md)이 소유한다.
+이 정책의 소유자는 `devops-engineer`이며 도구 정합성과 예외 검토를 맡는다.
+
+## 내용 계약
+
+### 입력과 전제
+
+- 실행 기준의 원천은 `.nvmrc`, 루트 `package.json`과 `package-lock.json`, `api/package.json`,
+  `.github/workflows/`다.
+- Node 기준, 패키지 스크립트, workflow가 바뀌면 이 표와 설정 파일, CI를 같은 변경에서 함께 검토한다.
+
+### 본문과 규칙
+
+#### 지원 OS 및 툴체인 매트릭스
+
+| Rule ID | Condition                           | Requirement                                                  | Enforcement                                              | Evidence                     |
+| ------- | ----------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------- | ---------------------------- |
+| ENV-1   | 별도 실행 위치가 명시되지 않은 명령 | 저장소 루트를 사용한다.                                      | 루트 `package.json`의 스크립트 경로                      | 실행한 명령의 작업 디렉터리  |
+| ENV-2   | DEV, QA, CI의 Node                  | `.nvmrc`의 판본을 사용한다(필수).                            | `.nvmrc`, `package.json#engines.node`, CI의 `setup-node` | `node --version` 출력        |
+| ENV-3   | 해당 작업의 승인이 없을 때          | 의존성 설치·업그레이드, 배포, 원격 변경을 하지 않는다(금지). | [승인 정책](../04.quality/0003-approval.md)              | 소유 Task나 PR의 승인 기록   |
+| ENV-4   | 공유 문서, 스크립트, workflow       | 개인별 절대 경로를 하드코딩하지 않는다(금지).                | 코드 검토                                                | PR diff                      |
+| ENV-5   | CI 실행                             | GitHub 호스트 러너만 사용한다(필수).                         | workflow의 `runs-on`, `test:workflows`                   | workflow 정의와 실행 기록    |
+| ENV-6   | 비밀값                              | GitHub Environment나 추적되지 않는 로컬 파일에만 둔다(필수). | `.gitignore`, 코드 검토                                  | `gh secret list`의 이름 목록 |
+
+| 구성 요소       | 기준                                 | 기준 원천과 강제 수단                                      |
+| :-------------- | :----------------------------------- | :--------------------------------------------------------- |
+| Node.js         | `26` (`.nvmrc`), 최소 `>=26`         | `.nvmrc`, `package.json#engines.node`                      |
+| 패키지 관리자   | lockfile을 쓰는 `npm`, CI는 `npm ci` | `package-lock.json`                                        |
+| 프레임워크      | Next.js `16.x`, TypeScript `6.0.x`   | `package.json`, `tsconfig.json`, `next.config.ts`          |
+| 단위 테스트     | Vitest `5.x`                         | `package.json`, `vitest.config.ts`                         |
+| 브라우저 테스트 | Playwright `1.x` lockfile 고정판     | `package-lock.json`, `playwright.config.ts`                |
+| lint와 포맷     | ESLint `10.x`, Prettier `3.x`        | `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore` |
+| Worker          | Wrangler 고정판                      | `api/package.json`, `api/wrangler.jsonc`                   |
+| CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)  | `.github/workflows/*.yml`의 `runs-on`                      |
+
+#### AI Agent 샌드박스 및 권한 경계
+
+읽기 전용 Role은 Claude에서 `Read`, `Glob`, `Grep` 도구만 노출한다. Codex 하위 에이전트는 부모 세션의
+권한을 물려받으므로 읽기 전용 검토는 읽기 전용 부모 세션에서 시작한다. 역할 이름이나 생성된 manifest는
+실제 쓰기 거절의 증거가 아니다. 경계를 확인했으면 실제 공급자, 버전, 도구, 결과를 소유 Task에 기록하고,
+확인하지 않은 범위(전체 파일 시스템, 네트워크, Hook 강제)로 넓히지 않는다.
+
+에이전트는 공급자 CLI를 병렬 작업자로 띄우지 않으며 모델 작업은 현재 세션의 하위 에이전트로 위임한다
+([Agent Operation Policy](../../../.agents/governance/agent-operation.md)).
+
+#### 러너 및 시크릿 경계
+
+모든 workflow는 GitHub 호스트 러너에서 실행한다. self-hosted 러너는 쓰지 않는다. 외부 기여자의 PR은
+읽기 전용 token으로 실행되며 비밀값을 받지 않는다. 배포 작업만 `github-pages` Environment를 쓰며,
+`blog-api` Worker의 배포 자격 증명도 Environment secret으로만 둔다. 로컬 개발에 필요한 값은
+추적되지 않는 파일(예: `.env.local`, `api/.dev.vars`)에 두고 커밋하지 않는다.
+
+비밀값의 생성, 교체, 폐기는 운영자가 하며 그 절차는 [Git 작업 Runbook](../03.process/0006-git-workflow.md)이 소유한다.
+
+#### 미지원·미관측 경계
+
+로컬 PASS는 호스트 CI 결과나 Pages 배포 상태를 증명하지 않는다. Windows와 Linux의 파일 처리 차이로
+결과가 다를 수 있으므로 각 환경의 실패를 따로 기록한다. 필수 도구가 없으면 실패를 기록하고 의존성을
+바꿔 우회하지 않는다. 축소한 검사의 결과를 전체 검사 성공으로 보고하지 않는다.
+
+## 적용과 확인
+
+### 적용 방법
+
+1. 작업 전 `node --version`이 `.nvmrc`와 맞는지 확인한다.
+2. 환경 변경, 의존성 설치, workflow 변경은 승인을 받은 뒤 구성 요소 표와 설정 파일, CI를 함께 갱신한다.
+3. 변경한 영역의 검사만 선택하고 명령, 종료 코드, 미실행 사유를 기록한다.
+
+### 확인 기준
+
+구성 요소 표의 '기준 원천과 강제 수단' 열이 각 기준을 강제하는 설정 파일을 이름으로 지정한다.
+검사 순서는 [WS-QUA-0001](../04.quality/0001-validation.md)이 소유한다.
+
+```bash
+node --version
+npm run test:workflows
+node scripts/validation/validate-document-profiles.mjs --check
+```
+
+## 관계와 출처
+
+### 관련 문서
+
+- `requires`: [승인 정책](../04.quality/0003-approval.md) — 설치·환경 변경·비밀값 승인 경계.
+- `requires`: [품질 정책](../04.quality/0002-quality.md) — 검증 경계와 CI 검사 배치.
+- `requires`: [검증 Runbook](../04.quality/0001-validation.md) — 정합성 확인 순서와 명령.
+- `requires`: [Git 정책](../03.process/0004-git.md#github-governance) — 호스트 러너와 원격 경계.
+
+### 외부 근거
+
+- [About GitHub-hosted runners](https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners)
+- [Managing environments for deployment](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment)

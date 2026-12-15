@@ -1,0 +1,212 @@
+---
+name: CI
+
+# A pull request runs only the checks its changes need. A publication pull request
+# (only content/, config/content/ and src/generated/) checks the published posts and
+# builds the export; any other change runs the code checks. Both run when both change.
+# Runs on GitHub-hosted runners with no secret, so pull requests from forks are safe.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Classify changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      publication: ${{ steps.classify.outputs.publication }}
+      code: ${{ steps.classify.outputs.code }}
+    steps:
+      - name: Checkout
+        # actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          show-progress: false
+
+      - name: Classify changed files
+        id: classify
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          publication=false
+          code=false
+          if [[ ! "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
+            # A manual run checks everything.
+            publication=true
+            code=true
+          else
+            while IFS= read -r file; do
+              [[ -z "${file}" ]] && continue
+              case "${file}" in
+                content/* | config/content/* | src/generated/*) publication=true ;;
+                *) code=true ;;
+              esac
+            done < <(git diff --name-only "${BASE_SHA}...HEAD")
+          fi
+          {
+            echo "publication=${publication}"
+            echo "code=${code}"
+          } >> "${GITHUB_OUTPUT}"
+          {
+            echo "## Changes"
+            echo "- Publication checks: \`${publication}\`"
+            echo "- Code checks: \`${code}\`"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+  publication:
+    name: Publication checks
+    needs: changes
+    if: needs.changes.outputs.publication == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        # actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          show-progress: false
+
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install dependencies
+        shell: bash
+        env:
+          HUSKY: "0"
+        run: npm ci --no-audit --no-fund
+
+      - name: Check published posts
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DICTIONARY_REL: config/content/content-classification-dictionary.json
+        run: |
+          set -euo pipefail
+          previous_revision="${BASE_SHA:-}"
+          if [[ ! "${previous_revision}" =~ ^[0-9a-f]{40}$ ]]; then
+            previous_revision="$(git rev-parse HEAD~1)"
+          fi
+          CONTENT_PREVIOUS_DICTIONARY_REVISION="${previous_revision}"
+          CONTENT_EXPECTED_CLASSIFICATION_SHA256="$(sha256sum "${DICTIONARY_REL}" | cut -d' ' -f1)"
+          export CONTENT_PREVIOUS_DICTIONARY_REVISION CONTENT_EXPECTED_CLASSIFICATION_SHA256
+          npm run validate:content-contracts
+          npm run validate:draft-guard:strict
+          npm run verify:route-map
+
+      - name: Install export verification browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build and verify the export
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DICTIONARY_REL: config/content/content-classification-dictionary.json
+          BLOG_ENV: production
+          TEST_EXPORT: "1"
+          # The build manifest's provenance, as the deploy workflow sets it.
+          BLOG_SOURCE_REPOSITORY: ${{ github.repository }}
+          BLOG_SOURCE_REF_NAME: ${{ github.ref_name }}
+          BLOG_SOURCE_SHA: ${{ github.sha }}
+          BLOG_SOURCE_EVENT: ${{ github.event_name }}
+          BLOG_SOURCE_RUN_ID: ${{ github.run_id }}
+          BLOG_SOURCE_RUN_ATTEMPT: ${{ github.run_attempt }}
+          BLOG_BUILDER_REPOSITORY: ${{ github.repository }}
+          BLOG_BUILDER_RUN_ID: ${{ github.run_id }}
+          BLOG_BUILDER_RUN_ATTEMPT: ${{ github.run_attempt }}
+          BLOG_HTML_SIGNATURE: quiet-editorial-notebook:v1
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${BLOG_SOURCE_SHA}"
+          previous_revision="${BASE_SHA:-}"
+          if [[ ! "${previous_revision}" =~ ^[0-9a-f]{40}$ ]]; then
+            previous_revision="$(git rev-parse HEAD~1)"
+          fi
+          CONTENT_PREVIOUS_DICTIONARY_REVISION="${previous_revision}"
+          CONTENT_EXPECTED_CLASSIFICATION_SHA256="$(sha256sum "${DICTIONARY_REL}" | cut -d' ' -f1)"
+          export CONTENT_PREVIOUS_DICTIONARY_REVISION CONTENT_EXPECTED_CLASSIFICATION_SHA256
+          npm run build:ci
+          npm run build:manifest
+          npm run verify:export
+
+  code:
+    name: Code checks
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        # actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          show-progress: false
+
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install dependencies
+        shell: bash
+        env:
+          HUSKY: "0"
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint and format
+        run: |
+          npm run lint
+          npm run format:check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit and integration tests
+        run: |
+          npm run test:unit
+          npm run test:integration
+
+      - name: Node tests
+        run: npm run test:node
+
+  ci:
+    name: ci
+    needs: [changes, publication, code]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every selected check to pass
+        shell: bash
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          PUBLICATION: ${{ needs.publication.result }}
+          CODE: ${{ needs.code.result }}
+        run: |
+          set -euo pipefail
+          [[ "${CHANGES}" == "success" ]]
+          for result in "${PUBLICATION}" "${CODE}"; do
+            [[ "${result}" == "success" || "${result}" == "skipped" ]]
+          done

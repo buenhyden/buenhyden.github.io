@@ -1,0 +1,15 @@
+---
+name: "public-boundary-guard"
+description: "Refuse drafts, private paths, personal addresses, secret-like values and source-only terms in any change before it becomes public."
+model: "pro"
+subagent: true
+mainAgent: false
+commandExecutionPolicy: sandbox
+tools: ["read_file"]
+artifact_id: "GOV-ANTIGRAVITY-ROLE-PUBLIC-BOUNDARY-GUARD"
+---
+
+# Antigravity Agent — public-boundary-guard
+
+Read `.agents/roles/public-boundary-guard.md` from the repository root.
+Read `.agents/governance/scopes.md` from the repository root before acting.

@@ -1,0 +1,166 @@
+---
+title: "Document Lifecycle Policy"
+version: "4.0.0"
+type: "governance/workspace-process-policy"
+status: "active"
+owner: "doc-governor"
+updated: "2026-12-15"
+artifact_id: "WS-PRC-0002"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "operator Stage 00 migration approval (2026-12-14)"
+---
+
+# Document Lifecycle Policy
+
+## 문서 개요
+
+### 목적과 독자
+
+This policy owns how a governed document in this repository is created,
+maintained, completed and retired. The Registry owns profile shapes, states and
+table bindings; the validators execute both.
+
+It is written for maintainers and agents who create, update, complete,
+supersede or retire documents under `docs/`.
+
+### 책임과 적용 범위
+
+It applies to governed documents in Stages 01, 02, 03, 05 and 90. Stage 00 and
+Stage 99 stay in place as policy and shape authorities. A release is not a
+document lifecycle event: tags, GitHub Releases and Pages deployment are owned
+by the [Git policy](0004-git.md#release-tags), and no document state mirrors
+them. Posts under `content/` follow their content contracts, not this policy.
+
+## 내용 계약
+
+### 입력과 전제
+
+- `docs/99.templates/registry.json` is the only machine-readable authority for
+  profile shapes, lifecycle graphs, entry states and table bindings.
+- The [documentation policy](0003-documentation.md) owns identifiers and stage
+  ownership; the [SDLC](0001-sdlc.md) owns phase gates and receipt shapes.
+
+### 본문과 규칙
+
+#### 규범 규칙 표
+
+| Area        | Rule summary                                                                                    | Enforcement                                                                          |
+| :---------- | :---------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| Creation    | Resolve one Registry profile, use its form, never reuse an ordinal a current owner holds        | `validate-document-profiles.mjs --check`, `audit-lifecycle-transitions.mjs --staged` |
+| Maintenance | Follow the profile's transition graph, use the current form only, re-review changed meaning     | `audit-lifecycle-transitions.mjs --staged`, `audit-metadata-revision.mjs`            |
+| Completion  | Spec owns acceptance, Plan owns work units, Task owns evidence; the final Task owns the receipt | `audit-package-coherence.mjs --check`                                                |
+| Retirement  | Promote durable meaning, repoint consumers, set terminal status, record the retired row, delete | `validate-document-index-parity.mjs`, `validate-cross-links.mjs`                     |
+| Archive     | No archive stage; Git history is the only copy of a removed body                                | `validate-document-profiles.mjs --check`                                             |
+
+##### Creation
+
+Find the existing owner before creating a document. Resolve exactly one
+Registry profile and use its form. The next ordinal is one more than the
+highest ordinal held by a current document or a retired row; an empty
+namespace starts at `0001`. A template seeds an entry state and version; it
+establishes no approval.
+
+##### Maintenance
+
+Metadata follows the profile's transition graph. A change of meaning to an
+approved Spec, Plan or Requirement, or to an active Architecture Description,
+Guide, Runbook or Policy, returns it to `in-review` and needs a new approval.
+Wording and format fixes keep the current state. Update `version`, `updated`
+and the affected stage README in the same change.
+
+An active guide, runbook or operations policy unchanged for more than 180 days
+is listed by `audit-metadata-revision.mjs` in report mode; its owner confirms
+it with an edit or retires it.
+
+##### Current form only
+
+Stages 01, 02 and 03 use the form the current Registry binds. A form change
+updates its readers and writers in the same change; committed evidence rows are
+never rewritten to match a new form.
+
+#### 상태 전이 및 승인 절차
+
+##### Completion
+
+The Spec owns observable acceptance, the Plan owns future work units and the
+Task owns actual execution evidence. NOT_RUN is not PASS, NOT_APPLICABLE cannot
+waive a required criterion, and missing evidence or a failed required check
+blocks closeout. A checkbox is a drafting aid, not a completion record.
+
+The final Task, with the highest Task ordinal in the package, owns the
+promotion receipt. Each durable meaning names a current owner, and only
+execution-only material uses the `none` disposition. Cancellation needs a
+recorded decision row and must not leave a required criterion uncovered.
+
+##### Task execution source
+
+A single-work Task authors its frontmatter status; a multi-item Task authors
+the rows of its Execution Items table and no frontmatter status. A Task under a
+Spec or Plan that is not approved cannot be `ready`, `in-progress`, `blocked`
+or `completed`. A `completed` Task records finished execution, not acceptance;
+acceptance is its Criterion Acceptance row. Package progress is a view derived
+from Tasks and is never written into the Spec or Plan.
+
+##### Incident time
+
+Incident occurrence and resolution use the Registry's offset `date-time`.
+Resolution cannot precede occurrence, and no midnight or timezone is invented.
+
+##### Retirement
+
+A document leaves its stage when it is completed, superseded, cancelled or
+retired and no current work depends on its body. The order is fixed:
+
+1. Move each durable meaning to its current owner.
+2. Point current consumers at that owner.
+3. Set the terminal status the profile allows.
+4. Add a row to the `Retired Documents` list of the stage README: the
+   identifier, what it established and its current owner.
+5. Delete the body.
+
+A current document names a removed document by its identifier and current
+owner, never by a link. No current rule may need the removed body, the row or
+Git history to be understood. No document has been retired in this repository
+yet.
+
+#### 예외 처리 및 만료 규칙
+
+##### Archive
+
+This repository keeps no archive stage. A removed body survives only in Git
+history, which is provenance and best-effort recovery, never a rule source.
+One-off `.workspace/` material is deleted when its task ends.
+
+## 적용과 확인
+
+### 적용 방법
+
+1. Resolve the document's profile in `docs/99.templates/registry.json` before
+   creating, editing, transitioning or retiring a governed file.
+2. Update `version`, `updated` and the stage README in the same change as any
+   lifecycle transition.
+3. Run the checks below before committing.
+
+### 확인 기준
+
+```bash
+node scripts/validation/audit-lifecycle-transitions.mjs --staged
+node scripts/validation/audit-metadata-revision.mjs
+node scripts/validation/audit-package-coherence.mjs --check
+node scripts/validation/validate-document-profiles.mjs --check
+```
+
+## 관계와 출처
+
+### 관련 문서
+
+- `requires`: [Documentation policy](0003-documentation.md) — owns identifiers and stage ownership.
+- `requires`: [SDLC](0001-sdlc.md) — owns phase gates, the promotion receipt and cancellation decisions.
+- `requires`: [Document Registry](../../99.templates/registry.json) — the machine-readable authority for profile shapes and lifecycle graphs.
+
+### 외부 근거
+
+No external lifecycle standard overrides this repository contract; its state
+machines are enforced by the validators in `scripts/validation/`.

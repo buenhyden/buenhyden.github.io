@@ -1,0 +1,87 @@
+---
+name: Business Site Deploy
+
+# Builds the business site from a reviewed main commit and uploads it to the
+# Cloudflare Pages project `buenhyden`. It runs only when the operator starts
+# it from main, on a GitHub-hosted runner. The Pages token and account id live
+# in the protected `business-site` Environment; without them the deploy step
+# fails and nothing is uploaded. The business site stays in this repository
+# only until it moves to its own private repository.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: business-site-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: CD / business-site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: business-site
+    permissions:
+      contents: read
+    steps:
+      - name: Require main
+        shell: bash
+        env:
+          DISPATCH_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          [ "$DISPATCH_REF" = refs/heads/main ] || {
+            echo "::error::The business site deploys only from main."
+            exit 1
+          }
+
+      - name: Checkout main
+        # actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          show-progress: false
+
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install dependencies
+        shell: bash
+        env:
+          HUSKY: "0"
+        run: npm ci --no-audit --no-fund
+
+      - name: Build business site
+        shell: bash
+        env:
+          DICTIONARY_REL: config/content/content-classification-dictionary.json
+        run: |
+          set -euo pipefail
+          CONTENT_PREVIOUS_DICTIONARY_REVISION="$(git rev-parse 'HEAD~1')"
+          CONTENT_EXPECTED_CLASSIFICATION_SHA256="$(sha256sum "${DICTIONARY_REL}" | cut -d' ' -f1)"
+          export CONTENT_PREVIOUS_DICTIONARY_REVISION CONTENT_EXPECTED_CLASSIFICATION_SHA256
+          npm run build:business
+          test -f out-business/index.html
+          test -f out-business/privacy/index.html
+
+      - name: Deploy to Cloudflare Pages
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || {
+            echo "::error::Set CLOUDFLARE_PAGES_TOKEN and CLOUDFLARE_ACCOUNT_ID in the business-site Environment."
+            exit 1
+          }
+          npx --yes wrangler@4.173.1 pages deploy out-business \
+            --project-name buenhyden --branch main --commit-hash "$GITHUB_SHA"

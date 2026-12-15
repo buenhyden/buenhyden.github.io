@@ -1,0 +1,168 @@
+---
+title: "검증 Runbook"
+version: "2.0.0"
+type: "governance/workspace-quality-standard"
+status: "active"
+owner: "devops-engineer"
+updated: "2026-12-15"
+artifact_id: "WS-QUA-0001"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "operator Stage 00 migration approval (2026-12-14)"
+---
+
+# 검증 Runbook
+
+## 문서 개요
+
+### 목적과 독자
+
+사이트, 콘텐츠, 문서, 스크립트 변경을 완료로 보고하기 전에 사용한다. 변경 표면에 맞는 최소
+검사를 고르고, 여러 영역을 묶는 composed gate는 위험이 요구할 때만 고른다.
+독자는 저장소 루트에서 검증을 실행하는 운영자, `devops-engineer`, 에이전트다.
+
+### 책임과 적용 범위
+
+저장소 루트에서 실행하는 로컬 검사가 대상이다. 검사는 읽기 중심이며 생성물은 등록된 writer만 쓴다.
+어떤 검사를 언제 요구하는지는 [품질 정책](0002-quality.md)이 소유하고, 이 문서는 명령과 순서를 소유한다.
+배포와 원격 변경은 범위가 아니다.
+
+## 내용 계약
+
+### 입력과 전제
+
+Authority:
+
+- 실행 위치는 저장소 루트다. 기존 사용자 변경을 보존한다. 이 문서는 명령 실행이나 설치의 승인이 아니다.
+- 런타임은 [환경 정책](../05.environment/0002-environment-charter.md), `.nvmrc`, 루트 `package.json`을 따른다.
+- 의존성은 `npm ci`로 설치되어 있어야 한다. 브라우저 검사는 Playwright 브라우저가 설치되어 있어야 한다.
+
+Environment:
+
+- `test:smoke`와 `quality:gate`는 production build와 브라우저 검사를 포함해 오래 걸린다.
+  위험이 요구할 때만 선택하고, 선택 이유와 실제 결과를 기록한다.
+- 검사 출력은 항상 비밀을 가리지 않으므로 진단을 공유하기 전에 출력 범위를 확인한다.
+
+### 본문과 규칙
+
+#### 품질 속성과 위험 등급
+
+##### Unverified Conditions
+
+Former Title: Evidence
+
+로컬 PASS는 GitHub 호스트 CI의 결과, Pages 배포, 실제 사이트 상태를 증명하지 않는다. 공급자의 native
+Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰한 명령, 종료 코드, 실행하지 않은 이유를
+소유 Task나 PR에 남기며, 확인하지 못한 항목은 제한으로 기록한다.
+
+#### 단계별 검증 매트릭스
+
+##### Steps
+
+| Step | Action                                                    | Expected Result                                     | On Failure                               |
+| ---- | --------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------- |
+| 1    | 시작 상태와 런타임을 확인한다.                            | 현재 변경 목록과 `.nvmrc`와 같은 Node 판본          | 판본이 다르면 환경 정책에 따라 맞춘다.   |
+| 2    | 변경한 관심사에 맞는 개별 검사를 실행한다.                | 선택한 검사의 종료 코드와 결과                      | 실패를 고치고 같은 검사를 다시 실행한다. |
+| 3    | 콘텐츠나 공개 표면이 바뀌면 공개 경계 검사를 실행한다.    | 콘텐츠 계약, 초안 방지, 공개 문구 검사 통과         | 병합을 멈추고 소유자에게 넘긴다.         |
+| 4    | 생성물이 바뀌면 writer를 한 번 실행하고 check로 확인한다. | writer diff와 check 모드의 고정점                   | 생성 결과를 손으로 고치지 않는다.        |
+| 5    | 위험이 요구하면 build check나 smoke를 실행한다.           | 빌드, export 비교, 브라우저 검사 결과               | 실패한 단계와 로그를 기록한다.           |
+| 6    | 포맷과 Git diff를 확인한다.                               | `prettier --check`와 `git diff --check`가 깨끗하다. | 고친 뒤 다시 확인한다.                   |
+
+1. 시작 상태와 런타임을 확인한다.
+
+   ```bash
+   git status --short
+   node --version
+   cat .nvmrc
+   ```
+
+2. 변경한 관심사에 맞는 검사만 실행한다.
+
+   | 관심사                | 검사 명령                                                                                                                 |
+   | :-------------------- | :------------------------------------------------------------------------------------------------------------------------ |
+   | TypeScript·React 코드 | `npm run lint`, `npm run typecheck`, `npm run test:unit`                                                                  |
+   | 통합 계약             | `npm run test:integration`                                                                                                |
+   | Node 자산 스크립트    | `npm run test:node`                                                                                                       |
+   | Pages workflow        | `npm run test:workflows`                                                                                                  |
+   | 콘텐츠 계약           | `npm run validate:content-contracts`                                                                                      |
+   | 초안 방지와 발행 준비 | `npm run validate:publish-gate`                                                                                           |
+   | 공개 문구             | `npm run validate:public-copy`                                                                                            |
+   | 분류와 태그           | `npm run validate:taxonomy-index`, `npm run validate:taxonomy-slugs`                                                      |
+   | 경로 지도와 썸네일    | `npm run verify:route-map`, `npm run validate:thumbnail-registry`                                                         |
+   | 이미지와 글꼴         | `npm run validate:image-budget`, `npm run validate:font-subsets`                                                          |
+   | 문서 프로필           | `node scripts/validation/validate-document-profiles.mjs --check`                                                          |
+   | 문서 링크             | `node scripts/validation/validate-cross-links.mjs`                                                                        |
+   | 문서 색인             | `node scripts/validation/validate-document-index-parity.mjs`                                                              |
+   | 수명주기와 판본       | `node scripts/validation/audit-lifecycle-transitions.mjs --staged`, `node scripts/validation/audit-metadata-revision.mjs` |
+   | Spec 패키지           | `node scripts/validation/audit-package-coherence.mjs --check`                                                             |
+   | 에이전트·공급자 연결  | `node scripts/validation/validate-agent-imports.mjs`                                                                      |
+
+3. 콘텐츠나 공개 표면이 바뀌면 `validate:content-contracts`, `validate:publish-gate`,
+   `validate:public-copy`를 함께 실행한다. 발행 PR은 이 세 검사가 기본이다.
+4. 생성물(경로 지도, 분류 색인, 썸네일 등록부, 글꼴 subset)이 바뀌면 해당 `generate*` 명령을
+   한 번 실행하고 `verify:*`나 `validate:*`의 check 모드로 고정점을 확인한다.
+5. 위험이 요구하면 composed 검사를 고른다.
+
+   | 검사                       | 포함 내용                                                             |
+   | :------------------------- | :-------------------------------------------------------------------- |
+   | `npm run test:build-check` | production build, build manifest, 배포 출처, HTML 서명, export 비교   |
+   | `npm run test:browser`     | release 브라우저 회귀와 콘텐츠 fixture 브라우저 검사                  |
+   | `npm run test:smoke`       | `test:build-check`와 `test:browser`                                   |
+   | `npm run quality:gate`     | lint, 포맷, typecheck, unit, integration, Node, workflow 검사와 smoke |
+
+6. 포맷과 Git diff를 확인한다.
+
+   ```bash
+   npx prettier --check <paths>
+   git diff --check
+   git diff --cached --check
+   ```
+
+의존성 감사:
+
+의존성 조사가 필요하면 `npm run audit:deps`를 실행한다. 현재 lockfile만 감사하며 설치나 자동 수정을
+하지 않는다. 종료 코드와 심각도별 건수를 기록하며, 명령이 실행되었다는 사실을 취약점이 없다는
+PASS로 읽지 않는다.
+
+#### 실패 처리 및 예외 기준
+
+##### Stop Conditions
+
+- 필수 검사가 실패하거나 실행되지 않았으면 완료로 보고하지 않는다.
+- 공개 경계 검사가 실패하면 그 변경을 병합하지 않는다.
+- 설치, 설정 변경, 비밀 접근이 필요하면 멈추고 승인 경로를 따른다.
+
+##### Next Owner
+
+사이트 코드는 `frontend-implementer`, CI와 빌드는 `devops-engineer`, 콘텐츠와 공개 경계는 발행 검토
+역할, 문서는 `doc-governor`가 다음 소유자다. 실패 명령, 종료 코드, 재검사 조건을 함께 넘긴다.
+
+##### Recovery or Forward Repair
+
+실패한 검사는 원인을 고친 뒤 같은 명령으로 다시 확인한다. 테스트를 건너뛰거나 기대값을 낮춰
+통과시키지 않는다. 병합된 결함은 검토된 revert나 후속 수정으로 고친다.
+
+## 적용과 확인
+
+### 적용 방법
+
+변경 표면을 [Steps](#steps)의 관심사 표와 맞추고, 필요한 최소 검사를 실행한 뒤 실제 명령과 결과를 기록한다.
+
+### 확인 기준
+
+선택한 검사의 종료 코드 `0`, 포맷과 공백 검사의 통과, 실행하지 않은 검사의 이유가 기록되어 있어야 한다.
+
+## 관계와 출처
+
+### 관련 문서
+
+- [품질 정책](0002-quality.md)
+- [승인 정책](0003-approval.md)
+- [환경 정책](../05.environment/0002-environment-charter.md)
+- [Git 작업 Runbook](../03.process/0006-git-workflow.md)
+
+### 외부 근거
+
+- [Playwright test retries](https://playwright.dev/docs/test-retries)
+- [npm audit](https://docs.npmjs.com/cli/commands/npm-audit)
