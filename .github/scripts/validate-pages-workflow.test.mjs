@@ -280,7 +280,8 @@ test("release and labeler workflows pin their actions and guard their tokens", (
     ["RELEASE_PLEASE_TOKEN"],
   );
   const labeler = read(path.resolve(scriptDir, "../workflows/labeler.yml"));
-  // pull_request_target must never check out or run the pull request's code.
+  // The labeler must never check out or run the pull request's code.
+  assert.match(labeler, /^on:\n {2}pull_request:$/m);
   assert.doesNotMatch(labeler, /actions\/checkout|run:|secrets\./);
   for (const text of [release, labeler])
     for (const m of text.matchAll(/uses:\s*([^\s#]+)/g))

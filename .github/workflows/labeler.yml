@@ -1,10 +1,13 @@
 ---
 name: Pull Request Labeler
 
-# pull_request_target runs with the base branch's workflow and never checks out
-# the pull request's code; the labeler only reads changed paths.
+# pull_request, not pull_request_target: GitHub blocks pull_request_target in
+# public repositories by default since 2026-12-02. The labeler never checks out
+# the pull request's code and only reads changed paths. A branch in this
+# repository gets a token that can label; a fork's read-only token cannot, so
+# fork pull requests stay unlabelled.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
