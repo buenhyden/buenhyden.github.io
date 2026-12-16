@@ -1,10 +1,10 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.0.0"
+version: "4.0.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-16"
 artifact_id: "WS-PRC-0002"
 scope:
   subject: "workspace"
@@ -122,8 +122,8 @@ retired and no current work depends on its body. The order is fixed:
 
 A current document names a removed document by its identifier and current
 owner, never by a link. No current rule may need the removed body, the row or
-Git history to be understood. No document has been retired in this repository
-yet.
+Git history to be understood. The first retirement in this repository was
+SPEC-0002, on 2026-12-16.
 
 #### 예외 처리 및 만료 규칙
 

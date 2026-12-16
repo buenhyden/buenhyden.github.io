@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.2.1"
+version: "2.3.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -34,13 +34,13 @@ Active Packages:
 | :----------------------------------------------------------------- | :--------------------------------------------- |
 | [0001-blog-business-separation/](./0001-blog-business-separation/) | SPEC-0001 — 블로그와 사업 사이트의 저장소 분리 |
 
-Completed Packages Awaiting Retirement:
+퇴역 대기 완료 패키지는 없습니다.
 
-| Path                                                                               | Purpose                                  |
-| :--------------------------------------------------------------------------------- | :--------------------------------------- |
-| [0002-governance-and-product-documents/](./0002-governance-and-product-documents/) | SPEC-0002 — 문서 게이트와 제품 문서 이관 |
+Retired Documents:
 
-종료된 패키지는 없습니다.
+| Identifier | Established                                                                                                                                 | Current owner                                                                                                                                                                                                                                |
+| :--------- | :------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SPEC-0002  | The document gate in pull request CI and the move of the site's product documents into this repository; completed and retired on 2026-12-16 | `.github/workflows/ci.yml` job Document gate with the [quality policy](../00.workspace/04.quality/0002-quality.md); REQ-0006, PROD-AD-0006, PROD-ADR-0006, PROD-ADR-0067, PROD-ADR-0081, PROD-ADR-0102, PROD-ADR-0103, RUN-0003 and RUN-0023 |
 
 ### Owners
 
