@@ -1,6 +1,6 @@
 ---
 title: "Document Gate and Product Documents Plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "architect"
@@ -42,7 +42,7 @@ The gate runs in CI first, so the moved documents are checked as they arrive.
 
 ##### Constraints
 
-- Moved documents keep their identifiers; parts that describe the Vault stay in `blog-data`.
+- Moved documents keep their identifiers; parts about `blog-data`'s private notes stay there.
 - `blog-data` deletes its copies only after they are merged here.
 
 #### Dependencies

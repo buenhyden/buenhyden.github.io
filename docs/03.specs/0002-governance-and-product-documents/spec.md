@@ -1,6 +1,6 @@
 ---
 title: "Document Gate and Product Documents"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "architect"
@@ -55,7 +55,7 @@ A pull request that breaks a document contract fails here as it does in `blog-da
 ##### In Scope
 
 - A CI job that runs the document gate on every pull request: document profiles, index parity, package coherence, lifecycle transitions, metadata revisions, agent imports and cross-links.
-- The product documents above, moved with their identifiers, links repointed and the parts that describe the Vault left out.
+- The product documents above, moved with their identifiers, links repointed and the parts about `blog-data`'s private notes left out.
 - The hand-off to `blog-data`: it records the moved documents in its history owners and deletes them and the two copies.
 
 ##### Out of Scope
