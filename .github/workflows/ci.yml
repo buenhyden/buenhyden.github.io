@@ -191,9 +191,68 @@ jobs:
       - name: Node tests
         run: npm run test:node
 
+  documents:
+    name: Document gate
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        # actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          show-progress: false
+
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install dependencies
+        shell: bash
+        env:
+          HUSKY: "0"
+        run: npm ci --no-audit --no-fund
+
+      # The same document contracts blog-data enforces (SPEC-0002).
+      - name: Validate documents
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          node scripts/validation/validate-document-profiles.mjs --check
+          node scripts/validation/validate-document-index-parity.mjs --requirement-directory docs/01.requirements
+          node scripts/validation/validate-document-index-parity.mjs --architecture-description-directory docs/02.architecture/01.descriptions
+          node scripts/validation/validate-document-index-parity.mjs --adr-directory docs/02.architecture/02.decisions
+          node scripts/validation/validate-document-index-parity.mjs --spec-directory docs/03.specs
+          node scripts/validation/validate-document-index-parity.mjs --operations-directory docs/05.operations
+          node scripts/validation/audit-package-coherence.mjs --check
+          node scripts/validation/validate-agent-imports.mjs
+          node scripts/validation/validate-repository-boundary.mjs
+          if [[ "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
+            node scripts/validation/audit-lifecycle-transitions.mjs --range "${BASE_SHA}"
+          fi
+
+      # Exit 3 means only the historical public-link part could not run: it needs the
+      # private classification pins, which this repository does not hold. Any broken
+      # link exits 1 and fails the job.
+      - name: Validate links
+        shell: bash
+        run: |
+          set +e
+          node scripts/validation/validate-cross-links.mjs
+          status=$?
+          [[ ${status} -eq 0 || ${status} -eq 3 ]]
+
   ci:
     name: ci
-    needs: [changes, publication, code]
+    needs: [changes, publication, code, documents]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -204,9 +263,10 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           PUBLICATION: ${{ needs.publication.result }}
           CODE: ${{ needs.code.result }}
+          DOCUMENTS: ${{ needs.documents.result }}
         run: |
           set -euo pipefail
           [[ "${CHANGES}" == "success" ]]
-          for result in "${PUBLICATION}" "${CODE}"; do
+          for result in "${PUBLICATION}" "${CODE}" "${DOCUMENTS}"; do
             [[ "${result}" == "success" || "${result}" == "skipped" ]]
           done
