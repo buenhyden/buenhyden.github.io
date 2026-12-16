@@ -1,10 +1,10 @@
 ---
 title: "선택형 반응 API (blog-api)"
-version: "1.1.0"
+version: "1.1.1"
 type: "common/service-readme"
 status: "active"
 owner: "backend-implementer"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 
 # 선택형 반응 API (blog-api)
@@ -46,7 +46,7 @@ Workers·D1·Rate Limiting·Turnstile 무료 한도 안에서 동작하도록 �
 ### Prerequisites
 
 Node.js 26 이상이 필요하며 명령은 `api/` 폴더에서 실행합니다. 배포·원격 이전·비밀값 교체는 운영자가
-직접 실행하며, 절차는 원본 작업공간 `blog-data`의 RUN-0023(blog-api 운영)에 있습니다.
+직접 실행하며, 절차는 [RUN-0023(blog-api 운영)](../docs/05.operations/03.runbooks/0023-blog-api-operations.md)에 있습니다.
 비밀값은 문서·테스트·로그에 쓰지 않습니다.
 
 ### Selected Start

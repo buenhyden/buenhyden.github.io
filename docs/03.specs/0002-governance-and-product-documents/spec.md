@@ -1,6 +1,6 @@
 ---
 title: "Document Gate and Product Documents"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/spec"
 status: "approved"
 owner: "architect"
@@ -81,11 +81,11 @@ A pull request that breaks a document contract fails here as it does in `blog-da
 
 ##### Criteria
 
-| Criterion         | Outcome                                                                                                                                                                              | Required |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
-| SPEC-0002-AC-0001 | CI runs the document gate on every pull request into `main`, and it passes on `main`.                                                                                                | yes      |
-| SPEC-0002-AC-0002 | REQ-0006, AD-0006, ADR-0006, ADR-0067, ADR-0081, PROD-ADR-0102, PROD-ADR-0103, RUN-0003 and RUN-0023 are current documents here, with their identifiers, and pass the document gate. | yes      |
-| SPEC-0002-AC-0003 | `blog-data` no longer holds the moved documents or the copies of `PRODUCT.md` and `DESIGN.md`, and its checks pass.                                                                  | yes      |
+| Criterion         | Outcome                                                                                                                                                                                                                                                                                            | Required |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| SPEC-0002-AC-0001 | CI runs the document gate on every pull request into `main`, and it passes on `main`.                                                                                                                                                                                                              | yes      |
+| SPEC-0002-AC-0002 | REQ-0006, AD-0006, ADR-0006, ADR-0067, ADR-0081, PROD-ADR-0102, PROD-ADR-0103, RUN-0003 and RUN-0023 are current documents here with their numbers (architecture documents take the `PROD-` prefix this repository's Registry requires, amended 2026-12-16, operator), and pass the document gate. | yes      |
+| SPEC-0002-AC-0003 | `blog-data` no longer holds the moved documents or the copies of `PRODUCT.md` and `DESIGN.md`, and its checks pass.                                                                                                                                                                                | yes      |
 
 ##### Verification Strategy
 

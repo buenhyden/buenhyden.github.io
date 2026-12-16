@@ -1,10 +1,10 @@
 ---
 title: "아키텍처 설명 색인"
-version: "2.0.0"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-16"
 layer: "architecture"
 ---
 
@@ -26,11 +26,13 @@ layer: "architecture"
 
 ### Paths
 
-현재 이 폴더에는 설명 문서가 없습니다. 첫 문서는 `PROD-AD-0001`로 시작합니다.
+현재 이 폴더에는 설명 문서가 하나 있습니다. 번호는 원본 저장소에서 옮겨 올 때의 것을 그대로 씁니다.
 
 Active Documents:
 
-해당 문서가 없습니다.
+| Path                                                                     | Purpose                                                                              |
+| :----------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| [0006-editorial-notebook-product.md](0006-editorial-notebook-product.md) | PROD-AD-0006 — 편집 노트북 제품 — active — 정적 웹 제품의 경계, C4 뷰, REQ-0006 추적 |
 
 Review Documents:
 

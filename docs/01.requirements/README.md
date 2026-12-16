@@ -1,10 +1,10 @@
 ---
 title: "지속적인 요구사항"
-version: "2.0.0"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-16"
 layer: "requirements"
 ---
 
@@ -27,11 +27,13 @@ Requirement Package는 문제, 목표, 이해관계자, 기능, 비기능, 외�
 
 ### Paths
 
-현재 이 단계에는 Requirement Package가 없습니다. 첫 문서는 `REQ-0001`로 시작합니다.
+현재 이 단계에는 Requirement Package가 하나 있습니다. 번호는 원본 저장소에서 옮겨 올 때의 것을 그대로 씁니다.
 
 Active Documents:
 
-해당 문서가 없습니다.
+| Path                                                           | Purpose                                                                                                                        |
+| :------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| [0006-full-blog-redesign-ia.md](0006-full-blog-redesign-ia.md) | REQ-0006 — Editorial Notebook 제품 요구사항 — approved — 현재 공개 모드·탐색·테마·경로, 사업 사이트와 선택형 반응 API 요구사항 |
 
 Review Documents:
 
