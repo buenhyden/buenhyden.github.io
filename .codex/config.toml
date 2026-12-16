@@ -1,0 +1,21 @@
+# Codex project configuration. Applied only when the project is trusted; CLI
+# flags, profiles and managed requirements may override it, and it takes
+# precedence over the user config (.codex/provider.md records the sources).
+
+# Approval contract (docs/00.workspace/04.quality/0003-approval.md): the workspace sandbox keeps
+# .git, .agents and .codex read-only and network off, so commit, merge, push and
+# any networked or out-of-workspace command escalates to an on-request prompt
+# answered by the operator, not by a reviewer agent.
+approval_policy = "on-request"
+approvals_reviewer = "user"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false
+
+# The shared workspace store replaces provider memory
+# (.agents/governance/agent-operation.md), so Codex neither writes nor reads its
+# own memories here.
+[memories]
+generate_memories = false
+use_memories = false

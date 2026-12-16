@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "profile-frontmatter-policy.schema.json",
+  "type": "object",
+  "required": [
+    "mode",
+    "required",
+    "optional",
+    "forbidden",
+    "order",
+    "properties"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "enum": ["document", "native", "absent"]
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "required_by_status": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "section_owned": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["table"],
+        "properties": {
+          "table": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "optional": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "forbidden": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/propertyRule"
+      }
+    },
+    "serialization": {
+      "const": "skill-metadata"
+    }
+  },
+  "$defs": {
+    "propertyRule": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/stringRule"
+        },
+        {
+          "$ref": "#/$defs/arrayRule"
+        },
+        {
+          "$ref": "#/$defs/scalarRule"
+        }
+      ]
+    },
+    "stringRule": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "string"
+        },
+        "const": {
+          "type": "string"
+        },
+        "enum": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "format": {
+          "enum": ["date", "date-time", "semver"]
+        },
+        "nullable": {
+          "const": true
+        },
+        "default": {
+          "type": "string"
+        }
+      }
+    },
+    "arrayRule": {
+      "type": "object",
+      "required": ["type", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "array"
+        },
+        "items": {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": ["string", "boolean", "number", "integer", "object"]
+            }
+          }
+        },
+        "minItems": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "uniqueItems": {
+          "const": true
+        },
+        "nullable": {
+          "const": true
+        }
+      }
+    },
+    "scalarRule": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": ["boolean", "number", "integer", "object"]
+        },
+        "const": {},
+        "enum": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "nullable": {
+          "const": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+---
+title: "Documentation Impact Contract"
+version: "1.2.0"
+type: "governance/prompt-contract"
+status: "active"
+owner: "prompt-engineer"
+updated: "2026-12-15"
+artifact_id: "GOV-PROMPT-DOCUMENTATION-IMPACT"
+---
+
+# Documentation Impact Contract
+
+## Overview
+
+Decide which documents a change obliges, and which current owner holds each one,
+before anything is written. The common failure this prevents is creating a new
+document for meaning an existing owner already carries, which produces two
+sources that disagree later.
+
+## Invocation
+
+Read before authoring or editing any governed document as part of a change, and
+again before a completion claim, to confirm nothing the change touched was left
+without an owner.
+
+## Inputs
+
+- The change's path list.
+- `docs/99.templates/registry.json`, the sole machine authority for path
+  matching and profile identity.
+- The stage indexes that route the affected areas.
+
+## Output Contract
+
+One table. Each row names the affected document, its current canonical owner,
+the required action, and the reason.
+
+The action is exactly one of `create`, `update`, `supersede`, `retire` or
+`none`. `none` is a real answer and is used when an existing owner already
+covers the meaning without change; it is stated rather than left off the table.
+
+A `create` row also states which existing owner was considered and why it does
+not cover the meaning.
+
+Include affected derived maps and summaries. Follow
+[fact invalidation](../governance/agent-operation.md#fact-provenance-and-invalidation)
+when an owner changes, expires or disappears: record the affected claim, source
+revision and revalidation/removal action. A deletion signal does not authorize
+access to private backups. A change under `content/**` or the content package
+obliges no document here: it arrives by a publication pull request, whose
+review the Approval Policy owns. Keep the impact receipt in the owning Task; do
+not introduce a second progress log.
+
+## Validation
+
+Check form and links with
+`node scripts/validation/validate-document-profiles.mjs --check` and
+`node scripts/validation/validate-cross-links.mjs`.
+
+- Every owner named resolves through `docs/99.templates/registry.json` to a
+  profile and an existing path.
+- No row proposes a new document where an existing owner covers the meaning,
+  which is the SDLC rule that reuses an owner before creating a parallel artifact.
+- Every path in the change's path list is either represented by a row or covered
+  by a row that states why it obliges no document.
+- A row that changes a document's lifecycle state names the transition, since
+  the transition graph admits one step at a time.
+
+## Retirement
+
+Retire this contract if impact resolution becomes an executable audit that emits
+the same table from the registry.
+
+## Related Documents
+
+- [`README.md`](README.md)
+- [`0003-documentation.md`](../../docs/00.workspace/03.process/0003-documentation.md)
+- [`0002-document-lifecycle.md`](../../docs/00.workspace/03.process/0002-document-lifecycle.md)

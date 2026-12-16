@@ -1,0 +1,83 @@
+---
+title: "Claude Hook 전송"
+version: "1.5.0"
+type: "common/service-readme"
+status: "active"
+owner: "agent-runtime-engineer"
+updated: "2026-12-15"
+---
+
+# Claude Hook 전송
+
+## Service
+
+### Purpose
+
+Claude 네이티브 Hook 전송의 진입점입니다. 공통 행동은
+[하네스 정책](../../.agents/governance/harness.md), 정확한 기능·이벤트·매처 바인딩은
+[Hook 레지스트리](../../.agents/governance/hook-capability-registry.json)가 소유합니다.
+
+이 폴더의 소유자는 frontmatter의 `owner`인 `agent-runtime-engineer`입니다.
+
+### Interfaces
+
+네이티브 이벤트 설정은 [settings.json](../settings.json), 공급자 조건은
+[provider.md](../provider.md)가 소유합니다. 어댑터는 전송만 맡고 정책 결정·중립 직렬화·
+반복·추적·비밀값 제거의 공유 행동은 공유 코어가 소유합니다.
+
+[공유 런타임](../../scripts/ops/agent-hook-runtime.mjs)이 공급자 중립 실행 진입점입니다.
+
+| 직계 파일                                  | 역할                                                                                 |
+| :----------------------------------------- | :----------------------------------------------------------------------------------- |
+| [runtime-adapter.mjs](runtime-adapter.mjs) | 루트 검증, 네이티브 입력·응답 변환, 제한된 시간 내 공유 코어 호출과 비밀값 제거 진단 |
+
+이 파일이 전체 실행 표면이며 폴더는 평평하게 유지합니다.
+
+## Usage
+
+### Prerequisites
+
+전송 어댑터 `runtime-adapter.mjs`는 Node `.mjs`입니다. Node.js 26 기준입니다(`.nvmrc`의 `26`, 루트 `package.json`의 `engines.node` `>=26`). 기준은 [환경 헌장](../../docs/00.workspace/05.environment/0002-environment-charter.md)이 정하고 `scripts/validation/validate-runtime.mjs`가 패키지·CI와의 일치를 검사합니다. 어댑터는 제한된 시간 안에서 정리된 자식 환경으로 공유 코어를 호출합니다([provider.md](../provider.md)).
+
+어댑터는 전송만 맡고 정책 결정·중립 직렬화·반복·추적·비밀값 제거는 공유 코어가 소유합니다. 문서화된 Claude 응답 필드만 내보내며 PreToolUse 응답에는 최상위 `systemMessage`를 쓰지 않습니다. 운영자 개인 Claude 구성이 같은 이벤트에 추가 Hook을 바인딩할 수 있고 그 중 하나가 거부할 수 있으므로, 개인 구성의 내용은 읽거나 복사하지 않고 운영자에게 확인합니다.
+
+### Selected Start
+
+Capability Bindings:
+
+현재 바인딩은 [Hook 레지스트리](../../.agents/governance/hook-capability-registry.json)에서
+확인합니다. `allow` 의미와 비례하는 검증 경계는
+[품질 정책](../../docs/00.workspace/04.quality/0002-quality.md)이 소유하며 바인딩 목록을 여기서 복제하지 않습니다.
+
+허용과 함께 전달하는 문맥:
+
+PreToolUse에서 공유 코어가 허용 결정에 안내 문맥을 붙이면, 어댑터는 `hookSpecificOutput.additionalContext`만
+전달하고 허용으로 처리합니다. 최상위 `systemMessage`는 PreToolUse 응답에 쓰지 않습니다.
+작업 루트 아래 파일을 편집할 때 적용되는 `AGENTS.md` 목록이 이 경로로 전달되며, 그 규칙과 문구는
+[하네스 정책](../../.agents/governance/harness.md)이 소유합니다. SessionStart는 `session_id`와 `source`를 코어에 넘깁니다.
+
+UserPromptSubmit은 `session_id`, 지원되는 `turn_id`/`prompt_id`, 현재 `prompt`를
+기존 공유 코어에 전달합니다. 공용 intake는 요청 본문을 출력에 복제하지 않고
+worktree·baseline·요청 식별자·digest와 브리핑 안내를 additionalContext로 돌려줍니다.
+turn 식별자가 없으면 호출별 식별자를 사용하며 native 재전달의 중복 제거를 보장하지 않습니다.
+이 문맥은 `discovered`, 표시는 `unobserved`입니다. 실제 응답에 이해한 내용을
+보여주는 책임과 검증 의미는 [요청 처리 기준](../../docs/00.workspace/03.process/0001-sdlc.md#working-rules)이
+소유합니다. 수집 실패가 명확한 작업에 대한 새 승인 장벽이 되지는 않습니다.
+
+## Checks
+
+### Readiness
+
+```bash
+node scripts/validation/validate-agent-imports.mjs
+```
+
+### Failure Handling
+
+현재 이 폴더를 운영하는 Runbook입니다. 전체 색인은 [운영 실행 절차 색인](../../docs/05.operations/03.runbooks/README.md)입니다.
+
+- [WS-QUA-0001 검증 Runbook](../../docs/05.operations/03.runbooks/README.md): 변경 표면에 맞는 검증 선택과 실행
+
+문서 형식과 수명주기는 Stage 99와 현재 거버넌스 원본을 따릅니다.
+
+차단 성격의 자식 실패는 어댑터가 네이티브 제한 시간 전에 문서화된 거부 JSON으로 돌려줍니다. 네이티브 제한 시간이 지나면 출력이 버려지고 PreToolUse를 막지 않으며, 실행 실패나 공급자의 이른 취소는 어댑터가 관찰할 수 없는 한계로 기록합니다([provider.md](../provider.md) Native Failure Observation). 정적 검사가 실패하면 변경을 멈추고 원본과 설정의 불일치를 고칩니다. 운영 소유자는 `agent-runtime-engineer`입니다.

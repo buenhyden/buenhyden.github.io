@@ -1,0 +1,54 @@
+---
+name: Validate Pages Workflow Contract
+
+on:
+  # No path filter on pull requests: `validate` is a required status check on main,
+  # and a filtered-out PR (for example a README change) would never report it.
+  pull_request:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/scripts/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-pages-contract-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout public deployment repository
+        # actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          show-progress: false
+
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Verify contract test prerequisites
+        run: |
+          node --version
+          bash --version
+          python3 --version
+          jq --version
+
+      - name: Run workflow policy regression tests
+        run: node --test .github/scripts/validate-pages-workflow.test.mjs
+
+      - name: Validate canonical deploy workflow
+        run: node .github/scripts/validate-pages-workflow.mjs

@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+set -e
+
+HOOK_ROOT=$(cd "$(dirname "$0")/.." && pwd)
+GIT_ROOT=$(git rev-parse --show-toplevel)
+MSG_FILE=$1
+
+case "$MSG_FILE" in
+  /*|[A-Za-z]:/*|[A-Za-z]:\\*) ;;
+  *) MSG_FILE="$GIT_ROOT/$MSG_FILE" ;;
+esac
+
+cd "$HOOK_ROOT"
+
+if [ ! -f "./node_modules/.bin/commitlint" ]; then
+  echo "husky - commitlint is not installed. Run 'npm ci' first."
+  exit 1
+fi
+
+if [ ! -f "./commitlint.config.ts" ]; then
+  echo "husky - commitlint config is missing at the repository root."
+  exit 1
+fi
+
+./node_modules/.bin/commitlint --edit "$MSG_FILE"

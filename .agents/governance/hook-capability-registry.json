@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.1.0",
+  "capabilities": {
+    "session-context": {
+      "blocking": false,
+      "delivery": "context_sync",
+      "handler": "session-context",
+      "native_timeout_s": 15,
+      "bindings": {
+        "claude": {
+          "event": "SessionStart",
+          "matcher": "*"
+        },
+        "codex": {
+          "event": "SessionStart",
+          "matcher": "*"
+        },
+        "antigravity": {
+          "event": "SessionStart",
+          "matcher": "*"
+        }
+      }
+    },
+    "pre-edit-authority": {
+      "blocking": true,
+      "delivery": "decision_sync",
+      "handler": "pre-edit-authority",
+      "native_timeout_s": 15,
+      "bindings": {
+        "claude": {
+          "event": "PreToolUse",
+          "matcher": "Write|Edit|MultiEdit|Bash|AskUserQuestion"
+        },
+        "codex": {
+          "event": "PreToolUse",
+          "matcher": "Write|Edit|MultiEdit|Bash"
+        },
+        "antigravity": {
+          "event": "PreToolUse",
+          "matcher": "write_file|edit_file|run_command|ask_question"
+        }
+      }
+    },
+    "permission-authority": {
+      "blocking": true,
+      "delivery": "decision_sync",
+      "handler": "permission-authority",
+      "native_timeout_s": 15,
+      "bindings": {
+        "claude": {
+          "event": "PermissionRequest",
+          "matcher": "Bash"
+        },
+        "codex": {
+          "event": "PermissionRequest",
+          "matcher": "Bash"
+        },
+        "antigravity": {
+          "unsupported": true
+        }
+      }
+    },
+    "compaction-recovery": {
+      "blocking": false,
+      "delivery": "context_sync",
+      "handler": "compaction-recovery",
+      "native_timeout_s": 15,
+      "bindings": {
+        "claude": {
+          "event": "PreCompact",
+          "matcher": "*"
+        },
+        "codex": {
+          "event": "PostCompact",
+          "matcher": "*"
+        },
+        "antigravity": {
+          "unsupported": true
+        }
+      }
+    },
+    "prompt-capture": {
+      "blocking": false,
+      "delivery": "context_sync",
+      "handler": "prompt-capture",
+      "native_timeout_s": 15,
+      "bindings": {
+        "claude": {
+          "event": "UserPromptSubmit",
+          "matcher": "*"
+        },
+        "codex": {
+          "event": "UserPromptSubmit",
+          "matcher": "*"
+        },
+        "antigravity": {
+          "unsupported": true
+        }
+      }
+    },
+    "tool-capture": {
+      "blocking": false,
+      "delivery": "observation_async",
+      "handler": "tool-capture",
+      "native_timeout_s": 15,
+      "bindings": {
+        "claude": {
+          "event": "PostToolUse",
+          "matcher": "*"
+        },
+        "codex": {
+          "event": "PostToolUse",
+          "matcher": "*"
+        },
+        "antigravity": {
+          "event": "PostToolUse",
+          "matcher": "*"
+        }
+      }
+    },
+    "turn-capture": {
+      "blocking": false,
+      "delivery": "observation_async",
+      "handler": "turn-capture",
+      "native_timeout_s": 15,
+      "bindings": {
+        "claude": {
+          "event": "Stop",
+          "matcher": "*"
+        },
+        "codex": {
+          "event": "Stop",
+          "matcher": "*"
+        },
+        "antigravity": {
+          "event": "Stop",
+          "matcher": "*"
+        }
+      }
+    }
+  }
+}

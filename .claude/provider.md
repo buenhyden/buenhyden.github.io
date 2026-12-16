@@ -1,0 +1,231 @@
+---
+title: "Claude Provider Notes"
+version: "1.18.1"
+type: "governance/provider"
+status: "active"
+owner: "agent-runtime-engineer"
+updated: "2026-12-16"
+artifact_id: "GOV-PROVIDER-CLAUDE"
+---
+
+# Claude Provider Notes
+
+This file contains Claude Code-specific guidance only. The shared router is
+[.agents/README.md](../.agents/README.md).
+
+## Overview
+
+> Dated observations below were made before this repository's governance was
+> copied from the private writing repository. They describe provider behaviour
+> and are not evidence for this repository until observed here again.
+
+UserPromptSubmit's existing adapter now carries shared request-intake context.
+The [hook transport](hooks/README.md) preserves native turn identifiers when
+present; the common owner supplies a fresh invocation identity otherwise.
+Current source and local adapter checks are distinct from actual native
+delivery, trust and user-visible briefing, which remain unobserved on the
+selected host until its environment is ready. No native turn field is invented
+for an installation that does not supply one.
+
+This file defines Claude Code adapter behavior only. Workspace policies remain
+under `docs/00.workspace/`; common agent execution contracts remain under `.agents/`.
+
+## Authority
+
+This file owns Claude-specific binding guidance. The
+[documentation policy](../docs/00.workspace/03.process/0003-documentation.md) owns
+shared document placement; native adapters cannot override its owners.
+
+## Applies To
+
+This adapter applies to root `CLAUDE.md`, `.claude/**`, and this provider note; it grants no authority to duplicate shared policy in those runtime surfaces.
+
+## Skill Checkout Repair
+
+Project Skills remain relative directory symlinks to the canonical .agents/skills
+packages. A Git checkout with symlink materialization disabled can leave plain
+files containing the tracked target. The explicit [setup command](../scripts/setup/materialize-skill-provider-links.mjs)
+checks this state with --check and restores only missing links or exact tracked
+checkout bytes with --write. It neither changes Git configuration nor copies Skill
+bodies. Existing user/staged changes, wrong links, junctions and unsafe parents
+block writes; inability to create directory symlinks remains an environment error.
+Windows readlink separators are normalized only for the exact relative-target
+comparison; resolved canonical identity remains mandatory.
+
+Static link repair does not prove native discovery, invocation or Hook enforcement.
+[Claude's Skill contract](https://code.claude.com/docs/en/skills) supports symlinked
+Skill folders. Fresh provider observations and required trust remain separate.
+
+## Loading Rule
+
+- Claude reads `CLAUDE.md` directly, so keep root `CLAUDE.md` as the provider entry shim.
+- Put the canonical Claude runtime baseline in `.claude/CLAUDE.md`.
+- Import `@AGENTS.md` first, then `@.agents/README.md`, to avoid duplicate policy text.
+- Root CLAUDE.md imports .claude/CLAUDE.md before this provider note; all root imports resolve from that root file.
+- Load `.agents/README.md` before scope-specific work.
+
+## Working Rules
+
+- Read-only Role projections allow only `Read`, `Glob` and `Grep`. A write-tool
+  denylist alone leaves Bash and inherited MCP tools available. The tool
+  allowlist excludes those paths and delegation; it is not a process sandbox.
+  Hooks, provider communication and managed permissions remain separate.
+  Native Windows has no Claude shell sandbox; any claim covering hooks or the
+  whole process needs an observed outer boundary. The selected execution and
+  deferred P07 checks belong to the [environment owner](../docs/00.workspace/05.environment/0002-environment-charter.md).
+  This follows the current [subagent tool rules](https://code.claude.com/docs/en/sub-agents)
+  and [sandbox scope](https://code.claude.com/docs/en/sandboxing), checked 2026-11-20
+  against installed Claude 2.1.327; native success is recorded in the owning Task.
+- Keep root `CLAUDE.md` within the thin-shim structure owned by
+  [`runtime-entry.md`](../.agents/governance/runtime-entry.md); route shared details to
+  `.agents/**` and Claude runtime wiring to `.claude/**`.
+- Keep `.claude/CLAUDE.md` as the durable Claude runtime SSOT for this repository.
+- Keep `.claude/settings.json` bound only to the capability set in
+  [`hook-capability-registry.json`](../.agents/governance/hook-capability-registry.json). That
+  registry owns the events, matchers, native timeouts and blocking authority
+  **of the project layer**; do not restate the binding set in prose. It does not own the effective
+  session: an operator's own Claude configuration can bind further hooks on the
+  same events, those run alongside these, and any of them can deny. A request
+  this project layer allows may therefore still be denied, and a capability
+  appearing here is not evidence that it was the deciding one. Diagnose an
+  unexpected denial by asking the operator what their configuration binds; do not
+  read, copy or report the contents of their personal configuration.
+- Use `.claude/hooks/runtime-adapter.mjs` as the Claude-native stdin/stdout
+  transport into the provider-neutral runtime core. It owns no shared policy,
+  uses a bounded timeout and sanitized child environment, and emits only
+  documented Claude response fields.
+  The registered command passes the native event and capability as arguments.
+  The adapter matches the payload event and the Registry binding, and uses the
+  registered event to return a structured deny if a blocking invocation fails
+  before that comparison. In a fresh trusted session, observe hook delivery
+  again after changing a registered command.
+- Use `.claude/hooks/README.md` as the Claude transport boundary. Keep shared
+  capability and binding authority in
+  [`hook-capability-registry.json`](../.agents/governance/hook-capability-registry.json).
+- Use `.claude/README.md` as the thin Claude adapter surface map. Workspace
+  policies stay under `docs/00.workspace/` and common execution contracts under
+  `.agents/`; Claude keeps no local rules subsystem.
+- Treat [`hook-capability-registry.json`](../.agents/governance/hook-capability-registry.json) as the
+  capability and binding authority. The runtime matrix is a stable coverage
+  summary and does not own event membership.
+- A Hook `allow` result is owned by
+  [Quality Policy](../docs/00.workspace/04.quality/0002-quality.md); Claude permission prompts,
+  sandboxing, and operator approval always still apply.
+- The `permissions` block in `.claude/settings.json` is a different mechanism
+  from that Hook result. [Quality Policy](../docs/00.workspace/04.quality/0002-quality.md)
+  owns local verification selection and budget preflight;
+  [Approval Policy](../docs/00.workspace/04.quality/0003-approval.md) owns action authority.
+  `Bash(rm -rf:*)` remains a safety `deny`. Heavy `test:smoke` and `quality:gate`
+  entries use native `ask`, so an operator can approve the selected bounded run
+  without changing a permanent deny. Record existing budget authorization and
+  the actual native decision in the Task. An ask rule may still prompt on each
+  call even with an allow rule; prose approval does not suppress native prompts.
+  Managed/operator denies and sandbox restrictions remain effective. A headless
+  session unable to answer the prompt records BLOCKED rather than bypassing it.
+- The `allow` list covers `git add`, `git commit`, `git push`, `git tag`, the
+  pull-request flow (`gh pr create`, `view`, `checks`, `list`, `review` and
+  `merge`), `gh release`, `gh workflow`, focused
+  `node --test tests/` runs and the named local validators, formatters and memory
+  CLI. The operator added these Git and GitHub actions on 2026-11-14 so they run
+  without a native prompt ([Git Policy](../docs/00.workspace/03.process/0004-git.md#remote-boundary)); an allow rule removes only the prompt, and
+  the owner's approval under the Approval Policy still applies. Read-only Git
+  runs without a rule; an explicit `git diff`/`log`/`show` rule would also allow
+  `--output` writes. Deletion and the cost-guarded entrypoints stay outside it.
+  `deny` blocks force push, hard reset and credential files (`.env`, `~/.ssh`,
+  `~/.aws`, `~/.config/gh`); `ask` keeps secrets prompting in every mode, and no
+  `ask` rule names an allowed command, because `ask` outranks `allow`. The shared hook still judges every shell call: a push to main,
+  a forced push, work-discarding Git commands and a forced merge
+  (`gh pr merge --admin`) are refused. Bypass mode is
+  disabled. Bash rules match command text, not the program, so they are not a
+  security boundary on their own.
+- A cost entry names `test:smoke` and every package entrypoint that composes it,
+  not only the innermost one. The suite's parts (`test:build-check`, `build`,
+  `build:ci`, `verify:export`, `test:browser*`) stay focused checks that Quality
+  Policy selects one at a time; they carry no cost entry. `quality:gate` is contract-bound to compose
+  `test:smoke`, so guarding only `test:smoke` leaves the composing call able to
+  start the same build without the cost prompt. Calling a composing entrypoint
+  to avoid the guarded command is forbidden. An entry matches by command prefix, so each entrypoint requests approval as
+  `npm run <name>` from the repository root; a new composing command adds its own
+  entry in the same change.
+- Keep the proportional quality boundaries owned by
+  [Quality Policy](../docs/00.workspace/04.quality/0002-quality.md). Do not bind full document or build
+  suites to every edit.
+- Treat the [Harness Policy](../.agents/governance/harness.md) as the shared harness
+  contract; Claude files only bind it to native runtime surfaces.
+- Route memory lifecycle to
+  [Agent Operation Policy](../.agents/governance/agent-operation.md) and neutral policy,
+  loop, trace, and redaction behavior to the shared agent hook runtime. Do not
+  duplicate either contract in `.claude/**`.
+- Use `.claude/**` only for Claude runtime assets; route shared policy to its
+  workspace or common execution owner through [.agents/README.md](../.agents/README.md).
+- Use `.claude/agents/README.md` as the Claude agent mirror taxonomy. Claude
+  agent files are thin runtime mirrors: frontmatter plus a canonical shared
+  agent import and the matching shared scope import.
+- Claude mirrors bind model aliases (`fable`, `opus`, `sonnet`, `haiku`), which
+  resolve to the current release of each family. `fable` is limited to the
+  `planning` class. Observed 2026-09-27: Claude Code loads every project mirror
+  over a same-named personal agent, and every recorded run whose model differed
+  from its mirror had a per-call `model` override from the delegating session.
+- Do not copy role instructions into `.claude/agents/*.md`; update the
+  canonical shared contract under `.agents/roles/*.md`
+  instead.
+- Use checked per-Skill relative links under .claude/skills. Each points to
+  ../../.agents/skills/<name>; the canonical membership index stays in .agents.
+  Do not add a provider-local membership README or copy common Skill bodies.
+  A common Skill's registered Codex support metadata is not a Claude permission.
+- Each working root listed in
+  [`runtime-entry.md`](../.agents/governance/runtime-entry.md#working-root-loading)
+  holds a `CLAUDE.md` containing exactly `@AGENTS.md`. Claude loads it lazily on a
+  Read in that subtree; a Write to a new file or a Bash edit without a prior Read
+  does not. The pre-edit hook returns `hookSpecificOutput.additionalContext`
+  naming the applicable `AGENTS.md` chain for an allowed Write, Edit or MultiEdit
+  under a working root, and the adapter forwards that context as an allow; Bash
+  calls carry no folder rules. SessionStart context states the reading duty and,
+  after `compact` or `resume`, asks for the router and the active Task. Add no other nested `CLAUDE.md` and no
+  policy to a shim.
+- Use `CLAUDE.local.md` for personal overrides, not shared repository policy.
+- Do not edit or document `.claude/settings.local.json`; it is an ignored local
+  override.
+
+- Prefer JIT reads from `.agents/**` over broad context loading.
+- Keep provider-specific statements out of `README.md`.
+- Edit skill bodies under `.agents/skills/<skill-name>/SKILL.md`; .claude/skills contains individual native discovery links to that source.
+- Edit role behavior under `.agents/roles/<agent-name>.md`;
+  `.claude/agents/` is only Claude's runtime mirror surface.
+- Publication pull request review and merge are owned by
+  [Workspace Policy](../docs/00.workspace/01.project/0001-workspace.md) and the
+  [Approval Policy](../docs/00.workspace/04.quality/0003-approval.md); this adapter restates
+  neither and cannot lower either.
+- Use repo-relative links only.
+
+## Native Failure Observation
+
+The [official hook contract](https://code.claude.com/docs/en/hooks), checked
+2026-09-29, distinguishes event outcomes: PreToolUse supports exit-2 blocking,
+while PermissionRequest uses a structured deny decision. By default a hook that
+cannot start or reaches its native timeout lets the action proceed. The adapter
+returns documented deny JSON for blocking child failures before its native
+deadline. Since Claude Code 2.1.295, `onFailure: "block"` makes a failed hook act
+as the event's block (a deny on PermissionRequest); the two blocking bindings set
+it, and `validate-agent-imports.mjs` requires it there and nowhere else. On
+2026-11-18, installed 2.1.326 with a loopback model blocked Bash when the hook
+script was missing or timed out with the setting, and ran it without the
+setting or when the hook succeeded. Earlier provider cancellation remains a
+native observation limit. Repository fixtures do not certify project trust or
+delivery.
+
+An explicitly requested model/effort override records its reason and available
+account evidence. Unsupported-model responses stop the requested lane pending
+an approved alternative; no automatic paid fallback or guessed entitlement.
+
+## Verification
+
+After changing Claude entry, Agent, Skill, or Hook wiring, run `node scripts/validation/validate-agent-imports.mjs`, `node scripts/validation/validate-document-profiles.mjs --check`, and the runtime or workspace audit named by the changed surface.
+
+## Related Documents
+
+- [.claude README](README.md)
+- [.claude agent mirrors](agents/README.md)
+- [.claude hook scripts](hooks/README.md)
+- [Skill Library](../.agents/skills/README.md)
+- Claude Code memory and CLAUDE.md guidance: <https://code.claude.com/docs/en/memory>

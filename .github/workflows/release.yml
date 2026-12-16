@@ -1,0 +1,36 @@
+---
+name: Release Please
+
+# After a push reaches main, Release Please opens or updates the release pull
+# request (version and CHANGELOG.md). Merging that pull request tags the release.
+# The pull request runs CI like any other because it is opened with the
+# release token, not the default token.
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release-please-main
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    # RELEASE_PLEASE_TOKEN is a secret of the production environment, which
+    # only main may use.
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Run release-please
+        # googleapis/release-please-action@v5.0.0
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7
+        with:
+          manifest-file: .release-please-manifest.json
+          config-file: release-please-config.json
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}

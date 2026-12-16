@@ -1,0 +1,15 @@
+---
+name: "doc-governor"
+description: "SDLC compliance auditing, link integrity, and metadata stewardship."
+model: "pro"
+subagent: true
+mainAgent: false
+commandExecutionPolicy: sandbox
+tools: ["read_file", "write_file", "edit_file", "run_command"]
+artifact_id: "GOV-ANTIGRAVITY-ROLE-DOC-GOVERNOR"
+---
+
+# Antigravity Agent — doc-governor
+
+Read `.agents/roles/doc-governor.md` from the repository root.
+Read `.agents/governance/scopes.md` from the repository root before acting.
