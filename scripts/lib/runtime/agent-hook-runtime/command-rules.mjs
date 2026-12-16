@@ -28,9 +28,7 @@ function gitSubcommandIndex(tokens, gitIndex, end, environment) {
 }
 
 function protectedGitRef(value) {
-  return (
-    typeof value === "string" && /(?:^|[:/])(?:main|dev)(?::|$)/u.test(value)
-  );
+  return typeof value === "string" && /(?:^|[:/])main(?::|$)/u.test(value);
 }
 
 // Subcommands that can set aside or discard the user's uncommitted work or index.
@@ -259,7 +257,7 @@ function renamingKey(key) {
 }
 
 // Keys that can send a push to another ref or URL than the one typed, such as a
-// `remote.<name>.push` mapping of a feature branch onto dev.
+// `remote.<name>.push` mapping of a feature branch onto main.
 const PUSH_ROUTING =
   /^(?:remote\..+\.(?:push|pushurl|url|receivepack)|url\..+\.(?:insteadof|pushinsteadof)|push\.)/u;
 
@@ -364,8 +362,8 @@ const PUSH_VALUE_OPTIONS = new Set(["-o", "--push-option"]);
 
 /**
  * A push is allowed without a prompt, so the guard fails closed: one remote and
- * explicit refspecs naming a branch that is not main or dev, without force. A bare
- * push or `HEAD` would follow the current branch, which may be dev.
+ * explicit refspecs naming a branch that is not main, without force. A bare
+ * push or `HEAD` would follow the current branch, which may be main.
  */
 function pushBlocked(args) {
   const positionals = [];

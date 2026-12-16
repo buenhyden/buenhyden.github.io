@@ -1,10 +1,10 @@
 ---
 title: "Agent Operation Policy"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-16"
 artifact_id: "GOV-POL-AGENT-OPERATION"
 ---
 
@@ -103,7 +103,7 @@ Subagents inherit the controller's scope but not its authority to stage,
 commit, push, merge, release, deploy or expand file ownership unless explicitly
 delegated. The operator's standing decision for commit, feature-branch push,
 pull requests, tags, releases and workflows, and the refused direct pushes to
-`main` and `dev` and forced merges, are owned by
+`main` and forced merges, are owned by
 [Git Policy](../../docs/00.workspace/03.process/0004-git.md#remote-boundary).
 
 When delegating to a registered Role, do not pass a per-call model or effort
