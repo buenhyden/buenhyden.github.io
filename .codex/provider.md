@@ -1,10 +1,10 @@
 ---
 title: "Codex Provider Notes"
-version: "2.20.0"
+version: "2.20.1"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-15"
+updated: "2026-12-16"
 artifact_id: "GOV-PROVIDER-CODEX"
 ---
 
@@ -166,7 +166,7 @@ and on that path the shared runtime refuses forced recursive removal and the
 credential, printed-secret, fetched-script and global Git configuration shapes
 named in [approval](../docs/00.workspace/04.quality/0003-approval.md), and retains
 existing fail-closed checks for opaque or unresolved shell execution, including
-`-File` and `-EncodedCommand`. Since 2026-11-14 the Git rules (a push to dev or
+`-File` and `-EncodedCommand`. Since 2026-11-14 the Git rules (a push to
 main, a forced push, work-discarding commands, alias writes, and a forced
 `gh pr merge --admin`) are judged on that
 path too, because a command that needs no approval raises no prompt; the
