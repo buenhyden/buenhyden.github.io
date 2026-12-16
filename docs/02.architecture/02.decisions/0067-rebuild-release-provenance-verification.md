@@ -2,7 +2,7 @@
 title: "Rebuild Release Provenance Verification"
 version: "0.4.0"
 type: "sdlc/product-architecture-decision"
-status: "proposed"
+status: "accepted"
 owner: "architect"
 updated: "2026-12-16"
 artifact_id: "PROD-ADR-0067"

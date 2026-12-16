@@ -2,7 +2,7 @@
 title: "Editorial Notebook Product Architecture"
 version: "1.8.0"
 type: "sdlc/product-architecture-description"
-status: "draft"
+status: "active"
 owner: "architect"
 updated: "2026-12-16"
 artifact_id: "PROD-AD-0006"

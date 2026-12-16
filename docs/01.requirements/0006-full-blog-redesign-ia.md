@@ -2,7 +2,7 @@
 title: "Editorial Notebook Product Requirements"
 version: "1.11.0"
 type: "sdlc/requirement"
-status: "draft"
+status: "approved"
 owner: "requirements-author"
 updated: "2026-12-16"
 artifact_id: "REQ-0006"

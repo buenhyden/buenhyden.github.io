@@ -2,7 +2,7 @@
 title: "blog-api 운영 Runbook"
 version: "1.1.0"
 type: "operation/runbook"
-status: "draft"
+status: "active"
 owner: "devops-engineer"
 updated: "2026-12-16"
 artifact_id: "RUN-0023"
