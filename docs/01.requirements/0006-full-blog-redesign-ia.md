@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Requirements"
-version: "1.11.0"
+version: "1.11.1"
 type: "sdlc/requirement"
 status: "approved"
 owner: "requirements-author"
@@ -120,9 +120,9 @@ Requirement responsibilities:
 
 - [Product contract](../../PRODUCT.md)
 - [Design contract](../../DESIGN.md)
-- Editorial Notebook product structure ([PROD-AD-0006](../02.architecture/01.descriptions/0006-editorial-notebook-product.md)): the product and design contracts above, the content publish runbook RUN-0002 and the [deploy runbook](../05.operations/03.runbooks/0003-deploy.md)
+- Editorial Notebook product structure (PROD-AD-0006): the product and design contracts above, the content publish runbook RUN-0002 and the [deploy runbook](../05.operations/03.runbooks/0003-deploy.md)
 - Completed site renewal Spec SPEC-0105, recorded in REQ-0008
-- Current identity and rendering ([PROD-ADR-0081](../02.architecture/02.decisions/0081-current-site-identity-and-rendering.md)) and the Coding Test surface retirement ([PROD-ADR-0006](../02.architecture/02.decisions/0006-coding-test-surface-retirement.md)), also stated in the [product contract](../../PRODUCT.md) and the [design contract](../../DESIGN.md)
+- Current identity and rendering (PROD-ADR-0081) and the Coding Test surface retirement (PROD-ADR-0006), also stated in the [product contract](../../PRODUCT.md) and the [design contract](../../DESIGN.md)
 - Repository router (`README.md`)
 
 ### Verification Links
