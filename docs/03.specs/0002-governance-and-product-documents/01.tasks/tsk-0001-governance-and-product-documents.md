@@ -1,6 +1,6 @@
 ---
 title: "Document Gate and Product Documents"
-version: "0.5.0"
+version: "0.6.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "architect"
@@ -54,6 +54,8 @@ Input: SPEC-0002 0.1.0 and its Plan 0.1.0, measured on `main` `5d70b905f2`. Auth
 
 On the operator's decisions of 2026-12-16 ("approve options (1) to (3), keeping api/README.md, and the AC-0002 wording change"): PROD-AD-0006 and PROD-ADR-0006, 0067 and 0081 carry an `adoption` line naming their source identity and version and this move; RUN-0003 now describes this repository's own deploy (`pages-build-deploy.yml`) instead of the former cross-repository dispatch; PROD-AD-0006 describes the current topology and records the engagement API as deployed on 2026-12-15; REQ-0006 links the moved documents and names the tests that cover its modules here. The nine documents enter in their entry state in one commit and take their current status in the next, so the lifecycle gate records each step. SPEC-0002-AC-0002 now reads "with their numbers": architecture documents take the `PROD-` prefix this repository's Registry requires.
 
+2026-12-16, WU-0003 in the source repository: its pull request #1587 (`6a802138f6`) recorded the nine moved documents in its history owners, removed them and its copies of `PRODUCT.md` and `DESIGN.md`, and repointed its references; its CI passed in full.
+
 ##### Blockers and Decisions
 
 - 2026-12-16: the operator approved SPEC-0002 and SPEC-0002-PLAN-0001 ("approve both Specs and Plans").
@@ -62,9 +64,12 @@ On the operator's decisions of 2026-12-16 ("approve options (1) to (3), keeping 
 
 ##### Results
 
-| Evidence ID                | Criteria          | Work Unit                   | Method      | Input                    | Tool and Config | Command | Exit | Result  | Location                            | Required | Resolves |
-| -------------------------- | ----------------- | --------------------------- | ----------- | ------------------------ | --------------- | ------- | ---- | ------- | ----------------------------------- | -------- | -------- |
-| SPEC-0002-TSK-0001-EV-0001 | SPEC-0002-AC-0001 | SPEC-0002-PLAN-0001-WU-0001 | observation | No work unit has started | none            | none    | none | NOT_RUN | [Blockers](#blockers-and-decisions) | true     | none     |
+| Evidence ID                | Criteria          | Work Unit                   | Method      | Input                                                         | Tool and Config                           | Command                                                                                    | Exit | Result  | Location                            | Required | Resolves                   |
+| -------------------------- | ----------------- | --------------------------- | ----------- | ------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------ | ---- | ------- | ----------------------------------- | -------- | -------------------------- |
+| SPEC-0002-TSK-0001-EV-0001 | SPEC-0002-AC-0001 | SPEC-0002-PLAN-0001-WU-0001 | observation | No work unit has started                                      | none                                      | none                                                                                       | none | NOT_RUN | [Blockers](#blockers-and-decisions) | true     | none                       |
+| SPEC-0002-TSK-0001-EV-0002 | SPEC-0002-AC-0001 | SPEC-0002-PLAN-0001-WU-0001 | automated   | `4ce1e9920f` (#27); `76e48886f2` (#28)                        | GitHub Actions `ci.yml` job Document gate | Document gate on #27 and #28                                                               | 0    | PASS    | [Work Performed](#work-performed)   | true     | SPEC-0002-TSK-0001-EV-0001 |
+| SPEC-0002-TSK-0001-EV-0003 | SPEC-0002-AC-0002 | SPEC-0002-PLAN-0001-WU-0002 | automated   | `76e48886f2` (#28)                                            | Node 24, GitHub Actions                   | Document gate: profiles, index parity, package coherence, boundary, lifecycle range, links | 0    | PASS    | [Work Performed](#work-performed)   | true     | none                       |
+| SPEC-0002-TSK-0001-EV-0004 | SPEC-0002-AC-0003 | SPEC-0002-PLAN-0001-WU-0003 | automated   | `76e48886f2` here; the source repository's pull request #1587 | Source repository CI                      | Its document gate and governance tests                                                     | 0    | PASS    | [Work Performed](#work-performed)   | true     | none                       |
 
 ##### Resolution Links
 
@@ -74,11 +79,11 @@ EV-0001 records that no work unit has run.
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | -------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0002-AC-0001 | undecided | pending    | none     | none     | none        | SPEC-0002-TSK-0001 | none          |
-| SPEC-0002-AC-0002 | undecided | pending    | none     | none     | none        | SPEC-0002-TSK-0001 | none          |
-| SPEC-0002-AC-0003 | undecided | pending    | none     | none     | none        | SPEC-0002-TSK-0001 | none          |
+| Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------------ | ------------- |
+| SPEC-0002-AC-0001 | undecided | pending    | SPEC-0002-TSK-0001-EV-0002 | none     | none        | SPEC-0002-TSK-0001 | none          |
+| SPEC-0002-AC-0002 | undecided | pending    | SPEC-0002-TSK-0001-EV-0003 | none     | none        | SPEC-0002-TSK-0001 | none          |
+| SPEC-0002-AC-0003 | undecided | pending    | SPEC-0002-TSK-0001-EV-0004 | none     | none        | SPEC-0002-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
