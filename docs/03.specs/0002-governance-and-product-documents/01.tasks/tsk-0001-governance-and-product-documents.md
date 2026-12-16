@@ -1,6 +1,6 @@
 ---
 title: "Document Gate and Product Documents"
-version: "0.3.0"
+version: "0.5.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "architect"
@@ -49,6 +49,10 @@ Input: SPEC-0002 0.1.0 and its Plan 0.1.0, measured on `main` `5d70b905f2`. Auth
 ##### Work Performed
 
 2026-12-16, WU-0001 on branch `ci/spec-0002-wu1-document-gate`: `ci.yml` gains the job `Document gate`, selected with the code checks and required by `ci`. It runs document profiles, index parity for Stages 01, 02 (descriptions and decisions), 03 and 05, package coherence, agent imports, the repository boundary, lifecycle transitions over the pull request's range, and cross-links. Cross-links exits 3 here because its historical public-link part needs private classification pins this repository does not hold; the job accepts 3 and fails on any broken link (exit 1). Locally on `main` `0c244ba2c1`: every validator passes; agent imports reports only Windows Skill links not materialised in this checkout.
+
+2026-12-16, WU-0002 on branch `docs/spec-0002-wu2-product-docs`: the nine product documents arrive from the private source repository at their paths: REQ-0006, the architecture description 0006, the decisions 0006, 0067, 0081, 0102 and 0103, and RUN-0003 and RUN-0023. This repository's Registry has only product architecture profiles, so AD-0006 becomes PROD-AD-0006 and ADR-0006, ADR-0067 and ADR-0081 become PROD-ADR-0006, PROD-ADR-0067 and PROD-ADR-0081, with the same numbers and the product types. Their text moves into the product sections (문서 개요, 내용 계약 with 설계 대상과 제품 경계, 컴포넌트 및 데이터 흐름, 배포·운영 토폴로지 and 지속 운영 문서 승격 계획 for the description, and 개발 맥락과 제약, 검토한 기술 대안, 선택과 근거 and 운영 영향 및 이관 대상 for the decisions, then 적용과 확인 and 관계와 출처) without new decisions; the description's promotion plan cites the owners REQ-0006 already names. Sentences that named the private writing workspace's roots or tools now name it neutrally, its web app, configuration and API paths become this repository's paths, and `scope.subject` becomes `site`. Links to documents that stay in the private source repository (AD-0001, AD-0007, ADR-0002, ADR-0093, WS-AD-0008, REQ-0008, RUN-0002, POL-0003) become plain IDs; the stage indexes list the nine documents, and `api/README.md` now links RUN-0023. Each moved document's version rises by a minor step.
+
+On the operator's decisions of 2026-12-16 ("approve options (1) to (3), keeping api/README.md, and the AC-0002 wording change"): PROD-AD-0006 and PROD-ADR-0006, 0067 and 0081 carry an `adoption` line naming their source identity and version and this move; RUN-0003 now describes this repository's own deploy (`pages-build-deploy.yml`) instead of the former cross-repository dispatch; PROD-AD-0006 describes the current topology and records the engagement API as deployed on 2026-12-15; REQ-0006 links the moved documents and names the tests that cover its modules here. The nine documents enter in their entry state in one commit and take their current status in the next, so the lifecycle gate records each step. SPEC-0002-AC-0002 now reads "with their numbers": architecture documents take the `PROD-` prefix this repository's Registry requires.
 
 ##### Blockers and Decisions
 

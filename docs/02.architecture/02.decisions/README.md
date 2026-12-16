@@ -1,10 +1,10 @@
 ---
 title: "아키텍처 결정 색인"
-version: "2.0.0"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-16"
 layer: "architecture"
 ---
 
@@ -26,11 +26,17 @@ layer: "architecture"
 
 ### Paths
 
-현재 이 폴더에는 결정 문서가 없습니다. 첫 결정은 `PROD-ADR-0001`로 시작합니다.
+현재 이 폴더에는 결정 문서가 다섯 개 있습니다. 번호는 원본 저장소에서 옮겨 올 때의 것을 그대로 씁니다.
 
 Active Documents:
 
-해당 문서가 없습니다.
+| Path                                                                                               | Purpose                                                                      |
+| :------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
+| [0006-coding-test-surface-retirement.md](0006-coding-test-surface-retirement.md)                   | PROD-ADR-0006 — 코딩 테스트 영역 종료 — accepted                             |
+| [0067-rebuild-release-provenance-verification.md](0067-rebuild-release-provenance-verification.md) | PROD-ADR-0067 — 재빌드 릴리스 출처 검증 — accepted                           |
+| [0081-current-site-identity-and-rendering.md](0081-current-site-identity-and-rendering.md)         | PROD-ADR-0081 — 현재 SITE 식별자와 렌더링 — accepted                         |
+| [0102-optional-engagement-api-on-cloudflare.md](0102-optional-engagement-api-on-cloudflare.md)     | PROD-ADR-0102 — Cloudflare Workers·D1 기반 선택형 반응 API — accepted        |
+| [0103-business-site-on-cloudflare-pages.md](0103-business-site-on-cloudflare-pages.md)             | PROD-ADR-0103 — 사업 사이트를 Cloudflare Pages에 별도 사이트로 둠 — accepted |
 
 Review Documents:
 

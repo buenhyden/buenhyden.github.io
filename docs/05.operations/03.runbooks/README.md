@@ -1,10 +1,10 @@
 ---
 title: "운영 실행 절차 색인"
-version: "2.0.0"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-16"
 layer: "operations"
 ---
 
@@ -26,11 +26,14 @@ Pages 배포 확인, `blog-api` Worker 운영, 복구처럼 반복하는 명령 
 
 ### Paths
 
-이 폴더에는 이 README와 `####-<slug>.md` 형식의 Runbook 문서만 둡니다. 현재 문서가 없으며 첫 문서는 `RUN-0001`입니다.
+이 폴더에는 이 README와 `####-<slug>.md` 형식의 Runbook 문서만 둡니다. 번호는 원본 저장소에서 옮겨 올 때의 것을 그대로 씁니다.
 
 Active Documents:
 
-해당 문서가 없습니다.
+| Path                                                       | Purpose                                                              |
+| :--------------------------------------------------------- | :------------------------------------------------------------------- |
+| [0003-deploy.md](0003-deploy.md)                           | `RUN-0003` — active — 승인된 Pages 인계와 배포 검증                  |
+| [0023-blog-api-operations.md](0023-blog-api-operations.md) | `RUN-0023` — active — blog-api Worker 배포·비밀값·문의 처리·되돌리기 |
 
 ### Owners
 
