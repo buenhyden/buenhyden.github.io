@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.4](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.5.3...buenhyden.github.io-v0.5.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* **ci:** Let the Pages build run on a parentless root commit ([5d70b90](https://github.com/buenhyden/buenhyden.github.io/commit/5d70b905f24f04b544720e304abf984846c899a6))
+* **ci:** Let the Pages build run on a parentless root commit ([776eebb](https://github.com/buenhyden/buenhyden.github.io/commit/776eebb83063e5b1a2bb13d67421ab85386ab383))
+
 ## [0.5.3](https://github.com/buenhyden/blog-data/compare/blog-data-web-v0.5.2...blog-data-web-v0.5.3) (2026-12-10)
 
 
