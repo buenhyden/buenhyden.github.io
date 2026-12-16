@@ -1,11 +1,12 @@
 ---
 title: "Document Gate and Product Documents Plan"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/plan"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-16"
 artifact_id: "SPEC-0002-PLAN-0001"
+adoption: "운영자 2026-12-16: 'approve both Specs and Plans' (1.0.0)"
 parent_ids: ["SPEC-0002"]
 layer: "specs"
 scope:

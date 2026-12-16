@@ -1,8 +1,8 @@
 ---
 title: "Document Gate and Product Documents"
-version: "0.1.0"
+version: "0.2.0"
 type: "sdlc/task"
-status: "draft"
+status: "ready"
 owner: "architect"
 updated: "2026-12-16"
 artifact_id: "SPEC-0002-TSK-0001"
@@ -30,7 +30,7 @@ It owns every work unit of SPEC-0002-PLAN-0001 and the decisions on SPEC-0002-AC
 
 ### 입력과 전제
 
-Not started. The Spec and the Plan wait for the operator's approval.
+Not started. The operator approved the Spec and the Plan on 2026-12-16 ("approve both Specs and Plans").
 
 ### 본문과 규칙
 
@@ -42,7 +42,7 @@ It carries out [SPEC-0002-PLAN-0001](../plan.md), work units WU-0001 to WU-0003,
 
 ##### Inputs and Authority
 
-Input: SPEC-0002 0.1.0 and its Plan 0.1.0, measured on `main` `5d70b905f2`. Authority: none yet; the operator's approval of the Spec and Plan is required before any work unit starts. Relied on: the operator's decisions of 2026-12-16 that this repository carries `blog-data`'s documentation governance and that the product documents move here after both P17s.
+Input: SPEC-0002 0.1.0 and its Plan 0.1.0, measured on `main` `5d70b905f2`. Authority: the operator's approval of the Spec and Plan, 2026-12-16; pushes and merges each need the operator's approval. Relied on: the operator's decisions of 2026-12-16 that this repository carries `blog-data`'s documentation governance and that the product documents move here after both P17s.
 
 #### Execution Log
 
@@ -52,7 +52,7 @@ No work performed.
 
 ##### Blockers and Decisions
 
-- Waiting for the operator's approval of SPEC-0002 and SPEC-0002-PLAN-0001.
+- 2026-12-16: the operator approved SPEC-0002 and SPEC-0002-PLAN-0001 ("approve both Specs and Plans").
 
 #### Verification Evidence
 
@@ -92,7 +92,7 @@ The durable meanings are planned in the [Plan's Promotion Map](../plan.md#promot
 
 ##### Next Owner
 
-WU-0001 starts after the operator's approval.
+WU-0001 can start.
 
 ## 적용과 확인
 
