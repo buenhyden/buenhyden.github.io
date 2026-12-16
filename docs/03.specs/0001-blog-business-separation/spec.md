@@ -1,10 +1,10 @@
 ---
 title: "Separation of the Blog and the Business Site"
-version: "0.2.0"
+version: "0.3.0"
 type: "sdlc/spec"
 status: "in-review"
 owner: "architect"
-updated: "2026-12-15"
+updated: "2026-12-16"
 artifact_id: "SPEC-0001"
 layer: "specs"
 scope:
@@ -103,10 +103,12 @@ business site; the operator's decision above is the upstream input.
 - Removing the business-only files and the business branches in shared code
   from this repository, adding the refusing check, and returning the interim
   documents to the blog only.
-- The business site's first release from this repository before the move:
-  publishing its cover and privacy page after the operator's review of the
-  privacy text, its first deployment with `business-site-deploy.yml`, and the
-  operator's decision on whether the blog links to the business site.
+- The business site's first release before the move: publishing its cover and
+  privacy page after the operator's review of the privacy text, and the
+  operator's decision on whether the blog links to the business site. Changed
+  2026-12-16 (operator): `https://buenhyden.pages.dev/` receives the business site
+  only from its own repository after the separation; this repository's
+  `business-site-deploy.yml` is not run.
 
 ##### Out of Scope
 
@@ -181,21 +183,21 @@ Invariants:
 
 ##### Criteria
 
-| Criterion         | Outcome                                                                                                                                                                                           | Required |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| SPEC-0001-AC-0001 | The private repository's name is recorded in this Spec from the operator's own answer before any file moves.                                                                                      | yes      |
-| SPEC-0001-AC-0002 | While both sites live here, a blog build run with the business-only paths removed produces the same blog export as one run with them present.                                                     | yes      |
-| SPEC-0001-AC-0003 | A check fails when a shared or blog file imports a business-only file, and passes on the current tree.                                                                                            | yes      |
-| SPEC-0001-AC-0004 | The private repository holds the business-only files in commits made there, with no commit from this repository's history and no blog post under `content/`.                                      | yes      |
-| SPEC-0001-AC-0005 | The private repository uses the shared code at one recorded full commit SHA of this repository, and its business export equals the last business export built here.                               | yes      |
-| SPEC-0001-AC-0006 | An operator-started deployment from the private repository, using its own protected Environment, serves the business cover at `https://buenhyden.pages.dev/`.                                     | yes      |
-| SPEC-0001-AC-0007 | After AC-0006 is met, `business-site-deploy.yml` is removed from this repository and the operator has deleted its `business-site` Environment with the secret and variable.                       | yes      |
-| SPEC-0001-AC-0008 | The business-only files and the business branches in shared files are removed from this repository, and the blog export is unchanged by the removal.                                              | yes      |
-| SPEC-0001-AC-0009 | A check in this repository, run in CI, fails on a tree that adds `business-content/`, `config/business/` or a `*.business.tsx` file and passes on the cleaned tree.                               | yes      |
-| SPEC-0001-AC-0010 | The documents that describe the interim state describe the blog only again, and DATA-0001 is retired.                                                                                             | yes      |
-| SPEC-0001-AC-0011 | After the operator's review of the privacy text is recorded, the business cover and privacy page in both languages are `draft: false` and appear in the business export.                          | yes      |
-| SPEC-0001-AC-0012 | An operator-started run of `business-site-deploy.yml` from this repository, using the protected `business-site` Environment, serves the cover and privacy page at `https://buenhyden.pages.dev/`. | yes      |
-| SPEC-0001-AC-0013 | The operator's decision on whether the blog header links to the business site is recorded, and `PRODUCT.md` and DATA-0001 state the same rule.                                                    | yes      |
+| Criterion         | Outcome                                                                                                                                                                                                                                                                                              | Required |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| SPEC-0001-AC-0001 | The private repository's name is recorded in this Spec from the operator's own answer before any file moves.                                                                                                                                                                                         | yes      |
+| SPEC-0001-AC-0002 | While both sites live here, a blog build run with the business-only paths removed produces the same blog export as one run with them present.                                                                                                                                                        | yes      |
+| SPEC-0001-AC-0003 | A check fails when a shared or blog file imports a business-only file, and passes on the current tree.                                                                                                                                                                                               | yes      |
+| SPEC-0001-AC-0004 | The private repository holds the business-only files in commits made there, with no commit from this repository's history and no blog post under `content/`.                                                                                                                                         | yes      |
+| SPEC-0001-AC-0005 | The private repository uses the shared code at one recorded full commit SHA of this repository, and its business export equals the last business export built here.                                                                                                                                  | yes      |
+| SPEC-0001-AC-0006 | An operator-started deployment from the private repository, using its own protected Environment, serves the business cover at `https://buenhyden.pages.dev/`.                                                                                                                                        | yes      |
+| SPEC-0001-AC-0007 | After AC-0006 is met, `business-site-deploy.yml` is removed from this repository and the operator has deleted its `business-site` Environment with the secret and variable.                                                                                                                          | yes      |
+| SPEC-0001-AC-0008 | The business-only files and the business branches in shared files are removed from this repository, and the blog export is unchanged by the removal.                                                                                                                                                 | yes      |
+| SPEC-0001-AC-0009 | A check in this repository, run in CI, fails on a tree that adds `business-content/`, `config/business/` or a `*.business.tsx` file and passes on the cleaned tree.                                                                                                                                  | yes      |
+| SPEC-0001-AC-0010 | The documents that describe the interim state describe the blog only again, and DATA-0001 is retired.                                                                                                                                                                                                | yes      |
+| SPEC-0001-AC-0011 | After the operator's review of the privacy text is recorded, the business cover and privacy page in both languages are `draft: false` and appear in the business export.                                                                                                                             | yes      |
+| SPEC-0001-AC-0012 | An operator-started run of `business-site-deploy.yml` from this repository, using the protected `business-site` Environment, serves the cover and privacy page at `https://buenhyden.pages.dev/`. Not required since 2026-12-16 (operator): the business site is deployed only after the separation. | no       |
+| SPEC-0001-AC-0013 | The operator's decision on whether the blog header links to the business site is recorded, and `PRODUCT.md` and DATA-0001 state the same rule.                                                                                                                                                       | yes      |
 
 ##### Verification Strategy
 

@@ -1,10 +1,10 @@
 ---
 title: "Separation of the Blog and the Business Site"
-version: "0.2.0"
+version: "0.3.0"
 type: "sdlc/task"
 status: "draft"
 owner: "architect"
-updated: "2026-12-15"
+updated: "2026-12-16"
 artifact_id: "SPEC-0001-TSK-0001"
 parent_ids: ["SPEC-0001-PLAN-0001"]
 layer: "specs"
@@ -69,8 +69,13 @@ No work performed.
 
 - Waiting for the operator's approval of SPEC-0001 and SPEC-0001-PLAN-0001.
 - Waiting for the operator to name the private repository (WU-0001).
-- Waiting for the operator's review of the privacy text, the `business-site`
-  Environment's secret and variable, and the cross-link decision (WU-0007).
+- Waiting for the operator's review of the privacy text and the cross-link
+  decision (WU-0007).
+- 2026-12-16, operator: `https://buenhyden.pages.dev/` is where the business
+  site is deployed after the separation; no deployment from this repository
+  before then, so SPEC-0001-AC-0012 is not required. The stale blog copy left on
+  that project by the 2026-12-14 mirror (#13, removed by #14) is taken down by the
+  operator in Cloudflare.
 
 #### Verification Evidence
 
@@ -102,21 +107,21 @@ None yet.
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0001-AC-0001 | undecided | pending    | SPEC-0001-TSK-0001-EV-0001 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0002 | undecided | pending    | SPEC-0001-TSK-0001-EV-0002 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0003 | undecided | pending    | SPEC-0001-TSK-0001-EV-0003 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0004 | undecided | pending    | SPEC-0001-TSK-0001-EV-0004 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0005 | undecided | pending    | SPEC-0001-TSK-0001-EV-0005 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0006 | undecided | pending    | SPEC-0001-TSK-0001-EV-0006 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0007 | undecided | pending    | SPEC-0001-TSK-0001-EV-0007 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0008 | undecided | pending    | SPEC-0001-TSK-0001-EV-0008 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0009 | undecided | pending    | SPEC-0001-TSK-0001-EV-0009 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0010 | undecided | pending    | SPEC-0001-TSK-0001-EV-0010 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0011 | undecided | pending    | SPEC-0001-TSK-0001-EV-0011 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0012 | undecided | pending    | SPEC-0001-TSK-0001-EV-0012 | none     | none        | SPEC-0001-TSK-0001 | none          |
-| SPEC-0001-AC-0013 | undecided | pending    | SPEC-0001-TSK-0001-EV-0013 | none     | none        | SPEC-0001-TSK-0001 | none          |
+| Criterion         | Intent       | Acceptance   | Evidence                   | Decision                                                                                                                      | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | ------------ | ------------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0001-AC-0001 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0001 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0002 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0002 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0003 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0003 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0004 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0004 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0005 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0005 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0006 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0006 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0007 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0007 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0008 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0008 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0009 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0009 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0010 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0010 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0011 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0011 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0012 | not-required | not-required | SPEC-0001-TSK-0001-EV-0012 | operator 2026-12-16: "buenhyden.pages.dev는 블로그와 사업 페이지를 분리한 후, 사업 페이지를 배포할 곳이다"; no interim deploy | operator    | SPEC-0001-TSK-0001 | none          |
+| SPEC-0001-AC-0013 | undecided    | pending      | SPEC-0001-TSK-0001-EV-0013 | none                                                                                                                          | none        | SPEC-0001-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
