@@ -1,8 +1,8 @@
 ---
 title: "Document Gate and Product Documents"
-version: "0.6.0"
+version: "1.0.0"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "architect"
 updated: "2026-12-16"
 artifact_id: "SPEC-0002-TSK-0001"
@@ -79,29 +79,29 @@ EV-0001 records that no work unit has run.
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0002-AC-0001 | undecided | pending    | SPEC-0002-TSK-0001-EV-0002 | none     | none        | SPEC-0002-TSK-0001 | none          |
-| SPEC-0002-AC-0002 | undecided | pending    | SPEC-0002-TSK-0001-EV-0003 | none     | none        | SPEC-0002-TSK-0001 | none          |
-| SPEC-0002-AC-0003 | undecided | pending    | SPEC-0002-TSK-0001-EV-0004 | none     | none        | SPEC-0002-TSK-0001 | none          |
+| Criterion         | Intent | Acceptance | Evidence                   | Decision                                                                           | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | ------ | ---------- | -------------------------- | ---------------------------------------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0002-AC-0001 | accept | accepted   | SPEC-0002-TSK-0001-EV-0002 | operator 2026-12-16: "accept SPEC-0002's AC-0001 to AC-0003 on the evidence above" | operator    | SPEC-0002-TSK-0001 | none          |
+| SPEC-0002-AC-0002 | accept | accepted   | SPEC-0002-TSK-0001-EV-0003 | operator 2026-12-16: "accept SPEC-0002's AC-0001 to AC-0003 on the evidence above" | operator    | SPEC-0002-TSK-0001 | none          |
+| SPEC-0002-AC-0003 | accept | accepted   | SPEC-0002-TSK-0001-EV-0004 | operator 2026-12-16: "accept SPEC-0002's AC-0001 to AC-0003 on the evidence above" | operator    | SPEC-0002-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-No criterion is accepted. The operator owns the approval and every acceptance.
+The operator accepted SPEC-0002-AC-0001 to SPEC-0002-AC-0003 on 2026-12-16; the rows take effect when the pull request carrying them is merged. Nothing remains open.
 
 #### Handoff
 
 ##### Promotion Receipt
 
-| Meaning        | Owner | Disposition | Target | Consumer Update | Verification | Accepted By | Residual |
-| -------------- | ----- | ----------- | ------ | --------------- | ------------ | ----------- | -------- |
-| execution-only | none  | none        | none   | none            | none         | none        | none     |
+| Meaning                                  | Owner                                                              | Disposition | Target                                         | Consumer Update                                                                                  | Verification                 | Accepted By | Residual |
+| ---------------------------------------- | ------------------------------------------------------------------ | ----------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------- | ----------- | -------- |
+| Which checks a document change must pass | [Quality policy](../../../00.workspace/04.quality/0002-quality.md) | promoted    | `ci.yml` job Document gate (#27, `4ce1e9920f`) | none: the policy already lists the governance document checks and says pull request CI runs them | SPEC-0002-PLAN-0001-CHK-0001 | operator    | none     |
 
-The durable meanings are planned in the [Plan's Promotion Map](../plan.md#promotion-map); this receipt closes them when the work is done.
+The receipt closes the [Plan's Promotion Map](../plan.md#promotion-map).
 
 ##### Next Owner
 
-WU-0001 can start.
+None; the package awaits retirement.
 
 ## 적용과 확인
 

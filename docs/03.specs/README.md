@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.2.0"
+version: "2.2.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -30,10 +30,15 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 Active Packages:
 
-| Path                                                                               | Purpose                                        |
-| :--------------------------------------------------------------------------------- | :--------------------------------------------- |
-| [0001-blog-business-separation/](./0001-blog-business-separation/)                 | SPEC-0001 — 블로그와 사업 사이트의 저장소 분리 |
-| [0002-governance-and-product-documents/](./0002-governance-and-product-documents/) | SPEC-0002 — 문서 게이트와 제품 문서 이관       |
+| Path                                                               | Purpose                                        |
+| :----------------------------------------------------------------- | :--------------------------------------------- |
+| [0001-blog-business-separation/](./0001-blog-business-separation/) | SPEC-0001 — 블로그와 사업 사이트의 저장소 분리 |
+
+Completed Packages Awaiting Retirement:
+
+| Path                                                                               | Purpose                                  |
+| :--------------------------------------------------------------------------------- | :--------------------------------------- |
+| [0002-governance-and-product-documents/](./0002-governance-and-product-documents/) | SPEC-0002 — 문서 게이트와 제품 문서 이관 |
 
 종료된 패키지는 없습니다.
 
