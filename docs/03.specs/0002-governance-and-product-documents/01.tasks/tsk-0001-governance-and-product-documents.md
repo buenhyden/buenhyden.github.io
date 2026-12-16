@@ -1,8 +1,8 @@
 ---
 title: "Document Gate and Product Documents"
-version: "0.2.0"
+version: "0.3.0"
 type: "sdlc/task"
-status: "ready"
+status: "in-progress"
 owner: "architect"
 updated: "2026-12-16"
 artifact_id: "SPEC-0002-TSK-0001"
@@ -48,7 +48,7 @@ Input: SPEC-0002 0.1.0 and its Plan 0.1.0, measured on `main` `5d70b905f2`. Auth
 
 ##### Work Performed
 
-No work performed.
+2026-12-16, WU-0001 on branch `ci/spec-0002-wu1-document-gate`: `ci.yml` gains the job `Document gate`, selected with the code checks and required by `ci`. It runs document profiles, index parity for Stages 01, 02 (descriptions and decisions), 03 and 05, package coherence, agent imports, the repository boundary, lifecycle transitions over the pull request's range, and cross-links. Cross-links exits 3 here because its historical public-link part needs private classification pins this repository does not hold; the job accepts 3 and fails on any broken link (exit 1). Locally on `main` `0c244ba2c1`: every validator passes; agent imports reports only Windows Skill links not materialised in this checkout.
 
 ##### Blockers and Decisions
 
