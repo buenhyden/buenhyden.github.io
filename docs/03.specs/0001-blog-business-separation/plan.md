@@ -1,10 +1,10 @@
 ---
 title: "Separation of the Blog and the Business Site Plan"
-version: "0.2.0"
+version: "0.3.0"
 type: "sdlc/plan"
 status: "in-review"
 owner: "architect"
-updated: "2026-12-15"
+updated: "2026-12-16"
 artifact_id: "SPEC-0001-PLAN-0001"
 parent_ids: ["SPEC-0001"]
 layer: "specs"
@@ -34,9 +34,9 @@ targets of SPEC-0001. Execution state and results belong to the Task.
 
 The input is SPEC-0001 at this revision. No work unit starts before the operator
 approves the Spec and this Plan. WU-0003 also needs the operator's answer to
-WU-0001. WU-0007 also needs the operator's review of the privacy text and the
-`business-site` Environment's secret `CLOUDFLARE_PAGES_TOKEN` and variable
-`CLOUDFLARE_ACCOUNT_ID`, which the operator sets.
+WU-0001. WU-0007 also needs the operator's review of the privacy text. WU-0005
+needs the private repository's own deploy secret and variable, which the
+operator sets there.
 
 ### 본문과 규칙
 
@@ -55,8 +55,9 @@ with a check that refuses business files.
   `business-site` Environment are protected actions under the
   [Approval policy](../../00.workspace/04.quality/0003-approval.md). The
   operator performs them; agents never read or write secret values.
-- Until WU-0005 has an observed deployment from the private repository, this
-  repository's business workflow stays the only way to deploy the business site.
+- The business site is not deployed before WU-0005: `https://buenhyden.pages.dev/`
+  receives it first from the private repository (operator, 2026-12-16). This
+  repository's `business-site-deploy.yml` is not run.
 - The business pages stay `draft: true` until WU-0007, which publishes the
   cover and the privacy page only after the operator's review of the privacy
   text is recorded; no other step makes a business page public.
@@ -81,9 +82,8 @@ with a check that refuses business files.
 - `package.json`, `next.config.ts`, `scripts/build/run-content-profile.mjs` and
   `src/lib/config/site-config-loader.ts` are written by WU-0002 and WU-0006; the
   `architect` integrates them.
-- The Cloudflare Pages project `buenhyden` is deployed by this repository until
-  WU-0005 switches it to the private repository; only one workflow deploys at a
-  time.
+- The Cloudflare Pages project `buenhyden` is first deployed by WU-0005 from the
+  private repository; this repository does not deploy it.
 - The interim documents are written by WU-0006 only, except that WU-0007 aligns
   `PRODUCT.md` and DATA-0001 with the operator's cross-link decision.
 - `business-content/**` is written by WU-0007 before WU-0003 copies it; a later
@@ -93,15 +93,15 @@ with a check that refuses business files.
 
 ##### Work Units
 
-| Work Unit                   | Outcome                                                                                                                       | Depends On                                               | Owner                                                     | Write Scope                                                                                                   | Acceptance                                              | Checks                                                                                                                 |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| SPEC-0001-PLAN-0001-WU-0001 | The operator names the private repository; the name is recorded in the Spec                                                   | none                                                     | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | `docs/03.specs/0001-blog-business-separation/**`                                                              | SPEC-0001-AC-0001                                       | SPEC-0001-PLAN-0001-CHK-0007                                                                                           |
-| SPEC-0001-PLAN-0001-WU-0002 | Shared and business-only files are listed; the import check exists; the blog builds without business-only paths               | none                                                     | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | `scripts/validation/**`, `tests/**`, `src/**`, `scripts/build/**`, `next.config.ts`                           | SPEC-0001-AC-0002, SPEC-0001-AC-0003                    | SPEC-0001-PLAN-0001-CHK-0001, SPEC-0001-PLAN-0001-CHK-0002                                                             |
-| SPEC-0001-PLAN-0001-WU-0003 | The private repository exists and holds the business-only files in fresh commits                                              | SPEC-0001-PLAN-0001-WU-0001, SPEC-0001-PLAN-0001-WU-0002 | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | The private repository only                                                                                   | SPEC-0001-AC-0004                                       | SPEC-0001-PLAN-0001-CHK-0004                                                                                           |
-| SPEC-0001-PLAN-0001-WU-0004 | The private repository uses the shared code at a pinned commit and builds the same business export                            | SPEC-0001-PLAN-0001-WU-0003                              | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | The private repository only                                                                                   | SPEC-0001-AC-0005                                       | SPEC-0001-PLAN-0001-CHK-0003                                                                                           |
-| SPEC-0001-PLAN-0001-WU-0005 | The business site deploys from the private repository; this repository's business workflow and Environment are retired        | SPEC-0001-PLAN-0001-WU-0004, SPEC-0001-PLAN-0001-WU-0007 | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | The private repository's workflows; `.github/workflows/business-site-deploy.yml`                              | SPEC-0001-AC-0006, SPEC-0001-AC-0007                    | SPEC-0001-PLAN-0001-CHK-0005, SPEC-0001-PLAN-0001-CHK-0008                                                             |
-| SPEC-0001-PLAN-0001-WU-0006 | Business files and branches are removed here, the refusing check runs in CI and the interim documents describe the blog only  | SPEC-0001-PLAN-0001-WU-0005                              | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | Business paths, shared files with business branches, `scripts/validation/**`, `.github/**`, interim documents | SPEC-0001-AC-0008, SPEC-0001-AC-0009, SPEC-0001-AC-0010 | SPEC-0001-PLAN-0001-CHK-0001, SPEC-0001-PLAN-0001-CHK-0006, SPEC-0001-PLAN-0001-CHK-0007, SPEC-0001-PLAN-0001-CHK-0008 |
-| SPEC-0001-PLAN-0001-WU-0007 | The business site's first release from this repository: cover and privacy page published, deployed and the cross-link decided | none                                                     | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | `business-content/**`, `PRODUCT.md`, DATA-0001, `docs/03.specs/0001-blog-business-separation/**`              | SPEC-0001-AC-0011, SPEC-0001-AC-0012, SPEC-0001-AC-0013 | SPEC-0001-PLAN-0001-CHK-0007, SPEC-0001-PLAN-0001-CHK-0009, SPEC-0001-PLAN-0001-CHK-0010                               |
+| Work Unit                   | Outcome                                                                                                                      | Depends On                                               | Owner                                                     | Write Scope                                                                                                   | Acceptance                                              | Checks                                                                                                                 |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| SPEC-0001-PLAN-0001-WU-0001 | The operator names the private repository; the name is recorded in the Spec                                                  | none                                                     | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | `docs/03.specs/0001-blog-business-separation/**`                                                              | SPEC-0001-AC-0001                                       | SPEC-0001-PLAN-0001-CHK-0007                                                                                           |
+| SPEC-0001-PLAN-0001-WU-0002 | Shared and business-only files are listed; the import check exists; the blog builds without business-only paths              | none                                                     | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | `scripts/validation/**`, `tests/**`, `src/**`, `scripts/build/**`, `next.config.ts`                           | SPEC-0001-AC-0002, SPEC-0001-AC-0003                    | SPEC-0001-PLAN-0001-CHK-0001, SPEC-0001-PLAN-0001-CHK-0002                                                             |
+| SPEC-0001-PLAN-0001-WU-0003 | The private repository exists and holds the business-only files in fresh commits                                             | SPEC-0001-PLAN-0001-WU-0001, SPEC-0001-PLAN-0001-WU-0002 | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | The private repository only                                                                                   | SPEC-0001-AC-0004                                       | SPEC-0001-PLAN-0001-CHK-0004                                                                                           |
+| SPEC-0001-PLAN-0001-WU-0004 | The private repository uses the shared code at a pinned commit and builds the same business export                           | SPEC-0001-PLAN-0001-WU-0003                              | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | The private repository only                                                                                   | SPEC-0001-AC-0005                                       | SPEC-0001-PLAN-0001-CHK-0003                                                                                           |
+| SPEC-0001-PLAN-0001-WU-0005 | The business site deploys from the private repository; this repository's business workflow and Environment are retired       | SPEC-0001-PLAN-0001-WU-0004, SPEC-0001-PLAN-0001-WU-0007 | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | The private repository's workflows; `.github/workflows/business-site-deploy.yml`                              | SPEC-0001-AC-0006, SPEC-0001-AC-0007                    | SPEC-0001-PLAN-0001-CHK-0005, SPEC-0001-PLAN-0001-CHK-0008                                                             |
+| SPEC-0001-PLAN-0001-WU-0006 | Business files and branches are removed here, the refusing check runs in CI and the interim documents describe the blog only | SPEC-0001-PLAN-0001-WU-0005                              | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | Business paths, shared files with business branches, `scripts/validation/**`, `.github/**`, interim documents | SPEC-0001-AC-0008, SPEC-0001-AC-0009, SPEC-0001-AC-0010 | SPEC-0001-PLAN-0001-CHK-0001, SPEC-0001-PLAN-0001-CHK-0006, SPEC-0001-PLAN-0001-CHK-0007, SPEC-0001-PLAN-0001-CHK-0008 |
+| SPEC-0001-PLAN-0001-WU-0007 | The business site's cover and privacy page are published and the cross-link decided; no deployment from this repository      | none                                                     | [TSK-0001](01.tasks/tsk-0001-blog-business-separation.md) | `business-content/**`, `PRODUCT.md`, DATA-0001, `docs/03.specs/0001-blog-business-separation/**`              | SPEC-0001-AC-0011, SPEC-0001-AC-0012, SPEC-0001-AC-0013 | SPEC-0001-PLAN-0001-CHK-0007, SPEC-0001-PLAN-0001-CHK-0009, SPEC-0001-PLAN-0001-CHK-0010                               |
 
 ##### Dependency Edges
 
