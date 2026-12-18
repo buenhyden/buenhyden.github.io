@@ -1,6 +1,6 @@
 ---
 title: "사이트 자동화"
-version: "3.0.0"
+version: "3.0.1"
 type: "common/service-readme"
 status: "active"
 owner: "backend-implementer"
@@ -24,7 +24,7 @@ updated: "2026-12-18"
 
 | 직계 항목                    | 찾을 내용                                                                                             |
 | :--------------------------- | :---------------------------------------------------------------------------------------------------- |
-| [audit/](./audit/)           | `out/` 정적 내보내기 감사(`verify-static-export.mjs`)                                                 |
+| [audit/](./audit/)           | `out/` 정적 내보내기 감사 스크립트                                                                    |
 | [content/](./content/)       | 빌드 전 정적 RSS·Sitemap·Robots·KO/EN 검색 색인 생성기                                                |
 | [media/](./media/)           | `public/images/` 기반 `src/generated/image-manifest.json` 생성기                                      |
 | [validate/](./validate/)     | 설정 계약·초안 차단·저장소 구조·내보내기 비교·공개 문구 검증                                          |

@@ -1,6 +1,6 @@
 ---
 title: "사이트 테스트"
-version: "3.0.0"
+version: "3.0.1"
 type: "common/service-readme"
 status: "active"
 owner: "qa-engineer"
@@ -26,7 +26,7 @@ GitHub Pages 워크플로 계약 테스트는 `.github/scripts/validate-pages-wo
 | :------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
 | [contracts/](./contracts/) | 콘텐츠 스키마·DRP 정책·태그 레지스트리·공개 경계 Vitest 계약 테스트                                                   |
 | [unit/](./unit/)           | `content-loader`, 가중치 검색·KO/EN 격리·XSS 새니타이즈, `<EditorialAdSlot />`, 정적 감사 스크립트 Vitest 단위 테스트 |
-| [e2e/](./e2e/)             | Playwright `./out` 정적 내보내기 브라우저·반응형·패럴랙스·SEO/피드 검증(`static-export.spec.ts`)                      |
+| [e2e/](./e2e/)             | Playwright `./out` 정적 내보내기 브라우저·반응형·패럴랙스·SEO/피드 검증                                               |
 | [AGENTS.md](./AGENTS.md)   | 에이전트용 테스트 작업 루트 진입                                                                                      |
 
 Related Documents:

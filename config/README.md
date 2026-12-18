@@ -1,6 +1,6 @@
 ---
 title: "사이트 설정 원본"
-version: "2.0.0"
+version: "2.0.1"
 type: "common/readme"
 status: "active"
 owner: "devops-engineer"
@@ -19,12 +19,12 @@ updated: "2026-12-18"
 
 ## Structure
 
-| 직계 항목                  | 찾을 내용                                                                                                           |
-| :------------------------- | :------------------------------------------------------------------------------------------------------------------ |
-| [site/](./site/)           | `site.config.json`, `navigation.config.json`, `author.config.json`                                                  |
-| [taxonomy/](./taxonomy/)   | 빌드 전용 `topics-and-facets.json`, `rendering-profiles.json`, `tag-registry.json`                                  |
-| [schemas/](./schemas/)     | `prebuild` 단계 AJV 검증용 JSON Schema (`*.schema.json`)                                                            |
-| [templates/](./templates/) | 게시 콘텐츠(`entry`, `topic`, `series`, `project`, `skill`, `about`, `experiences`, `privacy`) 표준 마크다운 템플릿 |
+| 직계 항목                  | 찾을 내용                                                   |
+| :------------------------- | :---------------------------------------------------------- |
+| [site/](./site/)           | 사이트 메타데이터·탐색·저자 설정 JSON                       |
+| [taxonomy/](./taxonomy/)   | 빌드 전용 주제·패싯·렌더링 프로필(DRP)·태그 레지스트리 JSON |
+| [schemas/](./schemas/)     | `prebuild` 단계 AJV 검증용 JSON Schema                      |
+| [templates/](./templates/) | 게시 콘텐츠 표준 마크다운 템플릿                            |
 
 ## Usage
 
@@ -33,7 +33,7 @@ updated: "2026-12-18"
 ## Local Constraints
 
 1. 비밀값을 저장하지 않습니다. 공개 식별자(GA4 측정 ID, 동의 기반 AdSense 퍼블리셔 ID, Giscus 저장소 ID)만 허용합니다.
-2. 이메일 주소는 `author.config.json`의 `antiHarvesting` 정책에 따라 분할 보관하며, 렌더링 HTML에 원시 `mailto:`를 노출하지 않습니다.
+2. 이메일 주소는 `site/`의 저자 설정(`antiHarvesting` 정책)에 따라 분할 보관하며, 렌더링 HTML에 원시 `mailto:`를 노출하지 않습니다.
 3. 사업 사이트 계층(`config/business/`)이나 Hugo TOML(`*.toml`)을 다시 추가하지 않습니다.
 
 ## Verification

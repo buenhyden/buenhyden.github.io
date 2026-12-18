@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io"
-version: "3.0.0"
+version: "3.0.1"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
@@ -24,7 +24,7 @@ Next.js App Router 정적 내보내기(`output: "export"` -> `./out`, `trailingS
 ### Outcome
 
 - 공개 출력은 `content/`의 게시본(`draft: false`)에서만 만들어지며, 초안·비공개 경로·비밀값·사업 자산은 이 저장소에 들어오지 않습니다.
-- 발행 글은 `blog-data`가 여는 발행 PR(`content/**`, `public/images/content/**`, `config/taxonomy/**`)로 들어오며, 운영자가 검토 후 `main`에 병합합니다.
+- 발행 글은 `blog-data`가 여는 발행 PR(`content/`, `public/`, `config/`)로 들어오며, 운영자가 검토 후 `main`에 병합합니다.
 - `main` 병합 시 Pages 배포 워크플로(`.github/`)가 자급자족 빌드(`prebuild` -> `build` -> `verify:export`) 후 GitHub Pages로 배포하고 라이브 스모크 검사를 수행합니다.
 
 ## Getting Started
@@ -65,31 +65,31 @@ npm run dev
 
 ### Current Paths
 
-| Path                                             | Purpose                                                                                                    |
-| :----------------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
-| [src/](./src/README.md)                          | Next.js App Router 페이지·컴포넌트·i18n·로더·SEO·생성 매니페스트                                           |
-| [vendor/design-system/](./vendor/design-system/) | 로컬 벤더링된 `@buenhyden/design-system` (`themes/blog.css`, `typography-maruburi.css`, UI 프리미티브)     |
-| [content/](./content/)                           | 게시된 이중언어 항목(`entries`), 주제(`topics`), 시리즈(`series`), 프로필(`pages`)                         |
-| [config/](./config/README.md)                    | 타입화된 사이트 설정(`site/`), 분류·DRP(`taxonomy/`), JSON Schema(`schemas/`), 콘텐츠 템플릿(`templates/`) |
-| [public/](./public/)                             | 경량 `.avif`/`.webp` 공개 이미지(`public/images/`) 및 `prebuild` 생성 정적 피드·검색 색인                  |
-| [scripts/](./scripts/README.md)                  | 미디어·SEO/검색 생성, 정적 내보내기 감사, 설정·문서·경계 검증, 테스트 서버, 에이전트 런타임                |
-| [tests/](./tests/README.md)                      | 계약(`contracts/`), 단위(`unit/`), Playwright `./out` E2E(`e2e/`) 테스트                                   |
-| [.github/](./.github/)                           | 자급자족 CI·Pages 배포·Release Please 워크플로와 정책 회귀 테스트                                          |
-| [docs/](./docs/README.md)                        | Stage 00~99 요구사항·아키텍처·명세(`SPEC-0003`)·운영 Runbook(`RUN-0003`)·템플릿                            |
-| [.agents/](./.agents/README.md)                  | 에이전트 공통 정책·Role·Skill 및 Antigravity 투영                                                          |
-| [.claude/](./.claude/README.md)                  | Claude 연결 설정·Hook·역할 미러                                                                            |
-| [.codex/](./.codex/README.md)                    | Codex 연결 설정·규칙·역할 투영                                                                             |
-| [PRODUCT.md](./PRODUCT.md)                       | 블로그 제품 목적·라우트·SEO/AEO·AdSense 계약                                                               |
-| [DESIGN.md](./DESIGN.md)                         | 시각·타이포그래피·3-평면 패럴랙스·접근성·CLS 디자인 계약                                                   |
-| [AGENTS.md](./AGENTS.md)                         | 에이전트 공통 진입점                                                                                       |
-| [package.json](./package.json)                   | 명령·의존성·Node 기준                                                                                      |
-| [next.config.ts](./next.config.ts)               | 정적 내보내기(`output: "export"`, `trailingSlash: true`) 설정                                              |
-| [tsconfig.json](./tsconfig.json)                 | TypeScript 경로·검사 설정                                                                                  |
-| [vitest.config.ts](./vitest.config.ts)           | 계약·단위 테스트 발견·커버리지 설정                                                                        |
-| [playwright.config.ts](./playwright.config.ts)   | `./out` 정적 내보내기 브라우저 테스트 설정                                                                 |
-| [eslint.config.mjs](./eslint.config.mjs)         | ESLint 규칙                                                                                                |
-| [commitlint.config.ts](./commitlint.config.ts)   | Conventional Commits 메시지 규칙                                                                           |
-| [CHANGELOG.md](./CHANGELOG.md)                   | 사이트 변경 기록                                                                                           |
+| Path                                           | Purpose                                                                                                    |
+| :--------------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| [src/](./src/README.md)                        | Next.js App Router 페이지·컴포넌트·i18n·로더·SEO·생성 매니페스트                                           |
+| [vendor/](./vendor/)                           | 로컬 벤더링된 `@buenhyden/design-system` (테마 CSS·타이포그래피·UI 프리미티브)                             |
+| [content/](./content/)                         | 게시된 이중언어 항목(`entries`), 주제(`topics`), 시리즈(`series`), 프로필(`pages`)                         |
+| [config/](./config/README.md)                  | 타입화된 사이트 설정(`site/`), 분류·DRP(`taxonomy/`), JSON Schema(`schemas/`), 콘텐츠 템플릿(`templates/`) |
+| [public/](./public/)                           | 경량 `.avif`/`.webp` 공개 이미지 및 `prebuild` 생성 정적 피드·검색 색인                                    |
+| [scripts/](./scripts/README.md)                | 미디어·SEO/검색 생성, 정적 내보내기 감사, 설정·문서·경계 검증, 테스트 서버, 에이전트 런타임                |
+| [tests/](./tests/README.md)                    | 계약(`contracts/`), 단위(`unit/`), Playwright `./out` E2E(`e2e/`) 테스트                                   |
+| [.github/](./.github/)                         | 자급자족 CI·Pages 배포·Release Please 워크플로와 정책 회귀 테스트                                          |
+| [docs/](./docs/README.md)                      | Stage 00~99 요구사항·아키텍처·명세(`SPEC-0003`)·운영 Runbook(`RUN-0003`)·템플릿                            |
+| [.agents/](./.agents/README.md)                | 에이전트 공통 정책·Role·Skill 및 Antigravity 투영                                                          |
+| [.claude/](./.claude/README.md)                | Claude 연결 설정·Hook·역할 미러                                                                            |
+| [.codex/](./.codex/README.md)                  | Codex 연결 설정·규칙·역할 투영                                                                             |
+| [PRODUCT.md](./PRODUCT.md)                     | 블로그 제품 목적·라우트·SEO/AEO·AdSense 계약                                                               |
+| [DESIGN.md](./DESIGN.md)                       | 시각·타이포그래피·3-평면 패럴랙스·접근성·CLS 디자인 계약                                                   |
+| [AGENTS.md](./AGENTS.md)                       | 에이전트 공통 진입점                                                                                       |
+| [package.json](./package.json)                 | 명령·의존성·Node 기준                                                                                      |
+| [next.config.ts](./next.config.ts)             | 정적 내보내기(`output: "export"`, `trailingSlash: true`) 설정                                              |
+| [tsconfig.json](./tsconfig.json)               | TypeScript 경로·검사 설정                                                                                  |
+| [vitest.config.ts](./vitest.config.ts)         | 계약·단위 테스트 발견·커버리지 설정                                                                        |
+| [playwright.config.ts](./playwright.config.ts) | `./out` 정적 내보내기 브라우저 테스트 설정                                                                 |
+| [eslint.config.mjs](./eslint.config.mjs)       | ESLint 규칙                                                                                                |
+| [commitlint.config.ts](./commitlint.config.ts) | Conventional Commits 메시지 규칙                                                                           |
+| [CHANGELOG.md](./CHANGELOG.md)                 | 사이트 변경 기록                                                                                           |
 
 `out/`, `src/generated/image-manifest.json`, `public/{search-index.*.json,rss.*.xml,feed.xml,sitemap.xml,robots.txt,.nojekyll}`는 생성 산출물이며 직접 수정하지 않고 `npm run prebuild` 또는 `npm run build`로 재생성합니다.
 
