@@ -90,16 +90,8 @@ export function HomeLandingView({
     <div className="w-full">
       <WindowParallaxHero
         lcpPriority
-        kicker={dict.home.heroKicker}
         title={dict.home.heroTitle}
         description={dict.home.heroDescription}
-        metaItems={[
-          locale === "ko"
-            ? `${entries.length}${dict.archive.countLabel}`
-            : `${entries.length} ${dict.archive.countLabel}`,
-          `${featuredProjects.length} ${dict.about.featuredBadge}`,
-          locale.toUpperCase(),
-        ]}
         planes={{
           horizon: {
             dayVariant: toVariant(manifest["01"]),
@@ -139,7 +131,9 @@ export function HomeLandingView({
               size="md"
               className="whitespace-nowrap"
             >
-              <span className="whitespace-nowrap">{dict.home.heroSecondaryCta}</span>
+              <span className="whitespace-nowrap">
+                {dict.home.heroSecondaryCta}
+              </span>
             </ActionButton>
           </div>
         }
@@ -151,15 +145,12 @@ export function HomeLandingView({
         {/* 1. Latest Chronicles */}
         <section aria-labelledby="home-latest-heading" className="mb-14">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs text-accent">{dict.home.latestKicker}</p>
-              <h2
-                id="home-latest-heading"
-                className="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl"
-              >
-                {dict.home.latestHeading}
-              </h2>
-            </div>
+            <h2
+              id="home-latest-heading"
+              className="font-serif text-2xl font-semibold text-ink sm:text-3xl"
+            >
+              {dict.home.latestHeading}
+            </h2>
             <Link
               href={`/${locale}/archive/`}
               className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-accent hover:text-ink"
@@ -182,8 +173,12 @@ export function HomeLandingView({
                 codeLabel={entry.numberCode}
                 dateLabel={entry.date.slice(0, 10)}
                 durationLabel={`${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`}
-                dayThumbVariant={toVariant(manifest[entry.cardMedia.dayAssetId])}
-                nightThumbVariant={toVariant(manifest[entry.cardMedia.nightAssetId])}
+                dayThumbVariant={toVariant(
+                  manifest[entry.cardMedia.dayAssetId],
+                )}
+                nightThumbVariant={toVariant(
+                  manifest[entry.cardMedia.nightAssetId],
+                )}
                 dayThumbAlt={entry.title}
                 nightThumbAlt={entry.title}
                 readLabel={dict.home.readArticle}
@@ -195,10 +190,9 @@ export function HomeLandingView({
         {/* 2. Curated Series */}
         {series.length > 0 && (
           <section aria-labelledby="home-series-heading" className="mb-14">
-            <p className="font-mono text-xs text-accent">{dict.home.seriesKicker}</p>
             <h2
               id="home-series-heading"
-              className="mt-1 mb-5 font-serif text-2xl font-semibold text-ink"
+              className="mb-5 font-serif text-2xl font-semibold text-ink"
             >
               {dict.home.seriesHeading}
             </h2>
@@ -248,17 +242,12 @@ export function HomeLandingView({
         {/* 3. Featured Cross-Domain Projects */}
         <section aria-labelledby="home-projects-heading" className="mb-14">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs text-accent">
-                {dict.home.featuredProjectsKicker}
-              </p>
-              <h2
-                id="home-projects-heading"
-                className="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl"
-              >
-                {dict.home.featuredProjectsHeading}
-              </h2>
-            </div>
+            <h2
+              id="home-projects-heading"
+              className="font-serif text-2xl font-semibold text-ink sm:text-3xl"
+            >
+              {dict.home.featuredProjectsHeading}
+            </h2>
             <Link
               href={`/${locale}/pages/projects/`}
               className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-accent hover:text-ink"
@@ -278,7 +267,7 @@ export function HomeLandingView({
                 <div>
                   <div className="flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
                     <span className="text-accent">{proj.domain}</span>
-                    <span>{proj.period}</span>
+                    <span className="tabular-nums">{proj.period}</span>
                   </div>
                   <h3 className="mt-2 font-serif text-lg font-semibold text-ink group-hover:text-accent">
                     {proj.title}
@@ -287,18 +276,11 @@ export function HomeLandingView({
                     {proj.description}
                   </p>
                 </div>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-rim pt-3">
-                  <div className="flex flex-wrap gap-1.5">
-                    {proj.stack.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-rim bg-surface px-2 py-0.5 font-mono text-xs text-ink-secondary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-accent" />
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-rim pt-3">
+                  <p className="truncate font-mono text-xs text-ink-muted">
+                    {proj.stack.slice(0, 4).join(" · ")}
+                  </p>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </Link>
             ))}
@@ -307,14 +289,22 @@ export function HomeLandingView({
 
         {/* 4. Six Topic Portals */}
         <section aria-labelledby="home-portals-heading">
-          <p className="font-mono text-xs text-accent">{dict.home.portalsKicker}</p>
           <h2
             id="home-portals-heading"
-            className="mt-1 mb-5 font-serif text-2xl font-semibold text-ink"
+            className="mb-5 font-serif text-2xl font-semibold text-ink"
           >
             {dict.home.portalsHeading}
           </h2>
-          <PortalWindowCarousel items={portalItems} activeTheme={theme} />
+          <PortalWindowCarousel
+            items={portalItems}
+            activeTheme={theme}
+            prevAriaLabel={
+              locale === "ko" ? "이전 주제로 이동" : "Scroll topics left"
+            }
+            nextAriaLabel={
+              locale === "ko" ? "다음 주제로 이동" : "Scroll topics right"
+            }
+          />
         </section>
       </OverlappingDeck>
     </div>

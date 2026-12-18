@@ -44,10 +44,26 @@ function ProfileSubNavBar({
   active: "about" | "experiences" | "projects" | "skills";
 }) {
   const items = [
-    { id: "about" as const, label: dict.nav.aboutHomeLabel, href: `/${locale}/pages/about/` },
-    { id: "experiences" as const, label: dict.nav.aboutExperiencesLabel, href: `/${locale}/pages/about/experiences/` },
-    { id: "projects" as const, label: dict.nav.aboutProjectsLabel, href: `/${locale}/pages/projects/` },
-    { id: "skills" as const, label: dict.nav.aboutSkillsLabel, href: `/${locale}/pages/skills/` },
+    {
+      id: "about" as const,
+      label: dict.nav.aboutHomeLabel,
+      href: `/${locale}/pages/about/`,
+    },
+    {
+      id: "experiences" as const,
+      label: dict.nav.aboutExperiencesLabel,
+      href: `/${locale}/pages/about/experiences/`,
+    },
+    {
+      id: "projects" as const,
+      label: dict.nav.aboutProjectsLabel,
+      href: `/${locale}/pages/projects/`,
+    },
+    {
+      id: "skills" as const,
+      label: dict.nav.aboutSkillsLabel,
+      href: `/${locale}/pages/skills/`,
+    },
   ];
   return (
     <nav
@@ -224,7 +240,10 @@ export function ExperiencesView({
             selectedIds={state.track === "all" ? [] : [state.track]}
             onClearAll={() => updateFacets({ track: "all" }, false)}
             onToggle={(next) =>
-              updateFacets({ track: state.track === next ? "all" : next }, false)
+              updateFacets(
+                { track: state.track === next ? "all" : next },
+                false,
+              )
             }
             options={[
               {
@@ -329,8 +348,10 @@ export function ProjectsHubView({
   const filtered = useMemo(() => {
     return projects.filter((p) => {
       if (state.domain !== "all" && p.domain !== state.domain) return false;
-      if (state.visibility === "public" && p.externalLinks.length === 0) return false;
-      if (state.visibility === "enterprise" && p.externalLinks.length > 0) return false;
+      if (state.visibility === "public" && p.externalLinks.length === 0)
+        return false;
+      if (state.visibility === "enterprise" && p.externalLinks.length > 0)
+        return false;
       return true;
     });
   }, [projects, state.domain, state.visibility]);
@@ -351,33 +372,35 @@ export function ProjectsHubView({
         <ProfileSubNavBar locale={locale} dict={dict} active="projects" />
 
         {/* Featured 4 Cross-Domain Projects */}
-        {state.domain === "all" && state.visibility === "all" && featured.length > 0 && (
-          <section className="mb-10">
-            <p className="mb-4 font-mono text-xs text-accent">{dict.about.featuredBadge}</p>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {featured.map((proj) => (
-                <Link
-                  key={proj.slug}
-                  href={`/${locale}/pages/projects/${proj.slug}/`}
-                  className="group rounded-2xl border border-rim bg-canvas-subtle/60 p-6 transition-colors hover:border-accent"
-                >
-                  <div className="flex items-center justify-between font-mono text-xs text-ink-muted">
-                    <span className="text-accent">
-                      0{proj.featuredRank} · {proj.domain}
-                    </span>
-                    <span>{proj.period}</span>
-                  </div>
-                  <h2 className="mt-2 font-serif text-lg font-semibold text-ink group-hover:text-accent">
-                    {proj.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                    {proj.description}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+        {state.domain === "all" &&
+          state.visibility === "all" &&
+          featured.length > 0 && (
+            <section className="mb-10">
+              <p className="mb-4 font-mono text-xs text-accent">
+                {dict.about.featuredBadge}
+              </p>
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                {featured.map((proj) => (
+                  <Link
+                    key={proj.slug}
+                    href={`/${locale}/pages/projects/${proj.slug}/`}
+                    className="group rounded-2xl border border-rim bg-canvas-subtle/60 p-6 transition-colors hover:border-accent"
+                  >
+                    <div className="flex items-center justify-between font-mono text-xs text-ink-muted">
+                      <span className="text-accent">{proj.domain}</span>
+                      <span className="tabular-nums">{proj.period}</span>
+                    </div>
+                    <h2 className="mt-2 font-serif text-lg font-semibold text-ink group-hover:text-accent">
+                      {proj.title}
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                      {proj.description}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
         {/* Domain & Visibility Filters */}
         <div className="mb-8 space-y-3">
@@ -387,7 +410,10 @@ export function ProjectsHubView({
             selectedIds={state.domain === "all" ? [] : [state.domain]}
             onClearAll={() => updateFacets({ domain: "all" }, false)}
             onToggle={(val) =>
-              updateFacets({ domain: state.domain === val ? "all" : val }, false)
+              updateFacets(
+                { domain: state.domain === val ? "all" : val },
+                false,
+              )
             }
             options={domains.map((d) => ({
               id: d,
@@ -401,7 +427,10 @@ export function ProjectsHubView({
             selectedIds={state.visibility === "all" ? [] : [state.visibility]}
             onClearAll={() => updateFacets({ visibility: "all" }, false)}
             onToggle={(val) =>
-              updateFacets({ visibility: state.visibility === val ? "all" : val }, false)
+              updateFacets(
+                { visibility: state.visibility === val ? "all" : val },
+                false,
+              )
             }
             options={[
               { id: "public", label: dict.about.publicOnly },
@@ -425,17 +454,14 @@ export function ProjectsHubView({
                 <h3 className="mt-2 font-serif text-base font-semibold text-ink group-hover:text-accent">
                   {proj.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-ink-secondary">{proj.description}</p>
+                <p className="mt-1.5 text-sm text-ink-secondary">
+                  {proj.description}
+                </p>
               </div>
-              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rim pt-3">
-                {proj.stack.slice(0, 5).map((item) => (
-                  <span
-                    key={item}
-                    className="rounded border border-rim bg-surface px-2 py-0.5 font-mono text-xs text-ink-secondary"
-                  >
-                    {item}
-                  </span>
-                ))}
+              <div className="mt-4 border-t border-rim pt-3">
+                <p className="truncate font-mono text-xs text-ink-muted">
+                  {proj.stack.slice(0, 5).join(" · ")}
+                </p>
               </div>
             </Link>
           ))}
@@ -456,13 +482,15 @@ export function ProjectDetailView({
   manifest: ImageManifest;
   project: LoadedProject;
 }) {
-  const externalItems: ExternalLinkItem[] = project.externalLinks.map((l, idx) => ({
-    id: `${l.type}-${idx}`,
-    label: l.label[locale],
-    href: l.url,
-    kind: l.type === "live" ? "demo" : l.type,
-    primary: l.type === "live",
-  }));
+  const externalItems: ExternalLinkItem[] = project.externalLinks.map(
+    (l, idx) => ({
+      id: `${l.type}-${idx}`,
+      label: l.label[locale],
+      href: l.url,
+      kind: l.type === "live" ? "demo" : l.type,
+      primary: l.type === "live",
+    }),
+  );
 
   return (
     <article className="w-full" data-category="making">
@@ -478,7 +506,9 @@ export function ProjectDetailView({
         }
         metaLine={
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-secondary">
-            <span className="font-semibold text-category">{project.domain}</span>
+            <span className="font-semibold text-category">
+              {project.domain}
+            </span>
             <span aria-hidden="true">·</span>
             <span>{project.period}</span>
             <span aria-hidden="true">·</span>
@@ -517,7 +547,9 @@ export function ProjectDetailView({
 
             <div className="rounded-2xl border border-rim bg-canvas-subtle/50 p-5 text-xs space-y-4">
               <div>
-                <p className="font-mono text-xs font-semibold text-ink">Stack</p>
+                <p className="font-mono text-xs font-semibold text-ink">
+                  Stack
+                </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
                     <span
@@ -532,7 +564,9 @@ export function ProjectDetailView({
 
               {project.backlinks.skills.length > 0 && (
                 <div className="border-t border-rim pt-3 space-y-2">
-                  <p className="font-mono text-xs text-ink-muted">{dict.reader.relatedSkills}</p>
+                  <p className="font-mono text-xs text-ink-muted">
+                    {dict.reader.relatedSkills}
+                  </p>
                   <div className="flex flex-wrap gap-1.5">
                     {project.backlinks.skills.map((s) => (
                       <Link
@@ -550,7 +584,9 @@ export function ProjectDetailView({
 
               {project.backlinks.entries.length > 0 && (
                 <div className="border-t border-rim pt-3 space-y-2">
-                  <p className="font-mono text-xs text-ink-muted">{dict.about.evidenceEntries}</p>
+                  <p className="font-mono text-xs text-ink-muted">
+                    {dict.about.evidenceEntries}
+                  </p>
                   <div className="flex flex-col gap-1.5">
                     {project.backlinks.entries.map((e) => (
                       <Link
@@ -614,7 +650,8 @@ export function SkillsHubView({
                 <div className="flex items-center justify-between font-mono text-xs text-ink-muted">
                   <span className="text-accent">{skill.code}</span>
                   <span>
-                    {skill.backlinks.projects.length} {dict.about.evidenceProjects}
+                    {skill.backlinks.projects.length}{" "}
+                    {dict.about.evidenceProjects}
                   </span>
                 </div>
                 <h2 className="mt-2 font-serif text-xl font-semibold text-ink group-hover:text-accent">
@@ -654,9 +691,21 @@ export function SkillDetailView({
   skill: LoadedSkill;
 }) {
   const tierGroups = [
-    { key: "production", label: dict.about.tierProduction, items: skill.tiers.production },
-    { key: "personal", label: dict.about.tierPersonal, items: skill.tiers.personal },
-    { key: "learning", label: dict.about.tierLearning, items: skill.tiers.learning },
+    {
+      key: "production",
+      label: dict.about.tierProduction,
+      items: skill.tiers.production,
+    },
+    {
+      key: "personal",
+      label: dict.about.tierPersonal,
+      items: skill.tiers.personal,
+    },
+    {
+      key: "learning",
+      label: dict.about.tierLearning,
+      items: skill.tiers.learning,
+    },
   ];
 
   return (
@@ -722,7 +771,8 @@ export function SkillDetailView({
               {skill.backlinks.projects.length > 0 && (
                 <div className="space-y-2">
                   <p className="font-mono text-xs font-semibold text-category">
-                    {dict.about.evidenceProjects} ({skill.backlinks.projects.length})
+                    {dict.about.evidenceProjects} (
+                    {skill.backlinks.projects.length})
                   </p>
                   <div className="flex flex-col gap-1.5">
                     {skill.backlinks.projects.map((p) => (
@@ -742,7 +792,8 @@ export function SkillDetailView({
               {skill.backlinks.entries.length > 0 && (
                 <div className="border-t border-rim pt-3 space-y-2">
                   <p className="font-mono text-xs font-semibold text-category">
-                    {dict.about.evidenceEntries} ({skill.backlinks.entries.length})
+                    {dict.about.evidenceEntries} (
+                    {skill.backlinks.entries.length})
                   </p>
                   <div className="flex flex-col gap-1.5">
                     {skill.backlinks.entries.map((e) => (
