@@ -1,8 +1,8 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "0.1.0"
+version: "1.0.0"
 type: "operation/guide"
-status: "draft"
+status: "active"
 owner: "doc-writer"
 updated: "2026-12-19"
 artifact_id: "GDE-0002"

@@ -1,8 +1,8 @@
 ---
 title: "공개 경계·보안·개인정보 운영 정책"
-version: "0.1.0"
+version: "1.0.0"
 type: "operation/policy"
-status: "draft"
+status: "active"
 owner: "security-analyst"
 updated: "2026-12-19"
 artifact_id: "POL-0001"

@@ -1,6 +1,6 @@
 ---
 title: "운영 안내 색인"
-version: "2.1.1"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -30,15 +30,10 @@ layer: "operations"
 
 Active Documents:
 
-| Path                                                         | Purpose                                                                                               |
-| :----------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
-| [0001-design-system-usage.md](./0001-design-system-usage.md) | `GDE-0001` — 로컬 벤더링 `@buenhyden/design-system` 스타일·웹폰트·테마·프리미티브 활용 및 갱신 가이드 |
-
-Review Documents:
-
-| Path                                                                                                 | Purpose                                                                                           |
-| :--------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
-| [0002-web-implementation-and-content-pipeline.md](./0002-web-implementation-and-content-pipeline.md) | `GDE-0002` — Next.js 정적 라우트·`prebuild` 파이프라인·콘텐츠 로더·검색·SEO 구현 가이드 (`draft`) |
+| Path                                                                                                 | Purpose                                                                                               |
+| :--------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
+| [0001-design-system-usage.md](./0001-design-system-usage.md)                                         | `GDE-0001` — 로컬 벤더링 `@buenhyden/design-system` 스타일·웹폰트·테마·프리미티브 활용 및 갱신 가이드 |
+| [0002-web-implementation-and-content-pipeline.md](./0002-web-implementation-and-content-pipeline.md) | `GDE-0002` — Next.js 정적 라우트·`prebuild` 파이프라인·콘텐츠 로더·검색·SEO 구현 가이드               |
 
 ### Owners
 

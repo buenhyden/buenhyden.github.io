@@ -1,6 +1,6 @@
 ---
 title: "운영 정책 색인"
-version: "2.0.1"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -30,13 +30,9 @@ layer: "operations"
 
 Active Documents:
 
-해당 문서가 없습니다.
-
-Review Documents:
-
-| Path                                                                                       | Purpose                                                                                           |
-| :----------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
-| [0001-public-boundary-and-privacy-policy.md](./0001-public-boundary-and-privacy-policy.md) | `POL-0001` — 공개 경계·콘텐츠 정제·비수확 연락처·로케일 격리·개인정보·AdSense 운영 정책 (`draft`) |
+| Path                                                                                       | Purpose                                                                                 |
+| :----------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
+| [0001-public-boundary-and-privacy-policy.md](./0001-public-boundary-and-privacy-policy.md) | `POL-0001` — 공개 경계·콘텐츠 정제·비수확 연락처·로케일 격리·개인정보·AdSense 운영 정책 |
 
 ### Owners
 
