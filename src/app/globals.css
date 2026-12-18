@@ -1,1940 +1,327 @@
+@import "@buenhyden/design-system/styles/typography-maruburi.css";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "katex/dist/katex.min.css";
+@import "@buenhyden/design-system/styles/themes/blog.css";
+@import "@buenhyden/design-system/styles/print-reader.css";
 
-@custom-variant dark (&:is(.dark *));
+@source "../../vendor/design-system/dist";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --color-background: rgb(var(--background));
-  --color-foreground: rgb(var(--foreground));
-  --color-surface: rgb(var(--surface));
-  --color-surface-foreground: rgb(var(--surface-foreground));
-  --color-panel: rgb(var(--panel));
-  --color-panel-foreground: rgb(var(--panel-foreground));
-  --color-interactive: rgb(var(--interactive));
-  --color-interactive-foreground: rgb(var(--interactive-foreground));
-  --color-signal: rgb(var(--signal));
-  --color-signal-foreground: rgb(var(--signal-foreground));
-  --color-card: rgb(var(--card));
-  --color-card-foreground: rgb(var(--card-foreground));
-  --color-popover: rgb(var(--popover));
-  --color-popover-foreground: rgb(var(--popover-foreground));
-  --color-primary: rgb(var(--primary));
-  --color-primary-foreground: rgb(var(--primary-foreground));
-  --color-secondary: rgb(var(--secondary));
-  --color-secondary-foreground: rgb(var(--secondary-foreground));
-  --color-muted: rgb(var(--muted));
-  --color-muted-foreground: rgb(var(--muted-foreground));
-  --color-accent: rgb(var(--accent));
-  --color-accent-foreground: rgb(var(--accent-foreground));
-  --color-destructive: rgb(var(--destructive));
-  --color-destructive-foreground: rgb(var(--destructive-foreground));
-  --color-border: rgb(var(--border));
-  --color-input: rgb(var(--input));
-  --color-ring: rgb(var(--ring));
-  --color-primary-strong: rgb(var(--primary-strong));
-  --color-signal: rgb(var(--signal));
-  --color-signal-strong: rgb(var(--signal-strong));
-  --color-night-notebook-deep: rgb(var(--night-notebook-deep));
-  --color-body-warm: rgb(var(--body-warm));
-
-  --radius-xl: 1rem;
-  --radius-pill: 9999px;
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
-
-  --shadow-interactive: var(--shadow-interactive-val);
-
-  --font-sans:
-    var(--font-body-sans), "Pretendard Variable", "Noto Sans KR", ui-sans-serif,
-    system-ui, sans-serif;
-  --font-display: var(--font-display-active);
-  --font-serif: var(--font-display-active);
-  --font-mono:
-    var(--font-display-mono), "JetBrains Mono", "Fira Code",
-    var(--font-body-sans), "IBM Plex Sans KR", ui-monospace, SFMono-Regular,
-    Menlo, monospace;
-
-  --spacing-vr-block: 1.5rem;
-  --spacing-vr-section: 5.5rem;
-  --spacing-section: 5.5rem;
-  --spacing-vr-tight: 0.75rem;
-
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
-  }
-
-  @keyframes slide-in-from-right {
-    from {
-      transform: translateX(100%);
-    }
-    to {
-      transform: translateX(0);
-    }
-  }
-  @keyframes slide-out-to-right {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(100%);
-    }
-  }
-  @keyframes slide-in-from-left {
-    from {
-      transform: translateX(-100%);
-    }
-    to {
-      transform: translateX(0);
-    }
-  }
-  @keyframes slide-out-to-left {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes fade-out {
-    from {
-      opacity: 1;
-    }
-    to {
-      opacity: 0;
-    }
-  }
-  @keyframes obsidian-reveal {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-
-@utility surface-panel {
-  background-color: rgb(var(--panel));
-  border: 1px solid rgb(var(--border));
-  box-shadow: var(--shadow-panel);
-}
-
-@utility surface-card {
-  background-color: rgb(var(--card));
-  border: 1px solid rgb(var(--border));
-  box-shadow: var(--shadow-card);
-}
-
-@utility surface-interactive {
-  background-color: rgb(var(--interactive));
-  border: 1px solid color-mix(in oklab, rgb(var(--border)) 90%, transparent);
-  box-shadow: var(--shadow-interactive-val);
-  transition:
-    background-color var(--transition-base),
-    border-color var(--transition-base),
-    color var(--transition-base),
-    box-shadow var(--transition-base);
-}
-
-@utility shell-frame {
-  background: rgb(var(--card));
-  border: 1px solid color-mix(in oklab, rgb(var(--border)) 82%, transparent);
-  box-shadow: none;
-}
-
-@utility shell-rail {
-  background: rgb(var(--panel));
-  border: 1px solid color-mix(in oklab, rgb(var(--border)) 86%, transparent);
-  box-shadow: none;
-}
-
-@utility reading-surface {
-  background: rgb(var(--reading-surface));
-  color: rgb(var(--panel-foreground));
-  border: 1px solid rgb(var(--border) / 0.74);
-  box-shadow: none;
-}
-
-@utility notebook-shell {
-  background: rgb(var(--background));
-  color: rgb(var(--foreground));
-  border: 0;
-  box-shadow: none;
-}
-
-@utility family-shell-editorial {
-  background: color-mix(
-    in oklab,
-    rgb(var(--signal)) 1.5%,
-    rgb(var(--background))
-  );
-  color: rgb(var(--foreground));
-  border: 0;
-  box-shadow: none;
-}
-
-@utility family-shell-blog {
-  background: color-mix(in oklab, rgb(var(--signal)) 2%, rgb(var(--surface)));
-  color: rgb(var(--foreground));
-  border: 0;
-  box-shadow: none;
-}
-
-@utility family-shell-documentation {
-  background: color-mix(in oklab, rgb(var(--primary)) 2%, rgb(var(--surface)));
-  color: rgb(var(--foreground));
-  border: 0;
-  box-shadow: none;
-}
-
-@utility family-shell-knowledge {
-  background: color-mix(in oklab, rgb(var(--primary)) 2%, rgb(var(--surface)));
-  color: rgb(var(--foreground));
-  border: 0;
-  box-shadow: none;
-}
-
-@utility family-shell-about {
-  background: color-mix(in oklab, rgb(var(--signal)) 1.5%, rgb(var(--surface)));
-  color: rgb(var(--foreground));
-  border: 0;
-  box-shadow: none;
-}
-
-@utility family-shell-neutral {
-  background: rgb(var(--surface));
-  color: rgb(var(--foreground));
-  border: 0;
-  box-shadow: none;
-}
-
-@utility parchment-band {
-  background: rgb(var(--surface));
-  color: rgb(var(--foreground));
-  border: 0;
-  box-shadow: none;
-}
-
-@utility product-code-window {
-  background: rgb(var(--product-dark));
-  color: rgb(var(--product-dark-foreground));
-  border: 1px solid rgb(var(--product-dark-border));
-  box-shadow: none;
-}
-
-@utility editorial-callout {
-  background: color-mix(in oklab, rgb(var(--signal)) 6%, rgb(var(--surface)));
-  color: rgb(var(--foreground));
-  border: 1px solid
-    color-mix(in oklab, rgb(var(--signal)) 42%, rgb(var(--border)));
-  border-radius: 0.75rem;
-  box-shadow: none;
-}
-
-@utility obsidian-panel {
-  background: rgb(var(--panel));
-  border: 1px solid color-mix(in oklab, rgb(var(--border)) 82%, transparent);
-  box-shadow: none;
-  position: relative;
-  isolation: isolate;
-}
-
-@utility obsidian-interactive {
-  background: rgb(var(--interactive));
-  border: 1px solid color-mix(in oklab, rgb(var(--border)) 85%, transparent);
-  box-shadow: none;
-  transition:
-    background-color var(--transition-base),
-    border-color var(--transition-base),
-    color var(--transition-base);
-
-  &:hover {
-    border-color: rgb(var(--primary));
-    background: color-mix(
-      in oklab,
-      rgb(var(--interactive)) 92%,
-      rgb(var(--primary))
-    );
-  }
-}
-
-@utility obsidian-reveal {
-  animation: obsidian-reveal 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-@utility bg-dot-pattern {
-  background-image: none;
-}
-
-@utility series-spine {
-  position: relative;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 1.5rem;
-    width: 1px;
-    background: rgb(var(--border));
-    opacity: 0.72;
-    z-index: 0;
-  }
-}
-
-@utility layout-frame {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-}
-
-@utility layout-safe-gutter {
-  padding-inline: var(--layout-safe-gutter-x);
-}
-
-@utility layout-reading-column {
-  width: 100%;
-  max-width: var(--content-shell-max);
-  min-width: 0;
-  margin-inline: auto;
-}
-
-@utility layout-ledger-column {
-  width: 100%;
-  max-width: 56rem;
-  min-width: 0;
-  margin-inline: auto;
-}
-
-@utility layout-index-column {
-  width: 100%;
-  max-width: 64rem;
-  min-width: 0;
-  margin-inline: auto;
-}
-
-@utility content-thumbnail {
-  width: var(--content-thumbnail-size);
-  height: var(--content-thumbnail-size);
-  flex: none;
-  overflow: hidden;
-  border: 1px solid rgb(var(--border));
-  background: rgb(var(--surface));
-}
-
-/* One utility per slot. The rendered ladder is owned by that slot's
-   ThumbnailPresentation; these declarations are its CSS expression, not a
-   second source of truth. Adding a size here without adding it there is a
-   defect. */
-@utility content-thumbnail-slot-home-lead {
-  --content-thumbnail-size: 88px;
-
-  @media (min-width: 360px) {
-    --content-thumbnail-size: 96px;
-  }
-
-  @media (min-width: 640px) {
-    --content-thumbnail-size: 128px;
-  }
-
-  @media (min-width: 1024px) {
-    --content-thumbnail-size: 192px;
-  }
-}
-
-@utility content-thumbnail-slot-reader-lead {
-  --content-thumbnail-size: 88px;
-
-  @media (min-width: 360px) {
-    --content-thumbnail-size: 96px;
-  }
-
-  @media (min-width: 640px) {
-    --content-thumbnail-size: 128px;
-  }
-
-  @media (min-width: 1024px) {
-    --content-thumbnail-size: 192px;
-  }
-}
-
-@utility content-thumbnail-slot-blog-representative {
-  --content-thumbnail-size: 88px;
-
-  @media (min-width: 360px) {
-    --content-thumbnail-size: 96px;
-  }
-
-  @media (min-width: 640px) {
-    --content-thumbnail-size: 128px;
-  }
-
-  @media (min-width: 1024px) {
-    --content-thumbnail-size: 192px;
-  }
-}
-
-@utility content-thumbnail-slot-til-representative {
-  --content-thumbnail-size: 88px;
-
-  @media (min-width: 360px) {
-    --content-thumbnail-size: 96px;
-  }
-
-  @media (min-width: 640px) {
-    --content-thumbnail-size: 128px;
-  }
-
-  @media (min-width: 1024px) {
-    --content-thumbnail-size: 192px;
-  }
-}
-
-@utility content-thumbnail-slot-taxonomy-representative {
-  --content-thumbnail-size: 88px;
-
-  @media (min-width: 360px) {
-    --content-thumbnail-size: 96px;
-  }
-
-  @media (min-width: 640px) {
-    --content-thumbnail-size: 128px;
-  }
-
-  @media (min-width: 1024px) {
-    --content-thumbnail-size: 192px;
-  }
-}
-
-@utility content-thumbnail-slot-series-cover {
-  --content-thumbnail-size: 88px;
-
-  @media (min-width: 360px) {
-    --content-thumbnail-size: 96px;
-  }
-
-  @media (min-width: 640px) {
-    --content-thumbnail-size: 128px;
-  }
-
-  @media (min-width: 1024px) {
-    --content-thumbnail-size: 192px;
-  }
-}
-
-/* ContentThumbnail selects its slot class dynamically. */
-@source inline("content-thumbnail-slot-search-result");
-
-@utility content-thumbnail-slot-search-result {
-  --content-thumbnail-size: 72px;
-
-  @media (min-width: 640px) {
-    --content-thumbnail-size: 96px;
-  }
-}
-
-@utility content-thumbnail-slot-search-classification {
-  --content-thumbnail-size: 88px;
-
-  @media (min-width: 360px) {
-    --content-thumbnail-size: 96px;
-  }
-
-  @media (min-width: 640px) {
-    --content-thumbnail-size: 128px;
-  }
-
-  @media (min-width: 1024px) {
-    --content-thumbnail-size: 192px;
-  }
-}
-
-:root {
-  --header-height: 4.75rem;
-  --safe-area-top: env(safe-area-inset-top, 0px);
-  --header-safe-height: calc(var(--header-height) + var(--safe-area-top));
-  --content-shell-max: 45rem;
-  --hit-area-min: 44px;
-  --layout-max-width: 1280px;
-  --layout-gutter-x: 1.5rem;
-  --layout-safe-gutter-x: max(
-    var(--layout-gutter-x),
-    env(safe-area-inset-left),
-    env(safe-area-inset-right)
-  );
-  --background: 250 249 245;
-  --foreground: 20 20 19;
-  --surface: 245 240 232;
-  --surface-foreground: 20 20 19;
-  --panel: 239 233 222;
-  --panel-foreground: 20 20 19;
-  --interactive: 250 249 245;
-  --interactive-foreground: 20 20 19;
-  --product-dark: 24 23 21;
-  --product-dark-elevated: 37 35 32;
-  --product-dark-foreground: 250 249 245;
-  --product-dark-muted: 204 200 190;
-  --product-dark-border: 51 65 85;
-  --signal: 204 120 92;
-  --signal-foreground: 255 255 255;
-  /* Editorial Coral Active (#a9583e, DESIGN.md) — coral text on warm surfaces (WCAG 1.4.3) */
-  --signal-strong: 169 88 62;
-  --card: var(--panel);
-  --card-foreground: var(--panel-foreground);
-  --popover: var(--panel);
-  --popover-foreground: var(--panel-foreground);
-  --primary: 41 151 255;
-  --primary-foreground: 255 255 255;
-  /* Action Blue Deep for link/action text on warm/light surfaces (WCAG 1.4.3) */
-  --primary-strong: 0 102 204;
-  --secondary: var(--surface);
-  --secondary-foreground: var(--surface-foreground);
-  --night-notebook-deep: 3 8 20;
-  --body-warm: 61 61 58;
-  --muted: 245 240 232;
-  --muted-foreground: 108 106 100;
-  --accent: var(--surface);
-  --accent-foreground: var(--foreground);
-  --destructive: 185 28 28;
-  --destructive-foreground: 250 250 248;
-  --border: 230 223 216;
-  --input: 230 223 216;
-  --ring: 0 113 227;
-  --radius: 0.5rem;
-  --transition-base: 180ms ease;
-  --transition-micro: 50ms ease-out;
-  --transition-short: 200ms ease-out;
-  --transition-medium: 300ms ease-in-out;
-  --reading-surface: 250 249 245;
-  --reading-foreground: 20 20 19;
-
-  /* Callout palette */
-  --callout-warning-border: oklch(0.72 0.14 75);
-  --callout-warning-bg: oklch(0.72 0.14 75 / 0.09);
-  --callout-danger-border: oklch(0.63 0.2 25);
-  --callout-danger-bg: oklch(0.63 0.2 25 / 0.09);
-  --callout-success-border: oklch(0.68 0.14 145);
-  --callout-success-bg: oklch(0.68 0.14 145 / 0.09);
-
-  --shadow-panel: none;
-  --shadow-card: none;
-  --shadow-interactive-val: 0 0 0 1px rgb(41 151 255 / 0.12);
-  --shadow-notebook-ink: none;
-  --bg-surface-primary: rgb(var(--surface));
-  --bg-surface-secondary: rgb(var(--panel));
-  --text-contrast: rgb(var(--foreground));
-  --notebook-grid: none;
-  --notebook-spine: none;
-  --page-wash: none;
-  --page-overlay: transparent;
-}
-
-.notebook-brand-title,
-.notebook-header :where(h1, h2, h3, h4),
-.notebook-footer-rail :where(h1, h2, h3, h4) {
-  letter-spacing: 0;
-}
-
-@media (min-width: 64rem) {
-  :root {
-    --header-height: 6.25rem;
-  }
-}
-
-.dark {
-  --background: 20 19 17;
-  --foreground: 236 233 226;
-  --surface: 27 25 22;
-  --surface-foreground: 236 233 226;
-  --panel: 31 29 26;
-  --panel-foreground: 236 233 226;
-  --interactive: 24 23 21;
-  --interactive-foreground: 250 249 245;
-  --product-dark: 24 23 21;
-  --product-dark-elevated: 37 35 32;
-  --product-dark-foreground: 250 249 245;
-  --product-dark-muted: 204 200 190;
-  --product-dark-border: 51 65 85;
-  --primary: 41 151 255;
-  --primary-foreground: 255 255 255;
-  /* On dark surfaces #2997ff already clears 4.5:1, so strong == primary here */
-  --primary-strong: 41 151 255;
-  --signal: 204 120 92;
-  --signal-foreground: 255 255 255;
-  /* On dark surfaces #cc785c already clears 4.5:1, so strong == signal here */
-  --signal-strong: 204 120 92;
-  --night-notebook-deep: 12 11 10;
-  --body-warm: 236 233 226;
-  --muted: 27 25 22;
-  --muted-foreground: 166 160 150;
-  --border: 68 63 56;
-  --input: 68 63 56;
-  --ring: 0 113 227;
-  --destructive: 220 80 80;
-  --destructive-foreground: 240 238 232;
-  /* Dark canvas, bands, panels and hairlines share the Product-Dark
-     warm-neutral family (#141311 -> #1f1d1a), so the warm reading surface
-     (#1c1a17) no longer sits on a cold navy canvas (DESIGN section 9). */
-  --reading-surface: 28 26 23;
-  --reading-foreground: 236 233 226;
-
-  /* Callout palette (dark — slightly desaturated) */
-  --callout-warning-border: oklch(0.62 0.13 75);
-  --callout-warning-bg: oklch(0.62 0.13 75 / 0.12);
-  --callout-danger-border: oklch(0.55 0.18 25);
-  --callout-danger-bg: oklch(0.55 0.18 25 / 0.12);
-  --callout-success-border: oklch(0.58 0.13 145);
-  --callout-success-bg: oklch(0.58 0.13 145 / 0.12);
-
-  --shadow-panel: none;
-  --shadow-card: none;
-  --shadow-interactive-val: 0 0 0 1px rgb(41 151 255 / 0.16);
-  --shadow-notebook-ink: inset 0 1px 0 rgb(255 255 255 / 0.06);
-  /* Semantic aliases (--card, --popover, --secondary, --accent) inherit
-     via rgb(var(--panel)) / rgb(var(--surface)) cascade — no explicit override needed. */
-  --bg-surface-primary: rgb(var(--surface));
-  --bg-surface-secondary: rgb(var(--panel));
-  --text-contrast: rgb(var(--foreground));
-  --notebook-grid: none;
-  --notebook-spine: none;
-  --page-wash: none;
-  --page-overlay: transparent;
+  --color-canvas: var(--nb-canvas);
+  --color-canvas-subtle: var(--nb-canvas-subtle);
+  --color-surface: var(--nb-surface);
+  --color-surface-elevated: var(--nb-surface-elevated);
+  --color-ink: var(--nb-ink);
+  --color-ink-secondary: var(--nb-ink-secondary);
+  --color-ink-muted: var(--nb-ink-muted);
+  --color-accent: var(--nb-accent);
+  --color-accent-soft: var(--nb-accent-soft);
+  --color-category: var(--nb-category-accent);
+  --color-category-soft: var(--nb-category-soft);
+  --color-rim: var(--nb-rim);
+  --shadow-elevation: var(--nb-elevation);
+
+  --font-serif: "DS-Latin-Serif", "Newsreader", "MaruBuri", "MaruBuriOTF",
+    "AppleMyungjo", Georgia, serif;
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Pretendard Variable",
+    ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     color-scheme: light;
+    background-color: var(--nb-canvas);
+    color: var(--nb-ink);
   }
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
-    /* next/font injects the referenced variables on body, so these stacks must
-       be resolved here rather than on :root. */
-    /* Source Serif 4 carries no Hangul. The Korean sans stack is appended so a
-       Korean proper noun inside a Latin-locale heading resolves to the same
-       face Korean display uses, instead of an arbitrary system serif. */
-    --font-display-latin:
-      var(--font-display-serif), "Source Serif 4", Georgia, "Times New Roman",
-      var(--font-body-sans), "IBM Plex Sans KR", "Pretendard Variable",
-      "Noto Sans KR", serif;
-    --font-display-korean:
-      var(--font-body-sans), "IBM Plex Sans KR", "Pretendard Variable",
-      "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
-    --font-display-active: var(--font-display-latin);
-    --font-display: var(--font-display-active);
-    min-height: 100vh;
-    overflow-wrap: break-word;
-    background-image: var(--page-wash);
-    background-attachment: fixed, fixed, fixed;
-    background-color: rgb(var(--background));
-    letter-spacing: 0;
-  }
-  :lang(ko) {
-    --font-display-active: var(--font-display-korean);
-  }
-  :lang(en) {
-    --font-display-active: var(--font-display-latin);
-  }
-  body.notebook-body {
-    text-rendering: optimizeLegibility;
-  }
-  pre {
-    @apply overflow-x-auto max-w-full scrollbar-thin;
-  }
-  code {
-    @apply wrap-break-word;
-  }
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-display-active);
-  }
-  table {
-    @apply w-full border-collapse my-6;
-    table-layout: auto;
-  }
-  th,
-  td {
-    @apply min-w-[120px] min-h-10 p-3 text-left border border-border align-top;
-    overflow-wrap: anywhere;
-    word-break: normal;
-  }
-  th {
-    @apply bg-secondary font-semibold;
-  }
-
-  ::selection {
-    background: color-mix(in oklab, rgb(var(--primary)) 18%, transparent);
-    color: rgb(var(--foreground));
-  }
-
-  /* Keyboard focus ring — visible only for keyboard navigation */
-  :focus-visible {
-    outline: 2px solid rgb(var(--ring));
-    outline-offset: 2px;
-  }
-}
-
-.dark {
-  color-scheme: dark;
-}
-
-/* Theme switch crossfade.
-   next-themes applies the `.dark` class before first paint (blocking script),
-   so no transition runs on initial load or route change — elements start in
-   their final color. The transition only fires when the user toggles the
-   theme and the themeable color actually changes. Scoped to the largest color
-   fields to avoid whole-page repaint jank, and disabled under reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  body,
-  .notebook-header,
-  .reading-surface {
-    transition:
-      background-color 260ms ease,
-      color 260ms ease,
-      border-color 260ms ease;
-  }
-}
-
-.dark .reading-surface {
-  background: rgb(var(--reading-surface));
-  color: rgb(var(--reading-foreground));
-  box-shadow: none;
-}
-
-/* Warm the home parchment pacing band in dark too, so warmth does not vanish
-   at the light/dark boundary (critique P2). */
-.dark .parchment-band {
-  background: rgb(var(--reading-surface));
-}
-
-.dark .notebook-header {
-  background: rgb(var(--surface));
-  box-shadow: none;
-}
-
-/*
- * Strategic color roles
- *
- * Action blue owns navigation, technical structure, search, and learning
- * wayfinding. Editorial coral marks authored and selected material. Text,
- * ordering, and labels remain the primary cues, so color never carries the
- * distinction alone.
- */
-[data-layout-family="editorial-cover"],
-[data-layout-family="essay-index"],
-[data-layout-family="essay-reader"],
-[data-layout-family="about-reader"],
-[data-layout-family="author-context"] {
-  --page-accent: rgb(var(--signal));
-  --page-accent-strong: rgb(var(--signal-strong));
-  --page-accent-wash: color-mix(in oklab, rgb(var(--signal)) 5%, transparent);
-}
-
-[data-layout-family="technical-index"],
-[data-layout-family="technical-reader"],
-[data-layout-family="learning-ledger"],
-[data-layout-family="til-reader"],
-[data-layout-family="classification"],
-[data-layout-family="classification-detail"],
-[data-layout-family="search"] {
-  --page-accent: rgb(var(--primary));
-  --page-accent-strong: rgb(var(--primary-strong));
-  --page-accent-wash: color-mix(in oklab, rgb(var(--primary)) 5%, transparent);
-}
-
-[data-layout-family="recovery"] {
-  --page-accent: rgb(var(--primary));
-  --page-accent-strong: rgb(var(--primary-strong));
-  --page-accent-wash: color-mix(in oklab, rgb(var(--primary)) 5%, transparent);
-}
-
-[data-recovery-state="empty"],
-[data-recovery-state="not-found"],
-[data-recovery-state="missing-media"] {
-  --page-accent: rgb(var(--signal));
-  --page-accent-strong: rgb(var(--signal-strong));
-  --page-accent-wash: color-mix(in oklab, rgb(var(--signal)) 5%, transparent);
-}
-
-[data-recovery-state="error"] {
-  --page-accent: rgb(var(--destructive));
-  --page-accent-strong: rgb(var(--destructive));
-  --page-accent-wash: color-mix(
-    in oklab,
-    rgb(var(--destructive)) 6%,
-    transparent
-  );
-}
-
-[data-layout-family] .notebook-brand-kicker {
-  color: color-mix(
-    in oklab,
-    var(--page-accent-strong) 72%,
-    rgb(var(--muted-foreground))
-  );
-}
-
-[data-layout-family] .notebook-brand-kicker[data-tone="quiet"] {
-  color: rgb(var(--muted-foreground));
-}
-
-[data-home-featured-essay] {
-  border-inline-start: 1px solid
-    color-mix(in oklab, rgb(var(--signal)) 38%, rgb(var(--border)));
-  background: color-mix(
-    in oklab,
-    rgb(var(--signal)) 1.5%,
-    rgb(var(--background))
-  );
-  padding-inline-start: clamp(0.875rem, 2vw, 1.5rem);
-}
-
-[data-home-reading-paths] a {
-  padding-inline: 0.75rem;
-  transition:
-    background-color var(--transition-base),
-    color var(--transition-base);
-}
-
-[data-home-reading-paths] a:hover,
-[data-home-reading-paths] a:focus-visible {
-  background: color-mix(
-    in oklab,
-    rgb(var(--primary)) 2.5%,
-    rgb(var(--background))
-  );
-  color: rgb(var(--primary-strong));
-}
-
-[data-reader-plane="warm"] {
-  background: color-mix(
-    in oklab,
-    rgb(var(--signal)) 1.5%,
-    rgb(var(--reading-surface))
-  );
-  border-color: color-mix(in oklab, rgb(var(--signal)) 10%, rgb(var(--border)));
-}
-
-[data-layout-frame="documentation"] .shell-rail {
-  background: color-mix(in oklab, rgb(var(--primary)) 2%, rgb(var(--surface)));
-  border-color: color-mix(in oklab, rgb(var(--primary)) 8%, rgb(var(--border)));
-}
-
-[data-til-code-preview] {
-  border-inline-start: 1px solid
-    color-mix(in oklab, rgb(var(--primary)) 28%, rgb(var(--border)));
-  background: color-mix(in oklab, rgb(var(--primary)) 2.5%, rgb(var(--panel)));
-}
-
-[data-til-date-group] > h2,
-[data-til-undated-group] > h2 {
-  color: rgb(var(--muted-foreground));
-}
-
-.dark .family-shell-blog {
-  background: color-mix(in oklab, rgb(var(--signal)) 4%, rgb(var(--surface)));
-}
-
-.dark .family-shell-documentation,
-.dark .family-shell-knowledge {
-  background: color-mix(in oklab, rgb(var(--primary)) 4%, rgb(var(--surface)));
-}
-
-.dark .family-shell-about,
-.dark .family-shell-editorial {
-  background: color-mix(in oklab, rgb(var(--signal)) 3%, rgb(var(--surface)));
-}
-
-.dark [data-home-featured-essay] {
-  background: color-mix(
-    in oklab,
-    rgb(var(--signal)) 2.5%,
-    rgb(var(--background))
-  );
-}
-
-.dark [data-home-reading-paths] a:hover,
-.dark [data-home-reading-paths] a:focus-visible {
-  background: color-mix(
-    in oklab,
-    rgb(var(--primary)) 4%,
-    rgb(var(--background))
-  );
-}
-
-.dark [data-reader-plane="warm"] {
-  background: color-mix(
-    in oklab,
-    rgb(var(--signal)) 2.5%,
-    rgb(var(--reading-surface))
-  );
-  border-color: color-mix(in oklab, rgb(var(--signal)) 14%, rgb(var(--border)));
-}
-
-.dark [data-layout-frame="documentation"] .shell-rail {
-  background: color-mix(in oklab, rgb(var(--primary)) 4%, rgb(var(--panel)));
-}
-
-.dark [data-til-code-preview] {
-  background: color-mix(in oklab, rgb(var(--primary)) 4.5%, rgb(var(--panel)));
-}
-
-/* Catalogue plates are opaque rasters on a pale studio field. Against the dark
-   canvas they measure ~10:1, which makes a decorative element the loudest
-   object on the page and inverts the semantic hierarchy the product requires
-   to hold across themes. Theme-variant assets are forbidden, so the single
-   delivered raster is damped here instead. */
-.dark .content-thumbnail img {
-  filter: brightness(0.82) contrast(0.94);
-}
-
-@layer components {
-  .notebook-body {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .notebook-body::before {
-    content: none;
-  }
-
-  .notebook-body::after {
-    content: none;
-  }
-
-  .site-chassis {
-    position: relative;
-  }
-
-  .site-chassis::before {
-    content: none;
-  }
-
-  .notebook-main {
-    position: relative;
-    padding-top: clamp(1.5rem, 3vw, 2.75rem);
-    padding-bottom: clamp(3rem, 5vw, 4.5rem);
-  }
-
-  .home-editorial-cover {
-    padding-top: clamp(0.25rem, 1.2vw, 1rem);
-  }
-
-  @media (min-width: 64rem) {
-    .home-editorial-cover {
-      padding-top: 0.5rem;
-    }
-  }
-
-  .notebook-main:has(.home-editorial-cover) {
-    padding-bottom: 0;
-  }
-
-  .notebook-main::before {
-    content: none;
-  }
-
-  .notebook-header {
-    position: relative;
-    isolation: isolate;
-    background: rgb(var(--surface));
-    box-shadow: none;
-  }
-
-  .notebook-header::after {
-    content: "";
-    position: absolute;
-    inset-inline: var(--layout-safe-gutter-x);
-    bottom: -1px;
-    height: 1px;
-    background: color-mix(in oklab, rgb(var(--border)) 70%, transparent);
-  }
-
-  .safe-area-header {
-    padding-block-start: var(--safe-area-top);
-  }
-
-  .safe-area-footer {
-    padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
-  }
-
-  .mobile-menu-safe-bottom {
-    padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
-  }
-
-  .safe-area-fab {
-    inset-inline-end: max(1.25rem, env(safe-area-inset-right));
-    inset-block-end: max(1.25rem, env(safe-area-inset-bottom));
-  }
-
-  @media (min-width: 40rem) {
-    .safe-area-fab {
-      inset-inline-end: max(2rem, env(safe-area-inset-right));
-      inset-block-end: max(2rem, env(safe-area-inset-bottom));
-    }
-  }
-
-  .notebook-brand-kicker {
-    @apply text-[12px] font-semibold tracking-normal text-muted-foreground;
-  }
-
-  .notebook-brand-title {
-    @apply text-[1.05rem] font-semibold tracking-normal text-foreground;
-    text-wrap: balance;
-  }
-
-  .notebook-chip {
-    @apply inline-flex items-center rounded-full border px-3 py-1 text-[12px] font-semibold tracking-normal;
-    border-color: color-mix(in oklab, rgb(var(--border)) 80%, transparent);
-    background: color-mix(in oklab, rgb(var(--card)) 82%, transparent);
-    color: color-mix(in oklab, rgb(var(--foreground)) 68%, transparent);
-    box-shadow: var(--shadow-notebook-ink);
-    min-width: 0;
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-  }
-
-  .notebook-chip[data-tone="active"],
-  .notebook-chip-active {
-    border-color: color-mix(in oklab, rgb(var(--primary)) 42%, transparent);
-    background: color-mix(in oklab, rgb(var(--primary)) 10%, rgb(var(--card)));
-    color: rgb(var(--primary-strong));
-  }
-
-  /* Compact interactive elements keep their visual size but expose the
-     44px hit-area contract (PRODUCT.md) through an invisible overlay.
-     Applied automatically to interactive chips; opt in elsewhere with
-     .hit-area-extend. */
-  .hit-area-extend,
-  a.notebook-chip,
-  button.notebook-chip {
-    position: relative;
-  }
-
-  .hit-area-extend::after,
-  a.notebook-chip::after,
-  button.notebook-chip::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: max(100%, var(--hit-area-min));
-    height: max(100%, var(--hit-area-min));
-    transform: translate(-50%, -50%);
-  }
-
-  .notebook-control-group {
-    @apply flex items-center gap-1 rounded-full border p-1;
-    border-color: color-mix(in oklab, rgb(var(--border)) 82%, transparent);
-    background: color-mix(in oklab, rgb(var(--card)) 82%, transparent);
-    box-shadow: none;
-  }
-
-  .recent-entry-tab {
-    border-color: color-mix(in oklab, rgb(var(--border)) 84%, transparent);
-    background-color: rgb(var(--card) / 0.7);
-    color: color-mix(in oklab, rgb(var(--foreground)) 74%, transparent);
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.05);
-  }
-
-  .recent-entry-tab[data-active="true"] {
-    border-color: color-mix(in oklab, rgb(var(--primary)) 52%, transparent);
-    background-color: color-mix(
-      in oklab,
-      rgb(var(--primary)) 14%,
-      rgb(var(--card))
-    );
-    color: rgb(var(--foreground));
-    box-shadow:
-      var(--shadow-interactive-val),
-      0 0 0 1px color-mix(in oklab, rgb(var(--primary)) 25%, transparent),
-      inset 0 1px 0 rgb(255 255 255 / 0.12);
-  }
-
-  .recent-entry-tab[data-active="false"]:hover {
-    background-color: rgb(var(--surface) / 0.92);
-    border-color: color-mix(in oklab, rgb(var(--primary)) 24%, transparent);
-    transform: translateY(-0.125rem);
-  }
-
-  .modal-surface-panel {
-    background-color: rgb(var(--panel) / 0.98);
-  }
-
-  .modal-safe-frame {
-    --modal-space-block-start: max(1rem, env(safe-area-inset-top));
-    --modal-space-inline-end: max(1rem, env(safe-area-inset-right));
-    --modal-space-block-end: max(1rem, env(safe-area-inset-bottom));
-    --modal-space-inline-start: max(1rem, env(safe-area-inset-left));
-    padding-block: var(--modal-space-block-start) var(--modal-space-block-end);
-    padding-inline: var(--modal-space-inline-start)
-      var(--modal-space-inline-end);
-  }
-
-  .modal-safe-frame .modal-surface-panel {
-    max-height: calc(
-      100dvh - var(--modal-space-block-start) - var(--modal-space-block-end)
-    );
-  }
-
-  @media (max-width: 47.999rem) and (min-height: 32rem) {
-    .modal-safe-frame .modal-surface-panel {
-      margin-block-start: 2.5rem;
-      max-height: calc(
-        100dvh - var(--modal-space-block-start) - var(--modal-space-block-end) -
-          2.5rem
-      );
-    }
-  }
-
-  @media (min-width: 40rem) {
-    .modal-safe-frame {
-      --modal-space-block-start: max(1.5rem, env(safe-area-inset-top));
-      --modal-space-inline-end: max(1.5rem, env(safe-area-inset-right));
-      --modal-space-block-end: max(1.5rem, env(safe-area-inset-bottom));
-      --modal-space-inline-start: max(1.5rem, env(safe-area-inset-left));
-    }
-  }
-
-  @media (min-width: 48rem) {
-    .modal-safe-frame {
-      --modal-space-block-start: max(2.5rem, env(safe-area-inset-top));
-      --modal-space-inline-end: max(2.5rem, env(safe-area-inset-right));
-      --modal-space-block-end: max(2.5rem, env(safe-area-inset-bottom));
-      --modal-space-inline-start: max(2.5rem, env(safe-area-inset-left));
-    }
-  }
-
-  @media (min-width: 80rem) {
-    .modal-safe-frame {
-      --modal-space-block-start: max(4rem, env(safe-area-inset-top));
-      --modal-space-inline-end: max(4rem, env(safe-area-inset-right));
-      --modal-space-block-end: max(4rem, env(safe-area-inset-bottom));
-      --modal-space-inline-start: max(4rem, env(safe-area-inset-left));
-    }
-  }
-
-  .modal-surface-header {
-    background-color: rgb(var(--card) / 0.9);
-  }
-
-  .taxonomy-filter-field {
-    background-color: rgb(var(--card) / 0.82);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.08),
-      0 0 0 1px color-mix(in oklab, rgb(var(--border)) 18%, transparent);
-  }
-
-  .taxonomy-filter-field:focus,
-  .taxonomy-filter-field:focus-visible {
-    background-color: rgb(var(--card) / 0.94);
-  }
-
-  .taxonomy-entry-card {
-    background-color: rgb(var(--panel) / 0.9);
-  }
-
-  .family-shell {
-    position: relative;
-    overflow: hidden;
-  }
-
-  /* Decorative shell gradient and the repeated uppercase corner-pill label were
-     removed (quieter): they violated the "no decorative gradient shells" and
-     "no repeated uppercase eyebrow" rules. Family is shown by the single inline
-     label chip instead. */
-  .family-shell::before {
-    display: none;
-  }
-
-  .family-shell::after {
-    content: none;
-  }
-
-  /* Family shells stay flat. Their low-chroma semantic tints are defined by
-     the matching utilities above; no gradient or decorative glow is added. */
-
-  .notebook-footer-rail {
-    position: relative;
-    overflow: hidden;
-  }
-
-  /* Footer glow gradient removed (quieter): depth comes from the hairline
-     border and surface, not a decorative gradient. */
-  .notebook-footer-rail::before {
-    content: none;
-  }
-
-  .notebook-prose {
-    color: color-mix(in oklab, rgb(var(--foreground)) 88%, transparent);
-    font-size: 1rem;
-    line-height: 1.75;
-    letter-spacing: 0;
-    font-feature-settings:
-      "rlig" 1,
-      "calt" 1;
-  }
-
-  .notebook-prose :where(h2, h3, h4, h5, h6) {
-    font-family: var(--font-display-active);
-    letter-spacing: 0;
-    scroll-margin-top: calc(var(--header-height) + 1.5rem);
-    text-wrap: balance;
-  }
-
-  .notebook-prose :where(p, li) {
-    color: color-mix(in oklab, rgb(var(--foreground)) 82%, transparent);
-    line-height: 1.75;
-    margin-bottom: 1.25em;
-  }
-
-  .notebook-prose .table-wrapper {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    max-width: 100%;
-    border: 1px solid color-mix(in oklab, rgb(var(--border)) 85%, transparent);
-    background: color-mix(in oklab, rgb(var(--card)) 84%, transparent);
-    box-shadow: var(--shadow-notebook-ink);
-    border-radius: 0.5rem;
-    padding: 0.6rem;
-    padding-bottom: 0.75rem;
-  }
-
-  .notebook-prose table th {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    background: color-mix(in oklab, rgb(var(--card)) 96%, transparent);
-  }
-
-  .notebook-prose table tr:nth-child(even) {
-    background-color: color-mix(
-      in oklab,
-      rgb(var(--foreground)) 2.5%,
-      transparent
-    );
-  }
-
-  .notebook-prose blockquote {
-    border: 0;
-    border-inline-start: 1px solid
-      color-mix(in oklab, rgb(var(--foreground)) 20%, rgb(var(--border)));
-    border-radius: 0;
-    background: color-mix(
-      in oklab,
-      rgb(var(--foreground)) 1.5%,
-      rgb(var(--card))
-    );
-    padding: 1rem 1.25rem;
-    font-style: normal;
-    quotes: none;
-    color: color-mix(in oklab, rgb(var(--foreground)) 86%, transparent);
-  }
-
-  .notebook-prose :where(a, code) {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
-  .notebook-prose .notebook-media-frame,
-  .notebook-prose .notebook-figure {
-    display: block;
-    overflow: hidden;
-    border: 1px solid color-mix(in oklab, rgb(var(--border)) 82%, transparent);
-    border-radius: 0.5rem;
-    background: color-mix(in oklab, rgb(var(--card)) 88%, transparent);
-    box-shadow: none;
-  }
-
-  .notebook-prose .notebook-media-image {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .notebook-media-missing {
-    display: flex;
-    min-height: 10rem;
-    width: 100%;
-    min-width: 0;
-    align-items: center;
-    justify-content: center;
-    border-block: 1px solid
-      color-mix(in oklab, rgb(var(--border)) 82%, transparent);
-    background: color-mix(in oklab, rgb(var(--surface)) 78%, transparent);
-    padding: 1.5rem;
-    color: color-mix(in oklab, rgb(var(--foreground)) 70%, transparent);
-    font-size: 0.875rem;
-    line-height: 1.6;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-
-  .notebook-figure > .notebook-media-missing {
-    border-block: 0;
-  }
-
-  .notebook-image-fallback {
-    background: color-mix(in oklab, rgb(var(--surface)) 78%, transparent);
-    overflow-wrap: anywhere;
-  }
-
-  /* Bilingual editorial type roles. Components own spacing and composition;
-     these roles own optical size, weight, line-height, measure, and wrapping. */
-  .type-cover-title,
-  .type-page-title,
-  .type-entry-title,
-  .type-reader-title {
-    font-family: var(--font-display-active);
-    font-weight: 600;
-    letter-spacing: 0;
-    text-wrap: balance;
-    overflow-wrap: anywhere;
-  }
-
-  .type-cover-title {
-    font-size: clamp(2.25rem, calc(1.65rem + 3vw), 4.25rem);
-    line-height: 1.08;
-  }
-
-  :lang(ko) .type-cover-title {
-    font-size: clamp(2.125rem, calc(1.75rem + 2.4vw), 3.75rem);
-    line-height: 1.15;
-    word-break: keep-all;
-  }
-
-  .type-page-title {
-    font-size: clamp(2rem, calc(1.72rem + 1.25vw), 2.75rem);
-    line-height: 1.16;
-  }
-
-  :lang(ko) .type-page-title {
-    font-size: clamp(2rem, calc(1.78rem + 1vw), 2.625rem);
-    line-height: 1.22;
-    word-break: keep-all;
-  }
-
-  .type-entry-title {
-    font-size: clamp(1.125rem, calc(1.04rem + 0.42vw), 1.5rem);
-    line-height: 1.32;
-  }
-
-  :lang(ko) .type-entry-title {
-    line-height: 1.42;
-    word-break: keep-all;
-  }
-
-  .type-page-deck,
-  .type-reader-deck {
-    max-inline-size: 65ch;
-    font-family:
-      var(--font-body-sans), "IBM Plex Sans KR", ui-sans-serif, system-ui,
-      sans-serif;
-    font-size: clamp(1rem, calc(0.965rem + 0.18vw), 1.125rem);
-    font-weight: 400;
-    line-height: 1.8;
-    letter-spacing: 0;
-    text-wrap: pretty;
-    overflow-wrap: anywhere;
-  }
-
-  :lang(ko) :is(.type-page-deck, .type-reader-deck) {
-    line-height: 1.85;
-    word-break: keep-all;
-  }
-
-  .type-reader-title {
-    font-size: clamp(1.875rem, calc(1.4rem + 1.8vw), 2.75rem);
-    line-height: 1.16;
-  }
-
-  [data-content-mode="essay"] .type-reader-title {
-    font-size: clamp(2rem, calc(1.55rem + 1.7vw), 2.75rem);
-    line-height: 1.14;
-  }
-
-  [data-content-mode="til"] .type-reader-title {
-    font-size: clamp(1.75rem, calc(1.45rem + 1.15vw), 2.375rem);
-    line-height: 1.2;
-  }
-
-  :lang(ko) .type-reader-title {
-    line-height: 1.22;
-    word-break: keep-all;
-  }
-
-  .type-reader-prose {
-    width: 100%;
-    /* DESIGN body row: the reader column is 65ch, the same value Tailwind
-       Typography's .prose sets; it applies in both languages. */
-    max-width: 65ch;
-    max-inline-size: 65ch;
-    /* Start-aligned with the reader title: a centered 65ch column inside a
-       wider plane started the prose ~46px inside the heading edge. */
-    margin-inline: 0 auto;
-    font-size: 1.0625rem;
-    line-height: 1.8;
-    letter-spacing: 0;
-  }
-
-  [data-content-mode="til"] .type-reader-prose {
-    font-size: 1rem;
-    line-height: 1.75;
-  }
-
-  .type-reader-prose :where(p, li) {
-    font-size: inherit;
-    line-height: inherit;
-    text-wrap: pretty;
-  }
-
-  .notebook-prose :where(p, li) {
-    text-wrap: pretty;
-  }
-
-  .type-reader-prose :where(h2) {
-    font-size: clamp(1.5rem, calc(1.38rem + 0.58vw), 1.75rem);
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
-  .type-reader-prose :where(h3) {
-    font-size: clamp(1.25rem, calc(1.18rem + 0.34vw), 1.375rem);
-    font-weight: 600;
-    line-height: 1.42;
-  }
-
-  .type-reader-prose :where(strong) {
-    font-weight: 600;
-  }
-
-  [data-content-mode="essay"] .type-reader-prose :where(h2, h3) {
-    font-family: var(--font-display-active);
-  }
-
-  [data-content-mode="technical"] .type-reader-prose :where(h2, h3),
-  [data-content-mode="til"] .type-reader-prose :where(h2, h3) {
-    font-family:
-      var(--font-body-sans), "IBM Plex Sans KR", ui-sans-serif, system-ui,
-      sans-serif;
-  }
-
-  /* JetBrains Mono carries digits and Latin only; Hangul and the word space
-     fall through to the body sans, not a system monospace face (DESIGN
-     metadata row). --font-meta-mono is the same face with a unicode-range
-     that leaves out U+0020, so "2026년 10월 21일" keeps body-sans spacing. */
-  .type-meta {
-    font-family:
-      var(--font-meta-mono), var(--font-body-sans), "IBM Plex Sans KR",
-      ui-monospace, monospace;
-    font-size: 0.8125rem;
-    font-weight: 400;
-    line-height: 1.6;
-    letter-spacing: 0;
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-  }
-
-  .type-code-block {
-    font-family:
-      var(--font-display-mono), "JetBrains Mono", ui-monospace, monospace;
-    font-size: 0.875rem;
-    font-weight: 400;
-    line-height: 1.7;
-    letter-spacing: 0;
-    font-variant-ligatures: none;
-    tab-size: 2;
-  }
-
-  .code-block-wrapper pre,
-  [data-til-code-preview] {
-    font-family:
-      var(--font-display-mono), "JetBrains Mono", ui-monospace, monospace;
-    font-size: 0.875rem;
-    line-height: 1.7;
-    font-variant-ligatures: none;
-    tab-size: 2;
-  }
-
-  .type-folio {
-    font-family:
-      var(--font-display-mono), "JetBrains Mono", var(--font-body-sans),
-      "IBM Plex Sans KR", ui-monospace, monospace;
-    font-size: 0.75rem;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: 0;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .type-classmark {
-    font-family:
-      var(--font-display-mono), "JetBrains Mono", var(--font-body-sans),
-      "IBM Plex Sans KR", ui-monospace, monospace;
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.035em;
-  }
-
-  .dark .type-reader-prose :where(p, li) {
-    color: color-mix(in oklab, rgb(var(--foreground)) 88%, transparent);
-  }
-
-  /* Single caption authority. Scoped to the class rather than to `.notebook-prose`
-     so a caption keeps one size and one ink value wherever a figure appears; the
-     markdown pipeline therefore emits a bare <figcaption> and lets this rule own it. */
-  .notebook-figcaption,
-  .type-thumbnail-caption {
-    font-size: 0.8rem;
-    line-height: 1.6;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-wrap: pretty;
-    color: color-mix(in oklab, rgb(var(--foreground)) 70%, transparent);
-  }
-
-  .notebook-figcaption {
-    border-top: 1px solid
-      color-mix(in oklab, rgb(var(--border)) 75%, transparent);
-    padding: 0.85rem 1rem 1rem;
-  }
 
-  /* The cover title is the notebook's single authored entrance. Its clipping
-     reads like a line being typeset; every supporting region stays immediately
-     visible instead of repeating the same fade-and-rise choreography. */
-  .home-cover-typeset {
-    animation: home-cover-typeset 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  html[data-theme="dark"] {
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .home-cover-typeset {
-      animation: none;
-      clip-path: none;
+    html {
+      scroll-behavior: auto;
     }
   }
 
-  /* Full-bleed parchment pacing band inside the constrained notebook main:
-     margins pull the background to the viewport edges, padding restores the
-     original content alignment. */
-  .home-band-bleed {
-    margin-inline: calc(50% - 50vw);
-    padding-inline: calc(50vw - 50%);
+  body {
+    background-color: var(--nb-canvas);
+    color: var(--nb-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
   }
 
-  /* When the bleed band is the last block on the page, swallow the
-     notebook-main bottom padding (same clamp) so the band closes flush
-     against the footer instead of trailing into a dead zone. */
-  .home-band-close {
-    margin-bottom: calc(-1 * clamp(3rem, 5vw, 4.5rem));
-  }
-}
-
-@keyframes home-cover-typeset {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(-0.08em 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html:focus-within {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-@media (forced-colors: active) {
   :focus-visible {
-    outline: 2px solid Highlight;
+    outline: 2px solid var(--nb-accent);
     outline-offset: 2px;
-    outline-color: Highlight;
-  }
-
-  .notebook-media-missing,
-  .notebook-image-fallback {
-    border: 1px solid CanvasText;
-    border-color: CanvasText;
   }
 }
 
-@utility content-visibility-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 180px;
+/* Reader Font-Size Toggle Scale */
+.reader-article-prose {
+  --reader-font-size: 1rem;
+  font-size: var(--reader-font-size);
+  line-height: 1.86;
+  color: var(--nb-ink);
 }
 
-@utility scrollbar-thin {
-  &::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
-  }
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  &::-webkit-scrollbar-thumb {
-    background-color: rgb(var(--border));
-    border-radius: 9999px;
-  }
+.reader-article-prose[data-reader-size="sm"] {
+  --reader-font-size: 0.9375rem;
 }
 
-/* prose writing surface */
-.prose {
-  --tw-prose-body: rgb(var(--foreground));
-  --tw-prose-headings: rgb(var(--foreground));
-  --tw-prose-links: rgb(var(--primary-strong));
-  --tw-prose-bold: rgb(var(--foreground));
-  --tw-prose-quotes: rgb(var(--muted-foreground));
-  --tw-prose-quote-borders: rgb(var(--primary));
-  --tw-prose-counters: rgb(var(--muted-foreground));
-  --tw-prose-bullets: rgb(var(--muted-foreground));
-  line-height: 1.8;
+.reader-article-prose[data-reader-size="md"] {
+  --reader-font-size: 1rem;
 }
 
-.prose :where(p, li) {
-  line-height: 1.75;
+.reader-article-prose[data-reader-size="lg"] {
+  --reader-font-size: 1.09375rem;
 }
 
-.prose blockquote {
-  border: 0;
-  border-inline-start: 1px solid
-    color-mix(in oklab, rgb(var(--foreground)) 20%, rgb(var(--border)));
-  background-color: color-mix(
-    in oklab,
-    rgb(var(--foreground)) 1.5%,
-    rgb(var(--card))
-  );
-  padding: 1rem 1.25rem;
-  border-radius: 0;
-  font-style: normal;
-  color: rgb(var(--foreground));
+.reader-article-prose[data-reader-size="xl"] {
+  --reader-font-size: 1.1875rem;
 }
 
-/* Callout Styles */
-.callout {
-  padding: 0.75rem 1rem;
-  border-radius: 0.375rem;
-  border: 1px solid;
-  margin: 1rem 0;
+.reader-article-prose h1 {
+  display: none;
 }
 
-.callout-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.reader-article-prose h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
-  font-size: 1rem;
-  letter-spacing: 0;
+  color: var(--nb-ink);
+  scroll-margin-top: 6rem;
 }
 
-/* callout variants — keyed on data-callout-type (set by remarkObsidianCallouts) */
-.callout[data-callout-type="note"],
-.callout-note {
-  border-color: rgb(var(--primary));
-  background-color: color-mix(in srgb, rgb(var(--primary)) 8%, transparent);
-  color: rgb(var(--foreground));
+.reader-article-prose h3 {
+  margin-top: 1.9rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--nb-ink);
+  scroll-margin-top: 6rem;
 }
 
-.callout[data-callout-type="info"],
-.callout-info {
-  border-color: rgb(var(--primary));
-  background-color: color-mix(in srgb, rgb(var(--primary)) 8%, transparent);
-  color: rgb(var(--foreground));
-}
-
-.callout[data-callout-type="warning"],
-.callout[data-callout-type="caution"],
-.callout-warning {
-  border-color: var(--callout-warning-border);
-  background-color: var(--callout-warning-bg);
-  color: rgb(var(--foreground));
-}
-
-.callout[data-callout-type="danger"],
-.callout[data-callout-type="error"],
-.callout-danger,
-.callout-error {
-  border-color: var(--callout-danger-border);
-  background-color: var(--callout-danger-bg);
-  color: rgb(var(--foreground));
-}
-
-.callout[data-callout-type="tip"],
-.callout[data-callout-type="success"],
-.callout-success {
-  border-color: var(--callout-success-border);
-  background-color: var(--callout-success-bg);
-  color: rgb(var(--foreground));
-}
-@utility hit-area-standard {
-  @apply flex items-center justify-center;
-  min-height: var(--hit-area-min);
-  min-width: var(--hit-area-min);
-}
-
-/* The publication's single focus treatment. Extracted because the same three
-   utilities were repeated inline 78 times; one owner keeps the ring identical
-   across surfaces and gives DESIGN.md's --ring contract a place to change. */
-@utility focus-ring {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
-}
-
-/* Recovery links inside empty states. Posts, Blog, and TIL each declared this
-   string locally and one copy had already lost its inline padding. */
-@utility recovery-link {
-  /* In-sentence link: no forced 44px width, so Korean particles stay
-     attached ("태그나 검색으로"); the row height keeps the touch target. */
-  @apply inline-flex min-h-11 items-center rounded-sm px-0.5 underline decoration-border underline-offset-4 transition-colors hover:text-primary;
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
-}
-
-@utility collapsible-content {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.2s ease-out;
-}
-@utility collapsible-content-open {
-  grid-template-rows: 1fr;
-}
-
-/* Vertical rhythm utilities */
-@utility vr-block {
-  margin-bottom: var(--spacing-vr-block);
-}
-@utility vr-section {
-  margin-bottom: var(--spacing-vr-section);
-}
-@utility vr-tight {
-  margin-bottom: var(--spacing-vr-tight);
-}
-
-/* KO/EN mixed-language body text */
-@utility prose-bilingual {
-  line-height: 1.8;
+.reader-article-prose p {
+  margin-top: 1.15rem;
+  margin-bottom: 1.15rem;
+  color: var(--nb-ink);
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
-/* prose table — sticky header + zebra striping */
-.prose .table-wrapper {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  border: 1px solid color-mix(in oklab, rgb(var(--border)) 82%, transparent);
-  border-radius: 0.5rem;
-  background: color-mix(in oklab, rgb(var(--card)) 84%, transparent);
-  padding: 0.6rem;
-  padding-bottom: 0.75rem;
+.reader-article-prose a {
+  color: var(--nb-category-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.prose table th,
-.prose table td,
-.notebook-prose table th,
-.notebook-prose table td {
-  min-width: 10rem;
-  padding: 0.75rem !important;
+.reader-article-prose ul,
+.reader-article-prose ol {
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.reader-article-prose ul {
+  list-style-type: disc;
+}
+
+.reader-article-prose ol {
+  list-style-type: decimal;
+}
+
+.reader-article-prose li {
+  margin-top: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.reader-article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.reader-article-prose th,
+.reader-article-prose td {
+  border: 1px solid var(--nb-rim);
+  padding: 0.65rem 0.85rem;
   text-align: left;
   vertical-align: top;
-  border: 1px solid rgb(var(--border));
-  overflow-wrap: anywhere;
 }
 
-.prose table,
-.notebook-prose table {
-  width: max-content;
-  min-width: 100%;
-  margin: 0;
+.reader-article-prose th {
+  background-color: var(--nb-canvas-subtle);
+  font-weight: 600;
 }
 
-.prose thead th {
-  position: sticky;
-  top: 0;
-  background-color: rgb(var(--surface));
-  border-bottom: 2px solid rgb(var(--border));
-  white-space: nowrap;
+.reader-article-prose blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--nb-rim);
+  border-radius: 0.875rem;
+  background-color: var(--nb-canvas-subtle);
+  color: var(--nb-ink-secondary);
 }
 
-.prose tbody tr:nth-child(even) {
-  background-color: color-mix(in srgb, rgb(var(--surface)) 50%, transparent);
+.reader-article-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--nb-rim);
+  background-color: var(--nb-canvas-subtle);
 }
 
-/* KaTeX block math overflow */
-.prose .math.math-display,
-.math.math-display {
+/* Shiki Dual-Theme Code Blocks */
+.reader-article-prose pre.shiki {
+  margin: 1.5rem 0;
+  padding: 1.15rem 1.25rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--nb-rim);
+  background-color: var(--nb-surface);
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 0.5rem 0;
-}
-
-/* KaTeX inline size normalization */
-.prose .math.math-inline .katex,
-.math.math-inline .katex {
-  font-size: 1em;
-}
-
-/* prose footnotes — GFM (remark-gfm): styled section + legible refs.
-   Without this the "Footnotes" h2 inherits the giant bordered prose-h2
-   treatment and refs render sub-readable. */
-.prose .footnotes,
-.notebook-prose .footnotes {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgb(var(--border));
-  font-size: 0.9375rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
   line-height: 1.7;
-  color: rgb(var(--muted-foreground));
-}
-.prose .footnotes h2,
-.notebook-prose .footnotes h2 {
-  margin: 0 0 0.75rem;
-  padding: 0;
-  border: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: rgb(var(--foreground));
-}
-.prose .footnotes li:target,
-.notebook-prose .footnotes li:target {
-  background-color: color-mix(in oklab, rgb(var(--primary)) 6%, transparent);
-  border-radius: var(--radius-sm);
-}
-.prose [data-footnote-ref],
-.notebook-prose [data-footnote-ref] {
-  padding: 0 0.15em;
-  font-weight: 600;
-  color: rgb(var(--primary-strong));
-  text-decoration: none;
-}
-.prose [data-footnote-backref],
-.notebook-prose [data-footnote-backref] {
-  margin-left: 0.35em;
-  color: rgb(var(--primary-strong));
-  text-decoration: none;
 }
 
-/* Shiki dual-theme light/dark switching */
-.shiki {
-  background-color: transparent !important; /* Let the wrapper handle background or use variables */
-}
-
-.shiki,
-.shiki span {
+.reader-article-prose pre.shiki span {
   color: var(--shiki-light);
 }
 
-:root {
-  --shiki-light-bg: transparent;
-  --shiki-dark-bg: transparent;
+html[data-theme="dark"] .reader-article-prose pre.shiki {
+  background-color: var(--nb-surface);
 }
 
-.dark .shiki,
-.dark .shiki span {
+html[data-theme="dark"] .reader-article-prose pre.shiki span {
   color: var(--shiki-dark);
 }
 
-.code-block-wrapper {
-  min-width: 0;
-  max-width: 100%;
-  background-color: rgb(var(--product-dark));
-  border-color: rgb(var(--product-dark-border));
-  color: rgb(var(--product-dark-foreground));
+/* ============================================================================
+ * 3-Plane 2.5D Spatial Parallax & Utility Classes (Nano Banana Parallax)
+ * Consumes --p (0..1 scroll progress), --mx / --my (-1..1 fine pointer).
+ * ============================================================================ */
+
+.nb-parallax-layer {
+  transform-origin: center center;
 }
 
-.code-block-wrapper .shiki,
-.code-block-wrapper .shiki span {
-  color: var(--shiki-dark) !important;
+.nb-hero-plane-0 {
+  transform: scale(calc(1.06 + var(--p, 0) * 0.05))
+    translate3d(
+      calc(var(--mx, 0) * -8px),
+      calc(var(--p, 0) * -22px + var(--my, 0) * -5px),
+      0
+    );
 }
 
-.code-block-wrapper pre,
-.code-block-wrapper code {
-  background: transparent;
-  color: rgb(var(--product-dark-foreground));
+.nb-hero-plane-1 {
+  transform: scale(calc(1.04 + var(--p, 0) * 0.09))
+    translate3d(
+      calc(var(--mx, 0) * -15px),
+      calc(var(--p, 0) * -48px + var(--my, 0) * -8px),
+      0
+    );
 }
 
-.code-block-wrapper pre {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
+.nb-hero-plane-2 {
+  transform-origin: 92% 92%;
+  transform: scale(calc(1.04 + var(--p, 0) * 0.14))
+    translate3d(
+      calc(var(--p, 0) * 28px + var(--mx, 0) * -24px),
+      calc(var(--p, 0) * -92px + var(--my, 0) * -12px),
+      0
+    );
 }
 
-@media (hover: none), (pointer: coarse) {
-  .copy-button {
-    opacity: 1;
+.nb-hero-editorial-panel {
+  transform: translate3d(0, calc(var(--p, 0) * -44px), 0);
+  opacity: clamp(0.25, calc(1 - var(--p, 0) * 0.65), 1);
+}
+
+.nb-hero-editorial-panel > p:first-child {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.nb-hero-scroll-cue {
+  opacity: clamp(0, calc(1 - var(--p, 0) * 4), 1);
+  transform: translate3d(0, calc(var(--p, 0) * 14px), 0);
+}
+
+.nb-substage-plane-0 {
+  transform: scale(1.08)
+    translate3d(
+      calc(var(--mx, 0) * -8px),
+      calc(var(--p, 0) * -28px + var(--my, 0) * -5px),
+      0
+    );
+}
+
+.nb-portal-parallax {
+  transform: scale(1.08)
+    translate3d(
+      calc(var(--card-mx, 0) * -10px),
+      calc(var(--card-my, 0) * -7px),
+      0
+    );
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile portrait sightline framing: center on right window mountain peaks */
+@media (max-width: 767px) {
+  [data-ds-hero-track] .nb-hero-plane-0 img,
+  [data-ds-hero-track] .nb-hero-plane-1 img,
+  [data-ds-hero-track] .nb-hero-plane-2 img {
+    object-position: 80% 50% !important;
   }
 }
 
-/* Dark mode: suppress light-mode overlay gradients */
-.dark .notebook-body::before {
+@media (prefers-reduced-motion: reduce) {
+  .nb-hero-plane-0,
+  .nb-hero-plane-1,
+  .nb-hero-plane-2,
+  .nb-hero-editorial-panel,
+  .nb-hero-scroll-cue,
+  .nb-substage-plane-0,
+  .nb-portal-parallax {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
+/* Below-the-fold rendering containment & scrollbar helpers */
+.nb-cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+.nb-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.nb-no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-.dark .notebook-main::before {
-  background: var(--notebook-grid);
-  opacity: 0.3;
-}
-
-/* Language-aware display identity: bundled Korean sans, bundled Latin serif. */
-body.notebook-body :is(h1, .font-display, .font-serif) {
-  font-family: var(--font-display-active);
-  letter-spacing: 0;
-}
-
-/* DESIGN body row: Latin text holds to 56ch, under 80 characters in the body
-   face (64ch measured 86–88). The cap applies to running text only, so code,
-   tables, figures and maps keep the shared reader width in both languages.
-   Unlayered on purpose: Tailwind Typography's .prose rules sit in the
-   utilities layer and would beat any rule inside @layer components. */
-:lang(en) :is(.type-reader-prose, .notebook-prose) :where(p, li, blockquote) {
-  max-inline-size: 56ch;
+.nb-film-grain {
+  background-image: radial-gradient(rgba(28, 25, 23, 0.18) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
 }

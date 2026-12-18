@@ -1,0 +1,125 @@
+import React, { Suspense } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { EntryReaderView } from "@/components/EntryReaderView";
+import { JsonLdScript } from "@/components/JsonLdScript";
+import { loadLocaleContent } from "@/lib/content-loader";
+import {
+  buildBlogPostingJsonLd,
+  buildBreadcrumbJsonLd,
+} from "@/lib/safe-json-ld";
+import { buildLocalizedMetadata, resolveOgImageUrl } from "@/lib/seo";
+import {
+  getCachedImageManifest,
+  getCachedLocaleBundle,
+  isValidLocale,
+} from "@/lib/site-data";
+import type { StreamEntryStub } from "@/lib/streams";
+
+export async function generateStaticParams() {
+  const [ko, en] = await Promise.all([
+    loadLocaleContent("ko"),
+    loadLocaleContent("en"),
+  ]);
+  return [
+    ...ko.entries.map((entry) => ({ locale: "ko", slug: entry.slug })),
+    ...en.entries.map((entry) => ({ locale: "en", slug: entry.slug })),
+  ];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!isValidLocale(locale)) return {};
+  const bundle = await getCachedLocaleBundle(locale);
+  const entry = bundle.entries.find((e) => e.slug === slug);
+  if (!entry) return {};
+
+  const ogImage = resolveOgImageUrl({ cover: entry.cover, topic: entry.topic });
+
+  return buildLocalizedMetadata({
+    locale,
+    title: entry.title,
+    description: entry.description,
+    canonicalPath: `/${locale}/entries/${entry.slug}/`,
+    counterpartCheck: {
+      kind: "entry",
+      slug: entry.slug,
+      koPath: `/ko/entries/${entry.slug}/`,
+      enPath: `/en/entries/${entry.slug}/`,
+    },
+    ogImage,
+    ogType: "article",
+    publishedTime: entry.date,
+    tags: entry.tags,
+  });
+}
+
+export default async function EntryPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  if (!isValidLocale(locale)) notFound();
+
+  const [dict, bundle] = await Promise.all([
+    getDictionary(locale),
+    getCachedLocaleBundle(locale),
+  ]);
+  const entry = bundle.entries.find((e) => e.slug === slug);
+  if (!entry) notFound();
+
+  const manifest = getCachedImageManifest();
+  const ogImage = resolveOgImageUrl({ cover: entry.cover, topic: entry.topic });
+
+  const streamEntries: StreamEntryStub[] = bundle.entries.map((e) => ({
+    slug: e.slug,
+    title: e.title,
+    topic: e.topic,
+    date: e.date,
+    url: e.url,
+  }));
+
+  const wordCount = entry.rendered.plainText
+    ? entry.rendered.plainText.split(/\s+/).length
+    : undefined;
+
+  const blogPosting = buildBlogPostingJsonLd({
+    locale,
+    url: `/${locale}/entries/${entry.slug}/`,
+    title: entry.title,
+    description: entry.description,
+    datePublished: entry.date,
+    tags: entry.tags,
+    topic: entry.topic,
+    imageUrl: ogImage,
+    wordCount,
+  });
+
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "buenhyden", path: `/${locale}/` },
+    { name: dict.archive.title, path: `/${locale}/archive/` },
+    { name: entry.title, path: `/${locale}/entries/${entry.slug}/` },
+  ]);
+
+  return (
+    <>
+      <JsonLdScript data={blogPosting} />
+      <JsonLdScript data={breadcrumb} />
+      <Suspense fallback={null}>
+        <EntryReaderView
+          locale={locale}
+          dict={dict}
+          manifest={manifest}
+          entry={entry}
+          streamEntries={streamEntries}
+        />
+      </Suspense>
+    </>
+  );
+}
