@@ -1,6 +1,6 @@
 ---
 title: "Quality and Verification Policy"
-version: "2.1.0"
+version: "3.0.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -146,18 +146,28 @@ change.
 
 ##### CI Gate Placement
 
-| Stage      | Owner                    | Runs                                                                                                                                    |
-| :--------- | :----------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Pre-commit | `.husky/pre-commit`      | Staged format and lint, lifecycle and metadata audits                                                                                   |
-| Commit     | `.husky/commit-msg`      | Commitlint with the shared message contract                                                                                             |
-| PR         | `ci.yml`                 | Path-selected jobs: publication changes run the content and boundary checks; code changes run static, test, governance and build checks |
-| Main push  | `pages-build-deploy.yml` | The production build, the export checks and the Pages deployment                                                                        |
-| Release    | `release.yml`            | Release Please version and changelog                                                                                                    |
+Every QA and CI/CD stage owns a distinct responsibility aligned with the
+condensed GitFlow model (`feature/* -> dev -> main`, `hotfix/* -> main`,
+`publication/* -> main`) so checks are **never needlessly duplicated** across
+stages:
 
-All jobs run on GitHub-hosted runners. A pull request from a stranger runs with
-a read-only token and no secrets; the deployment job alone uses the
-`github-pages` environment. A local PASS and a hosted PASS check different
-inputs and are not interchangeable.
+| Stage                                                        | Trigger / Owner                               | Runs (Unique Responsibility)                                                                                                                                                                                                                                                   | Intentionally Not Repeated                                                                                                      |
+| :----------------------------------------------------------- | :-------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
+| Pre-commit                                                   | `.husky/pre-commit` (`feature/*`, `hotfix/*`) | Staged-only fast hygiene: Prettier check, repository boundary, staged ESLint, staged lifecycle & metadata-revision audits                                                                                                                                                      | Full `typecheck`, Vitest, Next.js build, Playwright E2E                                                                         |
+| Commit                                                       | `.husky/commit-msg`                           | Commitlint with the shared Conventional Commit contract (`<=75` chars)                                                                                                                                                                                                         | Code or test execution                                                                                                          |
+| Pre-push                                                     | `.husky/pre-push`                             | Operator global hook chain (secret scan) only                                                                                                                                                                                                                                  | Defers repo QA to PR CI                                                                                                         |
+| Integration PR (`PR -> dev`)                                 | `ci.yml` (Fast Integration Tier)              | Path-selected fast checks: `code` (`lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`), `documents` (Stage 99 profiles, 5x index parity, package coherence, agent imports, boundary, lifecycle range), and `content_contracts` (when content/config touched) | Heavy `next build`, Playwright Chromium install & `test:e2e`, Pages deployment                                                  |
+| Promotion PR (`dev -> main`)                                 | `ci.yml` (Release / Promotion Tier)           | Full release-candidate verification: `release_verification` (`validate:config-contracts`, `validate:draft-guard:strict`, `validate:boundary`, `prebuild`, `build`, `verify:export`, Playwright `test:e2e`) plus `documents` lifecycle range check                              | Redundant `code` (`lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`) already gated on every merge into `dev` |
+| Direct Production PR (`hotfix/*`, `publication/*` -> `main`) | `ci.yml` (Direct Production Tier)             | All applicable tiers (`code`, `documents`, and `release_verification`) because the branch bypasses `dev`                                                                                                                                                                       | Live CDN smoke (runs post-deploy)                                                                                               |
+| Main push (Production Delivery)                              | `pages-build-deploy.yml`                      | Clean provenance rebuild (`prebuild` -> `build` -> `verify:export`), artifact boundary & SHA-256 manifest audit, GitHub Pages deploy, live `smoke_post_deploy` against `https://buenhyden.github.io/`                                                                          | `lint`, `typecheck`, Vitest, Playwright E2E, document audits                                                                    |
+| Release                                                      | `release.yml` (`push -> main`)                | Release Please version bump and `CHANGELOG.md` PR                                                                                                                                                                                                                              | Build or test repetition                                                                                                        |
+
+All jobs run on GitHub-hosted runners. The final `ci` aggregator job requires
+`changes == 'success'` and every tiered job to be `'success'` or `'skipped'`,
+providing one stable required status check for both `dev` and `main`. A pull
+request from a stranger runs with a read-only token and no secrets; the
+deployment job alone uses the `github-pages` environment. A local PASS and a
+hosted PASS check different inputs and are not interchangeable.
 
 ###### Check-to-contract map
 

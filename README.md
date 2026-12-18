@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io"
-version: "3.0.1"
+version: "3.0.2"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
@@ -108,11 +108,13 @@ npm run dev
 
 ### Help
 
-배포 흐름([문서](./docs/README.md), `RUN-0003`):
+배포 및 브랜치 흐름([문서](./docs/README.md), `WS-PRC-0004`·`RUN-0003`):
 
-1. PR 단계에서 CI 워크플로(`.github/`)가 변경 범위에 따라 계약·단위·린트·타입·워크플로·문서·정적 빌드 검증을 실행합니다.
-2. `main` 병합(또는 승인된 수동 실행) 시 Pages 배포 워크플로가 외부 비밀값 없이 자급자족으로 `npm ci` -> `npm run prebuild` -> `npm run build` -> `npm run verify:export`를 수행하고 `./out`을 업로드해 GitHub Pages에 배포합니다.
-3. 배포 직후 `smoke_post_deploy`가 대표 라우트, 정적 피드/검색 색인, `404` 응답, HTML 서명(`data-site-signature`, `data-source-sha`)을 검증합니다.
+- 브랜치 전략은 실무 축약형("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`", 긴급 수정 `hotfix/*` -> `main` 후 `dev` 역병합)을 따릅니다.
+
+1. `feature/* -> dev` 통합 PR에서는 CI 워크플로(`.github/`)가 Fast Integration Tier(린트·타입·계약·단위·워크플로·문서·콘텐츠 계약 검사)를 실행하고 무거운 정적 빌드·Playwright E2E는 중복 실행하지 않습니다.
+2. `dev -> main` 승격 PR(또는 `hotfix/*`·`publication/*` -> `main`)에서는 Release/Promotion Tier(정적 내보내기 빌드·`verify:export`·Playwright E2E·문서 범위 감사)를 실행하며, `dev`에서 이미 검증된 단위·린트 검사는 중복하지 않습니다.
+3. `main` 병합(또는 승인된 수동 실행) 시 Pages 배포 워크플로가 외부 비밀값 없이 자급자족으로 `npm ci` -> `npm run prebuild` -> `npm run build` -> `npm run verify:export`를 수행하고 `./out`을 GitHub Pages에 배포한 뒤 `smoke_post_deploy`로 라이브 라우트·피드·404·HTML 서명을 검증합니다.
 
 ### Related Documentation
 

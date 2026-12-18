@@ -1,6 +1,6 @@
 ---
 title: "배포 Runbook"
-version: "2.0.0"
+version: "2.1.0"
 type: "operation/runbook"
 status: "active"
 owner: "devops-engineer"
@@ -15,7 +15,7 @@ layer: "operations"
 
 ### Trigger
 
-사용자가 공개 블로그(`https://buenhyden.github.io/`)의 배포 또는 배포 재시도를 명시적으로 요청했을 때 사용한다. `main`에 병합하면 배포 workflow가 자동으로 시작되므로, 병합 승인이 곧 배포 승인이다. 로컬 검증 성공은 원격 작업 승인이 아니다.
+사용자가 공개 블로그(`https://buenhyden.github.io/`)의 배포 또는 배포 재시도를 명시적으로 요청했을 때 사용한다. 일반 변경은 `feature/* -> dev` 통합을 거쳐 `dev -> main` 승격 PR로, 긴급 수정은 `hotfix/* -> main` PR로 진입하며, `main`에 병합하면 배포 workflow가 자동으로 시작되므로 `main` 병합 승인이 곧 배포 승인이다. 로컬 검증 성공은 원격 작업 승인이 아니다.
 
 ### Targets
 
@@ -69,7 +69,7 @@ layer: "operations"
    `prebuild`는 `scripts/media/build-content-media.mjs`, `scripts/validate/validate-config-contracts.mjs`, `scripts/content/generate-static-seo-and-search.mjs`를 순서대로 실행해 `public/{search-index.{ko,en}.json,rss.{ko,en}.xml,feed.xml,sitemap.xml,robots.txt,.nojekyll}`을 생성한다. `verify:export`는 `scripts/audit/verify-static-export.mjs`로 `./out/`의 `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크, 언어 격리, JSON-LD 안전성, 비즈니스/개발 잔재 부재를 검증한다.
 
 3. 병합, 수동 실행, 재시도, rollback의 작업 승인을 각각 확인한다.
-4. `main`에 병합하거나 승인된 수동 실행을 한다. workflow는 `npm ci`, `npm run prebuild`, `npm run build`, `npm run verify:export`를 실행하고, `./out` 경계 검사 및 SHA-256 매니페스트 검증 후 `actions/upload-pages-artifact` (`path: ./out`) -> `actions/deploy-pages`로 배포한다.
+4. `dev -> main` 승격 PR(또는 `hotfix/* -> main` PR)에서 Release/Promotion Tier(`prebuild`, `build`, `verify:export`, `test:e2e`)가 통과한 뒤 `main`에 병합하거나 승인된 수동 실행을 한다. `pages-build-deploy.yml`은 중복 린트·단위·E2E를 반복하지 않고, `main`의 정확한 커밋에서 `npm ci` -> `npm run prebuild` -> `npm run build` -> `npm run verify:export`와 `./out` 경계·SHA-256 매니페스트 검증만 수행한 뒤 `actions/upload-pages-artifact` (`path: ./out`) -> `actions/deploy-pages`로 배포한다. `hotfix/*` 또는 `publication/*`를 `main`에 병합한 뒤에는 `dev`에 역병합해 동기화한다.
 5. 배포 완료 후 `smoke_post_deploy`가 `/`, `/ko/`, `/en/`, `/ko/archive/`, `/en/archive/`, `/ko/pages/about/`, `/en/pages/about/`, `/ko/pages/projects/`, `/ko/pages/skills/`, `/ko/privacy/`, 정적 피드/사이트맵 및 `404` 응답의 `data-site-signature`와 `data-source-sha`를 검증한다.
 
 ### Stop Conditions

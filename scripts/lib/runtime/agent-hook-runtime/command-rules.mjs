@@ -28,7 +28,9 @@ function gitSubcommandIndex(tokens, gitIndex, end, environment) {
 }
 
 function protectedGitRef(value) {
-  return typeof value === "string" && /(?:^|[:/])main(?::|$)/u.test(value);
+  return (
+    typeof value === "string" && /(?:^|[:/])(?:main|dev)(?::|$)/u.test(value)
+  );
 }
 
 // Subcommands that can set aside or discard the user's uncommitted work or index.
@@ -362,8 +364,8 @@ const PUSH_VALUE_OPTIONS = new Set(["-o", "--push-option"]);
 
 /**
  * A push is allowed without a prompt, so the guard fails closed: one remote and
- * explicit refspecs naming a branch that is not main, without force. A bare
- * push or `HEAD` would follow the current branch, which may be main.
+ * explicit refspecs naming a branch that is not main or dev, without force. A bare
+ * push or `HEAD` would follow the current branch, which may be main or dev.
  */
 function pushBlocked(args) {
   const positionals = [];

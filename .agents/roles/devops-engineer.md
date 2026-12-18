@@ -1,6 +1,6 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.2.1"
+version: "1.2.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -56,9 +56,11 @@ Apply the DevOps Engineer responsibilities below as the authoritative contract f
   `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `build`,
   `verify:export`, `test:e2e`).
   The pre-commit hook is a separate read-only staged gate. On GitHub-hosted
-  runners, `.github/workflows/ci.yml` checks pull requests and
-  `pages-build-deploy.yml` builds the static export and deploys it to GitHub
-  Pages; a remote success is not local QA evidence.
+  runners, `.github/workflows/ci.yml` routes non-duplicated tiers across
+  `feature/* -> dev` (fast integration checks) and `dev -> main` / `hotfix/* -> main`
+  (release export build + Playwright E2E), and `pages-build-deploy.yml`
+  rebuilds and deploys `main` to GitHub Pages without repeating unit/E2E suites;
+  a remote success is not local QA evidence.
 - **Environment**: Node.js >= 26 and a Next.js App Router static export
   (`output: "export"`) served by GitHub Pages using the vendored
   `vendor/design-system` package with zero repository secrets.
