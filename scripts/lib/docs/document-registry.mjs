@@ -34,7 +34,7 @@ const DOCUMENT_CONTRACTS_PATH = relative(
   DOCUMENT_CONTRACTS_ROOT,
 ).replaceAll("\\", "/");
 export const PROFILE_REGISTRY_PATH =
-  "config/contracts/document-profile-registry.json";
+  "config/schemas/document-profile-registry.json";
 export const EXTERNAL_REGISTRY_PATHS = Object.freeze([
   `${DOCUMENT_CONTRACTS_PATH}/format-profile-registry.json`,
   PROFILE_REGISTRY_PATH,

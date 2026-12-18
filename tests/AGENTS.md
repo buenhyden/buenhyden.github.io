@@ -17,7 +17,7 @@ file adds what is specific to this root.
 
 ### Allowed Scope
 
-The site's tests grouped by kind: `unit`, `integration`, `e2e` (browser), `node`, with shared `support` code and `fixtures`. A test protects a current behaviour; a test of removed behaviour is deleted with it.
+The site's tests grouped by kind: `contracts` (content, taxonomy, schema, boundary), `unit` (loader, search, sanitize, components, scripts), and `e2e` (Playwright checks on `./out`). A test protects a current behaviour; a test of removed behaviour is deleted with it.
 
 QA scope, as defined in [Scopes](../.agents/governance/scopes.md). Work outside it needs its own approval.
 
@@ -83,9 +83,10 @@ approvals, results or independent reviews.
 ### Checks
 
 ```bash
+npm run test:contracts
 npm run test:unit
-npm run test:integration
-npm run test:node
+npm run test:workflows
+npm run test:e2e
 ```
 
 ### Reporting

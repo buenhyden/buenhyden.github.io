@@ -1,8 +1,11 @@
 #!/usr/bin/env node
-// Contract for .github/workflows/pages-build-deploy.yml: this repository builds its own
-// commit on main, holds no secret, pins every action to a full commit SHA, gives each job
-// only the permissions it needs, checks the public artifact before upload and verifies the
-// live site after deploy.
+// Contract for .github/workflows/pages-build-deploy.yml:
+// - Self-contained Next.js static export (`./out`) using vendored `@buenhyden/design-system`
+// - No repository secrets (no NODE_AUTH_TOKEN), no private repo clone
+// - Official actions/* pinned to full 40-char commit SHAs
+// - Least-privilege permissions per job (`build`: contents: read; `deploy`: pages/id-token; `smoke_post_deploy`: {})
+// - Runs `npm run prebuild` -> `npm run build` -> `npm run verify:export` in order
+// - Uploads `./out` directly via `actions/upload-pages-artifact` and verifies live routes + 404.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,31 +28,33 @@ const EXPECTED_JOB_NEEDS = new Map([
   ["smoke_post_deploy", "deploy"],
 ]);
 const BUILD_COMMANDS = [
-  "npm run build:ci",
-  "npm run build:manifest",
-  "npm run verify:provenance",
-  "npm run verify:html-signature",
+  "vendor/design-system/package.json",
+  "npm ci --no-audit --no-fund",
+  "npm run prebuild",
+  "npm run build",
   "npm run verify:export",
 ];
 const ARTIFACT_BOUNDARIES = [
+  "test -f out/.nojekyll",
+  "test -f out/404.html",
   '-name ".git" -o -name ".github" -o -name "*.pem" -o -name "*.key"',
   '-path "*/content/*"',
   "-type l",
   "-links +1",
-  "-name '.*'",
+  "path: ./out",
   "sha256sum --check --strict",
 ];
 const SMOKE_ROUTES = [
-  "/|ko",
-  "/posts/|ko",
-  "/blog/|ko",
-  "/til/|ko",
-  "/search/|ko",
-  "/about/|ko",
-  "/categories/|ko",
-  "/tags/|ko",
-  "/series/|ko",
-  "/en/search/|en",
+  "/",
+  "/ko/",
+  "/en/",
+  "/ko/archive/",
+  "/en/archive/",
+  "/ko/pages/about/",
+  "/en/pages/about/",
+  "/ko/pages/projects/",
+  "/ko/pages/skills/",
+  "/ko/privacy/",
 ];
 
 const normalize = (text) => text.replace(/\r\n/g, "\n");
@@ -125,6 +130,10 @@ export function validateWorkflowText(raw) {
 
   if (/secrets\./.test(text))
     errors.push("workflow must not read repository secrets");
+  if (/^\s*NODE_AUTH_TOKEN\s*:/m.test(text))
+    errors.push(
+      "workflow must not configure NODE_AUTH_TOKEN (use vendored design-system)",
+    );
 
   const uses = [...text.matchAll(/uses:\s*([^\s#]+)/g)].map((m) => m[1]);
   if (uses.length === 0)
@@ -192,7 +201,9 @@ export function validateWorkflowText(raw) {
     if (!smoke.includes(`"${route}"`))
       errors.push(`missing live route: ${route}`);
   for (const snippet of [
-    "build-manifest.json",
+    "/rss.ko.xml",
+    "/rss.en.xml",
+    "/sitemap.xml",
     "data-site-signature",
     "data-source-sha",
     "definitely-missing-redesign-route",

@@ -17,9 +17,9 @@ file adds what is specific to this root.
 
 ### Allowed Scope
 
-The build generators (`build`), the export, content and image checks (`validate`), the test servers (`test`), the shared libraries (`lib`), and the governance validators (`validation`), setup (`setup`) and hook runtime (`ops`).
+The prebuild media and SEO/search generators (`media`, `content`), the static export auditor (`audit`), the config, content and export checks (`validate`), the static test server (`test`), the shared libraries (`lib`), and the governance validators (`validation`), setup (`setup`) and hook runtime (`ops`).
 
-Backend scope for `build` and `lib`; QA scope for `validate` and `test`; Governance scope for `validation`, `setup` and `ops`, as defined in [Scopes](../.agents/governance/scopes.md). Work outside it needs its own approval.
+Backend scope for `media`, `content` and `lib`; QA scope for `audit`, `validate` and `test`; Governance scope for `validation`, `setup` and `ops`, as defined in [Scopes](../.agents/governance/scopes.md). Work outside it needs its own approval.
 
 ### Instruction Precedence
 
@@ -87,8 +87,9 @@ approvals, results or independent reviews.
 
 ```bash
 npm run lint
-npm run test:node
+npm run test:contracts
 npm run test:unit
+npm run test:workflows
 node scripts/validation/validate-agent-imports.mjs
 ```
 

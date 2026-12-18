@@ -10,6 +10,8 @@ import fs from "node:fs";
 
 const FOREIGN_ROOT =
   /^(?:00_System|10_Inbox|20_ZK|30_PARA|40_Journal|50_Calendar|60_Assets|99_Publish|site)\//u;
+const BUSINESS_ONLY_PATH =
+  /^(?:api\/|business-content\/|config\/business\/|\.github\/workflows\/business-site-deploy\.yml$|src\/lib\/business\/|scripts\/build\/generate-business-public\.mjs$)|\.business\.tsx?$/u;
 const GOVERNANCE =
   /^(?:\.agents|\.claude|\.codex|docs)\/|^[^/]+\.md$|^[^/]+\/(?:AGENTS|README)\.md$/u;
 const FOREIGN_TERM =
@@ -20,8 +22,15 @@ const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
   .filter(Boolean);
 const findings = [];
 for (const file of files) {
+  if (!fs.existsSync(file)) continue;
   if (FOREIGN_ROOT.test(file)) {
     findings.push(`${file}\tpath belongs to the private writing repository`);
+    continue;
+  }
+  if (BUSINESS_ONLY_PATH.test(file)) {
+    findings.push(
+      `${file}\tpath belongs to the separated hy-business.web repository`,
+    );
     continue;
   }
   // CHANGELOG.md is the release history and keeps its past wording.

@@ -21,6 +21,7 @@ const host = process.env.SMOKE_HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 3000);
 
 const contentTypeByExt = {
+  ".avif": "image/avif",
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".ico": "image/x-icon",
@@ -31,6 +32,7 @@ const contentTypeByExt = {
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
   ".webp": "image/webp",
+  ".woff2": "font/woff2",
   ".xml": "application/xml; charset=utf-8",
 };
 

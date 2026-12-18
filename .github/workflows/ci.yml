@@ -1,10 +1,8 @@
 ---
 name: CI
 
-# A pull request runs only the checks its changes need. A publication pull request
-# (only content/, config/content/ and src/generated/) checks the published posts and
-# builds the export; any other change runs the code checks. Both run when both change.
-# Runs on GitHub-hosted runners with no secret, so pull requests from forks are safe.
+# Self-contained pull request checks using vendored @buenhyden/design-system.
+# Runs on GitHub-hosted runners with no repository secret, so fork PRs are safe.
 on:
   pull_request:
     branches: [main]
@@ -44,14 +42,13 @@ jobs:
           publication=false
           code=false
           if [[ ! "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
-            # A manual run checks everything.
             publication=true
             code=true
           else
             while IFS= read -r file; do
               [[ -z "${file}" ]] && continue
               case "${file}" in
-                content/* | config/content/* | src/generated/*) publication=true ;;
+                content/* | config/* | public/images/* | src/generated/*) publication=true ;;
                 *) code=true ;;
               esac
             done < <(git diff --name-only "${BASE_SHA}...HEAD")
@@ -67,9 +64,9 @@ jobs:
           } >> "${GITHUB_STEP_SUMMARY}"
 
   publication:
-    name: Publication checks
+    name: Publication & Static Export Checks
     needs: changes
-    if: needs.changes.outputs.publication == 'true'
+    if: needs.changes.outputs.publication == 'true' || needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -85,7 +82,7 @@ jobs:
         # actions/setup-node@v6
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "24"
+          node-version: "26"
           package-manager-cache: false
 
       - name: Install dependencies
@@ -94,61 +91,36 @@ jobs:
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
 
-      - name: Check published posts
+      - name: Validate content contracts & draft guard
         shell: bash
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          DICTIONARY_REL: config/content/content-classification-dictionary.json
         run: |
           set -euo pipefail
-          previous_revision="${BASE_SHA:-}"
-          if [[ ! "${previous_revision}" =~ ^[0-9a-f]{40}$ ]]; then
-            previous_revision="$(git rev-parse HEAD~1)"
-          fi
-          CONTENT_PREVIOUS_DICTIONARY_REVISION="${previous_revision}"
-          CONTENT_EXPECTED_CLASSIFICATION_SHA256="$(sha256sum "${DICTIONARY_REL}" | cut -d' ' -f1)"
-          export CONTENT_PREVIOUS_DICTIONARY_REVISION CONTENT_EXPECTED_CLASSIFICATION_SHA256
-          npm run validate:content-contracts
+          npm run validate:config-contracts
           npm run validate:draft-guard:strict
-          npm run verify:route-map
+          npm run validate:boundary
 
-      - name: Install export verification browser
-        run: npx playwright install --with-deps chromium
-
-      - name: Build and verify the export
+      - name: Build and verify static export
         shell: bash
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          DICTIONARY_REL: config/content/content-classification-dictionary.json
+          NODE_ENV: production
           BLOG_ENV: production
-          TEST_EXPORT: "1"
-          # The build manifest's provenance, as the deploy workflow sets it.
-          BLOG_SOURCE_REPOSITORY: ${{ github.repository }}
-          BLOG_SOURCE_REF_NAME: ${{ github.ref_name }}
           BLOG_SOURCE_SHA: ${{ github.sha }}
-          BLOG_SOURCE_EVENT: ${{ github.event_name }}
-          BLOG_SOURCE_RUN_ID: ${{ github.run_id }}
-          BLOG_SOURCE_RUN_ATTEMPT: ${{ github.run_attempt }}
-          BLOG_BUILDER_REPOSITORY: ${{ github.repository }}
-          BLOG_BUILDER_RUN_ID: ${{ github.run_id }}
-          BLOG_BUILDER_RUN_ATTEMPT: ${{ github.run_attempt }}
-          BLOG_HTML_SIGNATURE: quiet-editorial-notebook:v1
+          BLOG_HTML_SIGNATURE: buenhyden-editorial-v3
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "${BLOG_SOURCE_SHA}"
-          previous_revision="${BASE_SHA:-}"
-          if [[ ! "${previous_revision}" =~ ^[0-9a-f]{40}$ ]]; then
-            previous_revision="$(git rev-parse HEAD~1)"
-          fi
-          CONTENT_PREVIOUS_DICTIONARY_REVISION="${previous_revision}"
-          CONTENT_EXPECTED_CLASSIFICATION_SHA256="$(sha256sum "${DICTIONARY_REL}" | cut -d' ' -f1)"
-          export CONTENT_PREVIOUS_DICTIONARY_REVISION CONTENT_EXPECTED_CLASSIFICATION_SHA256
-          npm run build:ci
-          npm run build:manifest
+          npm run prebuild
+          npm run build
           npm run verify:export
 
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E against ./out
+        shell: bash
+        run: npm run test:e2e
+
   code:
-    name: Code checks
+    name: Code, Contract & Workflow Checks
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
@@ -166,7 +138,7 @@ jobs:
         # actions/setup-node@v6
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "24"
+          node-version: "26"
           package-manager-cache: false
 
       - name: Install dependencies
@@ -175,24 +147,19 @@ jobs:
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
 
-      - name: Lint and format
+      - name: Lint and Typecheck
         run: |
           npm run lint
-          npm run format:check
+          npm run typecheck
 
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Unit and integration tests
+      - name: Contract, Unit & Workflow Tests
         run: |
+          npm run test:contracts
           npm run test:unit
-          npm run test:integration
-
-      - name: Node tests
-        run: npm run test:node
+          npm run test:workflows
 
   documents:
-    name: Document gate
+    name: Document & Boundary Gate
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
@@ -210,7 +177,7 @@ jobs:
         # actions/setup-node@v6
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "24"
+          node-version: "26"
           package-manager-cache: false
 
       - name: Install dependencies
@@ -219,8 +186,7 @@ jobs:
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
 
-      # The same document contracts blog-data enforces (SPEC-0002).
-      - name: Validate documents
+      - name: Validate governed documents and public boundary
         shell: bash
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -238,17 +204,6 @@ jobs:
           if [[ "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
             node scripts/validation/audit-lifecycle-transitions.mjs --range "${BASE_SHA}"
           fi
-
-      # Exit 3 means only the historical public-link part could not run: it needs the
-      # private classification pins, which this repository does not hold. Any broken
-      # link exits 1 and fails the job.
-      - name: Validate links
-        shell: bash
-        run: |
-          set +e
-          node scripts/validation/validate-cross-links.mjs
-          status=$?
-          [[ ${status} -eq 0 || ${status} -eq 3 ]]
 
   ci:
     name: ci

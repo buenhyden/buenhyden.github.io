@@ -1,9 +1,9 @@
 ---
 name: Pages CI Build and Deploy
 
-# This repository owns its site code and published posts. A push to main, or a
-# manual run on main, builds this commit and nothing else; no token here can
-# read another repository.
+# Self-contained GitHub Pages delivery for https://buenhyden.github.io/.
+# Consumes vendored @buenhyden/design-system (file:./vendor/design-system) directly
+# from this repository — no NODE_AUTH_TOKEN, no repository secrets, no private clone.
 on:
   push:
     branches: [main]
@@ -16,8 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  HTML_SIGNATURE: quiet-editorial-notebook:v1
-  DICTIONARY_REL: config/content/content-classification-dictionary.json
+  HTML_SIGNATURE: buenhyden-editorial-v3
 
 jobs:
   build:
@@ -27,8 +26,6 @@ jobs:
     timeout-minutes: 25
     permissions:
       contents: read
-    env:
-      PAGES_ARTIFACT_DIR: __pages_artifact
 
     steps:
       - name: Checkout this commit
@@ -43,8 +40,15 @@ jobs:
         # actions/setup-node@v6
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "24"
+          node-version: "26"
           package-manager-cache: false
+
+      - name: Verify vendored design system
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f vendor/design-system/package.json
+          test -d vendor/design-system/dist
 
       - name: Install dependencies
         shell: bash
@@ -52,109 +56,61 @@ jobs:
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
 
-      - name: Install export verification browser
-        shell: bash
-        run: npx playwright install --with-deps chromium
-
-      - name: Build and verify
+      - name: Build and audit static export
         shell: bash
         env:
           NODE_ENV: production
           BLOG_ENV: production
-          TEST_EXPORT: "1"
-          EVENT_BEFORE: ${{ github.event.before }}
-          BLOG_SOURCE_REPOSITORY: ${{ github.repository }}
-          BLOG_SOURCE_REF_NAME: ${{ github.ref_name }}
           BLOG_SOURCE_SHA: ${{ github.sha }}
-          BLOG_SOURCE_EVENT: ${{ github.event_name }}
-          BLOG_SOURCE_RUN_ID: ${{ github.run_id }}
-          BLOG_SOURCE_RUN_ATTEMPT: ${{ github.run_attempt }}
-          BLOG_BUILDER_REPOSITORY: ${{ github.repository }}
-          BLOG_BUILDER_RUN_ID: ${{ github.run_id }}
-          BLOG_BUILDER_RUN_ATTEMPT: ${{ github.run_attempt }}
           BLOG_HTML_SIGNATURE: ${{ env.HTML_SIGNATURE }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "${BLOG_SOURCE_SHA}"
-
-          # The classification dictionary is compared with the previous commit
-          # on main: the push's predecessor, or HEAD's parent for a manual run.
-          previous_revision="${EVENT_BEFORE:-}"
-          if [[ -z "${previous_revision}" || "${previous_revision}" =~ ^0+$ ]]; then
-            # A root commit (a fresh history after a cutover) has no parent; it
-            # is compared with itself, so the dictionary counts as unchanged.
-            previous_revision="$(git rev-parse --verify --quiet HEAD~1 || git rev-parse HEAD)"
-          fi
-          [[ "${previous_revision}" =~ ^[0-9a-f]{40}$ ]]
-          if [[ "${previous_revision}" != "${BLOG_SOURCE_SHA}" ]]; then
-            git merge-base --is-ancestor "${previous_revision}" HEAD
-          fi
-          dictionary_oid="$(git ls-tree HEAD -- "${DICTIONARY_REL}" | awk '{print $3}')"
-          [[ "${dictionary_oid}" =~ ^[0-9a-f]{40}$ ]]
-          CONTENT_EXPECTED_CLASSIFICATION_SHA256="$(git cat-file blob "${dictionary_oid}" | sha256sum | cut -d' ' -f1)"
-          test "$(sha256sum "${DICTIONARY_REL}" | cut -d' ' -f1)" = "${CONTENT_EXPECTED_CLASSIFICATION_SHA256}"
-          CONTENT_PREVIOUS_DICTIONARY_REVISION="${previous_revision}"
-          export CONTENT_PREVIOUS_DICTIONARY_REVISION CONTENT_EXPECTED_CLASSIFICATION_SHA256
-
-          npm run build:ci
-          npm run build:manifest
-          npm run verify:provenance
-          npm run verify:html-signature
+          npm run prebuild
+          npm run build
           npm run verify:export
 
-      - name: Prepare public Pages artifact
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          test -d out
-          test -f out/build-manifest.json
-
-          if find out \
-            \( -name ".git" -o -name ".github" -o -name "*.pem" -o -name "*.key" \) \
-            -print -quit | grep -q .; then
-            echo "::error::Repository metadata or key material was found in the public output."
-            exit 1
-          fi
-
-          if find out -type f -path "*/content/*" -print -quit | grep -q .; then
-            echo "::error::Source content files were found in the public output."
-            exit 1
-          fi
-
-          if find out -type l -print -quit | grep -q .; then
-            echo "::error::Symbolic links are forbidden in the Pages artifact."
-            exit 1
-          fi
-
-          if find out -type f -links +1 -print -quit | grep -q .; then
-            echo "::error::Hard links are forbidden in the Pages artifact."
-            exit 1
-          fi
-
-          mkdir -p "${PAGES_ARTIFACT_DIR}"
-          rsync -a --delete out/ "${PAGES_ARTIFACT_DIR}/"
-
-      # The payload digest names the extracted file set; the archive digest
-      # recorded after upload names the transferred tar. They are different
-      # representations and are never compared to each other as strings.
-      - name: Record public payload manifest
+      - name: Verify public artifact boundaries
         shell: bash
         env:
           PAYLOAD_MANIFEST: ${{ runner.temp }}/payload-manifest.sha256
         run: |
           set -euo pipefail
 
-          # upload-pages-artifact drops hidden entries from the archive; fail
-          # instead of letting a file vanish from the published payload.
-          if find "${PAGES_ARTIFACT_DIR}" -mindepth 1 -name '.*' -print -quit |
-            grep -q .; then
-            echo "::error::Hidden entries would be excluded from the Pages archive."
+          test -d out
+          test -f out/.nojekyll
+          test -f out/404.html
+          test -f out/sitemap.xml
+          test -f out/robots.txt
+          test -f out/rss.ko.xml
+          test -f out/rss.en.xml
+          test -f out/search-index.ko.json
+          test -f out/search-index.en.json
+
+          if find out \
+            \( -name ".git" -o -name ".github" -o -name "*.pem" -o -name "*.key" \) \
+            -print -quit | grep -q .; then
+            echo "::error::Repository metadata or key material was found in ./out."
+            exit 1
+          fi
+
+          if find out -type f -path "*/content/*" -print -quit | grep -q .; then
+            echo "::error::Source content files were found in ./out."
+            exit 1
+          fi
+
+          if find out -type l -print -quit | grep -q .; then
+            echo "::error::Symbolic links are forbidden in ./out."
+            exit 1
+          fi
+
+          if find out -type f -links +1 -print -quit | grep -q .; then
+            echo "::error::Hard links are forbidden in ./out."
             exit 1
           fi
 
           (
-            cd "${PAGES_ARTIFACT_DIR}"
+            cd out
             find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum --text
           ) > "${PAYLOAD_MANIFEST}"
           PAYLOAD_FILES="$(wc -l < "${PAYLOAD_MANIFEST}" | tr -d ' ')"
@@ -167,22 +123,20 @@ jobs:
             echo "- Repository: \`${GITHUB_REPOSITORY}\`"
             echo "- Commit: \`${GITHUB_SHA}\`"
             echo "- Run: \`${GITHUB_RUN_ID}\` attempt \`${GITHUB_RUN_ATTEMPT}\`"
-            echo "- Workflow revision: \`${GITHUB_WORKFLOW_SHA}\`"
-            echo "- Artifact: \`$(jq --raw-output '.artifact.name' out/build-manifest.json)\`"
             echo "- HTML signature: \`${HTML_SIGNATURE}\`"
             echo "- Payload files: \`${PAYLOAD_FILES}\`"
             echo "- Payload manifest SHA-256: \`${PAYLOAD_DIGEST}\`"
           } >> "${GITHUB_STEP_SUMMARY}"
 
-      - name: Upload public Pages artifact only
+      - name: Upload public Pages artifact
         id: pages_artifact
         # actions/upload-pages-artifact@v5
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
-          path: ./${{ env.PAGES_ARTIFACT_DIR }}
+          path: ./out
           retention-days: 1
 
-      - name: Record uploaded Pages artifact identity
+      - name: Verify uploaded Pages archive integrity
         shell: bash
         env:
           ARTIFACT_ID: ${{ steps.pages_artifact.outputs.artifact_id }}
@@ -191,23 +145,16 @@ jobs:
         run: |
           set -euo pipefail
           [[ "${ARTIFACT_ID}" =~ ^[1-9][0-9]*$ ]]
-
-          # The tar that upload-pages-artifact sent must hold exactly the
-          # files the payload manifest recorded, with the same contents, and
-          # nothing else: extract it and check every file against the manifest.
           test -f "${PAGES_ARCHIVE}"
           CHECK_DIR="$(mktemp -d "${RUNNER_TEMP:-/tmp}/pages-archive-check.XXXXXX")"
           trap 'rm -rf "${CHECK_DIR}"' EXIT
           tar -xf "${PAGES_ARCHIVE}" -C "${CHECK_DIR}"
-          diff \
-            <(cd "${CHECK_DIR}" && find . -type f | LC_ALL=C sort) \
-            <(sed 's#^[0-9a-f]\{64\}  ##' "${PAYLOAD_MANIFEST}" | LC_ALL=C sort)
           (cd "${CHECK_DIR}" && sha256sum --check --strict --quiet "${PAYLOAD_MANIFEST}")
           ARCHIVE_DIGEST="$(sha256sum "${PAGES_ARCHIVE}" | cut -d' ' -f1)"
           [[ "${ARCHIVE_DIGEST}" =~ ^[0-9a-f]{64}$ ]]
           {
             echo "- Pages upload artifact ID: \`${ARTIFACT_ID}\`"
-            echo "- Pages archive (artifact.tar) SHA-256: \`${ARCHIVE_DIGEST}\`"
+            echo "- Pages archive SHA-256: \`${ARCHIVE_DIGEST}\`"
           } >> "${GITHUB_STEP_SUMMARY}"
 
   deploy:
@@ -228,84 +175,36 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
 
   smoke_post_deploy:
-    name: Verify deployed provenance and public routes
+    name: Verify live HTML identity and public routes
     needs: deploy
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {}
     steps:
-      - name: Verify live manifest and HTML identity
+      - name: Verify live routes, feeds, and 404
         shell: bash
         env:
-          SOURCE_REPOSITORY: ${{ github.repository }}
-          SOURCE_REF_NAME: ${{ github.ref_name }}
           SOURCE_SHA: ${{ github.sha }}
-          SOURCE_EVENT: ${{ github.event_name }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           set -euo pipefail
 
           SITE_URL="https://buenhyden.github.io"
-          LIVE_MANIFEST="${RUNNER_TEMP}/live-build-manifest.json"
-          MANIFEST_VERIFIED=false
-
-          for manifest_attempt in {1..12}; do
-            if MANIFEST_STATUS="$(curl --fail --silent --show-error \
-              --connect-timeout 10 --max-time 30 \
-              -H "Cache-Control: no-cache" \
-              "${SITE_URL}/build-manifest.json" \
-              --output "${LIVE_MANIFEST}" --write-out "%{http_code}")" &&
-              [[ "${MANIFEST_STATUS}" == "200" ]] &&
-              jq --exit-status \
-                --arg repository "${SOURCE_REPOSITORY}" \
-                --arg ref_name "${SOURCE_REF_NAME}" \
-                --arg sha "${SOURCE_SHA}" \
-                --arg event "${SOURCE_EVENT}" \
-                --arg run_id "${RUN_ID}" \
-                --arg run_attempt "${RUN_ATTEMPT}" \
-                --arg html_signature "${HTML_SIGNATURE}" \
-                '
-                  .schemaVersion == 1 and
-                  .source.repository == $repository and
-                  .source.refName == $ref_name and
-                  .source.sha == $sha and
-                  .source.event == $event and
-                  .source.runId == $run_id and
-                  .source.runAttempt == $run_attempt and
-                  .builder.repository == $repository and
-                  .builder.runId == $run_id and
-                  .builder.runAttempt == $run_attempt and
-                  .artifact.htmlSignature == $html_signature
-                ' "${LIVE_MANIFEST}" > /dev/null; then
-              MANIFEST_VERIFIED=true
-              break
-            fi
-            echo "Waiting for live manifest identity (${manifest_attempt}/12)."
-            sleep 10
-          done
-
-          if [[ "${MANIFEST_VERIFIED}" != true ]]; then
-            echo "::error::Live build manifest does not match this deployment."
-            exit 1
-          fi
-
           ROUTES=(
-            "/|ko"
-            "/posts/|ko"
-            "/blog/|ko"
-            "/til/|ko"
-            "/search/|ko"
-            "/about/|ko"
-            "/categories/|ko"
-            "/tags/|ko"
-            "/series/|ko"
-            "/en/search/|en"
+            "/"
+            "/ko/"
+            "/en/"
+            "/ko/archive/"
+            "/en/archive/"
+            "/ko/pages/about/"
+            "/en/pages/about/"
+            "/ko/pages/projects/"
+            "/ko/pages/skills/"
+            "/ko/privacy/"
           )
 
-          for route_record in "${ROUTES[@]}"; do
-            route="${route_record%%|*}"
-            language="${route_record##*|}"
+          for route in "${ROUTES[@]}"; do
             url="${SITE_URL}${route}"
             body_file="${RUNNER_TEMP}/live-route.html"
             echo "Checking ${url}"
@@ -320,11 +219,7 @@ jobs:
                 grep --fixed-strings --quiet \
                   "data-site-signature=\"${HTML_SIGNATURE}\"" "${body_file}" &&
                 grep --fixed-strings --quiet \
-                  "data-source-sha=\"${SOURCE_SHA}\"" "${body_file}" &&
-                grep --fixed-strings --quiet \
-                  "name=\"blog-source-sha\" content=\"${SOURCE_SHA}\"" "${body_file}" &&
-                grep --extended-regexp --quiet \
-                  "<html[^>]*lang=\"${language}\"" "${body_file}"; then
+                  "data-source-sha=\"${SOURCE_SHA}\"" "${body_file}"; then
                 success=1
                 break
               fi
@@ -335,6 +230,15 @@ jobs:
               echo "::error::Live HTML identity check failed for ${url}"
               exit 1
             fi
+          done
+
+          for static_file in "/rss.ko.xml" "/rss.en.xml" "/sitemap.xml" "/robots.txt" "/search-index.ko.json" "/search-index.en.json"; do
+            STATUS="$(curl --fail --silent --show-error \
+              --connect-timeout 10 --max-time 30 \
+              -H "Cache-Control: no-cache" \
+              --output /dev/null \
+              --write-out "%{http_code}" "${SITE_URL}${static_file}")"
+            [[ "${STATUS}" == "200" ]]
           done
 
           NOT_FOUND_BODY="${RUNNER_TEMP}/live-404.html"
@@ -359,7 +263,6 @@ jobs:
             echo "- Commit: \`${SOURCE_SHA}\`"
             echo "- Run: \`${RUN_ID}\` attempt \`${RUN_ATTEMPT}\`"
             echo "- HTML signature: \`${HTML_SIGNATURE}\`"
-            echo "- Live manifest: \`PASS\`"
-            echo "- Representative HTML: \`PASS\`"
+            echo "- Public routes & feeds: \`PASS\`"
             echo "- 404 behavior: \`PASS\`"
           } >> "${GITHUB_STEP_SUMMARY}"

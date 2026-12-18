@@ -6,11 +6,9 @@ import { REPO_ROOT } from "../../lib/workspace/repository-layout.mjs";
 
 const CONTENT_ROOT = path.join(REPO_ROOT, "content");
 
-// Content lives only in the storage roots. content/posts and
-// content/About are retired, and content/Blog and content/TIL are Templater trigger
-// folders that keep only their top-level .gitkeep. Any other file in
-// them would be an unrouted second copy of content.
-const GUARDED_FOLDERS = { posts: [], About: [], Blog: [".gitkeep"], TIL: [".gitkeep"] };
+// Content lives only in the canonical storage roots (entries, topics, series, pages).
+// Legacy folders (posts, About, Blog, TIL, collections) are retired and must not reappear.
+const GUARDED_FOLDERS = { posts: [], About: [], Blog: [], TIL: [], collections: [] };
 
 export function validateStructure({ contentRoot = CONTENT_ROOT } = {}) {
   const leftover = [];
@@ -36,7 +34,7 @@ export function validateStructure({ contentRoot = CONTENT_ROOT } = {}) {
     process.exit(1);
   }
   console.log(
-    "Content structure validation PASSED: posts, About, Blog and TIL hold no content file.",
+    "Content structure validation PASSED: posts, About, Blog, TIL and collections hold no content file.",
   );
 }
 

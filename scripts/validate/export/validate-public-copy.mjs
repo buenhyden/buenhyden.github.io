@@ -9,8 +9,7 @@ const root = WEB_ROOT;
 const targets = [
   path.join(WEB_ROOT, "src/app"),
   path.join(WEB_ROOT, "src/components"),
-  path.join(CONFIG_ROOT, "_default/attributes.toml"),
-  path.join(CONFIG_ROOT, "_default/params.toml"),
+  path.join(CONFIG_ROOT, "site"),
 ];
 
 const bannedPublicCopy = [
@@ -32,7 +31,7 @@ const bannedPublicCopy = [
   "Knowledge search",
 ];
 
-const extensions = new Set([".ts", ".tsx", ".toml"]);
+const extensions = new Set([".ts", ".tsx", ".json"]);
 
 function listFiles(entry) {
   if (!fs.existsSync(entry)) return [];
