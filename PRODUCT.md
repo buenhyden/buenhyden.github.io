@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-> **Repository scope — 2026-12-18, revision 2.1.0.**
+> **Repository scope — 2026-12-19, revision 2.2.0.**
 > This repository owns, builds, verifies, and delivers the standalone bilingual
 > personal blog at `https://buenhyden.github.io/`. All business-site content,
 > configuration, API routes, and deploy workflows have been separated into the
@@ -36,21 +36,22 @@ All public routes are statically exported to `./out/` with `trailingSlash: true`
 ## 3. Content, Config & Search Contracts
 
 - **Content SSOT**: Bilingual Markdown under `content/{topics,series,entries,pages}/` (`*.md` for Korean, `*.en.md` for English). Drafts (`draft: true`) are strictly refused from publication.
-- **Build-Time Config SSOT**: Typed JSON under `config/site/`, `config/taxonomy/`, and `config/schemas/` validated during `prebuild` (`scripts/validate/validate-config-contracts.mjs`) and never bundled raw into client JS.
+- **Build-Time Config SSOT**: Typed JSON under `config/site/`, `config/taxonomy/`, and `config/schemas/` validated during `prebuild` (`scripts/validate/validate-config-contracts.mjs`), accessed through build-time `src/lib/site-data.ts` and never bundled raw into client JS.
 - **Sanitized Markdown Pipeline (`src/lib/content-loader.ts`)**: `remark-parse` + `remark-gfm` + `remark-math` -> `rehype-slug` -> dual-theme `shiki` -> `rehype-katex` -> `rehype-sanitize` with strict `https:/http:/mailto:` URL allowlist and Shiki-only inline style filter.
 - **Strict Locale Isolation**:
   - Routes load only the active locale dictionary (`src/i18n/ko.ts` or `src/i18n/en.ts`).
   - `prebuild` emits strictly partitioned static files: `public/search-index.ko.json`, `public/search-index.en.json`, `public/rss.ko.xml`, `public/rss.en.xml`, `public/feed.xml`, `public/sitemap.xml`, `public/robots.txt`, and `public/.nojekyll`.
-  - Client search supports Korean particle stripping and weighted multi-token AND ranking (`Title×5 > Tags×4 > Headings×2.5 > Summary×1.5`) with zero cross-language leakage.
+  - Client search (`src/lib/client-search.ts`) supports Korean particle stripping and weighted multi-token AND ranking (`Title×5 > Tags×4 > Headings×2.5 > Summary×1.5`) with zero cross-language leakage.
 
 ## 4. Production SEO, AEO & Advertising Policy
 
 - Every route generates canonical metadata (`metadataBase: https://buenhyden.github.io`) and emits `alternates.languages` (`ko` <-> `en` `hreflang`) **only** when the translated counterpart `.md` / `.en.md` exists on disk.
 - Localized `1200x630` Open Graph / Twitter cards resolve from `entry.cover` -> topic light card.
 - JSON-LD (`BlogPosting` with AEO `abstract`/`keywords`, `CreativeWork`/`SoftwareSourceCode`, `Person`, `BreadcrumbList`) is serialized through `src/lib/safe-json-ld.ts` escaping `<` to `\u003c`.
-- Consented Google AdSense is the sole permitted advertising surface, lazy-loaded via `IntersectionObserver` (`rootMargin: '250px'`) only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is configured, and degrading gracefully to editorial series recommendations when unset or blocked (CLS container dimensions are specified in [DESIGN.md](DESIGN.md#6-visual-reader-postures-drp--cls-container-guards)).
+- Consented Google AdSense is the sole permitted advertising surface (`BlogEditorialAdSlot` in `src/components/EditorialAdSlot.tsx`), lazy-loaded via `IntersectionObserver` (`rootMargin: '250px'`) only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is configured, and degrading gracefully to editorial series recommendations when unset or blocked (CLS container dimensions are specified in [DESIGN.md](DESIGN.md#6-visual-reader-postures-drp--cls-container-guards)).
 
 ## 5. Quality & Delivery Boundary
 
 - Self-contained CI and GitHub Pages builds use the vendored `@buenhyden/design-system` with zero repository secrets (`NODE_AUTH_TOKEN` is never required).
 - `scripts/audit/verify-static-export.mjs` verifies `./out/` (`.nojekyll`, `404.html`, real image byte sizes, zero broken internal links, zero cross-locale leakage, zero business/dev artifacts) before artifact upload.
+- Operational guides (design system consumption and web implementation pipeline), public-boundary/security/privacy rules, and deployment/smoke procedures are indexed in [docs/05.operations/README.md](docs/05.operations/README.md).

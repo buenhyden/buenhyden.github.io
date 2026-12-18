@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.2.0"
+version: "2.3.0"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
@@ -83,7 +83,7 @@ identity is owned by [DESIGN.md](../../../DESIGN.md) and
 - Search runs entirely in the browser via `CommandPaletteModal` (`⌘K`) over
   prebuild-generated `public/search-index.ko.json` and
   `public/search-index.en.json` (`scripts/content/generate-static-seo-and-search.mjs`,
-  `src/lib/search.ts`).
+  `src/lib/client-search.ts`).
 - This repository builds and deploys the production artifact from `main`
   (`.github/workflows/pages-build-deploy.yml`) with zero repository secrets.
 - Comments optionally use GitHub Discussions via Giscus, and optional AdSense
@@ -159,6 +159,9 @@ Interfaces:
   renders dual-theme Shiki code blocks, sanitizes HTML via `rehype-sanitize`
   with a strict `https:/http:/mailto:` protocol allowlist, and computes
   bidirectional backlinks across `entries <-> projects <-> skills <-> experiences`.
+- `src/lib/site-data.ts` caches per-locale bundles, `src/generated/image-manifest.json`,
+  and `config/site/author.config.json` on the build/server side so raw
+  `config/taxonomy/` and `config/schemas/` JSON never enters client bundles.
 - `scripts/audit/verify-static-export.mjs` audits `./out/` for `.nojekyll`,
   `404.html`, real non-zero image sizes, zero broken internal links, zero
   cross-locale leakage, safe JSON-LD, zero raw `mailto:` on About, and zero
@@ -197,7 +200,9 @@ Failure and recovery:
 
 Durable product, design, and operational rules live in
 [PRODUCT.md](../../../PRODUCT.md), [DESIGN.md](../../../DESIGN.md),
-[GDE-0001](../../05.operations/01.guides/0001-design-system-usage.md), and
+[GDE-0001](../../05.operations/01.guides/0001-design-system-usage.md),
+[GDE-0002](../../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md),
+[POL-0001](../../05.operations/02.policies/0001-public-boundary-and-privacy-policy.md), and
 [RUN-0003](../../05.operations/03.runbooks/0003-deploy.md).
 
 ## 적용과 확인
@@ -228,21 +233,21 @@ Risks:
 
 Requirement mapping:
 
-| Requirement             | Status   | Architecture evidence                                                                                     |
-| :---------------------- | :------- | :-------------------------------------------------------------------------------------------------------- |
-| REQ-0006-FR-0001        | observed | `config/taxonomy/{topics-and-facets,rendering-profiles}.json`, `src/lib/content-loader.ts`                |
-| REQ-0006-FR-0002        | observed | `src/components/HomeLandingView.tsx`, `src/app/globals.css`, `tests/e2e/static-export.spec.ts`            |
-| REQ-0006-FR-0003        | observed | `src/app/[locale]/archive/page.tsx`, `src/components/ArchiveHubView.tsx`                                  |
-| REQ-0006-FR-0004        | observed | `scripts/content/generate-static-seo-and-search.mjs`, `src/lib/search.ts`, `src/components/BlogShell.tsx` |
-| REQ-0006-FR-0005        | observed | `src/app/layout.tsx`, `src/i18n/{ko,en}.ts`, `tests/e2e/static-export.spec.ts`                            |
-| REQ-0006-FR-0006        | observed | `vendor/design-system/`, `src/app/layout.tsx`, `scripts/audit/verify-static-export.mjs`                   |
-| REQ-0006-FR-0007        | observed | `scripts/validation/validate-repository-boundary.mjs`, `scripts/audit/verify-static-export.mjs`           |
-| REQ-0006-FR-0008        | observed | `scripts/validate/validate-config-contracts.mjs`, `scripts/validate/content/validate-draft-guard.mjs`     |
-| REQ-0006-FR-0009        | observed | `src/lib/content-loader.ts`, `src/lib/safe-json-ld.ts`, `tests/unit/content-loader.unit.test.ts`          |
-| REQ-0006-FR-0010        | observed | `src/lib/seo.ts`, `scripts/audit/verify-static-export.mjs`                                                |
-| REQ-0006-FR-0011        | observed | `src/app/[locale]/pages/{about,projects,skills}/`, `src/app/[locale]/privacy/page.tsx`                    |
-| REQ-0006-IF-0001..0004  | observed | `next.config.ts`, `scripts/media/build-content-media.mjs`, `src/components/EditorialAdSlot.tsx`           |
-| REQ-0006-NFR-0001..0003 | observed | `tests/e2e/static-export.spec.ts`, `.github/scripts/validate-pages-workflow.test.mjs`                     |
+| Requirement             | Status   | Architecture evidence                                                                                            |
+| :---------------------- | :------- | :--------------------------------------------------------------------------------------------------------------- |
+| REQ-0006-FR-0001        | observed | `config/taxonomy/{topics-and-facets,rendering-profiles}.json`, `src/lib/content-loader.ts`                       |
+| REQ-0006-FR-0002        | observed | `src/components/HomeLandingView.tsx`, `src/app/globals.css`, `tests/e2e/static-export.spec.ts`                   |
+| REQ-0006-FR-0003        | observed | `src/app/[locale]/archive/page.tsx`, `src/components/ArchiveHubView.tsx`                                         |
+| REQ-0006-FR-0004        | observed | `scripts/content/generate-static-seo-and-search.mjs`, `src/lib/client-search.ts`, `src/components/BlogShell.tsx` |
+| REQ-0006-FR-0005        | observed | `src/app/layout.tsx`, `src/i18n/{ko,en}.ts`, `tests/e2e/static-export.spec.ts`                                   |
+| REQ-0006-FR-0006        | observed | `vendor/design-system/`, `src/app/layout.tsx`, `scripts/audit/verify-static-export.mjs`                          |
+| REQ-0006-FR-0007        | observed | `scripts/validation/validate-repository-boundary.mjs`, `scripts/audit/verify-static-export.mjs`                  |
+| REQ-0006-FR-0008        | observed | `scripts/validate/validate-config-contracts.mjs`, `scripts/validate/content/validate-draft-guard.mjs`            |
+| REQ-0006-FR-0009        | observed | `src/lib/content-loader.ts`, `src/lib/safe-json-ld.ts`, `tests/unit/content-loader.unit.test.ts`                 |
+| REQ-0006-FR-0010        | observed | `src/lib/seo.ts`, `scripts/audit/verify-static-export.mjs`                                                       |
+| REQ-0006-FR-0011        | observed | `src/app/[locale]/pages/{about,projects,skills}/`, `src/app/[locale]/privacy/page.tsx`                           |
+| REQ-0006-IF-0001..0004  | observed | `next.config.ts`, `scripts/media/build-content-media.mjs`, `src/components/EditorialAdSlot.tsx`                  |
+| REQ-0006-NFR-0001..0003 | observed | `tests/e2e/static-export.spec.ts`, `.github/scripts/validate-pages-workflow.test.mjs`                            |
 
 ## 관계와 출처
 
@@ -252,6 +257,8 @@ Requirement mapping:
 - defines: [Current site identity and rendering](../02.decisions/0081-current-site-identity-and-rendering.md)
 - relates: Renewed Editorial Blog Spec (`SPEC-0003`, indexed in [Stage 03](../../03.specs/README.md))
 - relates: [Design system usage guide](../../05.operations/01.guides/0001-design-system-usage.md)
+- relates: [Web implementation and content pipeline guide](../../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md)
+- relates: [Public boundary, security, and privacy policy](../../05.operations/02.policies/0001-public-boundary-and-privacy-policy.md)
 - relates: [Deploy runbook](../../05.operations/03.runbooks/0003-deploy.md)
 
 ### 외부 근거
