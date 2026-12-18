@@ -94,7 +94,7 @@ jobs:
             exit 1
           fi
 
-          if find out -type f -path "*/content/*" -print -quit | grep -q .; then
+          if find out -type f \( -path "out/content/*" -o -name "*.md" \) -print -quit | grep -q .; then
             echo "::error::Source content files were found in ./out."
             exit 1
           fi
@@ -109,9 +109,12 @@ jobs:
             exit 1
           fi
 
+          # actions/upload-pages-artifact@v5 excludes hidden dotfiles (such as
+          # .nojekyll and .gitkeep) from artifact.tar, so record the exact
+          # non-hidden public files packaged in the archive.
           (
             cd out
-            find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum --text
+            find . -type f ! -path '*/.*' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum --text
           ) > "${PAYLOAD_MANIFEST}"
           PAYLOAD_FILES="$(wc -l < "${PAYLOAD_MANIFEST}" | tr -d ' ')"
           [[ "${PAYLOAD_FILES}" =~ ^[1-9][0-9]*$ ]]
@@ -149,6 +152,9 @@ jobs:
           CHECK_DIR="$(mktemp -d "${RUNNER_TEMP:-/tmp}/pages-archive-check.XXXXXX")"
           trap 'rm -rf "${CHECK_DIR}"' EXIT
           tar -xf "${PAGES_ARCHIVE}" -C "${CHECK_DIR}"
+          diff \
+            <(cd "${CHECK_DIR}" && find . -type f | LC_ALL=C sort) \
+            <(sed 's#^[0-9a-f]\{64\}  ##' "${PAYLOAD_MANIFEST}" | LC_ALL=C sort)
           (cd "${CHECK_DIR}" && sha256sum --check --strict --quiet "${PAYLOAD_MANIFEST}")
           ARCHIVE_DIGEST="$(sha256sum "${PAGES_ARCHIVE}" | cut -d' ' -f1)"
           [[ "${ARCHIVE_DIGEST}" =~ ^[0-9a-f]{64}$ ]]

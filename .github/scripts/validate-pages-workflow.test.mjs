@@ -196,7 +196,19 @@ test("the artifact boundaries and ./out upload path stay", () => {
     "if find out -type f -name x -print -quit",
     "-type l",
   );
-  assertRejects('-path "*/content/*"', '-path "*/x/*"', "*/content/*");
+  assertRejects(
+    '-path "out/content/*" -o -name "*.md"',
+    '-path "out/x/*"',
+    "out/content/*",
+  );
+  assert.ok(
+    !workflow.includes('-path "*/content/*"'),
+    "source content guard must not reject public out/images/content/* assets",
+  );
+  assert.ok(
+    workflow.includes("find . -type f ! -path '*/.*' -print0"),
+    "payload manifest must exclude hidden dotfiles dropped by upload-pages-artifact",
+  );
   assertRejects(
     "sha256sum --check --strict",
     "sha256sum --check",

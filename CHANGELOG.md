@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.6.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.5.4...buenhyden.github.io-v0.6.0) (2026-12-18)
+
+
+### Features
+
+* **blog:** renew standalone bilingual blog, tests, CI, and docs ([a47f293](https://github.com/buenhyden/buenhyden.github.io/commit/a47f2934de188cd54f3f2d53a673b6832aa55915))
+* **git:** adopt condensed GitFlow and tiered CI/QA strategy ([0d3d0bc](https://github.com/buenhyden/buenhyden.github.io/commit/0d3d0bc068ddddc637095b24f4852538438a1848))
+* **hooks:** block direct pushes to dev alongside main ([c595ec2](https://github.com/buenhyden/buenhyden.github.io/commit/c595ec248f72021e9cb1ef25dce78434cf37d49d))
+* **site:** renew Next.js blog with vendored design system and SEO/AEO ([96b4c2d](https://github.com/buenhyden/buenhyden.github.io/commit/96b4c2d1a08278b847f5a8452972dcce916a8d78))
+
+
+### Bug Fixes
+
+* **docs:** align direct-child navigation in folder READMEs ([bca9651](https://github.com/buenhyden/buenhyden.github.io/commit/bca9651649d0a22ba8012fe4524a64c55c0bf35c))
+
 ## [0.5.4](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.5.3...buenhyden.github.io-v0.5.4) (2026-12-16)
 
 
