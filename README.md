@@ -1,10 +1,10 @@
 ---
 title: "buenhyden.github.io"
-version: "3.0.2"
+version: "3.0.3"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-18"
+updated: "2026-12-19"
 ---
 
 # buenhyden.github.io
@@ -75,7 +75,7 @@ npm run dev
 | [scripts/](./scripts/README.md)                | 미디어·SEO/검색 생성, 정적 내보내기 감사, 설정·문서·경계 검증, 테스트 서버, 에이전트 런타임                |
 | [tests/](./tests/README.md)                    | 계약(`contracts/`), 단위(`unit/`), Playwright `./out` E2E(`e2e/`) 테스트                                   |
 | [.github/](./.github/)                         | 자급자족 CI·Pages 배포·Release Please 워크플로와 정책 회귀 테스트                                          |
-| [docs/](./docs/README.md)                      | Stage 00~99 요구사항·아키텍처·명세(`SPEC-0003`)·운영 Runbook(`RUN-0003`)·템플릿                            |
+| [docs/](./docs/README.md)                      | Stage 00~99 요구사항·아키텍처·명세(`SPEC-0003`)·운영 가이드(`GDE-0001`)·Runbook(`RUN-0003`)·템플릿         |
 | [.agents/](./.agents/README.md)                | 에이전트 공통 정책·Role·Skill 및 Antigravity 투영                                                          |
 | [.claude/](./.claude/README.md)                | Claude 연결 설정·Hook·역할 미러                                                                            |
 | [.codex/](./.codex/README.md)                  | Codex 연결 설정·규칙·역할 투영                                                                             |
