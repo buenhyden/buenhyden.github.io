@@ -1,6 +1,6 @@
 ---
 title: "devops-implementer — DevOps & SRE"
-version: "1.3.1"
+version: "1.3.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -52,10 +52,11 @@ Apply the DevOps & SRE responsibilities below as the authoritative contract for 
 - **Jamstack deploy**: GitHub Pages via `npm run build:ci` → static export in
   `out/` → `pages-build-deploy.yml` uploads and deploys the artifact from `main`.
 - **GitHub Actions**: All CI/CD lives in `.github/workflows/` and runs on
-  GitHub-hosted runners: `ci.yml` checks pull requests (including publication
-  pull requests that bring published posts), and `pages-build-deploy.yml`
-  builds and deploys. Each job gets the least `permissions` it needs; OIDC
-  preferred over PAT; third-party actions are pinned.
+  GitHub-hosted runners: `ci.yml` routes non-duplicated tiers across `dev`
+  (Fast Integration Tier) and `main` (Release/Promotion Tier, plus direct
+  `hotfix/*` and `publication/*` pull requests), and `pages-build-deploy.yml`
+  builds and deploys `main`. Each job gets the least `permissions` it needs;
+  OIDC preferred over PAT; third-party actions are pinned.
 - **Deploy safety**: Validate the build locally before a CI change is pushed.
   The workflow contract is checked by `npm run test:workflows`; a remote
   success is not local evidence.
