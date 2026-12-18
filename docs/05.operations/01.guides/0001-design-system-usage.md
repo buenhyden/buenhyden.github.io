@@ -1,0 +1,152 @@
+---
+title: "디자인 시스템 활용 및 운영 가이드"
+version: "0.1.0"
+type: "operation/guide"
+status: "draft"
+owner: "doc-writer"
+updated: "2026-12-19"
+artifact_id: "GDE-0001"
+layer: "operations"
+---
+
+# 디자인 시스템 활용 및 운영 가이드
+
+## Purpose
+
+### Audience
+
+독자 목적: how-to
+
+공개 블로그(`https://buenhyden.github.io/`)에서 로컬 벤더링된 `@buenhyden/design-system`(`vendor/design-system`)을 활용해 새 화면을 구현하거나 기존 UI·스타일·패럴랙스·테마 동작을 수정·갱신하는 `frontend-implementer`, `devops-engineer`, `doc-writer` 및 저장소 운영자가 사용합니다.
+
+### Outcome
+
+이 가이드를 따르면 소비 앱(`src/`)이 외부 패키지 토큰이나 중복 CSS 없이 `@buenhyden/design-system`의 스타일시트, 웹폰트, 테마·`color-scheme`, 단일 랜드마크, 3-평면 패럴랙스, 반응형 컴포넌트 계약을 일관되게 소비하고 업스트림 갱신 시 회귀 없이 검증할 수 있습니다.
+
+- **시각 토큰·타이포그래피·CLS 계약 원본**: [DESIGN.md](../../../DESIGN.md)
+- **제품 라우트·SEO/AEO·광고 정책 원본**: [PRODUCT.md](../../../PRODUCT.md)
+- **정적 빌드 및 GitHub Pages 배포 실행 절차**: [RUN-0003](../03.runbooks/0003-deploy.md)
+- **원격 병합·배포·보호 설정 승인 경계**: [승인 정책](../../00.workspace/04.quality/0003-approval.md)
+
+## Prerequisites
+
+### Environment
+
+- 저장소 루트에서 Node.js 26(`.nvmrc` 기준)과 설치된 의존성(`npm ci`)이 준비되어 있어야 합니다.
+- 패키지 연결: 루트 `package.json`은 `"@buenhyden/design-system": "file:./vendor/design-system"`을 참조하며, `vendor/design-system/package.json`(v1.0.0)과 `vendor/design-system/dist/` 산출물이 저장소에 포함되어 있어야 합니다.
+- 스타일 진입점: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/BlogShell.tsx`가 현재 소비 경계입니다.
+
+### Authority
+
+- `src/`와 `tests/` 수정은 승인된 기능 작업 범위(`feature/*` → `dev`) 안에서 수행하며, `vendor/design-system/`의 업스트림 빌드 산출물을 직접 수정하지 않고 디자인 시스템 원본 저장소에서 빌드한 산출물을 갱신 PR로 반입합니다.
+- `main` 병합과 배포, 보호 설정 변경은 [승인 정책](../../00.workspace/04.quality/0003-approval.md)의 운영자 명시적 승인이 필요합니다.
+- 이 가이드의 명령 목록은 실행 권한이나 배포 승인을 부여하지 않습니다.
+
+## Procedure
+
+### Steps
+
+| Step | Action                                                                                                       | Expected Result                                                                                                         | On Failure                                                                               |
+| ---- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 1    | `src/app/globals.css`의 벤더링 스타일시트 import 순서와 `@source` 선언을 확인한다.                           | `typography-maruburi.css`, `tailwindcss`, `themes/blog.css`, `parallax-motion.css`, `print-reader.css`가 모두 로드된다. | 누락된 스타일시트를 복구하고 수동 중복 패럴랙스 CSS를 제거한다.                          |
+| 2    | `src/app/layout.tsx`의 `<head>` 웹폰트 `<link>`와 `viewport.colorScheme` 선언을 확인한다.                    | `MaruBuri`·`Pretendard Variable`·`Newsreader`·`JetBrains Mono`가 로드되고 `<meta name="color-scheme">`가 단일 출력된다. | `preconnect`만 남기지 말고 `<link rel="stylesheet">`와 `viewport` 설정을 맞춘다.         |
+| 3    | `src/components/BlogShell.tsx`의 쉘 랜드마크와 테마 동기화 동작을 확인한다.                                  | `<CanonicalShell>` 내부 단일 `<main id="main-content">`가 유지되고 OS·탭·오프스크린 썸네일이 동기화된다.                | 중복 `<main>`을 `<div>`로 교체하고 `storage`·`nb-warm-opposite-theme` 이벤트를 복구한다. |
+| 4    | `HomeLandingView`·`ArchiveHubView`·`EntryReaderView`·`ProfileViews`에서 디자인 시스템 프리미티브를 연결한다. | 3-평면 반대방향 시차, 모바일 `<= 639px` 캐러셀 비-잘림, `DRP` 프로필, `businessInfo` 미노출이 유지된다.                 | 소비 앱 CSS 보정 규칙과 컴포넌트 props를 점검하고 중복 장식 요소를 제거한다.             |
+| 5    | 업스트림 `vendor/design-system/` 갱신 또는 소비 코드 변경 후 로컬·브라우저 회귀 검증을 실행한다.             | `lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `verify:export`, `test:e2e`가 종료 코드 `0`이다.  | 실패한 테스트와 뷰포트 캡처를 확인해 원인을 수정한 뒤 다시 실행한다.                     |
+
+#### 1. 스타일시트 마운트 순서 (`src/app/globals.css`)
+
+`@buenhyden/design-system`의 공개 스타일 export는 `src/app/globals.css`에서 아래 순서로 마운트하며, Tailwind v4가 벤더링 컴포넌트 유틸리티 클래스를 스캔하도록 `@source "../../vendor/design-system/dist";`를 유지합니다.
+
+```css
+@import "@buenhyden/design-system/styles/typography-maruburi.css";
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "katex/dist/katex.min.css";
+@import "@buenhyden/design-system/styles/themes/blog.css";
+@import "@buenhyden/design-system/styles/parallax-motion.css";
+@import "@buenhyden/design-system/styles/print-reader.css";
+
+@source "../../vendor/design-system/dist";
+```
+
+- **역할 분리**: 기본 3-평면 반대방향 포인터 시차(`.nb-hero-plane-0/1/2`), 독서 진행률 헤어라인(`.nb-reading-progress`), 인라인 스크롤 그림자(`.nb-scroll-fade-right`), 네이티브 `<dialog>`/`popover` 전환, `prefers-reduced-motion` 가드는 모두 `parallax-motion.css`가 소유합니다. `src/app/globals.css`에는 사이트 고유 포컬 보정과 반응형 예외만 둡니다.
+- **분리 스킨 금지**: `styles/themes/business.css`와 `styles/themes/service.css`는 이 공개 블로그 저장소에서 import하지 않습니다.
+
+#### 2. 웹폰트 `<head>` 로딩 계약 (`src/app/layout.tsx`)
+
+`typography-maruburi.css`는 CSS `@import` 네트워크 폭포수를 피하기 위해 폰트 파일을 직접 내려받지 않으므로, 호스트 앱의 `src/app/layout.tsx` `<head>`가 `preconnect`와 `<link rel="stylesheet">`를 함께 선언해야 합니다.
+
+- `MaruBuri` (`https://hangeul.pstatic.net/maruburi/maruburi.css`): 한국어 세리프 제목(`--font-serif`)
+- `Pretendard Variable` (`https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css`): 본문·UI(`--font-sans`)
+- `Newsreader` · `JetBrains Mono` (`fonts.googleapis.com`): 라틴 광학 세리프 및 코드/고정폭 메타(`--font-mono`)
+
+#### 3. 테마 · `color-scheme` 동기화 (`src/app/layout.tsx`, `src/components/BlogShell.tsx`)
+
+- `src/app/layout.tsx`는 `export const viewport: Viewport`에 `colorScheme: "light dark"`를 선언하고 수동 `<meta name="color-scheme">` 태그를 중복 작성하지 않습니다.
+- 초기 페인트 전 FOUC 방지 인라인 스크립트(`THEME_INIT_SCRIPT`)가 `localStorage["buenhyden-spatial-theme"]` 오버라이드가 있으면 해당 값(`light` 또는 `dark`)을, 없으면 `"light dark"`를 `<meta name="color-scheme">`에 동기화합니다.
+- `BlogShell.tsx`는 테마 토글 시 새 테마가 현재 OS 선호(`prefers-color-scheme`)와 같으면 저장된 오버라이드를 삭제해 시스템 추종 상태로 복귀시키고, 다르면 명시적 오버라이드를 저장합니다. 또한 `storage` 이벤트로 다른 탭과 동기화하며 `nb-warm-opposite-theme` 커스텀 이벤트를 발행해 오프스크린 썸네일도 즉시 전환합니다.
+
+#### 4. 핵심 프리미티브 활용 규칙
+
+| 프리미티브                                    | 소비 위치                                           | 지켜야 할 계약                                                                                                                                        |
+| :-------------------------------------------- | :-------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CanonicalShell`                              | `src/components/BlogShell.tsx`                      | 내부에 `<main id="main-content" tabIndex={-1}>`를 이미 렌더링하므로 자식으로 `<main>`을 중첩하지 않고 `<div>`를 사용한다.                             |
+| `UmbrellaFloatingNav` + `CommandPaletteModal` | `src/components/BlogShell.tsx`                      | 3-Zone 헤더(`기록 ▾`, `소개 ▾`, `🔍 ⌘K`, `KO/EN`, `☀️/🌙`), 독서 진행률 헤어라인, 검색 입력 `aria-label` 접근성 이름을 유지한다.                      |
+| `WindowParallaxHero`                          | `src/components/HomeLandingView.tsx`                | `planes.{horizon,midplane,foreground}`에 낮/밤 쌍(`01~06`)을 연결하고, 장식적 eyebrow·하단 메타 스트립·스크롤 큐는 생략한다.                          |
+| `PortalWindowCarousel`                        | `src/components/HomeLandingView.tsx`                | 6개 주제 낮/밤 쌍(`07~14`, `35~38`)을 연결하며, `<= 639px` 모바일에서는 좌우 화살표를 숨기고 카드 폭 `min(17.5rem, 86%)` 스냅 스크롤로 잘림을 막는다. |
+| `UnifiedArchiveCard` · `SubpageParallaxStage` | `ArchiveHubView`, `EntryReaderView`, `ProfileViews` | `src/generated/image-manifest.json`의 `.avif`/`.webp` 변형을 `toVariant()`로 전달하고 `DRP` 프로필과 `?from=` 컨텍스트를 유지한다.                    |
+| `SiteFooter`                                  | `src/components/BlogShell.tsx`                      | 개인 블로그 경계 유지를 위해 `businessInfo={undefined}`를 유지한다.                                                                                   |
+
+#### 5. 업스트림 `vendor/design-system/` 갱신 절차
+
+1. 디자인 시스템 원본 저장소에서 빌드한 `package.json`, `dist/`, `styles/` 산출물을 `vendor/design-system/`에 반영합니다.
+2. `npm ci` 후 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다.
+
+```bash
+npm run lint
+npm run typecheck
+npm run test:contracts
+npm run test:unit
+npm run test:workflows
+npm run prebuild
+npm run build
+npm run verify:export
+npm run test:e2e
+```
+
+3. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
+
+### Expected Results
+
+- `npm run test:e2e`가 `375px`, `768px`, `1440px` 세 뷰포트에서 아래 불변식을 모두 통과합니다:
+  - 단일 `<main>` 랜드마크 (`document.querySelectorAll("main").length === 1`)
+  - 단일 `<meta name="color-scheme">` (`length === 1`, 초기 `"light dark"`)
+  - `MaruBuri` · `Pretendard Variable` 스타일시트 `<link>` 존재
+  - `.nb-hero-plane-0/1/2` 3-평면 패럴랙스 존재 및 `.nb-hero-scroll-cue` `0`개
+  - 모바일 `375px` 캐러셀 카드 폭 `<=` 트랙 폭(좌우 텍스트 비-잘림), 가로 오버플로우 `0`, 깨진 이미지 `0`
+- `npm run verify:export`가 `./out/`의 링크·이미지·언어 격리·공개 경계를 종료 코드 `0`으로 통과합니다.
+
+## Troubleshooting
+
+### Symptoms
+
+- **한글 제목·본문이 시스템 폰트로 폴백됨**: `src/app/layout.tsx`에 `preconnect`만 있고 `maruburi.css` 또는 `pretendardvariable-dynamic-subset.min.css`의 `<link rel="stylesheet">`가 빠졌을 때 발생합니다.
+- **패럴랙스가 평면적으로 보이거나 모든 레이어가 같은 방향으로 움직임**: `src/app/globals.css`에서 `@buenhyden/design-system/styles/parallax-motion.css` import가 누락되었거나 수동 `.nb-hero-plane-*` 규칙이 `parallax-motion.css`를 덮어쓴 경우입니다.
+- **모바일 `375–390px`에서 주제 카드 텍스트가 좌우로 잘림**: `PortalWindowCarousel` 양옆 `<`/`>` 버튼이 모바일 트랙 폭을 좁혀 고정 폭 카드가 클리핑되는 경우입니다.
+- **접근성 감사에서 중첩 `<main>` 또는 중복 `<meta name="color-scheme">`가 감지됨**: `BlogShell.tsx`에 `<main>`을 중복 선언했거나 `layout.tsx` `<head>`에 수동 `<meta name="color-scheme">`를 추가로 작성한 경우입니다.
+- **테마 토글 직후 오프스크린 카드 썸네일이 이전 테마로 잠시 남음**: `BlogShell.tsx` 테마 토글에서 `nb-warm-opposite-theme` 이벤트 발행이 누락된 경우입니다.
+
+### Next Action
+
+1. `vendor/design-system/dist/` 파일을 직접 임시 패치하지 말고, 소비 경계 문제인지 업스트림 패키지 문제인지 먼저 분리합니다.
+2. 소비 앱(`src/app/globals.css`, `src/app/layout.tsx`, `src/components/`)에서 해결 가능한 경계·포컬·동기화 문제는 `feature/*` 브랜치에서 수정하고 `tests/e2e/static-export.spec.ts`에 회귀 어설션을 추가합니다.
+3. 업스트림 디자인 시스템 변경이 필요하거나 배포·보호 설정 변경이 동반되면 `frontend-implementer`, `devops-engineer`, 운영자에게 실패 명령과 증적을 전달해 승인 절차를 밟습니다.
+
+관련 문서:
+
+- `defines`: [DESIGN.md](../../../DESIGN.md) — 시각 토큰, 타이포그래피, 3-평면 패럴랙스, CLS 계약 원본
+- `requires`: `PROD-AD-0006` ([Stage 02 아키텍처](../../02.architecture/README.md)) — 벤더링 디자인 시스템 포함 제품 아키텍처
+- `operates`: [배포 Runbook](../03.runbooks/0003-deploy.md) — 자급자족 `./out` 빌드·감사·배포 및 라이브 스모크 절차
+- `requires`: [승인 정책](../../00.workspace/04.quality/0003-approval.md) — `dev`/`main` 병합, 배포, 보호 설정 승인 경계
+- `verifies`: [검증 Runbook](../../00.workspace/04.quality/0001-validation.md) — 변경 표면별 로컬 검증 명령
