@@ -1,10 +1,10 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.2.0"
+version: "1.2.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-DEVOPS-ENGINEER"
 ---
 
@@ -35,7 +35,7 @@ This file is the canonical shared authority for the `devops-engineer` role withi
   build configuration (`*.config.*`) and package manifest (`package.json`,
   `package-lock.json`), and the script roots outside `scripts/ops/**` — the
   Scope Matrix assigns those to the Infrastructure scope, so a change there is
-  handed to `devops-implementer` rather than made here. `src/**`, `api/**`, and
+  handed to `devops-implementer` rather than made here. `src/**` and
   `content/**` are also outside this Role.
 - **Activation**: when an operational control, deployment policy, runbook, or
   incident record needs authoring or revision
@@ -52,15 +52,16 @@ Apply the DevOps Engineer responsibilities below as the authoritative contract f
 3.  **TEST**: Verify runbook commands in a safe/mock environment where possible.
 4.  **MONITOR**: Establish SLIs/SLOs and alerting hooks defined in the Spec.
 
-- **CI/CD**: The composed local gate is `npm run quality:gate` (lint, format,
-  typecheck, unit, integration, node and workflow tests, then `test:smoke`).
+- **CI/CD**: The composed local gate is `npm run quality:gate` (`lint`,
+  `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `build`,
+  `verify:export`, `test:e2e`).
   The pre-commit hook is a separate read-only staged gate. On GitHub-hosted
   runners, `.github/workflows/ci.yml` checks pull requests and
   `pages-build-deploy.yml` builds the static export and deploys it to GitHub
   Pages; a remote success is not local QA evidence.
-- **Environment**: Node.js and a Next.js static export served by GitHub Pages;
-  the optional `blog-api` Cloudflare Worker in `api/` is released separately
-  and the site must keep working without it.
+- **Environment**: Node.js >= 26 and a Next.js App Router static export
+  (`output: "export"`) served by GitHub Pages using the vendored
+  `vendor/design-system` package with zero repository secrets.
 - **Content boundary**: Published posts arrive only by a publication pull
   request; an operations procedure never writes `content/**` directly.
 

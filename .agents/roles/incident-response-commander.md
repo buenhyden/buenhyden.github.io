@@ -1,10 +1,10 @@
 ---
 title: "incident-response-commander - Incident Response Commander"
-version: "1.2.0"
+version: "1.2.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-INCIDENT-RESPONSE-COMMANDER"
 ---
 
@@ -33,8 +33,7 @@ This file is the canonical shared authority for the `incident-response-commander
 - **Allowed Write**: `docs/05.operations/**` · `scripts/ops/**`
 - **Forbidden Write**: the CI/CD workflow and build surface owned by the
   Infrastructure scope, which is reached through `devops-implementer`; `src/**`;
-  `api/**`; and `content/**`. External systems — the GitHub Pages deployment,
-  the `blog-api` Cloudflare Worker and its D1 data — credentials, and
+  and `content/**`. External systems — the GitHub Pages deployment, credentials, and
   production resources are outside every write lane and require explicit
   approval before mitigation touches them.
 - **Activation**: at incident declaration, and again when a postmortem

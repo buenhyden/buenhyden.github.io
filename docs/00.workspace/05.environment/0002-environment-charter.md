@@ -1,10 +1,10 @@
 ---
 title: "실행 환경 정책"
-version: "2.0.0"
+version: "2.1.0"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "WS-ENV-0002"
 scope:
   subject: "workspace"
@@ -23,7 +23,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 
 ### 책임과 적용 범위
 
-적용 범위는 저장소 루트의 사이트 패키지, `api/`의 `blog-api` Worker, `scripts/`의 검증기,
+적용 범위는 저장소 루트의 사이트 패키지, 로컬 벤더링된 `vendor/design-system`, `scripts/`의 생성·검증기,
 `.github/workflows/`의 CI다. 에이전트 실행 권한은 [승인 정책](../04.quality/0003-approval.md)이 소유한다.
 이 정책의 소유자는 `devops-engineer`이며 도구 정합성과 예외 검토를 맡는다.
 
@@ -31,7 +31,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 
 ### 입력과 전제
 
-- 실행 기준의 원천은 `.nvmrc`, 루트 `package.json`과 `package-lock.json`, `api/package.json`,
+- 실행 기준의 원천은 `.nvmrc`, 루트 `package.json`과 `package-lock.json`, `vendor/design-system/package.json`,
   `.github/workflows/`다.
 - Node 기준, 패키지 스크립트, workflow가 바뀌면 이 표와 설정 파일, CI를 같은 변경에서 함께 검토한다.
 
@@ -48,16 +48,16 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | ENV-5   | CI 실행                             | GitHub 호스트 러너만 사용한다(필수).                         | workflow의 `runs-on`, `test:workflows`                   | workflow 정의와 실행 기록    |
 | ENV-6   | 비밀값                              | GitHub Environment나 추적되지 않는 로컬 파일에만 둔다(필수). | `.gitignore`, 코드 검토                                  | `gh secret list`의 이름 목록 |
 
-| 구성 요소       | 기준                                 | 기준 원천과 강제 수단                                      |
-| :-------------- | :----------------------------------- | :--------------------------------------------------------- |
-| Node.js         | `26` (`.nvmrc`), 최소 `>=26`         | `.nvmrc`, `package.json#engines.node`                      |
-| 패키지 관리자   | lockfile을 쓰는 `npm`, CI는 `npm ci` | `package-lock.json`                                        |
-| 프레임워크      | Next.js `16.x`, TypeScript `6.0.x`   | `package.json`, `tsconfig.json`, `next.config.ts`          |
-| 단위 테스트     | Vitest `5.x`                         | `package.json`, `vitest.config.ts`                         |
-| 브라우저 테스트 | Playwright `1.x` lockfile 고정판     | `package-lock.json`, `playwright.config.ts`                |
-| lint와 포맷     | ESLint `10.x`, Prettier `3.x`        | `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore` |
-| Worker          | Wrangler 고정판                      | `api/package.json`, `api/wrangler.jsonc`                   |
-| CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)  | `.github/workflows/*.yml`의 `runs-on`                      |
+| 구성 요소       | 기준                                   | 기준 원천과 강제 수단                                      |
+| :-------------- | :------------------------------------- | :--------------------------------------------------------- |
+| Node.js         | `26` (`.nvmrc`), 최소 `>=26`           | `.nvmrc`, `package.json#engines.node`                      |
+| 패키지 관리자   | lockfile을 쓰는 `npm`, CI는 `npm ci`   | `package-lock.json`                                        |
+| 프레임워크      | Next.js `16.x`, TypeScript `6.0.x`     | `package.json`, `tsconfig.json`, `next.config.ts`          |
+| 단위 테스트     | Vitest `5.x`                           | `package.json`, `vitest.config.ts`                         |
+| 브라우저 테스트 | Playwright `1.x` lockfile 고정판       | `package-lock.json`, `playwright.config.ts`                |
+| lint와 포맷     | ESLint `10.x`, Prettier `3.x`          | `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore` |
+| 디자인 시스템   | 로컬 벤더링 `@buenhyden/design-system` | `vendor/design-system/package.json`, `package.json`        |
+| CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)    | `.github/workflows/*.yml`의 `runs-on`                      |
 
 #### AI Agent 샌드박스 및 권한 경계
 
@@ -73,8 +73,8 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 
 모든 workflow는 GitHub 호스트 러너에서 실행한다. self-hosted 러너는 쓰지 않는다. 외부 기여자의 PR은
 읽기 전용 token으로 실행되며 비밀값을 받지 않는다. 배포 작업만 `github-pages` Environment를 쓰며,
-`blog-api` Worker의 배포 자격 증명도 Environment secret으로만 둔다. 로컬 개발에 필요한 값은
-추적되지 않는 파일(예: `.env.local`, `api/.dev.vars`)에 두고 커밋하지 않는다.
+빌드 단계는 `NODE_AUTH_TOKEN`이나 repository secret 없이 자급자족으로 실행된다. 로컬 개발에 필요한 선택값은
+추적되지 않는 파일(예: `.env.local`)에 두고 커밋하지 않는다.
 
 비밀값의 생성, 교체, 폐기는 운영자가 하며 그 절차는 [Git 작업 Runbook](../03.process/0006-git-workflow.md)이 소유한다.
 

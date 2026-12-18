@@ -47,16 +47,17 @@ adoption: "Current P04 design request, 2026-11-20; execution and acceptance rema
 
 ##### Paths
 
-| Path                                  | Purpose                                                              |
-| :------------------------------------ | :------------------------------------------------------------------- |
-| [governance/](./91.agent-governance/) | 공통 정책·SDLC 계약·역할·공급자·Skill·지식·프롬프트 계약과 평가 증거 |
-| [runtime/](./92.runtime/)             | Claude·Codex 역할 투영, Codex 구성과 Codex Skill 정책                |
-| [requirements/](./01.requirements/)   | Requirement Package                                                  |
-| [architecture/](./02.architecture/)   | 아키텍처 설명과 ADR                                                  |
-| [specs/](./03.specs/)                 | Spec·Plan·Task와 인터페이스 계약                                     |
-| [operations/](./05.operations/)       | Guide·Policy·Runbook·Incident·Postmortem과 작업 프롬프트             |
-| [references/](./90.references/)       | 감사·자료·연구 패키지와 구성원                                       |
-| [common/](./93.common/)               | 탐색 README와 작업 루트 `AGENTS.md`                                  |
+| Path                                   | Purpose                                                              |
+| :------------------------------------- | :------------------------------------------------------------------- |
+| [governance/](./91.agent-governance/)  | 공통 정책·SDLC 계약·역할·공급자·Skill·지식·프롬프트 계약과 평가 증거 |
+| [runtime/](./92.runtime/)              | Claude·Codex 역할 투영, Codex 구성과 Codex Skill 정책                |
+| [requirements/](./01.requirements/)    | Requirement Package                                                  |
+| [architecture/](./02.architecture/)    | 아키텍처 설명과 ADR                                                  |
+| [specs/](./03.specs/)                  | Spec·Plan·Task와 인터페이스 계약                                     |
+| [operations/](./05.operations/)        | Guide·Policy·Runbook·Incident·Postmortem과 작업 프롬프트             |
+| [references/](./90.references/)        | 감사·자료·연구 패키지와 구성원                                       |
+| [common/](./93.common/)                | 탐색 README와 작업 루트 `AGENTS.md`                                  |
+| [content/](../../../config/templates/) | 게시 콘텐츠(Entry·Topic·Series·Project·Skill·About·Privacy) 표준 틀  |
 
 ##### Owners
 

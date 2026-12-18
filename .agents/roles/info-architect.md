@@ -1,10 +1,10 @@
 ---
 title: "info-architect — Information Architect"
-version: "1.1.4"
+version: "1.1.5"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-11-19"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-INFO-ARCHITECT"
 ---
 
@@ -101,7 +101,7 @@ Lane routing:
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check
-bash scripts/validation/validate-cross-links.sh
+node scripts/validation/validate-cross-links.mjs
 ```
 
 The first proves a document built on this structure satisfies the profile its type

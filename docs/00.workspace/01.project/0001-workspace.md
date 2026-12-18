@@ -1,10 +1,10 @@
 ---
 title: "Workspace Purpose and Boundary Policy"
-version: "2.1.0"
+version: "3.0.0"
 type: "governance/workspace-project"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "WS-PRJ-0001"
 scope:
   subject: "workspace"
@@ -18,16 +18,13 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 
 ### 목적과 독자
 
-This repository builds, reviews, renews and delivers the public blog at
-`https://buenhyden.github.io/`. It holds the site code, the site configuration,
-the published posts and the delivery workflows, and it carries its own SDLC so
-that redesign and feature work can continue in it.
-
-For an interim period it also holds the business site at
-`https://buenhyden.pages.dev/`, built from the same source with the `business`
-site profile, until the business site moves to its own private repository. The
-plan for that separation is SPEC-0001 in the
-[Spec index](../../03.specs/README.md).
+This repository builds, reviews, renews and delivers the standalone public blog
+at `https://buenhyden.github.io/`. It holds the Next.js site code, vendored
+design system, build-time configuration schemas and taxonomy, published
+bilingual Markdown posts, and delivery workflows, and it carries its own SDLC
+so that redesign and feature work can continue in it. The separate business
+site and engagement API now live in `hy-business.web` and are excluded from
+this repository.
 
 The policy is written for maintainers and agents who change the site, review a
 publication pull request or prepare a release.
@@ -54,20 +51,15 @@ commands and the owners linked below.
 The repository accepts two kinds of change. They are kept apart because they
 have different authors, reviewers and checks.
 
-| Lane                     | What changes                                                                                                                                 | Record and review                                                                                                      |
-| :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
-| Site change              | `src/`, `config/`, `api/`, `images/`, `root-files/`, `scripts/`, `tests/`, `docs/`, agent and CI files                                       | The [SDLC](../03.process/0001-sdlc.md): Requirement, Spec, Plan and Task as the change needs; reviewed and merged here |
-| Publication pull request | `content/**`, its post assets, `config/content/**` and `src/generated/knowledge-disclosure.json`, opened from the private writing repository | Reviewed by the publication Roles and merged here; it is not an SDLC change and opens no Spec package                  |
+| Lane                     | What changes                                                                                                                   | Record and review                                                                                                      |
+| :----------------------- | :----------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| Site change              | `src/`, `vendor/`, `config/{site,schemas,templates}/`, `public/images/`, `scripts/`, `tests/`, `docs/`, agent and CI files     | The [SDLC](../03.process/0001-sdlc.md): Requirement, Spec, Plan and Task as the change needs; reviewed and merged here |
+| Publication pull request | `content/**`, post assets under `public/images/content/`, and `config/taxonomy/**`, opened from the private writing repository | Reviewed by the publication Roles and merged here; it is not an SDLC change and opens no Spec package                  |
 
 Redesign is a site change: it follows the same SDLC, with `PRODUCT.md` and
 `DESIGN.md` as the owners of the product purpose and the design system.
-
-A change to the business site, including a business page under
-`business-content/**`, is a site change under the SDLC. It is never a
-publication pull request, and a publication pull request never touches the
-business paths. The business site's product and design rules are recorded in
-[DATA-0001](../../90.references/03.data/0001-business-site-product-design/README.md)
-while it is here.
+Business-site assets (`business-content/`, `config/business/`, `api/`) belong
+exclusively to `hy-business.web` and are blocked by the public boundary check.
 
 #### 지원 범위와 비대상
 
@@ -77,12 +69,11 @@ while it is here.
    where posts are written. It is the only connection between the two
    repositories. Nothing else is synchronized: there is no shared governance,
    no export record and no tracked path of that repository here.
-2. A publication pull request changes only `content/**` with the post assets it names, and the content package that comes with the posts: `config/content/**` and `src/generated/knowledge-disclosure.json`. One that also changes site code, configuration or workflows is sent
+2. A publication pull request changes only `content/**` with the post assets it names under `public/images/content/` and `config/taxonomy/**`. One that also changes site code, configuration or workflows is sent
    back to be split; the site part follows the SDLC.
-3. `content/` holds published posts only. Drafts, private notes and source
-   material never enter this repository, and a post's front matter decides its
-   public state under the content contracts in `config/content/` and
-   `config/contracts/`.
+3. `content/` holds published posts and profile pages only (`entries/`, `topics/`, `series/`, `pages/`). Drafts, private notes and source
+   material never enter this repository, and every document's front matter must
+   pass `config/schemas/*.schema.json` and `config/taxonomy/*.json`.
 4. The public boundary is checked on every change that can reach the built
    site: the content contracts, the draft guard and the export checks named by
    the [Quality Policy](../04.quality/0002-quality.md).
@@ -98,20 +89,19 @@ while it is here.
 
 ##### Authority
 
-| Root                      | Owns                                                                                                                              |
-| :------------------------ | :-------------------------------------------------------------------------------------------------------------------------------- |
-| `src/`                    | The Next.js application: routes, components and rendering                                                                         |
-| `config/`                 | Site TOML, the content package in `config/content/`, the document profiles and the interim business profile in `config/business/` |
-| `api/`                    | The `blog-api` Worker                                                                                                             |
-| `content/`                | Published posts only                                                                                                              |
-| `business-content/`       | The business site's pages, for the interim; never published posts                                                                 |
-| `images/`, `root-files/`  | Site images and files copied to the site root                                                                                     |
-| `scripts/`                | Build, validation and agent runtime scripts                                                                                       |
-| `tests/`                  | Unit, integration, end-to-end and Node tests                                                                                      |
-| `docs/`                   | SDLC records and these work policies                                                                                              |
-| `.agents/` and providers  | Agent entry, Roles, Skills and provider bindings                                                                                  |
-| `PRODUCT.md`, `DESIGN.md` | Product purpose and public UI copy; colors, typography and components                                                             |
-| `.github/workflows/`      | CI, Pages delivery and the interim business site deploy on GitHub-hosted runners                                                  |
+| Root                      | Owns                                                                                                                                                 |
+| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/`                    | The Next.js App Router application: routes, components, loader, SEO, and rendering                                                                   |
+| `vendor/design-system/`   | Local vendored `@buenhyden/design-system` package (`blog.css`, `typography-maruburi.css`, UI primitives)                                             |
+| `config/`                 | Typed site JSON (`config/site/`), taxonomy & DRP (`config/taxonomy/`), JSON schemas (`config/schemas/`), and content templates (`config/templates/`) |
+| `content/`                | Published bilingual entries, topics, series, and profile pages only                                                                                  |
+| `public/images/`          | Optimized `.avif`/`.webp` public images (`parallax`, `thumbnails`, `content`, `external`, `og`)                                                      |
+| `scripts/`                | Prebuild media/SEO/search generators, export audit, validation, and agent runtime scripts                                                            |
+| `tests/`                  | Contract (`tests/contracts`), unit (`tests/unit`), and Playwright static-export E2E (`tests/e2e`) tests                                              |
+| `docs/`                   | SDLC records and these work policies                                                                                                                 |
+| `.agents/` and providers  | Agent entry, Roles, Skills and provider bindings                                                                                                     |
+| `PRODUCT.md`, `DESIGN.md` | Product purpose, route/SEO/AdSense contracts; visual, typography, parallax, and CLS design contract                                                  |
+| `.github/workflows/`      | Self-contained CI, Pages delivery (`pages-build-deploy.yml`), and Release Please on GitHub-hosted runners                                            |
 
 The working roots with their own `AGENTS.md` are `src`, `scripts`, `tests` and
 `docs` with its stages; `content` has none, and its Roles are named in

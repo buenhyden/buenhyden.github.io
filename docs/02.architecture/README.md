@@ -1,10 +1,10 @@
 ---
 title: "아키텍처 안내"
-version: "2.0.0"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 layer: "architecture"
 ---
 
@@ -22,7 +22,7 @@ layer: "architecture"
 ### Excluded Responsibilities
 
 지속적인 제품 의미는 이 단계가 소유하지 않습니다. 제품 목적과 공개 문구는 [PRODUCT.md](../../PRODUCT.md),
-시각 체계와 컴포넌트는 [DESIGN.md](../../DESIGN.md), 콘텐츠 계약은 `config/contracts/`, 배포와 운영 절차는
+시각 체계와 컴포넌트는 [DESIGN.md](../../DESIGN.md), 사이트·분류·스키마 계약은 `config/{site,taxonomy,schemas}/`, 배포와 운영 절차는
 [운영 단계](../05.operations/README.md)가 소유합니다. 작업 시스템 구조는
 [워크스페이스 구조](../00.workspace/02.architecture/README.md)가 설명합니다.
 
@@ -32,10 +32,10 @@ layer: "architecture"
 
 Active Documents:
 
-| Path                                            | Purpose                               |
-| :---------------------------------------------- | :------------------------------------ |
-| [01.descriptions/](./01.descriptions/README.md) | 진행 중인 개발의 구조 설명(현재 없음) |
-| [02.decisions/](./02.decisions/README.md)       | 진행 중인 개발의 구조 결정(현재 없음) |
+| Path                                            | Purpose                                                               |
+| :---------------------------------------------- | :-------------------------------------------------------------------- |
+| [01.descriptions/](./01.descriptions/README.md) | 제품 아키텍처 설명(`PROD-AD-0006`)                                    |
+| [02.decisions/](./02.decisions/README.md)       | 제품 아키텍처 결정(`PROD-ADR-0006`, `PROD-ADR-0067`, `PROD-ADR-0081`) |
 
 진행 중인 설계가 없으면 하위 색인의 표는 비어 있으며 그 상태가 정상입니다.
 

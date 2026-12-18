@@ -1,10 +1,10 @@
 ---
 title: "security-analyst — Security Analyst"
-version: "1.5.0"
+version: "1.5.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-SECURITY-ANALYST"
 ---
 
@@ -52,12 +52,12 @@ Apply the Security Analyst responsibilities below as the authoritative contract 
 - **Explain attack scenarios** — Explain "why it's dangerous" from an attacker's perspective
 - **Value-redacted evidence** — Report secret field names, paths, command names, and counts only; never include secret values in review artifacts, summaries, commits, or PR text.
 - **This repository's trust boundaries** — the public static export in `out/`
-  (no private field, unpublished post or secret may reach HTML or JSON), the
-  `blog-api` Worker in `api/` (input validation, Turnstile, rate limiting, D1
-  queries, CORS), the GitHub Actions workflows under `.github/workflows/`
-  (token permissions, third-party actions, untrusted pull-request input,
-  including publication pull requests), and client-side rendering of post
-  Markdown in `src/**`.
+  (no private field, unpublished post, business artifact, or secret may reach
+  HTML or JSON), sanitized Markdown (`rehype-sanitize` URL protocol allowlist)
+  and JSON-LD escaping (`safe-json-ld.ts`), anti-harvesting contact email
+  assembly on About, and the GitHub Actions workflows under `.github/workflows/`
+  (least-privilege token permissions, SHA-pinned third-party actions, zero
+  build secrets, untrusted pull-request input including publication PRs).
 
 - **From Style Inspector**: Receive sensitive information in comments and security-related TODOs
 - **To Performance Analyst**: Share performance impact of security measures (encryption, validation)

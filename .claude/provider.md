@@ -1,10 +1,10 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.1"
+version: "1.18.2"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-16"
+updated: "2026-12-18"
 artifact_id: "GOV-PROVIDER-CLAUDE"
 ---
 
@@ -115,7 +115,7 @@ Skill folders. Fresh provider observations and required trust remain separate.
   from that Hook result. [Quality Policy](../docs/00.workspace/04.quality/0002-quality.md)
   owns local verification selection and budget preflight;
   [Approval Policy](../docs/00.workspace/04.quality/0003-approval.md) owns action authority.
-  `Bash(rm -rf:*)` remains a safety `deny`. Heavy `test:smoke` and `quality:gate`
+  `Bash(rm -rf:*)` remains a safety `deny`. Heavy `test:e2e` and `quality:gate`
   entries use native `ask`, so an operator can approve the selected bounded run
   without changing a permanent deny. Record existing budget authorization and
   the actual native decision in the Task. An ask rule may still prompt on each
@@ -125,7 +125,7 @@ Skill folders. Fresh provider observations and required trust remain separate.
 - The `allow` list covers `git add`, `git commit`, `git push`, `git tag`, the
   pull-request flow (`gh pr create`, `view`, `checks`, `list`, `review` and
   `merge`), `gh release`, `gh workflow`, focused
-  `node --test tests/` runs and the named local validators, formatters and memory
+  `node --test .github/scripts/` runs and the named local validators, formatters and memory
   CLI. The operator added these Git and GitHub actions on 2026-11-14 so they run
   without a native prompt ([Git Policy](../docs/00.workspace/03.process/0004-git.md#remote-boundary)); an allow rule removes only the prompt, and
   the owner's approval under the Approval Policy still applies. Read-only Git
@@ -138,11 +138,11 @@ Skill folders. Fresh provider observations and required trust remain separate.
   (`gh pr merge --admin`) are refused. Bypass mode is
   disabled. Bash rules match command text, not the program, so they are not a
   security boundary on their own.
-- A cost entry names `test:smoke` and every package entrypoint that composes it,
-  not only the innermost one. The suite's parts (`test:build-check`, `build`,
-  `build:ci`, `verify:export`, `test:browser*`) stay focused checks that Quality
+- A cost entry names `test:e2e` and every package entrypoint that composes it,
+  not only the innermost one. The suite's parts (`prebuild`, `build`,
+  `build:ci`, `verify:export`, `test:contracts`, `test:unit`) stay focused checks that Quality
   Policy selects one at a time; they carry no cost entry. `quality:gate` is contract-bound to compose
-  `test:smoke`, so guarding only `test:smoke` leaves the composing call able to
+  `test:e2e`, so guarding only `test:e2e` leaves the composing call able to
   start the same build without the cost prompt. Calling a composing entrypoint
   to avoid the guarded command is forbidden. An entry matches by command prefix, so each entrypoint requests approval as
   `npm run <name>` from the repository root; a new composing command adds its own

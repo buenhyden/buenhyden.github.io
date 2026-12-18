@@ -1,10 +1,10 @@
 ---
 title: "prompt-engineer - Prompt Engineer"
-version: "1.2.0"
+version: "1.2.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-PROMPT-ENGINEER"
 ---
 
@@ -33,7 +33,7 @@ This file is the canonical shared authority for the `prompt-engineer` role withi
 - **Allowed Write**: `AGENTS.md` · `CLAUDE.md` · `RTK.md` · `.claude/**` ·
   `.codex/**` · `.agents/**` · `scripts/validation/**` · `.agents/evaluations/**`
 - **Forbidden Write**: every path outside that set, including `src/**`,
-  `api/**`, `docs/05.operations/**`, and `content/**`
+  `docs/05.operations/**`, and `content/**`
 - **Activation**: on a prompt contract, prompt template, provider prompt
   guidance, or model selector change, and before a prompt family gains a
   provider-specific variant

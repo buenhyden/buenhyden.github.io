@@ -1,13 +1,13 @@
 ---
 name: "publication-pull-request-review"
-description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets, the content package files under config/content and the knowledge disclosure. Checks allowed paths, both language copies, no draft, the public boundary and the disclosure and dictionary checks, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
+description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets, the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the disclosure and dictionary checks, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
 metadata:
   title: "Publication Pull Request Review"
-  version: "1.7.0"
+  version: "1.7.1"
   type: "governance/skill"
   status: "active"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  updated: "2026-12-18"
   artifact_id: "GOV-SKILL-PUBLICATION-PULL-REQUEST-REVIEW"
 ---
 
@@ -33,7 +33,7 @@ changing selection or the description.
 ### When Not to Use
 
 - A code pull request (it changes `src/`, `scripts/`, `tests/` or configuration outside
-  `config/content/`): use the code review procedure.
+  `config/taxonomy/`): use the code review procedure.
 - Writing, editing or translating a post: posts are written in the source repository and arrive
   here only through a publication pull request.
 - Merging: the merge is a human action. This procedure never edits the branch, never changes
@@ -49,7 +49,7 @@ Record the head revision; a new push invalidates the review.
 1\. Allowed paths:
 
 List the changed files (`git diff --name-status <base>...<head>`). Every path must lie under
-`content/` or `config/content/`, or be `src/generated/knowledge-disclosure.json`. Any other path is
+`content/`, `public/images/content/`, or `config/taxonomy/`. Any other path is
 a blocker: code changes belong in a separate code pull request.
 
 2\. Both language copies:
@@ -71,10 +71,10 @@ the path, line and redacted evidence, never the value.
 
 5\. Content contract and disclosure:
 
-Run the checks below on the head checkout and record their exits. The content contract checks the
-posts, the classification dictionary and the tag registry; the CI build checks that the disclosure
-matches the posts, names no draft and that posts carry no private path
-([public-content-boundary.mjs](../../../scripts/lib/content/public-content-boundary.mjs)). When CI
+Run the checks below on the head checkout and record their exits. `validate:config-contracts` checks
+posts and taxonomy against `config/schemas/*.schema.json`; `validate:draft-guard:strict` and
+`npm run validate:boundary` (indexed in [scripts/README.md](../../../scripts/README.md))
+verify zero drafts and zero private/business paths. When CI
 already ran them on the same head revision, quote the CI result instead of rerunning.
 
 6\. Verdict:
@@ -110,11 +110,11 @@ The human who owns the merge decides it. Related documents:
 
 ```bash
 git diff --name-status <base>...<head>
-npm run validate:content-contracts
+npm run validate:config-contracts
 npm run build:ci
 ```
 
-`validate:content-contracts` needs `CONTENT_PREVIOUS_DICTIONARY_REVISION` and
+`validate:config-contracts` needs `CONTENT_PREVIOUS_DICTIONARY_REVISION` and
 `CONTENT_EXPECTED_CLASSIFICATION_SHA256`; without them it exits with an input error, reported as
 not run.
 

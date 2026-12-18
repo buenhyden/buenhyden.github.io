@@ -1,10 +1,10 @@
 ---
 title: "public-boundary-guard — Public Boundary Guard"
-version: "0.1.0"
+version: "0.1.1"
 type: "governance/role"
 status: "draft"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-PUBLIC-BOUNDARY-GUARD"
 ---
 
@@ -24,9 +24,9 @@ terms that belong only to the source repository.
 
 This file is the canonical shared authority for the `public-boundary-guard` role. Provider adapters
 may invoke the role but must not redefine its responsibilities, hard stops or output contract.
-The executable owners of the content rules are
-[public-content-boundary.mjs](../../scripts/lib/content/public-content-boundary.mjs) and the export
-checks; this Role reads their results and adds the review they do not cover.
+The executable owners of the boundary rules are
+[validate-repository-boundary.mjs](../../scripts/validation/validate-repository-boundary.mjs) and the export
+checks (`scripts/audit/verify-static-export.mjs`); this Role reads their results and adds the review they do not cover.
 
 ## Applies To
 
@@ -110,9 +110,10 @@ every file or check left unreviewed.
 ## Verification
 
 ```bash
-npm run validate:content-contracts
-npm run validate:public-copy
-npm run validate:internal-links
+npm run validate:config-contracts
+npm run validate:draft-guard:strict
+npm run validate:boundary
+npm run verify:export
 ```
 
 These are the executable boundary checks: the content contract refuses private references in

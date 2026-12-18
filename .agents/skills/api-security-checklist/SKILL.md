@@ -3,11 +3,11 @@ name: "api-security-checklist"
 description: "Security checklist for API design and implementation in the `fullstack-website` harness. Use when designing or reviewing an API endpoint, its authentication or its input handling."
 metadata:
   title: "API Security Checklist"
-  version: "1.6.0"
+  version: "1.6.1"
   type: "governance/skill"
   status: "active"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  updated: "2026-12-18"
   artifact_id: "GOV-SKILL-API-SECURITY-CHECKLIST"
 ---
 
@@ -37,9 +37,8 @@ security-review lanes with the review below.
 - The endpoint or generated artifact under review.
 - Caller privileges, the input schema and the output consumer.
 - The source that produces the operation or public bytes, such as
-  `next.config.ts`, [generate-search-index.mjs](../../../scripts/build/generate-search-index.mjs) and the
-  `blog-api` Worker in `api/src/index.ts` for this repository, and isolated
-  fixtures that use synthetic markers.
+  `next.config.ts`, [generate-static-seo-and-search.mjs](../../../scripts/content/generate-static-seo-and-search.mjs),
+  `src/lib/content-loader.ts`, and isolated fixtures that use synthetic markers.
 
 Take the endpoint or generated artifact, caller privileges, input schema and
 output consumer. Trace input to the operation or public bytes. A request to
@@ -53,20 +52,15 @@ rotate credentials or deploy protection is outside this review procedure.
 | Output         | Inspect a synthetic secret marker and draft fixture        | Private fields or draft body reach public JSON/HTML               |
 | Errors         | Trigger an invalid request in an isolated fixture          | Response or logs disclose credentials or internal sensitive state |
 
-For this repository, `next.config.ts` selects static export outside
-the development server and Playwright mode. Search JSON is public; client-side filtering or hidden UI is
-not authorization. Review `generate-search-index.mjs` and its production content
-selection. Do not add imaginary auth middleware to a static artifact. Mark
-per-user auth not applicable only after proving that no protected operation is
-claimed; treat the public-data allowlist and draft exclusion as required.
-
-The `blog-api` Worker is the one live API. It has no user identity, so the
-Authentication and Authorization rows apply as abuse controls: Turnstile
-verification on `POST /api/contact`, per-visitor daily counting on views and
-likes, and rate limiting. Exercise the Validation row on `slug` and the contact
-JSON fields (length, type, unexpected keys), confirm D1 queries are bound
-parameters, check CORS against the site origin, and confirm error responses do
-not echo stored contact data or secrets.
+For this repository, `next.config.ts` selects static export (`output: "export"`).
+Search JSON (`search-index.{ko,en}.json`) and RSS/sitemap feeds are public static
+artifacts; client-side filtering or hidden UI is not authorization. Review
+`generate-static-seo-and-search.mjs`, `src/lib/content-loader.ts` (`rehype-sanitize`
+protocol allowlist), and `src/lib/safe-json-ld.ts` (`<` escaping). Do not add
+imaginary auth middleware to a static artifact. Mark per-user auth not applicable
+only after proving that no protected operation is claimed; treat the public-data
+allowlist, locale partitioning, anti-harvesting email assembly, and draft
+exclusion as required.
 
 ### Failure Handling
 
@@ -100,7 +94,7 @@ Related documents:
 ### Checks
 
 ```bash
-npm run validate:content-contracts
+npm run validate:config-contracts
 npm run validate:draft-guard
 (cd api && npm test)
 ```

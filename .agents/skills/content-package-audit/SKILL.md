@@ -1,13 +1,13 @@
 ---
 name: "content-package-audit"
-description: "Audit the content package (published posts, config/content dictionary, tag registry and rendering profile, and the knowledge disclosure) against the site types and components that read it, then propose scope-approved patches to docs/99.templates. Use when they disagree - a PostMeta or RouteNode field the site reads that posts never carry, a route the indexer produces that no component renders, a taxonomy term the site cannot label, or a rendering profile key no reader uses. It audits and patches Stage 99 contracts; it does not change posts or site code."
+description: "Audit the content package (published posts, config/taxonomy dictionary, tag registry and rendering profile) against the site types and components that read it, then propose scope-approved patches to docs/99.templates. Use when they disagree - a PostMeta or RouteNode field the site reads that posts never carry, a route the indexer produces that no component renders, a taxonomy term the site cannot label, or a rendering profile key no reader uses. It audits and patches Stage 99 contracts; it does not change posts or site code."
 metadata:
   title: "Content Package Audit Skill"
-  version: "1.9.0"
+  version: "1.9.1"
   type: "governance/skill"
   status: "active"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  updated: "2026-12-18"
   artifact_id: "GOV-SKILL-CONTENT-PACKAGE-AUDIT"
 ---
 
@@ -44,7 +44,7 @@ Positive and negative trigger cases live in [`references/trigger-tests.md`](refe
 ### Steps
 
 The boundary under audit: posts such as `content/entries/<key>/index.md` and `index.en.md`, the
-files under `config/content/`, `src/generated/knowledge-disclosure.json`, the code that reads them
+files under `config/taxonomy/`, the code that reads them
 (`src/lib/posts.ts`, `src/lib/indexer.ts`, `src/lib/content/**`), the components, and the
 `docs/99.templates/` contracts involved. A template patch also needs current scope approval for the
 exact Stage 99 delta.
@@ -91,7 +91,7 @@ does. Each symptom below is a message or finding code a named check actually emi
 | :------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------- |
 | `DCP_PROFILE_MATCH  Tracked file has no matching document profile.` | A patch added a file under a governed tree that no profile claims.                                                        | Declare the profile in `docs/99.templates/registry.json`, or put the content in a document that already has one. |
 | `STAGE99_TEMPLATE_FRONTMATTER` or `STAGE99_TEMPLATE_LIFECYCLE`      | A new Markdown template does not open with frontmatter, or its `status` is not an entry state of its profile's lifecycle. | Give the template the frontmatter its profile requires and a status the lifecycle admits.                        |
-| Asked to change a post or `config/content/` to match the site       | Out of scope: the content package arrives only through a publication pull request.                                        | Report the mismatch and send it to the source repository as a request for a new publication pull request.        |
+| Asked to change a post or `config/taxonomy/` to match the site      | Out of scope: the content package arrives only through a publication pull request.                                        | Report the mismatch and send it to the source repository as a request for a new publication pull request.        |
 
 ## Outputs
 

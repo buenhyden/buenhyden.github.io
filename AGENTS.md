@@ -1,9 +1,9 @@
 # AGENTS.md
 
 Common project entry for every agent runtime in this repository, which builds,
-renews and delivers the public blog, and for an interim period also the
-business site until it moves to its own private repository. Common policy and
-procedures live in .agents; each provider root holds only its native binding.
+renews and delivers the standalone public blog at `https://buenhyden.github.io/`.
+Common policy and procedures live in `.agents`; each provider root holds only
+its native binding.
 
 ## Load Order
 
@@ -15,7 +15,8 @@ procedures live in .agents; each provider root holds only its native binding.
    delegating or acting.
 5. Read your provider binding: Codex reads `.codex/README.md` and
    `.codex/provider.md`; Claude loads this file from `CLAUDE.md` and reads
-   `.claude/CLAUDE.md` and `.claude/provider.md`.
+   `.claude/CLAUDE.md` and `.claude/provider.md`; Antigravity discovers
+   `.agents/hooks.json`, `.agents/agents/` and `.agents/skills/`.
 6. Before working under a working root that has its own `AGENTS.md` (the list
    is in `.agents/governance/runtime-entry.md`), read that file, and the nearer
    stage file too when one exists. It names the root's Roles, Skills, policies

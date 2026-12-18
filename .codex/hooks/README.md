@@ -1,10 +1,10 @@
 ---
 title: "Codex Hook 전송"
-version: "1.2.5"
+version: "1.2.6"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-15"
+updated: "2026-12-18"
 ---
 
 # Codex Hook 전송
@@ -70,7 +70,7 @@ Capability Bindings:
 
 ```bash
 node scripts/validation/validate-agent-imports.mjs
-bash scripts/validation/validate-cross-links.sh
+node scripts/validation/validate-cross-links.mjs
 ```
 
 ### Failure Handling

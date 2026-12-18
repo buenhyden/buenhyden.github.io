@@ -1,10 +1,10 @@
 ---
 title: "agent-runtime-engineer — Agent Runtime Engineer"
-version: "1.3.0"
+version: "1.3.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-AGENT-RUNTIME-ENGINEER"
 ---
 
@@ -39,7 +39,7 @@ with the applicable governance owner and independent reviewer.
   `scripts/ops/agent-hook-runtime.mjs` and `scripts/lib/runtime/**` named by
   the Harness policy; runtime tests stay with `qa-engineer`
 - **Forbidden Write**: every path outside that set, including `src/**`,
-  `api/**`, `config/**`, `docs/05.operations/**`, and `content/**`
+  `config/**`, `docs/05.operations/**`, and `content/**`
 - **Activation**: on a provider adapter, hook binding, native manifest, or
   runtime-compatibility change, and before any claim that a provider exposes a
   Role at runtime

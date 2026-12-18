@@ -1,10 +1,10 @@
 ---
 title: "Codex Provider Notes"
-version: "2.20.1"
+version: "2.20.2"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-16"
+updated: "2026-12-18"
 artifact_id: "GOV-PROVIDER-CODEX"
 ---
 
@@ -138,7 +138,7 @@ prompt; `user` keeps the reviewer agent from answering it. The operator approved
 returns `forbidden` for those and no decision for `rm -r`, a normal push and
 `git status`. Whether a forbidden rule also stops a command the workspace sandbox
 would run without approval is not yet observed in a live session. The
-cost-guarded `test:smoke`/`quality:gate` entrypoints carry a `prompt` rule (`codex execpolicy check`
+cost-guarded `test:e2e`/`quality:gate` entrypoints carry a `prompt` rule (`codex execpolicy check`
 returns `prompt` for them on 0.163.0, 2026-10-20). On 2026-10-13 `codex doctor`
 (0.160.0, no model call) reported approval `OnRequest` with restricted filesystem
 and network for this repository; it shows the effective values without naming
