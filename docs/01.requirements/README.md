@@ -1,10 +1,10 @@
 ---
 title: "지속적인 요구사항"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-16"
+updated: "2026-12-18"
 layer: "requirements"
 ---
 
@@ -31,9 +31,9 @@ Requirement Package는 문제, 목표, 이해관계자, 기능, 비기능, 외�
 
 Active Documents:
 
-| Path                                                           | Purpose                                                                                                                        |
-| :------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| [0006-full-blog-redesign-ia.md](0006-full-blog-redesign-ia.md) | REQ-0006 — Editorial Notebook 제품 요구사항 — approved — 현재 공개 모드·탐색·테마·경로, 사업 사이트와 선택형 반응 API 요구사항 |
+| Path                                                           | Purpose                                                                                                                                             |
+| :------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [0006-full-blog-redesign-ia.md](0006-full-blog-redesign-ia.md) | REQ-0006 — Editorial Notebook 제품 요구사항 — approved — 리뉴얼된 단독 이중언어 정적 블로그의 주제·탐색·독자·프로필·SEO/AEO·테마·공개 경계 요구사항 |
 
 Review Documents:
 

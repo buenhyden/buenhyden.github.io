@@ -1,7 +1,9 @@
 ---
 type: content/home
-title: 기록과 생각
-description: 일하며 배운 것과 읽고 보고 생각한 것, 일상에서 남겨 두고 싶은 이야기를 적습니다.
+status: active
+locale: ko
+title: "기록과 생각"
+description: "일하며 배운 것과 읽고 보고 생각한 것, 일상에서 남겨 두고 싶은 이야기를 적습니다."
 date: "2026-10-23T09:00:00+09:00"
 draft: false
 toc: false
@@ -14,4 +16,4 @@ comments: false
 
 글의 성격에 따라 입구를 나눴습니다. 개념을 차근차근 찾아볼 때는 [기술 노트](/posts/), 경험과 생각을 긴 글로 읽을 때는 [블로그](/blog/), 짧은 배움과 발견은 [TIL](/til/)에서 볼 수 있습니다.
 
-제가 해 온 일은 [소개](/about/)와 [프로젝트](/about/projects/)에 모았습니다. 최근 공개 작업은 [GitHub](https://github.com/buenhyden)에서도 이어 볼 수 있습니다.
+제가 해 온 일은 [소개](/about/)와 [프로젝트](/projects/)에 모았습니다. 최근 공개 작업은 [GitHub](https://github.com/buenhyden)에서도 이어 볼 수 있습니다.

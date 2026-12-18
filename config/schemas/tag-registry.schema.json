@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://buenhyden.github.io/schemas/tag-registry.schema.json",
+  "title": "Tag Registry Contract",
+  "type": "object",
+  "required": ["version", "tags"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string" },
+    "promotion_threshold": { "type": "integer", "minimum": 1 },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "labels": {
+            "type": "object",
+            "properties": { "ko": { "type": "string" }, "en": { "type": "string" } }
+          },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["active", "deprecated"] }
+        }
+      }
+    }
+  }
+}

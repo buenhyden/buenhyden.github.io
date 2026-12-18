@@ -1,10 +1,10 @@
 ---
 title: "code-reviewer — Code Reviewer"
-version: "1.4.9"
+version: "1.4.10"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-CODE-REVIEWER"
 ---
 
@@ -111,7 +111,7 @@ npm run typecheck
 npm run lint
 ```
 
-For a change outside the site code (`src/`, `scripts/`, `api/`), no command verifies this Role's own output. The
+For a change outside the site code (`src/`, `scripts/`), no command verifies this Role's own output. The
 gate is then the review criterion itself: every finding path resolves at the
 reviewed commit, and every surface the review could not read is named as
 unchecked rather than reported as clean.

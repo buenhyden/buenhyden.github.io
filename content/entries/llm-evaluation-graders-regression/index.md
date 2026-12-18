@@ -1,12 +1,21 @@
 ---
-type: content/blog
+type: content/entry
 status: active
-title: LLM 평가를 세 종류의 채점기와 회귀 집합으로 짜는 법
-description: 출력이 흔들리는 LLM 시스템을 코드 채점, 모델 판정, 사람 평가와 회귀 평가로 나눠 측정하는 기준을 정리합니다.
+locale: ko
+slug: llm-evaluation-graders-regression
+title: "LLM 평가를 세 종류의 채점기와 회귀 집합으로 짜는 법"
+description: "출력이 흔들리는 LLM 시스템을 코드 채점, 모델 판정, 사람 평가와 회귀 평가로 나눠 측정하는 기준을 정리합니다."
 date: "2026-10-21 00:00:00"
 draft: false
+topic: tech
+profile: tech-spec
+numberCode: "TECH-03"
+featuredOnHome: true
 content_kind: report
 content_subkind: design-analysis
+techDomain: ai-agent
+series: ai-agent-engineering
+seriesPart: 3
 categories:
   - ai-ml
 tags:
@@ -14,9 +23,16 @@ tags:
   - evaluation
   - testing
   - ai-agent
+relatedSkills:
+  - ai
+  - observability
+relatedProjects:
+  - hy-home-learned
+relatedExperiences:
+  - continuous-learning-and-writing
 toc: true
 comments: true
-url: /blog/llm-evaluation-graders-regression/
+url: /entries/llm-evaluation-graders-regression/
 ---
 # LLM 평가를 세 종류의 채점기와 회귀 집합으로 짜는 법
 

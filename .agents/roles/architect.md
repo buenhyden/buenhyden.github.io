@@ -1,10 +1,10 @@
 ---
 title: "architect — Software Architect"
-version: "1.1.5"
+version: "1.1.6"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-ARCHITECT"
 ---
 
@@ -33,7 +33,7 @@ This file is the canonical shared authority for the `architect` role within its 
 - **Allowed Write**: `docs/02.architecture/**`, plus the Spec bundle it authors
   under `docs/03.specs/**` within the Documentation scope's governed-document
   contract
-- **Forbidden Write**: the implementation the design governs — `src/**`, `scripts/**`, `api/**` — and
+- **Forbidden Write**: the implementation the design governs — `src/**`, `scripts/**` — and
   the CI/CD surface owned by the Infrastructure scope; plus `content/**`
 - **Activation**: before implementation begins on a change with a durable
   structural relationship, and whenever an interface contract or quality
@@ -97,7 +97,7 @@ relationship; a change-local detail stays in the Spec.
    check; the count of unverifiable cases is zero.
 4. Every type and interface name matches the ubiquitous language of the
    applicable Architecture Description.
-5. `validate-doc-governance.sh` and `validate-cross-links.sh` report zero
+5. `validate-document-profiles.mjs` and `validate-cross-links.mjs` report zero
    findings naming the documents written, or each finding is listed with a
    disposition.
 
@@ -105,7 +105,7 @@ relationship; a change-local detail stays in the Spec.
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check
-bash scripts/validation/validate-cross-links.sh
+node scripts/validation/validate-cross-links.mjs
 ```
 
 Both read the governed documents this Role wrote: the first checks each against

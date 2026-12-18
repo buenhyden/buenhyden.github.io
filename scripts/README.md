@@ -1,10 +1,10 @@
 ---
 title: "사이트 자동화"
-version: "2.1.0"
+version: "3.0.1"
 type: "common/service-readme"
 status: "active"
 owner: "backend-implementer"
-updated: "2026-12-15"
+updated: "2026-12-18"
 ---
 
 # 사이트 자동화
@@ -13,31 +13,33 @@ updated: "2026-12-15"
 
 ### Purpose
 
-이 저장소의 정적 사이트를 만들고 검증하는 자동화의 진입점입니다. 빌드 준비와 산출물,
-공유 구현, 정적 내보내기 테스트 서버, 산출물 검증, 게시본 검사와 이미지 원본 검사가
-여기에 있습니다. 실제 실행 동작은 루트 `package.json`의 명령과 각 진입점이 결정합니다.
+이 저장소의 정적 블로그를 준비하고 검증하는 자동화의 진입점입니다. 빌드 전 미디어 매니페스트 생성,
+설정 계약 검증, 정적 SEO·검색 색인 생성, 정적 내보내기 감사, 테스트 서버, 문서·에이전트 거버넌스
+검사와 공급자 투영 생성기가 여기에 있습니다. 실제 실행 동작은 루트 `package.json`의 명령과 각 진입점이 결정합니다.
 
 공개 출력은 `content/`의 게시본에서만 만들어지며 초안이나 비공개 자료가 새면 안 됩니다.
 초안 작성 도구는 이 저장소에 두지 않습니다.
 
 ### Interfaces
 
-| 직계 항목                    | 찾을 내용                                                |
-| :--------------------------- | :------------------------------------------------------- |
-| [build/](./build/README.md)  | 빌드 준비·생성기·산출물                                  |
-| [validate/](./validate/)     | 빌드 산출물·게시본 계약·원본 이미지 검사                 |
-| [test/](./test/README.md)    | 정적 내보내기 테스트 서버·Playwright 실행 지원           |
-| [lib/](./lib/README.md)      | 가져오기 전용 공유 구현: 콘텐츠·문서·Git·작업공간·미디어 |
-| [validation/](./validation/) | 문서·에이전트 거버넌스 검사기                            |
-| [setup/](./setup/)           | 에이전트 공급자 투영·Skill 링크 생성                     |
-| [ops/](./ops/)               | 에이전트 Hook 런타임·작업 공간 기억·전역 Git Hook 연결   |
-| [AGENTS.md](./AGENTS.md)     | 에이전트용 작업 루트 진입                                |
+| 직계 항목                    | 찾을 내용                                                                                             |
+| :--------------------------- | :---------------------------------------------------------------------------------------------------- |
+| [audit/](./audit/)           | `out/` 정적 내보내기 감사 스크립트                                                                    |
+| [content/](./content/)       | 빌드 전 정적 RSS·Sitemap·Robots·KO/EN 검색 색인 생성기                                                |
+| [media/](./media/)           | `public/images/` 기반 `src/generated/image-manifest.json` 생성기                                      |
+| [validate/](./validate/)     | 설정 계약·초안 차단·저장소 구조·내보내기 비교·공개 문구 검증                                          |
+| [test/](./test/README.md)    | 정적 내보내기 테스트 서버(`serve-static-out.mjs`)                                                     |
+| [lib/](./lib/)               | 가져오기 전용 공유 구현: 문서(`docs`), 런타임(`runtime`), Git(`git`), QA(`qa`), 작업공간(`workspace`) |
+| [validation/](./validation/) | 문서 프로필·색인·패키지 일관성·교차 링크·공개 경계·에이전트 검사기                                    |
+| [setup/](./setup/)           | 에이전트 공급자 투영·Skill 링크 생성                                                                  |
+| [ops/](./ops/)               | 에이전트 Hook 런타임·작업 공간 기억·전역 Git Hook 연결                                                |
+| [AGENTS.md](./AGENTS.md)     | 에이전트용 작업 루트 진입                                                                             |
 
 Related Documents:
 
 - [패키지 명령](../package.json)
 - [테스트](../tests/README.md)
-- [이미지 원본](../images/README.md)
+- [설정](../config/README.md)
 
 ## Usage
 
@@ -66,14 +68,16 @@ Local Constraints:
 
 ```bash
 npm run typecheck
+npm run test:contracts
 npm run test:unit
-npm run validate:content-contracts
-node scripts/validate/images/validate-image-budget.mjs
+npm run validate:config-contracts
+npm run validate:draft-guard:strict
+npm run verify:export
 ```
 
 ### Failure Handling
 
 이 폴더의 소유자는 `backend-implementer`입니다(frontmatter 기준). 확인할 대상은 Checks 명령의 종료 코드와
-하위 폴더 README가 소유한 생성기·검증기의 실패 출력입니다. 검사 중에는 추적된 원본을 재생성하지 않으므로
+각 생성기·검증기의 실패 출력입니다. 검사 중에는 추적된 원본을 재생성하지 않으므로
 실패해도 원본은 바뀌지 않은 채 남습니다. 수정이 이 폴더의 범위를 벗어나야 하거나 필요한 승인이 없으면
 작업을 멈추고 운영자에게 확인합니다.

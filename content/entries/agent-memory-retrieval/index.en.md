@@ -1,12 +1,21 @@
 ---
-type: content/blog
+type: content/entry
 status: active
-title: How AI Agents Retrieve and Revalidate Past Memories
-description: A retrieval procedure for finding relevant memories within a finite context and checking them against current sources.
+locale: en
+slug: agent-memory-retrieval
+title: "How AI Agents Retrieve and Revalidate Past Memories"
+description: "A retrieval procedure for finding relevant memories within a finite context and checking them against current sources."
 date: "2026-10-13 00:00:00"
 draft: false
+topic: tech
+profile: tech-spec
+numberCode: "TECH-02"
+featuredOnHome: false
 content_kind: tutorial
 content_subkind: how-to
+techDomain: ai-agent
+series: ai-agent-engineering
+seriesPart: 2
 categories:
   - ai-ml
 tags:
@@ -14,15 +23,16 @@ tags:
   - memory
   - retrieval
   - context-window
-locale: en
+relatedSkills:
+  - ai
+  - backend-and-database
+relatedProjects:
+  - hy-home-learned
+relatedExperiences:
+  - continuous-learning-and-writing
 toc: true
 comments: true
-url: /blog/agent-memory-retrieval/
-translation_review:
-  reviewer: claude/pre-publish-review
-  date: "2026-11-26"
-  source: sha256:3aaa7bfad44d7f46e8b3a4e886b3a091fdca0b2ebf16c13ab0349cf2455f4865
-  result: approved
+url: /en/entries/agent-memory-retrieval/
 ---
 # How AI Agents Retrieve and Revalidate Past Memories
 

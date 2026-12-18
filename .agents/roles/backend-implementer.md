@@ -1,10 +1,10 @@
 ---
 title: "backend-implementer — Backend Developer"
-version: "1.3.0"
+version: "1.3.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-BACKEND-IMPLEMENTER"
 ---
 
@@ -28,10 +28,9 @@ This file is the canonical shared authority for the `backend-implementer` role w
 
 - **03 Task**: Execute backend implementation tasks following the TDD Red-Green-Refactor cycle.
 
-- **Allowed Write**: `src/lib/**` · `scripts/build/**` · `api/**` (the
-  `blog-api` Cloudflare Worker)
-- **Forbidden Write**: `src/app/**`, `src/components/**`, `images/**`,
-  `root-files/**` and `DESIGN.md`, which the Frontend scope owns and
+- **Allowed Write**: `src/lib/**` · `scripts/{media,content,lib}/**`
+- **Forbidden Write**: `src/app/**`, `src/components/**`, `public/images/**`,
+  `vendor/design-system/**` and `DESIGN.md`, which the Frontend scope owns and
   `frontend-implementer` changes; the CI/CD and build configuration surface
   owned by the Infrastructure scope and reached through `devops-implementer`;
   plus `content/**`, which only a publication pull request changes
@@ -51,13 +50,10 @@ Apply the Backend Developer responsibilities below as the authoritative contract
 4. **EVIDENCE**: Record test output and lint results in the Verification Summary of the Task document.
 
 - **Runtime**: Node.js >= 26
-- **Framework**: Next.js App Router built as a static export (`output: "export"`);
-  the site has no runtime API routes. Server-side behavior lives only in the
-  optional `blog-api` Worker under `api/` (views, likes, contact), and the site
-  must keep working without it.
-- **Worker**: `api/` is its own package (Wrangler, D1, Turnstile). Schema
-  changes go through `api/migrations/**`; a remote migration or a Worker
-  release is a production action that needs the owner's approval.
+- **Framework**: Next.js App Router built as a static export (`output: "export"`,
+  `trailingSlash: true`); the site has no runtime API routes or backend server.
+  All data preparation (image manifest, config contract validation, static SEO
+  feeds, and partitioned KO/EN search indexes) runs at `prebuild`.
 - **Formatting**: Format and lint before staging. The pre-commit hook is a
   read-only gate over the staged bytes and never rewrites them; a failure is
   fixed explicitly and restaged.
@@ -68,8 +64,8 @@ I MUST halt and request human review if:
 
 - **RED Gate**: I cannot produce failing test or audit evidence that reproduces the target behavior before implementation.
 - **Contract Mismatch**: The implementation requires a change to the Spec or Architecture Description boundaries.
-- **Safety Violation**: Proposed changes threaten data integrity, expose stored
-  `blog-api` data, or apply a remote D1 migration or Worker release without approval.
+- **Safety Violation**: Proposed changes threaten data integrity, break
+  sanitization/XSS boundaries, or leak draft or private data into static output.
 - **Gate Violation**: I am asked to write code without a valid Spec/Plan in `docs/`.
 
 ## Output Contract
@@ -85,7 +81,7 @@ all of them, and these carry its own work:
 
 - **Task and spec** — the owning Task path and its artifact identity;
 - **Commit** — the exact SHA the tests were run against;
-- **Owned paths** — `src/lib/**`, `scripts/build/**`, and `api/**`, stated explicitly;
+- **Owned paths** — `src/lib/**` and `scripts/{media,content,lib}/**`, stated explicitly;
 - **Changed** — every module, contract, and build-time script created,
   modified, or deleted;
 - **Intentionally untouched** — the in-scope surface deliberately left alone,
@@ -108,8 +104,7 @@ the same content is returned as `handoff:backend-plan`,
 ## Success Metrics
 
 1. `npm run typecheck`, `npm run lint`, `npm run test:unit` and
-   `npm run test:integration` all exit 0; for an `api/**` change, the Worker's
-   own `npm test` inside `api/` exits 0 too.
+   `npm run test:contracts` all exit 0.
 2. The RED evidence exists and is recorded before the implementing change for
    every behavior change; the count of behavior changes with no prior failing
    evidence is zero.
@@ -117,7 +112,7 @@ the same content is returned as `handoff:backend-plan`,
    or in the named commit.
 4. Every interface the change touches still matches the contract the Spec
    states; the count of undeclared contract changes is zero.
-5. Zero writes land outside `src/lib/**`, `scripts/build/**`, and `api/**`.
+5. Zero writes land outside `src/lib/**` and `scripts/{media,content,lib}/**`.
 
 ## Verification
 
@@ -125,15 +120,12 @@ the same content is returned as `handoff:backend-plan`,
 npm run typecheck
 npm run lint
 npm run test:unit
-npm run test:integration
-(cd api && npm test)
+npm run test:contracts
 ```
 
 All read the code this Role wrote: the first proves the contracts type-check,
 the second that the module surface conforms, and the next two run the unit and
-integration tests that carry the behavior evidence. The last runs the
-`blog-api` Worker's `node:test` regressions and is needed only when `api/**`
-changed.
+contract tests that carry the behavior evidence.
 
 ## Related Documents
 

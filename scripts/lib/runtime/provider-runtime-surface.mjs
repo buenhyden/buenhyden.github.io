@@ -52,7 +52,6 @@ export const PROVIDER_RUNTIME_MANIFEST_MEMBERS = Object.freeze({
     ".codex/hooks.json",
     ".codex/hook-runner.mjs",
     ".codex/hook-runner.sh",
-    ".codex/hook-runner.mjs",
   ]),
   antigravity: Object.freeze([
     "AGENTS.md",

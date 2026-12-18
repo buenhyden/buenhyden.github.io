@@ -29,6 +29,7 @@ import {
   derivePackageExecutionSummary,
   effectiveTaskExecutionState,
 } from "../lib/docs/task-execution-state.mjs";
+import { existingWorktreePaths } from "../lib/docs/worktree-paths.mjs";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -248,23 +249,26 @@ export function collectPackages(
 ) {
   const files = targets
     ? targets.map(({ path }) => path)
-    : runGit(
-        "git",
-        [
-          "-C",
-          root,
-          "ls-files",
-          "--cached",
-          "--others",
-          "--exclude-standard",
-          "-z",
-          "--",
-          "docs",
-        ],
-        gitOptions,
-      )
-        .split("\0")
-        .filter(Boolean);
+    : existingWorktreePaths(
+        root,
+        runGit(
+          "git",
+          [
+            "-C",
+            root,
+            "ls-files",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+            "-z",
+            "--",
+            "docs",
+          ],
+          gitOptions,
+        )
+          .split("\0")
+          .filter(Boolean),
+      );
   const issued = issuedTaskOrdinals(
     runGit(
       "git",

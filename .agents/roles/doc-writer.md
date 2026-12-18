@@ -1,10 +1,10 @@
 ---
 title: "doc-writer — Technical Writer"
-version: "1.1.2"
+version: "1.1.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-DOC-WRITER"
 ---
 
@@ -31,7 +31,7 @@ This file is the canonical shared authority for the `doc-writer` role within its
 - **Allowed Write**: `docs/05.operations/**` · `scripts/ops/**`
 - **Forbidden Write**: `content/**`, which the Public Content scope owns and
   `content-writer` serves; the CI/CD and build surface owned by the
-  Infrastructure scope; the site code (`src/**`, `scripts/**`, `api/**`); and `content/**`
+  Infrastructure scope; the site code (`src/**`, `scripts/**`); and `content/**`
 - **Activation**: after the behavior to be documented is implemented and
   stable, on a request for a guide, policy, runbook, or reference page
 
@@ -88,9 +88,9 @@ Two outputs, each with its own destination.
 
 ## Success Metrics
 
-1. `validate-doc-governance.sh` reports zero findings naming the document this
+1. `validate-document-profiles.mjs` reports zero findings naming the document this
    pass wrote, or each finding is listed with a disposition.
-2. `validate-cross-links.sh` exits 0 for the document changed.
+2. `validate-cross-links.mjs` exits 0 for the document changed.
 3. Every executable command in the document names the repository file it was
    read from; the count of unsourced commands is zero.
 4. Every uncertain technical claim is either resolved by review or marked as
@@ -101,7 +101,7 @@ Two outputs, each with its own destination.
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check
-bash scripts/validation/validate-cross-links.sh
+node scripts/validation/validate-cross-links.mjs
 ```
 
 Both read the document this Role wrote: the first checks its profile shape and

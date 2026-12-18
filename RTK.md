@@ -1,7 +1,7 @@
 # RTK - Rust Token Killer
 
 > [!TIP]
-> **Cross-Agent SSOT**: This file acts as a provider-neutral Single Source of Truth for shell command execution and facts across Claude and Codex.
+> **Cross-Agent SSOT**: This file acts as a provider-neutral Single Source of Truth for shell command execution and facts across Claude, Codex, and Antigravity.
 
 **Usage**: Token-optimized CLI proxy for shell commands.
 

@@ -1,10 +1,10 @@
 ---
 title: "Current Site Identity and Rendering"
-version: "1.4.0"
+version: "1.5.0"
 type: "sdlc/product-architecture-decision"
 status: "accepted"
 owner: "architect"
-updated: "2026-12-16"
+updated: "2026-12-18"
 artifact_id: "PROD-ADR-0081"
 adoption: "accepted in the source repository as ADR-0081 (1.3.6); moved here as PROD-ADR-0081 under SPEC-0002 (operator 2026-12-16: 'approve options (1) to (3)')"
 layer: "architecture"
@@ -199,7 +199,12 @@ dated notes recorded in ADR-0002, this record leaves ADR-0002 unchanged.
 
 On 2026-11-05 ADR-0093 partially superseded this decision: it replaced
 paragraph 3 of 선택과 근거, the retained source-owned fields and the
-`/posts/<segment>/` source `url` form. Every other rule here stands.
+`/posts/<segment>/` source `url` form. On 2026-12-18 `SPEC-0003` (indexed in [Stage 03](../../03.specs/README.md))
+further renewed the route, search, media, and sanitization architecture to the
+current bilingual 6-topic blog (`/[locale]/archive/`, `/[locale]/entries/[slug]/`,
+`/[locale]/pages/*`, `CommandPaletteModal` `⌘K` search, `rehype-sanitize`, and
+vendored `@buenhyden/design-system`) while preserving the clean-break 404
+boundary for retired roots and the zero-runtime-server static export contract.
 
 ## 적용과 확인
 

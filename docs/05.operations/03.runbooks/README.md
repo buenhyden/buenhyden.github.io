@@ -1,10 +1,10 @@
 ---
 title: "운영 실행 절차 색인"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-16"
+updated: "2026-12-18"
 layer: "operations"
 ---
 
@@ -14,7 +14,7 @@ layer: "operations"
 
 ### Purpose
 
-Pages 배포 확인, `blog-api` Worker 운영, 복구처럼 반복하는 명령 순서를 담은 Runbook을 찾는 곳입니다.
+Pages 배포 확인, 정적 내보내기 검증, 복구처럼 반복하는 명령 순서를 담은 Runbook을 찾는 곳입니다.
 독자는 운영 절차를 실행하는 사람과 `devops-engineer`, `doc-writer` 역할입니다.
 
 ### Excluded Responsibilities
@@ -30,10 +30,15 @@ Pages 배포 확인, `blog-api` Worker 운영, 복구처럼 반복하는 명령 
 
 Active Documents:
 
-| Path                                                       | Purpose                                                              |
-| :--------------------------------------------------------- | :------------------------------------------------------------------- |
-| [0003-deploy.md](0003-deploy.md)                           | `RUN-0003` — active — 승인된 Pages 인계와 배포 검증                  |
-| [0023-blog-api-operations.md](0023-blog-api-operations.md) | `RUN-0023` — active — blog-api Worker 배포·비밀값·문의 처리·되돌리기 |
+| Path                             | Purpose                                                           |
+| :------------------------------- | :---------------------------------------------------------------- |
+| [0003-deploy.md](0003-deploy.md) | `RUN-0003` — active — 승인된 Pages 인계와 자급자족 정적 배포 검증 |
+
+Retired Documents:
+
+| Artifact ID | Disposition          | Current Owner                          | Notes                                                                            |
+| :---------- | :------------------- | :------------------------------------- | :------------------------------------------------------------------------------- |
+| RUN-0023    | retired (2026-12-18) | `hy-business.web` (별도 비공개 저장소) | `api/` Cloudflare Worker 분리 이관으로 이 저장소에서 종료됨 (`git-history-only`) |
 
 ### Owners
 

@@ -1,10 +1,10 @@
 ---
 title: "publication-reviewer — Publication Pull Request Reviewer"
-version: "1.3.0"
+version: "1.3.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-PUBLICATION-REVIEWER"
 ---
 
@@ -19,8 +19,8 @@ It reviews an incoming publication pull request: the pull request the source rep
 bring published posts here. It checks the change, reports a verdict and leaves the merge to a human.
 
 A publication pull request may change only the Korean and English published copies under
-`content/`, their assets, the content package files `config/content/*` (public classification
-dictionary, tag registry, rendering profile) and `src/generated/knowledge-disclosure.json`.
+`content/`, their post assets under `public/images/content/`, and the taxonomy files under
+`config/taxonomy/*` (topics-and-facets, tag registry, rendering profiles).
 
 ## Authority
 
@@ -40,7 +40,7 @@ must not give it merge or write authority.
 `pre-edit-authority` is the single executable owner for Claude file edits and the shell forms listed in [Role Classification](README.md#classification); it does not close every write path. Any other shell write remains under the operator contract.
 
 - **Activation**: when a pull request is classified as a publication pull request (it changes
-  `content/`, `config/content/` or `src/generated/`) and a human asks for its review.
+  `content/`, `config/taxonomy/` or `src/generated/`) and a human asks for its review.
 
 ## Loading Rule
 
@@ -53,8 +53,8 @@ must not give it merge or write authority.
 Follow the [publication-pull-request-review](../skills/publication-pull-request-review/SKILL.md)
 procedure. It checks, in order:
 
-1. **Allowed paths**: every changed path lies under `content/`, `config/content/` or is
-   `src/generated/knowledge-disclosure.json`. Any other path is a blocker; code changes travel in a
+1. **Allowed paths**: every changed path lies under `content/`, `public/images/content/`, or
+   `config/taxonomy/`. Any other path is a blocker; code changes travel in a
    separate code pull request.
 2. **Both language copies**: every added or changed post has its Korean copy (`index.md` or
    `_index.md`) and its English copy (`index.en.md` or `_index.en.md`), and their assets resolve.
@@ -124,14 +124,14 @@ then FAIL.
 ## Verification
 
 ```bash
-npm run validate:content-contracts
-npm run build:ci
+npm run validate:config-contracts
+npm run validate:draft-guard:strict
+npm run validate:boundary
+npm run test:contracts
 ```
 
-The first checks the posts against the content contract; it needs the operator-supplied
-`CONTENT_PREVIOUS_DICTIONARY_REVISION` and `CONTENT_EXPECTED_CLASSIFICATION_SHA256` inputs and exits
-with an input error without them, which the review reports as not run. The second checks that the
-disclosure matches the posts, names no draft and that posts carry no private path. Both run in the
+These check the posts and taxonomy against `config/schemas/*.schema.json`, confirm zero drafts or
+private/business leaks, and verify strict KO/EN isolation. They run in the
 caller's session or in CI, since this Role has no shell; the review quotes their actual exits.
 
 Select composed checks through [Quality policy](../../docs/00.workspace/04.quality/0002-quality.md) and

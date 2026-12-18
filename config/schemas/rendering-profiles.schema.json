@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://buenhyden.github.io/schemas/rendering-profiles.schema.json",
+  "title": "Rendering Profiles & TOPIC_PROFILE_POLICY (DRP) Contract",
+  "type": "object",
+  "required": ["version", "policyName", "policyCode", "profiles", "topicPolicy", "kindDefaults"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "policyName": { "const": "TOPIC_PROFILE_POLICY" },
+    "policyCode": { "const": "DRP" },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["id", "labels", "showTocByDefault", "showCodeToolbar", "readingMeasure", "mediaTreatment"]
+      }
+    },
+    "topicPolicy": {
+      "type": "object",
+      "required": ["daily", "travel", "learning", "tech", "making", "culture"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["defaultProfile", "allowedProfiles"],
+        "properties": {
+          "defaultProfile": { "type": "string" },
+          "allowedProfiles": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "kindDefaults": { "type": "object" }
+  },
+  "additionalProperties": false
+}

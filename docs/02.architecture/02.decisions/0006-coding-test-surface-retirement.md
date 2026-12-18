@@ -1,10 +1,10 @@
 ---
 title: "Coding Test Surface Retirement"
-version: "1.4.0"
+version: "1.5.0"
 type: "sdlc/product-architecture-decision"
 status: "accepted"
 owner: "architect"
-updated: "2026-12-16"
+updated: "2026-12-18"
 artifact_id: "PROD-ADR-0006"
 adoption: "accepted in the source repository as ADR-0006 (1.3.6); moved here as PROD-ADR-0006 under SPEC-0002 (operator 2026-12-16: 'approve options (1) to (3)')"
 layer: "architecture"
@@ -163,8 +163,8 @@ adoption results are listed under 확인 기준.
 
 - supersedes in part: ADR-0002 PKM Content Architecture Boundaries
 - requires: [Editorial Notebook Requirements](../../01.requirements/0006-full-blog-redesign-ia.md)
-- verifies: Compatibility Route Tests (`tests/unit/lib/content/compatibility-routes.unit.test.ts`)
-- verifies: Request Smoke Tests (`tests/e2e/request-smoke.spec.ts`)
+- verifies: Static Export E2E Smoke (`tests/e2e/static-export.spec.ts`)
+- verifies: Content & Boundary Contract Tests (`tests/contracts/content-and-boundary.contract.test.ts`)
 - Historical Blog strategy entry coding-test-preparation (removed; no longer kept)
 - Historical TIL record binary-search-variations (removed; no longer kept)
 

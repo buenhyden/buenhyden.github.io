@@ -3,11 +3,11 @@ name: "public-boundary-check"
 description: "Read-only check that a change is safe to make public: refuses drafts, private paths, personal addresses, secret-like values and terms that belong only to the source repository, in posts, code, configuration and documents. Runs the repository's boundary checks plus a search of the changed files and reports findings with redacted evidence. Does not fix, merge or release."
 metadata:
   title: "Public Boundary Check"
-  version: "0.1.0"
+  version: "0.1.1"
   type: "governance/skill"
   status: "draft"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  updated: "2026-12-18"
   artifact_id: "GOV-SKILL-PUBLIC-BOUNDARY-CHECK"
 ---
 
@@ -54,12 +54,10 @@ Every changed file is either reviewed below or reported under Not Checked.
 
 2\. Run the executable boundary checks and record their exits:
 
-- `npm run validate:content-contracts` — posts against the content contract, including the private
-  reference rules of [public-content-boundary.mjs](../../../scripts/lib/content/public-content-boundary.mjs)
-  (private note roots in its `PRIVATE_ROOTS` list, `.workspace/`, `file:` and note-app locators,
-  this checkout's absolute path, links to this repository's own files).
-- `npm run validate:public-copy` — forbidden text in the app, components and configuration.
-- After a build, `npm run validate:internal-links` — private paths and drafts in the export.
+- `npm run validate:boundary` — repository boundary validator (`validate-repository-boundary.mjs`, indexed in [scripts/README.md](../../../scripts/README.md))
+  (forbids business-only roots, source-only terms, private note roots, and local absolute paths).
+- `npm run validate:draft-guard:strict` — refuses any `draft: true` file under `content/`.
+- After a build, `npm run verify:export` — verifies zero broken links, zero raw `mailto:` on About, zero cross-locale leakage, and zero business/dev artifacts in `out/`.
 
 3\. Search the changed files for what the checks do not cover:
 
@@ -114,9 +112,10 @@ The change owner fixes the findings; the reviewer reruns this check on the new r
 ### Checks
 
 ```bash
-npm run validate:content-contracts
-npm run validate:public-copy
-npm run validate:internal-links
+npm run validate:config-contracts
+npm run validate:draft-guard:strict
+npm run validate:boundary
+npm run verify:export
 ```
 
 A planted `draft: true`, a private root path and a fake token in a scratch branch must each be

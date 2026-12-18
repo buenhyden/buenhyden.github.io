@@ -1,10 +1,10 @@
 ---
 title: "performance-analyst — Performance Analyst"
-version: "1.5.0"
+version: "1.5.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-PERFORMANCE-ANALYST"
 ---
 
@@ -154,8 +154,8 @@ npm run validate:font-subsets
 
 These are the repository's executable checks on the asset weight this Role
 reviews. For this static-export blog the hot paths are build-time content
-processing under `scripts/build/**` and `src/lib/**`, the client bundles under
-`src/components/**`, and the optional `blog-api` Worker in `api/`. Runtime complexity, memory, and query findings have no executable
+processing under `scripts/{media,content}/**` and `src/lib/**`, the client bundles under
+`src/components/**`. Runtime complexity, memory, and query findings have no executable
 check here: they rest on the static analysis recorded above plus the profiling
 recommendations, and an unquantified finding is reported as inferred rather
 than as measured.

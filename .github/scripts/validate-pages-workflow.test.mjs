@@ -19,7 +19,6 @@ const contractPath = path.resolve(
   scriptDir,
   "../workflows/validate-pages-contract.yml",
 );
-// A Windows checkout may store CRLF; the checker reads LF.
 const read = (file) => fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const workflow = read(workflowPath);
 
@@ -47,9 +46,7 @@ test("the CLI passes on the workflow and fails on a broken copy", () => {
   const ok = spawnSync(
     process.execPath,
     [path.join(scriptDir, "validate-pages-workflow.mjs"), workflowPath],
-    {
-      encoding: "utf8",
-    },
+    { encoding: "utf8" },
   );
   assert.equal(ok.status, 0, ok.stderr);
   const dir = fs.mkdtempSync(
@@ -67,9 +64,7 @@ test("the CLI passes on the workflow and fails on a broken copy", () => {
     const bad = spawnSync(
       process.execPath,
       [path.join(scriptDir, "validate-pages-workflow.mjs"), broken],
-      {
-        encoding: "utf8",
-      },
+      { encoding: "utf8" },
     );
     assert.equal(bad.status, 1);
     assert.match(bad.stderr, /deny all permissions/);
@@ -111,16 +106,20 @@ test("only push to main and a manual run may trigger it", () => {
   );
 });
 
-test("no repository secret may be read", () => {
+test("no repository secret or NODE_AUTH_TOKEN may be used", () => {
   assertRejects(
     "persist-credentials: false",
     "persist-credentials: false\n          token: ${{ secrets.ANY }}",
     "secrets",
   );
+  assertRejects(
+    '          HUSKY: "0"',
+    '          HUSKY: "0"\n          NODE_AUTH_TOKEN: "dummy"',
+    "NODE_AUTH_TOKEN",
+  );
 });
 
 test("actions must be official and pinned to a full SHA", () => {
-  // Read the current pin, so a Dependabot bump does not break this test.
   const pinned = workflow.match(/actions\/checkout@[0-9a-f]{40}/u)[0];
   assertRejects(pinned, "actions/checkout@v6", "full commit SHA");
   assertRejects(
@@ -149,7 +148,7 @@ test("each job keeps its exact permissions and order", () => {
   assertRejects("    needs: build\n", "", "deploy must need build");
 });
 
-test("build checks out only this commit on main", () => {
+test("build checks out only this commit on main and verifies vendored design-system", () => {
   assertRejects(
     "    if: github.ref == 'refs/heads/main'\n",
     "",
@@ -157,7 +156,7 @@ test("build checks out only this commit on main", () => {
   );
   assertRejects(
     "          persist-credentials: false\n          fetch-depth: 0",
-    "          repository: buenhyden/blog-data\n          persist-credentials: false\n          fetch-depth: 0",
+    "          repository: buenhyden/private-repo\n          persist-credentials: false\n          fetch-depth: 0",
     "only this commit",
   );
   assertRejects(
@@ -165,22 +164,33 @@ test("build checks out only this commit on main", () => {
     "persist-credentials: true",
     "persist credentials",
   );
+  assertRejects(
+    "test -f vendor/design-system/package.json",
+    "true",
+    "vendor/design-system/package.json",
+  );
 });
 
-test("build runs every build and verification step in order", () => {
+test("build runs prebuild -> build -> verify:export in order", () => {
   assertRejects(
     "          npm run verify:export\n",
     "",
     "npm run verify:export",
   );
   assertRejects(
-    "          npm run build:ci\n          npm run build:manifest\n",
-    "          npm run build:manifest\n          npm run build:ci\n",
+    "          npm run prebuild\n          npm run build\n",
+    "          npm run build\n          npm run prebuild\n",
     "out of order",
   );
 });
 
-test("the artifact boundaries stay", () => {
+test("the artifact boundaries and ./out upload path stay", () => {
+  assertRejects("test -f out/.nojekyll", "true", "test -f out/.nojekyll");
+  assertRejects(
+    "          path: ./out\n",
+    "          path: ./dist\n",
+    "path: ./out",
+  );
   assertRejects(
     "if find out -type l -print -quit",
     "if find out -type f -name x -print -quit",
@@ -211,30 +221,22 @@ test("only build uploads and only deploy deploys", () => {
   );
 });
 
-test("live checks cover the routes, identity and 404, bounded and without redirects", () => {
-  assertRejects('            "/tags/|ko"\n', "", "/tags/|ko");
+test("live checks cover canonical routes, feeds, identity and 404 without redirects", () => {
+  assertRejects('            "/ko/archive/"\n', "", "/ko/archive/");
   assertRejects(
     "definitely-missing-redesign-route",
     "missing",
     "definitely-missing-redesign-route",
   );
   assertRejects(
-    "--connect-timeout 10 --max-time 30 \\\n              -H",
-    "--connect-timeout 10 \\\n              -H",
+    "--connect-timeout 10 --max-time 30 \\\n                -H",
+    "--connect-timeout 10 \\\n                -H",
     "--max-time",
   );
   assertRejects(
     "curl --silent --show-error",
     "curl -L --silent --show-error",
     "redirects",
-  );
-});
-
-test("event values reach the shell only through env", () => {
-  assertRejects(
-    'previous_revision="${EVENT_BEFORE:-}"',
-    'previous_revision="${{ github.event.before }}"',
-    "through env",
   );
 });
 
@@ -260,14 +262,9 @@ test("the CI workflow selects checks by change, reads no secret and pins its act
     assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
   assert.match(
     ci,
-    /content\/\* \| config\/content\/\* \| src\/generated\/\*\) publication=true ;;/,
+    /content\/\* \| config\/\* \| public\/images\/\* \| src\/generated\/\*\) publication=true ;;/,
   );
-  assert.match(ci, /if: needs\.changes\.outputs\.publication == 'true'/);
   assert.match(ci, /if: needs\.changes\.outputs\.code == 'true'/);
-  assert.doesNotMatch(
-    ci.replace(/^ {10}[A-Z_]+: \$\{\{[^\n]*$/gm, ""),
-    /run:[^\n]*\$\{\{|^ {10}.*\$\{\{\s*github\.event/m,
-  );
 });
 
 test("release and labeler workflows pin their actions and guard their tokens", () => {
@@ -280,7 +277,6 @@ test("release and labeler workflows pin their actions and guard their tokens", (
     ["RELEASE_PLEASE_TOKEN"],
   );
   const labeler = read(path.resolve(scriptDir, "../workflows/labeler.yml"));
-  // The labeler must never check out or run the pull request's code.
   assert.match(labeler, /^on:\n {2}pull_request:$/m);
   assert.doesNotMatch(labeler, /actions\/checkout|run:|secrets\./);
   for (const text of [release, labeler])

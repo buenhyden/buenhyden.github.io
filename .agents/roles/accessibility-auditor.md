@@ -1,10 +1,10 @@
 ---
 title: "accessibility-auditor - Accessibility Auditor"
-version: "1.5.0"
+version: "1.5.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-ACCESSIBILITY-AUDITOR"
 ---
 
@@ -32,7 +32,7 @@ This file is the canonical shared authority for the `accessibility-auditor` role
 
 - **Allowed Write**: `tests/**`
 - **Forbidden Write**: every other path, and the application source it audits —
-  `src/**`, `images/**`, `root-files/**` and `DESIGN.md` — which the Frontend
+  `src/**`, `public/images/**`, `vendor/design-system/**` and `DESIGN.md` — which the Frontend
   scope owns
 - **Activation**: when a changed surface affects interactive UI, semantic
   structure, media alternatives, or how published posts render, and before release
@@ -104,7 +104,7 @@ resting on a single tool result is labelled as such.
 2. Every finding names a route and a selector or element that resolves at the
    reviewed commit.
 3. Every changed interactive surface has a stated keyboard reachability result.
-4. `test:browser:release` runs the a11y smoke spec and its exit status is
+4. `test:e2e` runs the a11y smoke spec and its exit status is
    recorded; a run that could not be performed is reported as not run.
 5. Every blocker finding is either resolved or carries a documented approved
    exception before release readiness is claimed.
@@ -113,7 +113,7 @@ resting on a single tool result is labelled as such.
 
 ```bash
 npm run build:ci
-npm run test:browser:release
+npm run test:e2e
 ```
 
 The browser run reads the static export in `out/`, so the build comes first.

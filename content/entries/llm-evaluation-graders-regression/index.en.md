@@ -1,12 +1,21 @@
 ---
-type: content/blog
+type: content/entry
 status: active
-title: Building LLM Evaluations with Three Types of Graders and a Regression Set
-description: Criteria for measuring systems with variable LLM outputs through code-based graders, model judgments, human evaluation, and regression tests.
+locale: en
+slug: llm-evaluation-graders-regression
+title: "Building LLM Evaluations with Three Types of Graders and a Regression Set"
+description: "Criteria for measuring systems with variable LLM outputs through code-based graders, model judgments, human evaluation, and regression tests."
 date: "2026-10-21 00:00:00"
 draft: false
+topic: tech
+profile: tech-spec
+numberCode: "TECH-03"
+featuredOnHome: true
 content_kind: report
 content_subkind: design-analysis
+techDomain: ai-agent
+series: ai-agent-engineering
+seriesPart: 3
 categories:
   - ai-ml
 tags:
@@ -14,15 +23,16 @@ tags:
   - evaluation
   - testing
   - ai-agent
-locale: en
+relatedSkills:
+  - ai
+  - observability
+relatedProjects:
+  - hy-home-learned
+relatedExperiences:
+  - continuous-learning-and-writing
 toc: true
 comments: true
-url: /blog/llm-evaluation-graders-regression/
-translation_review:
-  reviewer: claude/pre-publish-review
-  date: "2026-11-26"
-  source: sha256:7a0bb387f61bc0cbabb5d99422d7d315b58076a70ccfe5d2335f343737d19376
-  result: approved
+url: /en/entries/llm-evaluation-graders-regression/
 ---
 # Building LLM Evaluations with Three Types of Graders and a Regression Set
 

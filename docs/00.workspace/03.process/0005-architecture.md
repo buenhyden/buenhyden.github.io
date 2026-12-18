@@ -1,10 +1,10 @@
 ---
 title: "Agent Governance Architecture Policy"
-version: "2.0.0"
+version: "2.1.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "WS-PRC-0005"
 scope:
   subject: "workspace"
@@ -65,7 +65,7 @@ Canonical Boundaries:
   vocabulary, prompts and provider contracts.
 - `docs/02.architecture/`: site structure and delivery interfaces for current
   development. Durable product rules live in [`PRODUCT.md`](../../../PRODUCT.md),
-  [`DESIGN.md`](../../../DESIGN.md), `config/contracts/` and
+  [`DESIGN.md`](../../../DESIGN.md), `config/{site,taxonomy,schemas}/` and
   [Stage 05](../../05.operations/README.md).
 - `.claude/` and `.codex/`: native manifests and transport only.
 - `.agents/hooks.json`, `.agents/agents/` and `scripts/ops/antigravity-hook.mjs`:

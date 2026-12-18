@@ -1,10 +1,10 @@
 ---
 title: "운영 문서 안내"
-version: "2.0.0"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 layer: "operations"
 ---
 
@@ -14,7 +14,7 @@ layer: "operations"
 
 ### Purpose
 
-공개 블로그 사이트와 `blog-api` Worker를 사람이 안전하게 운영하기 위한 Stage 05 진입점입니다.
+공개 블로그 사이트(`https://buenhyden.github.io/`)를 사람이 안전하게 운영하기 위한 Stage 05 진입점입니다.
 운영 설명은 한국어로 제공하며 명령, 경로, ID, 상태값과 필수 heading은 계약을 유지합니다.
 에이전트 실행 권한은 [에이전트 거버넌스](../../.agents/README.md)가 소유하며 이 README는 탐색만 맡습니다.
 독자는 사이트를 운영하는 사람과 운영 문서를 작성·검토하는 `doc-writer`, `incident-response-commander` 역할입니다.
@@ -33,7 +33,7 @@ layer: "operations"
 | :-------------------------------------- | :------------------------------------------------ |
 | [01.guides/](01.guides/README.md)       | 운영 목적, 전제, 정상 흐름의 설명(현재 문서 없음) |
 | [02.policies/](02.policies/README.md)   | 사람의 승인, 보안, 예외 경계(현재 문서 없음)      |
-| [03.runbooks/](03.runbooks/README.md)   | 실행 위치, 명령 순서, 중단과 복구(현재 문서 없음) |
+| [03.runbooks/](03.runbooks/README.md)   | 실행 위치, 명령 순서, 중단과 복구(`RUN-0003`)     |
 | [04.incidents/](04.incidents/README.md) | 실제 사고의 사실과 사후 분석(현재 기록 없음)      |
 
 ### Owners

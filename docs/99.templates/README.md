@@ -1,10 +1,10 @@
 ---
 title: "문서 템플릿 안내"
-version: "3.0.0"
+version: "3.0.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 scope:
   subject: "pages"
   layer: "template"
@@ -38,8 +38,8 @@ adoption: "Current P04 design request, 2026-11-20; execution and acceptance rema
 
 재사용할 수 있는 문서 틀과 기계 계약을 찾는 Stage 99 진입점입니다. [registry.json](registry.json)이 경로, 프로필,
 메타데이터, 필수 섹션, 수명주기, 안정 식별자, 템플릿 선택을 소유하며, 이 README는 사용법과 진입 경로를 안내합니다.
-공통 정책과 SDLC는 Stage 00, 요구, 구조, 변경, 운영, 참조는 각 단계에서 찾습니다. 게시 글의 형식은 이 Registry가
-아니라 `config/content/`와 `config/contracts/`의 콘텐츠 계약이 소유합니다.
+공통 정책과 SDLC는 Stage 00, 요구, 구조, 변경, 운영, 참조는 각 단계에서 찾습니다. 게시 글·프로필·프로젝트·기술 문서의
+형식과 표준 Markdown 템플릿은 이 Registry가 아니라 `config/taxonomy/`, `config/schemas/`, [config/templates/](../../config/templates/)의 콘텐츠 계약이 소유합니다.
 
 ##### Excluded Responsibilities
 

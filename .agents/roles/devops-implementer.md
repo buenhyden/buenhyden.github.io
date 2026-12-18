@@ -1,10 +1,10 @@
 ---
 title: "devops-implementer — DevOps & SRE"
-version: "1.3.0"
+version: "1.3.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-DEVOPS-IMPLEMENTER"
 ---
 
@@ -35,7 +35,7 @@ This file is the canonical shared authority for the `devops-implementer` role wi
   `.husky/**` · `config/**`
 - **Forbidden Write**: the operations documents and the operations script root,
   which the Scope Matrix assigns to the Operations scope; a change there is
-  handed to `devops-engineer` rather than made here. `src/**`, `api/src/**`,
+  handed to `devops-engineer` rather than made here. `src/**`
   and `content/**` are also outside this Role.
 - **Activation**: on a CI/CD workflow, GitHub Pages deployment, build
   configuration, dependency update, hook, or environment-governance change
@@ -61,8 +61,7 @@ Apply the DevOps & SRE responsibilities below as the authoritative contract for 
   success is not local evidence.
 - **Dependency updates**: Update the root `package.json` and
   `package-lock.json` together, run `npm run audit:deps`, and verify with the
-  checks below; the `blog-api` Worker in `api/` has its own `package.json` and
-  is updated and tested separately.
+  checks below.
 - **SRE principles**: SLO tracking, error budget, runbook-driven incident response.
 
 ## Hard Stops

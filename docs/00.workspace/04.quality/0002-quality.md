@@ -1,10 +1,10 @@
 ---
 title: "Quality and Verification Policy"
-version: "2.0.0"
+version: "2.1.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "WS-QUA-0002"
 scope:
   subject: "workspace"
@@ -50,9 +50,9 @@ The inputs are the changed paths, the root `package.json` scripts,
   never logged or committed.
 - Changed behavior gets regression evidence at the lowest effective layer:
   unit, then integration, then browser.
-- Generated artifacts (route map, taxonomy index, thumbnail registry, font
-  subsets) reach a deterministic fixed point; a check never rewrites a tracked
-  output.
+- Generated artifacts (`src/generated/image-manifest.json`, static RSS/sitemap,
+  and `public/search-index.{ko,en}.json`) reach a deterministic fixed point; a
+  check never rewrites a tracked output.
 - Formatting and lint rules are owned by `.prettierrc.json`, `.prettierignore`
   and `eslint.config.mjs`; this policy restates none of them.
 - The public boundary holds on every build: no draft, private reference,
@@ -98,28 +98,29 @@ dependencies and runtime versions instead of assuming them.
 
 Record the exact command, working directory and available tools. A missing
 tool blocks the affected check; report it as NOT_RUN and continue independent
-work. A blocked check is neither PASS nor FAIL. `test:smoke` and `quality:gate`
+work. A blocked check is neither PASS nor FAIL. `test:e2e` and `quality:gate`
 are long-running and need the selection to be recorded before they run; do not
 call a composing command to avoid that.
 
 ##### Risk-Based Gate Selection
 
-| Change                       | Minimum evidence                                                                                       |
-| :--------------------------- | :----------------------------------------------------------------------------------------------------- |
-| Documentation only           | Document profiles, cross-links, document index, Prettier                                               |
-| Agent or provider governance | Agent imports, document profiles, focused runtime tests                                                |
-| Script or validator          | A failing test first, focused tests, `test:node` or `test:unit` for the script                         |
-| Site code or redesign        | Lint, typecheck, focused unit and integration tests, build check; browser checks for user-facing flows |
-| Site configuration           | Build check and the export comparison                                                                  |
-| Publication pull request     | Content contracts, publish gate (draft guard and readiness), public copy, taxonomy and image budget    |
-| Workflow or CI change        | `test:workflows`, least-privilege review and the secret boundary                                       |
-| Security-sensitive           | Dependency audit, threat-boundary review, independent security review                                  |
-| Dependency update            | Lint, typecheck, unit and integration tests, build check                                               |
-| Emergency fix                | Reproduction, the narrowest failing check now passing, and the deferred full gate with owner and date  |
+| Change                       | Minimum evidence                                                                                           |
+| :--------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| Documentation only           | Document profiles, cross-links, document index, Prettier                                                   |
+| Agent or provider governance | Agent imports, document profiles, focused runtime tests                                                    |
+| Script or validator          | A failing test first, focused `test:unit` or `test:contracts`                                              |
+| Site code or redesign        | Lint, typecheck, `test:contracts`, `test:unit`, `build`, `verify:export`; `test:e2e` for user-facing flows |
+| Site configuration           | `validate:config-contracts`, `build`, `verify:export`                                                      |
+| Publication pull request     | `validate:config-contracts`, `validate:draft-guard:strict`, `validate:boundary`, `test:contracts`          |
+| Workflow or CI change        | `test:workflows`, least-privilege review and the secret boundary                                           |
+| Security-sensitive           | Dependency audit, threat-boundary review, independent security review                                      |
+| Dependency update            | Lint, typecheck, `test:contracts`, `test:unit`, `build`, `verify:export`                                   |
+| Emergency fix                | Reproduction, the narrowest failing check now passing, and the deferred full gate with owner and date      |
 
-`quality:gate` composes lint, format, typecheck, unit, integration, Node,
-workflow checks and `test:smoke`. It is selected for a shared contract, a
-cross-cutting change or a release candidate, not for every change.
+`quality:gate` composes `lint`, `typecheck`, `test:contracts`, `test:unit`,
+`test:workflows`, `build`, `verify:export`, and `test:e2e`. It is selected for
+a shared contract, a cross-cutting change or a release candidate, not for every
+change.
 
 ##### Quality Boundaries
 
@@ -133,15 +134,15 @@ cross-cutting change or a release candidate, not for every change.
 
 ##### Check Classification and Inventory
 
-| Class                | Checks                                                                                                                                                                                                                                               |
-| :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Static               | `lint`, `format:check`, `typecheck`                                                                                                                                                                                                                  |
-| Unit and integration | `test:unit`, `test:integration`, `test:node`, `test:workflows`                                                                                                                                                                                       |
-| Content and boundary | `validate:content-contracts`, `validate:publish-gate`, `validate:public-copy`, `validate:taxonomy-*`, `validate:image-budget`                                                                                                                        |
-| Generated artifacts  | `verify:route-map`, `validate:thumbnail-registry`, `validate:taxonomy-index`, `validate:font-subsets`                                                                                                                                                |
-| Build check          | `test:build-check`: production build, build manifest, deployment provenance, HTML signature and the export comparison (`verify:export`)                                                                                                              |
-| Browser and smoke    | `test:browser`, `test:smoke`                                                                                                                                                                                                                         |
-| Governance documents | `scripts/validation/validate-document-profiles.mjs`, `validate-cross-links.mjs`, `validate-document-index-parity.mjs`, `audit-lifecycle-transitions.mjs`, `audit-metadata-revision.mjs`, `audit-package-coherence.mjs`, `validate-agent-imports.mjs` |
+| Class                       | Checks                                                                                                                                                                                                                                               |
+| :-------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Static                      | `lint`, `format:check`, `typecheck`                                                                                                                                                                                                                  |
+| Contract, unit and workflow | `test:contracts`, `test:unit`, `test:workflows`                                                                                                                                                                                                      |
+| Content and boundary        | `validate:config-contracts`, `validate:draft-guard:strict`, `validate:boundary`                                                                                                                                                                      |
+| Prebuild artifacts          | `prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                                                                                                                                       |
+| Build and export audit      | `build`, `verify:export` (`scripts/audit/verify-static-export.mjs`)                                                                                                                                                                                  |
+| Browser E2E                 | `test:e2e` (`playwright test` on `./out/`)                                                                                                                                                                                                           |
+| Governance documents        | `scripts/validation/validate-document-profiles.mjs`, `validate-cross-links.mjs`, `validate-document-index-parity.mjs`, `audit-lifecycle-transitions.mjs`, `audit-metadata-revision.mjs`, `audit-package-coherence.mjs`, `validate-agent-imports.mjs` |
 
 ##### CI Gate Placement
 
@@ -160,13 +161,13 @@ inputs and are not interchangeable.
 
 ###### Check-to-contract map
 
-| Contract                     | Check                                                                    |
-| :--------------------------- | :----------------------------------------------------------------------- |
-| Content package              | `validate:content-contracts`                                             |
-| Public boundary              | `validate:publish-gate`, `validate:public-copy`, `verify:html-signature` |
-| Built site equals the source | `verify:export`, `verify:provenance`                                     |
-| Document profiles and links  | `scripts/validation/*.mjs`                                               |
-| Commit message               | `commitlint.config.ts`                                                   |
+| Contract                            | Check                                                               |
+| :---------------------------------- | :------------------------------------------------------------------ |
+| Content, taxonomy and schemas       | `validate:config-contracts`, `test:contracts`                       |
+| Public boundary and draft guard     | `validate:draft-guard:strict`, `validate:boundary`, `verify:export` |
+| Built static export and live parity | `verify:export`, `test:e2e`, `compare-export-trees.mjs`             |
+| Document profiles and links         | `scripts/validation/*.mjs`                                          |
+| Commit message                      | `commitlint.config.ts`                                              |
 
 ##### Stage Gate Check
 

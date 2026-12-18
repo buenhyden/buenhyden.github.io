@@ -1,12 +1,21 @@
 ---
-type: content/blog
+type: content/entry
 status: active
-title: Dividing Responsibility for Tool Connections in MCP
-description: A model tool-use example that explains the responsibilities of MCP hosts, clients, and servers across the data and transport layers.
+locale: en
+slug: mcp-architecture-host-client-server
+title: "Dividing Responsibility for Tool Connections in MCP"
+description: "A model tool-use example that explains the responsibilities of MCP hosts, clients, and servers across the data and transport layers."
 date: "2026-10-21 00:00:00"
 draft: false
+topic: tech
+profile: tech-spec
+numberCode: "TECH-04"
+featuredOnHome: true
 content_kind: report
 content_subkind: architecture-analysis
+techDomain: mcp
+series: ai-agent-engineering
+seriesPart: 4
 categories:
   - ai-ml
 tags:
@@ -15,15 +24,18 @@ tags:
   - ai-agent
   - protocol
   - api
-locale: en
+relatedSkills:
+  - ai
+  - backend-and-database
+  - infra-and-platform
+relatedProjects:
+  - hy-home-learned
+  - hy-home-docker
+relatedExperiences:
+  - continuous-learning-and-writing
 toc: true
 comments: true
-url: /blog/mcp-architecture-host-client-server/
-translation_review:
-  reviewer: claude/pre-publish-review
-  date: "2026-11-26"
-  source: sha256:8bebaca026158d2303126c55ce81e95fbeb858a9eeaba448033d9f1c966bfd83
-  result: approved
+url: /en/entries/mcp-architecture-host-client-server/
 ---
 # Dividing Responsibility for Tool Connections in MCP
 

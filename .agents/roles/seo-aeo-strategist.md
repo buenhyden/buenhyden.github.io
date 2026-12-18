@@ -1,10 +1,10 @@
 ---
 title: "seo-aeo-strategist - SEO/AEO Strategist"
-version: "1.2.0"
+version: "1.2.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-SEO-AEO-STRATEGIST"
 ---
 
@@ -35,7 +35,7 @@ This file is the canonical shared authority for the `seo-aeo-strategist` role wi
 - **Forbidden Write**: every repository path. `content/**` changes only through
   a publication pull request, so a post-level fix is requested from the post's
   source and arrives with the next publication pull request. Site-level SEO
-  changes — `scripts/build/generate-seo.mjs`, route metadata in `src/app/**`,
+  changes — `scripts/content/generate-seo.mjs`, route metadata in `src/app/**`,
   structured data, and the site config under `config/**` — are routed to
   `frontend-implementer` or `backend-implementer`.
 - **Activation**: when published posts, generated metadata, internal links,
@@ -106,7 +106,7 @@ command that would prove the fix.
 ## Verification
 
 ```bash
-npm run validate:content-contracts
+npm run validate:config-contracts
 npm run validate:taxonomy-slugs
 npm run validate:internal-links
 ```
@@ -114,7 +114,7 @@ npm run validate:internal-links
 The first two check the published posts' metadata and taxonomy against the
 content contract; the third checks internal links in the static export, so it
 needs a prior `npm run build:ci`. The browser check
-`tests/e2e/structured-data-export.spec.ts`, run by `npm run test:browser:release`,
+`tests/e2e/structured-data-export.spec.ts`, run by `npm run test:e2e`,
 covers the generated structured data; a check that was not run is reported as
 not run.
 
@@ -123,5 +123,5 @@ not run.
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
 - `content/`
-- `config/content/`
-- `scripts/build/generate-seo.mjs`
+- `config/taxonomy/`
+- `scripts/content/generate-seo.mjs`

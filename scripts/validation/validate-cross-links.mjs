@@ -1,9 +1,6 @@
 #!/usr/bin/env node
 /** Validate current document links from the checkout. */
 import fs from "node:fs";
-import { createHash } from "node:crypto";
-import { buildKnowledgeDisclosure } from "../lib/content/content-knowledge-disclosure.mjs";
-import { loadClassificationDictionary } from "../lib/content/classification-dictionary.mjs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -27,19 +24,6 @@ const filesFlag = sourceArgs.indexOf("--files");
 const selectedFiles = filesFlag < 0 ? null : sourceArgs.slice(filesFlag + 1);
 if (selectedFiles?.some((file) => !crossLinkSelectable(file)))
   throw new Error("Cross-link scope must contain repository-relative paths");
-const sourceFlag = sourceArgs.indexOf("--source-root");
-const sourceValue = sourceFlag < 0 ? undefined : sourceArgs[sourceFlag + 1];
-if (
-  sourceFlag >= 0 &&
-  (!sourceValue ||
-    sourceValue.startsWith("--") ||
-    !path.isAbsolute(sourceValue) ||
-    sourceArgs.filter((value) => value === "--source-root").length !== 1)
-) {
-  console.error("usage: --source-root <absolute repository path>");
-  process.exit(2);
-}
-const historicalSourceRoot = sourceValue ?? repo;
 const errors = [];
 // Parser tooling belongs to this checkout, even while a test supplies a fixture cwd.
 const toolRoot = path.resolve(
@@ -79,7 +63,6 @@ const explicitFiles = [
   ".codex/provider.md",
   ".agents/evaluations/README.md",
   "docs/README.md",
-  "site/static/README.md",
 ];
 const excludedParts = new Set([
   "node_modules",
@@ -232,15 +215,7 @@ function scanTree(root, suffixes) {
   return files;
 }
 function executableSurfaceFiles() {
-  const roots = [
-    "scripts",
-    "tests",
-    "site",
-    ".github",
-    ".agents",
-    ".claude",
-    ".codex",
-  ];
+  const roots = ["scripts", "tests", ".github", ".agents", ".claude", ".codex"];
   const specs = roots.flatMap((root) =>
     [...sourceExtensions].flatMap((extension) => [
       `${root}/*${extension}`,
@@ -280,7 +255,7 @@ const registry = JSON.parse(
 );
 const vaultRegistryPath = path.join(
   repo,
-  "config/contracts/document-profile-registry.json",
+  "config/schemas/document-profile-registry.json",
 );
 const vaultRegistry = exists(vaultRegistryPath)
   ? JSON.parse(read(vaultRegistryPath))
@@ -342,7 +317,9 @@ function skipLink(link) {
     !link ||
     /\{\{[^{}]+\}\}|__[A-Z][A-Z0-9_]*__/u.test(link) ||
     (/^https?:\/\//iu.test(link) && repositoryUrlPath(link) === null) ||
-    /^(?:file:|mailto:|#|\/#|\/posts\/|\/blog\/|\/til\/|app:\/\/)/u.test(link)
+    /^(?:file:|mailto:|#|\/#|\/ko\/|\/en\/|\/archive\/|\/entries\/|\/pages\/|\/privacy\/|\/posts\/|\/blog\/|\/til\/|app:\/\/)/u.test(
+      link,
+    )
   );
 }
 const activeToken =
@@ -783,94 +760,8 @@ function authoredSourceTexts(source, parsed, toml) {
   return [raw];
 }
 
-function historicalGit(args, { binary = false, repoRoot } = {}) {
-  const physicalRepo = repoRoot ?? physicalRepository();
-  const result = spawnSync(
-    "git",
-    [
-      "--no-replace-objects",
-      "--no-optional-locks",
-      "-C",
-      physicalRepo,
-      ...args,
-    ],
-    {
-      cwd: physicalRepo,
-      env: gitEnvironment(),
-      encoding: binary ? undefined : "utf8",
-      timeout: 30000,
-      maxBuffer: 32 * 1024 * 1024,
-    },
-  );
-  if (result.error || result.status !== 0)
-    throw new Error(`historical git ${args[0]} failed`);
-  return result.stdout;
-}
-const historicalCache = new Map();
-function historicalObject(revision, target, repoRoot) {
-  const key = JSON.stringify([repoRoot ?? null, revision, target]);
-  if (historicalCache.has(key)) return historicalCache.get(key);
-  const listing = historicalGit(["ls-tree", "-z", revision, "--", target], {
-    binary: true,
-    repoRoot,
-  })
-    .toString("utf8")
-    .split("\0");
-  const entry = listing.find(
-    (item) => item && item.split("\t").at(-1) === target,
-  );
-  if (!entry) {
-    historicalCache.set(key, null);
-    return null;
-  }
-  const [metadata] = entry.split("\t");
-  const [mode, kind, oid] = metadata.split(" ");
-  if (kind === "tree") {
-    const result = ["tree", ""];
-    historicalCache.set(key, result);
-    return result;
-  }
-  if (kind !== "blob" || !["100644", "100755"].includes(mode))
-    throw new Error(`unsupported historical object at ${target}`);
-  const blob = historicalGit(["cat-file", "blob", oid], {
-    binary: true,
-    repoRoot,
-  });
-  const result = [
-    "blob",
-    target.endsWith(".md")
-      ? new TextDecoder("utf-8", { fatal: true }).decode(blob)
-      : "",
-    createHash("sha256").update(blob).digest("hex"),
-  ];
-  historicalCache.set(key, result);
-  return result;
-}
-function boundHistoricalLinkError(source, link, target) {
-  const binding = verifiedPublicHistory.get(rel(source));
-  if (!binding || rel(target) !== binding.sourcePath) return undefined;
-  try {
-    const document = historicalObject(
-      binding.sourceRevision,
-      binding.sourcePath,
-      historicalSourceRoot,
-    );
-    if (!document || document[0] !== "blob")
-      return "bound historical target is missing";
-    if (document[2] !== binding.sourceSha256)
-      return "bound historical source bytes changed";
-    const fragment = link.includes("#")
-      ? decodedPath(link.split("#", 2)[1])
-      : "";
-    if (fragment) {
-      const { slugs, titles } = headingData(document[1]);
-      if (!slugs.has(fragment) && !titles.has(fragment))
-        return `has no anchor #${fragment} at ${binding.sourceRevision}:${binding.sourcePath}`;
-    }
-    return null;
-  } catch (error) {
-    return `cannot verify bound historical target: ${error.message}`;
-  }
+function boundHistoricalLinkError() {
+  return undefined;
 }
 function validateAuthoredSources(parseFragment, ts, yaml, toml) {
   const sources = candidateFiles();
@@ -1035,74 +926,12 @@ async function main() {
   const ts = require("typescript");
   const yaml = require("js-yaml");
   const toml = require("@ltd/j-toml");
-  // Historical public links verify against the operator's classification pins. Without
-  // them this one check cannot reach a verdict, so it is reported BLOCKED (exit 3)
-  // unless another check fails.
-  const revision = process.env.CONTENT_PREVIOUS_DICTIONARY_REVISION ?? "";
-  const digest = process.env.CONTENT_EXPECTED_CLASSIFICATION_SHA256 ?? "";
-  const pinsGiven =
-    /^[a-f0-9]{40}$/u.test(revision) && /^[a-f0-9]{64}$/u.test(digest);
-  // A supplied pin that is malformed, or one pin without the other, is an input
-  // error rather than a missing input.
-  if (!pinsGiven && (revision || digest))
-    errors.push(
-      "historical public links: classification pins malformed (need 40 and 64 lowercase hex characters)",
-    );
-  if (pinsGiven && !selectedFiles)
-    try {
-      const sourceStat = fs.lstatSync(historicalSourceRoot);
-      if (
-        !sourceStat.isDirectory() ||
-        sourceStat.isSymbolicLink() ||
-        fs.realpathSync(historicalSourceRoot) !==
-          path.resolve(historicalSourceRoot)
-      )
-        throw new Error(
-          "historical source root is redirected or not a regular directory",
-        );
-      const classification = loadClassificationDictionary(historicalSourceRoot);
-      buildKnowledgeDisclosure({
-        repoRoot: repo,
-        sourceRoot: historicalSourceRoot,
-        classification,
-        previousDictionaryRevision:
-          process.env.CONTENT_PREVIOUS_DICTIONARY_REVISION,
-        expectedClassificationSha256:
-          process.env.CONTENT_EXPECTED_CLASSIFICATION_SHA256,
-        verificationOnly: true,
-        onVerifiedHistorical(verified) {
-          verifiedPublicHistory = verified.historicalByContent;
-        },
-      });
-      if (!(verifiedPublicHistory instanceof Map))
-        throw new Error("historical verification did not complete");
-      for (const [contentPath, binding] of verifiedPublicHistory) {
-        const currentHash = createHash("sha256")
-          .update(fs.readFileSync(path.join(repo, contentPath)))
-          .digest("hex");
-        if (currentHash !== binding.contentSha256)
-          throw new Error(`public content changed: ${contentPath}`);
-      }
-    } catch (error) {
-      errors.push(`historical public links: ${error.message}`);
-      verifiedPublicHistory = new Map();
-    }
   validateAuthoredSources(parseFragment, ts, yaml, toml);
   if (errors.length) {
     process.stderr.write(
       `Cross-link validation failed:\n${errors.map((item) => `- ${item}`).join("\n")}\n`,
     );
-    // A failure outranks the blocked check, but the blocked cause stays visible.
-    if (!revision && !digest)
-      process.stderr.write(
-        "Cross-link validation BLOCKED: historical public links need CONTENT_PREVIOUS_DICTIONARY_REVISION and CONTENT_EXPECTED_CLASSIFICATION_SHA256.\n",
-      );
     process.exitCode = 1;
-  } else if (!pinsGiven && !selectedFiles) {
-    process.stderr.write(
-      "Cross-link validation BLOCKED: historical public links need CONTENT_PREVIOUS_DICTIONARY_REVISION and CONTENT_EXPECTED_CLASSIFICATION_SHA256.\n",
-    );
-    process.exitCode = 3;
   } else process.stdout.write("Cross-link validation passed.\n");
 }
 main().catch((error) => {

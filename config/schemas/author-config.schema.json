@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://buenhyden.github.io/schemas/author-config.schema.json",
+  "title": "Author Configuration Contract",
+  "type": "object",
+  "required": ["version", "handle", "displayName", "role", "bio", "antiHarvesting", "social"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "handle": { "type": "string", "minLength": 1 },
+    "displayName": {
+      "type": "object",
+      "required": ["ko", "en"],
+      "properties": { "ko": { "type": "string" }, "en": { "type": "string" } }
+    },
+    "role": {
+      "type": "object",
+      "required": ["ko", "en"],
+      "properties": { "ko": { "type": "string" }, "en": { "type": "string" } }
+    },
+    "bio": {
+      "type": "object",
+      "required": ["ko", "en"],
+      "properties": { "ko": { "type": "string" }, "en": { "type": "string" } }
+    },
+    "antiHarvesting": {
+      "type": "object",
+      "required": ["obfuscatedEmail", "requireInteraction", "hideRawMailtoInHtml"],
+      "properties": {
+        "obfuscatedEmail": { "type": "boolean" },
+        "requireInteraction": { "type": "boolean" },
+        "hideRawMailtoInHtml": { "type": "boolean" },
+        "emailParts": { "type": "object" }
+      }
+    },
+    "social": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "url", "public"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "object", "required": ["ko", "en"] },
+          "url": { "type": "string", "pattern": "^https://" },
+          "public": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

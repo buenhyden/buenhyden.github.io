@@ -1,10 +1,10 @@
 ---
 title: "Agent Harness and Automation Policy"
-version: "2.0.1"
+version: "2.1.0"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-16"
+updated: "2026-12-18"
 artifact_id: "GOV-POL-HARNESS"
 ---
 
@@ -35,8 +35,7 @@ public blog.
 
 Each shared script helper family has one owner module under
 `scripts/lib/<domain>/`; a copy that follows a different rule carries a
-different name. Public slugs come from `scripts/lib/content/public-slug.mjs` at
-build and at runtime.
+different name.
 
 The supported providers are Claude, Codex and Antigravity. Antigravity discovers
 `.agents/hooks.json` and the role projections in `.agents/agents/`, and
@@ -126,8 +125,8 @@ Classify executable behavior by owner:
 - provider-native transport belongs in the provider adapter;
 - shared hook behavior belongs in `scripts/ops/agent-hook-runtime.mjs` and its
   core under `scripts/lib/runtime/agent-hook-runtime*`;
-- site build, export and content checks belong in `package.json` scripts and
-  `scripts/build/**` and `scripts/validate/**`;
+- site prebuild, export audit and content checks belong in `package.json` scripts and
+  `scripts/{media,content,audit,validate}/**`;
 - document and governance validation belongs in `scripts/validation/`;
 - setup code is retained only while repeatable use or recovery value remains.
 
@@ -238,7 +237,7 @@ reaches the core; only the result's classification fields do.
 
 No repository automation calls a paid model API today, and no model SDK is a
 dependency. Account cost is unmeasured and not controlled by this repository; say
-"not measured" rather than "no cost". The heavy site suites (`test:smoke` and
+"not measured" rather than "no cost". The heavy site suites (`test:e2e` and
 `quality:gate`, which composes it) need the operator's approval before a run, as
 the [Quality Policy](../../docs/00.workspace/04.quality/0002-quality.md) selects.
 

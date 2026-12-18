@@ -1,10 +1,10 @@
 ---
 title: "조회 자료 색인"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 layer: "references"
 ---
 
@@ -27,9 +27,13 @@ layer: "references"
 
 Active Documents:
 
-| Path                                                                              | Purpose                                                                                   |
-| :-------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
-| [0001-business-site-product-design/](0001-business-site-product-design/README.md) | 임시로 이 저장소에 있는 사업 사이트의 제품·디자인 규칙(DATA-0001). SPEC-0001이 인용합니다 |
+해당 문서가 없습니다.
+
+Retired Documents:
+
+| Artifact ID | Disposition          | Current Owner                          | Notes                                                                                         |
+| :---------- | :------------------- | :------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| DATA-0001   | retired (2026-12-18) | `hy-business.web` (별도 비공개 저장소) | 사업 사이트 분리 완료 후 이 저장소에서 제거됨 (SPEC-0001 종료와 함께 git-history-only로 이관) |
 
 ### Owners
 

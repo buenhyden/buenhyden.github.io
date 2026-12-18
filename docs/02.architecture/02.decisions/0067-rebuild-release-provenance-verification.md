@@ -1,10 +1,10 @@
 ---
 title: "Rebuild Release Provenance Verification"
-version: "0.4.0"
+version: "0.5.0"
 type: "sdlc/product-architecture-decision"
 status: "accepted"
 owner: "architect"
-updated: "2026-12-16"
+updated: "2026-12-18"
 artifact_id: "PROD-ADR-0067"
 adoption: "accepted in the source repository as ADR-0067 (0.3.6); moved here as PROD-ADR-0067 under SPEC-0002 (operator 2026-12-16: 'approve options (1) to (3)')"
 layer: "architecture"
@@ -151,8 +151,8 @@ source. Hosted delivery is verified only by executed hosted runs.
 
 - defines: AD-0001 Workspace control-plane architecture, in the private source repository
 - operates: [Deployment runbook](../../05.operations/03.runbooks/0003-deploy.md)
-- verifies: Deployment provenance negative suite (`tests/unit/lib/runtime/deployment-provenance.unit.test.ts`)
-- implements: Source workflow (`.github/workflows/source-ci.yml` of the private source repository)
+- verifies: Pages workflow contract suite (`.github/scripts/validate-pages-workflow.test.mjs`) and static export tree comparison (`tests/unit/scripts-audit.unit.test.ts`)
+- implements: Public Pages deploy workflow (`.github/workflows/pages-build-deploy.yml`)
 
 ### 외부 근거
 

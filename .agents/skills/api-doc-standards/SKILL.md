@@ -3,11 +3,11 @@ name: "api-doc-standards"
 description: "Standards for documenting request and response contracts, auth, errors, and examples in technical docs. Use when writing or reviewing API reference or endpoint documentation."
 metadata:
   title: "API Documentation Standards"
-  version: "1.6.0"
+  version: "1.6.1"
   type: "governance/skill"
   status: "active"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  updated: "2026-12-18"
   artifact_id: "GOV-SKILL-API-DOC-STANDARDS"
 ---
 
@@ -47,30 +47,22 @@ outline. Record request method/path, authentication, request fields, response
 fields, errors and a reproducible check. Distinguish guaranteed behavior from
 an illustrative payload or an unobserved deployment response.
 
-Worked contract: public search index:
+Worked contract: partitioned static search indexes:
 
-[generate-search-index.mjs](../../../scripts/build/generate-search-index.mjs) builds `search-index.json`;
-`src/lib/search/search-engine.ts` consumes it. In production this is a
-static public artifact, not an authenticated server route.
+[generate-static-seo-and-search.mjs](../../../scripts/content/generate-static-seo-and-search.mjs)
+builds `public/search-index.ko.json` and `public/search-index.en.json`;
+`src/lib/search.ts` consumes the active locale file. In production these are
+static public artifacts, not authenticated server routes.
 
-- Request: `GET /search-index.json`, no request body or authentication header.
-- Response shape: an array; each record includes `title`, `description`,
-  `content`, `url`, `urlPath`, `section`, `lang`, classification fields and tags.
-  Read the producer for optional fields; do not infer a schema from one item.
-- Example projection: `{ "title": "Example", "url": "/example/" }` illustrates
-  two fields only, not a complete observed record.
+- Request: `GET /search-index.ko.json` or `GET /search-index.en.json`, no request body or authentication header.
+- Response shape: JSON object with `locale`, `generatedAt`, and `documents` array (`id`, `slug`, `locale`, `title`, `summary`, `topic`, `tags`, `headings`, `url`).
+  Read the producer for exact fields; do not infer a schema from one item.
 - Missing artifact, non-success HTTP response or malformed JSON is a delivery
   failure. Do not promise a JSON error envelope or status code that the static
-  host has not been observed to return. A missing route map blocks generation.
-- Production selection must exclude any post marked `draft` before
-  serialization. Public artifact access cannot provide per-user authorization.
-
-Second contract: the `blog-api` Worker. `api/src/index.ts` serves
-`GET`/`POST /api/views`, `GET`/`POST /api/likes` and `POST /api/contact`;
-`api/README.md` lists the interfaces and `api/test/index.test.ts` holds the
-regressions. Document each route's query or JSON body fields, the Turnstile
-token requirement on `/api/contact`, rate limiting, and the error statuses the
-Worker returns, and state that the site keeps working when the API is absent.
+  host has not been observed to return.
+- Production selection must exclude any post marked `draft: true` before
+  serialization and guarantee zero cross-locale document leakage. Public artifact
+  access cannot provide per-user authorization.
 
 ### Failure Handling
 

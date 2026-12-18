@@ -1,10 +1,10 @@
 ---
 title: "아키텍처 결정 색인"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-16"
+updated: "2026-12-18"
 layer: "architecture"
 ---
 
@@ -26,17 +26,15 @@ layer: "architecture"
 
 ### Paths
 
-현재 이 폴더에는 결정 문서가 다섯 개 있습니다. 번호는 원본 저장소에서 옮겨 올 때의 것을 그대로 씁니다.
+현재 이 폴더에는 활성 결정 문서가 세 개 있습니다. 사업 사이트·API 분리로 종료된 결정은 아래 `Retired Documents`에 기록합니다.
 
 Active Documents:
 
-| Path                                                                                               | Purpose                                                                      |
-| :------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
-| [0006-coding-test-surface-retirement.md](0006-coding-test-surface-retirement.md)                   | PROD-ADR-0006 — 코딩 테스트 영역 종료 — accepted                             |
-| [0067-rebuild-release-provenance-verification.md](0067-rebuild-release-provenance-verification.md) | PROD-ADR-0067 — 재빌드 릴리스 출처 검증 — accepted                           |
-| [0081-current-site-identity-and-rendering.md](0081-current-site-identity-and-rendering.md)         | PROD-ADR-0081 — 현재 SITE 식별자와 렌더링 — accepted                         |
-| [0102-optional-engagement-api-on-cloudflare.md](0102-optional-engagement-api-on-cloudflare.md)     | PROD-ADR-0102 — Cloudflare Workers·D1 기반 선택형 반응 API — accepted        |
-| [0103-business-site-on-cloudflare-pages.md](0103-business-site-on-cloudflare-pages.md)             | PROD-ADR-0103 — 사업 사이트를 Cloudflare Pages에 별도 사이트로 둠 — accepted |
+| Path                                                                                               | Purpose                                              |
+| :------------------------------------------------------------------------------------------------- | :--------------------------------------------------- |
+| [0006-coding-test-surface-retirement.md](0006-coding-test-surface-retirement.md)                   | PROD-ADR-0006 — 코딩 테스트 영역 종료 — accepted     |
+| [0067-rebuild-release-provenance-verification.md](0067-rebuild-release-provenance-verification.md) | PROD-ADR-0067 — 재빌드 릴리스 출처 검증 — accepted   |
+| [0081-current-site-identity-and-rendering.md](0081-current-site-identity-and-rendering.md)         | PROD-ADR-0081 — 현재 SITE 식별자와 렌더링 — accepted |
 
 Review Documents:
 
@@ -48,7 +46,10 @@ Completed Documents:
 
 Retired Documents:
 
-종료된 결정은 없습니다.
+| Artifact ID   | Disposition          | Current Owner                          | Notes                                                                                                                                     |
+| :------------ | :------------------- | :------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| PROD-ADR-0102 | retired (2026-12-18) | `hy-business.web` (별도 비공개 저장소) | 선택형 반응 API(`api/`)를 `hy-business.web`으로 분리 이관함에 따라 이 저장소에서 종료됨 (`git-history-only`)                              |
+| PROD-ADR-0103 | retired (2026-12-18) | `hy-business.web` (별도 비공개 저장소) | 사업 사이트(`business-content/`, `config/business/`)를 `hy-business.web`으로 분리 이관함에 따라 이 저장소에서 종료됨 (`git-history-only`) |
 
 ### Owners
 

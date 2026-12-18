@@ -1,10 +1,10 @@
 ---
 title: "doc-governor — Document Governor (Metadata Steward)"
-version: "1.3.7"
+version: "1.3.8"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-DOC-GOVERNOR"
 ---
 
@@ -118,7 +118,7 @@ Two outputs, each with its own destination.
 node scripts/validation/validate-agent-imports.mjs
 node scripts/validation/audit-doc-template-consumers.mjs --check
 node scripts/validation/validate-document-profiles.mjs --check
-bash scripts/validation/validate-cross-links.sh
+node scripts/validation/validate-cross-links.mjs
 ```
 
 These four are this Role's own output: they are the checks the audit report

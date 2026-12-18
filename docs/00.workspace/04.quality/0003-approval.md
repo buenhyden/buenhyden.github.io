@@ -1,10 +1,10 @@
 ---
 title: "Approval and Protected Action Policy"
-version: "2.1.0"
+version: "2.2.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "WS-QUA-0003"
 scope:
   subject: "workspace"
@@ -41,15 +41,15 @@ state and any recorded operator decision.
 
 ##### Approval Classes
 
-| Class                  | Examples                                                                                       | Requirement                                                          |
-| :--------------------- | :--------------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
-| Read-only              | Search, inspect, diff, local diagnostics                                                       | Allowed within task scope                                            |
-| Reversible local write | Approved edits to source, configuration or documents in owned paths                            | Allowed by an implementation request or an approved Plan             |
-| Local Git              | Commit, branch or worktree creation and deletion                                               | Task authorization and passing evidence                              |
-| Pull request           | Push a feature branch, open, update or review a pull request                                   | Allowed within task scope; no merge                                  |
-| Merge                  | Merging a site change or a publication pull request into `main`                                | The operator's approval after the required checks pass               |
-| Release and deployment | Merging the Release Please pull request, a manual Pages deployment, a business site deployment | The operator's explicit approval for that release or deployment      |
-| Protected state        | Tokens and secrets, branch protection, repository settings, deletion                           | Exact scoped approval from the operator and least-privilege handling |
+| Class                  | Examples                                                                        | Requirement                                                          |
+| :--------------------- | :------------------------------------------------------------------------------ | :------------------------------------------------------------------- |
+| Read-only              | Search, inspect, diff, local diagnostics                                        | Allowed within task scope                                            |
+| Reversible local write | Approved edits to source, configuration or documents in owned paths             | Allowed by an implementation request or an approved Plan             |
+| Local Git              | Commit, branch or worktree creation and deletion                                | Task authorization and passing evidence                              |
+| Pull request           | Push a feature branch, open, update or review a pull request                    | Allowed within task scope; no merge                                  |
+| Merge                  | Merging a site change or a publication pull request into `main`                 | The operator's approval after the required checks pass               |
+| Release and deployment | Merging the Release Please pull request or triggering a manual Pages deployment | The operator's explicit approval for that release or deployment      |
+| Protected state        | Tokens and secrets, branch protection, repository settings, deletion            | Exact scoped approval from the operator and least-privilege handling |
 
 Approval to investigate is not approval to implement; approval to implement is
 not approval to merge, release or deploy. A broad plan does not authorize a
@@ -65,8 +65,8 @@ checks pass and the review its risk grade needs is recorded.
 ###### Publication pull requests
 
 A publication pull request comes from `blog-data`, the private writing
-repository, and changes only `content/**` with the post assets it names, and the content package that comes with the posts: `config/content/**` and `src/generated/knowledge-disclosure.json`. Before
-merge:
+repository, and changes only `content/**` with the post assets it names under
+`public/images/content/` and `config/taxonomy/**`. Before merge:
 
 - the `publication-reviewer` Role reviews the posts for public readiness;
 - the `content-package-auditor` Role checks them against the content package;
@@ -77,14 +77,6 @@ merge:
 The Roles report findings; they do not approve. The operator merges the pull
 request, and that merge is the publication approval. A publication pull request
 is high risk under the [review grades](0002-quality.md#review-evidence-grades).
-
-###### Business site deployment
-
-While the business site lives in this repository, only the operator starts its
-deployment (`business-site-deploy.yml`), and only from `main`; the workflow
-refuses any other ref. Its token and account ID live in the protected
-`business-site` Environment, which the operator creates and maintains under the
-rules for tokens below.
 
 ###### Releases and tokens
 

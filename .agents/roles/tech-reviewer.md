@@ -1,10 +1,10 @@
 ---
 title: "tech-reviewer — Technical Reviewer"
-version: "1.6.4"
+version: "1.6.5"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-18"
 artifact_id: "GOV-ROLE-TECH-REVIEWER"
 ---
 
@@ -110,7 +110,7 @@ Documentation-lane routing:
 ## Verification
 
 ```bash
-bash scripts/validation/validate-cross-links.sh
+node scripts/validation/validate-cross-links.mjs
 ```
 
 This resolves every link the reviewed document asserts, which is the one class of

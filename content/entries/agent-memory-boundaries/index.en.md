@@ -1,12 +1,21 @@
 ---
-type: content/blog
+type: content/entry
 status: active
-title: Distinguishing Past Records from Current Facts in AI Agent Memory
-description: Design criteria for distinguishing an agent's summaries and records from current evidence and authority when resuming a long task.
+locale: en
+slug: agent-memory-boundaries
+title: "Distinguishing Past Records from Current Facts in AI Agent Memory"
+description: "Design criteria for distinguishing an agent's summaries and records from current evidence and authority when resuming a long task."
 date: "2026-10-13 00:00:00"
 draft: false
+topic: tech
+profile: tech-spec
+numberCode: "TECH-01"
+featuredOnHome: true
 content_kind: report
 content_subkind: design-analysis
+techDomain: ai-agent
+series: ai-agent-engineering
+seriesPart: 1
 categories:
   - ai-ml
 tags:
@@ -14,15 +23,16 @@ tags:
   - memory
   - context-window
   - verification
-locale: en
+relatedSkills:
+  - ai
+  - backend-and-database
+relatedProjects:
+  - hy-home-learned
+relatedExperiences:
+  - continuous-learning-and-writing
 toc: true
 comments: true
-url: /blog/agent-memory-boundaries/
-translation_review:
-  reviewer: claude/pre-publish-review
-  date: "2026-11-26"
-  source: sha256:c7cc0c5088b3139ab915d78ef497daf75737f0b6cca0db4a459da2b6f1485776
-  result: approved
+url: /en/entries/agent-memory-boundaries/
 ---
 # Distinguishing Past Records from Current Facts in AI Agent Memory
 

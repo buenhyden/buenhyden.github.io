@@ -3,11 +3,11 @@ name: "static-export-verification"
 description: "Verify the static export of the site before a release: build it, then check routes, internal links, both languages, the build identity and, when two builds are compared, that the exports are equal. Uses the repository's own build and verify commands and reports their exits. Does not deploy, change content or run the full quality gate."
 metadata:
   title: "Static Export Verification"
-  version: "0.1.0"
+  version: "0.1.1"
   type: "governance/skill"
   status: "draft"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  updated: "2026-12-18"
   artifact_id: "GOV-SKILL-STATIC-EXPORT-VERIFICATION"
 ---
 
@@ -36,7 +36,7 @@ changing selection or the description.
   `publication-pull-request-review`.
 - Deploying: this procedure produces evidence, not a deployment. A local pass is not proof of the
   deployed site.
-- The full quality gate (`npm run quality:gate`) or `npm run test:smoke`: these are cost-guarded
+- The full quality gate (`npm run quality:gate`) or `npm run test:e2e`: these are cost-guarded
   and need the operator's approval; this procedure selects the export checks one at a time.
 
 ## Procedure
@@ -45,7 +45,7 @@ changing selection or the description.
 
 Inputs: the revision to release and a clean checkout with `npm ci` done. Node.js 26 or later.
 The commands and the validators behind them are described in [scripts/README.md](../../../scripts/README.md)
-and [scripts/validate/export/README.md](../../../scripts/validate/export/README.md).
+and [verify-static-export.mjs](../../../scripts/audit/verify-static-export.mjs).
 
 1\. Build the export:
 
@@ -125,7 +125,7 @@ route or file they concern.
 The release owner decides the release from this evidence.
 
 - [scripts/README.md](../../../scripts/README.md)
-- [scripts/validate/export/README.md](../../../scripts/validate/export/README.md)
+- [verify-static-export.mjs](../../../scripts/audit/verify-static-export.mjs)
 - [Quality policy](../../../docs/00.workspace/04.quality/0002-quality.md)
 
 ## Verification
@@ -133,11 +133,12 @@ The release owner decides the release from this evidence.
 ### Checks
 
 ```bash
-npm run test:build-check
+npm run prebuild
+npm run build
+npm run verify:export
 ```
 
-This composes steps 1, 2 and 5 and must agree with their separate results. The equality check is
-covered by its unit test in `tests/unit/scripts/compare-export-trees.unit.test.ts`.
+The export tree equality check is covered by its unit test in `tests/unit/scripts-audit.unit.test.ts`.
 
 Only when this Skill's own definition or resources change:
 
@@ -150,4 +151,4 @@ node scripts/validation/validate-document-profiles.mjs --check
 
 A pass covers the local export of the checked revision. It does not prove the deployed site,
 external link availability or browser behaviour beyond the request smoke test; the release browser
-suite (`npm run test:browser:release`) and checks on the deployed address are separate evidence.
+suite (`npm run test:e2e`) and checks on the deployed address are separate evidence.
