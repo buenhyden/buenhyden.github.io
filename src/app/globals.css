@@ -3,6 +3,7 @@
 @plugin "@tailwindcss/typography";
 @import "katex/dist/katex.min.css";
 @import "@buenhyden/design-system/styles/themes/blog.css";
+@import "@buenhyden/design-system/styles/parallax-motion.css";
 @import "@buenhyden/design-system/styles/print-reader.css";
 
 @source "../../vendor/design-system/dist";
@@ -24,23 +25,32 @@
   --color-rim: var(--nb-rim);
   --shadow-elevation: var(--nb-elevation);
 
-  --font-serif: "DS-Latin-Serif", "Newsreader", "MaruBuri", "MaruBuriOTF",
-    "AppleMyungjo", Georgia, serif;
-  --font-sans: "Pretendard Variable", "Pretendard", -apple-system,
-    BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", "Pretendard Variable",
-    ui-monospace, SFMono-Regular, monospace;
+  --font-serif:
+    "DS-Latin-Serif", "Newsreader", "MaruBuri", "MaruBuriOTF", "AppleMyungjo",
+    Georgia, serif;
+  --font-sans:
+    "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Noto Sans JP", sans-serif;
+  --font-mono:
+    "JetBrains Mono", "Fira Code", "Pretendard Variable", ui-monospace,
+    SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
-    color-scheme: light;
+    color-scheme: light dark;
     background-color: var(--nb-canvas);
     color: var(--nb-ink);
   }
 
+  html:has(> head > meta[name="color-scheme"][content="light"]),
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html:has(> head > meta[name="color-scheme"][content="dark"]),
   html[data-theme="dark"] {
     color-scheme: dark;
   }
@@ -213,115 +223,40 @@ html[data-theme="dark"] .reader-article-prose pre.shiki span {
 }
 
 /* ============================================================================
- * 3-Plane 2.5D Spatial Parallax & Utility Classes (Nano Banana Parallax)
- * Consumes --p (0..1 scroll progress), --mx / --my (-1..1 fine pointer).
+ * Site-Specific Parallax Framing & Responsive Carousel Refinements
+ * (Base 3-plane opposing parallax, reading hairline, scroll shadows, and
+ * reduced-motion guards come from @buenhyden/design-system/styles/parallax-motion.css)
  * ============================================================================ */
 
 .nb-parallax-layer {
   transform-origin: center center;
 }
 
-.nb-hero-plane-0 {
-  transform: scale(calc(1.06 + var(--p, 0) * 0.05))
-    translate3d(
-      calc(var(--mx, 0) * -8px),
-      calc(var(--p, 0) * -22px + var(--my, 0) * -5px),
-      0
-    );
-}
-
-.nb-hero-plane-1 {
-  transform: scale(calc(1.04 + var(--p, 0) * 0.09))
-    translate3d(
-      calc(var(--mx, 0) * -15px),
-      calc(var(--p, 0) * -48px + var(--my, 0) * -8px),
-      0
-    );
-}
-
 .nb-hero-plane-2 {
   transform-origin: 92% 92%;
-  transform: scale(calc(1.04 + var(--p, 0) * 0.14))
-    translate3d(
-      calc(var(--p, 0) * 28px + var(--mx, 0) * -24px),
-      calc(var(--p, 0) * -92px + var(--my, 0) * -12px),
-      0
-    );
 }
 
-.nb-hero-editorial-panel {
-  transform: translate3d(0, calc(var(--p, 0) * -44px), 0);
-  opacity: clamp(0.25, calc(1 - var(--p, 0) * 0.65), 1);
+/* Desktop & tablet focal crop for Daily topic card so the mug stays comfortably inside frame */
+[aria-roledescription="carousel"] a[data-category="daily"] img {
+  object-position: 78% 55% !important;
 }
 
-.nb-hero-editorial-panel > p:first-child {
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
-
-.nb-hero-scroll-cue {
-  opacity: clamp(0, calc(1 - var(--p, 0) * 4), 1);
-  transform: translate3d(0, calc(var(--p, 0) * 14px), 0);
-}
-
-.nb-substage-plane-0 {
-  transform: scale(1.08)
-    translate3d(
-      calc(var(--mx, 0) * -8px),
-      calc(var(--p, 0) * -28px + var(--my, 0) * -5px),
-      0
-    );
-}
-
-.nb-portal-parallax {
-  transform: scale(1.08)
-    translate3d(
-      calc(var(--card-mx, 0) * -10px),
-      calc(var(--card-my, 0) * -7px),
-      0
-    );
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Mobile portrait sightline framing: center on right window mountain peaks */
+/* Mobile portrait sightline framing: center on window mountain ridges & olive foliage */
 @media (max-width: 767px) {
   [data-ds-hero-track] .nb-hero-plane-0 img,
   [data-ds-hero-track] .nb-hero-plane-1 img,
   [data-ds-hero-track] .nb-hero-plane-2 img {
-    object-position: 80% 50% !important;
+    object-position: 78% 72% !important;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nb-hero-plane-0,
-  .nb-hero-plane-1,
-  .nb-hero-plane-2,
-  .nb-hero-editorial-panel,
-  .nb-hero-scroll-cue,
-  .nb-substage-plane-0,
-  .nb-portal-parallax {
-    transform: none !important;
-    opacity: 1 !important;
-    transition: none !important;
+/* Mobile touch carousel: drop side arrow squeeze so full card copy never clips on 375-390px screens */
+@media (max-width: 639px) {
+  [aria-roledescription="carousel"] > div > button {
+    display: none;
   }
-}
 
-/* Below-the-fold rendering containment & scrollbar helpers */
-.nb-cv-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 340px;
-}
-
-.nb-no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.nb-no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.nb-film-grain {
-  background-image: radial-gradient(rgba(28, 25, 23, 0.18) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
+  [aria-roledescription="carousel"] a[data-category] {
+    width: min(17.5rem, 86%);
+  }
 }

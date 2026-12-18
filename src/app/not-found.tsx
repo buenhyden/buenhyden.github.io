@@ -10,7 +10,7 @@ import {
 } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "404 — 페이지를 찾을 수 없습니다",
+  title: "404 · 페이지를 찾을 수 없습니다",
   description: "요청하신 주소가 이동되었거나 존재하지 않습니다.",
   robots: { index: false, follow: true },
 };
