@@ -1,0 +1,160 @@
+---
+title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
+version: "0.1.0"
+type: "operation/guide"
+status: "draft"
+owner: "doc-writer"
+updated: "2026-12-19"
+artifact_id: "GDE-0002"
+layer: "operations"
+---
+
+# 웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드
+
+## Purpose
+
+### Audience
+
+독자 목적: how-to
+
+공개 블로그(`https://buenhyden.github.io/`)의 Next.js App Router 정적 내보내기 애플리케이션(`src/`), 빌드 전 생성 파이프라인(`scripts/`), 타입화된 설정·분류 계약(`config/`), 게시 콘텐츠(`content/`)를 구현하거나 유지보수하는 `frontend-implementer`, `backend-implementer`, `qa-engineer`, `doc-writer` 및 저장소 운영자가 사용합니다.
+
+### Outcome
+
+이 가이드를 따르면 새 라우트, 컴포넌트, 콘텐츠 로더 규칙, 검색·피드·SEO 메타데이터 또는 프로필 화면을 추가·수정할 때 저장소의 정적 내보내기(`output: "export"`, `trailingSlash: true`) 계약과 엄격한 `ko` / `en` 로케일 격리를 깨지 않고 일관되게 구현·검증할 수 있습니다.
+
+- **제품 라우트·SEO/AEO·광고 정책 원본**: [PRODUCT.md](../../../PRODUCT.md)
+- **디자인 토큰·타이포그래피·패럴랙스·CLS 계약 원본**: [DESIGN.md](../../../DESIGN.md)
+- **디자인 시스템 소비·갱신 절차**: [GDE-0001](./0001-design-system-usage.md)
+- **공개 경계·보안·개인정보 규칙**: [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md)
+- **정적 빌드·GitHub Pages 배포·라이브 스모크 절차**: [RUN-0003](../03.runbooks/0003-deploy.md)
+
+## Prerequisites
+
+### Environment
+
+- 저장소 루트에서 Node.js 26(`.nvmrc`, `package.json` `engines.node >=26`)과 `npm ci`로 설치된 의존성이 준비되어 있어야 합니다.
+- `next.config.ts`는 `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }`로 고정되어 있으므로 런타임 서버 기능(동적 API 라우트, 서버 세션, 요청 시 SSR)을 전제로 구현하지 않습니다.
+- 로컬 개발 서버는 `npm run dev`(`next dev --turbopack --hostname 127.0.0.1`)로 실행하고, 프로덕션 정적 내보내기는 `npm run prebuild` → `npm run build`(`next build --webpack`) → `./out` 순서로 생성합니다.
+- 정적 내보내기 브라우저 회귀 검증(`npm run test:e2e`)을 실행하려면 Playwright Chromium이 설치되어 있어야 합니다.
+
+### Authority
+
+- `src/`, `config/`, `scripts/`, `tests/` 변경은 실무 축약형 브랜치 전략(`WS-PRC-0004`)에 따라 `feature/*` 브랜치에서 작성해 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다.
+- `content/` 게시본 추가·수정과 `draft: false` 발행 전환, `main` 병합 및 공개 배포는 [승인 정책](../../00.workspace/04.quality/0003-approval.md)의 운영자 명시적 승인이 필요합니다.
+- 이 가이드의 명령 목록은 실행 권한이나 배포 승인을 부여하지 않습니다.
+
+## Procedure
+
+### Steps
+
+| Step | Action                                                                                                          | Expected Result                                                                                                                                    | On Failure                                                                                                    |
+| ---- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| 1    | 변경 대상이 속한 라우트·모듈·설정 경계(`src/app/`, `src/components/`, `src/lib/`, `config/`)를 확인한다.        | 단일 소유 경계 안에서만 수정되며, 클라이언트 컴포넌트(`'use client'`)가 `config/taxonomy/`나 Node.js `fs` 모듈을 직접 import하지 않는다.           | 서버/빌드 전용 로직을 `src/lib/content-loader.ts`·`site-data.ts`로 분리하고 직렬화된 props만 넘긴다.          |
+| 2    | `npm run prebuild`를 실행해 미디어 매니페스트, 설정 스키마 검증, 정적 SEO·검색 산출물을 최신화한다.             | `src/generated/image-manifest.json`과 `public/{search-index.{ko,en}.json,rss.{ko,en}.xml,feed.xml,sitemap.xml,robots.txt,.nojekyll}`가 재생성된다. | 실패한 스키마 항목(`config/schemas/*.schema.json`)이나 깨진 이미지 경로·초안 플래그를 수정한다.               |
+| 3    | 콘텐츠 로더(`content-loader.ts`)·로케일 사전(`src/i18n/`)·SEO(`seo.ts`, `safe-json-ld.ts`) 계약을 반영한다.     | `ko`/`en` 번들, DRP 프로필 폴백, `rehype-sanitize` 정제, 양방향 백링크, 대응 번역 존재 시에만 `hreflang` 출력이 일관되게 유지된다.                 | 로케일 혼입·안전하지 않은 URL 스킴·누락된 `generateStaticParams` 경로를 교정한다.                             |
+| 4    | UI 뷰(`src/components/*.tsx`)를 디자인 시스템 프리미티브([GDE-0001](./0001-design-system-usage.md))와 연결한다. | 단일 `<main>`, URL 동기화 아카이브, `?from=` 문맥형 이전/다음 글, 지연 로드 `TravelMaps`·`BlogEditorialAdSlot`, 비수확 연락 채널이 유지된다.       | 뷰포트별 레이아웃·CLS 가드·접근성 이름(`aria-label`)을 점검하고 중복 `<main>`이나 인라인 스크립트를 제거한다. |
+| 5    | 변경 범위에 맞는 정적 검사·테스트·정적 내보내기 감사(`verify:export`, `test:e2e`)를 실행해 증적을 확인한다.     | `lint`, `typecheck`, `test:contracts`, `test:unit`, `verify:export`, `test:e2e`가 종료 코드 `0`을 반환한다.                                        | 실패한 테스트 케이스와 `verify:export` 보고 항목을 수정한 뒤 `prebuild`부터 다시 검증한다.                    |
+
+#### 1. Next.js App Router 정적 라우트 맵 (`src/app/`)
+
+모든 공개 라우트는 빌드 시 `generateStaticParams`로 사전 생성되어 `./out/<route>/index.html` 형태로 내보내집니다.
+
+| 파일 경로                                                     | 출력 URL 패턴                                  | 역할 및 주요 연결 뷰                                                                                                                                   |
+| :------------------------------------------------------------ | :--------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/layout.tsx`                                          | 루트 HTML 쉘                                   | `<head>` 웹폰트 `<link>`, `viewport.colorScheme="light dark"`, FOUC 방지 인라인 테마 스크립트                                                          |
+| `src/app/page.tsx`                                            | `/`                                            | 기본 한국어(`ko`) Active-Theme LCP 랜딩 (`HomeLandingView`)                                                                                            |
+| `src/app/[locale]/layout.tsx`                                 | `/{ko,en}/*` 공통 레이아웃                     | 활성 로케일 사전만 로드(`getDictionary(locale)`), `BlogShell` 마운트                                                                                   |
+| `src/app/[locale]/page.tsx`                                   | `/{ko,en}/`                                    | 3-평면 패럴랙스 히어로, 6개 주제 포털, 최신 글, 시리즈, 4개 대표 프로젝트 (`HomeLandingView`)                                                          |
+| `src/app/[locale]/archive/page.tsx`                           | `/{ko,en}/archive/`                            | URL 동기화 패싯 필터(`topic`, `series`, `tag`, `format`, `q` via `history.replaceState`, `ArchiveHubView`)                                             |
+| `src/app/[locale]/entries/[slug]/page.tsx`                    | `/{ko,en}/entries/[slug]/`                     | DRP 독서 뷰, 폰트 크기 전환, 목차, `?from=` 이전/다음 스트림, 조건부 `TravelMaps`, 백링크, `BlogEditorialAdSlot`, `GiscusComments` (`EntryReaderView`) |
+| `src/app/[locale]/pages/about/page.tsx`                       | `/{ko,en}/pages/about/`                        | 저자 소개 및 비수확 연락 채널 카드(`ProfileViews`, `config/site/author.config.json`)                                                                   |
+| `src/app/[locale]/pages/about/experiences/page.tsx`           | `/{ko,en}/pages/about/experiences/`            | `career \| personal \| study` 트랙 필터 타임라인 (`ProfileViews`)                                                                                      |
+| `src/app/[locale]/pages/projects/page.tsx`                    | `/{ko,en}/pages/projects/`                     | 14개 의미 기반 프로젝트 목록 및 대표 순위(`featuredRank: 1..4`)                                                                                        |
+| `src/app/[locale]/pages/projects/[slug]/page.tsx`             | `/{ko,en}/pages/projects/[slug]/`              | 프로젝트 상세, 외부 링크 바, 양방향 백링크, `SoftwareSourceCode`/`CreativeWork` JSON-LD                                                                |
+| `src/app/[locale]/pages/about-projects/[legacySlug]/page.tsx` | `/{ko,en}/pages/about-projects/project-1..14/` | 구 `project-1..14` 슬러그에서 의미 슬러그로의 정적 리다이렉트(`noindex, follow`)                                                                       |
+| `src/app/[locale]/pages/skills/page.tsx`                      | `/{ko,en}/pages/skills/`                       | 6개 기술 도메인 및 3단계 스택(`production`, `personal`, `learning`)                                                                                    |
+| `src/app/[locale]/pages/skills/[slug]/page.tsx`               | `/{ko,en}/pages/skills/[slug]/`                | 도메인 상세 및 연관 프로젝트·게시글 백링크                                                                                                             |
+| `src/app/[locale]/privacy/page.tsx`                           | `/{ko,en}/privacy/`                            | 정적 블로그 `localStorage`·동의 기반 GA4/AdSense 쿠키 고지                                                                                             |
+| `src/app/not-found.tsx`                                       | `/404.html`                                    | 존재하지 않거나 은퇴한 구 경로 복구 화면 (`NotFoundView`)                                                                                              |
+
+#### 2. `prebuild` 3단계 빌드 전 파이프라인 (`scripts/`)
+
+`npm run prebuild`는 다음 3개 스크립트를 순서대로 실행하며, 생성 산출물은 수동 편집하지 않습니다.
+
+1. **미디어 매니페스트 생성 (`npm run build:media` -> `scripts/media/build-content-media.mjs`)**:
+   - `public/images/{parallax,thumbnails,content,external,og}/`의 경량 `.avif`/`.webp` 자산을 스캔해 `src/generated/image-manifest.json`을 생성합니다.
+   - `aspect`, `src`, `fallbackSrc`, `webpSrcSet`, `avifSrcSet`, `blurDataURL`, `hasAlpha`를 계산해 컴포넌트가 일관된 반응형 미디어 속성을 전달하도록 합니다.
+2. **설정·분류·콘텐츠 계약 검증 (`npm run validate:config-contracts` -> `scripts/validate/validate-config-contracts.mjs`)**:
+   - `config/site/{site,navigation,author}.config.json`, `config/taxonomy/{topics-and-facets,rendering-profiles,tag-registry}.json` 및 `content/` 프런트매터를 `config/schemas/*.schema.json`(AJV)으로 검증합니다.
+   - 스키마 불일치, 미등록 태그, `draft: true` 게시 시도 시 `next build` 전에 즉시 실패합니다.
+3. **정적 SEO·피드·검색 색인 생성 (`npm run generate:seo-search` -> `scripts/content/generate-static-seo-and-search.mjs`)**:
+   - `trailingSlash: true` 정적 내보내기와 충돌하는 동적 `route.ts` 대신 순수 정적 파일을 `public/`에 생성합니다.
+   - 출력 목록: `public/search-index.ko.json`, `public/search-index.en.json`, `public/rss.ko.xml`, `public/rss.en.xml`, `public/feed.xml`, `public/sitemap.xml`, `public/robots.txt`, `public/.nojekyll`.
+
+#### 3. 핵심 라이브러리 책임 분리 (`src/lib/`, `src/i18n/`)
+
+| 모듈                                       | 실행 계층     | 책임 및 불변식                                                                                                                                                                                                                                                                                                            |
+| :----------------------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/lib/content-loader.ts`                | 서버·빌드만   | `*.md`(`ko`) / `*.en.md`(`en`) 분리 파싱, `TOPIC_PROFILE_POLICY`(DRP) 폴백, `remark-parse`+`gfm`+`math` -> `rehype-slug` -> 듀얼 테마 `shiki` -> `rehype-katex` -> `rehype-sanitize`(`https:/http:/mailto:` 허용), 양방향 백링크(`entries <-> projects <-> skills <-> experiences`) 계산. `'use client'`에서 import 금지. |
+| `src/lib/site-data.ts`                     | 서버·빌드만   | React `cache()` 기반 로케일 번들·`image-manifest.json`·`config/site/author.config.json` 접근자. 원시 `config/taxonomy/`·`config/schemas/` JSON을 클라이언트 번들에 포함시키지 않음.                                                                                                                                       |
+| `src/lib/client-search.ts`                 | 클라이언트    | Node.js 내장 모듈이 없는 순수 브라우저 검색기. 한국어 조사 제거(`stripKoreanParticlesClient`)와 다중 토큰 AND 가중치 순위(`Title×5 > Tags×4 > Headings×2.5 > Summary×1.5 > Body×1`)를 활성 로케일 색인에서만 수행.                                                                                                        |
+| `src/lib/seo.ts`                           | 서버·빌드만   | `metadataBase: https://buenhyden.github.io`, 정규 URL(`canonical`), OG 이미지 폴백(`entry.cover` -> 주제 라이트 카드), 대응 번역 파일 존재 시에만 `alternates.languages`(`ko` <-> `en`) 생성.                                                                                                                             |
+| `src/lib/safe-json-ld.ts`                  | 서버·빌드만   | `BlogPosting`(AEO `abstract`/`keywords` 포함), `CreativeWork`/`SoftwareSourceCode`, `Person`, `BreadcrumbList` 생성 및 `<`, `>`, `&`, U+2028/2029 유니코드 이스케이프.                                                                                                                                                    |
+| `src/lib/streams.ts`                       | 공용 순수함수 | `?from=all` 또는 `?from=<topic>` 쿼리를 해석해 독자 하단의 문맥형 이전/다음 글 스트림을 계산.                                                                                                                                                                                                                             |
+| `src/i18n/{ko,en,get-dictionary,types}.ts` | 공용          | 라우트당 활성 로케일 사전 1개만 로드해 반대 언어 문자열 번들 혼입을 차단.                                                                                                                                                                                                                                                 |
+
+#### 4. 컴포넌트 경계 및 지연 로드 규칙 (`src/components/`)
+
+- `BlogShell.tsx`: `<CanonicalShell>` + `<UmbrellaFloatingNav>` + `<CommandPaletteModal>` + `<SiteFooter businessInfo={undefined} />`를 조합하며 `localStorage` 테마·로케일·최근 검색어 동기화를 소유합니다.
+- `EntryReaderView.tsx`: `TravelMaps.tsx`(Leaflet)는 `next/dynamic(..., { ssr: false })`로 `waypoints`가 존재하는 글에서만 지연 로드합니다.
+- `EditorialAdSlot.tsx`(`BlogEditorialAdSlot`): 고정 `min-height` 컨테이너 안에서 `IntersectionObserver`(`rootMargin: '250px'`)로 `NEXT_PUBLIC_ADSENSE_CLIENT_ID` 설정 시에만 광고를 지연 로드하며, 미설정·차단 시 시리즈 추천 폴백을 렌더링합니다.
+- `JsonLdScript.tsx`: 반드시 `serializeSafeJsonLd()` 출력만 `<script type="application/ld+json">`에 삽입합니다.
+
+#### 5. 로컬 개발 및 검증 실행 순서
+
+```bash
+npm run prebuild
+npm run lint
+npm run typecheck
+npm run test:contracts
+npm run test:unit
+npm run test:workflows
+npm run build
+npm run verify:export
+npm run test:e2e
+```
+
+### Expected Results
+
+- `npm run prebuild`가 설정 스키마·태그·초안 검증을 통과하고 `src/generated/image-manifest.json` 및 `public/` 정적 SEO·검색 산출물을 오류 없이 갱신합니다.
+- `npm run lint`, `npm run typecheck`, `npm run test:contracts`, `npm run test:unit`, `npm run test:workflows`가 종료 코드 `0`으로 통과합니다.
+- `npm run build` 후 `npm run verify:export`가 `./out/`의 `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크 무결성, `ko`/`en` 검색 색인 격리, 안전한 JSON-LD, About 페이지 원시 `mailto:` 부재, 사업·개발 아티팩트 부재를 모두 통과합니다.
+- `npm run test:e2e`가 `375px`, `768px`, `1440px` 뷰포트에서 모든 핵심 라우트와 회귀 불변식을 통과합니다.
+
+## Troubleshooting
+
+### Symptoms
+
+- **클라이언트 빌드에서 `Module not found: Can't resolve 'fs'` 오류가 발생함**: `'use client'` 컴포넌트가 `src/lib/content-loader.ts` 또는 `src/lib/site-data.ts`의 런타임 값을 import한 경우입니다.
+- **정적 내보내기(`next build`) 중 `Page is missing "generateStaticParams()"` 오류가 발생함**: 동적 세그먼트(`[locale]`, `[slug]`, `[legacySlug]`) 라우트에서 모든 정적 파라미터 조합을 반환하지 못했거나 `output: "export"`와 호환되지 않는 동적 기능을 사용한 경우입니다.
+- **`npm run validate:config-contracts`가 프런트매터 또는 태그 오류로 중단됨**: `content/` 문서에 `config/taxonomy/tag-registry.json` 미등록 태그가 포함되었거나 필수 필드가 `config/schemas/*.schema.json`과 어긋난 경우입니다.
+- **`npm run verify:export`가 `hreflang` 불일치, 깨진 내부 링크, 또는 로케일 검색 누출을 보고함**: 대응 번역 파일이 없는 경로에 `alternates.languages`를 출력했거나 `public/search-index.{ko,en}.json`이 최신 `content/`와 동기화되지 않은 경우입니다.
+- **검색(`⌘K`)이 최신 수정 글을 찾지 못함**: `content/` 수정 후 `npm run prebuild`(`generate:seo-search`)를 재실행하지 않은 경우입니다.
+
+### Next Action
+
+1. `src/lib/content-loader.ts`에서 `'use client'`로 넘길 때는 `import type`만 사용하고, 런타임 데이터는 Server Component(`page.tsx`)에서 직렬화된 plain object props로 전달합니다.
+2. `content/` 또는 `config/`를 변경했다면 항상 `npm run prebuild`를 먼저 실행한 뒤 `npm run build`와 `npm run verify:export`로 `./out/` 산출물을 재검증합니다.
+3. 공개 경계 위반, 초안 혼입, 또는 보안 정제 실패가 확인되면 [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) 기준에 따라 원인을 제거하고, 배포 관련 실패는 [RUN-0003](../03.runbooks/0003-deploy.md)의 중단·복구 절차를 따릅니다.
+
+관련 문서:
+
+- `defines`: [PRODUCT.md](../../../PRODUCT.md) — 제품 목적, 공개 라우트, SEO/AEO, AdSense 계약 원본
+- `defines`: [DESIGN.md](../../../DESIGN.md) — 시각 토큰, 타이포그래피, 패럴랙스, CLS 계약 원본
+- `requires`: `PROD-AD-0006` ([Stage 02 아키텍처](../../02.architecture/README.md)) — 컴포넌트·데이터 흐름 및 배포 토폴로지
+- `requires`: `SPEC-0003` ([Stage 03 명세](../../03.specs/README.md)) — 리뉴얼 구현 범위 및 수용 기준
+- `requires`: [GDE-0001](./0001-design-system-usage.md) — 벤더링 디자인 시스템 스타일·프리미티브 소비 가이드
+- `requires`: [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) — 공개 경계·보안·개인정보 운영 정책
+- `operates`: [RUN-0003](../03.runbooks/0003-deploy.md) — 자급자족 정적 빌드·감사·배포 및 라이브 스모크 절차
+- `verifies`: [검증 Runbook](../../00.workspace/04.quality/0001-validation.md) — 변경 표면별 로컬 검증 명령

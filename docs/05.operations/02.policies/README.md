@@ -1,10 +1,10 @@
 ---
 title: "운영 정책 색인"
-version: "2.0.0"
+version: "2.0.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-19"
 layer: "operations"
 ---
 
@@ -26,11 +26,17 @@ layer: "operations"
 
 ### Paths
 
-이 폴더에는 이 README와 `####-<slug>.md` 형식의 Policy 문서만 둡니다. 현재 문서가 없으며 첫 문서는 `POL-0001`입니다.
+이 폴더에는 이 README와 `####-<slug>.md` 형식의 Policy 문서만 둡니다.
 
 Active Documents:
 
 해당 문서가 없습니다.
+
+Review Documents:
+
+| Path                                                                                       | Purpose                                                                                           |
+| :----------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
+| [0001-public-boundary-and-privacy-policy.md](./0001-public-boundary-and-privacy-policy.md) | `POL-0001` — 공개 경계·콘텐츠 정제·비수확 연락처·로케일 격리·개인정보·AdSense 운영 정책 (`draft`) |
 
 ### Owners
 
