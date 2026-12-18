@@ -42,9 +42,11 @@ for (const vp of VIEWPORTS) {
         const hasPretendard = Boolean(
           document.querySelector('link[href*="pretendard"]'),
         );
-        const colorScheme = document
-          .querySelector('meta[name="color-scheme"]')
-          ?.getAttribute("content");
+        const colorSchemeMetas = document.querySelectorAll(
+          'meta[name="color-scheme"]',
+        );
+        const colorSchemeMetaCount = colorSchemeMetas.length;
+        const colorScheme = colorSchemeMetas[0]?.getAttribute("content");
         const scrollCueCount = document.querySelectorAll(
           ".nb-hero-scroll-cue",
         ).length;
@@ -75,6 +77,7 @@ for (const vp of VIEWPORTS) {
           mainCount,
           hasMaruBuri,
           hasPretendard,
+          colorSchemeMetaCount,
           colorScheme,
           scrollCueCount,
           ctaHeight,
@@ -86,6 +89,7 @@ for (const vp of VIEWPORTS) {
       expect(landingChecks.mainCount).toBe(1);
       expect(landingChecks.hasMaruBuri).toBe(true);
       expect(landingChecks.hasPretendard).toBe(true);
+      expect(landingChecks.colorSchemeMetaCount).toBe(1);
       expect(landingChecks.colorScheme).toBe("light dark");
       expect(landingChecks.scrollCueCount).toBe(0);
       expect(landingChecks.ctaHeight).toBeGreaterThan(0);

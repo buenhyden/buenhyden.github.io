@@ -27,6 +27,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#faf7f2" },
     { media: "(prefers-color-scheme: dark)", color: "#0b0e14" },
@@ -37,7 +38,7 @@ export const viewport: Viewport = {
  * Tiny synchronous before-paint theme hydration script preventing FOUC
  * (reads `buenhyden-spatial-theme` or `prefers-color-scheme` before first paint).
  */
-const THEME_INIT_SCRIPT = `(function(){try{var k="buenhyden-spatial-theme";var saved=localStorage.getItem(k);var sys=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var m=document.querySelector('meta[name="color-scheme"]');if(saved==="light"||saved==="dark"){if(m){m.setAttribute("content",saved);}document.documentElement.setAttribute("data-theme",saved);document.documentElement.style.colorScheme=saved;}else{if(m){m.setAttribute("content","light dark");}document.documentElement.setAttribute("data-theme",sys);document.documentElement.style.colorScheme=sys;}document.documentElement.setAttribute("data-skin","blog");}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var k="buenhyden-spatial-theme";var saved=localStorage.getItem(k);var sys=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var metas=document.querySelectorAll('meta[name="color-scheme"]');if(saved==="light"||saved==="dark"){metas.forEach(function(m){m.setAttribute("content",saved);});document.documentElement.setAttribute("data-theme",saved);document.documentElement.style.colorScheme=saved;}else{metas.forEach(function(m){m.setAttribute("content","light dark");});document.documentElement.setAttribute("data-theme",sys);document.documentElement.style.colorScheme=sys;}document.documentElement.setAttribute("data-skin","blog");}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -57,7 +58,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <meta name="color-scheme" content="light dark" />
         <link
           rel="preconnect"
           href="https://hangeul.pstatic.net"
