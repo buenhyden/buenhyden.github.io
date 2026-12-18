@@ -1,10 +1,10 @@
 ---
 title: "운영 안내 색인"
-version: "2.0.0"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-19"
 layer: "operations"
 ---
 
@@ -26,11 +26,13 @@ layer: "operations"
 
 ### Paths
 
-이 폴더에는 이 README와 `####-<slug>.md` 형식의 Guide 문서만 둡니다. 현재 문서가 없으며 첫 문서는 `GDE-0001`입니다.
+이 폴더에는 이 README와 `####-<slug>.md` 형식의 Guide 문서만 둡니다.
 
 Active Documents:
 
-해당 문서가 없습니다.
+| Path                                                         | Purpose                                                                                               |
+| :----------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
+| [0001-design-system-usage.md](./0001-design-system-usage.md) | `GDE-0001` — 로컬 벤더링 `@buenhyden/design-system` 스타일·웹폰트·테마·프리미티브 활용 및 갱신 가이드 |
 
 ### Owners
 

@@ -1,10 +1,10 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.1.0"
+version: "2.2.0"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-18"
+updated: "2026-12-19"
 artifact_id: "PROD-AD-0006"
 adoption: "updated to reflect the renewed standalone bilingual blog (SPEC-0003) after business-site and API separation into hy-business.web"
 layer: "architecture"
@@ -69,9 +69,14 @@ identity is owned by [DESIGN.md](../../../DESIGN.md) and
 
 - The site is a pure static export with no runtime server: `output: "export"`
   and `trailingSlash: true` in `next.config.ts`.
-- Visual tokens, typography, and component primitives come from the vendored
-  `@buenhyden/design-system` (`vendor/design-system`, `styles/themes/blog.css`,
-  `styles/typography-maruburi.css`), eliminating external registry tokens in CI.
+- Visual tokens, typography, motion, and component primitives come from the
+  vendored `@buenhyden/design-system` (`vendor/design-system`,
+  `styles/themes/blog.css`, `styles/typography-maruburi.css`,
+  `styles/parallax-motion.css`, `styles/print-reader.css`) paired with `<head>`
+  web-font links (`MaruBuri`, `Pretendard Variable`, `Newsreader`,
+  `JetBrains Mono`) in `src/app/layout.tsx`, eliminating external registry
+  tokens in CI. Operational consumption rules live in
+  [GDE-0001](../../05.operations/01.guides/0001-design-system-usage.md).
 - Configuration is build-time JSON SSOT under `config/site/`,
   `config/taxonomy/`, and `config/schemas/` (validated by
   `scripts/validate/validate-config-contracts.mjs`).
@@ -191,7 +196,8 @@ Failure and recovery:
 #### 지속 운영 문서 승격 계획
 
 Durable product, design, and operational rules live in
-[PRODUCT.md](../../../PRODUCT.md), [DESIGN.md](../../../DESIGN.md), and
+[PRODUCT.md](../../../PRODUCT.md), [DESIGN.md](../../../DESIGN.md),
+[GDE-0001](../../05.operations/01.guides/0001-design-system-usage.md), and
 [RUN-0003](../../05.operations/03.runbooks/0003-deploy.md).
 
 ## 적용과 확인
@@ -206,12 +212,12 @@ This architecture description is `active` for the renewed standalone blog
 
 Quality scenarios:
 
-| Attribute     | Scenario                                                         | Mechanism                                                                                         | Status   |
-| :------------ | :--------------------------------------------------------------- | :------------------------------------------------------------------------------------------------ | :------- |
-| Accessibility | Keyboard and screen-reader navigation across light/dark themes   | `tests/e2e/static-export.spec.ts`, `<meta name="color-scheme">`, modal `aria-label`               | observed |
-| Security      | Untrusted HTML or unsafe URLs in Markdown or JSON-LD             | `rehype-sanitize` allowlist, `src/lib/safe-json-ld.ts`, `tests/unit/content-loader.unit.test.ts`  | observed |
-| Integrity     | Zero broken links, missing images, or cross-locale search leaks  | `scripts/audit/verify-static-export.mjs`, `tests/contracts/content-and-boundary.contract.test.ts` | observed |
-| Portability   | Self-contained static build without runtime server or CI secrets | `next.config.ts`, `vendor/design-system/`, `npm run test:workflows`                               | observed |
+| Attribute     | Scenario                                                         | Mechanism                                                                                                                                | Status   |
+| :------------ | :--------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- | :------- |
+| Accessibility | Keyboard and screen-reader navigation across light/dark themes   | `tests/e2e/static-export.spec.ts`, single `<main>`, single `viewport.colorScheme` meta, mobile non-clipping carousel, modal `aria-label` | observed |
+| Security      | Untrusted HTML or unsafe URLs in Markdown or JSON-LD             | `rehype-sanitize` allowlist, `src/lib/safe-json-ld.ts`, `tests/unit/content-loader.unit.test.ts`                                         | observed |
+| Integrity     | Zero broken links, missing images, or cross-locale search leaks  | `scripts/audit/verify-static-export.mjs`, `tests/contracts/content-and-boundary.contract.test.ts`                                        | observed |
+| Portability   | Self-contained static build without runtime server or CI secrets | `next.config.ts`, `vendor/design-system/`, `npm run test:workflows`                                                                      | observed |
 
 Risks:
 
@@ -245,6 +251,7 @@ Requirement mapping:
 - requires: [Editorial Notebook Product Requirements](../../01.requirements/0006-full-blog-redesign-ia.md)
 - defines: [Current site identity and rendering](../02.decisions/0081-current-site-identity-and-rendering.md)
 - relates: Renewed Editorial Blog Spec (`SPEC-0003`, indexed in [Stage 03](../../03.specs/README.md))
+- relates: [Design system usage guide](../../05.operations/01.guides/0001-design-system-usage.md)
 - relates: [Deploy runbook](../../05.operations/03.runbooks/0003-deploy.md)
 
 ### 외부 근거
