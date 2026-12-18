@@ -1,6 +1,6 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.2"
+version: "1.18.3"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -133,7 +133,7 @@ Skill folders. Fresh provider observations and required trust remain separate.
   `--output` writes. Deletion and the cost-guarded entrypoints stay outside it.
   `deny` blocks force push, hard reset and credential files (`.env`, `~/.ssh`,
   `~/.aws`, `~/.config/gh`); `ask` keeps secrets prompting in every mode, and no
-  `ask` rule names an allowed command, because `ask` outranks `allow`. The shared hook still judges every shell call: a push to main,
+  `ask` rule names an allowed command, because `ask` outranks `allow`. The shared hook still judges every shell call: a push to `main` or `dev`,
   a forced push, work-discarding Git commands and a forced merge
   (`gh pr merge --admin`) are refused. Bypass mode is
   disabled. Bash rules match command text, not the program, so they are not a

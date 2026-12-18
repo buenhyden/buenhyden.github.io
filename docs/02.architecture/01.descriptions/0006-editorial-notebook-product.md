@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.0.0"
+version: "2.1.0"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
@@ -161,16 +161,24 @@ Interfaces:
 
 #### 배포·운영 토폴로지
 
-Normal flow:
+Normal flow ("develop on `feature/*`, integrate on `dev`, deploy from `main`"):
 
-1. A pull request into `main` runs `.github/workflows/ci.yml`, validating
-   contracts, unit tests, lint, typecheck, workflow contracts, document profiles,
-   public boundary, and static export verification.
-2. A merge to `main` (or approved `workflow_dispatch`) runs
-   `.github/workflows/pages-build-deploy.yml`: `npm ci` -> `npm run prebuild` ->
-   `npm run build` -> `npm run verify:export` -> `actions/upload-pages-artifact`
-   (`path: ./out`) -> `actions/deploy-pages` -> `smoke_post_deploy`.
-3. Release metadata is maintained via `.github/workflows/release.yml`.
+1. A feature pull request into `dev` runs `.github/workflows/ci.yml` Fast
+   Integration Tier (`code` [lint, typecheck, contracts, unit, workflows],
+   `documents` governance checks, and `content_contracts` when content/config
+   changes — skipping heavy static export builds and Playwright E2E).
+2. A promotion pull request from `dev` into `main` runs `.github/workflows/ci.yml`
+   Release/Promotion Tier (`release_verification`: config contracts, draft guard,
+   boundary, `prebuild`, `build`, `verify:export`, Playwright `test:e2e`, plus
+   `documents` range audit — skipping redundant `code` checks already gated on
+   `dev`). Urgent `hotfix/*` and `publication/*` pull requests target `main`
+   directly (running all applicable tiers) and sync back into `dev`.
+3. A merge to `main` (or approved `workflow_dispatch`) runs
+   `.github/workflows/pages-build-deploy.yml`: clean provenance rebuild
+   (`prebuild` -> `build` -> `verify:export`), SHA-256 artifact audit,
+   `actions/upload-pages-artifact` (`path: ./out`) -> `actions/deploy-pages` ->
+   `smoke_post_deploy` (without repeating lint, unit tests, or Playwright E2E).
+4. Release metadata is maintained via `.github/workflows/release.yml` on `main`.
 
 Failure and recovery:
 

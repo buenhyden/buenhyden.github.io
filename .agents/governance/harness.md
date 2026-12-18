@@ -1,6 +1,6 @@
 ---
 title: "Agent Harness and Automation Policy"
-version: "2.1.0"
+version: "2.1.1"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -176,7 +176,7 @@ credential path, `GIT_CONFIG_*`, a setting or variable whose value Git runs or
 includes, such as `core.sshCommand`, `core.pager`, `filter.*`, `include.path`,
 `credential.helper` or `GIT_SSH_COMMAND`, whether written or passed by `-c`, a
 `!` alias, or a hooks path outside the repository). On every shell call it also
-refuses a push to main, a forced push, a command that sets aside or
+refuses a push to `main` or `dev`, a forced push, a command that sets aside or
 discards uncommitted work or the index (`stash`, `reset`, `clean`, `restore`, a
 path or forced `checkout`), a persistent alias or autocorrect write, and a
 forced merge (`gh pr merge --admin`, which skips required checks), because auto

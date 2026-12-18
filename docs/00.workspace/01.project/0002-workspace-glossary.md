@@ -1,6 +1,6 @@
 ---
 title: "Blog Workspace Glossary"
-version: "2.0.0"
+version: "2.1.0"
 type: "governance/workspace-glossary"
 status: "active"
 owner: "doc-governor"
@@ -60,8 +60,11 @@ as `Not:`. Neither page copies the other's definitions.
 | content package          | Blog / publication | The taxonomy and metadata files accompanying published posts under `config/taxonomy/` (topics-and-facets, rendering-profiles, tag-registry). Validation schemas live in `config/schemas/`. 한국어: 콘텐츠 패키지. Not: a post itself.                                   | [Quality Policy](../04.quality/0002-quality.md)                        |
 | public boundary          | Blog / security    | The line between what may appear in the built site and what may not: drafts, private references, secrets, business-only roots, and unpublished paths. 한국어: 공개 경계. Not: the GitHub repository visibility.                                                         | [Quality Policy](../04.quality/0002-quality.md)                        |
 | site change              | Blog / development | Any change to the site, its tests, scripts, configuration, workflows or governance. It follows the SDLC, including redesign. 한국어: 사이트 변경. Not: a publication pull request.                                                                                      | [SDLC](../03.process/0001-sdlc.md)                                     |
-| main                     | Blog / Git         | The protected default branch. Its state is what Pages deploys and what Release Please versions. 한국어: 기본 브랜치. Not: a deployment record.                                                                                                                          | [Git policy](../03.process/0004-git.md)                                |
-| publication branch       | Blog / Git         | The head branch of a publication pull request, named `publication/<slug>`. 한국어: 발행 브랜치. Not: a feature branch.                                                                                                                                                  | [Git policy](../03.process/0004-git.md)                                |
+| main                     | Blog / Git         | The protected production/release branch. Its push builds and deploys GitHub Pages and triggers Release Please. 한국어: 배포 브랜치. Not: a development or integration branch.                                                                                           | [Git policy](../03.process/0004-git.md)                                |
+| dev                      | Blog / Git         | The protected permanent integration branch where reviewed `feature/*` pull requests converge before release promotion into `main`. 한국어: 통합 브랜치. Not: a direct Pages deployment branch.                                                                          | [Git policy](../03.process/0004-git.md)                                |
+| feature branch           | Blog / Git         | A short-lived development branch (`feature/<slug>` or typed alias) branched from `dev` and merged back into `dev` via pull request, then deleted. 한국어: 기능 개발 브랜치. Not: a direct PR to `main`.                                                                 | [Git policy](../03.process/0004-git.md)                                |
+| hotfix branch            | Blog / Git         | An urgent production fix branch (`hotfix/<slug>`) branched from `main`, merged into `main` via pull request, and back-merged into `dev`. 한국어: 긴급 수정 브랜치. Not: a routine feature branch.                                                                       | [Git policy](../03.process/0004-git.md)                                |
+| publication branch       | Blog / Git         | The head branch of a content-only publication pull request, named `publication/<slug>`, merged into `main` and synced to `dev`. 한국어: 발행 브랜치. Not: a feature branch.                                                                                             | [Git policy](../03.process/0004-git.md)                                |
 
 #### 공통 용어집과의 경계
 

@@ -1,6 +1,6 @@
 ---
 title: "검증 Runbook"
-version: "2.1.0"
+version: "2.2.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
@@ -40,8 +40,10 @@ Authority:
 
 Environment:
 
+- `feature/*` 개발 중에는 변경 표면에 해당하는 빠른 단위·계약·문서 검사만 로컬에서 실행한다.
 - `test:e2e`와 `quality:gate`는 production build와 브라우저 검사를 포함해 오래 걸린다.
-  위험이 요구할 때만 선택하고, 선택 이유와 실제 결과를 기록한다.
+  통합 이후 `dev -> main` 승격 PR, `hotfix/* -> main` PR, 또는 UI·라우트·릴리스 위험이 요구할 때만 선택하고, 선택 이유와 실제 결과를 기록한다.
+- 단계별 비중복 CI 배치는 [품질 정책](0002-quality.md#ci-gate-placement)이 소유한다.
 - 검사 출력은 항상 비밀을 가리지 않으므로 진단을 공유하기 전에 출력 범위를 확인한다.
 
 ### 본문과 규칙
