@@ -205,6 +205,10 @@ test("the artifact boundaries and ./out upload path stay", () => {
     !workflow.includes('-path "*/content/*"'),
     "source content guard must not reject public out/images/content/* assets",
   );
+  assert.ok(
+    workflow.includes("find . -type f ! -path '*/.*' -print0"),
+    "payload manifest must exclude hidden dotfiles dropped by upload-pages-artifact",
+  );
   assertRejects(
     "sha256sum --check --strict",
     "sha256sum --check",
