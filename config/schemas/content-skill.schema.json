@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://buenhyden.github.io/schemas/content-skill.schema.json",
+  "title": "Content Skill Domain Frontmatter Contract",
+  "type": "object",
+  "required": ["type", "locale", "slug", "code", "domainName", "title", "description", "draft", "tiers"],
+  "properties": {
+    "type": { "const": "content/skill" },
+    "status": { "enum": ["active", "archived"] },
+    "locale": { "enum": ["ko", "en"] },
+    "slug": {
+      "enum": ["infra-and-platform", "backend-and-database", "observability", "modern-web", "ai", "data-and-analysis"]
+    },
+    "code": { "type": "string" },
+    "domainName": { "type": "string" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "date": { "type": "string" },
+    "updated": { "type": "string" },
+    "draft": { "type": "boolean" },
+    "tiers": {
+      "type": "object",
+      "required": ["production", "personal", "learning"],
+      "properties": {
+        "production": { "type": "array", "items": { "type": "string" } },
+        "personal": { "type": "array", "items": { "type": "string" } },
+        "learning": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "skills": { "type": "array" },
+    "relatedProjects": { "type": "array", "items": { "type": "string" } },
+    "relatedEntries": { "type": "array", "items": { "type": "string" } },
+    "relatedExperiences": { "type": "array", "items": { "type": "string" } },
+    "toc": { "type": "boolean" },
+    "comments": { "type": "boolean" },
+    "weight": { "type": "number" },
+    "url": { "type": "string", "pattern": "^/" }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://buenhyden.github.io/schemas/content-page.schema.json",
+  "title": "Content Page / Topic / Series / About Frontmatter Contract",
+  "type": "object",
+  "required": ["type", "locale", "title", "description", "draft"],
+  "properties": {
+    "type": { "enum": ["content/home", "content/about", "content/page", "content/topic", "content/series"] },
+    "status": { "enum": ["active", "archived"] },
+    "locale": { "enum": ["ko", "en"] },
+    "slug": { "type": "string" },
+    "topic": { "enum": ["daily", "travel", "learning", "tech", "making", "culture"] },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "date": { "type": "string" },
+    "updated": { "type": "string" },
+    "draft": { "type": "boolean" },
+    "tracks": {
+      "type": "array",
+      "items": { "enum": ["career", "personal", "study"] }
+    },
+    "antiHarvestContact": {
+      "type": "object",
+      "required": ["obfuscatedEmail", "requireInteraction", "hideRawMailtoInHtml"],
+      "properties": {
+        "obfuscatedEmail": { "type": "boolean" },
+        "requireInteraction": { "type": "boolean" },
+        "hideRawMailtoInHtml": { "type": "boolean" }
+      }
+    },
+    "experiences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "track", "company", "designation", "working_period", "responsibilities"],
+        "properties": {
+          "id": { "type": "string" },
+          "track": { "enum": ["career", "personal", "study"] },
+          "company": { "type": "string" },
+          "designation": { "type": "string" },
+          "working_period": { "type": "string" },
+          "year": { "type": "string" },
+          "responsibilities": { "type": "array", "items": { "type": "string" } },
+          "relatedProjects": { "type": "array", "items": { "type": "string" } },
+          "relatedSkills": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

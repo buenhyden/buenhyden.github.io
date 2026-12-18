@@ -1,12 +1,21 @@
 ---
-type: content/blog
+type: content/entry
 status: active
-title: MCP 구조로 보는 도구 연결의 책임 분담
-description: 모델 도구 사용 사례에서 MCP를 호스트, 클라이언트, 서버와 두 계층으로 나눠 각 쪽이 맡는 책임을 정리합니다.
+locale: ko
+slug: mcp-architecture-host-client-server
+title: "MCP 구조로 보는 도구 연결의 책임 분담"
+description: "모델 도구 사용 사례에서 MCP를 호스트, 클라이언트, 서버와 두 계층으로 나눠 각 쪽이 맡는 책임을 정리합니다."
 date: "2026-10-21 00:00:00"
 draft: false
+topic: tech
+profile: tech-spec
+numberCode: "TECH-04"
+featuredOnHome: true
 content_kind: report
 content_subkind: architecture-analysis
+techDomain: mcp
+series: ai-agent-engineering
+seriesPart: 4
 categories:
   - ai-ml
 tags:
@@ -15,9 +24,18 @@ tags:
   - ai-agent
   - protocol
   - api
+relatedSkills:
+  - ai
+  - backend-and-database
+  - infra-and-platform
+relatedProjects:
+  - hy-home-learned
+  - hy-home-docker
+relatedExperiences:
+  - continuous-learning-and-writing
 toc: true
 comments: true
-url: /blog/mcp-architecture-host-client-server/
+url: /entries/mcp-architecture-host-client-server/
 ---
 # MCP 구조로 보는 도구 연결의 책임 분담
 

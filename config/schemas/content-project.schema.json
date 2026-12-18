@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://buenhyden.github.io/schemas/content-project.schema.json",
+  "title": "Content Project Frontmatter Contract",
+  "type": "object",
+  "required": ["type", "locale", "slug", "legacySlug", "title", "description", "draft", "domain", "stack"],
+  "properties": {
+    "type": { "const": "content/project" },
+    "status": { "enum": ["active", "archived"] },
+    "locale": { "enum": ["ko", "en"] },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "legacySlug": { "type": "string", "pattern": "^project-[0-9]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "date": { "type": "string" },
+    "updated": { "type": "string" },
+    "draft": { "type": "boolean" },
+    "domain": {
+      "enum": ["Modern Web", "AI & Agents", "Backend & Database", "Infra & Platform", "Data & Analysis", "Observability"]
+    },
+    "period": { "type": "string" },
+    "year": { "type": "string" },
+    "role": { "type": "string" },
+    "featuredRank": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "stack": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "externalLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "url", "label"],
+        "properties": {
+          "type": { "enum": ["live", "github", "package", "docs"] },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "label": {
+            "type": "object",
+            "required": ["ko", "en"],
+            "properties": { "ko": { "type": "string" }, "en": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "relatedSkills": { "type": "array", "items": { "type": "string" } },
+    "relatedEntries": { "type": "array", "items": { "type": "string" } },
+    "relatedExperiences": { "type": "array", "items": { "type": "string" } },
+    "toc": { "type": "boolean" },
+    "comments": { "type": "boolean" },
+    "weight": { "type": "number" },
+    "url": { "type": "string", "pattern": "^/" }
+  }
+}

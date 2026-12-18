@@ -2,20 +2,20 @@
 type: content/about
 status: active
 locale: en
-comments: false
+slug: about
+title: "About"
+description: "Work, study, and everyday life, with notes on the projects along the way."
 date: "2026-10-23T09:00:00+09:00"
-description: Work, study, and everyday life, with notes on the projects along the way.
-draft: false
-title: About
-toc: false
 updated: "2026-10-23T09:00:00+09:00"
-url: /about/
+draft: false
+antiHarvestContact:
+  obfuscatedEmail: true
+  requireInteraction: true
+  hideRawMailtoInHtml: true
+toc: false
+comments: false
 weight: 0
-translation_review:
-  reviewer: "claude/translation-fidelity"
-  date: "2026-11-08"
-  source: "sha256:2195bdc1c8c13ef5e25269df5e31fa2f3377a25bdcb00f6ec47d2eeb884928e9"
-  result: approved
+url: /en/about/
 ---
 
 This is a personal blog about work, learning, and everyday life. Alongside development and operations notes, I want it to hold thoughts that come up while reading and things I have learned from travel and daily life.
@@ -32,7 +32,7 @@ Before that, I analyzed genomic data at a public health research institute from 
 
 [hy-home.docker](https://github.com/buenhyden/hy-home.docker) holds my home infrastructure, and [hy-home.k8s](https://github.com/buenhyden/hy-home.k8s) covers local Kubernetes and GitOps. I keep learning notes and experiment conditions in [hy-home.Learned](https://github.com/buenhyden/hy-home.Learned). Lately I have been studying data pipelines, AI tools, and web interfaces.
 
-The [career timeline](/en/about/experiences/) lists dates of employment and responsibilities, and [projects](/en/about/projects/) describe what I built and how it turned out. The [skills pages](/en/about/skills/) separate tools I used at work from ones I am learning on my own. Recent public activity is also on my [GitHub profile](https://github.com/buenhyden/buenhyden/blob/main/README.md).
+The [career timeline](/en/about/experiences/) lists dates of employment and responsibilities, and [projects](/en/projects/) describe what I built and how it turned out. The [skills pages](/en/skills/) separate tools I used at work from ones I am learning on my own. Recent public activity is also on my [GitHub profile](https://github.com/buenhyden/buenhyden/blob/main/README.md).
 
 ## Education
 

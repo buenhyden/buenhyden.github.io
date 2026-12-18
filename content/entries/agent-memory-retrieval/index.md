@@ -1,12 +1,21 @@
 ---
-type: content/blog
+type: content/entry
 status: active
-title: AI 에이전트가 과거 기억을 조회하고 재검증하는 순서
-description: 유한한 컨텍스트에서 필요한 기억만 찾고 현재 원본과 대조하는 조회 절차.
+locale: ko
+slug: agent-memory-retrieval
+title: "AI 에이전트가 과거 기억을 조회하고 재검증하는 순서"
+description: "유한한 컨텍스트에서 필요한 기억만 찾고 현재 원본과 대조하는 조회 절차."
 date: "2026-10-13 00:00:00"
 draft: false
+topic: tech
+profile: tech-spec
+numberCode: "TECH-02"
+featuredOnHome: false
 content_kind: tutorial
 content_subkind: how-to
+techDomain: ai-agent
+series: ai-agent-engineering
+seriesPart: 2
 categories:
   - ai-ml
 tags:
@@ -14,9 +23,16 @@ tags:
   - memory
   - retrieval
   - context-window
+relatedSkills:
+  - ai
+  - backend-and-database
+relatedProjects:
+  - hy-home-learned
+relatedExperiences:
+  - continuous-learning-and-writing
 toc: true
 comments: true
-url: /blog/agent-memory-retrieval/
+url: /entries/agent-memory-retrieval/
 ---
 # AI 에이전트가 과거 기억을 조회하고 재검증하는 순서
 
