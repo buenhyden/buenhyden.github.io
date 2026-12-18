@@ -1,6 +1,6 @@
 ---
 title: "Quality and Verification Policy"
-version: "3.0.0"
+version: "3.0.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -164,8 +164,9 @@ stages:
 
 All jobs run on GitHub-hosted runners. The final `ci` aggregator job requires
 `changes == 'success'` and every tiered job to be `'success'` or `'skipped'`,
-providing one stable required status check for both `dev` and `main`. A pull
-request from a stranger runs with a read-only token and no secrets; the
+providing the required status check `ci` on `dev` and pairing with `validate`
+on `main` (see [Branch Protection Rules](../03.process/0004-git.md#branch-protection-rules)).
+A pull request from a stranger runs with a read-only token and no secrets; the
 deployment job alone uses the `github-pages` environment. A local PASS and a
 hosted PASS check different inputs and are not interchangeable.
 
