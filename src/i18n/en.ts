@@ -19,7 +19,8 @@ export const enDictionary: BlogDictionary = {
     aboutProjectsLabel: "Projects",
     aboutProjectsSubtitle: "14 production systems and open-source builds",
     aboutSkillsLabel: "Skills",
-    aboutSkillsSubtitle: "6 domains across production, personal, and learning tiers",
+    aboutSkillsSubtitle:
+      "6 domains across production, personal, and learning tiers",
     aboutSectionHeading: "Profile & Work",
     searchLabel: "Search",
     searchPlaceholder: "Search titles, tags, headings, and summaries…",
@@ -30,18 +31,38 @@ export const enDictionary: BlogDictionary = {
     closeMenuLabel: "Close navigation menu",
   },
   topics: {
-    daily: { label: "Daily", subtitle: "Everyday rhythms, shifting seasons, and quiet reflections" },
-    travel: { label: "Travel", subtitle: "Walking routes and 35mm film-toned field journals" },
-    learning: { label: "Learning", subtitle: "Literature notes, mental models, and reusable TIL logs" },
-    tech: { label: "Tech", subtitle: "Backend architecture, AI agent systems, protocols, and evaluations" },
-    making: { label: "Making", subtitle: "Build logs from planning and design systems to retrospectives" },
-    culture: { label: "Culture", subtitle: "Measured notes and critiques on books, cinema, and exhibitions" },
+    daily: {
+      label: "Daily",
+      subtitle: "Everyday rhythms, shifting seasons, and field notes",
+    },
+    travel: {
+      label: "Travel",
+      subtitle: "Walking routes and 35mm film-toned field journals",
+    },
+    learning: {
+      label: "Learning",
+      subtitle: "Literature notes, mental models, and reusable TIL logs",
+    },
+    tech: {
+      label: "Tech",
+      subtitle:
+        "Backend architecture, AI agent systems, protocols, and evaluations",
+    },
+    making: {
+      label: "Making",
+      subtitle: "Build logs from planning and design systems to retrospectives",
+    },
+    culture: {
+      label: "Culture",
+      subtitle:
+        "Measured notes and critiques on books, cinema, and exhibitions",
+    },
   },
   home: {
     heroKicker: "Personal Editorial Archive · 35mm Daylight & Midnight",
     heroTitle: "The Greatest Risk is Comfort",
     heroDescription:
-      "Writing quietly by the window and engineering systems built to endure — essays, study notes, and architecture records under one roof.",
+      "Engineering systems built to last, paired with essays, study notes, and everyday records under one roof.",
     heroPrimaryCta: "Explore Archive",
     heroSecondaryCta: "About & Projects",
     scrollCue: "Scroll down to enter the archive",
@@ -61,7 +82,8 @@ export const enDictionary: BlogDictionary = {
   archive: {
     kicker: "Archive Discovery",
     title: "Archive",
-    description: "Filter every published chronicle by topic, tag, sort order, and keyword.",
+    description:
+      "Filter every published chronicle by topic, tag, sort order, and keyword.",
     allTopics: "All",
     searchPlaceholder: "Quick filter within current list…",
     sortLatest: "Latest",
@@ -70,7 +92,8 @@ export const enDictionary: BlogDictionary = {
     listView: "List",
     resetFilters: "Reset filters",
     emptyTitle: "No matching entries found",
-    emptyDesc: "Try broadening your topic selection or clearing the filter query.",
+    emptyDesc:
+      "Try broadening your topic selection or clearing the filter query.",
     countLabel: "entries",
   },
   reader: {
@@ -99,7 +122,8 @@ export const enDictionary: BlogDictionary = {
   about: {
     kicker: "About & Practice",
     title: "About",
-    description: "Work, study, and everyday life, with notes on the systems built along the way.",
+    description:
+      "Work, study, and everyday life, with notes on the systems built along the way.",
     contactKicker: "Contact Channels",
     contactHeading: "Direct & Public Channels",
     contactDesc:
@@ -109,24 +133,28 @@ export const enDictionary: BlogDictionary = {
     copiedLabel: "Copied",
     experiencesKicker: "Chronicle & Tracks",
     experiencesTitle: "Career & Chronicle",
-    experiencesDesc: "Production engineering roles, personal homelab builds, and academic foundations.",
+    experiencesDesc:
+      "Production engineering roles, personal homelab builds, and academic foundations.",
     trackAll: "All",
     trackCareer: "Career & Research",
     trackPersonal: "Personal Work",
     trackStudy: "Study & Education",
     projectsKicker: "Engineering Case Studies",
     projectsTitle: "Projects",
-    projectsDesc: "Production backend, infrastructure, and analysis systems alongside open-source repositories.",
+    projectsDesc:
+      "Production backend, infrastructure, and analysis systems alongside open-source repositories.",
     featuredBadge: "Featured",
     allDomains: "All Domains",
     allVisibility: "All",
     publicOnly: "Public OSS",
     enterpriseOnly: "Enterprise / Private",
-    privateNotice: "Internal production system with private source code; documented by architecture and outcomes.",
+    privateNotice:
+      "Internal production system with private source code; documented by architecture and outcomes.",
     externalResources: "Verified External Links",
     skillsKicker: "Capabilities Matrix",
     skillsTitle: "Skills & Domains",
-    skillsDesc: "Six engineering domains organized across production, personal homelab, and active learning tiers.",
+    skillsDesc:
+      "Six engineering domains organized across production, personal homelab, and active learning tiers.",
     tierProduction: "Production & Research",
     tierPersonal: "Personal & Homelab",
     tierLearning: "Active Study",
@@ -134,7 +162,8 @@ export const enDictionary: BlogDictionary = {
     evidenceEntries: "Linked Technical Notes",
     privacyKicker: "Static Site Policy",
     privacyTitle: "Privacy, Cookies & Advertising",
-    privacyDesc: "How this static blog uses localStorage and consent-gated Google Analytics / AdSense cookies.",
+    privacyDesc:
+      "How this static blog uses localStorage and consent-gated Google Analytics / AdSense cookies.",
   },
   search: {
     allScope: "All",
@@ -181,7 +210,8 @@ export const enDictionary: BlogDictionary = {
   notFound: {
     kicker: "404 · Page Not Found",
     title: "The requested page could not be found",
-    description: "This route may have moved or retired. Return home or browse the archive.",
+    description:
+      "This route may have moved or retired. Return home or browse the archive.",
     backHome: "Back to Home",
     browseArchive: "Browse Archive",
   },

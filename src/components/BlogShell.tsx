@@ -33,22 +33,46 @@ export interface BlogShellProps {
   children: React.ReactNode;
 }
 
-function readInitialTheme(): ThemeMode {
+function readSystemTheme(): ThemeMode {
   if (typeof window === "undefined") return "light";
-  const attr = document.documentElement.getAttribute("data-theme");
-  if (attr === "dark" || attr === "light") return attr;
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+function readStoredThemeOverride(): ThemeMode | null {
+  if (typeof window === "undefined") return null;
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === "dark" || saved === "light") return saved;
   } catch {
     // ignore storage errors
   }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return null;
 }
 
-function swapLocaleInPathname(pathname: string, targetLocale: LocaleCode): string {
+function readInitialTheme(): ThemeMode {
+  if (typeof window === "undefined") return "light";
+  const saved = readStoredThemeOverride();
+  if (saved) return saved;
+  const attr = document.documentElement.getAttribute("data-theme");
+  if (attr === "dark" || attr === "light") return attr;
+  return readSystemTheme();
+}
+
+function syncColorSchemeMeta(override: ThemeMode | null) {
+  const meta = document.querySelector<HTMLMetaElement>(
+    'meta[name="color-scheme"]',
+  );
+  if (meta) {
+    meta.setAttribute("content", override ?? "light dark");
+  }
+}
+
+function swapLocaleInPathname(
+  pathname: string,
+  targetLocale: LocaleCode,
+): string {
   if (!pathname || pathname === "/") return `/${targetLocale}/`;
   if (/^\/(?:ko|en)(?:\/|$)/.test(pathname)) {
     return pathname.replace(/^\/(?:ko|en)(?=\/|$)/, `/${targetLocale}`);
@@ -68,7 +92,8 @@ function BlogShellInner({
 
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchIndex, setSearchIndex] = useState<ClientStaticSearchIndex | null>(null);
+  const [searchIndex, setSearchIndex] =
+    useState<ClientStaticSearchIndex | null>(null);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [readingProgress, setReadingProgress] = useState<number | null>(null);
 
@@ -94,7 +119,11 @@ function BlogShellInner({
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          setRecentSearches(parsed.filter((x): x is string => typeof x === "string").slice(0, 5));
+          setRecentSearches(
+            parsed
+              .filter((x): x is string => typeof x === "string")
+              .slice(0, 5),
+          );
         }
       }
     } catch {
@@ -106,12 +135,31 @@ function BlogShellInner({
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     document.documentElement.style.colorScheme = theme;
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // ignore
-    }
+    syncColorSchemeMeta(readStoredThemeOverride());
   }, [theme]);
+
+  // Cross-tab storage sync & OS preference listener (when no explicit override is pinned)
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== THEME_STORAGE_KEY) return;
+      const override = readStoredThemeOverride();
+      syncColorSchemeMeta(override);
+      setTheme(override ?? readSystemTheme());
+    };
+    const mql = window.matchMedia?.("(prefers-color-scheme: dark)");
+    const onMediaChange = (event: MediaQueryListEvent) => {
+      if (readStoredThemeOverride() === null) {
+        syncColorSchemeMeta(null);
+        setTheme(event.matches ? "dark" : "light");
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    mql?.addEventListener?.("change", onMediaChange);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      mql?.removeEventListener?.("change", onMediaChange);
+    };
+  }, [setTheme]);
 
   // Ensure CommandPaletteModal search input has an explicit accessible name (WCAG 3.3.2)
   useEffect(() => {
@@ -186,7 +234,21 @@ function BlogShellInner({
   }, [paletteOpen, locale, searchIndex]);
 
   const handleToggleTheme = useCallback(() => {
-    setTheme(theme === "dark" ? "light" : "dark");
+    const nextTheme: ThemeMode = theme === "dark" ? "light" : "dark";
+    const systemTheme = readSystemTheme();
+    try {
+      if (nextTheme === systemTheme) {
+        window.localStorage.removeItem(THEME_STORAGE_KEY);
+        syncColorSchemeMeta(null);
+      } else {
+        window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        syncColorSchemeMeta(nextTheme);
+      }
+    } catch {
+      syncColorSchemeMeta(nextTheme);
+    }
+    setTheme(nextTheme);
+    window.dispatchEvent(new Event("nb-warm-opposite-theme"));
   }, [theme, setTheme]);
 
   const handleSelectLocale = useCallback(
@@ -301,7 +363,9 @@ function BlogShellInner({
       groupId: doc.kind,
       title: doc.title,
       subtitle: doc.summary,
-      badge: doc.topic ? dict.topics[doc.topic as TopicId]?.label : doc.domain || doc.track,
+      badge: doc.topic
+        ? dict.topics[doc.topic as TopicId]?.label
+        : doc.domain || doc.track,
       href: doc.url,
     }));
   }, [searchIndex, searchQuery, dict.topics]);
@@ -370,22 +434,54 @@ function BlogShellInner({
           heading: dict.footer.sitemapArchiveHeading,
           twoColumnGrid: true,
           items: [
-            { label: dict.nav.archiveAllLabel, href: `/${locale}/archive/`, emphasized: true, spanTwoColumns: true },
-            { label: dict.topics.daily.label, href: `/${locale}/archive/?topic=daily` },
-            { label: dict.topics.travel.label, href: `/${locale}/archive/?topic=travel` },
-            { label: dict.topics.learning.label, href: `/${locale}/archive/?topic=learning` },
-            { label: dict.topics.tech.label, href: `/${locale}/archive/?topic=tech` },
-            { label: dict.topics.making.label, href: `/${locale}/archive/?topic=making` },
-            { label: dict.topics.culture.label, href: `/${locale}/archive/?topic=culture` },
+            {
+              label: dict.nav.archiveAllLabel,
+              href: `/${locale}/archive/`,
+              emphasized: true,
+              spanTwoColumns: true,
+            },
+            {
+              label: dict.topics.daily.label,
+              href: `/${locale}/archive/?topic=daily`,
+            },
+            {
+              label: dict.topics.travel.label,
+              href: `/${locale}/archive/?topic=travel`,
+            },
+            {
+              label: dict.topics.learning.label,
+              href: `/${locale}/archive/?topic=learning`,
+            },
+            {
+              label: dict.topics.tech.label,
+              href: `/${locale}/archive/?topic=tech`,
+            },
+            {
+              label: dict.topics.making.label,
+              href: `/${locale}/archive/?topic=making`,
+            },
+            {
+              label: dict.topics.culture.label,
+              href: `/${locale}/archive/?topic=culture`,
+            },
           ],
         },
         {
           heading: dict.footer.sitemapAboutHeading,
           items: [
             { label: dict.nav.aboutHomeLabel, href: `/${locale}/pages/about/` },
-            { label: dict.nav.aboutExperiencesLabel, href: `/${locale}/pages/about/experiences/` },
-            { label: dict.nav.aboutProjectsLabel, href: `/${locale}/pages/projects/` },
-            { label: dict.nav.aboutSkillsLabel, href: `/${locale}/pages/skills/` },
+            {
+              label: dict.nav.aboutExperiencesLabel,
+              href: `/${locale}/pages/about/experiences/`,
+            },
+            {
+              label: dict.nav.aboutProjectsLabel,
+              href: `/${locale}/pages/projects/`,
+            },
+            {
+              label: dict.nav.aboutSkillsLabel,
+              href: `/${locale}/pages/skills/`,
+            },
           ],
         },
         {
@@ -421,7 +517,12 @@ function BlogShellInner({
   );
 
   return (
-    <div lang={locale} data-locale={locale} data-skin="blog" className="min-h-screen bg-canvas text-ink">
+    <div
+      lang={locale}
+      data-locale={locale}
+      data-skin="blog"
+      className="min-h-screen bg-canvas text-ink"
+    >
       <DualModeFilmFilterDefs />
       <CanonicalShell
         skipToContentLabel={dict.skipToContent}
@@ -429,9 +530,7 @@ function BlogShellInner({
         header={headerNode}
         footer={footerNode}
       >
-        <main id="main-content" className="min-h-[70vh] w-full">
-          {children}
-        </main>
+        <div className="min-h-[70vh] w-full">{children}</div>
       </CanonicalShell>
 
       <CommandPaletteModal
@@ -453,7 +552,10 @@ function BlogShellInner({
           setRecentSearches((prev) => {
             const next = prev.filter((t) => t !== term);
             try {
-              window.localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(next));
+              window.localStorage.setItem(
+                RECENT_SEARCHES_KEY,
+                JSON.stringify(next),
+              );
             } catch {
               // ignore
             }

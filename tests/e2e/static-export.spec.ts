@@ -31,9 +31,17 @@ for (const vp of VIEWPORTS) {
         `Horizontal scroll overflow on / at ${vp.name}`,
       ).toBe(0);
 
-      // Verify renewed landing P0/P1 invariants: color-scheme meta, zero scroll cue,
-      // single-line CTA, 6 Topic Portal cards (12 light/dark images), and 3-plane parallax
+      // Verify renewed landing P0/P1 invariants: single <main>, webfont links,
+      // color-scheme meta, zero scroll cue, single-line CTA, 6 Topic Portal cards
+      // (12 light/dark images) without mobile clipping, and 3-plane parallax
       const landingChecks = await page.evaluate(() => {
+        const mainCount = document.querySelectorAll("main").length;
+        const hasMaruBuri = Boolean(
+          document.querySelector('link[href*="maruburi.css"]'),
+        );
+        const hasPretendard = Boolean(
+          document.querySelector('link[href*="pretendard"]'),
+        );
         const colorScheme = document
           .querySelector('meta[name="color-scheme"]')
           ?.getAttribute("content");
@@ -47,24 +55,43 @@ for (const vp of VIEWPORTS) {
         const portalImgCount = document.querySelectorAll(
           'a[href^="/ko/archive/?topic="] img',
         ).length;
+        const portalTrack = document.querySelector<HTMLElement>(
+          '[aria-roledescription="carousel"] .nb-no-scrollbar',
+        );
+        const firstPortalCard = document.querySelector<HTMLElement>(
+          '[aria-roledescription="carousel"] a[data-category]',
+        );
+        const portalCardFitsTrack =
+          portalTrack && firstPortalCard
+            ? firstPortalCard.getBoundingClientRect().width <=
+              portalTrack.getBoundingClientRect().width + 1
+            : false;
         const planes = [
           ".nb-hero-plane-0",
           ".nb-hero-plane-1",
           ".nb-hero-plane-2",
         ].map((sel) => Boolean(document.querySelector(sel)));
         return {
+          mainCount,
+          hasMaruBuri,
+          hasPretendard,
           colorScheme,
           scrollCueCount,
           ctaHeight,
           portalImgCount,
+          portalCardFitsTrack,
           planes,
         };
       });
+      expect(landingChecks.mainCount).toBe(1);
+      expect(landingChecks.hasMaruBuri).toBe(true);
+      expect(landingChecks.hasPretendard).toBe(true);
       expect(landingChecks.colorScheme).toBe("light dark");
       expect(landingChecks.scrollCueCount).toBe(0);
       expect(landingChecks.ctaHeight).toBeGreaterThan(0);
       expect(landingChecks.ctaHeight).toBeLessThanOrEqual(52);
       expect(landingChecks.portalImgCount).toBe(12);
+      expect(landingChecks.portalCardFitsTrack).toBe(true);
       expect(landingChecks.planes).toEqual([true, true, true]);
 
       // Scroll through page so content-visibility:auto & lazy images materialize, then verify
