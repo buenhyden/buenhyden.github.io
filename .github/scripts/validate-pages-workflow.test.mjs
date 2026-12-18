@@ -253,18 +253,30 @@ test("the contract workflow runs these tests and the checker", () => {
   assert.match(contract, /^permissions:\n {2}contents: read$/m);
 });
 
-test("the CI workflow selects checks by change, reads no secret and pins its actions", () => {
+test("the CI workflow routes non-duplicated tiers across dev and main, reads no secret and pins its actions", () => {
   const ci = read(path.resolve(scriptDir, "../workflows/ci.yml"));
   assert.doesNotMatch(ci, /secrets\./);
   assert.doesNotMatch(ci, /pull_request_target/);
   assert.match(ci, /^permissions:\n {2}contents: read$/m);
+  assert.match(ci, /branches: \[main, dev\]/);
   for (const m of ci.matchAll(/uses:\s*([^\s#]+)/g))
     assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
   assert.match(
     ci,
     /content\/\* \| config\/\* \| public\/images\/\* \| src\/generated\/\*\) publication=true ;;/,
   );
-  assert.match(ci, /if: needs\.changes\.outputs\.code == 'true'/);
+  assert.match(
+    ci,
+    /if: needs\.changes\.outputs\.target_branch == 'dev' && needs\.changes\.outputs\.publication == 'true'/,
+  );
+  assert.match(
+    ci,
+    /if: needs\.changes\.outputs\.code == 'true' && needs\.changes\.outputs\.is_promotion != 'true'/,
+  );
+  assert.match(
+    ci,
+    /if: needs\.changes\.outputs\.target_branch == 'main' && \(needs\.changes\.outputs\.publication == 'true' \|\| needs\.changes\.outputs\.code == 'true'\)/,
+  );
 });
 
 test("release and labeler workflows pin their actions and guard their tokens", () => {
