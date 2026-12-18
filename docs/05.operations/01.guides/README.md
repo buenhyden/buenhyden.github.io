@@ -1,6 +1,6 @@
 ---
 title: "운영 안내 색인"
-version: "2.0.1"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -30,13 +30,9 @@ layer: "operations"
 
 Active Documents:
 
-해당 문서가 없습니다.
-
-Review Documents:
-
-| Path                                                         | Purpose                                                                                                      |
-| :----------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
-| [0001-design-system-usage.md](./0001-design-system-usage.md) | `GDE-0001` — 로컬 벤더링 `@buenhyden/design-system` 스타일·웹폰트·테마·프리미티브 활용 및 갱신 가이드(draft) |
+| Path                                                         | Purpose                                                                                               |
+| :----------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
+| [0001-design-system-usage.md](./0001-design-system-usage.md) | `GDE-0001` — 로컬 벤더링 `@buenhyden/design-system` 스타일·웹폰트·테마·프리미티브 활용 및 갱신 가이드 |
 
 ### Owners
 
