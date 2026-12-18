@@ -1,6 +1,6 @@
 ---
 title: "운영 문서 안내"
-version: "2.2.0"
+version: "2.3.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -29,12 +29,12 @@ layer: "operations"
 
 ### Paths
 
-| Path                                    | Purpose                                       |
-| :-------------------------------------- | :-------------------------------------------- |
-| [01.guides/](01.guides/README.md)       | 운영 목적, 전제, 정상 흐름의 설명(`GDE-0001`) |
-| [02.policies/](02.policies/README.md)   | 사람의 승인, 보안, 예외 경계(현재 문서 없음)  |
-| [03.runbooks/](03.runbooks/README.md)   | 실행 위치, 명령 순서, 중단과 복구(`RUN-0003`) |
-| [04.incidents/](04.incidents/README.md) | 실제 사고의 사실과 사후 분석(현재 기록 없음)  |
+| Path                                    | Purpose                                             |
+| :-------------------------------------- | :-------------------------------------------------- |
+| [01.guides/](01.guides/README.md)       | 운영 목적, 전제, 정상 흐름의 설명(`GDE-0001~0002`)  |
+| [02.policies/](02.policies/README.md)   | 사람의 승인, 보안, 공개 경계, 예외 정책(`POL-0001`) |
+| [03.runbooks/](03.runbooks/README.md)   | 실행 위치, 명령 순서, 중단과 복구(`RUN-0003`)       |
+| [04.incidents/](04.incidents/README.md) | 실제 사고의 사실과 사후 분석(현재 기록 없음)        |
 
 ### Owners
 
