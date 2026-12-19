@@ -1,5 +1,6 @@
 # Dependabot: keep GitHub Actions and npm dependencies current.
-# Updates target main, the only long-lived branch of this repository.
+# Updates target dev (integration branch) per condensed GitFlow so dependencies
+# pass Fast Integration CI on dev and promote cleanly into main without drift.
 
 version: 2
 updates:
@@ -7,7 +8,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    target-branch: "main"
+    target-branch: "dev"
     open-pull-requests-limit: 3
     cooldown:
       default-days: 7
@@ -23,7 +24,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    target-branch: "main"
+    target-branch: "dev"
     open-pull-requests-limit: 3
     # Minor and patch updates share one pull request; each major stays separate.
     groups:
@@ -41,16 +42,3 @@ updates:
     labels:
       - "dependencies"
       - "npm"
-
-  - package-ecosystem: "npm"
-    directory: "/api"
-    schedule:
-      interval: "weekly"
-    target-branch: "main"
-    open-pull-requests-limit: 2
-    cooldown:
-      default-days: 7
-      semver-major-days: 14
-    labels:
-      - "dependencies"
-      - "api"
