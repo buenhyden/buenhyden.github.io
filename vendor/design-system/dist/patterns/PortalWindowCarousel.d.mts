@@ -14,6 +14,7 @@ interface PortalWindowCardItem {
     nightSrc?: string;
     dayAsset?: SystemAssetVariant;
     nightAsset?: SystemAssetVariant;
+    focalClassName?: string;
 }
 interface PortalWindowCarouselProps {
     kicker?: string;

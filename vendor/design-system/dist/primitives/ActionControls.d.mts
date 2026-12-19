@@ -1,7 +1,7 @@
 import React from 'react';
 import { CategoryAccentId } from '../tokens.mjs';
 
-type ActionButtonVariant = 'primary' | 'secondary' | 'ghost' | 'glass' | 'accent';
+type ActionButtonVariant = 'primary' | 'secondary' | 'ghost' | 'glass' | 'accent' | 'danger';
 type ActionButtonSize = 'sm' | 'md' | 'lg';
 interface ActionButtonProps {
     children: React.ReactNode;

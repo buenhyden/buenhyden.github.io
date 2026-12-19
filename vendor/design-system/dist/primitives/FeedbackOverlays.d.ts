@@ -14,7 +14,8 @@ interface FeedbackBannerProps {
 /**
  * `<FeedbackBanner />` (`@buenhyden/design-system/primitives/FeedbackOverlays`)
  * Uses all-around 1px hairline framing (NEVER thick left accent borders) and
- * pairs an explicit icon + status text label so state is never conveyed by hue alone.
+ * pairs an explicit icon + status text label + semantic status color tokens
+ * so state is never conveyed by hue alone.
  */
 declare function FeedbackBanner({ tone, statusLabel, title, description, action, onDismiss, dismissLabel, className, }: FeedbackBannerProps): React.JSX.Element;
 interface EmptyStatePanelProps {
@@ -73,5 +74,34 @@ interface ModalDialogShellProps {
  * light-dismiss fallback, native `inert` backdrop, `overscroll-behavior: contain`, and zero body scroll lock CLS).
  */
 declare function ModalDialogShell({ open, onClose, title, kicker, description, closeLabel, maxWidthClass, footerSlot, children, }: ModalDialogShellProps): React.JSX.Element;
+type StatusBadgeTone = 'neutral' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+interface StatusBadgeProps {
+    children: React.ReactNode;
+    tone?: StatusBadgeTone;
+    size?: 'sm' | 'md';
+    showDot?: boolean;
+    icon?: React.ReactNode;
+    className?: string;
+}
+/**
+ * `<StatusBadge />` (`@buenhyden/design-system/primitives/FeedbackOverlays`)
+ * WCAG AA semantic status pill (`>= 12px`, sentence case, optional leading dot or icon).
+ */
+declare function StatusBadge({ children, tone, size, showDot, icon, className, }: StatusBadgeProps): React.JSX.Element;
+interface ProgressBarProps {
+    value: number;
+    max?: number;
+    label?: string;
+    ariaLabel?: string;
+    showValue?: boolean;
+    tone?: 'accent' | 'info' | 'success' | 'warning' | 'danger';
+    size?: 'sm' | 'md';
+    className?: string;
+}
+/**
+ * `<ProgressBar />` (`@buenhyden/design-system/primitives/FeedbackOverlays`)
+ * Accessible determinate progress bar (`role="progressbar"`) with `tabular-nums` readout.
+ */
+declare function ProgressBar({ value, max, label, ariaLabel, showValue, tone, size, className, }: ProgressBarProps): React.JSX.Element;
 
-export { EmptyStatePanel, type EmptyStatePanelProps, FeedbackBanner, type FeedbackBannerProps, type FeedbackTone, FloatingToast, type FloatingToastProps, ModalDialogShell, type ModalDialogShellProps, SkeletonBlock, type SkeletonBlockProps };
+export { EmptyStatePanel, type EmptyStatePanelProps, FeedbackBanner, type FeedbackBannerProps, type FeedbackTone, FloatingToast, type FloatingToastProps, ModalDialogShell, type ModalDialogShellProps, ProgressBar, type ProgressBarProps, SkeletonBlock, type SkeletonBlockProps, StatusBadge, type StatusBadgeProps, type StatusBadgeTone };
