@@ -35,6 +35,8 @@ jobs:
       workflows: ${{ steps.classify.outputs.workflows }}
       target_branch: ${{ steps.classify.outputs.target_branch }}
       is_promotion: ${{ steps.classify.outputs.is_promotion }}
+      pr_size: ${{ steps.classify.outputs.pr_size }}
+      risk_tier: ${{ steps.classify.outputs.risk_tier }}
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -44,7 +46,13 @@ jobs:
           fetch-depth: 0
           show-progress: false
 
-      - name: Classify changed files and CI tier
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "26"
+
+      - name: Classify changed files, CI tier, and PR review triage
         id: classify
         shell: bash
         env:
@@ -52,62 +60,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           BASE_REF: ${{ github.event.pull_request.base.ref }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
-        run: |
-          set -euo pipefail
-          app_code=false
-          content_config=false
-          docs_gov=false
-          workflows=false
-          target_branch="${BASE_REF:-main}"
-          is_promotion=false
-          if [[ "${EVENT_NAME}" == "pull_request" && "${target_branch}" == "main" && "${HEAD_REF:-}" == "dev" ]]; then
-            is_promotion=true
-          fi
-          if [[ ! "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
-            app_code=true
-            content_config=true
-            docs_gov=true
-            workflows=true
-          else
-            while IFS= read -r file; do
-              [[ -z "${file}" ]] && continue
-              case "${file}" in
-                docs/* | .agents/* | .claude/* | .codex/* | scripts/validation/* | scripts/lib/docs/* | README.md | PRODUCT.md | DESIGN.md | AGENTS.md | CLAUDE.md | RTK.md | CHANGELOG.md | */README.md | */AGENTS.md | */CLAUDE.md)
-                  docs_gov=true
-                  ;;
-                src/lib/content-loader.ts | tests/contracts/*)
-                  app_code=true
-                  content_config=true
-                  ;;
-                content/* | config/* | public/* | src/generated/*)
-                  content_config=true
-                  ;;
-                .github/*)
-                  workflows=true
-                  ;;
-                *)
-                  app_code=true
-                  ;;
-              esac
-            done < <(git diff --name-only "${BASE_SHA}...HEAD")
-          fi
-          {
-            echo "app_code=${app_code}"
-            echo "content_config=${content_config}"
-            echo "docs_gov=${docs_gov}"
-            echo "workflows=${workflows}"
-            echo "target_branch=${target_branch}"
-            echo "is_promotion=${is_promotion}"
-          } >> "${GITHUB_OUTPUT}"
-          {
-            echo "## CI Tier Routing"
-            echo "- Target branch: \`${target_branch}\`"
-            echo "- Promotion (\`dev -> main\`): \`${is_promotion}\`"
-            echo "- App/test/script code changed: \`${app_code}\`"
-            echo "- Content/config/media changed: \`${content_config}\`"
-            echo "- Docs/governance changed: \`${docs_gov}\`"
-            echo "- Workflows/GitHub meta changed: \`${workflows}\`"
-          } >> "${GITHUB_STEP_SUMMARY}"
+        run: node scripts/lib/git/pr-review-triage.mjs
 
   commit_and_boundary:
     name: Commitlint & Public Boundary
@@ -153,6 +106,20 @@ jobs:
           if (( ${#changed[@]} > 0 )); then
             npx --no-install prettier --check --ignore-unknown "${changed[@]}"
           fi
+
+      - name: Validate PR title
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_ACTOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          set -euo pipefail
+          author=""
+          if [[ "${PR_ACTOR}" == "dependabot[bot]" ]]; then
+            author="dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+          fi
+          printf '%s\n' "${PR_TITLE}" | COMMIT_MESSAGE_AUTHOR="${author}" npx --no-install commitlint
 
       - name: Validate PR commit messages
         if: needs.changes.outputs.is_promotion != 'true'

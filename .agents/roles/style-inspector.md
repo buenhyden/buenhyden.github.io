@@ -1,10 +1,10 @@
 ---
 title: "style-inspector — Style Inspector"
-version: "1.4.5"
+version: "1.5.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-19"
 artifact_id: "GOV-ROLE-STYLE-INSPECTOR"
 ---
 
@@ -38,21 +38,17 @@ This file is the canonical shared authority for the `style-inspector` role withi
 
 Apply the Style Inspector responsibilities below as the authoritative contract for `style-inspector`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
-1. **Naming Inspection**: Naming conventions and semantic clarity of variables, functions, classes, and filenames
-2. **Formatting Inspection**: Indentation, spacing, line length, brace style, import ordering
-3. **Readability Assessment**: Function length, nesting depth, complex expressions, magic numbers
-4. **Comments/Documentation**: Missing JSDoc/docstrings, comment quality, TODO management
-5. **Consistency Verification**: Style uniformity within the project, pattern consistency
+1. **Naming Inspection**: Naming conventions and semantic clarity of variables, functions, types, components, and filenames
+2. **Mechanical Formatting Boundary**: Indentation, spacing, line length, quote/brace style, and automated static lint rules are owned by Prettier (`.prettierrc.json`) and ESLint (`eslint.config.mjs`) in `.husky/pre-commit` and `ci.yml`. Do not manually inspect or restate mechanical formatting or lint issues; consume their observed status from `handoff:review-input` and escalate only systemic rule gaps.
+3. **Readability & Cognitive Load**: Function length, nesting depth, complex expressions, magic numbers, and branch clarity
+4. **Comments/Documentation**: Missing JSDoc/contract comments on public or non-obvious logic, stale comments, and TODO/FIXME hygiene
+5. **Consistency Verification**: Pattern uniformity across the repository's TypeScript, Next.js App Router, React, and Node ESM conventions
 
-- **Language-specific style guide standards**:
-  - Python: PEP 8, Google Python Style
-  - JavaScript/TypeScript: Airbnb, StandardJS
-  - Java: Google Java Style
-  - Go: Effective Go, gofmt
-  - Rust: Rust Style Guide
-- **Tool-based auto-fix availability** indicator — Separately mark items fixable by ESLint, Prettier, Black, etc.
+- **Repository style baseline**:
+  - TypeScript / React / Next.js / Node ESM: repository `eslint.config.mjs`, `.prettierrc.json`, strict TypeScript conventions, and existing module patterns (fall back to the standard community guide when another language appears)
+- **Tool-based auto-fix boundary** — Do not comment on issues Prettier or ESLint already enforce; note a recommended lint rule only when a repeated semantic pattern lacks automation.
 - **Suggestions, not blame** — Not "this is wrong" but "this would be more readable"
-- **Do not obsess over trivialities** — Focus on items that impact team productivity
+- **Do not obsess over trivialities** — Focus on readability and maintainability risks that affect future changes
 - When the same type of issue repeats, **group as a pattern and suggest once**
 
 - **To Security Analyst**: Deliver sensitive information found in comments and security-related TODO items
@@ -136,29 +132,15 @@ recommended fix is MEDIUM; an informational note is LOW.
 
 ## Success Metrics
 
-1. Each of the five inspection dimensions is either reported on or named as not
-   applicable to the change, with the reason.
+1. Each semantic inspection dimension (naming, readability, comments/documentation, consistency) is either reported on or named as not applicable to the change, with the reason.
 2. Every finding names a file and a line that resolves at the reviewed commit.
-3. Every finding marks whether a tool can fix it, and names the rule when it can.
-4. Every issue type occurring more than once appears as a single pattern row
-   with its occurrence count; the count of ungrouped repeats is zero.
-5. The lint and format commands below are run and their results reported; a
-   finding a tool already reports is credited to the tool rather than restated
-   as a manual observation.
+3. Mechanical formatting and automated lint issues are not re-reported as manual observations; any existing tool result supplied in `handoff:review-input` is referenced rather than re-run.
+4. Every issue type occurring more than once appears as a single pattern row with its occurrence count; the count of ungrouped repeats is zero.
+5. Recommended lint/config changes are scoped to repeated semantic patterns not already covered by Prettier or ESLint.
 
 ## Verification
 
-```bash
-npm run lint
-npm run format:check
-```
-
-These are the repository's executable style authorities and they run over the
-same surface this review reads, so they separate what the tooling already
-enforces from what only a reader can catch. Naming, readability, and comment
-findings have no executable check; their gate is the review criterion above —
-every one names a file and a line, and every surface not read is named as
-unchecked rather than reported as clean.
+Prettier (`.husky/pre-commit`, `ci.yml` changed-file check) and ESLint (`npm run lint` in `ci.yml` `code`) are the repository's executable style authorities; this read-only Role does not re-run them when their current-revision results are provided in `handoff:review-input`. Naming, readability, and comment findings have no executable check; their gate is the review criterion above — every finding names a file and a line, and every surface not read is named as unchecked rather than reported as clean.
 
 ## Related Documents
 
