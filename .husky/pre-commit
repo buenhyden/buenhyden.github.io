@@ -16,13 +16,12 @@ if [ ! -d "./node_modules" ]; then
   exit 1
 fi
 
-# Read-only gate over the staged paths: formatting, lint, and the staged
-# document lifecycle and revision audits. It never rewrites the index; a
-# failure is fixed explicitly, reviewed and restaged.
+# Read-only staged-only gate: formatting, JS/TS lint, and staged document
+# lifecycle/revision audits. Full-repository boundary scans, typecheck, and
+# Vitest suites run once in PR CI rather than repeating on every local commit.
 git diff --cached --name-only --diff-filter=ACMR -z >"$STAGED"
 [ -s "$STAGED" ] || exit 0
 xargs -0 node ./node_modules/prettier/bin/prettier.cjs --check --ignore-unknown <"$STAGED"
-node scripts/validation/validate-repository-boundary.mjs
 if tr "\\000" "\\n" <"$STAGED" | grep -Eq "\\.(m?js|cjs|ts|tsx)$"; then
   tr "\\000" "\\n" <"$STAGED" | grep -E "\\.(m?js|cjs|ts|tsx)$" |
     tr "\\n" "\\000" | xargs -0 node ./node_modules/eslint/bin/eslint.js --no-warn-ignored

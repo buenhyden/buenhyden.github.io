@@ -2,7 +2,7 @@
 set -e
 
 # Git supplies one "<local ref> <local sha> <remote ref> <remote sha>" line per
-# updated ref on stdin. It is read once here because two consumers need it.
+# updated ref on stdin. It is read once here because multiple guards need it.
 REFS="$(cat)"
 
 # The repository's core.hooksPath shadows the operator's global one, so their
@@ -10,10 +10,16 @@ REFS="$(cat)"
 if [ -n "$REFS" ]; then printf '%s\n' "$REFS"; fi |
   sh "$(git rev-parse --show-toplevel)/scripts/ops/run-global-git-hook.sh" pre-push "$@"
 
+# Refuse direct pushes to permanent protected branches (`main`, `dev`).
+if printf '%s\n' "$REFS" | awk '$3 == "refs/heads/main" || $3 == "refs/heads/dev" { bad = 1 } END { exit !bad }'; then
+  echo "husky - direct push to 'main' or 'dev' is forbidden. Push a feature/* or hotfix/* branch and open a Pull Request." >&2
+  exit 1
+fi
+
 # A push that only deletes remote refs (local sha all zeros) carries no content.
 if ! printf '%s\n' "$REFS" | awk '$2 !~ /^0+$/ { found = 1 } END { exit !found }'; then
   echo "husky - deletion-only push; no repository QA needed"
   exit 0
 fi
 
-echo "husky - selected QA belongs to local integration; push does not repeat QA"
+echo "husky - protected-branch guard passed; repo QA runs in PR CI without duplication"
