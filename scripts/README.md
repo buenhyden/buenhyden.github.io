@@ -1,10 +1,10 @@
 ---
 title: "사이트 자동화"
-version: "3.0.1"
+version: "3.0.2"
 type: "common/service-readme"
 status: "active"
 owner: "backend-implementer"
-updated: "2026-12-18"
+updated: "2026-12-19"
 ---
 
 # 사이트 자동화
@@ -32,7 +32,7 @@ updated: "2026-12-18"
 | [lib/](./lib/)               | 가져오기 전용 공유 구현: 문서(`docs`), 런타임(`runtime`), Git(`git`), QA(`qa`), 작업공간(`workspace`) |
 | [validation/](./validation/) | 문서 프로필·색인·패키지 일관성·교차 링크·공개 경계·에이전트 검사기                                    |
 | [setup/](./setup/)           | 에이전트 공급자 투영·Skill 링크 생성                                                                  |
-| [ops/](./ops/)               | 에이전트 Hook 런타임·작업 공간 기억·전역 Git Hook 연결                                                |
+| [ops/](./ops/)               | 에이전트 Hook 런타임·작업 공간 기억·전역 Git Hook 연결·크로스플랫폼 Husky 설치                        |
 | [AGENTS.md](./AGENTS.md)     | 에이전트용 작업 루트 진입                                                                             |
 
 Related Documents:

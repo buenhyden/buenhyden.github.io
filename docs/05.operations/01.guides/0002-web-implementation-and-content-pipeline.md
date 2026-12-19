@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.0.0"
+version: "1.1.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -35,7 +35,7 @@ layer: "operations"
 
 - 저장소 루트에서 Node.js 26(`.nvmrc`, `package.json` `engines.node >=26`)과 `npm ci`로 설치된 의존성이 준비되어 있어야 합니다.
 - `next.config.ts`는 `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }`로 고정되어 있으므로 런타임 서버 기능(동적 API 라우트, 서버 세션, 요청 시 SSR)을 전제로 구현하지 않습니다.
-- 로컬 개발 서버는 `npm run dev`(`next dev --turbopack --hostname 127.0.0.1`)로 실행하고, 프로덕션 정적 내보내기는 `npm run prebuild` → `npm run build`(`next build --webpack`) → `./out` 순서로 생성합니다.
+- 로컬 개발 서버는 `npm run dev`(`next dev --turbopack --hostname 127.0.0.1`)로 실행하고, 프로덕션 정적 내보내기는 `npm run build`(`prebuild` 1회 자동 실행 후 `next build --webpack`)로 `./out`을 생성합니다.
 - 정적 내보내기 브라우저 회귀 검증(`npm run test:e2e`)을 실행하려면 Playwright Chromium이 설치되어 있어야 합니다.
 
 ### Authority
@@ -113,8 +113,9 @@ layer: "operations"
 
 #### 5. 로컬 개발 및 검증 실행 순서
 
+`npm run build`는 npm 라이프사이클 훅으로 `prebuild`를 1회 자동 실행하므로 빌드 직전에 `npm run prebuild`를 중복 호출하지 않습니다(`prebuild`만 단독으로 산출물 갱신할 때만 별도 실행).
+
 ```bash
-npm run prebuild
 npm run lint
 npm run typecheck
 npm run test:contracts
@@ -145,7 +146,7 @@ npm run test:e2e
 ### Next Action
 
 1. `src/lib/content-loader.ts`에서 `'use client'`로 넘길 때는 `import type`만 사용하고, 런타임 데이터는 Server Component(`page.tsx`)에서 직렬화된 plain object props로 전달합니다.
-2. `content/` 또는 `config/`를 변경했다면 항상 `npm run prebuild`를 먼저 실행한 뒤 `npm run build`와 `npm run verify:export`로 `./out/` 산출물을 재검증합니다.
+2. `content/` 또는 `config/`를 변경했다면 정적 산출물만 빠르게 갱신할 때는 `npm run prebuild`를, 전체 내보내기 검증까지 수행할 때는 `npm run build`(자동 `prebuild` 포함)와 `npm run verify:export`를 실행해 `./out/`을 재검증합니다.
 3. 공개 경계 위반, 초안 혼입, 또는 보안 정제 실패가 확인되면 [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) 기준에 따라 원인을 제거하고, 배포 관련 실패는 [RUN-0003](../03.runbooks/0003-deploy.md)의 중단·복구 절차를 따릅니다.
 
 관련 문서:

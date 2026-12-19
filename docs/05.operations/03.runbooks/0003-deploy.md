@@ -1,6 +1,6 @@
 ---
 title: "배포 Runbook"
-version: "2.2.0"
+version: "2.3.0"
 type: "operation/runbook"
 status: "active"
 owner: "devops-engineer"
@@ -20,7 +20,7 @@ layer: "operations"
 ### Targets
 
 이 저장소의 `.github/workflows/pages-build-deploy.yml`(Pages CI Build and Deploy)이 대상이다.
-이 workflow는 `main` push 또는 `main`에서의 수동 실행(`workflow_dispatch`)으로 현재 커밋만 빌드·검증·배포하며, 로컬에 벤더링된 `@buenhyden/design-system` (`vendor/design-system`)을 사용해 외부 비공개 저장소나 토큰 없이 자급자족으로 `./out`을 생성한다.
+이 workflow는 사이트 산출물에 영향이 있는 `main` push(`paths-ignore`로 문서·거버넌스·테스트 전용 푸시는 재배포를 생략) 또는 `main`에서의 수동 실행(`workflow_dispatch`)으로 현재 커밋만 빌드·검증·배포하며, 로컬에 벤더링된 `@buenhyden/design-system` (`vendor/design-system`)을 사용해 외부 비공개 저장소나 토큰 없이 자급자족으로 `./out`을 생성한다.
 
 ## Preflight
 
@@ -39,13 +39,13 @@ layer: "operations"
 
 ### Steps
 
-| Step | Action                                                                                     | Expected Result                                                 | On Failure                                   |
-| ---- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------- | -------------------------------------------- |
-| 1    | 배포 workflow 계약과 단위 테스트를 로컬에서 확인한다.                                      | 계약 검사와 `node --test`가 통과한다.                           | Stop Conditions에 따라 병합하지 않는다.      |
-| 2    | 자급자족 정적 빌드(`prebuild` -> `build` -> `verify:export`)와 테스트를 로컬에서 실행한다. | `./out` 검증, 계약/단위 테스트, Playwright E2E가 모두 통과한다. | 원인을 고친 뒤 다시 실행한다.                |
-| 3    | 병합·수동 실행·재시도·rollback의 작업 승인을 각각 확인한다.                                | 각 작업의 승인이 확인된다.                                      | 승인이 없으면 해당 작업을 진행하지 않는다.   |
-| 4    | `main`에 병합하거나 승인된 수동 실행을 한다.                                               | `build`·`deploy`·`smoke_post_deploy` 세 작업이 모두 성공한다.   | 실행 식별자와 오류 요약을 보존하고 중단한다. |
-| 5    | 공개 사이트의 HTML 서명, 피드/사이트맵, 404 동작을 확인하고 기록한다.                      | 실행 식별자와 배포 커밋·URL이 기록된다.                         | Escalation에 따라 다음 소유자에게 넘긴다.    |
+| Step | Action                                                                                                     | Expected Result                                                 | On Failure                                   |
+| ---- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------- |
+| 1    | 배포 workflow 계약과 단위 테스트를 로컬에서 확인한다.                                                      | 계약 검사와 `node --test`가 통과한다.                           | Stop Conditions에 따라 병합하지 않는다.      |
+| 2    | 자급자족 정적 빌드(`npm run build`[자동 `prebuild` 포함] -> `verify:export`)와 테스트를 로컬에서 실행한다. | `./out` 검증, 계약/단위 테스트, Playwright E2E가 모두 통과한다. | 원인을 고친 뒤 다시 실행한다.                |
+| 3    | 병합·수동 실행·재시도·rollback의 작업 승인을 각각 확인한다.                                                | 각 작업의 승인이 확인된다.                                      | 승인이 없으면 해당 작업을 진행하지 않는다.   |
+| 4    | `main`에 병합하거나 승인된 수동 실행을 한다.                                                               | `build`·`deploy`·`smoke_post_deploy` 세 작업이 모두 성공한다.   | 실행 식별자와 오류 요약을 보존하고 중단한다. |
+| 5    | 공개 사이트의 HTML 서명, 피드/사이트맵, 404 동작을 확인하고 기록한다.                                      | 실행 식별자와 배포 커밋·URL이 기록된다.                         | Escalation에 따라 다음 소유자에게 넘긴다.    |
 
 1. 배포 workflow 계약을 확인한다.
 
@@ -55,10 +55,9 @@ layer: "operations"
 
    기대 결과는 `.github/scripts/validate-pages-workflow.test.mjs`와 `.github/scripts/validate-pages-workflow.mjs` 모두 종료 코드 `0`이다.
 
-2. 정적 export 빌드와 감사를 로컬에서 실행한다.
+2. 정적 export 빌드와 감사를 로컬에서 실행한다(`npm run build`가 `prebuild`를 1회 자동 실행하므로 `prebuild`를 중복 선행 호출하지 않는다).
 
    ```bash
-   npm run prebuild
    npm run build
    npm run verify:export
    npm run test:contracts
@@ -69,7 +68,7 @@ layer: "operations"
    `prebuild`는 `scripts/media/build-content-media.mjs`, `scripts/validate/validate-config-contracts.mjs`, `scripts/content/generate-static-seo-and-search.mjs`를 순서대로 실행해 `public/{search-index.{ko,en}.json,rss.{ko,en}.xml,feed.xml,sitemap.xml,robots.txt,.nojekyll}`을 생성한다. `verify:export`는 `scripts/audit/verify-static-export.mjs`로 `./out/`의 `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크, 언어 격리, JSON-LD 안전성, 비즈니스/개발 잔재 부재를 검증한다.
 
 3. 병합, 수동 실행, 재시도, rollback의 작업 승인을 각각 확인한다.
-4. `dev -> main` 승격 PR(또는 `hotfix/* -> main` PR)에서 Release/Promotion Tier(`prebuild`, `build`, `verify:export`, `test:e2e`)가 통과한 뒤 `main`에 병합하거나 승인된 수동 실행을 한다. `pages-build-deploy.yml`은 중복 린트·단위·E2E를 반복하지 않고, `main`의 정확한 커밋에서 `npm ci` -> `npm run prebuild` -> `npm run build` -> `npm run verify:export`를 수행한 뒤 `./out` 경계(`out/content/*` 및 `*.md` 차단, 공개 `out/images/content/*` 허용)와 `actions/upload-pages-artifact@v5`가 패키징하는 비-숨김 공개 파일(`! -path '*/.*'`) 매니페스트의 `diff`·SHA-256 양방향 아카이브 무결성을 검증하고 `actions/deploy-pages`로 배포한다. `hotfix/*` 또는 `publication/*`를 `main`에 병합한 뒤에는 `dev`에 역병합해 동기화한다.
+4. `dev -> main` 승격 PR(또는 `hotfix/* -> main` PR)에서 Release/Promotion Tier(`build`[자동 `prebuild`], `verify:export`, `test:e2e`)가 통과한 뒤 `main`에 병합하거나 승인된 수동 실행을 한다. `pages-build-deploy.yml`은 문서·거버넌스·테스트 전용 푸시를 `paths-ignore`로 건너뛰며(수동 `workflow_dispatch`는 항상 실행), 중복 린트·단위·E2E·이중 `prebuild`를 반복하지 않고 `main`의 정확한 커밋에서 `cache: "npm"` 기반 `npm ci` -> `npm run build` -> `npm run verify:export`를 수행한 뒤 `./out` 경계(`out/content/*` 및 `*.md` 차단, 공개 `out/images/content/*` 허용)와 `actions/upload-pages-artifact@v5`가 패키징하는 비-숨김 공개 파일(`! -path '*/.*'`) 매니페스트의 `diff`·SHA-256 양방향 아카이브 무결성을 검증하고 `actions/deploy-pages`로 배포한다. `hotfix/*` 또는 `publication/*`를 `main`에 병합한 뒤에는 `dev`에 역병합해 동기화한다.
 5. 배포 완료 후 `smoke_post_deploy`가 `/`, `/ko/`, `/en/`, `/ko/archive/`, `/en/archive/`, `/ko/pages/about/`, `/en/pages/about/`, `/ko/pages/projects/`, `/ko/pages/skills/`, `/ko/privacy/`, 정적 피드/사이트맵 및 `404` 응답의 `data-site-signature`와 `data-source-sha`를 검증한다.
 
 ### Stop Conditions
