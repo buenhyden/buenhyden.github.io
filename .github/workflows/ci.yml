@@ -75,6 +75,10 @@ jobs:
                 docs/* | .agents/* | .claude/* | .codex/* | scripts/validation/* | scripts/lib/docs/* | README.md | PRODUCT.md | DESIGN.md | AGENTS.md | CLAUDE.md | RTK.md | CHANGELOG.md | */README.md | */AGENTS.md | */CLAUDE.md)
                   docs_gov=true
                   ;;
+                src/lib/content-loader.ts | tests/contracts/*)
+                  app_code=true
+                  content_config=true
+                  ;;
                 content/* | config/* | public/* | src/generated/*)
                   content_config=true
                   ;;
@@ -167,9 +171,9 @@ jobs:
           done < <(git rev-list --no-merges "${BASE_SHA}..HEAD")
 
   content_contracts:
-    name: Content & Draft Contracts (Integration)
+    name: Content, Structure & Corpus Contracts
     needs: changes
-    if: needs.changes.outputs.target_branch == 'dev' && needs.changes.outputs.content_config == 'true'
+    if: (needs.changes.outputs.target_branch == 'dev' || needs.changes.outputs.is_promotion != 'true') && needs.changes.outputs.content_config == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -194,15 +198,17 @@ jobs:
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
 
-      - name: Validate config contracts and draft guard
+      - name: Validate config, structure, draft guard, and corpus contracts
         shell: bash
         run: |
           set -euo pipefail
           npm run validate:config-contracts
           npm run validate:draft-guard:strict
+          npm run validate:content-structure
+          npm run test:contracts
 
   code:
-    name: Code, Contract & Unit Checks
+    name: Code, Unit & Integration Checks
     needs: changes
     if: (needs.changes.outputs.app_code == 'true' || needs.changes.outputs.workflows == 'true') && needs.changes.outputs.is_promotion != 'true'
     runs-on: ubuntu-latest
@@ -229,14 +235,15 @@ jobs:
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
 
-      - name: Lint, Typecheck, Contract & Unit Tests
+      - name: Lint, Typecheck, Copy Scan, Unit & Integration Tests
         if: needs.changes.outputs.app_code == 'true'
         run: |
           set -euo pipefail
           npm run lint
           npm run typecheck
-          npm run test:contracts
+          npm run validate:public-copy
           npm run test:unit
+          npm run test:integration
 
       - name: Workflow policy contract tests (dev integration)
         if: needs.changes.outputs.workflows == 'true' && needs.changes.outputs.target_branch != 'main'
@@ -348,9 +355,12 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-chromium-${{ steps.pw_version.outputs.version }}
 
-      - name: Validate draft guard
+      - name: Validate draft guard and content structure
         shell: bash
-        run: npm run validate:draft-guard:strict
+        run: |
+          set -euo pipefail
+          npm run validate:draft-guard:strict
+          npm run validate:content-structure
 
       - name: Build and verify static export
         shell: bash
