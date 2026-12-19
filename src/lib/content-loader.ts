@@ -1127,7 +1127,7 @@ export function computeBidirectionalBacklinks(bundle: {
   const toExpRef = (x: LoadedExperience): BacklinkRef => ({
     kind: "experience",
     slug: x.id,
-    title: `${x.company} — ${x.designation}`,
+    title: `${x.company} · ${x.designation}`,
     href: x.href,
     locale,
     track: x.track,
@@ -2027,7 +2027,7 @@ export function buildStaticSearchIndex(
       locale: exp.locale,
       slug: exp.id,
       url: exp.href,
-      title: `${exp.company} — ${exp.designation}`,
+      title: `${exp.company} · ${exp.designation}`,
       summary: exp.responsibilities.join(" "),
       track: exp.track,
       date: exp.year,

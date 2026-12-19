@@ -118,9 +118,9 @@ export function HomeLandingView({
               href={`/${locale}/archive/`}
               variant="primary"
               size="md"
-              className="whitespace-nowrap"
+              className="whitespace-nowrap text-sm!"
             >
-              <span className="inline-flex items-center gap-2 whitespace-nowrap">
+              <span className="inline-flex items-center gap-2 whitespace-nowrap text-sm">
                 <span>{dict.home.heroPrimaryCta}</span>
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </span>
@@ -129,9 +129,9 @@ export function HomeLandingView({
               href={`/${locale}/pages/about/`}
               variant="secondary"
               size="md"
-              className="whitespace-nowrap"
+              className="whitespace-nowrap text-sm!"
             >
-              <span className="whitespace-nowrap">
+              <span className="whitespace-nowrap text-sm">
                 {dict.home.heroSecondaryCta}
               </span>
             </ActionButton>
@@ -147,7 +147,7 @@ export function HomeLandingView({
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <h2
               id="home-latest-heading"
-              className="font-serif text-2xl font-semibold text-ink sm:text-3xl"
+              className="font-serif text-2xl font-semibold text-ink"
             >
               {dict.home.latestHeading}
             </h2>
@@ -209,7 +209,7 @@ export function HomeLandingView({
                     <span aria-hidden="true">·</span>
                     <span>{s.totalParts} parts</span>
                   </div>
-                  <h3 className="mt-2 font-serif text-xl font-semibold text-ink">
+                  <h3 className="mt-2 font-serif text-lg font-semibold text-ink">
                     {s.title}
                   </h3>
                   <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-secondary">
@@ -244,7 +244,7 @@ export function HomeLandingView({
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <h2
               id="home-projects-heading"
-              className="font-serif text-2xl font-semibold text-ink sm:text-3xl"
+              className="font-serif text-2xl font-semibold text-ink"
             >
               {dict.home.featuredProjectsHeading}
             </h2>

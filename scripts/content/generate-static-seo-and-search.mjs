@@ -57,8 +57,8 @@ function toIsoDate(dateStr) {
 function buildRssXml(bundle, feedFilename) {
   const isEn = bundle.locale === "en";
   const channelTitle = isEn
-    ? "buenhyden — The Greatest Risk is Comfort"
-    : "buenhyden — 안주하지 않는 학습과 일상의 기록";
+    ? "buenhyden · The Greatest Risk is Comfort"
+    : "buenhyden · 안주하지 않는 학습과 일상의 기록";
   const channelDesc = isEn
     ? "Personal editorial archive covering software systems, AI agents, learning notes, and everyday reflections."
     : "백엔드·플랫폼·DevOps 엔지니어의 기술 기록, 학습 노트, 일상의 소회와 프로젝트 아카이브.";
