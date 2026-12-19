@@ -35,10 +35,17 @@ export const viewport: Viewport = {
 };
 
 /**
+ * Canonical Naver Hangeul MaruBuri WOFF2 (400 / 600) with font-display: swap.
+ * Inlined in <head> so the browser discovers WOFF2 URLs immediately on HTML parse
+ * without an extra stylesheet round-trip (replaces the retired 404 maruburi.css URL).
+ */
+const MARUBURI_FONT_FACE_CSS = `@font-face{font-family:"MaruBuri";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}@font-face{font-family:"MaruBuri";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;}`;
+
+/**
  * Tiny synchronous before-paint theme hydration script preventing FOUC
  * (reads `buenhyden-spatial-theme` or `prefers-color-scheme` before first paint).
  */
-const THEME_INIT_SCRIPT = `(function(){try{var k="buenhyden-spatial-theme";var saved=localStorage.getItem(k);var sys=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var metas=document.querySelectorAll('meta[name="color-scheme"]');if(saved==="light"||saved==="dark"){metas.forEach(function(m){m.setAttribute("content",saved);});document.documentElement.setAttribute("data-theme",saved);document.documentElement.style.colorScheme=saved;}else{metas.forEach(function(m){m.setAttribute("content","light dark");});document.documentElement.setAttribute("data-theme",sys);document.documentElement.style.colorScheme=sys;}document.documentElement.setAttribute("data-skin","blog");}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var k="buenhyden-spatial-theme";var saved=localStorage.getItem(k);var sys=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var active=(saved==="light"||saved==="dark")?saved:sys;document.documentElement.setAttribute("data-theme",active);document.documentElement.style.colorScheme=active;document.documentElement.setAttribute("data-skin","blog");}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -74,10 +81,7 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
-        <link
-          rel="stylesheet"
-          href="https://hangeul.pstatic.net/maruburi/maruburi.css"
-        />
+        <style dangerouslySetInnerHTML={{ __html: MARUBURI_FONT_FACE_CSS }} />
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"

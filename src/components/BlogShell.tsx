@@ -62,12 +62,14 @@ function readInitialTheme(): ThemeMode {
 
 function syncColorSchemeMeta(override: ThemeMode | null) {
   const value = override ?? "light dark";
-  const metas = document.querySelectorAll<HTMLMetaElement>(
-    'meta[name="color-scheme"]',
+  const metas = Array.from(
+    document.querySelectorAll<HTMLMetaElement>('meta[name="color-scheme"]'),
   );
-  metas.forEach((meta) => {
-    meta.setAttribute("content", value);
-  });
+  if (metas.length === 0) return;
+  metas[0].setAttribute("content", value);
+  for (let i = 1; i < metas.length; i += 1) {
+    metas[i].remove();
+  }
 }
 
 function swapLocaleInPathname(

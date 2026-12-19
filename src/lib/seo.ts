@@ -68,8 +68,8 @@ export function buildLocalizedMetadata(input: {
 }): Metadata {
   const siteName =
     input.locale === "en"
-      ? "buenhyden — The Greatest Risk is Comfort"
-      : "buenhyden — 안주하지 않는 학습과 일상의 기록";
+      ? "buenhyden · The Greatest Risk is Comfort"
+      : "buenhyden · 안주하지 않는 학습과 일상의 기록";
 
   const languages: Record<string, string> = {};
   if (input.counterpartCheck) {
