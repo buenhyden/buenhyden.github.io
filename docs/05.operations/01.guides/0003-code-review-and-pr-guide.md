@@ -1,8 +1,8 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "0.1.0"
+version: "1.0.0"
 type: "operation/guide"
-status: "draft"
+status: "active"
 owner: "doc-writer"
 updated: "2026-12-19"
 artifact_id: "GDE-0003"
