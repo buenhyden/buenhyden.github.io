@@ -4,7 +4,8 @@
 // - No repository secrets (no NODE_AUTH_TOKEN), no private repo clone
 // - Official actions/* pinned to full 40-char commit SHAs
 // - Least-privilege permissions per job (`build`: contents: read; `deploy`: pages/id-token; `smoke_post_deploy`: {})
-// - Runs `npm run prebuild` -> `npm run build` -> `npm run verify:export` in order
+// - Runs `npm run build` (which triggers `prebuild` once) -> `npm run verify:export` in order
+// - Skips non-site docs/governance pushes via `paths-ignore` without ever ignoring `content/**`
 // - Uploads `./out` directly via `actions/upload-pages-artifact` and verifies live routes + 404.
 import fs from "node:fs";
 import path from "node:path";
@@ -30,7 +31,6 @@ const EXPECTED_JOB_NEEDS = new Map([
 const BUILD_COMMANDS = [
   "vendor/design-system/package.json",
   "npm ci --no-audit --no-fund",
-  "npm run prebuild",
   "npm run build",
   "npm run verify:export",
 ];
@@ -116,6 +116,10 @@ export function validateWorkflowText(raw) {
   );
   if (!/^ {2}push:\n {4}branches: \[main\]\s*$/m.test(on))
     errors.push("workflow must run on push to main");
+  if (/^\s*-\s*["']?(?:content\/|\*\*\/\*\.md)/m.test(on))
+    errors.push(
+      "push paths-ignore must never exclude content/** or all markdown files",
+    );
   if (!/^ {2}workflow_dispatch:\s*$/m.test(on))
     errors.push("workflow must allow a manual run");
   if (
@@ -171,6 +175,10 @@ export function validateWorkflowText(raw) {
     errors.push("build must check out only this commit");
   if (!/persist-credentials: false/.test(build))
     errors.push("checkout must not persist credentials");
+  if (/^\s*npm run prebuild\s*$/m.test(build))
+    errors.push(
+      "build must not call npm run prebuild explicitly before npm run build (npm runs prebuild automatically)",
+    );
   let last = -1;
   for (const command of BUILD_COMMANDS) {
     const at = build.indexOf(command);

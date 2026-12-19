@@ -88,11 +88,16 @@ test("default permissions must be denied", () => {
   );
 });
 
-test("only push to main and a manual run may trigger it", () => {
+test("only push to main and a manual run may trigger it, and content/** is never ignored", () => {
   assertRejects(
     "on:\n  push:\n    branches: [main]",
     "on:\n  push:\n    branches: [dev]",
     "push to main",
+  );
+  assertRejects(
+    '      - "docs/**"',
+    '      - "content/**"',
+    "never exclude content/**",
   );
   assertRejects(
     "  workflow_dispatch:\n",
@@ -171,16 +176,21 @@ test("build checks out only this commit on main and verifies vendored design-sys
   );
 });
 
-test("build runs prebuild -> build -> verify:export in order", () => {
+test("build runs build (with automatic prebuild) -> verify:export without duplicate prebuild", () => {
   assertRejects(
     "          npm run verify:export\n",
     "",
     "npm run verify:export",
   );
   assertRejects(
-    "          npm run prebuild\n          npm run build\n",
-    "          npm run build\n          npm run prebuild\n",
+    "          npm run build\n          npm run verify:export\n",
+    "          npm run verify:export\n          npm run build\n",
     "out of order",
+  );
+  assertRejects(
+    "          npm run build\n",
+    "          npm run prebuild\n          npm run build\n",
+    "must not call npm run prebuild explicitly",
   );
 });
 
@@ -252,7 +262,7 @@ test("live checks cover canonical routes, feeds, identity and 404 without redire
   );
 });
 
-test("the contract workflow runs these tests and the checker", () => {
+test("the contract workflow runs these tests and the checker on main PRs only", () => {
   const contract = read(contractPath);
   assert.match(
     contract,
@@ -262,10 +272,11 @@ test("the contract workflow runs these tests and the checker", () => {
     contract,
     /node \.github\/scripts\/validate-pages-workflow\.mjs/,
   );
+  assert.match(contract, /^ {2}pull_request:\n {4}branches:\n {6}- main$/m);
   assert.match(contract, /^permissions:\n {2}contents: read$/m);
 });
 
-test("the CI workflow routes non-duplicated tiers across dev and main, reads no secret and pins its actions", () => {
+test("the CI workflow routes non-duplicated 4-way tiers across dev and main, reads no secret and pins its actions", () => {
   const ci = read(path.resolve(scriptDir, "../workflows/ci.yml"));
   assert.doesNotMatch(ci, /secrets\./);
   assert.doesNotMatch(ci, /pull_request_target/);
@@ -273,21 +284,34 @@ test("the CI workflow routes non-duplicated tiers across dev and main, reads no 
   assert.match(ci, /branches: \[main, dev\]/);
   for (const m of ci.matchAll(/uses:\s*([^\s#]+)/g))
     assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
+  assert.match(ci, /app_code=true/);
+  assert.match(ci, /content_config=true/);
+  assert.match(ci, /docs_gov=true/);
+  assert.match(ci, /workflows=true/);
   assert.match(
     ci,
-    /content\/\* \| config\/\* \| public\/images\/\* \| src\/generated\/\*\) publication=true ;;/,
+    /if: needs\.changes\.outputs\.target_branch == 'dev' && needs\.changes\.outputs\.content_config == 'true'/,
   );
   assert.match(
     ci,
-    /if: needs\.changes\.outputs\.target_branch == 'dev' && needs\.changes\.outputs\.publication == 'true'/,
+    /if: \(needs\.changes\.outputs\.app_code == 'true' \|\| needs\.changes\.outputs\.workflows == 'true'\) && needs\.changes\.outputs\.is_promotion != 'true'/,
   );
+  assert.match(ci, /if: needs\.changes\.outputs\.docs_gov == 'true'/);
   assert.match(
     ci,
-    /if: needs\.changes\.outputs\.code == 'true' && needs\.changes\.outputs\.is_promotion != 'true'/,
+    /if: needs\.changes\.outputs\.target_branch == 'main' && \(needs\.changes\.outputs\.app_code == 'true' \|\| needs\.changes\.outputs\.content_config == 'true' \|\| needs\.changes\.outputs\.workflows == 'true'\)/,
   );
-  assert.match(
+  assert.match(ci, /validate-cross-links\.mjs/);
+  assert.match(ci, /npx --no-install commitlint/);
+  assert.equal(
+    (ci.match(/validate:boundary/g) ?? []).length,
+    1,
+    "repository boundary check must run once in commit_and_boundary without duplication",
+  );
+  assert.doesNotMatch(
     ci,
-    /if: needs\.changes\.outputs\.target_branch == 'main' && \(needs\.changes\.outputs\.publication == 'true' \|\| needs\.changes\.outputs\.code == 'true'\)/,
+    /^\s*npm run prebuild\s*$/m,
+    "ci.yml must not invoke npm run prebuild explicitly before npm run build",
   );
 });
 
