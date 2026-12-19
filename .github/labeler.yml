@@ -12,14 +12,27 @@
   - head-branch: ["^chore/.*"]
 "dependencies":
   - head-branch: ["^dependabot/.*"]
+"promotion":
+  - head-branch: ["^dev$"]
 
-# A publication pull request from blog-data: published posts, media, and taxonomy.
+# A publication pull request from blog-data must originate from a publication/* branch.
 "publication":
+  - head-branch: ["^publication/.*"]
+
+# High-risk security, CI/CD, governance, or vendored design-system changes.
+"risk: high":
   - changed-files:
       - any-glob-to-any-file:
-          - "content/**/*"
-          - "public/images/content/**/*"
-          - "config/taxonomy/**/*"
+          - ".github/**/*"
+          - ".husky/**/*"
+          - "vendor/design-system/**/*"
+          - "src/lib/content-loader.ts"
+          - "src/lib/safe-json-ld.ts"
+          - "src/lib/seo.ts"
+          - "docs/00.workspace/**/*"
+          - "next.config.ts"
+          - "package.json"
+          - "package-lock.json"
 
 "web":
   - changed-files:
