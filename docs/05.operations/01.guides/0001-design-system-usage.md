@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.1.1"
+version: "1.1.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -73,19 +73,19 @@ layer: "operations"
 - **역할 분리**: 기본 3-평면 반대방향 포인터 시차(`.nb-hero-plane-0/1/2`), 독서 진행률 헤어라인(`.nb-reading-progress`), 인라인 스크롤 그림자(`.nb-scroll-fade-right`), 네이티브 `<dialog>`/`popover` 전환, `prefers-reduced-motion` 가드는 모두 `parallax-motion.css`가 소유합니다. `src/app/globals.css`에는 사이트 고유 포컬 보정과 반응형 예외만 둡니다.
 - **분리 스킨 금지**: `styles/themes/business.css`와 `styles/themes/service.css`는 이 공개 블로그 저장소에서 import하지 않습니다.
 
-#### 2. 웹폰트 `<head>` 로딩 계약 (`src/app/layout.tsx`)
+#### 2. 웹폰트 로딩 계약 (`src/app/layout.tsx`, `src/app/globals.css`)
 
-`typography-maruburi.css`는 CSS `@import` 네트워크 폭포수를 피하기 위해 폰트 파일을 직접 내려받지 않으므로, 호스트 앱의 `src/app/layout.tsx` `<head>`가 `preconnect`와 `<link rel="stylesheet">`를 함께 선언해야 합니다.
+`typography-maruburi.css`는 CSS `@import` 네트워크 폭포수를 피하기 위해 폰트 파일을 직접 내려받지 않으므로, 호스트 앱이 `preconnect`와 폰트 소스를 직접 선언합니다.
 
-- `MaruBuri` (`https://hangeul.pstatic.net/maruburi/maruburi.css`): 한국어 세리프 제목(`--font-serif`)
-- `Pretendard Variable` (`https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css`): 본문·UI(`--font-sans`)
-- `Newsreader` · `JetBrains Mono` (`fonts.googleapis.com`): 라틴 광학 세리프 및 코드/고정폭 메타(`--font-mono`)
+- `MaruBuri` (`src/app/layout.tsx` `<head>` 인라인 `<style>` `@font-face` `font-weight: 400 / 600`, `font-display: swap` → `https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-{Regular,SemiBold}.woff2`, `preconnect` 포함): 한국어 세리프 제목(`--font-serif`, 구 `maruburi/maruburi.css` 404 경로 대체)
+- `Pretendard Variable` (`layout.tsx` `<link rel="stylesheet">` → `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css`): 본문·UI(`--font-sans`)
+- `Newsreader` · `JetBrains Mono` (`layout.tsx` `<link rel="stylesheet">` → `fonts.googleapis.com`): 라틴 광학 세리프 및 코드/고정폭 메타(`--font-mono`)
 
 #### 3. 테마 · `color-scheme` 동기화 (`src/app/layout.tsx`, `src/components/BlogShell.tsx`)
 
 - `src/app/layout.tsx`는 `export const viewport: Viewport`에 `colorScheme: "light dark"`를 선언하고 수동 `<meta name="color-scheme">` 태그를 중복 작성하지 않습니다.
-- 초기 페인트 전 FOUC 방지 인라인 스크립트(`THEME_INIT_SCRIPT`)가 `localStorage["buenhyden-spatial-theme"]` 오버라이드가 있으면 해당 값(`light` 또는 `dark`)을, 없으면 `"light dark"`를 `<meta name="color-scheme">`에 동기화합니다.
-- `BlogShell.tsx`는 테마 토글 시 새 테마가 현재 OS 선호(`prefers-color-scheme`)와 같으면 저장된 오버라이드를 삭제해 시스템 추종 상태로 복귀시키고, 다르면 명시적 오버라이드를 저장합니다. 또한 `storage` 이벤트로 다른 탭과 동기화하며 `nb-warm-opposite-theme` 커스텀 이벤트를 발행해 오프스크린 썸네일도 즉시 전환합니다.
+- 초기 페인트 전 FOUC 방지 인라인 스크립트(`THEME_INIT_SCRIPT`)는 `localStorage["buenhyden-spatial-theme"]` 또는 `prefers-color-scheme`를 읽어 `data-theme`과 `documentElement.style.colorScheme`만 선반영합니다(하이드레이션 전 `<meta name="color-scheme">`를 변형하지 않아 React 19 헤드 조정 시 태그 중복을 방지합니다).
+- `BlogShell.tsx`는 하이드레이션 이후 `syncColorSchemeMeta()`로 `<meta name="color-scheme">`를 단일 노드로 유지·동기화하며, 테마 토글 시 새 테마가 현재 OS 선호(`prefers-color-scheme`)와 같으면 저장된 오버라이드를 삭제해 시스템 추종 상태로 복귀시킵니다. 또한 `storage` 이벤트로 다른 탭과 동기화하며 `nb-warm-opposite-theme` 커스텀 이벤트를 발행해 오프스크린 썸네일도 즉시 전환합니다.
 
 #### 4. 핵심 프리미티브 활용 규칙
 
@@ -121,7 +121,7 @@ npm run test:e2e
 - `npm run test:e2e`가 `375px`, `768px`, `1440px` 세 뷰포트에서 아래 불변식을 모두 통과합니다:
   - 단일 `<main>` 랜드마크 (`document.querySelectorAll("main").length === 1`)
   - 단일 `<meta name="color-scheme">` (`length === 1`, 초기 `"light dark"`)
-  - `MaruBuri` · `Pretendard Variable` 스타일시트 `<link>` 존재
+  - `MaruBuri` `@font-face` 등록·로드 및 `Pretendard Variable` 스타일시트 `<link>` 존재
   - `.nb-hero-plane-0/1/2` 3-평면 패럴랙스 존재 및 `.nb-hero-scroll-cue` `0`개
   - 모바일 `375px` 캐러셀 카드 폭 `<=` 트랙 폭(좌우 텍스트 비-잘림), 가로 오버플로우 `0`, 깨진 이미지 `0`
 - `npm run verify:export`가 `./out/`의 링크·이미지·언어 격리·공개 경계를 종료 코드 `0`으로 통과합니다.
@@ -130,7 +130,7 @@ npm run test:e2e
 
 ### Symptoms
 
-- **한글 제목·본문이 시스템 폰트로 폴백됨**: `src/app/layout.tsx`에 `preconnect`만 있고 `maruburi.css` 또는 `pretendardvariable-dynamic-subset.min.css`의 `<link rel="stylesheet">`가 빠졌을 때 발생합니다.
+- **한글 제목·본문이 시스템 폰트로 폴백됨**: `src/app/layout.tsx` `<head>`의 `MaruBuri` WOFF2 `@font-face`(`hangeul_static/webfont/MaruBuri/`) 또는 `pretendardvariable-dynamic-subset.min.css` `<link rel="stylesheet">`가 빠지거나 404 URL을 참조할 때 발생합니다.
 - **패럴랙스가 평면적으로 보이거나 모든 레이어가 같은 방향으로 움직임**: `src/app/globals.css`에서 `@buenhyden/design-system/styles/parallax-motion.css` import가 누락되었거나 수동 `.nb-hero-plane-*` 규칙이 `parallax-motion.css`를 덮어쓴 경우입니다.
 - **모바일 `375–390px`에서 주제 카드 텍스트가 좌우로 잘림**: `PortalWindowCarousel` 양옆 `<`/`>` 버튼이 모바일 트랙 폭을 좁혀 고정 폭 카드가 클리핑되는 경우입니다.
 - **접근성 감사에서 중첩 `<main>` 또는 중복 `<meta name="color-scheme">`가 감지됨**: `BlogShell.tsx`에 `<main>`을 중복 선언했거나 `layout.tsx` `<head>`에 수동 `<meta name="color-scheme">`를 추가로 작성한 경우입니다.

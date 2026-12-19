@@ -31,10 +31,11 @@ for (const vp of VIEWPORTS) {
         `Horizontal scroll overflow on / at ${vp.name}`,
       ).toBe(0);
 
-      const landingChecks = await page.evaluate(() => {
+      const landingChecks = await page.evaluate(async () => {
+        await document.fonts.ready;
         const mainCount = document.querySelectorAll("main").length;
-        const hasMaruBuri = Boolean(
-          document.querySelector('link[href*="maruburi.css"]'),
+        const hasMaruBuri = Array.from(document.fonts).some((f) =>
+          f.family.replace(/["']/g, "").includes("MaruBuri"),
         );
         const hasPretendard = Boolean(
           document.querySelector('link[href*="pretendard"]'),
@@ -51,6 +52,9 @@ for (const vp of VIEWPORTS) {
           'main a[href="/ko/archive/"]',
         );
         const ctaHeight = cta ? cta.getBoundingClientRect().height : 0;
+        const ctaFontSize = cta
+          ? parseFloat(getComputedStyle(cta).fontSize)
+          : 0;
         const portalImgCount = document.querySelectorAll(
           'a[href^="/ko/archive/?topic="] img',
         ).length;
@@ -78,6 +82,7 @@ for (const vp of VIEWPORTS) {
           colorScheme,
           scrollCueCount,
           ctaHeight,
+          ctaFontSize,
           portalImgCount,
           portalCardFitsTrack,
           planes,
@@ -91,6 +96,7 @@ for (const vp of VIEWPORTS) {
       expect(landingChecks.scrollCueCount).toBe(0);
       expect(landingChecks.ctaHeight).toBeGreaterThan(0);
       expect(landingChecks.ctaHeight).toBeLessThanOrEqual(52);
+      expect(landingChecks.ctaFontSize).toBeGreaterThanOrEqual(13);
       expect(landingChecks.portalImgCount).toBe(12);
       expect(landingChecks.portalCardFitsTrack).toBe(true);
       expect(landingChecks.planes).toEqual([true, true, true]);
@@ -158,6 +164,10 @@ for (const vp of VIEWPORTS) {
         readerCanScrollX,
         `Horizontal scroll overflow on entry reader at ${vp.name}`,
       ).toBe(0);
+      const readerColorSchemeCount = await page.evaluate(
+        () => document.querySelectorAll('meta[name="color-scheme"]').length,
+      );
+      expect(readerColorSchemeCount).toBe(1);
 
       expect(consoleErrors).toEqual([]);
     });
