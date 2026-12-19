@@ -169,6 +169,8 @@ export const koDictionary: BlogDictionary = {
     groupPages: "안내",
     recentLabel: "최근 검색어",
     clearRecent: "전체 삭제",
+    removeRecentSuffix: "최근 검색어 삭제",
+    closeLabel: "검색 닫기",
     resetLabel: "초기화",
     noResultsPrefix: "검색 결과가 없습니다:",
     noResultsHint:

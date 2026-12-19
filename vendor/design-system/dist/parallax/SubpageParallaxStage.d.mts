@@ -1,5 +1,6 @@
 import React from 'react';
 import { ThemeMode, CategoryAccentId } from '../tokens.mjs';
+import { AbstractVisualSlot } from '../media/AbstractVisualStage.mjs';
 import { SystemAssetVariant } from './OptimizedSystemDualLayer.mjs';
 
 interface SubpageParallaxStageProps {
@@ -19,6 +20,8 @@ interface SubpageParallaxStageProps {
     daySrc?: string;
     /** Resolved Midnight wide banner image `src` string */
     nightSrc?: string;
+    /** Optional 0KB token-driven abstract visual stage (or custom visual node) replacing bitmap banner */
+    abstractVisual?: AbstractVisualSlot;
     dayAlt?: string;
     nightAlt?: string;
     theme?: ThemeMode;
@@ -43,7 +46,7 @@ interface SubpageParallaxStageProps {
  * - Bottom safe padding `pb-24 sm:pb-26 lg:pb-28` preserving >= 56px breathing room above `-mt-12` decks.
  * - Zero downward `+Y` parallax shift on foreground header copy & CTAs.
  */
-declare function SubpageParallaxStage({ kicker, eyebrow, metaLine, title, description, dayVariant, nightVariant, daySrc, nightSrc, dayAlt, nightAlt, theme, tintOverlayClass, categoryTone, lcpPriority, onIdleOppositeDecode, focalPositionClass, containedPreview, actions, }: SubpageParallaxStageProps): React.JSX.Element;
+declare function SubpageParallaxStage({ kicker, eyebrow, metaLine, title, description, dayVariant, nightVariant, daySrc, nightSrc, abstractVisual, dayAlt, nightAlt, theme, tintOverlayClass, categoryTone, lcpPriority, onIdleOppositeDecode, focalPositionClass, containedPreview, actions, }: SubpageParallaxStageProps): React.JSX.Element;
 declare const SpatialSubStage: typeof SubpageParallaxStage;
 
 export { SpatialSubStage, SubpageParallaxStage, type SubpageParallaxStageProps };

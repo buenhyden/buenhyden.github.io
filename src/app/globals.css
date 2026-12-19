@@ -2,43 +2,16 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "katex/dist/katex.min.css";
+@import "@buenhyden/design-system/styles/tailwind-theme.css";
 @import "@buenhyden/design-system/styles/themes/blog.css";
 @import "@buenhyden/design-system/styles/parallax-motion.css";
+@import "@buenhyden/design-system/styles/prose.css";
 @import "@buenhyden/design-system/styles/print-reader.css";
 
 @source "../../vendor/design-system/dist";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-@theme inline {
-  --color-canvas: var(--nb-canvas);
-  --color-canvas-subtle: var(--nb-canvas-subtle);
-  --color-surface: var(--nb-surface);
-  --color-surface-elevated: var(--nb-surface-elevated);
-  --color-ink: var(--nb-ink);
-  --color-ink-secondary: var(--nb-ink-secondary);
-  --color-ink-muted: var(--nb-ink-muted);
-  --color-accent: var(--nb-accent);
-  --color-accent-soft: var(--nb-accent-soft);
-  --color-category: var(--nb-category-accent);
-  --color-category-soft: var(--nb-category-soft);
-  --color-rim: var(--nb-rim);
-  --shadow-elevation: var(--nb-elevation);
-
-  --font-serif:
-    "DS-Latin-Serif", "Newsreader", "MaruBuri", "MaruBuriOTF", "AppleMyungjo",
-    Georgia, serif;
-  --font-sans:
-    "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
-    "Segoe UI", "Noto Sans JP", sans-serif;
-  --font-mono:
-    "JetBrains Mono", "Fira Code", "Pretendard Variable", ui-monospace,
-    SFMono-Regular, monospace;
-}
-
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     color-scheme: light dark;
     background-color: var(--nb-canvas);
@@ -55,12 +28,6 @@
     color-scheme: dark;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
   body {
     background-color: var(--nb-canvas);
     color: var(--nb-ink);
@@ -75,200 +42,26 @@
   }
 }
 
-/* Reader Font-Size Toggle Scale */
-.reader-article-prose {
-  --reader-font-size: 1rem;
-  font-size: var(--reader-font-size);
-  line-height: 1.86;
-  color: var(--nb-ink);
-}
+/* ============================================================================
+ * Blog-Specific Editorial Prose Refinements
+ * (Base `.ds-prose` / `.reader-article-prose`, `[data-reader-size]` scale, and
+ * Shiki `--shiki-light` / `--shiki-dark` rules come from
+ * `@buenhyden/design-system/styles/prose.css`.)
+ * ============================================================================ */
 
-.reader-article-prose[data-reader-size="sm"] {
-  --reader-font-size: 0.9375rem;
-}
-
-.reader-article-prose[data-reader-size="md"] {
-  --reader-font-size: 1rem;
-}
-
-.reader-article-prose[data-reader-size="lg"] {
-  --reader-font-size: 1.09375rem;
-}
-
-.reader-article-prose[data-reader-size="xl"] {
-  --reader-font-size: 1.1875rem;
-}
-
+/* Entry H1 is rendered in SubpageParallaxStage; suppress duplicate markdown H1 */
 .reader-article-prose h1 {
   display: none;
 }
 
-.reader-article-prose h2 {
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--nb-ink);
-  scroll-margin-top: 6rem;
-}
-
-.reader-article-prose h3 {
-  margin-top: 1.9rem;
-  margin-bottom: 0.75rem;
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--nb-ink);
-  scroll-margin-top: 6rem;
-}
-
+/* Korean phrase-preserving line wrap inside long-form prose */
 .reader-article-prose p {
-  margin-top: 1.15rem;
-  margin-bottom: 1.15rem;
-  color: var(--nb-ink);
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
-.reader-article-prose a {
-  color: var(--nb-category-accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.reader-article-prose ul,
-.reader-article-prose ol {
-  margin-top: 1rem;
-  margin-bottom: 1.25rem;
-  padding-left: 1.5rem;
-}
-
-.reader-article-prose ul {
-  list-style-type: disc;
-}
-
-.reader-article-prose ol {
-  list-style-type: decimal;
-}
-
-.reader-article-prose li {
-  margin-top: 0.45rem;
-  margin-bottom: 0.45rem;
-}
-
+/* Prevent wide markdown tables from causing horizontal scroll overflow on 375px viewports */
 .reader-article-prose table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.75rem 0;
-  font-size: 0.9rem;
   display: block;
   overflow-x: auto;
-}
-
-.reader-article-prose th,
-.reader-article-prose td {
-  border: 1px solid var(--nb-rim);
-  padding: 0.65rem 0.85rem;
-  text-align: left;
-  vertical-align: top;
-}
-
-.reader-article-prose th {
-  background-color: var(--nb-canvas-subtle);
-  font-weight: 600;
-}
-
-.reader-article-prose blockquote {
-  margin: 1.5rem 0;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--nb-rim);
-  border-radius: 0.875rem;
-  background-color: var(--nb-canvas-subtle);
-  color: var(--nb-ink-secondary);
-}
-
-.reader-article-prose :not(pre) > code {
-  font-family: var(--font-mono);
-  font-size: 0.86em;
-  padding: 0.15rem 0.4rem;
-  border-radius: 0.375rem;
-  border: 1px solid var(--nb-rim);
-  background-color: var(--nb-canvas-subtle);
-}
-
-/* Shiki Dual-Theme Code Blocks */
-.reader-article-prose pre.shiki {
-  margin: 1.5rem 0;
-  padding: 1.15rem 1.25rem;
-  border-radius: 0.875rem;
-  border: 1px solid var(--nb-rim);
-  background-color: var(--nb-surface);
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.7;
-}
-
-.reader-article-prose pre.shiki span {
-  color: var(--shiki-light);
-}
-
-html[data-theme="dark"] .reader-article-prose pre.shiki {
-  background-color: var(--nb-surface);
-}
-
-html[data-theme="dark"] .reader-article-prose pre.shiki span {
-  color: var(--shiki-dark);
-}
-
-/* ============================================================================
- * Site-Specific Parallax Framing & Responsive Carousel Refinements
- * (Base 3-plane opposing parallax, reading hairline, scroll shadows, and
- * reduced-motion guards come from @buenhyden/design-system/styles/parallax-motion.css)
- * ============================================================================ */
-
-.nb-parallax-layer {
-  transform-origin: center center;
-}
-
-.nb-hero-plane-2 {
-  transform-origin: 92% 92%;
-}
-
-/* Korean editorial copy inside the hero panel stays cleanly phrase-wrapped */
-:lang(ko) .nb-hero-editorial-panel p {
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-
-/* Desktop & tablet focal crop for Daily topic card so the mug stays comfortably inside frame */
-[aria-roledescription="carousel"] a[data-category="daily"] img {
-  object-position: 78% 55% !important;
-}
-
-/* Mobile portrait sightline framing: keep timber window frame + distant mountain ridges visible */
-@media (max-width: 767px) {
-  [data-ds-hero-track] .nb-hero-plane-0 img,
-  [data-ds-hero-track] .nb-hero-plane-1 img,
-  [data-ds-hero-track] .nb-hero-plane-2 img {
-    object-position: 70% 56% !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nb-hero-editorial-panel {
-    opacity: 1 !important;
-  }
-}
-
-/* Mobile touch carousel: drop side arrow squeeze so full card copy never clips on 375-390px screens */
-@media (max-width: 639px) {
-  [aria-roledescription="carousel"] > div > button {
-    display: none;
-  }
-
-  [aria-roledescription="carousel"] a[data-category] {
-    width: min(17.5rem, 86%);
-  }
 }

@@ -20,14 +20,28 @@ declare const buenhydenTailwindPreset: {
                 readonly category: "var(--nb-category-accent)";
                 readonly 'category-soft': "var(--nb-category-soft)";
                 readonly rim: "var(--nb-rim)";
+                readonly 'control-border': "var(--nb-control-border)";
+                readonly info: "var(--nb-info)";
+                readonly 'info-soft': "var(--nb-info-soft)";
+                readonly 'info-rim': "var(--nb-info-rim)";
+                readonly success: "var(--nb-success)";
+                readonly 'success-soft': "var(--nb-success-soft)";
+                readonly 'success-rim': "var(--nb-success-rim)";
+                readonly warning: "var(--nb-warning)";
+                readonly 'warning-soft': "var(--nb-warning-soft)";
+                readonly 'warning-rim': "var(--nb-warning-rim)";
+                readonly danger: "var(--nb-danger)";
+                readonly 'danger-soft': "var(--nb-danger-soft)";
+                readonly 'danger-rim': "var(--nb-danger-rim)";
+                readonly error: "var(--nb-error, var(--nb-danger))";
             };
             readonly boxShadow: {
                 readonly elevation: "var(--nb-elevation)";
             };
             readonly fontFamily: {
-                readonly serif: readonly ["var(--font-noto-serif-kr)", "Georgia", "Cambria", "serif"];
-                readonly sans: readonly ["var(--font-plus-jakarta)", "-apple-system", "BlinkMacSystemFont", "\"Apple SD Gothic Neo\"", "\"Pretendard\"", "\"Noto Sans KR\"", "sans-serif"];
-                readonly mono: readonly ["var(--font-jetbrains-mono)", "ui-monospace", "SFMono-Regular", "monospace"];
+                readonly serif: readonly ["var(--font-serif)", "\"DS-Latin-Serif\"", "\"Newsreader\"", "\"MaruBuri\"", "\"AppleMyungjo\"", "Georgia", "serif"];
+                readonly sans: readonly ["var(--font-sans)", "\"Pretendard Variable\"", "\"Pretendard\"", "-apple-system", "BlinkMacSystemFont", "\"Segoe UI\"", "sans-serif"];
+                readonly mono: readonly ["var(--font-mono)", "\"JetBrains Mono\"", "\"Fira Code\"", "ui-monospace", "SFMono-Regular", "monospace"];
             };
         };
     };

@@ -36,12 +36,15 @@ interface CommandPaletteModalProps {
     footerLeftHint?: string;
     footerRightSummary?: string;
     ariaLabel?: string;
+    inputAriaLabel?: string;
+    closeLabel?: string;
+    removeRecentLabel?: (term: string) => string;
 }
 /**
  * `<CommandPaletteModal />` (`@buenhyden/design-system/patterns/CommandPaletteModal`)
  * Domain-agnostic `⌘K` Command Search Palette with scope filtering, keyboard
  * ArrowUp/ArrowDown/Enter navigation, recent query chips, and zero-result recovery.
  */
-declare function CommandPaletteModal({ open, onClose, query, onQueryChange, items, groups, onSelectItem, allScopeLabel, placeholder, resetLabel, recentSearches, recentLabel, clearRecentLabel, onSelectRecent, onRemoveRecent, onClearRecent, noResultsTitle, noResultsHint, emptyRecoverySlot, footerLeftHint, footerRightSummary, ariaLabel, }: CommandPaletteModalProps): React.JSX.Element;
+declare function CommandPaletteModal({ open, onClose, query, onQueryChange, items, groups, onSelectItem, allScopeLabel, placeholder, resetLabel, recentSearches, recentLabel, clearRecentLabel, onSelectRecent, onRemoveRecent, onClearRecent, noResultsTitle, noResultsHint, emptyRecoverySlot, footerLeftHint, footerRightSummary, ariaLabel, inputAriaLabel, closeLabel, removeRecentLabel, }: CommandPaletteModalProps): React.JSX.Element;
 
 export { type CommandPaletteGroup, type CommandPaletteItem, CommandPaletteModal, type CommandPaletteModalProps };

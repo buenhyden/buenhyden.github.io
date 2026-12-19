@@ -11,6 +11,10 @@ interface EditorialAdSlotProps {
     external?: boolean;
     /** Visual emphasis style (`house` uses primary ink CTA; `sponsored` uses bordered surface CTA) */
     tone?: 'house' | 'sponsored';
+    /** Optional custom render slot (e.g. external ad network mount) receiving lazy activation state */
+    adRenderSlot?: (activated: boolean) => React.ReactNode;
+    /** Optional CLS-reserving minimum height class override (defaults to `min-h-[120px]`) */
+    minHeightClass?: string;
     ariaLabel?: string;
     className?: string;
 }
@@ -20,6 +24,6 @@ interface EditorialAdSlotProps {
  * surface discipline (`border border-rim bg-canvas-subtle/50 shadow-none`),
  * `250px` `IntersectionObserver` lazy-mounting, and `@media print` suppression (`data-ds-block="editorial-ad"`).
  */
-declare function EditorialAdSlot({ variant, kicker, title, description, ctaLabel, ctaHref, external, tone, ariaLabel, className, }: EditorialAdSlotProps): React.JSX.Element;
+declare function EditorialAdSlot({ variant, kicker, title, description, ctaLabel, ctaHref, external, tone, adRenderSlot, minHeightClass, ariaLabel, className, }: EditorialAdSlotProps): React.JSX.Element;
 
 export { EditorialAdSlot, type EditorialAdSlotProps, type EditorialAdSlotVariant };

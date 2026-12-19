@@ -1,5 +1,12 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
+import {
+  DESIGN_SYSTEM_FONT_PRECONNECTS,
+  LATIN_MONO_CDN_STYLESHEET_URL,
+  MARUBURI_FONT_FACE_CSS,
+  PRETENDARD_CDN_STYLESHEET_URL,
+  createThemeInitScript,
+} from "@buenhyden/design-system/theme/before-paint";
 import { SITE_METADATA_BASE } from "@/lib/seo";
 import "./globals.css";
 
@@ -35,17 +42,14 @@ export const viewport: Viewport = {
 };
 
 /**
- * Canonical Naver Hangeul MaruBuri WOFF2 (400 / 600) with font-display: swap.
- * Inlined in <head> so the browser discovers WOFF2 URLs immediately on HTML parse
- * without an extra stylesheet round-trip (replaces the retired 404 maruburi.css URL).
+ * Synchronous before-paint theme hydration script from `@buenhyden/design-system/theme/before-paint`.
+ * Reads `buenhyden-spatial-theme` or `prefers-color-scheme` and sets `data-theme`, `data-skin`,
+ * and `documentElement.style.colorScheme` without mutating `<meta name="color-scheme">` (React 19 safe).
  */
-const MARUBURI_FONT_FACE_CSS = `@font-face{font-family:"MaruBuri";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}@font-face{font-family:"MaruBuri";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;}`;
-
-/**
- * Tiny synchronous before-paint theme hydration script preventing FOUC
- * (reads `buenhyden-spatial-theme` or `prefers-color-scheme` before first paint).
- */
-const THEME_INIT_SCRIPT = `(function(){try{var k="buenhyden-spatial-theme";var saved=localStorage.getItem(k);var sys=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var active=(saved==="light"||saved==="dark")?saved:sys;document.documentElement.setAttribute("data-theme",active);document.documentElement.style.colorScheme=active;document.documentElement.setAttribute("data-skin","blog");}catch(e){}})();`;
+const THEME_INIT_SCRIPT = createThemeInitScript({
+  storageKey: "buenhyden-spatial-theme",
+  skin: "blog",
+});
 
 export default function RootLayout({
   children,
@@ -65,31 +69,19 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link
-          rel="preconnect"
-          href="https://hangeul.pstatic.net"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preconnect"
-          href="https://cdn.jsdelivr.net"
-          crossOrigin="anonymous"
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
+        {DESIGN_SYSTEM_FONT_PRECONNECTS.map((href) => (
+          <link
+            key={href}
+            rel="preconnect"
+            href={href}
+            crossOrigin={
+              href === "https://fonts.googleapis.com" ? undefined : "anonymous"
+            }
+          />
+        ))}
         <style dangerouslySetInnerHTML={{ __html: MARUBURI_FONT_FACE_CSS }} />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
-        />
+        <link rel="stylesheet" href={PRETENDARD_CDN_STYLESHEET_URL} />
+        <link rel="stylesheet" href={LATIN_MONO_CDN_STYLESHEET_URL} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-accent-soft selection:text-accent">

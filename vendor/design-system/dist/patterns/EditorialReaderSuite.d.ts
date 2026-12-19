@@ -25,6 +25,8 @@ interface ScalableTocProps {
 declare function ScalableToc({ sections, activeSectionId, title, maxCollapsedItems, expandLabel, collapseLabel, tone, className, }: ScalableTocProps): React.JSX.Element | null;
 interface DualThemeCodeBlockProps {
     code: string;
+    /** Optional pre-highlighted HTML (e.g., Shiki dual-theme markup using `--shiki-light` / `--shiki-dark`) */
+    highlightedHtml?: string;
     filename?: string;
     language?: string;
     caption?: string;
@@ -39,7 +41,7 @@ interface DualThemeCodeBlockProps {
  * Dual-lighting syntax frame with scroll-edge shadows, clipboard button,
  * `aria-live` accessibility status, and optional caption.
  */
-declare function DualThemeCodeBlock({ code, filename, language, caption, copyLabel, copiedLabel, copiedAnnouncement, tone, className, }: DualThemeCodeBlockProps): React.JSX.Element | null;
+declare function DualThemeCodeBlock({ code, highlightedHtml, filename, language, caption, copyLabel, copiedLabel, copiedAnnouncement, tone, className, }: DualThemeCodeBlockProps): React.JSX.Element | null;
 interface EditorialCalloutColumn {
     id: string;
     label: string;
@@ -126,5 +128,28 @@ interface PrevNextBridgeProps {
  * articles, project case studies, capability domains, and documentation chapters.
  */
 declare function PrevNextBridge({ prev, next, ariaLabel, onHoverHref, className, }: PrevNextBridgeProps): React.JSX.Element | null;
+interface SeriesDigestEntry {
+    id: string;
+    title: string;
+    href: string;
+    meta?: string;
+    current?: boolean;
+}
+interface SeriesDigestBoxProps {
+    kicker?: string;
+    seriesTitle: string;
+    entries: readonly SeriesDigestEntry[];
+    defaultOpen?: boolean;
+    currentBadgeLabel?: string;
+    tone?: 'accent' | 'category';
+    onHoverHref?: (href: string) => void;
+    className?: string;
+}
+/**
+ * `<SeriesDigestBox />` (`@buenhyden/design-system/patterns/EditorialReaderSuite`)
+ * Native `<details>` / `<summary>` multi-part series index box with `tabular-nums`
+ * episode counter and `aria-current="page"` indicator for the active article.
+ */
+declare function SeriesDigestBox({ kicker, seriesTitle, entries, defaultOpen, currentBadgeLabel, tone, onHoverHref, className, }: SeriesDigestBoxProps): React.JSX.Element | null;
 
-export { DualThemeCodeBlock, type DualThemeCodeBlockProps, EditorialCallout, type EditorialCalloutColumn, type EditorialCalloutProps, MetadataSlipCard, type MetadataSlipCardProps, type MetadataSlipRow, PrevNextBridge, type PrevNextBridgeLink, type PrevNextBridgeProps, ScalableToc, type ScalableTocProps, type TocSectionItem };
+export { DualThemeCodeBlock, type DualThemeCodeBlockProps, EditorialCallout, type EditorialCalloutColumn, type EditorialCalloutProps, MetadataSlipCard, type MetadataSlipCardProps, type MetadataSlipRow, PrevNextBridge, type PrevNextBridgeLink, type PrevNextBridgeProps, ScalableToc, type ScalableTocProps, SeriesDigestBox, type SeriesDigestBoxProps, type SeriesDigestEntry, type TocSectionItem };

@@ -1,5 +1,6 @@
 import React from 'react';
 import { CategoryAccentId, ThemeMode } from '../tokens.js';
+import { AbstractVisualSlot } from '../media/AbstractVisualStage.js';
 import { SystemAssetVariant } from '../parallax/OptimizedSystemDualLayer.js';
 
 interface UnifiedArchiveCardProps {
@@ -19,6 +20,8 @@ interface UnifiedArchiveCardProps {
     nightThumbSrc?: string;
     dayThumbAlt?: string;
     nightThumbAlt?: string;
+    /** Optional 0KB token-driven abstract visual stage (or custom visual node) replacing bitmap thumbnail */
+    abstractVisual?: AbstractVisualSlot;
     placeholderLabel?: string;
     theme?: ThemeMode;
     /** Optional micro-overlay in top-left of thumbnail (e.g., location/status caption) */
@@ -41,6 +44,6 @@ interface UnifiedArchiveCardProps {
  * Tier-2 flat hairline inset discipline (`border border-rim bg-canvas-subtle/50 shadow-none`)
  * and stretched-link accessibility (zero nested `<a>` tags).
  */
-declare function UnifiedArchiveCard({ href, title, excerpt, layout, categoryTone, kickerLabel, codeLabel, dateLabel, durationLabel, seriesLabel, dayThumbVariant, nightThumbVariant, dayThumbSrc, nightThumbSrc, dayThumbAlt, nightThumbAlt, placeholderLabel, theme, thumbnailOverlay, microSubtitle, secondaryLink, readLabel, onBeforeNavigate, onHoverHref, }: UnifiedArchiveCardProps): React.JSX.Element;
+declare function UnifiedArchiveCard({ href, title, excerpt, layout, categoryTone, kickerLabel, codeLabel, dateLabel, durationLabel, seriesLabel, dayThumbVariant, nightThumbVariant, dayThumbSrc, nightThumbSrc, dayThumbAlt, nightThumbAlt, abstractVisual, placeholderLabel, theme, thumbnailOverlay, microSubtitle, secondaryLink, readLabel, onBeforeNavigate, onHoverHref, }: UnifiedArchiveCardProps): React.JSX.Element;
 
 export { UnifiedArchiveCard, type UnifiedArchiveCardProps };

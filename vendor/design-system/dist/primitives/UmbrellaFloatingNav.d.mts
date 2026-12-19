@@ -56,6 +56,8 @@ interface UmbrellaFloatingNavProps {
     readingProgress?: number | null;
     openMenuLabel?: string;
     closeMenuLabel?: string;
+    /** Accessible label for the primary `<nav>` landmark (defaults to `"Primary"`, avoiding redundant "Navigation" role repetition) */
+    primaryNavLabel?: string;
     /** Renders relative inside a catalog showcase box instead of fixed at viewport top */
     containedPreview?: boolean;
     /**
@@ -73,6 +75,6 @@ interface UmbrellaFloatingNavProps {
  * keyboard Escape dismissal, 1.5px reading progress hairline, and `< 768px` mobile sheet.
  * 100% prop-driven (zero hardcoded site strings or IndexedDB dependencies).
  */
-declare function UmbrellaFloatingNav({ brandName, brandHref, isBrandActive, umbrellaGroups, directLinks, onOpenSearch, searchLabel, searchShortcutHint, locales, activeLocale, onSelectLocale, localeSectionLabel, theme, onToggleTheme, themeToggleLabel, primaryAction, readingProgress, openMenuLabel, closeMenuLabel, containedPreview, hideAtTop, onNavigateHref, onHoverHref, }: UmbrellaFloatingNavProps): React.JSX.Element;
+declare function UmbrellaFloatingNav({ brandName, brandHref, isBrandActive, umbrellaGroups, directLinks, onOpenSearch, searchLabel, searchShortcutHint, locales, activeLocale, onSelectLocale, localeSectionLabel, theme, onToggleTheme, themeToggleLabel, primaryAction, readingProgress, openMenuLabel, closeMenuLabel, primaryNavLabel, containedPreview, hideAtTop, onNavigateHref, onHoverHref, }: UmbrellaFloatingNavProps): React.JSX.Element;
 
 export { type DirectNavItem, UmbrellaFloatingNav, type UmbrellaFloatingNavProps, type UmbrellaMenuChildItem, type UmbrellaNavGroup };

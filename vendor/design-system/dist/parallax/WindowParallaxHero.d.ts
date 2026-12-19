@@ -1,5 +1,6 @@
 import React from 'react';
 import { ThemeMode } from '../tokens.js';
+import { AbstractVisualSlot } from '../media/AbstractVisualStage.js';
 import { SystemAssetVariant } from './OptimizedSystemDualLayer.js';
 
 interface ParallaxPlaneAssetPair {
@@ -9,6 +10,7 @@ interface ParallaxPlaneAssetPair {
     nightSrc?: string;
     dayAlt?: string;
     nightAlt?: string;
+    focalClassName?: string;
 }
 interface WindowParallaxHeroPlanes {
     horizon?: ParallaxPlaneAssetPair;
@@ -18,6 +20,8 @@ interface WindowParallaxHeroPlanes {
 interface WindowParallaxHeroProps {
     /** 3 spatial planes (Plane 0: Horizon, Plane 1: Midplane Aperture, Plane 2: Foreground Bokeh) */
     planes?: WindowParallaxHeroPlanes;
+    /** Optional 0KB token-driven abstract visual stage (or custom visual node) replacing bitmap planes */
+    abstractVisual?: AbstractVisualSlot;
     theme?: ThemeMode;
     kicker?: string;
     title: string;
@@ -43,8 +47,18 @@ interface WindowParallaxHeroProps {
      *   and Plane 1 RGBA cutout (`z-10`) with zero boxed chrome.
      */
     titleLayer?: 'foreground-card' | 'z-sandwiched';
+    /**
+     * Sightline alignment when `titleLayer="z-sandwiched"`:
+     * - `'center'` (default): centered monumental title.
+     * - `'aperture-right'`: aligns the title into a right-side open window aperture (`md:pl-[36%]`)
+     *   so an opaque left-side Plane 1 wall never occludes the headline.
+     * - `'aperture-left'`: aligns the title into a left-side open pocket (`md:pr-[36%]`).
+     */
+    zTitleAlign?: 'center' | 'aperture-right' | 'aperture-left';
     /** Prioritize active-theme LCP image decode */
     lcpPriority?: boolean;
+    /** Optional shared `object-position` / focal framing classes for viewport framing mode */
+    focalClassName?: string;
     onIdleOppositeDecode?: (inactiveSrc: string) => void;
     /** Optional custom sticky scroll track height */
     trackHeightClass?: string;
@@ -59,6 +73,6 @@ interface WindowParallaxHeroProps {
  * Uses `IntersectionObserver` (`rootMargin: '120px 0px'`) to dynamically promote `will-change: transform`
  * strictly while visible in viewport, reclaiming GPU VRAM once scrolled into the cover deck.
  */
-declare function WindowParallaxHero({ planes, theme, kicker, title, description, metaItems, actions, scrollCueText, scrollCueSubtext, framing, titleLayer, lcpPriority, onIdleOppositeDecode, trackHeightClass, containedPreview, manualProgress, }: WindowParallaxHeroProps): React.JSX.Element;
+declare function WindowParallaxHero({ planes, abstractVisual, theme, kicker, title, description, metaItems, actions, scrollCueText, scrollCueSubtext, framing, titleLayer, zTitleAlign, lcpPriority, focalClassName, onIdleOppositeDecode, trackHeightClass, containedPreview, manualProgress, }: WindowParallaxHeroProps): React.JSX.Element;
 
 export { type ParallaxPlaneAssetPair, WindowParallaxHero, type WindowParallaxHeroPlanes, type WindowParallaxHeroProps };

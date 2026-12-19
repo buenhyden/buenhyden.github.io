@@ -174,6 +174,8 @@ export const enDictionary: BlogDictionary = {
     groupPages: "Pages",
     recentLabel: "Recent searches",
     clearRecent: "Clear all",
+    removeRecentSuffix: "Remove recent search",
+    closeLabel: "Close search",
     resetLabel: "Reset",
     noResultsPrefix: "No results for",
     noResultsHint: "Try another term or fewer keywords to broaden your search.",

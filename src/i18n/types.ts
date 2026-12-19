@@ -135,6 +135,8 @@ export interface BlogDictionary {
     groupPages: string;
     recentLabel: string;
     clearRecent: string;
+    removeRecentSuffix: string;
+    closeLabel: string;
     resetLabel: string;
     noResultsPrefix: string;
     noResultsHint: string;

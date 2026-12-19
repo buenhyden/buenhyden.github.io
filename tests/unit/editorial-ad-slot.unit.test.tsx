@@ -87,4 +87,74 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       vi.stubGlobal("IntersectionObserver", OriginalIO);
     }
   });
+
+  it("pushes adsbygoogle only once across parent re-renders when AdSense client ID is configured", async () => {
+    const OriginalIO = globalThis.IntersectionObserver;
+    class ImmediateIntersectionObserver {
+      private cb: IntersectionObserverCallback;
+      constructor(cb: IntersectionObserverCallback) {
+        this.cb = cb;
+      }
+      observe(target: Element) {
+        this.cb(
+          [{ isIntersecting: true, target } as IntersectionObserverEntry],
+          this as unknown as IntersectionObserver,
+        );
+      }
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+    }
+    vi.stubGlobal("IntersectionObserver", ImmediateIntersectionObserver);
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT_ID", "ca-pub-test-123456");
+    const pushSpy = vi.fn();
+    (
+      window as unknown as { adsbygoogle?: { push: typeof pushSpy } }
+    ).adsbygoogle = { push: pushSpy };
+    const existingScript = document.createElement("script");
+    existingScript.dataset.buenhydenAdsense = "true";
+    document.head.appendChild(existingScript);
+
+    try {
+      vi.resetModules();
+      const { BlogEditorialAdSlot: FreshAdSlot } =
+        await import("@/components/EditorialAdSlot");
+
+      const { container, rerender } = render(
+        <FreshAdSlot
+          variant="article-footer"
+          adSlotId="slot-01"
+          fallbackKicker="추천 시리즈"
+          fallbackTitle="폴백 제목"
+          fallbackDescription="폴백 설명"
+          fallbackCtaLabel="더 보기"
+          fallbackCtaHref="/ko/archive/"
+        />,
+      );
+
+      rerender(
+        <FreshAdSlot
+          variant="article-footer"
+          adSlotId="slot-01"
+          fallbackKicker="추천 시리즈 (재렌더)"
+          fallbackTitle="폴백 제목"
+          fallbackDescription="폴백 설명"
+          fallbackCtaLabel="더 보기"
+          fallbackCtaHref="/ko/archive/"
+        />,
+      );
+
+      expect(container.firstElementChild?.getAttribute("data-ad-mode")).toBe(
+        "adsense-lazy",
+      );
+      expect(pushSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllEnvs();
+      vi.stubGlobal("IntersectionObserver", OriginalIO);
+      delete (window as unknown as { adsbygoogle?: unknown }).adsbygoogle;
+      document.querySelector('script[data-buenhyden-adsense="true"]')?.remove();
+    }
+  });
 });
