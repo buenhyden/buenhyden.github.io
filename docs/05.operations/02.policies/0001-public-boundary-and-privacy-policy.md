@@ -1,6 +1,6 @@
 ---
 title: "공개 경계·보안·개인정보 운영 정책"
-version: "1.1.0"
+version: "1.1.1"
 type: "operation/policy"
 status: "active"
 owner: "security-analyst"
@@ -55,8 +55,8 @@ layer: "operations"
 ### Mechanisms
 
 - **모든 PR 공통 관문(`commit_and_boundary`)**: `.github/workflows/ci.yml`이 PR당 1회 `npm run validate:boundary`, PR 변경 파일 Prettier `--check`, Commitlint 범위 검증(`dev -> main` 승격 PR 제외)을 강제합니다.
-- **로컬·통합 PR(`feature/* -> dev`)**: 변경 경로(4분류)에 따라 `content_contracts`(`validate:config-contracts`, `validate:draft-guard:strict`), `code`(`lint`, `typecheck`, `test:contracts`, `test:unit`; `.github/**` 변경 시 `test:workflows`), `documents`(프로필·`validate-cross-links`·5개 색인·패키지·에이전트·수명주기 범위)를 비중복 실행합니다.
-- **승격·발행·긴급 PR(`dev`/`hotfix/*`/`publication/* -> main`)**: 사이트·콘텐츠·워크플로 변경이 포함된 경우 `release_verification`이 `validate:draft-guard:strict` → 단일 `npm run build`(자동 `prebuild`) → `verify:export` → 캐시된 Playwright `test:e2e`를 강제하며, `validate-pages-contract.yml`(`validate`)가 Pages 배포 워크플로 계약을 검증합니다.
+- **로컬·통합 PR(`feature/* -> dev`)**: 변경 경로(4분류)에 따라 `content_contracts`(`validate:config-contracts`, `validate:draft-guard:strict`, `validate:content-structure`, `test:contracts`), `code`(`lint`, `typecheck`, `validate:public-copy`, `test:unit`, `test:integration`; `.github/**` 변경 시 `test:workflows`), `documents`(프로필·`validate-cross-links`·5개 색인·패키지·에이전트·수명주기 범위)를 비중복 실행합니다.
+- **승격·발행·긴급 PR(`dev`/`hotfix/*`/`publication/* -> main`)**: 사이트·콘텐츠·워크플로 변경이 포함된 경우 `release_verification`이 `validate:draft-guard:strict` · `validate:content-structure` → 단일 `npm run build`(자동 `prebuild`) → `verify:export` → 캐시된 병렬 Playwright `test:e2e`(`@axe-core/playwright` WCAG AA 포함)를 강제하며, `validate-pages-contract.yml`(`validate`)가 Pages 배포 워크플로 계약을 검증합니다.
 - **프로덕션 배포(`main`)**: `.github/workflows/pages-build-deploy.yml`이 사이트 산출물 변경 푸시(문서·거버넌스·테스트 전용 푸시는 `paths-ignore`로 생략, `workflow_dispatch`는 항상 실행)에 대해 자급자족 단일 `npm run build` → `verify:export`, `./out` 대 Pages tar 아카이브 목록 비교(`diff`) 및 SHA-256 해시 확인, 배포 후 `smoke_post_deploy`를 수행합니다. 구체적인 실행·중단·복구 명령은 [RUN-0003](../03.runbooks/0003-deploy.md)을 따릅니다.
 - **실패 시 조치**: 위 검사 중 하나라도 실패하면 PR 병합과 Pages 아티팩트 업로드를 차단하고, 위반 원인을 제거한 뒤 실패한 검사를 다시 실행해 통과 증적을 확보합니다.
 
