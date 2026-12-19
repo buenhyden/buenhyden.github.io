@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io"
-version: "3.1.0"
+version: "3.1.1"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
@@ -47,8 +47,8 @@ Playwright 정적 내보내기 E2E 검증에는 Chromium이 필요합니다. 비
 npm ci
 npm run prebuild
 npm run typecheck
-npm run test:contracts
 npm run test:unit
+npm run test:integration
 npm run dev
 ```
 
@@ -56,16 +56,16 @@ npm run dev
 
 자주 쓰는 명령:
 
-| 목적                      | 명령                                                                                                                                                   |
-| :------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Git 훅 등록(크로스플랫폼) | `npm run prepare`                                                                                                                                      |
-| 빌드 전 생성·검증         | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                                 |
-| 개발·정적 빌드            | `npm run dev`, `npm run build`(자동 `prebuild` 포함), `npm run build:ci`                                                                               |
-| 정적 코드 검사            | `npm run lint`, `npm run format:check`, `npm run typecheck`                                                                                            |
-| 계약·단위·워크플로 테스트 | `npm run test:contracts`, `npm run test:unit`, `npm run test:workflows`                                                                                |
-| 공개 경계·초안·문서·보안  | `npm run validate:config-contracts`, `npm run validate:boundary`, `npm run validate:draft-guard:strict`, `npm run validate:docs`, `npm run audit:deps` |
-| 정적 내보내기 감사·E2E    | `npm run verify:export`, `npm run test:e2e`                                                                                                            |
-| 종합 품질 관문            | `npm run quality:gate`                                                                                                                                 |
+| 목적                      | 명령                                                                                                                                                                                                                         |
+| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Git 훅 등록(크로스플랫폼) | `npm run prepare`                                                                                                                                                                                                            |
+| 빌드 전 생성·검증         | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                                                                                                       |
+| 개발·정적 빌드            | `npm run dev`, `npm run build`(자동 `prebuild` 포함), `npm run build:ci`                                                                                                                                                     |
+| 정적 코드 검사            | `npm run lint`, `npm run format:check`, `npm run typecheck`                                                                                                                                                                  |
+| 단위·통합·계약·워크플로   | `npm run test:unit`, `npm run test:integration`, `npm run test:contracts`, `npm run test:workflows`                                                                                                                          |
+| 공개 경계·초안·문구·구조  | `npm run validate:config-contracts`, `npm run validate:content-structure`, `npm run validate:public-copy`, `npm run validate:boundary`, `npm run validate:draft-guard:strict`, `npm run validate:docs`, `npm run audit:deps` |
+| 정적 내보내기 감사·E2E    | `npm run verify:export`, `npm run test:e2e`                                                                                                                                                                                  |
+| 종합 품질 관문            | `npm run quality:gate`                                                                                                                                                                                                       |
 
 ## Repository Map
 
@@ -80,7 +80,7 @@ npm run dev
 | [public/](./public/)                                       | 경량 `.avif`/`.webp` 공개 이미지 및 `prebuild` 생성 정적 피드·검색 색인                                     |
 | [root-files/](./root-files/README.md)                      | 공개 루트 선언·사이트 확인 원본(`ads.txt` 등)                                                               |
 | [scripts/](./scripts/README.md)                            | 미디어·SEO/검색 생성, 정적 내보내기 감사, 설정·문서·경계 검증, 테스트 서버, 에이전트·Husky 자동화           |
-| [tests/](./tests/README.md)                                | Vitest 계약(`contracts/`)·단위(`unit/`), Playwright `./out` E2E(`e2e/`) 테스트                              |
+| [tests/](./tests/README.md)                                | Vitest 3계층(`unit/`·`integration/`·`contracts/`), Playwright 병렬·WCAG AA E2E(`e2e/`) 테스트               |
 | [.github/](./.github/)                                     | 4분류 자급자족 CI·Pages 배포·워크플로 계약·Release Please·Dependabot·라벨러·PR 템플릿                       |
 | [.husky/](./.husky/)                                       | 로컬 Git 훅(커밋 전 staged 검사, 커밋 메시지 Commitlint, `main`/`dev` 직접 푸시 차단)                       |
 | [docs/](./docs/README.md)                                  | Stage 00~99 요구사항·아키텍처·명세·운영 가이드(`GDE-0001~0002`)·정책(`POL-0001`)·Runbook(`RUN-0003`)·템플릿 |
@@ -126,8 +126,8 @@ npm run dev
 - 브랜치 전략은 실무 축약형("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`", 긴급 수정 `hotfix/*` -> `main` 후 `dev` 역병합, Dependabot은 `dev` 대상)을 따르며, 로컬 Git 훅(`.husky/`)은 `npm ci` 시 크로스플랫폼 `npm run prepare`로 자동 등록됩니다.
 
 1. 모든 PR은 공통 관문(`commit_and_boundary`: `validate:boundary` 1회, 변경 파일 Prettier `--check`, Commitlint 범위 검증)을 통과하고 4분류 경로(`app_code`, `content_config`, `docs_gov`, `workflows`)에 따라 필요한 작업만 실행합니다.
-2. `feature/* -> dev` 통합 PR에서는 Fast Integration Tier(`code`, `documents`[교차 링크 포함], `content_contracts`)만 `cache: "npm"`으로 실행하고 무거운 정적 빌드·Playwright E2E·`validate-pages-contract.yml`은 실행하지 않습니다.
-3. `dev -> main` 승격 PR(또는 `hotfix/*`·`publication/*` -> `main`)에서는 사이트·콘텐츠·워크플로 변경 시에만 Release/Promotion Tier(단일 `npm run build`[자동 `prebuild`]·`verify:export`·캐시된 Playwright E2E)와 `validate`가 실행되며, `dev`에서 이미 검증된 단위·린트 검사와 문서 전용 승격 PR의 E2E 빌드는 중복 실행하지 않습니다.
+2. `feature/* -> dev` 통합 PR에서는 Fast Integration Tier(`code`[`lint`·`typecheck`·`validate:public-copy`·`test:unit`·`test:integration`], `content_contracts`[`validate:config-contracts`·`validate:draft-guard:strict`·`validate:content-structure`·`test:contracts`], `documents`[교차 링크 포함])만 `cache: "npm"`으로 실행하고 무거운 정적 빌드·Playwright E2E·`validate-pages-contract.yml`은 실행하지 않습니다.
+3. `dev -> main` 승격 PR(또는 `hotfix/*`·`publication/*` -> `main`)에서는 사이트·콘텐츠·워크플로 변경 시에만 Release/Promotion Tier(단일 `npm run build`[자동 `prebuild`]·`verify:export`·캐시된 병렬 Playwright E2E + `@axe-core/playwright` WCAG AA)와 `validate`가 실행되며, `dev`에서 이미 검증된 단위·통합·린트 검사와 문서 전용 승격 PR의 E2E 빌드는 중복 실행하지 않습니다.
 4. 사이트 산출물에 영향이 있는 `main` 병합(또는 승인된 수동 실행) 시 Pages 배포 워크플로가 외부 비밀값 없이 자급자족으로 `npm ci` -> `npm run build`(자동 `prebuild`) -> `npm run verify:export`를 수행하고 `./out`을 GitHub Pages에 배포한 뒤 `smoke_post_deploy`로 라이브 라우트·피드·404·HTML 서명을 검증합니다(문서·거버넌스·테스트 전용 푸시는 `paths-ignore`로 불필요 재배포 생략).
 
 ### Related Documentation

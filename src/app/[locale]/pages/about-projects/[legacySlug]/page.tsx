@@ -12,8 +12,14 @@ export async function generateStaticParams() {
     loadLocaleContent("en"),
   ]);
   return [
-    ...ko.legacyRedirects.map((r) => ({ locale: "ko", legacySlug: r.legacySlug })),
-    ...en.legacyRedirects.map((r) => ({ locale: "en", legacySlug: r.legacySlug })),
+    ...ko.legacyRedirects.map((r) => ({
+      locale: "ko",
+      legacySlug: r.legacySlug,
+    })),
+    ...en.legacyRedirects.map((r) => ({
+      locale: "en",
+      legacySlug: r.legacySlug,
+    })),
   ];
 }
 
@@ -25,12 +31,17 @@ export async function generateMetadata({
   const { locale, legacySlug } = await params;
   if (!isValidLocale(locale)) return {};
   const bundle = await getCachedLocaleBundle(locale);
-  const record = bundle.legacyRedirects.find((r) => r.legacySlug === legacySlug);
+  const record = bundle.legacyRedirects.find(
+    (r) => r.legacySlug === legacySlug,
+  );
   if (!record) return {};
 
   return {
     metadataBase: SITE_METADATA_BASE,
-    title: locale === "en" ? "Redirecting to project..." : "프로젝트 페이지로 이동 중...",
+    title:
+      locale === "en"
+        ? "Redirecting to project..."
+        : "프로젝트 페이지로 이동 중...",
     robots: { index: false, follow: true },
     alternates: {
       canonical: record.to,
@@ -47,7 +58,9 @@ export default async function LegacyProjectRedirectPage({
   if (!isValidLocale(locale)) notFound();
 
   const bundle = await getCachedLocaleBundle(locale);
-  const record = bundle.legacyRedirects.find((r) => r.legacySlug === legacySlug);
+  const record = bundle.legacyRedirects.find(
+    (r) => r.legacySlug === legacySlug,
+  );
   if (!record) notFound();
 
   const target = record.to;
@@ -70,7 +83,10 @@ export default async function LegacyProjectRedirectPage({
           : "새 프로젝트 주소로 이동하고 있습니다..."}
       </h1>
       <p className="mt-4 text-sm text-ink-secondary">
-        <Link href={target} className="underline underline-offset-4 hover:text-accent">
+        <Link
+          href={target}
+          className="underline underline-offset-4 hover:text-accent"
+        >
           {target}
         </Link>
       </p>

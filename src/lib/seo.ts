@@ -28,7 +28,10 @@ export function resolveOgImageUrl(options: {
   topic?: TopicId;
   pageAssetId?: string;
 }): string {
-  if (options.cover && (options.cover.startsWith("/") || options.cover.startsWith("https://"))) {
+  if (
+    options.cover &&
+    (options.cover.startsWith("/") || options.cover.startsWith("https://"))
+  ) {
     return options.cover;
   }
   const manifest = loadImageManifest();
@@ -45,7 +48,14 @@ export function buildLocalizedMetadata(input: {
   description: string;
   canonicalPath: string;
   counterpartCheck?: {
-    kind: "entry" | "project" | "skill" | "about" | "experiences" | "privacy" | "home";
+    kind:
+      | "entry"
+      | "project"
+      | "skill"
+      | "about"
+      | "experiences"
+      | "privacy"
+      | "home";
     slug: string;
     koPath: string;
     enPath: string;

@@ -17,7 +17,8 @@ export interface BlogAdSlotProps {
   className?: string;
 }
 
-const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || "";
+const ADSENSE_CLIENT_ID =
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || "";
 
 /**
  * CLS-safe Google AdSense slot (`src/components/EditorialAdSlot.tsx`):
@@ -92,7 +93,10 @@ export function BlogEditorialAdSlot({
 
   if (!ADSENSE_CLIENT_ID || adFailed) {
     return (
-      <div className={`${minHeightClass} ${className}`} data-ad-mode="editorial-fallback">
+      <div
+        className={`${minHeightClass} ${className}`}
+        data-ad-mode="editorial-fallback"
+      >
         <DesignSystemEditorialAdSlot
           variant={variant}
           kicker={fallbackKicker}

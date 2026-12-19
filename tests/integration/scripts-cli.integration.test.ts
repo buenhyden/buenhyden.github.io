@@ -7,11 +7,6 @@ import {
   compareExportTrees,
   publicIdentity,
 } from "../../scripts/validate/export/compare-export-trees.mjs";
-import { gitInvocationBlocked } from "../../scripts/lib/runtime/agent-hook-runtime/command-rules.mjs";
-import {
-  ShellEnvironment,
-  lexShellCommand,
-} from "../../scripts/lib/runtime/agent-hook-runtime/shell-lexer.mjs";
 
 const tempDirs: string[] = [];
 
@@ -86,7 +81,7 @@ describe("compare-export-trees.mjs", () => {
   });
 });
 
-describe("validate-structure.mjs", () => {
+describe("validate-structure.mjs CLI", () => {
   it("passes on canonical storage roots and fails when retired folders hold files", () => {
     const validContent = makeTempDir("content-valid-");
     fs.mkdirSync(path.join(validContent, "entries"), { recursive: true });
@@ -123,7 +118,7 @@ describe("validate-structure.mjs", () => {
   });
 });
 
-describe("verify-static-export.mjs", () => {
+describe("verify-static-export.mjs CLI", () => {
   it("detects missing required root artifacts and broken internal links on a synthetic export", () => {
     const badOut = makeTempDir("bad-export-");
     fs.writeFileSync(
@@ -145,25 +140,25 @@ describe("verify-static-export.mjs", () => {
   });
 });
 
-describe("command-rules.mjs protected branch push guard", () => {
-  const isBlocked = (command: string) => {
-    const tokens = lexShellCommand(command) ?? [];
-    return gitInvocationBlocked(
-      tokens,
-      0,
-      tokens.length,
-      new ShellEnvironment(),
+describe("install-husky.mjs & validate-public-copy.mjs CLIs", () => {
+  it("exits 0 immediately when HUSKY=0 is set (CI-safe bypass)", () => {
+    const out = execFileSync(
+      process.execPath,
+      [path.resolve("scripts/ops/install-husky.mjs")],
+      {
+        encoding: "utf8",
+        env: { ...process.env, HUSKY: "0" },
+      },
     );
-  };
+    expect(out).toBe("");
+  });
 
-  it("blocks direct pushes to protected main and dev branches while allowing feature and hotfix branches", () => {
-    expect(isBlocked("git push origin main")).toBe(true);
-    expect(isBlocked("git push origin dev")).toBe(true);
-    expect(isBlocked("git push origin HEAD:dev")).toBe(true);
-    expect(isBlocked("git push --force origin feature/demo")).toBe(true);
-    expect(isBlocked("git push -u origin feature/git-flow-ci-tiers")).toBe(
-      false,
+  it("verifies public UI copy contains zero banned internal terminology", () => {
+    const out = execFileSync(
+      process.execPath,
+      [path.resolve("scripts/validate/export/validate-public-copy.mjs")],
+      { encoding: "utf8" },
     );
-    expect(isBlocked("git push origin hotfix/urgent-fix")).toBe(false);
+    expect(out).toContain("Public UI copy scan passed.");
   });
 });

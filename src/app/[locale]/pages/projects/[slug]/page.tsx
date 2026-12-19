@@ -5,10 +5,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { JsonLdScript } from "@/components/JsonLdScript";
 import { ProjectDetailView } from "@/components/ProfileViews";
 import { loadLocaleContent } from "@/lib/content-loader";
-import {
-  buildBreadcrumbJsonLd,
-  buildProjectJsonLd,
-} from "@/lib/safe-json-ld";
+import { buildBreadcrumbJsonLd, buildProjectJsonLd } from "@/lib/safe-json-ld";
 import { buildLocalizedMetadata, resolveOgImageUrl } from "@/lib/seo";
 import {
   getCachedImageManifest,

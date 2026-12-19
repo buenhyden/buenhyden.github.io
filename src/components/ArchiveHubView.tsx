@@ -71,7 +71,9 @@ export function ArchiveHubView({
     page: 1,
   });
 
-  const activeTopic: "all" | TopicId = TOPIC_IDS.includes(state.topic as TopicId)
+  const activeTopic: "all" | TopicId = TOPIC_IDS.includes(
+    state.topic as TopicId,
+  )
     ? (state.topic as TopicId)
     : "all";
 
@@ -83,7 +85,9 @@ export function ArchiveHubView({
         counts.set(tag, (counts.get(tag) ?? 0) + 1);
       }
     }
-    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    return Array.from(counts.entries()).sort(
+      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+    );
   }, [entries, activeTopic]);
 
   const filteredEntries = useMemo(() => {
@@ -92,7 +96,8 @@ export function ArchiveHubView({
       if (activeTopic !== "all" && entry.topic !== activeTopic) return false;
       if (state.tag !== "all" && !entry.tags.includes(state.tag)) return false;
       if (q) {
-        const hay = `${entry.title} ${entry.description} ${entry.tags.join(" ")}`.toLowerCase();
+        const hay =
+          `${entry.title} ${entry.description} ${entry.tags.join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -112,7 +117,10 @@ export function ArchiveHubView({
   const streamParam = activeTopic === "all" ? "all" : activeTopic;
 
   return (
-    <div className="w-full" data-category={activeTopic === "all" ? undefined : activeTopic}>
+    <div
+      className="w-full"
+      data-category={activeTopic === "all" ? undefined : activeTopic}
+    >
       <SubpageParallaxStage
         kicker={dict.archive.kicker}
         title={
@@ -238,8 +246,12 @@ export function ArchiveHubView({
                 codeLabel={entry.numberCode}
                 dateLabel={entry.date.slice(0, 10)}
                 durationLabel={`${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`}
-                dayThumbVariant={toVariant(manifest[entry.cardMedia.dayAssetId])}
-                nightThumbVariant={toVariant(manifest[entry.cardMedia.nightAssetId])}
+                dayThumbVariant={toVariant(
+                  manifest[entry.cardMedia.dayAssetId],
+                )}
+                nightThumbVariant={toVariant(
+                  manifest[entry.cardMedia.nightAssetId],
+                )}
                 dayThumbAlt={entry.title}
                 nightThumbAlt={entry.title}
                 readLabel={dict.home.readArticle}

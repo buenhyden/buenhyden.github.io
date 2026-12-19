@@ -11,11 +11,14 @@ export default defineConfig({
     pool: "forks",
     maxWorkers: 2,
     testTimeout: 20000,
-    environment: "happy-dom",
+    // Default to Node so pure logic, integration, and contract tests avoid happy-dom startup cost.
+    // React component tests opt into `// @vitest-environment happy-dom`.
+    environment: "node",
     include: [
-      "tests/contracts/**/*.test.ts",
       "tests/unit/**/*.test.ts",
       "tests/unit/**/*.test.tsx",
+      "tests/integration/**/*.test.ts",
+      "tests/contracts/**/*.test.ts",
     ],
     exclude: ["tests/e2e/**"],
     globals: true,

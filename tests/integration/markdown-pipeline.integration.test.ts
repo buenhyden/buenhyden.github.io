@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { renderSanitizedMarkdown } from "@/lib/content-loader";
+
+describe("Sanitized Bilingual Markdown Pipeline Integration (Shiki + rehype-sanitize + rehype-slug)", () => {
+  it("strips script tags, event handlers, and javascript:/data: URLs while allowing https/mailto and dual-theme code blocks", async () => {
+    const md = [
+      "## Security Check",
+      "",
+      '<script>alert("xss")</script>',
+      "",
+      '<img src="x" onerror="alert(1)" />',
+      "",
+      "[bad js](javascript:alert(1))",
+      "[bad data](data:text/html,<script>alert(1)</script>)",
+      "[good link](https://example.com/docs)",
+      "[good mail](mailto:hello@example.com)",
+      "",
+      "```ts",
+      "export const safe = true;",
+      "```",
+    ].join("\n");
+
+    const rendered = await renderSanitizedMarkdown(md, { locale: "en" });
+    expect(rendered.html).not.toContain("<script");
+    expect(rendered.html).not.toContain("onerror");
+    expect(rendered.html).not.toContain("javascript:");
+    expect(rendered.html).not.toContain("data:text/html");
+    expect(rendered.html).toContain('href="https://example.com/docs"');
+    expect(rendered.html).toContain('href="mailto:hello@example.com"');
+    expect(rendered.html).toContain("shiki");
+    expect(rendered.headings[0]?.id).toBe("security-check");
+  });
+});
