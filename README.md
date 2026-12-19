@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io"
-version: "3.0.4"
+version: "3.0.5"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
@@ -25,7 +25,7 @@ Next.js App Router 정적 내보내기(`output: "export"` -> `./out`, `trailingS
 
 - 공개 출력은 `content/`의 게시본(`draft: false`)에서만 만들어지며, 초안·비공개 경로·비밀값·사업 자산은 이 저장소에 들어오지 않습니다.
 - 발행 글은 `blog-data`가 여는 발행 PR(`content/`, `public/`, `config/`)로 들어오며, 운영자가 검토 후 `main`에 병합합니다.
-- `main` 병합 시 Pages 배포 워크플로(`.github/`)가 자급자족 빌드(`prebuild` -> `build` -> `verify:export`) 후 GitHub Pages로 배포하고 라이브 스모크 검사를 수행합니다.
+- 사이트 산출물에 영향이 있는 `main` 병합 시 Pages 배포 워크플로(`.github/`)가 자급자족 단일 `npm run build`(자동 `prebuild`) -> `verify:export` 후 GitHub Pages로 배포하고 라이브 스모크 검사를 수행합니다(문서·거버넌스·테스트 전용 푸시는 `paths-ignore`로 생략, 수동 실행은 항상 배포).
 
 ## Getting Started
 
@@ -110,11 +110,12 @@ npm run dev
 
 배포 및 브랜치 흐름([문서](./docs/README.md), `WS-PRC-0004`·`RUN-0003`):
 
-- 브랜치 전략은 실무 축약형("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`", 긴급 수정 `hotfix/*` -> `main` 후 `dev` 역병합)을 따릅니다.
+- 브랜치 전략은 실무 축약형("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`", 긴급 수정 `hotfix/*` -> `main` 후 `dev` 역병합, Dependabot은 `dev` 대상)을 따르며, 로컬 Git 훅(`.husky/`)은 `npm ci` 시 크로스플랫폼 `npm run prepare`로 자동 등록됩니다.
 
-1. `feature/* -> dev` 통합 PR에서는 CI 워크플로(`.github/`)가 Fast Integration Tier(린트·타입·계약·단위·워크플로·문서·콘텐츠 계약 검사)를 실행하고 무거운 정적 빌드·Playwright E2E는 중복 실행하지 않습니다.
-2. `dev -> main` 승격 PR(또는 `hotfix/*`·`publication/*` -> `main`)에서는 Release/Promotion Tier(정적 내보내기 빌드·`verify:export`·Playwright E2E·문서 범위 감사)를 실행하며, `dev`에서 이미 검증된 단위·린트 검사는 중복하지 않습니다.
-3. `main` 병합(또는 승인된 수동 실행) 시 Pages 배포 워크플로가 외부 비밀값 없이 자급자족으로 `npm ci` -> `npm run prebuild` -> `npm run build` -> `npm run verify:export`를 수행하고 `./out`을 GitHub Pages에 배포한 뒤 `smoke_post_deploy`로 라이브 라우트·피드·404·HTML 서명을 검증합니다.
+1. 모든 PR은 공통 관문(`commit_and_boundary`: `validate:boundary` 1회, 변경 파일 Prettier `--check`, Commitlint 범위 검증)을 통과하고 4분류 경로(`app_code`, `content_config`, `docs_gov`, `workflows`)에 따라 필요한 작업만 실행합니다.
+2. `feature/* -> dev` 통합 PR에서는 Fast Integration Tier(`code`, `documents`[교차 링크 포함], `content_contracts`)만 `cache: "npm"`으로 실행하고 무거운 정적 빌드·Playwright E2E·`validate-pages-contract.yml`은 실행하지 않습니다.
+3. `dev -> main` 승격 PR(또는 `hotfix/*`·`publication/*` -> `main`)에서는 사이트·콘텐츠·워크플로 변경 시에만 Release/Promotion Tier(단일 `npm run build`[자동 `prebuild`]·`verify:export`·캐시된 Playwright E2E)와 `validate`가 실행되며, `dev`에서 이미 검증된 단위·린트 검사와 문서 전용 승격 PR의 E2E 빌드는 중복 실행하지 않습니다.
+4. 사이트 산출물에 영향이 있는 `main` 병합(또는 승인된 수동 실행) 시 Pages 배포 워크플로가 외부 비밀값 없이 자급자족으로 `npm ci` -> `npm run build`(자동 `prebuild`) -> `npm run verify:export`를 수행하고 `./out`을 GitHub Pages에 배포한 뒤 `smoke_post_deploy`로 라이브 라우트·피드·404·HTML 서명을 검증합니다(문서·거버넌스·테스트 전용 푸시는 `paths-ignore`로 불필요 재배포 생략).
 
 ### Related Documentation
 

@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.0.0"
+version: "1.1.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -101,7 +101,7 @@ layer: "operations"
 #### 5. 업스트림 `vendor/design-system/` 갱신 절차
 
 1. 디자인 시스템 원본 저장소에서 빌드한 `package.json`, `dist/`, `styles/` 산출물을 `vendor/design-system/`에 반영합니다.
-2. `npm ci` 후 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다.
+2. `npm ci` 후 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
 
 ```bash
 npm run lint
@@ -109,7 +109,6 @@ npm run typecheck
 npm run test:contracts
 npm run test:unit
 npm run test:workflows
-npm run prebuild
 npm run build
 npm run verify:export
 npm run test:e2e

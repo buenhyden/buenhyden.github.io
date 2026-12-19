@@ -7,6 +7,36 @@ name: Pages CI Build and Deploy
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - ".agents/**"
+      - ".claude/**"
+      - ".codex/**"
+      - "README.md"
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "PRODUCT.md"
+      - "DESIGN.md"
+      - "CHANGELOG.md"
+      - "RTK.md"
+      - "src/README.md"
+      - "src/AGENTS.md"
+      - "src/CLAUDE.md"
+      - "config/README.md"
+      - "scripts/README.md"
+      - "scripts/AGENTS.md"
+      - "scripts/CLAUDE.md"
+      - "tests/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/pull_request_template.md"
+      - ".github/labeler.yml"
+      - ".github/CODEOWNERS"
+      - ".github/SECURITY.md"
+      - ".github/dependabot.yml"
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/labeler.yml"
+      - ".github/workflows/release.yml"
+      - ".github/workflows/validate-pages-contract.yml"
   workflow_dispatch:
 
 permissions: {}
@@ -41,7 +71,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "26"
-          package-manager-cache: false
+          cache: "npm"
 
       - name: Verify vendored design system
         shell: bash
@@ -66,7 +96,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "${BLOG_SOURCE_SHA}"
-          npm run prebuild
+          # npm automatically executes the prebuild lifecycle hook once before next build --webpack.
           npm run build
           npm run verify:export
 

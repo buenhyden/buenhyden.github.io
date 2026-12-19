@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Requirements"
-version: "2.1.0"
+version: "2.1.1"
 type: "sdlc/requirement"
 status: "approved"
 owner: "requirements-author"
@@ -138,7 +138,7 @@ Acceptance rules:
 
 - `npm run lint` and `npm run typecheck` pass.
 - `npm run test:contracts`, `npm run test:unit`, and `npm run test:workflows` pass.
-- `npm run prebuild`, `npm run build`, `npm run verify:export`, and `npm run test:e2e` pass.
+- `npm run build` (automatically running `prebuild` once), `npm run verify:export`, and `npm run test:e2e` pass.
 - `npm run validate:boundary`, `npm run validate:draft-guard:strict`, `npm run validate:docs`, and `node scripts/validation/validate-cross-links.mjs` pass.
 
 Verification method:

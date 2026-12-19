@@ -1,10 +1,10 @@
 ---
 title: "Git 작업 Runbook"
-version: "3.1.0"
+version: "3.2.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-18"
+updated: "2026-12-19"
 artifact_id: "WS-PRC-0006"
 scope:
   subject: "workspace"
@@ -40,12 +40,11 @@ Authority:
 - 커밋과 PR 범위, 선택된 검증이 정해져 있어야 한다. `main`·`dev` 직접 push, 강제 push,
   `gh pr merge --admin`은 어떤 경우에도 하지 않는다.
 - 루트 의존성이 설치되어 있어야 한다(`npm ci`). `core.hooksPath`는 `.husky/_`이며
-  새 체크아웃이나 worktree에서는 첫 커밋 전에 `npm run prepare`를 실행한다.
+  새 체크아웃이나 worktree에서는 첫 커밋 전에 `npm run prepare`(`scripts/ops/install-husky.mjs`, Windows/POSIX 공용)를 실행한다.
 
 Environment:
 
-- hook은 `.husky/`의 `pre-commit`, `commit-msg`, `pre-merge-commit`, `pre-push`가 소유한다.
-  `commit-msg`는 `commitlint.config.ts`로 Conventional Commit 규칙을 검사한다.
+- hook은 `.husky/`의 `pre-commit`(staged 포맷·ESLint·문서 수명주기/판본), `commit-msg`(Commitlint), `pre-merge-commit`, `pre-push`(글로벌 훅 + 로컬 `main`/`dev` 직접 푸시 차단)가 소유한다.
 - 설치 점검은 `git config --show-origin --get core.hooksPath`와 `.husky/_/pre-commit`의
   존재를 함께 확인한다. hook이 시작하지 못하면 우회하지 않고 환경을 복구한 뒤 다시 확인한다.
 - 모든 workflow는 GitHub 호스트 러너에서 실행한다. CI 검사 배치는
