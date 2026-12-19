@@ -2,9 +2,11 @@
 name: Validate Pages Workflow Contract
 
 on:
-  # No path filter on pull requests: `validate` is a required status check on main,
-  # and a filtered-out PR (for example a README change) would never report it.
+  # Required status check on main only (`dev` runs `npm run test:workflows` inside ci.yml
+  # only when `.github/**` changes, avoiding duplicate runs on every feature PR).
   pull_request:
+    branches:
+      - main
   push:
     branches:
       - main

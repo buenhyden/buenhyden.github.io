@@ -3,11 +3,13 @@ name: CI
 
 # Self-contained pull request checks using vendored @buenhyden/design-system.
 # Non-duplicated tiered QA aligned with condensed GitFlow (feature/* -> dev -> main, hotfix/* -> main):
-# - PR -> dev (Fast Integration Tier): code (lint/typecheck/contracts/unit/workflows),
-#   documents governance gate, and fast content_contracts (no heavy build or Playwright E2E).
-# - PR -> main from dev (Release/Promotion Tier): release_verification (full static export build,
-#   verify:export, Playwright E2E) + documents range check (skips redundant code checks gated on dev).
-# - PR -> main from hotfix/* or publication/* (Direct Production Tier): all applicable checks.
+# - Every PR: commit_and_boundary runs repository boundary once (+ Commitlint range on non-promotion PRs).
+# - PR -> dev (Fast Integration Tier): 4-way path routing runs only affected fast jobs
+#   (code, content_contracts, documents) with zero heavy build or Playwright E2E.
+# - PR -> main from dev (Release/Promotion Tier): skips code checks already gated on dev,
+#   runs release_verification only when app/content/workflow paths changed (single npm run build
+#   with automatic prebuild, verify:export, cached Playwright E2E), and runs documents range audit only.
+# - PR -> main from hotfix/* or publication/* (Direct Production Tier): runs all applicable jobs.
 # Runs on GitHub-hosted runners with no repository secret, so fork PRs are safe.
 on:
   pull_request:
@@ -27,8 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      publication: ${{ steps.classify.outputs.publication }}
-      code: ${{ steps.classify.outputs.code }}
+      app_code: ${{ steps.classify.outputs.app_code }}
+      content_config: ${{ steps.classify.outputs.content_config }}
+      docs_gov: ${{ steps.classify.outputs.docs_gov }}
+      workflows: ${{ steps.classify.outputs.workflows }}
       target_branch: ${{ steps.classify.outputs.target_branch }}
       is_promotion: ${{ steps.classify.outputs.is_promotion }}
     steps:
@@ -50,28 +54,44 @@ jobs:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           set -euo pipefail
-          publication=false
-          code=false
+          app_code=false
+          content_config=false
+          docs_gov=false
+          workflows=false
           target_branch="${BASE_REF:-main}"
           is_promotion=false
           if [[ "${EVENT_NAME}" == "pull_request" && "${target_branch}" == "main" && "${HEAD_REF:-}" == "dev" ]]; then
             is_promotion=true
           fi
           if [[ ! "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
-            publication=true
-            code=true
+            app_code=true
+            content_config=true
+            docs_gov=true
+            workflows=true
           else
             while IFS= read -r file; do
               [[ -z "${file}" ]] && continue
               case "${file}" in
-                content/* | config/* | public/images/* | src/generated/*) publication=true ;;
-                *) code=true ;;
+                docs/* | .agents/* | .claude/* | .codex/* | scripts/validation/* | scripts/lib/docs/* | README.md | PRODUCT.md | DESIGN.md | AGENTS.md | CLAUDE.md | RTK.md | CHANGELOG.md | */README.md | */AGENTS.md | */CLAUDE.md)
+                  docs_gov=true
+                  ;;
+                content/* | config/* | public/* | src/generated/*)
+                  content_config=true
+                  ;;
+                .github/*)
+                  workflows=true
+                  ;;
+                *)
+                  app_code=true
+                  ;;
               esac
             done < <(git diff --name-only "${BASE_SHA}...HEAD")
           fi
           {
-            echo "publication=${publication}"
-            echo "code=${code}"
+            echo "app_code=${app_code}"
+            echo "content_config=${content_config}"
+            echo "docs_gov=${docs_gov}"
+            echo "workflows=${workflows}"
             echo "target_branch=${target_branch}"
             echo "is_promotion=${is_promotion}"
           } >> "${GITHUB_OUTPUT}"
@@ -79,14 +99,77 @@ jobs:
             echo "## CI Tier Routing"
             echo "- Target branch: \`${target_branch}\`"
             echo "- Promotion (\`dev -> main\`): \`${is_promotion}\`"
-            echo "- Publication/content changed: \`${publication}\`"
-            echo "- Code/docs changed: \`${code}\`"
+            echo "- App/test/script code changed: \`${app_code}\`"
+            echo "- Content/config/media changed: \`${content_config}\`"
+            echo "- Docs/governance changed: \`${docs_gov}\`"
+            echo "- Workflows/GitHub meta changed: \`${workflows}\`"
           } >> "${GITHUB_STEP_SUMMARY}"
 
-  content_contracts:
-    name: Content & Boundary Contracts (Integration)
+  commit_and_boundary:
+    name: Commitlint & Public Boundary
     needs: changes
-    if: needs.changes.outputs.target_branch == 'dev' && needs.changes.outputs.publication == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        # actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          show-progress: false
+
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "26"
+          cache: "npm"
+
+      - name: Install dependencies
+        shell: bash
+        env:
+          HUSKY: "0"
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate public repository boundary
+        shell: bash
+        run: npm run validate:boundary
+
+      - name: Check formatting of PR changed files
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
+            exit 0
+          fi
+          mapfile -d '' changed < <(git diff --name-only --diff-filter=ACMR -z "${BASE_SHA}...HEAD")
+          if (( ${#changed[@]} > 0 )); then
+            npx --no-install prettier --check --ignore-unknown "${changed[@]}"
+          fi
+
+      - name: Validate PR commit messages
+        if: needs.changes.outputs.is_promotion != 'true'
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
+            exit 0
+          fi
+          while IFS= read -r sha; do
+            [[ -z "${sha}" ]] && continue
+            author="$(git show -s --format='%an <%ae>' "${sha}")"
+            git show -s --format='%B' "${sha}" | COMMIT_MESSAGE_AUTHOR="${author}" npx --no-install commitlint
+          done < <(git rev-list --no-merges "${BASE_SHA}..HEAD")
+
+  content_contracts:
+    name: Content & Draft Contracts (Integration)
+    needs: changes
+    if: needs.changes.outputs.target_branch == 'dev' && needs.changes.outputs.content_config == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -103,7 +186,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "26"
-          package-manager-cache: false
+          cache: "npm"
 
       - name: Install dependencies
         shell: bash
@@ -111,18 +194,17 @@ jobs:
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
 
-      - name: Validate config contracts, draft guard, and boundary
+      - name: Validate config contracts and draft guard
         shell: bash
         run: |
           set -euo pipefail
           npm run validate:config-contracts
           npm run validate:draft-guard:strict
-          npm run validate:boundary
 
   code:
-    name: Code, Contract & Workflow Checks
+    name: Code, Contract & Unit Checks
     needs: changes
-    if: needs.changes.outputs.code == 'true' && needs.changes.outputs.is_promotion != 'true'
+    if: (needs.changes.outputs.app_code == 'true' || needs.changes.outputs.workflows == 'true') && needs.changes.outputs.is_promotion != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -139,7 +221,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "26"
-          package-manager-cache: false
+          cache: "npm"
 
       - name: Install dependencies
         shell: bash
@@ -147,21 +229,23 @@ jobs:
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
 
-      - name: Lint and Typecheck
+      - name: Lint, Typecheck, Contract & Unit Tests
+        if: needs.changes.outputs.app_code == 'true'
         run: |
+          set -euo pipefail
           npm run lint
           npm run typecheck
-
-      - name: Contract, Unit & Workflow Tests
-        run: |
           npm run test:contracts
           npm run test:unit
-          npm run test:workflows
+
+      - name: Workflow policy contract tests (dev integration)
+        if: needs.changes.outputs.workflows == 'true' && needs.changes.outputs.target_branch != 'main'
+        run: npm run test:workflows
 
   documents:
-    name: Document & Boundary Gate
+    name: Document Governance Gate
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.docs_gov == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -178,7 +262,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "26"
-          package-manager-cache: false
+          cache: "npm"
 
       - name: Install dependencies
         shell: bash
@@ -186,13 +270,13 @@ jobs:
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
 
-      - name: Validate governed documents and public boundary
+      - name: Validate governed documents and links
+        if: needs.changes.outputs.is_promotion != 'true'
         shell: bash
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
           node scripts/validation/validate-document-profiles.mjs --check
+          node scripts/validation/validate-cross-links.mjs
           node scripts/validation/validate-document-index-parity.mjs --requirement-directory docs/01.requirements
           node scripts/validation/validate-document-index-parity.mjs --architecture-description-directory docs/02.architecture/01.descriptions
           node scripts/validation/validate-document-index-parity.mjs --adr-directory docs/02.architecture/02.decisions
@@ -200,7 +284,13 @@ jobs:
           node scripts/validation/validate-document-index-parity.mjs --operations-directory docs/05.operations
           node scripts/validation/audit-package-coherence.mjs --check
           node scripts/validation/validate-agent-imports.mjs
-          node scripts/validation/validate-repository-boundary.mjs
+
+      - name: Audit lifecycle transitions across PR range
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
           if [[ "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
             node scripts/validation/audit-lifecycle-transitions.mjs --range "${BASE_SHA}"
           fi
@@ -208,7 +298,7 @@ jobs:
   release_verification:
     name: Release Static Export & Browser E2E
     needs: changes
-    if: needs.changes.outputs.target_branch == 'main' && (needs.changes.outputs.publication == 'true' || needs.changes.outputs.code == 'true')
+    if: needs.changes.outputs.target_branch == 'main' && (needs.changes.outputs.app_code == 'true' || needs.changes.outputs.content_config == 'true' || needs.changes.outputs.workflows == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -217,7 +307,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
           show-progress: false
 
       - name: Setup Node
@@ -225,7 +315,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "26"
-          package-manager-cache: false
+          cache: "npm"
 
       - name: Install dependencies
         shell: bash
@@ -233,13 +323,34 @@ jobs:
           HUSKY: "0"
         run: npm ci --no-audit --no-fund
 
-      - name: Validate content contracts & draft guard
+      - name: Restore Next.js build cache
+        # actions/cache@v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'next.config.ts') }}-${{ hashFiles('src/**', 'vendor/**') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'next.config.ts') }}-
+
+      - name: Resolve Playwright version for cache key
+        id: pw_version
         shell: bash
         run: |
           set -euo pipefail
-          npm run validate:config-contracts
-          npm run validate:draft-guard:strict
-          npm run validate:boundary
+          version="$(node -p "require('./node_modules/@playwright/test/package.json').version")"
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+
+      - name: Restore Playwright Chromium cache
+        id: pw_cache
+        # actions/cache@v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-${{ steps.pw_version.outputs.version }}
+
+      - name: Validate draft guard
+        shell: bash
+        run: npm run validate:draft-guard:strict
 
       - name: Build and verify static export
         shell: bash
@@ -250,12 +361,17 @@ jobs:
           BLOG_HTML_SIGNATURE: buenhyden-editorial-v3
         run: |
           set -euo pipefail
-          npm run prebuild
+          # `npm run build` automatically executes `prebuild` once before `next build --webpack`.
           npm run build
           npm run verify:export
 
-      - name: Install Playwright browser
+      - name: Install Playwright Chromium browser
+        if: steps.pw_cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
+
+      - name: Install Playwright system dependencies (cached browser)
+        if: steps.pw_cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
 
       - name: Run Playwright E2E against ./out
         shell: bash
@@ -263,7 +379,15 @@ jobs:
 
   ci:
     name: ci
-    needs: [changes, content_contracts, code, documents, release_verification]
+    needs:
+      [
+        changes,
+        commit_and_boundary,
+        content_contracts,
+        code,
+        documents,
+        release_verification,
+      ]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -272,6 +396,7 @@ jobs:
         shell: bash
         env:
           CHANGES: ${{ needs.changes.result }}
+          COMMIT_AND_BOUNDARY: ${{ needs.commit_and_boundary.result }}
           CONTENT_CONTRACTS: ${{ needs.content_contracts.result }}
           CODE: ${{ needs.code.result }}
           DOCUMENTS: ${{ needs.documents.result }}
@@ -279,6 +404,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "${CHANGES}" == "success" ]]
+          [[ "${COMMIT_AND_BOUNDARY}" == "success" ]]
           for result in "${CONTENT_CONTRACTS}" "${CODE}" "${DOCUMENTS}" "${RELEASE_VERIFICATION}"; do
             [[ "${result}" == "success" || "${result}" == "skipped" ]]
           done

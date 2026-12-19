@@ -1,6 +1,6 @@
 ---
 title: "사이트 코드"
-version: "2.1.0"
+version: "2.1.1"
 type: "common/readme"
 status: "active"
 owner: "frontend-implementer"
@@ -44,8 +44,9 @@ updated: "2026-12-19"
 
 ## Verification
 
+`npm run build`는 `prebuild`를 1회 자동 실행합니다.
+
 ```bash
-npm run prebuild
 npm run lint
 npm run typecheck
 npm run test:contracts

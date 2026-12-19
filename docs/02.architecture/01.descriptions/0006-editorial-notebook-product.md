@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.3.0"
+version: "2.4.0"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
@@ -171,22 +171,34 @@ Interfaces:
 
 Normal flow ("develop on `feature/*`, integrate on `dev`, deploy from `main`"):
 
-1. A feature pull request into `dev` runs `.github/workflows/ci.yml` Fast
-   Integration Tier (`code` [lint, typecheck, contracts, unit, workflows],
-   `documents` governance checks, and `content_contracts` when content/config
-   changes — skipping heavy static export builds and Playwright E2E).
-2. A promotion pull request from `dev` into `main` runs `.github/workflows/ci.yml`
-   Release/Promotion Tier (`release_verification`: config contracts, draft guard,
-   boundary, `prebuild`, `build`, `verify:export`, Playwright `test:e2e`, plus
-   `documents` range audit — skipping redundant `code` checks already gated on
-   `dev`). Urgent `hotfix/*` and `publication/*` pull requests target `main`
-   directly (running all applicable tiers) and sync back into `dev`.
-3. A merge to `main` (or approved `workflow_dispatch`) runs
-   `.github/workflows/pages-build-deploy.yml`: clean provenance rebuild
-   (`prebuild` -> `build` -> `verify:export`), SHA-256 artifact audit,
-   `actions/upload-pages-artifact` (`path: ./out`) -> `actions/deploy-pages` ->
-   `smoke_post_deploy` (without repeating lint, unit tests, or Playwright E2E).
-4. Release metadata is maintained via `.github/workflows/release.yml` on `main`.
+1. Every pull request runs `.github/workflows/ci.yml` common gate
+   `commit_and_boundary` (single-owner `validate:boundary`, changed-file
+   Prettier `--check`, and Commitlint range check on non-promotion PRs) and
+   classifies changed paths into four buckets (`app_code`, `content_config`,
+   `docs_gov`, `workflows`).
+2. A feature pull request into `dev` runs Fast Integration Tier (`cache: "npm"`):
+   only affected fast jobs execute (`code` [lint, typecheck, contracts, unit;
+   plus `test:workflows` when `.github/**` changed], `documents` [Stage 99
+   profiles, `validate-cross-links`, 5x index parity, package coherence, agent
+   imports, lifecycle range], and `content_contracts` [schemas & draft guard])
+   — skipping heavy static export builds and Playwright Chromium E2E.
+3. A promotion pull request from `dev` into `main` runs Release/Promotion Tier:
+   `release_verification` (only when app/content/workflow paths changed: draft
+   guard, single `npm run build` [auto `prebuild`], `verify:export`, cached
+   `.next/cache` & Playwright Chromium `test:e2e`), `documents` lifecycle range
+   check, and `validate-pages-contract.yml` (`validate`) — skipping redundant
+   `code` checks already gated on `dev` and skipping `release_verification` on
+   docs-only promotions. Urgent `hotfix/*` and `publication/*` pull requests
+   target `main` directly (running all affected tiers) and sync back into `dev`.
+4. A site-affecting merge to `main` (or approved `workflow_dispatch`) runs
+   `.github/workflows/pages-build-deploy.yml` (non-site docs/governance/test
+   pushes are skipped via `paths-ignore`): `cache: "npm"`, clean provenance
+   rebuild (single `npm run build` [auto `prebuild`] -> `verify:export`),
+   SHA-256 artifact audit, `actions/upload-pages-artifact` (`path: ./out`) ->
+   `actions/deploy-pages` -> `smoke_post_deploy` (without repeating lint, unit
+   tests, or Playwright E2E).
+5. Release metadata is maintained via `.github/workflows/release.yml` on `main`,
+   and Dependabot opens weekly dependency PRs against `dev`.
 
 Failure and recovery:
 
