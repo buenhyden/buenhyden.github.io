@@ -284,10 +284,18 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   assert.match(ci, /branches: \[main, dev\]/);
   for (const m of ci.matchAll(/uses:\s*([^\s#]+)/g))
     assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
-  assert.match(ci, /app_code=true/);
-  assert.match(ci, /content_config=true/);
-  assert.match(ci, /docs_gov=true/);
-  assert.match(ci, /workflows=true/);
+  assert.match(ci, /node scripts\/lib\/git\/pr-review-triage\.mjs/);
+  assert.match(ci, /pr_size: \$\{\{ steps\.classify\.outputs\.pr_size \}\}/);
+  assert.match(
+    ci,
+    /risk_tier: \$\{\{ steps\.classify\.outputs\.risk_tier \}\}/,
+  );
+  assert.match(ci, /PR_TITLE: \$\{\{ github\.event\.pull_request\.title \}\}/);
+  assert.equal(
+    (ci.match(/github\.event\.pull_request\.title/g) ?? []).length,
+    1,
+    "PR title must only be passed through an env variable, never interpolated in run",
+  );
   assert.match(
     ci,
     /if: \(needs\.changes\.outputs\.target_branch == 'dev' \|\| needs\.changes\.outputs\.is_promotion != 'true'\) && needs\.changes\.outputs\.content_config == 'true'/,
@@ -336,6 +344,17 @@ test("release and labeler workflows pin their actions and guard their tokens", (
   const labeler = read(path.resolve(scriptDir, "../workflows/labeler.yml"));
   assert.match(labeler, /^on:\n {2}pull_request:$/m);
   assert.doesNotMatch(labeler, /actions\/checkout|run:|secrets\./);
+  const labelerConfig = read(path.resolve(scriptDir, "../labeler.yml"));
+  assert.match(
+    labelerConfig,
+    /"publication":\n {2}- head-branch: \["\^publication\/\.\*"\]/m,
+    "publication label must match publication/* branches, not taxonomy edits",
+  );
+  assert.match(
+    labelerConfig,
+    /"promotion":\n {2}- head-branch: \["\^dev\$"\]/m,
+  );
+  assert.match(labelerConfig, /"risk: high":/);
   for (const text of [release, labeler])
     for (const m of text.matchAll(/uses:\s*([^\s#]+)/g))
       assert.match(m[1], /^[^@\s]+@[a-f0-9]{40}$/);

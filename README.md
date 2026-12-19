@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io"
-version: "3.1.1"
+version: "3.1.2"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
@@ -71,37 +71,37 @@ npm run dev
 
 ### Current Paths
 
-| Path                                                       | Purpose                                                                                                     |
-| :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- |
-| [src/](./src/README.md)                                    | Next.js App Router 페이지·컴포넌트·i18n·로더·검색·SEO·생성 매니페스트                                       |
-| [vendor/](./vendor/)                                       | 로컬 벤더링된 `@buenhyden/design-system` (테마 CSS·타이포그래피·패럴랙스·UI 프리미티브)                     |
-| [content/](./content/)                                     | 게시된 이중언어 항목(`entries`), 주제(`topics`), 시리즈(`series`), 프로필(`pages`)                          |
-| [config/](./config/README.md)                              | 타입화된 사이트 설정(`site/`), 분류·DRP(`taxonomy/`), JSON Schema(`schemas/`), 콘텐츠 템플릿(`templates/`)  |
-| [public/](./public/)                                       | 경량 `.avif`/`.webp` 공개 이미지 및 `prebuild` 생성 정적 피드·검색 색인                                     |
-| [root-files/](./root-files/README.md)                      | 공개 루트 선언·사이트 확인 원본(`ads.txt` 등)                                                               |
-| [scripts/](./scripts/README.md)                            | 미디어·SEO/검색 생성, 정적 내보내기 감사, 설정·문서·경계 검증, 테스트 서버, 에이전트·Husky 자동화           |
-| [tests/](./tests/README.md)                                | Vitest 3계층(`unit/`·`integration/`·`contracts/`), Playwright 병렬·WCAG AA E2E(`e2e/`) 테스트               |
-| [.github/](./.github/)                                     | 4분류 자급자족 CI·Pages 배포·워크플로 계약·Release Please·Dependabot·라벨러·PR 템플릿                       |
-| [.husky/](./.husky/)                                       | 로컬 Git 훅(커밋 전 staged 검사, 커밋 메시지 Commitlint, `main`/`dev` 직접 푸시 차단)                       |
-| [docs/](./docs/README.md)                                  | Stage 00~99 요구사항·아키텍처·명세·운영 가이드(`GDE-0001~0002`)·정책(`POL-0001`)·Runbook(`RUN-0003`)·템플릿 |
-| [.agents/](./.agents/README.md)                            | 에이전트 공통 정책·Role·Skill 및 Antigravity 투영                                                           |
-| [.claude/](./.claude/README.md)                            | Claude 연결 설정·Hook·역할 미러                                                                             |
-| [.codex/](./.codex/README.md)                              | Codex 연결 설정·규칙·역할 투영                                                                              |
-| [PRODUCT.md](./PRODUCT.md)                                 | 블로그 제품 목적·라우트·SEO/AEO·AdSense 계약                                                                |
-| [DESIGN.md](./DESIGN.md)                                   | 시각·타이포그래피·3-평면 패럴랙스·접근성·CLS 디자인 계약                                                    |
-| [AGENTS.md](./AGENTS.md)                                   | 에이전트 공통 진입점                                                                                        |
-| [CLAUDE.md](./CLAUDE.md)                                   | Claude Code 진입 심                                                                                         |
-| [RTK.md](./RTK.md)                                         | 셸 명령 실행 규칙 안내                                                                                      |
-| [package.json](./package.json)                             | 명령·의존성·Node 기준                                                                                       |
-| [next.config.ts](./next.config.ts)                         | 정적 내보내기(`output: "export"`, `trailingSlash: true`) 설정                                               |
-| [postcss.config.mjs](./postcss.config.mjs)                 | Tailwind CSS v4 PostCSS 설정                                                                                |
-| [tsconfig.json](./tsconfig.json)                           | TypeScript 경로·검사 설정                                                                                   |
-| [vitest.config.ts](./vitest.config.ts)                     | 계약·단위 테스트 발견·커버리지 설정                                                                         |
-| [playwright.config.ts](./playwright.config.ts)             | `./out` 정적 내보내기 브라우저 테스트 설정                                                                  |
-| [eslint.config.mjs](./eslint.config.mjs)                   | ESLint 규칙                                                                                                 |
-| [commitlint.config.ts](./commitlint.config.ts)             | Conventional Commits 메시지 규칙                                                                            |
-| [release-please-config.json](./release-please-config.json) | Release Please 자동 릴리즈 설정([.release-please-manifest.json](./.release-please-manifest.json) 연동)      |
-| [CHANGELOG.md](./CHANGELOG.md)                             | 사이트 변경 기록                                                                                            |
+| Path                                                       | Purpose                                                                                                      |
+| :--------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| [src/](./src/README.md)                                    | Next.js App Router 페이지·컴포넌트·i18n·로더·검색·SEO·생성 매니페스트                                        |
+| [vendor/](./vendor/)                                       | 로컬 벤더링된 `@buenhyden/design-system` (테마 CSS·타이포그래피·패럴랙스·UI 프리미티브)                      |
+| [content/](./content/)                                     | 게시된 이중언어 항목(`entries`), 주제(`topics`), 시리즈(`series`), 프로필(`pages`)                           |
+| [config/](./config/README.md)                              | 타입화된 사이트 설정(`site/`), 분류·DRP(`taxonomy/`), JSON Schema(`schemas/`), 콘텐츠 템플릿(`templates/`)   |
+| [public/](./public/)                                       | 경량 `.avif`/`.webp` 공개 이미지 및 `prebuild` 생성 정적 피드·검색 색인                                      |
+| [root-files/](./root-files/README.md)                      | 공개 루트 선언·사이트 확인 원본(`ads.txt` 등)                                                                |
+| [scripts/](./scripts/README.md)                            | 미디어·SEO/검색 생성, 정적 내보내기 감사, 설정·문서·경계 검증, 테스트 서버, 에이전트·Husky 자동화            |
+| [tests/](./tests/README.md)                                | Vitest 3계층(`unit/`·`integration/`·`contracts/`), Playwright 병렬·WCAG AA E2E(`e2e/`) 테스트                |
+| [.github/](./.github/)                                     | 4분류 자급자족 CI·PR 트리아지·Pages 배포·워크플로 계약·Release Please·Dependabot·라벨러·CODEOWNERS·PR 템플릿 |
+| [.husky/](./.husky/)                                       | 로컬 Git 훅(커밋 전 staged 검사, 커밋 메시지 Commitlint, `main`/`dev` 직접 푸시 차단)                        |
+| [docs/](./docs/README.md)                                  | Stage 00~99 요구사항·아키텍처·명세·운영 가이드(`GDE-0001~0003`)·정책(`POL-0001`)·Runbook(`RUN-0003`)·템플릿  |
+| [.agents/](./.agents/README.md)                            | 에이전트 공통 정책·Role·Skill 및 Antigravity 투영                                                            |
+| [.claude/](./.claude/README.md)                            | Claude 연결 설정·Hook·역할 미러                                                                              |
+| [.codex/](./.codex/README.md)                              | Codex 연결 설정·규칙·역할 투영                                                                               |
+| [PRODUCT.md](./PRODUCT.md)                                 | 블로그 제품 목적·라우트·SEO/AEO·AdSense 계약                                                                 |
+| [DESIGN.md](./DESIGN.md)                                   | 시각·타이포그래피·3-평면 패럴랙스·접근성·CLS 디자인 계약                                                     |
+| [AGENTS.md](./AGENTS.md)                                   | 에이전트 공통 진입점                                                                                         |
+| [CLAUDE.md](./CLAUDE.md)                                   | Claude Code 진입 심                                                                                          |
+| [RTK.md](./RTK.md)                                         | 셸 명령 실행 규칙 안내                                                                                       |
+| [package.json](./package.json)                             | 명령·의존성·Node 기준                                                                                        |
+| [next.config.ts](./next.config.ts)                         | 정적 내보내기(`output: "export"`, `trailingSlash: true`) 설정                                                |
+| [postcss.config.mjs](./postcss.config.mjs)                 | Tailwind CSS v4 PostCSS 설정                                                                                 |
+| [tsconfig.json](./tsconfig.json)                           | TypeScript 경로·검사 설정                                                                                    |
+| [vitest.config.ts](./vitest.config.ts)                     | 계약·단위 테스트 발견·커버리지 설정                                                                          |
+| [playwright.config.ts](./playwright.config.ts)             | `./out` 정적 내보내기 브라우저 테스트 설정                                                                   |
+| [eslint.config.mjs](./eslint.config.mjs)                   | ESLint 규칙                                                                                                  |
+| [commitlint.config.ts](./commitlint.config.ts)             | Conventional Commits 메시지 규칙                                                                             |
+| [release-please-config.json](./release-please-config.json) | Release Please 자동 릴리즈 설정([.release-please-manifest.json](./.release-please-manifest.json) 연동)       |
+| [CHANGELOG.md](./CHANGELOG.md)                             | 사이트 변경 기록                                                                                             |
 
 `out/`, `src/generated/image-manifest.json`, `public/{search-index.*.json,rss.*.xml,feed.xml,sitemap.xml,robots.txt,.nojekyll}`는 생성 산출물이며 직접 수정하지 않고 `npm run prebuild` 또는 `npm run build`로 재생성합니다.
 
@@ -125,7 +125,7 @@ npm run dev
 
 - 브랜치 전략은 실무 축약형("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`", 긴급 수정 `hotfix/*` -> `main` 후 `dev` 역병합, Dependabot은 `dev` 대상)을 따르며, 로컬 Git 훅(`.husky/`)은 `npm ci` 시 크로스플랫폼 `npm run prepare`로 자동 등록됩니다.
 
-1. 모든 PR은 공통 관문(`commit_and_boundary`: `validate:boundary` 1회, 변경 파일 Prettier `--check`, Commitlint 범위 검증)을 통과하고 4분류 경로(`app_code`, `content_config`, `docs_gov`, `workflows`)에 따라 필요한 작업만 실행합니다.
+1. 모든 PR은 `changes`(4분류 경로 라우팅·비생성 diff 크기 `XS~XL`·최소 리스크 등급·`publication/*` 허용 경로 게이트)와 공통 관문(`commit_and_boundary`: `validate:boundary` 1회, 변경 파일 Prettier `--check`, PR 제목·커밋 범위 Commitlint)을 통과하고 변경 영역에 필요한 작업만 실행합니다.
 2. `feature/* -> dev` 통합 PR에서는 Fast Integration Tier(`code`[`lint`·`typecheck`·`validate:public-copy`·`test:unit`·`test:integration`], `content_contracts`[`validate:config-contracts`·`validate:draft-guard:strict`·`validate:content-structure`·`test:contracts`], `documents`[교차 링크 포함])만 `cache: "npm"`으로 실행하고 무거운 정적 빌드·Playwright E2E·`validate-pages-contract.yml`은 실행하지 않습니다.
 3. `dev -> main` 승격 PR(또는 `hotfix/*`·`publication/*` -> `main`)에서는 사이트·콘텐츠·워크플로 변경 시에만 Release/Promotion Tier(단일 `npm run build`[자동 `prebuild`]·`verify:export`·캐시된 병렬 Playwright E2E + `@axe-core/playwright` WCAG AA)와 `validate`가 실행되며, `dev`에서 이미 검증된 단위·통합·린트 검사와 문서 전용 승격 PR의 E2E 빌드는 중복 실행하지 않습니다.
 4. 사이트 산출물에 영향이 있는 `main` 병합(또는 승인된 수동 실행) 시 Pages 배포 워크플로가 외부 비밀값 없이 자급자족으로 `npm ci` -> `npm run build`(자동 `prebuild`) -> `npm run verify:export`를 수행하고 `./out`을 GitHub Pages에 배포한 뒤 `smoke_post_deploy`로 라이브 라우트·피드·404·HTML 서명을 검증합니다(문서·거버넌스·테스트 전용 푸시는 `paths-ignore`로 불필요 재배포 생략).
