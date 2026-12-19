@@ -28,6 +28,10 @@ interface OptimizedSystemDualLayerProps {
     sizes?: string;
     /** Prioritize active-theme LCP image decode (`fetchPriority="high"`, `loading="eager"`) */
     priority?: boolean;
+    /** Eagerly load the active-theme layer (`loading="eager"`) without competing for LCP `fetchPriority="high"` */
+    eager?: boolean;
+    /** Optional parent-managed viewport visibility state to avoid duplicate `IntersectionObserver` instances */
+    externalInViewport?: boolean;
     /** Promote layer to GPU (`will-change: transform`) ONLY while visible in viewport */
     enableParallaxGpu?: boolean;
     focalClassName?: string;
@@ -47,6 +51,6 @@ interface OptimizedSystemDualLayerProps {
  *    `will-change: transform` strictly while in viewport, reclaiming VRAM offscreen.
  * 3. Zero color re-grading filters — preserves native Nano Banana 3 Day/Night color temperature.
  */
-declare function OptimizedSystemDualLayer({ dayAsset, nightAsset, activeTheme, sizes, priority, enableParallaxGpu, focalClassName, imgClassName, className, dayAlt, nightAlt, onIdleOppositeDecode, onAssetError, }: OptimizedSystemDualLayerProps): React.JSX.Element;
+declare function OptimizedSystemDualLayer({ dayAsset, nightAsset, activeTheme, sizes, priority, eager, externalInViewport, enableParallaxGpu, focalClassName, imgClassName, className, dayAlt, nightAlt, onIdleOppositeDecode, onAssetError, }: OptimizedSystemDualLayerProps): React.JSX.Element;
 
 export { OptimizedSystemDualLayer, type OptimizedSystemDualLayerProps, type SystemAssetVariant, WARM_OPPOSITE_THEME_EVENT, warmOppositeThemeLayers };

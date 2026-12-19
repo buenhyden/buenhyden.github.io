@@ -16,16 +16,30 @@ interface HarmonizedMediaBaseProps {
     };
     /** Localized label override for Lite Video play button */
     playButtonLabel?: string;
+    /** Enable native `<dialog>` fullscreen lightbox expansion for images and vector diagrams */
+    expandable?: boolean;
+    /** Localized accessible label for lightbox expand trigger */
+    expandLabel?: string;
+    /** Localized accessible label for lightbox close button */
+    closeLightboxLabel?: string;
     className?: string;
 }
 interface HarmonizedLocalImageProps extends HarmonizedMediaBaseProps {
     kind: 'image';
     preset?: HarmonizedImagePreset;
     src: string;
+    /** Optional native dark-mode image source used automatically in Midnight theme */
+    darkSrc?: string;
     /** Optional ungraded original source URL enabling interactive Film Tone / Original compare toggle */
     originalSrc?: string;
     webpSrcSet?: string;
     avifSrcSet?: string;
+    darkWebpSrcSet?: string;
+    darkAvifSrcSet?: string;
+    /** Mark asset as natively calibrated for dark mode so dark glare dampening is omitted */
+    nativeDarkAsset?: boolean;
+    /** Prioritize LCP image decode (`loading="eager"`, `fetchPriority="high"`) */
+    priority?: boolean;
     sizes?: string;
     blurDataURL?: string | null;
     alt: string;
@@ -70,7 +84,16 @@ interface HarmonizedExternalVideoProps extends HarmonizedMediaBaseProps {
     posterSrc?: string;
     durationLabel?: string;
 }
-type HarmonizedMediaProps = HarmonizedLocalImageProps | HarmonizedGifVideoProps | HarmonizedShortVideoProps | HarmonizedExternalImageProps | HarmonizedExternalVideoProps;
+interface HarmonizedVectorDiagramProps extends HarmonizedMediaBaseProps {
+    kind: 'vector-diagram';
+    /** Accessible description for the vector diagram */
+    alt: string;
+    /** Inline token-driven SVG / React node rendered directly with zero film color-matrix distortion */
+    svgNode?: React.ReactNode;
+    /** Optional external or data-URI SVG image source */
+    src?: string;
+}
+type HarmonizedMediaProps = HarmonizedLocalImageProps | HarmonizedGifVideoProps | HarmonizedShortVideoProps | HarmonizedExternalImageProps | HarmonizedExternalVideoProps | HarmonizedVectorDiagramProps;
 /**
  * `<HarmonizedMedia />` (`@buenhyden/design-system/media/HarmonizedMedia`)
  * Zero-CLS (`CLS = 0`) unified media renderer harmonizing newly attached & external linked user media
@@ -83,4 +106,4 @@ type HarmonizedMediaProps = HarmonizedLocalImageProps | HarmonizedGifVideoProps 
  */
 declare function HarmonizedMedia(props: HarmonizedMediaProps): React.JSX.Element;
 
-export { type ExternalVideoProvider, type HarmonizedExternalImageProps, type HarmonizedExternalVideoProps, type HarmonizedGifVideoProps, type HarmonizedImagePreset, type HarmonizedLocalImageProps, HarmonizedMedia, type HarmonizedMediaProps, type HarmonizedShortVideoProps };
+export { type ExternalVideoProvider, type HarmonizedExternalImageProps, type HarmonizedExternalVideoProps, type HarmonizedGifVideoProps, type HarmonizedImagePreset, type HarmonizedLocalImageProps, HarmonizedMedia, type HarmonizedMediaProps, type HarmonizedShortVideoProps, type HarmonizedVectorDiagramProps };

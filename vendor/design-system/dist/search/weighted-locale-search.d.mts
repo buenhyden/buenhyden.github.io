@@ -51,6 +51,11 @@ interface WeightedSearchQueryOptions<TGroup extends string = string> {
     weights?: Partial<WeightedSearchWeights>;
 }
 /**
+ * Strips a trailing Korean postposition particle from a Hangul token when the remaining
+ * stem has at least 2 characters, improving recall for inflected CJK queries.
+ */
+declare function stripKoreanParticles(token: string): string;
+/**
  * Normalizes a text string for case-insensitive, locale-aware matching (CJK + Latin).
  */
 declare function normalizeLocaleSearchText(text: string): string;
@@ -72,4 +77,4 @@ declare function queryWeightedLocaleSearchIndex<T extends WeightedSearchDocument
  */
 declare function searchWeightedLocaleDocuments<T extends WeightedSearchDocument<TGroup>, TGroup extends string = T['group']>(index: WeightedLocaleSearchIndex<T>, rawQuery: string, options?: WeightedSearchQueryOptions<TGroup>): T[];
 
-export { DEFAULT_SEARCH_WEIGHTS, type WeightedLocaleSearchIndex, type WeightedSearchDocument, type WeightedSearchIndexEntry, type WeightedSearchMatch, type WeightedSearchQueryOptions, type WeightedSearchWeights, createWeightedLocaleSearchIndex, normalizeLocaleSearchText, queryWeightedLocaleSearchIndex, searchWeightedLocaleDocuments, tokenizeLocaleQuery };
+export { DEFAULT_SEARCH_WEIGHTS, type WeightedLocaleSearchIndex, type WeightedSearchDocument, type WeightedSearchIndexEntry, type WeightedSearchMatch, type WeightedSearchQueryOptions, type WeightedSearchWeights, createWeightedLocaleSearchIndex, normalizeLocaleSearchText, queryWeightedLocaleSearchIndex, searchWeightedLocaleDocuments, stripKoreanParticles, tokenizeLocaleQuery };
