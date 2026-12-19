@@ -26,7 +26,8 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale,
     title: bundle.experiencesPage?.title || dict.about.experiencesTitle,
-    description: bundle.experiencesPage?.description || dict.about.experiencesDesc,
+    description:
+      bundle.experiencesPage?.description || dict.about.experiencesDesc,
     canonicalPath: `/${locale}/pages/about/experiences/`,
     counterpartCheck: {
       kind: "experiences",

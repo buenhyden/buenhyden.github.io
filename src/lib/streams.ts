@@ -53,7 +53,8 @@ export function resolveContextualStream(input: {
   const querySuffix = `?from=${streamMode}`;
 
   // Pool is sorted newest-first: index + 1 is older (Previous), index - 1 is newer (Next)
-  const prevItem = index >= 0 && index + 1 < pool.length ? pool[index + 1] : null;
+  const prevItem =
+    index >= 0 && index + 1 < pool.length ? pool[index + 1] : null;
   const nextItem = index > 0 ? pool[index - 1] : null;
 
   const archiveHref =
@@ -65,10 +66,16 @@ export function resolveContextualStream(input: {
     streamMode,
     archiveHref,
     prev: prevItem
-      ? { ...prevItem, href: `/${input.locale}/entries/${prevItem.slug}/${querySuffix}` }
+      ? {
+          ...prevItem,
+          href: `/${input.locale}/entries/${prevItem.slug}/${querySuffix}`,
+        }
       : null,
     next: nextItem
-      ? { ...nextItem, href: `/${input.locale}/entries/${nextItem.slug}/${querySuffix}` }
+      ? {
+          ...nextItem,
+          href: `/${input.locale}/entries/${nextItem.slug}/${querySuffix}`,
+        }
       : null,
   };
 }

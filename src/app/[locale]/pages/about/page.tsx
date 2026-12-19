@@ -4,10 +4,7 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { JsonLdScript } from "@/components/JsonLdScript";
 import { AboutView } from "@/components/ProfileViews";
-import {
-  buildBreadcrumbJsonLd,
-  buildPersonJsonLd,
-} from "@/lib/safe-json-ld";
+import { buildBreadcrumbJsonLd, buildPersonJsonLd } from "@/lib/safe-json-ld";
 import { buildLocalizedMetadata, resolveOgImageUrl } from "@/lib/seo";
 import {
   getCachedAuthorConfig,
@@ -62,7 +59,10 @@ export default async function AboutPage({
 
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "buenhyden", path: `/${locale}/` },
-    { name: bundle.about.title || dict.about.title, path: `/${locale}/pages/about/` },
+    {
+      name: bundle.about.title || dict.about.title,
+      path: `/${locale}/pages/about/`,
+    },
   ]);
 
   return (

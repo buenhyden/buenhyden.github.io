@@ -34,12 +34,7 @@ import type {
 export type LocaleCode = "ko" | "en";
 
 export type TopicId =
-  | "daily"
-  | "travel"
-  | "learning"
-  | "tech"
-  | "making"
-  | "culture";
+  "daily" | "travel" | "learning" | "tech" | "making" | "culture";
 
 export type ReaderProfileId =
   | "essay"
@@ -421,7 +416,9 @@ export function loadSiteConfig(repoRoot?: string): Record<string, unknown> {
   );
 }
 
-export function loadNavigationConfig(repoRoot?: string): Record<string, unknown> {
+export function loadNavigationConfig(
+  repoRoot?: string,
+): Record<string, unknown> {
   return readJsonFile(
     path.join(
       resolveRepoRoot(repoRoot),
@@ -443,7 +440,9 @@ export function loadAuthorConfig(repoRoot?: string): Record<string, unknown> {
   );
 }
 
-export function loadTopicsAndFacets(repoRoot?: string): Record<string, unknown> {
+export function loadTopicsAndFacets(
+  repoRoot?: string,
+): Record<string, unknown> {
   return readJsonFile(
     path.join(
       resolveRepoRoot(repoRoot),
@@ -576,7 +575,13 @@ export function sanitizeAllowedUrl(
   // Reject protocol-relative external URLs like "//evil.com"
   if (compact.startsWith("//")) return null;
 
-  if (allowRelative && (compact.startsWith("/") || compact.startsWith("#") || compact.startsWith("./") || compact.startsWith("../"))) {
+  if (
+    allowRelative &&
+    (compact.startsWith("/") ||
+      compact.startsWith("#") ||
+      compact.startsWith("./") ||
+      compact.startsWith("../"))
+  ) {
     return trimmed;
   }
 
@@ -672,11 +677,16 @@ function extractVideoEmbed(
   try {
     const u = new URL(urlStr);
     const host = u.hostname.replace(/^www\./, "").toLowerCase();
-    if (host === "youtube.com" || host === "youtu.be" || host === "youtube-nocookie.com") {
+    if (
+      host === "youtube.com" ||
+      host === "youtu.be" ||
+      host === "youtube-nocookie.com"
+    ) {
       const videoId =
         host === "youtu.be"
           ? u.pathname.slice(1).split("/")[0]
-          : u.searchParams.get("v") || u.pathname.split("/embed/")[1]?.split("/")[0];
+          : u.searchParams.get("v") ||
+            u.pathname.split("/embed/")[1]?.split("/")[0];
       if (videoId && /^[a-zA-Z0-9_-]{6,20}$/.test(videoId)) {
         return {
           kind: "external-video",
@@ -731,7 +741,11 @@ export function resolveHarmonizedMediaProp(
     if (matched) {
       return manifestEntryToHarmonizedImage(matched, alt, preset);
     }
-    const diskPath = path.join(resolveRepoRoot(repoRoot), "public", safeUrl.slice(1));
+    const diskPath = path.join(
+      resolveRepoRoot(repoRoot),
+      "public",
+      safeUrl.slice(1),
+    );
     if (fs.existsSync(diskPath) && /\.(?:webp|avif)$/i.test(safeUrl)) {
       return {
         kind: "image",
@@ -811,7 +825,17 @@ const SANITIZE_SCHEMA: NonNullable<Parameters<typeof rehypeSanitize>[0]> = {
       "ariaHidden",
     ],
     a: ["href", "title", "target", "rel", "className"],
-    img: ["src", "alt", "title", "width", "height", "loading", "decoding", "referrerPolicy", "className"],
+    img: [
+      "src",
+      "alt",
+      "title",
+      "width",
+      "height",
+      "loading",
+      "decoding",
+      "referrerPolicy",
+      "className",
+    ],
     pre: ["className", "style", "tabIndex", "dataLanguage", "dataTheme"],
     code: ["className", "style", "dataLanguage"],
     span: ["className", "style", "ariaHidden"],
@@ -856,26 +880,38 @@ function sanitizeShikiInlineStyle(styleValue: string): string | undefined {
 /**
  * Rewrites legacy internal content links into canonical `/[locale]/...` App Router paths.
  */
-export function normalizeInternalHref(rawHref: string, locale: LocaleCode): string {
+export function normalizeInternalHref(
+  rawHref: string,
+  locale: LocaleCode,
+): string {
   if (!rawHref.startsWith("/")) return rawHref;
   // Already locale-prefixed canonical paths
-  if (/^\/(?:ko|en)\/(?:archive|entries|pages|privacy)(?:\/|$|\?)/.test(rawHref)) {
+  if (
+    /^\/(?:ko|en)\/(?:archive|entries|pages|privacy)(?:\/|$|\?)/.test(rawHref)
+  ) {
     return rawHref;
   }
   const stripped = rawHref.replace(/^\/(?:ko|en)(?=\/)/, "");
-  if (stripped === "/about/" || stripped === "/about") return `/${locale}/pages/about/`;
+  if (stripped === "/about/" || stripped === "/about")
+    return `/${locale}/pages/about/`;
   if (stripped === "/about/experiences/" || stripped === "/about/experiences") {
     return `/${locale}/pages/about/experiences/`;
   }
-  if (stripped === "/projects/" || stripped === "/projects") return `/${locale}/pages/projects/`;
+  if (stripped === "/projects/" || stripped === "/projects")
+    return `/${locale}/pages/projects/`;
   if (stripped.startsWith("/projects/")) return `/${locale}/pages${stripped}`;
-  if (stripped === "/skills/" || stripped === "/skills") return `/${locale}/pages/skills/`;
+  if (stripped === "/skills/" || stripped === "/skills")
+    return `/${locale}/pages/skills/`;
   if (stripped.startsWith("/skills/")) return `/${locale}/pages${stripped}`;
-  if (stripped === "/privacy/" || stripped === "/privacy") return `/${locale}/privacy/`;
+  if (stripped === "/privacy/" || stripped === "/privacy")
+    return `/${locale}/privacy/`;
   if (stripped.startsWith("/entries/")) return `/${locale}${stripped}`;
-  if (stripped === "/posts/" || stripped === "/posts") return `/${locale}/archive/?topic=tech`;
-  if (stripped === "/blog/" || stripped === "/blog") return `/${locale}/archive/`;
-  if (stripped === "/til/" || stripped === "/til") return `/${locale}/archive/?topic=learning`;
+  if (stripped === "/posts/" || stripped === "/posts")
+    return `/${locale}/archive/?topic=tech`;
+  if (stripped === "/blog/" || stripped === "/blog")
+    return `/${locale}/archive/`;
+  if (stripped === "/til/" || stripped === "/til")
+    return `/${locale}/archive/?topic=learning`;
   return rawHref;
 }
 
@@ -904,7 +940,8 @@ export async function renderSanitizedMarkdown(
         const match = /^h([2-4])$/i.exec(node.tagName);
         if (!match) return;
         const level = Number.parseInt(match[1], 10);
-        const id = typeof node.properties?.id === "string" ? node.properties.id : "";
+        const id =
+          typeof node.properties?.id === "string" ? node.properties.id : "";
         const heading = extractTextFromHast(node).trim();
         if (id && heading) {
           headings.push({ id, heading, level, depth: level - 1 });
@@ -913,9 +950,12 @@ export async function renderSanitizedMarkdown(
 
       // Resolve <img> nodes into <HarmonizedMedia /> props & strip broken local refs
       visit(tree, "element", (node: Element, index, parent) => {
-        if (node.tagName !== "img" || !parent || typeof index !== "number") return;
-        const rawSrc = typeof node.properties?.src === "string" ? node.properties.src : "";
-        const alt = typeof node.properties?.alt === "string" ? node.properties.alt : "";
+        if (node.tagName !== "img" || !parent || typeof index !== "number")
+          return;
+        const rawSrc =
+          typeof node.properties?.src === "string" ? node.properties.src : "";
+        const alt =
+          typeof node.properties?.alt === "string" ? node.properties.alt : "";
         const resolved = resolveHarmonizedMediaProp(
           rawSrc,
           alt,
@@ -971,7 +1011,10 @@ export async function renderSanitizedMarkdown(
           }
         }
         if (node.tagName === "a" && node.properties) {
-          const rawHref = typeof node.properties.href === "string" ? node.properties.href : "";
+          const rawHref =
+            typeof node.properties.href === "string"
+              ? node.properties.href
+              : "";
           const safeHref = sanitizeAllowedUrl(rawHref, { allowMailto: true });
           if (!safeHref) {
             delete node.properties.href;
@@ -988,7 +1031,8 @@ export async function renderSanitizedMarkdown(
           }
         }
         if (node.tagName === "img" && node.properties) {
-          const rawSrc = typeof node.properties.src === "string" ? node.properties.src : "";
+          const rawSrc =
+            typeof node.properties.src === "string" ? node.properties.src : "";
           const safeSrc = sanitizeAllowedUrl(rawSrc, { allowMailto: false });
           if (!safeSrc) {
             delete node.properties.src;
@@ -1033,7 +1077,11 @@ function emptyBacklinks(): BidirectionalBacklinks {
 }
 
 function addUniqueRef(list: BacklinkRef[], ref: BacklinkRef): void {
-  if (!list.some((existing) => existing.kind === ref.kind && existing.slug === ref.slug)) {
+  if (
+    !list.some(
+      (existing) => existing.kind === ref.kind && existing.slug === ref.slug,
+    )
+  ) {
     list.push(ref);
   }
 }
@@ -1196,7 +1244,10 @@ function matchesLocaleFile(fileName: string, locale: LocaleCode): boolean {
 
 function asStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
-  return value.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
+  return value.filter(
+    (item): item is string =>
+      typeof item === "string" && item.trim().length > 0,
+  );
 }
 
 function assertLocaleMatch(
@@ -1231,7 +1282,9 @@ async function readStaticPageIfExists(
     locale,
   });
 
-  const slug = String(data.slug ?? path.basename(filePath, ".md").replace(/\.en$/, ""));
+  const slug = String(
+    data.slug ?? path.basename(filePath, ".md").replace(/\.en$/, ""),
+  );
   const canonicalUrl =
     slug === "home" || slug === "_index"
       ? `/${locale}/`
@@ -1254,7 +1307,8 @@ async function readStaticPageIfExists(
     draft: Boolean(data.draft),
     url: canonicalUrl,
     sourcePath: rel,
-    antiHarvestContact: data.antiHarvestContact as AntiHarvestContactFlags | undefined,
+    antiHarvestContact: data.antiHarvestContact as
+      AntiHarvestContactFlags | undefined,
     rendered,
   };
   return { page, data };
@@ -1353,7 +1407,10 @@ export async function loadLocaleContent(
       assertLocaleMatch(data, locale, rel);
       if (data.draft === true && !includeDrafts) continue;
       const slug = String(data.topic ?? dirEntry.name) as TopicId;
-      const rendered = await renderSanitizedMarkdown(parsed.content, { manifest, repoRoot });
+      const rendered = await renderSanitizedMarkdown(parsed.content, {
+        manifest,
+        repoRoot,
+      });
       topics.push({
         kind: "topic",
         locale,
@@ -1362,13 +1419,20 @@ export async function loadLocaleContent(
         title: String(data.title ?? slug),
         description: String(data.description ?? ""),
         draft: Boolean(data.draft),
-        defaultProfile: String(data.defaultProfile ?? "essay") as ReaderProfileId,
-        allowedProfiles: asStringArray(data.allowedProfiles) as ReaderProfileId[],
+        defaultProfile: String(
+          data.defaultProfile ?? "essay",
+        ) as ReaderProfileId,
+        allowedProfiles: asStringArray(
+          data.allowedProfiles,
+        ) as ReaderProfileId[],
         dayAssetId: String(data.dayAssetId ?? "01"),
         nightAssetId: String(data.nightAssetId ?? "02"),
         thumbnailDayAssetId: String(data.thumbnailDayAssetId ?? "23"),
         thumbnailNightAssetId: String(data.thumbnailNightAssetId ?? "24"),
-        url: String(data.url ?? (locale === "en" ? `/en/topics/${slug}/` : `/topics/${slug}/`)),
+        url: String(
+          data.url ??
+            (locale === "en" ? `/en/topics/${slug}/` : `/topics/${slug}/`),
+        ),
         sourcePath: rel,
         rendered,
       });
@@ -1389,7 +1453,10 @@ export async function loadLocaleContent(
       assertLocaleMatch(data, locale, rel);
       if (data.draft === true && !includeDrafts) continue;
       const slug = String(data.slug ?? dirEntry.name);
-      const rendered = await renderSanitizedMarkdown(parsed.content, { manifest, repoRoot });
+      const rendered = await renderSanitizedMarkdown(parsed.content, {
+        manifest,
+        repoRoot,
+      });
       series.push({
         kind: "series",
         locale,
@@ -1404,7 +1471,10 @@ export async function loadLocaleContent(
         thumbnailDayAssetId: String(data.thumbnailDayAssetId ?? "29"),
         thumbnailNightAssetId: String(data.thumbnailNightAssetId ?? "30"),
         entries: asStringArray(data.entries),
-        url: String(data.url ?? (locale === "en" ? `/en/series/${slug}/` : `/series/${slug}/`)),
+        url: String(
+          data.url ??
+            (locale === "en" ? `/en/series/${slug}/` : `/series/${slug}/`),
+        ),
         sourcePath: rel,
         rendered,
       });
@@ -1415,7 +1485,9 @@ export async function loadLocaleContent(
   const entries: LoadedEntry[] = [];
   const entriesDir = path.join(contentDir, "entries");
   if (fs.existsSync(entriesDir)) {
-    for (const dirEntry of fs.readdirSync(entriesDir, { withFileTypes: true })) {
+    for (const dirEntry of fs.readdirSync(entriesDir, {
+      withFileTypes: true,
+    })) {
       if (!dirEntry.isDirectory()) continue;
       const filePath = path.join(entriesDir, dirEntry.name, entrySuffix);
       if (!fs.existsSync(filePath)) continue;
@@ -1462,10 +1534,13 @@ export async function loadLocaleContent(
         cover: typeof data.cover === "string" ? data.cover : undefined,
         waypoints,
         contentKind: data.content_kind ? String(data.content_kind) : undefined,
-        contentSubkind: data.content_subkind ? String(data.content_subkind) : undefined,
+        contentSubkind: data.content_subkind
+          ? String(data.content_subkind)
+          : undefined,
         techDomain: data.techDomain ? String(data.techDomain) : undefined,
         series: data.series ? String(data.series) : undefined,
-        seriesPart: typeof data.seriesPart === "number" ? data.seriesPart : undefined,
+        seriesPart:
+          typeof data.seriesPart === "number" ? data.seriesPart : undefined,
         categories: asStringArray(data.categories),
         tags: asStringArray(data.tags),
         relatedSkills: asStringArray(data.relatedSkills),
@@ -1481,14 +1556,19 @@ export async function loadLocaleContent(
       });
     }
   }
-  entries.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug, "en"));
+  entries.sort(
+    (a, b) =>
+      b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug, "en"),
+  );
 
   // 5. Projects (`content/pages/projects/<semantic-slug>/index(.en).md`)
   const projects: LoadedProject[] = [];
   const legacyRedirects: LegacyRedirectRecord[] = [];
   const projectsDir = path.join(contentDir, "pages", "projects");
   if (fs.existsSync(projectsDir)) {
-    for (const dirEntry of fs.readdirSync(projectsDir, { withFileTypes: true })) {
+    for (const dirEntry of fs.readdirSync(projectsDir, {
+      withFileTypes: true,
+    })) {
       if (!dirEntry.isDirectory()) continue;
       const filePath = path.join(projectsDir, dirEntry.name, entrySuffix);
       if (!fs.existsSync(filePath)) continue;
@@ -1501,13 +1581,22 @@ export async function loadLocaleContent(
       const slug = String(data.slug ?? dirEntry.name);
       const legacySlug = String(data.legacySlug ?? "");
       const url = `/${locale}/pages/projects/${slug}/`;
-      const rendered = await renderSanitizedMarkdown(parsed.content, { manifest, repoRoot, locale });
+      const rendered = await renderSanitizedMarkdown(parsed.content, {
+        manifest,
+        repoRoot,
+        locale,
+      });
 
       const rawLinks = Array.isArray(data.externalLinks)
         ? (data.externalLinks as ExternalLinkRecord[])
         : [];
       const externalLinks = rawLinks.filter((l) =>
-        Boolean(sanitizeAllowedUrl(l.url, { allowMailto: false, allowRelative: false })),
+        Boolean(
+          sanitizeAllowedUrl(l.url, {
+            allowMailto: false,
+            allowRelative: false,
+          }),
+        ),
       );
 
       projects.push({
@@ -1549,15 +1638,20 @@ export async function loadLocaleContent(
       }
     }
   }
-  projects.sort((a, b) => a.weight - b.weight || a.slug.localeCompare(b.slug, "en"));
-  legacyRedirects.sort((a, b) => a.legacySlug.localeCompare(b.legacySlug, "en", { numeric: true }));
+  projects.sort(
+    (a, b) => a.weight - b.weight || a.slug.localeCompare(b.slug, "en"),
+  );
+  legacyRedirects.sort((a, b) =>
+    a.legacySlug.localeCompare(b.legacySlug, "en", { numeric: true }),
+  );
 
   // 6. Skills (`content/pages/skills/<skill-slug>(.en).md`)
   const skills: LoadedSkill[] = [];
   const skillsDir = path.join(contentDir, "pages", "skills");
   if (fs.existsSync(skillsDir)) {
     for (const fileName of fs.readdirSync(skillsDir)) {
-      if (fileName.startsWith("_index") || !matchesLocaleFile(fileName, locale)) continue;
+      if (fileName.startsWith("_index") || !matchesLocaleFile(fileName, locale))
+        continue;
       const filePath = path.join(skillsDir, fileName);
       if (!fs.statSync(filePath).isFile()) continue;
       const parsed = matter(fs.readFileSync(filePath, "utf8"));
@@ -1568,7 +1662,11 @@ export async function loadLocaleContent(
 
       const slug = String(data.slug ?? fileName.replace(/(?:\.en)?\.md$/, ""));
       const rawTiers = (data.tiers ?? {}) as Record<string, unknown>;
-      const rendered = await renderSanitizedMarkdown(parsed.content, { manifest, repoRoot, locale });
+      const rendered = await renderSanitizedMarkdown(parsed.content, {
+        manifest,
+        repoRoot,
+        locale,
+      });
 
       skills.push({
         kind: "skill",
@@ -1586,7 +1684,9 @@ export async function loadLocaleContent(
           personal: asStringArray(rawTiers.personal),
           learning: asStringArray(rawTiers.learning),
         },
-        skills: Array.isArray(data.skills) ? (data.skills as SkillItemDetail[]) : [],
+        skills: Array.isArray(data.skills)
+          ? (data.skills as SkillItemDetail[])
+          : [],
         relatedProjects: asStringArray(data.relatedProjects),
         relatedEntries: asStringArray(data.relatedEntries),
         relatedExperiences: asStringArray(data.relatedExperiences),
@@ -1598,10 +1698,18 @@ export async function loadLocaleContent(
       });
     }
   }
-  skills.sort((a, b) => a.weight - b.weight || a.slug.localeCompare(b.slug, "en"));
+  skills.sort(
+    (a, b) => a.weight - b.weight || a.slug.localeCompare(b.slug, "en"),
+  );
 
   // 7. Compute bidirectional backlinks across entries <-> projects <-> skills <-> experiences
-  computeBidirectionalBacklinks({ locale, entries, projects, skills, experiences });
+  computeBidirectionalBacklinks({
+    locale,
+    entries,
+    projects,
+    skills,
+    experiences,
+  });
 
   return {
     locale,
@@ -1644,7 +1752,14 @@ export async function getLegacyProjectRedirects(
  * so `alternates.languages` (`hreflang`) is emitted ONLY for real translations.
  */
 export function hasTranslatedCounterpart(
-  kind: "entry" | "project" | "skill" | "about" | "experiences" | "privacy" | "home",
+  kind:
+    | "entry"
+    | "project"
+    | "skill"
+    | "about"
+    | "experiences"
+    | "privacy"
+    | "home",
   slug: string,
   targetLocale: LocaleCode,
   repoRoot?: string,
@@ -1654,22 +1769,53 @@ export function hasTranslatedCounterpart(
   let filePath: string;
   switch (kind) {
     case "entry":
-      filePath = path.join(contentDir, "entries", slug, isEn ? "index.en.md" : "index.md");
+      filePath = path.join(
+        contentDir,
+        "entries",
+        slug,
+        isEn ? "index.en.md" : "index.md",
+      );
       break;
     case "project":
-      filePath = path.join(contentDir, "pages", "projects", slug, isEn ? "index.en.md" : "index.md");
+      filePath = path.join(
+        contentDir,
+        "pages",
+        "projects",
+        slug,
+        isEn ? "index.en.md" : "index.md",
+      );
       break;
     case "skill":
-      filePath = path.join(contentDir, "pages", "skills", isEn ? `${slug}.en.md` : `${slug}.md`);
+      filePath = path.join(
+        contentDir,
+        "pages",
+        "skills",
+        isEn ? `${slug}.en.md` : `${slug}.md`,
+      );
       break;
     case "about":
-      filePath = path.join(contentDir, "pages", "about", isEn ? "_index.en.md" : "_index.md");
+      filePath = path.join(
+        contentDir,
+        "pages",
+        "about",
+        isEn ? "_index.en.md" : "_index.md",
+      );
       break;
     case "experiences":
-      filePath = path.join(contentDir, "pages", "about", isEn ? "experiences.en.md" : "experiences.md");
+      filePath = path.join(
+        contentDir,
+        "pages",
+        "about",
+        isEn ? "experiences.en.md" : "experiences.md",
+      );
       break;
     case "privacy":
-      filePath = path.join(contentDir, "pages", "privacy", isEn ? "_index.en.md" : "_index.md");
+      filePath = path.join(
+        contentDir,
+        "pages",
+        "privacy",
+        isEn ? "_index.en.md" : "_index.md",
+      );
       break;
     case "home":
       filePath = path.join(contentDir, isEn ? "_index.en.md" : "_index.md");
@@ -1787,7 +1933,9 @@ export function buildStaticSearchIndex(
   const { locale } = bundle;
   const documents: StaticSearchDocument[] = [];
 
-  const addDoc = (doc: Omit<StaticSearchDocument, "tokens"> & { bodyText: string }) => {
+  const addDoc = (
+    doc: Omit<StaticSearchDocument, "tokens"> & { bodyText: string },
+  ) => {
     // Hard locale-isolation guard: never allow cross-language leakage
     if (doc.locale !== locale) {
       throw new Error(
@@ -1798,11 +1946,21 @@ export function buildStaticSearchIndex(
     documents.push({
       ...rest,
       tokens: {
-        title: tokenizeForLocale(rest.title, locale, { expandKoreanStems: true }),
-        tags: tokenizeForLocale(rest.tags.join(" "), locale, { expandKoreanStems: true }),
-        headings: tokenizeForLocale(rest.headings.join(" "), locale, { expandKoreanStems: true }),
-        summary: tokenizeForLocale(rest.summary, locale, { expandKoreanStems: true }),
-        body: tokenizeForLocale(bodyText, locale, { expandKoreanStems: false }).slice(0, 400),
+        title: tokenizeForLocale(rest.title, locale, {
+          expandKoreanStems: true,
+        }),
+        tags: tokenizeForLocale(rest.tags.join(" "), locale, {
+          expandKoreanStems: true,
+        }),
+        headings: tokenizeForLocale(rest.headings.join(" "), locale, {
+          expandKoreanStems: true,
+        }),
+        summary: tokenizeForLocale(rest.summary, locale, {
+          expandKoreanStems: true,
+        }),
+        body: tokenizeForLocale(bodyText, locale, {
+          expandKoreanStems: false,
+        }).slice(0, 400),
       },
     });
   };
@@ -1907,7 +2065,10 @@ export function buildStaticSearchIndex(
   };
 }
 
-function tokenMatchesList(queryToken: string, fieldTokens: readonly string[]): number {
+function tokenMatchesList(
+  queryToken: string,
+  fieldTokens: readonly string[],
+): number {
   for (const candidate of fieldTokens) {
     if (candidate === queryToken) return 1.0;
   }

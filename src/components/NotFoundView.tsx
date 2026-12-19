@@ -7,7 +7,11 @@ import {
   SubpageParallaxStage,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
-import type { ImageManifest, ImageManifestEntry, LocaleCode } from "@/lib/content-loader";
+import type {
+  ImageManifest,
+  ImageManifestEntry,
+  LocaleCode,
+} from "@/lib/content-loader";
 
 function toVariant(entry?: ImageManifestEntry) {
   if (!entry) return undefined;
@@ -44,7 +48,11 @@ export function NotFoundView({
           <ActionButton href={`/${locale}/`} variant="primary" size="md">
             {dict.notFound.backHome}
           </ActionButton>
-          <ActionButton href={`/${locale}/archive/`} variant="secondary" size="md">
+          <ActionButton
+            href={`/${locale}/archive/`}
+            variant="secondary"
+            size="md"
+          >
             {dict.notFound.browseArchive}
           </ActionButton>
         </div>
