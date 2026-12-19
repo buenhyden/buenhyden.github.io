@@ -1,8 +1,12 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { BlogEditorialAdSlot } from "@/components/EditorialAdSlot";
+
+afterEach(() => {
+  cleanup();
+});
 
 describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
   it("renders editorial series recommendation fallback inside reserved min-height container when AdSense client ID is unset", () => {
@@ -27,7 +31,7 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
     vi.stubGlobal("IntersectionObserver", ImmediateIntersectionObserver);
 
     try {
-      render(
+      const { container } = render(
         <BlogEditorialAdSlot
           variant="article-footer"
           fallbackKicker="추천 시리즈"
@@ -43,6 +47,42 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       expect(link.getAttribute("href")).toMatch(
         /^\/ko\/archive\/?\?topic=tech$/,
       );
+      expect(container.firstElementChild?.className).toMatch(/min-h-/);
+    } finally {
+      vi.stubGlobal("IntersectionObserver", OriginalIO);
+    }
+  });
+
+  it("stays stable without throwing when slot has not entered the viewport", () => {
+    const OriginalIO = globalThis.IntersectionObserver;
+    class IdleIntersectionObserver {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+    }
+    vi.stubGlobal("IntersectionObserver", IdleIntersectionObserver);
+
+    try {
+      const { container } = render(
+        <BlogEditorialAdSlot
+          variant="article-footer"
+          fallbackKicker="추천 시리즈"
+          fallbackTitle="오프스크린 안전 폴백"
+          fallbackDescription="뷰포트 미진입 시에도 레이아웃 유지"
+          fallbackCtaLabel="목록으로"
+          fallbackCtaHref="/ko/archive/"
+        />,
+      );
+
+      expect(container.firstElementChild?.getAttribute("data-ad-mode")).toBe(
+        "editorial-fallback",
+      );
+      expect(container.firstElementChild?.className).toMatch(/min-h-/);
+      expect(screen.getByText("추천 시리즈")).toBeTruthy();
+      expect(screen.queryByText("오프스크린 안전 폴백")).toBeNull();
     } finally {
       vi.stubGlobal("IntersectionObserver", OriginalIO);
     }

@@ -15,7 +15,11 @@ export interface TravelMapsProps {
  * Projects real lat/lng waypoints onto a crisp interactive SVG map with external OSM deep links
  * so it remains lightweight, zero-CLS, and resilient even when WebGL is unavailable.
  */
-export default function TravelMaps({ waypoints, locale, title }: TravelMapsProps) {
+export default function TravelMaps({
+  waypoints,
+  locale,
+  title,
+}: TravelMapsProps) {
   const [selectedOrder, setSelectedOrder] = useState<number>(
     waypoints[0]?.order ?? 1,
   );
@@ -45,7 +49,9 @@ export default function TravelMaps({ waypoints, locale, title }: TravelMapsProps
 
   return (
     <section
-      aria-label={title || (locale === "en" ? "Journey Waypoints Map" : "여정 경로 지도")}
+      aria-label={
+        title || (locale === "en" ? "Journey Waypoints Map" : "여정 경로 지도")
+      }
       className="my-8 rounded-2xl border border-rim bg-canvas-subtle/50 p-5 sm:p-6"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -94,7 +100,11 @@ export default function TravelMaps({ waypoints, locale, title }: TravelMapsProps
               >
                 <circle
                   r={isSelected ? 12 : 9}
-                  fill={isSelected ? "var(--nb-category-accent)" : "var(--nb-surface)"}
+                  fill={
+                    isSelected
+                      ? "var(--nb-category-accent)"
+                      : "var(--nb-surface)"
+                  }
                   stroke="var(--nb-category-accent)"
                   strokeWidth="2"
                 />

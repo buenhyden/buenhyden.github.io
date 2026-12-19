@@ -22,7 +22,9 @@ export interface BreadcrumbItem {
   path: string;
 }
 
-export function buildBreadcrumbJsonLd(items: readonly BreadcrumbItem[]): Record<string, unknown> {
+export function buildBreadcrumbJsonLd(
+  items: readonly BreadcrumbItem[],
+): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

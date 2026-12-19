@@ -1,7 +1,5 @@
-// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import {
-  renderSanitizedMarkdown,
   searchWeightedIndex,
   stripKoreanParticles,
   type StaticLocaleSearchIndex,
@@ -11,7 +9,6 @@ import {
   queryClientStaticIndex,
   stripKoreanParticlesClient,
 } from "@/lib/client-search";
-import { serializeSafeJsonLd } from "@/lib/safe-json-ld";
 import { resolveContextualStream, type StreamEntryStub } from "@/lib/streams";
 
 describe("Weighted Bilingual Search & Korean Particle Stripping", () => {
@@ -121,7 +118,6 @@ describe("Weighted Bilingual Search & Korean Particle Stripping", () => {
       "summary-match",
     ]);
 
-    // Multi-token AND filters out partial matches
     const clientHits = queryClientStaticIndex(
       syntheticIndex,
       "에이전트 존재하지않는토큰",
@@ -179,44 +175,6 @@ describe("Weighted Bilingual Search & Korean Particle Stripping", () => {
     const hits = searchWeightedIndex(index, "mcp");
     expect(hits).toHaveLength(1);
     expect(hits[0].document.id).toBe("entry:en-valid");
-  });
-});
-
-describe("Sanitized Markdown XSS Blocking & Safe JSON-LD", () => {
-  it("strips script tags, event handlers, and javascript:/data: URLs while allowing https/mailto", async () => {
-    const md = [
-      "## Security Check",
-      "",
-      '<script>alert("xss")</script>',
-      "",
-      '<img src="x" onerror="alert(1)" />',
-      "",
-      "[bad js](javascript:alert(1))",
-      "[bad data](data:text/html,<script>alert(1)</script>)",
-      "[good link](https://example.com/docs)",
-      "[good mail](mailto:hello@example.com)",
-    ].join("\n");
-
-    const rendered = await renderSanitizedMarkdown(md, { locale: "en" });
-    expect(rendered.html).not.toContain("<script");
-    expect(rendered.html).not.toContain("onerror");
-    expect(rendered.html).not.toContain("javascript:");
-    expect(rendered.html).not.toContain("data:text/html");
-    expect(rendered.html).toContain('href="https://example.com/docs"');
-    expect(rendered.html).toContain('href="mailto:hello@example.com"');
-    expect(rendered.headings[0]?.id).toBe("security-check");
-  });
-
-  it("escapes <, >, &, U+2028, and U+2029 in serializeSafeJsonLd", () => {
-    const serialized = serializeSafeJsonLd({
-      headline: '</script><script>alert("xss")</script> & test',
-    });
-    expect(serialized).not.toContain("<");
-    expect(serialized).not.toContain(">");
-    expect(serialized).toContain("\\u003c/script\\u003e");
-    expect(JSON.parse(serialized)).toEqual({
-      headline: '</script><script>alert("xss")</script> & test',
-    });
   });
 });
 

@@ -290,7 +290,7 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   assert.match(ci, /workflows=true/);
   assert.match(
     ci,
-    /if: needs\.changes\.outputs\.target_branch == 'dev' && needs\.changes\.outputs\.content_config == 'true'/,
+    /if: \(needs\.changes\.outputs\.target_branch == 'dev' \|\| needs\.changes\.outputs\.is_promotion != 'true'\) && needs\.changes\.outputs\.content_config == 'true'/,
   );
   assert.match(
     ci,
@@ -300,6 +300,15 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   assert.match(
     ci,
     /if: needs\.changes\.outputs\.target_branch == 'main' && \(needs\.changes\.outputs\.app_code == 'true' \|\| needs\.changes\.outputs\.content_config == 'true' \|\| needs\.changes\.outputs\.workflows == 'true'\)/,
+  );
+  assert.match(ci, /npm run test:unit/);
+  assert.match(ci, /npm run test:integration/);
+  assert.match(ci, /npm run validate:public-copy/);
+  assert.match(ci, /npm run validate:content-structure/);
+  assert.equal(
+    (ci.match(/npm run test:contracts/g) ?? []).length,
+    1,
+    "corpus contracts must run once in content_contracts without duplicating in code",
   );
   assert.match(ci, /validate-cross-links\.mjs/);
   assert.match(ci, /npx --no-install commitlint/);

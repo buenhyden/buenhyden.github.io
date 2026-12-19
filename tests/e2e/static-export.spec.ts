@@ -7,10 +7,10 @@ const VIEWPORTS = [
 ] as const;
 
 for (const vp of VIEWPORTS) {
-  test.describe(`Static Export Smoke @ ${vp.name}`, () => {
+  test.describe(`Responsive Layout & Visual Invariants @ ${vp.name}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height } });
 
-    test(`renders landing, archive, entry reader, and profile routes with zero horizontal overflow`, async ({
+    test("renders landing, archive, and entry reader with zero overflow, valid parallax, and loaded images", async ({
       page,
     }) => {
       const consoleErrors: string[] = [];
@@ -19,7 +19,7 @@ for (const vp of VIEWPORTS) {
       // 1. Root Korean Landing (`/`)
       await page.goto("/", { waitUntil: "networkidle" });
       await expect(page.locator("h1").first()).toBeVisible();
-      // Verify zero user-scrollable horizontal overflow (accounting for clipped parallax scale overscan)
+
       const rootCanScrollX = await page.evaluate(() => {
         window.scrollTo(80, 0);
         const x = window.scrollX;
@@ -31,9 +31,6 @@ for (const vp of VIEWPORTS) {
         `Horizontal scroll overflow on / at ${vp.name}`,
       ).toBe(0);
 
-      // Verify renewed landing P0/P1 invariants: single <main>, webfont links,
-      // color-scheme meta, zero scroll cue, single-line CTA, 6 Topic Portal cards
-      // (12 light/dark images) without mobile clipping, and 3-plane parallax
       const landingChecks = await page.evaluate(() => {
         const mainCount = document.querySelectorAll("main").length;
         const hasMaruBuri = Boolean(
@@ -98,13 +95,12 @@ for (const vp of VIEWPORTS) {
       expect(landingChecks.portalCardFitsTrack).toBe(true);
       expect(landingChecks.planes).toEqual([true, true, true]);
 
-      // Scroll through page so content-visibility:auto & lazy images materialize, then verify
-      // zero broken eager or in-viewport active-theme images on landing
+      // Materialize lazy / content-visibility:auto images across scroll height
       await page.evaluate(async () => {
         const step = Math.max(300, window.innerHeight);
         for (let y = 0; y <= document.body.scrollHeight; y += step) {
           window.scrollTo(0, y);
-          await new Promise((r) => setTimeout(r, 150));
+          await new Promise((r) => setTimeout(r, 120));
         }
         window.scrollTo(0, 0);
       });
@@ -132,13 +128,7 @@ for (const vp of VIEWPORTS) {
       );
       expect(brokenHomeImages).toEqual([]);
 
-      // Verify search modal opens via Ctrl+K with an accessible searchbox
-      await page.keyboard.press("Control+k");
-      const modalSearchbox = page.getByRole("dialog").getByRole("searchbox");
-      await expect(modalSearchbox).toBeVisible();
-      await page.keyboard.press("Escape");
-
-      // 2. Archive Hub (`/ko/archive/`) + URL-synced facet filter
+      // 2. Archive Hub (`/ko/archive/?topic=tech`)
       await page.goto("/ko/archive/?topic=tech", { waitUntil: "networkidle" });
       await expect(page.locator("h1").first()).toBeVisible();
       const archiveCanScrollX = await page.evaluate(() => {
@@ -155,9 +145,7 @@ for (const vp of VIEWPORTS) {
       // 3. Entry Reader (`/ko/entries/mcp-architecture-host-client-server/`)
       await page.goto(
         "/ko/entries/mcp-architecture-host-client-server/?from=tech",
-        {
-          waitUntil: "networkidle",
-        },
+        { waitUntil: "networkidle" },
       );
       await expect(page.locator("article h1").first()).toBeVisible();
       const readerCanScrollX = await page.evaluate(() => {
@@ -171,83 +159,7 @@ for (const vp of VIEWPORTS) {
         `Horizontal scroll overflow on entry reader at ${vp.name}`,
       ).toBe(0);
 
-      // Verify JSON-LD BlogPosting & BreadcrumbList exist and parse cleanly
-      const jsonLdTypes = await page.evaluate(() =>
-        Array.from(
-          document.querySelectorAll('script[type="application/ld+json"]'),
-        ).map((el) => {
-          const parsed = JSON.parse(el.textContent || "{}");
-          return parsed["@type"];
-        }),
-      );
-      expect(jsonLdTypes).toContain("BlogPosting");
-      expect(jsonLdTypes).toContain("BreadcrumbList");
-
-      // 4. About page anti-harvesting email check
-      await page.goto("/ko/pages/about/", { waitUntil: "networkidle" });
-      const initialMailtoCount = await page
-        .locator('a[href^="mailto:"]')
-        .count();
-      expect(initialMailtoCount).toBe(0);
-
-      // 5. Experiences track separation page
-      await page.goto("/ko/pages/about/experiences/", {
-        waitUntil: "networkidle",
-      });
-      await expect(page.locator("h1").first()).toBeVisible();
-
-      // 6. Legacy project static redirect (`/ko/pages/about-projects/project-13/` -> `hy-home-learned`)
-      await page.goto("/ko/pages/about-projects/project-13/", {
-        waitUntil: "networkidle",
-      });
-      await expect(page).toHaveURL(/\/ko\/pages\/projects\/hy-home-learned\/$/);
-
-      // 7. Skills detail page with backlinks
-      await page.goto("/ko/pages/skills/ai/", { waitUntil: "networkidle" });
-      await expect(page.locator("h1").first()).toBeVisible();
-
-      // 8. English locale & Privacy
-      await page.goto("/en/privacy/", { waitUntil: "networkidle" });
-      await expect(page.locator("h1").first()).toBeVisible();
-
-      // 9. Static 404 page
-      const res404 = await page.goto("/this-page-does-not-exist-404/", {
-        waitUntil: "networkidle",
-      });
-      expect(res404?.status()).toBe(404);
-      await expect(page.locator("h1").first()).toBeVisible();
-
       expect(consoleErrors).toEqual([]);
     });
   });
 }
-
-test("serves pure static SEO feeds, sitemap, robots.txt, and partitioned KO/EN search indexes", async ({
-  request,
-}) => {
-  for (const path of [
-    "/robots.txt",
-    "/sitemap.xml",
-    "/rss.ko.xml",
-    "/rss.en.xml",
-    "/feed.xml",
-    "/search-index.ko.json",
-    "/search-index.en.json",
-  ]) {
-    const res = await request.get(path);
-    expect(res.status(), `Expected 200 for ${path}`).toBe(200);
-    const body = await res.text();
-    expect(body.length).toBeGreaterThan(20);
-  }
-
-  const koIndex = await (await request.get("/search-index.ko.json")).json();
-  const enIndex = await (await request.get("/search-index.en.json")).json();
-  expect(koIndex.locale).toBe("ko");
-  expect(enIndex.locale).toBe("en");
-  expect(
-    koIndex.documents.every((d: { locale: string }) => d.locale === "ko"),
-  ).toBe(true);
-  expect(
-    enIndex.documents.every((d: { locale: string }) => d.locale === "en"),
-  ).toBe(true);
-});

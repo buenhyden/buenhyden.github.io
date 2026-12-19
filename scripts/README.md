@@ -1,6 +1,6 @@
 ---
 title: "사이트 자동화"
-version: "3.0.2"
+version: "3.0.3"
 type: "common/service-readme"
 status: "active"
 owner: "backend-implementer"
@@ -68,8 +68,11 @@ Local Constraints:
 
 ```bash
 npm run typecheck
-npm run test:contracts
+npm run validate:public-copy
+npm run validate:content-structure
 npm run test:unit
+npm run test:integration
+npm run test:contracts
 npm run validate:config-contracts
 npm run validate:draft-guard:strict
 npm run verify:export

@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.4.0"
+version: "2.4.1"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
@@ -229,12 +229,12 @@ This architecture description is `active` for the renewed standalone blog
 
 Quality scenarios:
 
-| Attribute     | Scenario                                                         | Mechanism                                                                                                                                | Status   |
-| :------------ | :--------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- | :------- |
-| Accessibility | Keyboard and screen-reader navigation across light/dark themes   | `tests/e2e/static-export.spec.ts`, single `<main>`, single `viewport.colorScheme` meta, mobile non-clipping carousel, modal `aria-label` | observed |
-| Security      | Untrusted HTML or unsafe URLs in Markdown or JSON-LD             | `rehype-sanitize` allowlist, `src/lib/safe-json-ld.ts`, `tests/unit/content-loader.unit.test.ts`                                         | observed |
-| Integrity     | Zero broken links, missing images, or cross-locale search leaks  | `scripts/audit/verify-static-export.mjs`, `tests/contracts/content-and-boundary.contract.test.ts`                                        | observed |
-| Portability   | Self-contained static build without runtime server or CI secrets | `next.config.ts`, `vendor/design-system/`, `npm run test:workflows`                                                                      | observed |
+| Attribute     | Scenario                                                         | Mechanism                                                                                                                                                      | Status   |
+| :------------ | :--------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------- |
+| Accessibility | Keyboard and screen-reader navigation across light/dark themes   | `tests/e2e/{static-export,functional-and-a11y}.spec.ts`, single `<main>`, single `viewport.colorScheme` meta, mobile non-clipping carousel, modal `aria-label` | observed |
+| Security      | Untrusted HTML or unsafe URLs in Markdown or JSON-LD             | `rehype-sanitize` allowlist, `src/lib/safe-json-ld.ts`, `tests/integration/markdown-pipeline.integration.test.ts`, `tests/unit/safe-json-ld.unit.test.ts`      | observed |
+| Integrity     | Zero broken links, missing images, or cross-locale search leaks  | `scripts/audit/verify-static-export.mjs`, `tests/contracts/content-and-boundary.contract.test.ts`                                                              | observed |
+| Portability   | Self-contained static build without runtime server or CI secrets | `next.config.ts`, `vendor/design-system/`, `npm run test:workflows`                                                                                            | observed |
 
 Risks:
 
@@ -245,21 +245,21 @@ Risks:
 
 Requirement mapping:
 
-| Requirement             | Status   | Architecture evidence                                                                                            |
-| :---------------------- | :------- | :--------------------------------------------------------------------------------------------------------------- |
-| REQ-0006-FR-0001        | observed | `config/taxonomy/{topics-and-facets,rendering-profiles}.json`, `src/lib/content-loader.ts`                       |
-| REQ-0006-FR-0002        | observed | `src/components/HomeLandingView.tsx`, `src/app/globals.css`, `tests/e2e/static-export.spec.ts`                   |
-| REQ-0006-FR-0003        | observed | `src/app/[locale]/archive/page.tsx`, `src/components/ArchiveHubView.tsx`                                         |
-| REQ-0006-FR-0004        | observed | `scripts/content/generate-static-seo-and-search.mjs`, `src/lib/client-search.ts`, `src/components/BlogShell.tsx` |
-| REQ-0006-FR-0005        | observed | `src/app/layout.tsx`, `src/i18n/{ko,en}.ts`, `tests/e2e/static-export.spec.ts`                                   |
-| REQ-0006-FR-0006        | observed | `vendor/design-system/`, `src/app/layout.tsx`, `scripts/audit/verify-static-export.mjs`                          |
-| REQ-0006-FR-0007        | observed | `scripts/validation/validate-repository-boundary.mjs`, `scripts/audit/verify-static-export.mjs`                  |
-| REQ-0006-FR-0008        | observed | `scripts/validate/validate-config-contracts.mjs`, `scripts/validate/content/validate-draft-guard.mjs`            |
-| REQ-0006-FR-0009        | observed | `src/lib/content-loader.ts`, `src/lib/safe-json-ld.ts`, `tests/unit/content-loader.unit.test.ts`                 |
-| REQ-0006-FR-0010        | observed | `src/lib/seo.ts`, `scripts/audit/verify-static-export.mjs`                                                       |
-| REQ-0006-FR-0011        | observed | `src/app/[locale]/pages/{about,projects,skills}/`, `src/app/[locale]/privacy/page.tsx`                           |
-| REQ-0006-IF-0001..0004  | observed | `next.config.ts`, `scripts/media/build-content-media.mjs`, `src/components/EditorialAdSlot.tsx`                  |
-| REQ-0006-NFR-0001..0003 | observed | `tests/e2e/static-export.spec.ts`, `.github/scripts/validate-pages-workflow.test.mjs`                            |
+| Requirement             | Status   | Architecture evidence                                                                                                                                     |
+| :---------------------- | :------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REQ-0006-FR-0001        | observed | `config/taxonomy/{topics-and-facets,rendering-profiles}.json`, `src/lib/content-loader.ts`                                                                |
+| REQ-0006-FR-0002        | observed | `src/components/HomeLandingView.tsx`, `src/app/globals.css`, `tests/e2e/{static-export,functional-and-a11y}.spec.ts`                                      |
+| REQ-0006-FR-0003        | observed | `src/app/[locale]/archive/page.tsx`, `src/components/ArchiveHubView.tsx`                                                                                  |
+| REQ-0006-FR-0004        | observed | `scripts/content/generate-static-seo-and-search.mjs`, `src/lib/client-search.ts`, `src/components/BlogShell.tsx`                                          |
+| REQ-0006-FR-0005        | observed | `src/app/layout.tsx`, `src/i18n/{ko,en}.ts`, `tests/e2e/{static-export,functional-and-a11y}.spec.ts`                                                      |
+| REQ-0006-FR-0006        | observed | `vendor/design-system/`, `src/app/layout.tsx`, `scripts/audit/verify-static-export.mjs`                                                                   |
+| REQ-0006-FR-0007        | observed | `scripts/validation/validate-repository-boundary.mjs`, `scripts/audit/verify-static-export.mjs`                                                           |
+| REQ-0006-FR-0008        | observed | `scripts/validate/validate-config-contracts.mjs`, `scripts/validate/content/validate-draft-guard.mjs`                                                     |
+| REQ-0006-FR-0009        | observed | `src/lib/content-loader.ts`, `src/lib/safe-json-ld.ts`, `tests/integration/markdown-pipeline.integration.test.ts`, `tests/unit/safe-json-ld.unit.test.ts` |
+| REQ-0006-FR-0010        | observed | `src/lib/seo.ts`, `scripts/audit/verify-static-export.mjs`                                                                                                |
+| REQ-0006-FR-0011        | observed | `src/app/[locale]/pages/{about,projects,skills}/`, `src/app/[locale]/privacy/page.tsx`                                                                    |
+| REQ-0006-IF-0001..0004  | observed | `next.config.ts`, `scripts/media/build-content-media.mjs`, `src/components/EditorialAdSlot.tsx`                                                           |
+| REQ-0006-NFR-0001..0003 | observed | `tests/e2e/{static-export,functional-and-a11y}.spec.ts`, `.github/scripts/validate-pages-workflow.test.mjs`                                               |
 
 ## 관계와 출처
 

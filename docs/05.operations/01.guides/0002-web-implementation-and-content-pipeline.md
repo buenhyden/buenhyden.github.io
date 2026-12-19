@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.1.0"
+version: "1.1.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -118,8 +118,11 @@ layer: "operations"
 ```bash
 npm run lint
 npm run typecheck
-npm run test:contracts
+npm run validate:public-copy
+npm run validate:content-structure
 npm run test:unit
+npm run test:integration
+npm run test:contracts
 npm run test:workflows
 npm run build
 npm run verify:export

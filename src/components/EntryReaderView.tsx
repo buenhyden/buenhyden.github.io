@@ -76,7 +76,12 @@ export function EntryReaderView({
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(FONT_SIZE_KEY);
-      if (saved === "sm" || saved === "md" || saved === "lg" || saved === "xl") {
+      if (
+        saved === "sm" ||
+        saved === "md" ||
+        saved === "lg" ||
+        saved === "xl"
+      ) {
         setFontSize(saved);
       }
     } catch {
@@ -157,7 +162,11 @@ export function EntryReaderView({
     entry.backlinks.experiences.length > 0;
 
   return (
-    <article className="w-full" data-category={entry.topic} data-reader-profile={entry.profile}>
+    <article
+      className="w-full"
+      data-category={entry.topic}
+      data-reader-profile={entry.profile}
+    >
       <SubpageParallaxStage
         eyebrow={
           <div className="flex w-full flex-wrap items-center justify-between gap-3">
@@ -176,7 +185,10 @@ export function EntryReaderView({
                 aria-label={dict.reader.fontSizeLabel}
                 className="inline-flex items-center gap-1 rounded-lg border border-rim bg-surface/85 px-2 py-1 backdrop-blur-md"
               >
-                <Type className="h-3.5 w-3.5 text-category" aria-hidden="true" />
+                <Type
+                  className="h-3.5 w-3.5 text-category"
+                  aria-hidden="true"
+                />
                 {(["sm", "md", "lg", "xl"] as const).map((sz) => (
                   <button
                     key={sz}
@@ -330,10 +342,30 @@ export function EntryReaderView({
               codeBadge={entry.numberCode ?? entry.profile}
               tone="category"
               rows={[
-                { id: "date", label: locale === "en" ? "Published" : "발행일", value: entry.date.slice(0, 10), mono: true },
-                { id: "profile", label: locale === "en" ? "Profile (DRP)" : "프로필 (DRP)", value: entry.profile, mono: true },
-                { id: "domain", label: locale === "en" ? "Domain" : "도메인", value: entry.techDomain },
-                { id: "series", label: locale === "en" ? "Series" : "시리즈", value: entry.series ? `${entry.series} (#${entry.seriesPart ?? 1})` : undefined },
+                {
+                  id: "date",
+                  label: locale === "en" ? "Published" : "발행일",
+                  value: entry.date.slice(0, 10),
+                  mono: true,
+                },
+                {
+                  id: "profile",
+                  label: locale === "en" ? "Profile (DRP)" : "프로필 (DRP)",
+                  value: entry.profile,
+                  mono: true,
+                },
+                {
+                  id: "domain",
+                  label: locale === "en" ? "Domain" : "도메인",
+                  value: entry.techDomain,
+                },
+                {
+                  id: "series",
+                  label: locale === "en" ? "Series" : "시리즈",
+                  value: entry.series
+                    ? `${entry.series} (#${entry.seriesPart ?? 1})`
+                    : undefined,
+                },
               ]}
             />
 
@@ -343,7 +375,9 @@ export function EntryReaderView({
                 activeSectionId={activeHeadingId}
                 title={dict.reader.tocTitle}
                 maxCollapsedItems={6}
-                expandLabel={(count) => `${dict.reader.expandTocPrefix} (${count})`}
+                expandLabel={(count) =>
+                  `${dict.reader.expandTocPrefix} (${count})`
+                }
                 collapseLabel={dict.reader.collapseToc}
                 tone="category"
               />
@@ -358,7 +392,9 @@ export function EntryReaderView({
 
                 {entry.backlinks.projects.length > 0 && (
                   <div className="space-y-2 border-t border-rim pt-3">
-                    <p className="font-mono text-xs text-ink-muted">{dict.reader.relatedProjects}</p>
+                    <p className="font-mono text-xs text-ink-muted">
+                      {dict.reader.relatedProjects}
+                    </p>
                     <div className="flex flex-col gap-1.5">
                       {entry.backlinks.projects.map((p) => (
                         <Link
@@ -376,7 +412,9 @@ export function EntryReaderView({
 
                 {entry.backlinks.skills.length > 0 && (
                   <div className="space-y-2 border-t border-rim pt-3">
-                    <p className="font-mono text-xs text-ink-muted">{dict.reader.relatedSkills}</p>
+                    <p className="font-mono text-xs text-ink-muted">
+                      {dict.reader.relatedSkills}
+                    </p>
                     <div className="flex flex-wrap gap-1.5">
                       {entry.backlinks.skills.map((s) => (
                         <Link
@@ -394,7 +432,9 @@ export function EntryReaderView({
 
                 {entry.backlinks.experiences.length > 0 && (
                   <div className="space-y-2 border-t border-rim pt-3">
-                    <p className="font-mono text-xs text-ink-muted">{dict.reader.relatedExperiences}</p>
+                    <p className="font-mono text-xs text-ink-muted">
+                      {dict.reader.relatedExperiences}
+                    </p>
                     <div className="flex flex-col gap-1.5">
                       {entry.backlinks.experiences.map((x) => (
                         <Link

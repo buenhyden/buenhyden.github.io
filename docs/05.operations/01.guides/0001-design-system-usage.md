@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.1.0"
+version: "1.1.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -139,7 +139,7 @@ npm run test:e2e
 ### Next Action
 
 1. `vendor/design-system/dist/` 파일을 직접 임시 패치하지 말고, 소비 경계 문제인지 업스트림 패키지 문제인지 먼저 분리합니다.
-2. 소비 앱(`src/app/globals.css`, `src/app/layout.tsx`, `src/components/`)에서 해결 가능한 경계·포컬·동기화 문제는 `feature/*` 브랜치에서 수정하고 `tests/e2e/static-export.spec.ts`에 회귀 어설션을 추가합니다.
+2. 소비 앱(`src/app/globals.css`, `src/app/layout.tsx`, `src/components/`)에서 해결 가능한 경계·포컬·동기화 문제는 `feature/*` 브랜치에서 수정하고 `tests/e2e/{static-export,functional-and-a11y}.spec.ts`에 회귀 어설션을 추가합니다.
 3. 업스트림 디자인 시스템 변경이 필요하거나 배포·보호 설정 변경이 동반되면 `frontend-implementer`, `devops-engineer`, 운영자에게 실패 명령과 증적을 전달해 승인 절차를 밟습니다.
 
 관련 문서:

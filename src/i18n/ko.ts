@@ -30,12 +30,30 @@ export const koDictionary: BlogDictionary = {
     closeMenuLabel: "메뉴 닫기",
   },
   topics: {
-    daily: { label: "일상", subtitle: "계절의 결, 생활의 호흡, 오래 남기고 싶은 단상" },
-    travel: { label: "여행", subtitle: "도시의 빛과 골목, 35mm 필름 감도의 여정 노트" },
-    learning: { label: "학습", subtitle: "독서 요약, 멘탈 모델, 다시 실행하는 TIL 서재" },
-    tech: { label: "기술", subtitle: "백엔드·분산 시스템·AI 에이전트·프로토콜 설계" },
-    making: { label: "창작·제작기", subtitle: "기획부터 디자인 시스템, 구현, 회고까지의 제작 일지" },
-    culture: { label: "문화·비평", subtitle: "책·영화·전시·음악을 천천히 곱씹는 감상과 비평" },
+    daily: {
+      label: "일상",
+      subtitle: "계절의 결, 생활의 호흡, 오래 남기고 싶은 단상",
+    },
+    travel: {
+      label: "여행",
+      subtitle: "도시의 빛과 골목, 35mm 필름 감도의 여정 노트",
+    },
+    learning: {
+      label: "학습",
+      subtitle: "독서 요약, 멘탈 모델, 다시 실행하는 TIL 서재",
+    },
+    tech: {
+      label: "기술",
+      subtitle: "백엔드·분산 시스템·AI 에이전트·프로토콜 설계",
+    },
+    making: {
+      label: "창작·제작기",
+      subtitle: "기획부터 디자인 시스템, 구현, 회고까지의 제작 일지",
+    },
+    culture: {
+      label: "문화·비평",
+      subtitle: "책·영화·전시·음악을 천천히 곱씹는 감상과 비평",
+    },
   },
   home: {
     heroKicker: "Personal Editorial Archive · 35mm Daylight & Midnight",
@@ -99,7 +117,8 @@ export const koDictionary: BlogDictionary = {
   about: {
     kicker: "About & Practice",
     title: "소개",
-    description: "일과 공부, 일상에 관한 기록과 지금까지 해 온 일을 소개합니다.",
+    description:
+      "일과 공부, 일상에 관한 기록과 지금까지 해 온 일을 소개합니다.",
     contactKicker: "Contact Channels",
     contactHeading: "연락 및 공개 채널",
     contactDesc:
@@ -109,24 +128,28 @@ export const koDictionary: BlogDictionary = {
     copiedLabel: "복사됨",
     experiencesKicker: "Chronicle & Tracks",
     experiencesTitle: "경력 및 연대기",
-    experiencesDesc: "실무·연구 경력, 개인 홈 인프라·학습 작업, 학력을 구분해 정리했습니다.",
+    experiencesDesc:
+      "실무·연구 경력, 개인 홈 인프라·학습 작업, 학력을 구분해 정리했습니다.",
     trackAll: "전체",
     trackCareer: "실무·연구 경력",
     trackPersonal: "개인 프로젝트",
     trackStudy: "학력·교육",
     projectsKicker: "Engineering Case Studies",
     projectsTitle: "프로젝트",
-    projectsDesc: "실무 백엔드·인프라·분석 프로젝트와 개인 공개 저장소를 도메인별로 정리했습니다.",
+    projectsDesc:
+      "실무 백엔드·인프라·분석 프로젝트와 개인 공개 저장소를 도메인별로 정리했습니다.",
     featuredBadge: "대표 프로젝트",
     allDomains: "전체 도메인",
     allVisibility: "전체",
     publicOnly: "공개 저장소",
     enterpriseOnly: "사내·실무 시스템",
-    privateNotice: "사내·공공 프로젝트로 소스 코드는 비공개이며 아키텍처와 역할 중심으로 기록했습니다.",
+    privateNotice:
+      "사내·공공 프로젝트로 소스 코드는 비공개이며 아키텍처와 역할 중심으로 기록했습니다.",
     externalResources: "공개 저장소 및 외부 링크",
     skillsKicker: "Capabilities Matrix",
     skillsTitle: "기술 도메인",
-    skillsDesc: "6개 도메인별 실무·개인 프로젝트·학습의 3단계 기술 맥락을 정리합니다.",
+    skillsDesc:
+      "6개 도메인별 실무·개인 프로젝트·학습의 3단계 기술 맥락을 정리합니다.",
     tierProduction: "실무 · 연구",
     tierPersonal: "개인 프로젝트 · 홈랩",
     tierLearning: "학습 · 탐구",
@@ -134,7 +157,8 @@ export const koDictionary: BlogDictionary = {
     evidenceEntries: "관련 기술 기록",
     privacyKicker: "Static Site Policy",
     privacyTitle: "개인정보 및 쿠키·광고 안내",
-    privacyDesc: "브라우저 로컬 저장소와 동의 기반 분석·Google AdSense 쿠키 처리 기준.",
+    privacyDesc:
+      "브라우저 로컬 저장소와 동의 기반 분석·Google AdSense 쿠키 처리 기준.",
   },
   search: {
     allScope: "전체",
@@ -147,7 +171,8 @@ export const koDictionary: BlogDictionary = {
     clearRecent: "전체 삭제",
     resetLabel: "초기화",
     noResultsPrefix: "검색 결과가 없습니다:",
-    noResultsHint: "다른 키워드를 입력하거나 띄어쓰기 단위를 줄여 다시 검색해 보세요.",
+    noResultsHint:
+      "다른 키워드를 입력하거나 띄어쓰기 단위를 줄여 다시 검색해 보세요.",
     footerHint: "↑↓ 이동 · Enter 열기 · Esc 닫기",
   },
   footer: {
@@ -181,7 +206,8 @@ export const koDictionary: BlogDictionary = {
   notFound: {
     kicker: "404 · Page Not Found",
     title: "요청하신 페이지를 찾을 수 없습니다",
-    description: "주소가 변경되었거나 삭제된 경로입니다. 서재 아카이브나 홈에서 다시 탐색해 보세요.",
+    description:
+      "주소가 변경되었거나 삭제된 경로입니다. 서재 아카이브나 홈에서 다시 탐색해 보세요.",
     backHome: "홈으로 이동",
     browseArchive: "전체 기록 보기",
   },

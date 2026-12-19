@@ -1,6 +1,6 @@
 ---
 title: "검증 Runbook"
-version: "2.3.0"
+version: "2.4.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
@@ -81,32 +81,32 @@ Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰�
 
 2. 변경한 관심사에 맞는 검사만 실행한다.
 
-   | 관심사                     | 검사 명령                                                                                                                 |
-   | :------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
-   | TypeScript·React 코드      | `npm run lint`, `npm run typecheck`, `npm run test:unit`                                                                  |
-   | 콘텐츠·분류·경계 계약      | `npm run test:contracts`, `npm run validate:config-contracts`                                                             |
-   | 초안 차단·저장소 경계      | `npm run validate:draft-guard:strict`, `npm run validate:boundary`                                                        |
-   | Pages workflow 계약        | `npm run test:workflows`                                                                                                  |
-   | 미디어·정적 SEO/검색 생성  | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                    |
-   | 정적 빌드·내보내기 감사    | `npm run build`, `npm run verify:export`                                                                                  |
-   | 정적 내보내기 E2E 브라우저 | `npm run test:e2e`                                                                                                        |
-   | 문서 프로필                | `npm run validate:docs` (`node scripts/validation/validate-document-profiles.mjs --check`)                                |
-   | 문서 링크                  | `node scripts/validation/validate-cross-links.mjs`                                                                        |
-   | 문서 색인                  | `node scripts/validation/validate-document-index-parity.mjs`                                                              |
-   | 수명주기와 판본            | `node scripts/validation/audit-lifecycle-transitions.mjs --staged`, `node scripts/validation/audit-metadata-revision.mjs` |
-   | Spec 패키지                | `node scripts/validation/audit-package-coherence.mjs --check`                                                             |
-   | 에이전트·공급자 연결       | `node scripts/validation/validate-agent-imports.mjs`                                                                      |
+   | 관심사                    | 검사 명령                                                                                                                 |
+   | :------------------------ | :------------------------------------------------------------------------------------------------------------------------ |
+   | TypeScript·React 코드     | `npm run lint`, `npm run typecheck`, `npm run validate:public-copy`, `npm run test:unit`, `npm run test:integration`      |
+   | 콘텐츠·분류·구조·코퍼스   | `npm run validate:config-contracts`, `npm run validate:content-structure`, `npm run test:contracts`                       |
+   | 초안 차단·저장소 경계     | `npm run validate:draft-guard:strict`, `npm run validate:boundary`                                                        |
+   | Pages workflow 계약       | `npm run test:workflows`                                                                                                  |
+   | 미디어·정적 SEO/검색 생성 | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                    |
+   | 정적 빌드·내보내기 감사   | `npm run build`, `npm run verify:export`                                                                                  |
+   | 정적 내보내기 E2E·WCAG AA | `npm run test:e2e`                                                                                                        |
+   | 문서 프로필               | `npm run validate:docs` (`node scripts/validation/validate-document-profiles.mjs --check`)                                |
+   | 문서 링크                 | `node scripts/validation/validate-cross-links.mjs`                                                                        |
+   | 문서 색인                 | `node scripts/validation/validate-document-index-parity.mjs`                                                              |
+   | 수명주기와 판본           | `node scripts/validation/audit-lifecycle-transitions.mjs --staged`, `node scripts/validation/audit-metadata-revision.mjs` |
+   | Spec 패키지               | `node scripts/validation/audit-package-coherence.mjs --check`                                                             |
+   | 에이전트·공급자 연결      | `node scripts/validation/validate-agent-imports.mjs`                                                                      |
 
 3. 콘텐츠나 공개 표면이 바뀌면 `validate:config-contracts`, `validate:draft-guard:strict`,
    `validate:boundary`, `test:contracts`를 함께 실행한다. 발행 PR은 이 네 검사가 기본이다.
 4. 생성물(`src/generated/image-manifest.json`, `public/search-index.{ko,en}.json`, 정적 RSS·사이트맵)만 단독 갱신할 때는 `npm run prebuild`를 실행하고, 정적 빌드를 함께 수행할 때는 `npm run build`가 `prebuild`를 1회 자동 실행하므로 중복 호출 없이 `npm run build` → `npm run verify:export`로 고정점을 확인한다.
 5. 위험이 요구하면 composed 검사를 고른다.
 
-   | 검사                    | 포함 내용                                                                                                  |
-   | :---------------------- | :--------------------------------------------------------------------------------------------------------- |
-   | `npm run verify:export` | `./out/` `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크, KO/EN 검색·RSS 격리, JSON-LD, 경계 감사     |
-   | `npm run test:e2e`      | `./out/` Playwright 반응형(`375/768/1440px`)·패럴랙스·포털·피드·404 검증                                   |
-   | `npm run quality:gate`  | `lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `build`, `verify:export`, `test:e2e` |
+   | 검사                    | 포함 내용                                                                                                                                                                            |
+   | :---------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `npm run verify:export` | `./out/` `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크, KO/EN 검색·RSS 격리, JSON-LD, 경계 감사                                                                               |
+   | `npm run test:e2e`      | `./out/` Playwright 병렬 반응형(`375/768/1440px`)·기능·피드·404·`@axe-core/playwright` WCAG AA 검증                                                                                  |
+   | `npm run quality:gate`  | `lint`, `typecheck`, `validate:public-copy`, `validate:content-structure`, `test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`, `verify:export`, `test:e2e` |
 
 6. 포맷과 Git diff를 확인한다.
 

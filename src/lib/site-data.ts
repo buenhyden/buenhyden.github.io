@@ -51,11 +51,18 @@ export const getCachedImageManifest = cache((): ImageManifest => {
 });
 
 export const getCachedAuthorConfig = cache((): AuthorConfig => {
-  const filePath = path.join(process.cwd(), "config", "site", "author.config.json");
+  const filePath = path.join(
+    process.cwd(),
+    "config",
+    "site",
+    "author.config.json",
+  );
   return JSON.parse(fs.readFileSync(filePath, "utf8")) as AuthorConfig;
 });
 
-export function computeTopicCounts(entries: readonly LoadedEntry[]): Record<TopicId, number> {
+export function computeTopicCounts(
+  entries: readonly LoadedEntry[],
+): Record<TopicId, number> {
   const counts: Record<TopicId, number> = {
     daily: 0,
     travel: 0,

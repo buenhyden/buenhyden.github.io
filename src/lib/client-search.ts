@@ -50,11 +50,49 @@ export interface ClientSearchResult {
 }
 
 const KOREAN_PARTICLES = [
-  "에서는", "으로는", "에게는", "한테는", "부터는", "까지는",
-  "에서도", "으로도", "에게도", "입니다", "합니다",
-  "에서", "에게", "한테", "으로", "까지", "부터", "보다",
-  "처럼", "같이", "마다", "밖에", "조차", "마저", "이나", "이랑", "이며", "이라",
-  "은", "는", "이", "가", "을", "를", "에", "의", "로", "와", "과", "도", "만", "랑", "나",
+  "에서는",
+  "으로는",
+  "에게는",
+  "한테는",
+  "부터는",
+  "까지는",
+  "에서도",
+  "으로도",
+  "에게도",
+  "입니다",
+  "합니다",
+  "에서",
+  "에게",
+  "한테",
+  "으로",
+  "까지",
+  "부터",
+  "보다",
+  "처럼",
+  "같이",
+  "마다",
+  "밖에",
+  "조차",
+  "마저",
+  "이나",
+  "이랑",
+  "이며",
+  "이라",
+  "은",
+  "는",
+  "이",
+  "가",
+  "을",
+  "를",
+  "에",
+  "의",
+  "로",
+  "와",
+  "과",
+  "도",
+  "만",
+  "랑",
+  "나",
 ];
 
 const HANGUL_RE = /^[\uAC00-\uD7A3]+$/;
@@ -100,7 +138,9 @@ export function queryClientStaticIndex(
 ): ClientSearchResult[] {
   const tokens = tokenizeQuery(rawQuery, index.locale);
   if (tokens.length === 0) {
-    return index.documents.slice(0, limit).map((document) => ({ document, score: 0 }));
+    return index.documents
+      .slice(0, limit)
+      .map((document) => ({ document, score: 0 }));
   }
 
   const w = index.weights;
