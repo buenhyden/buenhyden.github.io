@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.1.2"
+version: "1.2.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -33,7 +33,7 @@ layer: "operations"
 ### Environment
 
 - 저장소 루트에서 Node.js 26(`.nvmrc` 기준)과 설치된 의존성(`npm ci`)이 준비되어 있어야 합니다.
-- 패키지 연결: 루트 `package.json`은 `"@buenhyden/design-system": "file:./vendor/design-system"`을 참조하며, `vendor/design-system/package.json`(v1.0.0)과 `vendor/design-system/dist/` 산출물이 저장소에 포함되어 있어야 합니다.
+- 패키지 연결: 루트 `package.json`은 `"@buenhyden/design-system": "file:./vendor/design-system"`을 참조하며, `vendor/design-system/package.json`(v1.2.0, `sourceCommit: cb81277`)과 `vendor/design-system/dist/`(공유 청크 `chunk-*.{js,cjs}` 포함) 산출물이 저장소에 포함되어 있어야 합니다.
 - 스타일 진입점: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/BlogShell.tsx`가 현재 소비 경계입니다.
 
 ### Authority
@@ -46,13 +46,13 @@ layer: "operations"
 
 ### Steps
 
-| Step | Action                                                                                                       | Expected Result                                                                                                         | On Failure                                                                               |
-| ---- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 1    | `src/app/globals.css`의 벤더링 스타일시트 import 순서와 `@source` 선언을 확인한다.                           | `typography-maruburi.css`, `tailwindcss`, `themes/blog.css`, `parallax-motion.css`, `print-reader.css`가 모두 로드된다. | 누락된 스타일시트를 복구하고 수동 중복 패럴랙스 CSS를 제거한다.                          |
-| 2    | `src/app/layout.tsx`의 `<head>` 웹폰트 `<link>`와 `viewport.colorScheme` 선언을 확인한다.                    | `MaruBuri`·`Pretendard Variable`·`Newsreader`·`JetBrains Mono`가 로드되고 `<meta name="color-scheme">`가 단일 출력된다. | `preconnect`만 남기지 말고 `<link rel="stylesheet">`와 `viewport` 설정을 맞춘다.         |
-| 3    | `src/components/BlogShell.tsx`의 쉘 랜드마크와 테마 동기화 동작을 확인한다.                                  | `<CanonicalShell>` 내부 단일 `<main id="main-content">`가 유지되고 OS·탭·오프스크린 썸네일이 동기화된다.                | 중복 `<main>`을 `<div>`로 교체하고 `storage`·`nb-warm-opposite-theme` 이벤트를 복구한다. |
-| 4    | `HomeLandingView`·`ArchiveHubView`·`EntryReaderView`·`ProfileViews`에서 디자인 시스템 프리미티브를 연결한다. | 3-평면 반대방향 시차, 모바일 `<= 639px` 캐러셀 비-잘림, `DRP` 프로필, `businessInfo` 미노출이 유지된다.                 | 소비 앱 CSS 보정 규칙과 컴포넌트 props를 점검하고 중복 장식 요소를 제거한다.             |
-| 5    | 업스트림 `vendor/design-system/` 갱신 또는 소비 코드 변경 후 로컬·브라우저 회귀 검증을 실행한다.             | `lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `verify:export`, `test:e2e`가 종료 코드 `0`이다.  | 실패한 테스트와 뷰포트 캡처를 확인해 원인을 수정한 뒤 다시 실행한다.                     |
+| Step | Action                                                                                                                                   | Expected Result                                                                                                                                            | On Failure                                                                                            |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 1    | `src/app/globals.css`의 벤더링 스타일시트 import 순서와 `@source` 선언을 확인한다.                                                       | `typography-maruburi.css`, `tailwindcss`, `tailwind-theme.css`, `themes/blog.css`, `parallax-motion.css`, `prose.css`, `print-reader.css`가 모두 로드된다. | 누락된 스타일시트를 복구하고 수동 중복 `@theme inline`·prose·패럴랙스 CSS를 제거한다.                 |
+| 2    | `src/app/layout.tsx`의 `@buenhyden/design-system/theme/before-paint` 기반 웹폰트·초기 스크립트와 `viewport.colorScheme` 선언을 확인한다. | `MaruBuri`·`Pretendard Variable`·`Newsreader`·`JetBrains Mono`가 로드되고 `<meta name="color-scheme">`가 단일 출력된다.                                    | `before-paint` 상수·`createThemeInitScript`와 `viewport` 설정을 맞춘다.                               |
+| 3    | `src/components/BlogShell.tsx`의 `DesignSystemConfigProvider`·`DesignSystemThemeProvider`·쉘 랜드마크를 확인한다.                        | `NextLinkAdapter`가 주입되고 `<CanonicalShell>` 내부 단일 `<main id="main-content">` 및 OS·탭·오프스크린 썸네일 동기화가 유지된다.                         | 중복 `<main>`을 `<div>`로 교체하고 `storageKey`/`followSystem`/`syncColorSchemeMeta` 옵션을 복구한다. |
+| 4    | `HomeLandingView`·`ArchiveHubView`·`EntryReaderView`·`ProfileViews`에서 디자인 시스템 프리미티브를 연결한다.                             | 3-평면 반대방향 시차, 모바일 `<= 639px` 캐러셀 비-잘림, `DRP` 프로필, `businessInfo` 미노출이 유지된다.                                                    | 소비 앱 CSS 보정 규칙과 컴포넌트 props를 점검하고 중복 장식 요소를 제거한다.                          |
+| 5    | 업스트림 `vendor/design-system/` 갱신 또는 소비 코드 변경 후 로컬·브라우저 회귀 검증을 실행한다.                                         | `lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `verify:export`, `test:e2e`가 종료 코드 `0`이다.                                     | 실패한 테스트와 뷰포트 캡처를 확인해 원인을 수정한 뒤 다시 실행한다.                                  |
 
 #### 1. 스타일시트 마운트 순서 (`src/app/globals.css`)
 
@@ -63,29 +63,31 @@ layer: "operations"
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "katex/dist/katex.min.css";
+@import "@buenhyden/design-system/styles/tailwind-theme.css";
 @import "@buenhyden/design-system/styles/themes/blog.css";
 @import "@buenhyden/design-system/styles/parallax-motion.css";
+@import "@buenhyden/design-system/styles/prose.css";
 @import "@buenhyden/design-system/styles/print-reader.css";
 
 @source "../../vendor/design-system/dist";
 ```
 
-- **역할 분리**: 기본 3-평면 반대방향 포인터 시차(`.nb-hero-plane-0/1/2`), 독서 진행률 헤어라인(`.nb-reading-progress`), 인라인 스크롤 그림자(`.nb-scroll-fade-right`), 네이티브 `<dialog>`/`popover` 전환, `prefers-reduced-motion` 가드는 모두 `parallax-motion.css`가 소유합니다. `src/app/globals.css`에는 사이트 고유 포컬 보정과 반응형 예외만 둡니다.
+- **역할 분리**: Tailwind v4 `@theme inline`·`@custom-variant dark`는 `tailwind-theme.css`가, 기본 3-평면 반대방향 포인터 시차(`.nb-hero-plane-0/1/2`)·독서 진행률 헤어라인(`.nb-reading-progress`)·인라인 스크롤 그림자(`.nb-scroll-fade-right`)·네이티브 `<dialog>`/`popover` 전환·`prefers-reduced-motion` 가드는 `parallax-motion.css`가, 본문 산문·`[data-reader-size]`·Shiki 이중 테마 규칙은 `prose.css`가 소유합니다. `src/app/globals.css`에는 사이트 고유 예외(중복 마크다운 `h1` 숨김, 한국어 `word-break: keep-all`, 모바일 표 가로 스크롤 가드)만 둡니다.
 - **분리 스킨 금지**: `styles/themes/business.css`와 `styles/themes/service.css`는 이 공개 블로그 저장소에서 import하지 않습니다.
 
 #### 2. 웹폰트 로딩 계약 (`src/app/layout.tsx`, `src/app/globals.css`)
 
-`typography-maruburi.css`는 CSS `@import` 네트워크 폭포수를 피하기 위해 폰트 파일을 직접 내려받지 않으므로, 호스트 앱이 `preconnect`와 폰트 소스를 직접 선언합니다.
+`typography-maruburi.css`는 CSS `@import` 네트워크 폭포수를 피하기 위해 폰트 파일을 직접 내려받지 않으므로, `src/app/layout.tsx`가 서버 안전 모듈 `@buenhyden/design-system/theme/before-paint`에서 검증된 프리커넥트·스타일시트 상수를 가져와 `<head>`에 선언합니다.
 
-- `MaruBuri` (`src/app/layout.tsx` `<head>` 인라인 `<style>` `@font-face` `font-weight: 400 / 600`, `font-display: swap` → `https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-{Regular,SemiBold}.woff2`, `preconnect` 포함): 한국어 세리프 제목(`--font-serif`, 구 `maruburi/maruburi.css` 404 경로 대체)
-- `Pretendard Variable` (`layout.tsx` `<link rel="stylesheet">` → `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css`): 본문·UI(`--font-sans`)
-- `Newsreader` · `JetBrains Mono` (`layout.tsx` `<link rel="stylesheet">` → `fonts.googleapis.com`): 라틴 광학 세리프 및 코드/고정폭 메타(`--font-mono`)
+- `MARUBURI_FONT_FACE_CSS`: Naver WOFF2 `@font-face` (`font-weight: 400 / 600`, `font-display: swap` → `MaruBuri-{Regular,SemiBold}.woff2`, `preconnect` 포함)
+- `PRETENDARD_CDN_STYLESHEET_URL`: `Pretendard Variable` dynamic subset 본문·UI(`--font-sans`)
+- `LATIN_MONO_CDN_STYLESHEET_URL`: `Newsreader` · `JetBrains Mono` 라틴 광학 세리프 및 코드/고정폭 메타(`--font-mono`)
 
-#### 3. 테마 · `color-scheme` 동기화 (`src/app/layout.tsx`, `src/components/BlogShell.tsx`)
+#### 3. 테마 · 라우터 어댑터 · `color-scheme` 동기화 (`src/app/layout.tsx`, `src/components/BlogShell.tsx`)
 
 - `src/app/layout.tsx`는 `export const viewport: Viewport`에 `colorScheme: "light dark"`를 선언하고 수동 `<meta name="color-scheme">` 태그를 중복 작성하지 않습니다.
-- 초기 페인트 전 FOUC 방지 인라인 스크립트(`THEME_INIT_SCRIPT`)는 `localStorage["buenhyden-spatial-theme"]` 또는 `prefers-color-scheme`를 읽어 `data-theme`과 `documentElement.style.colorScheme`만 선반영합니다(하이드레이션 전 `<meta name="color-scheme">`를 변형하지 않아 React 19 헤드 조정 시 태그 중복을 방지합니다).
-- `BlogShell.tsx`는 하이드레이션 이후 `syncColorSchemeMeta()`로 `<meta name="color-scheme">`를 단일 노드로 유지·동기화하며, 테마 토글 시 새 테마가 현재 OS 선호(`prefers-color-scheme`)와 같으면 저장된 오버라이드를 삭제해 시스템 추종 상태로 복귀시킵니다. 또한 `storage` 이벤트로 다른 탭과 동기화하며 `nb-warm-opposite-theme` 커스텀 이벤트를 발행해 오프스크린 썸네일도 즉시 전환합니다.
+- 초기 페인트 전 FOUC 방지 인라인 스크립트는 `createThemeInitScript({ storageKey: "buenhyden-spatial-theme", skin: "blog" })`로 생성하여 `data-theme`, `data-skin`, `documentElement.style.colorScheme`만 선반영합니다(하이드레이션 전 `<meta name="color-scheme">`를 변형하지 않아 React 19 `#418` 오류를 방지합니다).
+- `BlogShell.tsx`는 루트에 `<DesignSystemConfigProvider linkComponent={NextLinkAdapter}>`를 감싸 Next.js `Link` 프리페칭을 주입(정적 파일 `.xml`/`.json` 등은 네이티브 `<a>` 자동 폴백)하고, `<DesignSystemThemeProvider defaultTheme="light" skin="blog" storageKey="buenhyden-spatial-theme" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`에 OS `matchMedia`·크로스탭 `storage`·단일 `<meta name="color-scheme">`·오프스크린 반대 테마 워밍을 일괄 위임합니다.
 
 #### 4. 핵심 프리미티브 활용 규칙
 
@@ -100,7 +102,7 @@ layer: "operations"
 
 #### 5. 업스트림 `vendor/design-system/` 갱신 절차
 
-1. 디자인 시스템 원본 저장소에서 빌드한 `package.json`, `dist/`, `styles/` 산출물을 `vendor/design-system/`에 반영합니다.
+1. 디자인 시스템 원본 저장소에서 `scripts/sync-to-consumer.mjs --target ../buenhyden.github.io`로 빌드한 `package.json`, `dist/`(`chunk-*.{js,cjs}` 공유 청크 포함), `styles/` 산출물을 `vendor/design-system/`에 반영하고 `package-lock.json`을 동기화합니다.
 2. `npm ci` 후 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
 
 ```bash
@@ -134,7 +136,7 @@ npm run test:e2e
 - **패럴랙스가 평면적으로 보이거나 모든 레이어가 같은 방향으로 움직임**: `src/app/globals.css`에서 `@buenhyden/design-system/styles/parallax-motion.css` import가 누락되었거나 수동 `.nb-hero-plane-*` 규칙이 `parallax-motion.css`를 덮어쓴 경우입니다.
 - **모바일 `375–390px`에서 주제 카드 텍스트가 좌우로 잘림**: `PortalWindowCarousel` 양옆 `<`/`>` 버튼이 모바일 트랙 폭을 좁혀 고정 폭 카드가 클리핑되는 경우입니다.
 - **접근성 감사에서 중첩 `<main>` 또는 중복 `<meta name="color-scheme">`가 감지됨**: `BlogShell.tsx`에 `<main>`을 중복 선언했거나 `layout.tsx` `<head>`에 수동 `<meta name="color-scheme">`를 추가로 작성한 경우입니다.
-- **테마 토글 직후 오프스크린 카드 썸네일이 이전 테마로 잠시 남음**: `BlogShell.tsx` 테마 토글에서 `nb-warm-opposite-theme` 이벤트 발행이 누락된 경우입니다.
+- **테마 토글 직후 오프스크린 카드 썸네일이 이전 테마로 잠시 남음**: `BlogShell.tsx`의 `<DesignSystemThemeProvider>`에서 `warmOppositeLayersOnToggle` 옵션이 빠졌거나 `nb-warm-opposite-theme` 이벤트 발행이 비활성화된 경우입니다.
 
 ### Next Action
 

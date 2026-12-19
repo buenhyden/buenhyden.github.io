@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   CanonicalShell,
   CommandPaletteModal,
+  DesignSystemConfigProvider,
   DesignSystemThemeProvider,
   DualModeFilmFilterDefs,
   SiteFooter,
@@ -12,7 +14,7 @@ import {
   useDesignSystemTheme,
   type CommandPaletteGroup,
   type CommandPaletteItem,
-  type ThemeMode,
+  type DesignSystemLinkProps,
   type UmbrellaNavGroup,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
@@ -33,43 +35,24 @@ export interface BlogShellProps {
   children: React.ReactNode;
 }
 
-function readSystemTheme(): ThemeMode {
-  if (typeof window === "undefined") return "light";
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
-function readStoredThemeOverride(): ThemeMode | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === "dark" || saved === "light") return saved;
-  } catch {
-    // ignore storage errors
-  }
-  return null;
-}
-
-function readInitialTheme(): ThemeMode {
-  if (typeof window === "undefined") return "light";
-  const saved = readStoredThemeOverride();
-  if (saved) return saved;
-  const attr = document.documentElement.getAttribute("data-theme");
-  if (attr === "dark" || attr === "light") return attr;
-  return readSystemTheme();
-}
-
-function syncColorSchemeMeta(override: ThemeMode | null) {
-  const value = override ?? "light dark";
-  const metas = Array.from(
-    document.querySelectorAll<HTMLMetaElement>('meta[name="color-scheme"]'),
+function NextLinkAdapter({
+  href,
+  prefetch,
+  replace,
+  scroll,
+  shallow,
+  ...rest
+}: DesignSystemLinkProps) {
+  void shallow;
+  return (
+    <NextLink
+      href={href}
+      prefetch={prefetch}
+      replace={replace}
+      scroll={scroll}
+      {...rest}
+    />
   );
-  if (metas.length === 0) return;
-  metas[0].setAttribute("content", value);
-  for (let i = 1; i < metas.length; i += 1) {
-    metas[i].remove();
-  }
 }
 
 function swapLocaleInPathname(
@@ -91,7 +74,7 @@ function BlogShellInner({
 }: BlogShellProps) {
   const router = useRouter();
   const pathname = usePathname() || `/${locale}/`;
-  const { theme, setTheme } = useDesignSystemTheme();
+  const { theme, toggleTheme } = useDesignSystemTheme();
 
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -100,10 +83,9 @@ function BlogShellInner({
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [readingProgress, setReadingProgress] = useState<number | null>(null);
 
-  // Sync document language + theme on mount & change
+  // Sync document language on mount & change
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.documentElement.setAttribute("data-skin", "blog");
     try {
       window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
     } catch {
@@ -111,12 +93,8 @@ function BlogShellInner({
     }
   }, [locale]);
 
+  // Load recent searches once on client
   useEffect(() => {
-    const initial = readInitialTheme();
-    if (initial !== theme) {
-      setTheme(initial);
-    }
-    // Load recent searches once on client
     try {
       const raw = window.localStorage.getItem(RECENT_SEARCHES_KEY);
       if (raw) {
@@ -132,51 +110,7 @@ function BlogShellInner({
     } catch {
       // ignore
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.style.colorScheme = theme;
-    syncColorSchemeMeta(readStoredThemeOverride());
-  }, [theme]);
-
-  // Cross-tab storage sync & OS preference listener (when no explicit override is pinned)
-  useEffect(() => {
-    const onStorage = (event: StorageEvent) => {
-      if (event.key !== THEME_STORAGE_KEY) return;
-      const override = readStoredThemeOverride();
-      syncColorSchemeMeta(override);
-      setTheme(override ?? readSystemTheme());
-    };
-    const mql = window.matchMedia?.("(prefers-color-scheme: dark)");
-    const onMediaChange = (event: MediaQueryListEvent) => {
-      if (readStoredThemeOverride() === null) {
-        syncColorSchemeMeta(null);
-        setTheme(event.matches ? "dark" : "light");
-      }
-    };
-    window.addEventListener("storage", onStorage);
-    mql?.addEventListener?.("change", onMediaChange);
-    return () => {
-      window.removeEventListener("storage", onStorage);
-      mql?.removeEventListener?.("change", onMediaChange);
-    };
-  }, [setTheme]);
-
-  // Ensure CommandPaletteModal search input has an explicit accessible name (WCAG 3.3.2)
-  useEffect(() => {
-    if (!paletteOpen) return;
-    const rafId = window.requestAnimationFrame(() => {
-      const input = document.querySelector<HTMLInputElement>(
-        '[role="dialog"] input[type="text"]',
-      );
-      if (input && !input.getAttribute("aria-label")) {
-        input.setAttribute("aria-label", dict.nav.searchPlaceholder);
-      }
-    });
-    return () => window.cancelAnimationFrame(rafId);
-  }, [paletteOpen, dict.nav.searchPlaceholder]);
 
   // Reading progress hairline on article reader routes
   useEffect(() => {
@@ -235,24 +169,6 @@ function BlogShellInner({
       cancelled = true;
     };
   }, [paletteOpen, locale, searchIndex]);
-
-  const handleToggleTheme = useCallback(() => {
-    const nextTheme: ThemeMode = theme === "dark" ? "light" : "dark";
-    const systemTheme = readSystemTheme();
-    try {
-      if (nextTheme === systemTheme) {
-        window.localStorage.removeItem(THEME_STORAGE_KEY);
-        syncColorSchemeMeta(null);
-      } else {
-        window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-        syncColorSchemeMeta(nextTheme);
-      }
-    } catch {
-      syncColorSchemeMeta(nextTheme);
-    }
-    setTheme(nextTheme);
-    window.dispatchEvent(new Event("nb-warm-opposite-theme"));
-  }, [theme, setTheme]);
 
   const handleSelectLocale = useCallback(
     (code: string) => {
@@ -403,7 +319,7 @@ function BlogShellInner({
       onSelectLocale={handleSelectLocale}
       localeSectionLabel={dict.nav.localeSectionLabel}
       theme={theme}
-      onToggleTheme={handleToggleTheme}
+      onToggleTheme={toggleTheme}
       themeToggleLabel={dict.nav.themeToggleLabel}
       readingProgress={readingProgress}
       openMenuLabel={dict.nav.openMenuLabel}
@@ -578,6 +494,13 @@ function BlogShellInner({
         footerLeftHint={dict.search.footerHint}
         footerRightSummary={`${searchItems.length} · ${locale.toUpperCase()}`}
         ariaLabel={dict.nav.searchLabel}
+        inputAriaLabel={dict.nav.searchPlaceholder}
+        closeLabel={dict.search.closeLabel}
+        removeRecentLabel={(term) =>
+          locale === "en"
+            ? `${dict.search.removeRecentSuffix}: ${term}`
+            : `${term} ${dict.search.removeRecentSuffix}`
+        }
       />
     </div>
   );
@@ -585,8 +508,17 @@ function BlogShellInner({
 
 export function BlogShell(props: BlogShellProps) {
   return (
-    <DesignSystemThemeProvider defaultTheme="light" skin="blog">
-      <BlogShellInner {...props} />
-    </DesignSystemThemeProvider>
+    <DesignSystemConfigProvider linkComponent={NextLinkAdapter}>
+      <DesignSystemThemeProvider
+        defaultTheme="light"
+        skin="blog"
+        storageKey={THEME_STORAGE_KEY}
+        followSystem
+        syncColorSchemeMeta
+        warmOppositeLayersOnToggle
+      >
+        <BlogShellInner {...props} />
+      </DesignSystemThemeProvider>
+    </DesignSystemConfigProvider>
   );
 }

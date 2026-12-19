@@ -17,6 +17,8 @@ describe("Weighted Bilingual Search & Korean Particle Stripping", () => {
     expect(stripKoreanParticles("에이전트를")).toBe("에이전트");
     expect(stripKoreanParticles("시간")).toBe("시간");
     expect(stripKoreanParticlesClient("검색으로")).toBe("검색");
+    expect(stripKoreanParticlesClient("토큰을")).toBe("토큰");
+    expect(stripKoreanParticlesClient("아키텍처에서는")).toBe("아키텍처");
   });
 
   it("ranks matches by Title×5 > Tags×4 > Headings×2.5 > Summary×1.5 with multi-token AND", () => {

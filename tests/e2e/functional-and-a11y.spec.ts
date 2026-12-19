@@ -4,18 +4,71 @@ import { expect, test } from "@playwright/test";
 test.describe("Functional Flows, Static Feeds & WCAG AA Accessibility", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("supports search modal, JSON-LD, anti-harvesting About, legacy project redirect, skills, privacy, and 404", async ({
+  test("supports search modal, Korean particle query, theme sync, JSON-LD, anti-harvesting About, legacy project redirect, skills, privacy, and 404", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
+    const failedFontRequests: string[] = [];
     page.on("pageerror", (err) => consoleErrors.push(err.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") {
+        consoleErrors.push(msg.text());
+      }
+    });
+    page.on("response", (res) => {
+      if (
+        (res.url().includes("maruburi.css") ||
+          res.url().includes("hangeul_static/webfont/MaruBuri/")) &&
+        res.status() >= 400
+      ) {
+        failedFontRequests.push(`${res.status()} ${res.url()}`);
+      }
+    });
 
-    // 1. Ctrl+K search modal accessible searchbox
+    // 1. Ctrl+K search modal accessible searchbox + Korean particle stripping query
     await page.goto("/", { waitUntil: "networkidle" });
     await page.keyboard.press("Control+k");
-    const modalSearchbox = page.getByRole("dialog").getByRole("searchbox");
+    const modal = page.getByRole("dialog");
+    const modalSearchbox = modal.getByRole("searchbox");
     await expect(modalSearchbox).toBeVisible();
-    await page.keyboard.press("Escape");
+    await modalSearchbox.fill("아키텍처를");
+    await expect(modal.locator("button[data-cmd-idx]").first()).toBeVisible();
+    await modal.getByRole("button", { name: "검색 닫기" }).click();
+    await expect(modal).toBeHidden();
+
+    // 1b. Daylight/Midnight theme toggle syncs data-theme, meta color-scheme, and PortalWindowCarousel
+    const initialTheme = await page.evaluate(
+      () => document.documentElement.getAttribute("data-theme") || "light",
+    );
+    const themeButton = page.getByRole("button", { name: /조명 테마 전환/ });
+    await themeButton.click();
+    const toggledTheme = initialTheme === "dark" ? "light" : "dark";
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-theme",
+      toggledTheme,
+    );
+    const carouselPictures = page.locator(
+      '[aria-roledescription="carousel"] a[data-category="daily"] picture',
+    );
+    await expect(carouselPictures).toHaveCount(2);
+    const expectedActiveIdx = toggledTheme === "dark" ? 1 : 0;
+    await expect(carouselPictures.nth(expectedActiveIdx)).toHaveClass(
+      /opacity-100/,
+    );
+    const colorSchemeAfterToggle = await page.evaluate(() => ({
+      count: document.querySelectorAll('meta[name="color-scheme"]').length,
+      content: document
+        .querySelector('meta[name="color-scheme"]')
+        ?.getAttribute("content"),
+    }));
+    expect(colorSchemeAfterToggle.count).toBe(1);
+    expect(colorSchemeAfterToggle.content).toBe(toggledTheme);
+    // Toggle back so subsequent assertions see clean default state
+    await themeButton.click();
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-theme",
+      initialTheme,
+    );
 
     // 2. Entry reader JSON-LD (BlogPosting & BreadcrumbList)
     await page.goto(
@@ -63,7 +116,10 @@ test.describe("Functional Flows, Static Feeds & WCAG AA Accessibility", () => {
     expect(res404?.status()).toBe(404);
     await expect(page.locator("h1").first()).toBeVisible();
 
-    expect(consoleErrors).toEqual([]);
+    expect(failedFontRequests).toEqual([]);
+    expect(
+      consoleErrors.filter((msg) => !msg.includes("404 (Not Found)")),
+    ).toEqual([]);
   });
 
   test("serves pure static SEO feeds, sitemap, robots.txt, and KO/EN search indexes over HTTP 200", async ({

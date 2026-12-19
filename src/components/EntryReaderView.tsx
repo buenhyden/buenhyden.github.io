@@ -254,7 +254,7 @@ export function EntryReaderView({
       <OverlappingDeck>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Primary Reading Column */}
-          <div className="min-w-0 lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8" data-reader-size={fontSize}>
             {/* Lazy MapLibre/SVG TravelMaps ONLY when waypoints exist */}
             {entry.waypoints && entry.waypoints.length > 0 && (
               <LazyTravelMaps
@@ -266,7 +266,6 @@ export function EntryReaderView({
 
             {/* Sanitized HTML Prose */}
             <div
-              data-reader-size={fontSize}
               className="reader-article-prose ds-prose max-w-[68ch]"
               dangerouslySetInnerHTML={{ __html: entry.rendered.html }}
             />

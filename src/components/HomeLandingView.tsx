@@ -9,7 +9,6 @@ import {
   PortalWindowCarousel,
   UnifiedArchiveCard,
   WindowParallaxHero,
-  useDesignSystemTheme,
   type PortalWindowCardItem,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
@@ -70,8 +69,6 @@ export function HomeLandingView({
   featuredProjects,
   topicCounts,
 }: HomeLandingViewProps) {
-  const { theme } = useDesignSystemTheme();
-
   const portalItems: PortalWindowCardItem[] = TOPIC_IDS.map((topicId) => {
     const pair = TOPIC_BANNER_IDS[topicId];
     return {
@@ -83,6 +80,7 @@ export function HomeLandingView({
       countLabel: `${topicCounts[topicId] ?? 0}`,
       dayAsset: toVariant(manifest[pair.day]),
       nightAsset: toVariant(manifest[pair.night]),
+      focalClassName: topicId === "daily" ? "object-[78%_55%]" : undefined,
     };
   });
 
@@ -118,9 +116,9 @@ export function HomeLandingView({
               href={`/${locale}/archive/`}
               variant="primary"
               size="md"
-              className="whitespace-nowrap text-sm!"
+              className="whitespace-nowrap"
             >
-              <span className="inline-flex items-center gap-2 whitespace-nowrap text-sm">
+              <span className="inline-flex items-center gap-2 whitespace-nowrap">
                 <span>{dict.home.heroPrimaryCta}</span>
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </span>
@@ -129,9 +127,9 @@ export function HomeLandingView({
               href={`/${locale}/pages/about/`}
               variant="secondary"
               size="md"
-              className="whitespace-nowrap text-sm!"
+              className="whitespace-nowrap"
             >
-              <span className="whitespace-nowrap text-sm">
+              <span className="whitespace-nowrap">
                 {dict.home.heroSecondaryCta}
               </span>
             </ActionButton>
@@ -297,7 +295,6 @@ export function HomeLandingView({
           </h2>
           <PortalWindowCarousel
             items={portalItems}
-            activeTheme={theme}
             prevAriaLabel={
               locale === "ko" ? "이전 주제로 이동" : "Scroll topics left"
             }

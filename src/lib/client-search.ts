@@ -1,8 +1,14 @@
 /**
  * Client-safe Weighted Multi-Token AND Search with Korean Particle Stripping (`src/lib/client-search.ts`).
  * Zero Node.js built-ins so browser CommandPaletteModal runs directly over
- * static `/search-index.ko.json` or `/search-index.en.json`.
+ * static `/search-index.ko.json` or `/search-index.en.json`, reusing
+ * `@buenhyden/design-system/search/weighted-locale-search` for normalization and core particle stripping.
  */
+
+import {
+  normalizeLocaleSearchText,
+  stripKoreanParticles,
+} from "@buenhyden/design-system/search/weighted-locale-search";
 
 export type ClientLocaleCode = "ko" | "en";
 
@@ -49,7 +55,11 @@ export interface ClientSearchResult {
   score: number;
 }
 
-const KOREAN_PARTICLES = [
+/**
+ * Extended compound Korean particles beyond the core 22-suffix list shipped in
+ * `@buenhyden/design-system/search/weighted-locale-search`.
+ */
+const EXTENDED_KOREAN_PARTICLES = [
   "에서는",
   "으로는",
   "에게는",
@@ -61,14 +71,6 @@ const KOREAN_PARTICLES = [
   "에게도",
   "입니다",
   "합니다",
-  "에서",
-  "에게",
-  "한테",
-  "으로",
-  "까지",
-  "부터",
-  "보다",
-  "처럼",
   "같이",
   "마다",
   "밖에",
@@ -78,19 +80,6 @@ const KOREAN_PARTICLES = [
   "이랑",
   "이며",
   "이라",
-  "은",
-  "는",
-  "이",
-  "가",
-  "을",
-  "를",
-  "에",
-  "의",
-  "로",
-  "와",
-  "과",
-  "도",
-  "만",
   "랑",
   "나",
 ];
@@ -99,18 +88,18 @@ const HANGUL_RE = /^[\uAC00-\uD7A3]+$/;
 const SPLIT_RE = /[\s·•,./:;()[\]{}<>!?'"`~@#$%^&*+=|\\—–-]+/u;
 
 export function stripKoreanParticlesClient(raw: string): string {
-  const norm = raw.normalize("NFKC").toLowerCase().trim();
+  const norm = normalizeLocaleSearchText(raw);
   if (!norm || !HANGUL_RE.test(norm)) return norm;
-  for (const p of KOREAN_PARTICLES) {
+  for (const p of EXTENDED_KOREAN_PARTICLES) {
     if (norm.endsWith(p) && norm.length - p.length >= 2) {
       return norm.slice(0, norm.length - p.length);
     }
   }
-  return norm;
+  return stripKoreanParticles(norm);
 }
 
 function tokenizeQuery(raw: string, locale: ClientLocaleCode): string[] {
-  const norm = raw.normalize("NFKC").toLowerCase().trim();
+  const norm = normalizeLocaleSearchText(raw);
   if (!norm) return [];
   const out = new Set<string>();
   for (const part of norm.split(SPLIT_RE)) {

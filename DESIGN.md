@@ -17,39 +17,41 @@ All shared visual tokens, layout primitives, editorial cards, parallax stages,
 floating navigation, command palette, and footer chrome are consumed from the
 vendored local package:
 
-- Package: `"@buenhyden/design-system": "file:./vendor/design-system"` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
+- Package: `"@buenhyden/design-system": "file:./vendor/design-system"` (`v1.2.0`, consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
 - Active stylesheets mounted in `src/app/globals.css` (with `@source "../../vendor/design-system/dist"`):
   - `@buenhyden/design-system/styles/typography-maruburi.css` (`MaruBuri` 400/600 + optical Latin `Newsreader` headings)
+  - `@buenhyden/design-system/styles/tailwind-theme.css` (canonical Tailwind v4 `@custom-variant dark`, `@theme inline` `--nb-*` semantic/surface/ink/category/status token mapping, and `[data-density="compact"]`)
   - `@buenhyden/design-system/styles/themes/blog.css` (35mm daylight paper & midnight film skin, `[data-skin="blog"]`)
   - `@buenhyden/design-system/styles/parallax-motion.css` (3-plane opposing pointer parallax, reading hairline, scroll-driven inline fade, native `<dialog>`/`popover`, and reduced-motion guards)
+  - `@buenhyden/design-system/styles/prose.css` (`.ds-prose`, `.reader-article-prose`, `[data-reader-size]` scale, and Shiki `--shiki-light`/`--shiki-dark` code blocks)
   - `@buenhyden/design-system/styles/print-reader.css` (clean article printing)
 
 ## 2. Typography & Reading Accessibility
 
-- **Headings**: `MaruBuri` (400 / 600) paired with optical Latin `Newsreader` via `typography-maruburi.css`, with host `<link rel="preconnect">` + `<link rel="stylesheet">` tags in `src/app/layout.tsx` (`hangeul.pstatic.net/maruburi/maruburi.css`, `pretendardvariable-dynamic-subset.min.css`, and Google Fonts `Newsreader` / `JetBrains Mono`).
-- **Prose & UI**: `Pretendard Variable` dynamic subset (`15px–19px` scalable via `.reader-article-prose[data-reader-size="sm|md|lg|xl"]` persisted in `localStorage`).
+- **Headings**: `MaruBuri` (400 / 600) paired with optical Latin `Newsreader` via `typography-maruburi.css`, with host `<head>` font preconnects, inline `MARUBURI_FONT_FACE_CSS` WOFF2 `@font-face`, `PRETENDARD_CDN_STYLESHEET_URL`, and `LATIN_MONO_CDN_STYLESHEET_URL` imported from `@buenhyden/design-system/theme/before-paint` in `src/app/layout.tsx`.
+- **Prose & UI**: `Pretendard Variable` dynamic subset (`15px–18px` scalable via `[data-reader-size="sm|md|lg|xl"] .reader-article-prose` from `prose.css`, persisted in `localStorage`).
 - **Companion Metadata Slips & Code**: `JetBrains Mono` at `>= 12px` meeting WCAG AA contrast in both daylight (`data-theme="light"`) and midnight (`data-theme="dark"`) themes.
-- **Dual-Theme Code Highlighting**: Build-time `shiki` (`github-light` / `github-dark`) rendered through `rehype-sanitize` with CSS custom properties (`--shiki-light`, `--shiki-dark`).
-- **Color Scheme & Focus**: Single `<meta name="color-scheme" content="light dark">` emitted via Next.js `viewport.colorScheme` in `src/app/layout.tsx`, synced dynamically on explicit theme override (reverting to `"light dark"` when matching OS preference) and matched via `:has(> head > meta[name="color-scheme"])` + `[data-theme]` in `src/app/globals.css`; visible `2px solid var(--nb-accent)` `:focus-visible` outlines, single top-level `<main id="main-content">` landmark (`CanonicalShell`), and accessible `aria-label` attributes on interactive controls including `CommandPaletteModal` search input and carousel arrows.
+- **Dual-Theme Code Highlighting**: Build-time `shiki` (`github-light` / `github-dark`) rendered through `rehype-sanitize` with CSS custom properties (`--shiki-light`, `--shiki-dark`) styled by `@buenhyden/design-system/styles/prose.css`.
+- **Color Scheme & Focus**: Single `<meta name="color-scheme" content="light dark">` emitted via Next.js `viewport.colorScheme` in `src/app/layout.tsx`, synced post-hydration by `DesignSystemThemeProvider` (`syncColorSchemeMeta`, reverting to `"light dark"` when matching OS preference) and matched via `:has(> head > meta[name="color-scheme"])` + `[data-theme]` in `src/app/globals.css`; visible `2px solid var(--nb-accent)` `:focus-visible` outlines, single top-level `<main id="main-content">` landmark (`CanonicalShell`), and localized `aria-label` props (`inputAriaLabel`, `closeLabel`, `removeRecentLabel`) on `CommandPaletteModal` and carousel arrows.
 
 ## 3. 3-Plane 2.5D Parallax Hero & Responsive Focal Contract
 
-- **3-Plane Scroll Motion (`src/components/HomeLandingView.tsx` + `parallax-motion.css` + `src/app/globals.css`)**:
-  - `.nb-hero-plane-0`, `.nb-hero-plane-1`, and `.nb-hero-plane-2` translate via GPU-composited `scale()` + `translate3d()` with opposing fine-pointer depth parallax (`--mx` / `--my`) and `--p` (`0..1`) scroll progress, disabled automatically under `prefers-reduced-motion: reduce` (keeping `.nb-hero-editorial-panel` at `opacity: 1`).
+- **3-Plane Scroll Motion (`src/components/HomeLandingView.tsx` + `parallax-motion.css`)**:
+  - `.nb-hero-plane-0`, `.nb-hero-plane-1`, and `.nb-hero-plane-2` translate via GPU-composited `scale()` + `translate3d()` with opposing fine-pointer depth parallax (`--mx` / `--my`) and `--p` (`0..1`) scroll progress, disabled automatically under `prefers-reduced-motion: reduce` (keeping `.nb-hero-editorial-panel` at `opacity: 1`). Plane 0 uses `lcpPriority` (`fetchPriority="high"`), while Planes 1–2 load with `eager` without LCP priority contention.
   - Editorial restraint above the fold: no `< 13px` eyebrow kicker, no bottom hero stat/meta strip, and no low-contrast scroll-cue overlay (`.nb-hero-scroll-cue` omitted) so the MaruBuri title, copy, CTA, and 3-plane imagery hold clean WCAG contrast.
-  - Primary hero CTA (`ActionButton` with `whitespace-nowrap`) enforces single-line geometry (`height <= 52px`) across mobile (`375px`), tablet (`768px`), and desktop (`1440px`), with mobile portrait sightline alignment (`object-position: 58% 58%` under `@media (max-width: 767px)`) keeping the timber window jamb and distant ridges in frame.
+  - Primary hero CTA (`ActionButton` `size="md"` with `whitespace-nowrap`) enforces single-line geometry (`height <= 52px`) across mobile (`375px`), tablet (`768px`), and desktop (`1440px`), while `WindowParallaxHero` provides native mobile portrait sightline framing (`object-[70%_56%]` default) keeping the timber window jamb and distant ridges in frame.
 - **Topic Portals & Off-Screen Rendering**:
-  - 6 Topic Portal cards render dual light/dark imagery (`12` `<img>` nodes in DOM, toggled cleanly by `[data-theme]` with `nb-warm-opposite-theme` event warming) with `daily` mug focal alignment (`object-position: 78% 55%`) and zero broken images.
-  - On mobile touch viewports (`@media (max-width: 639px)`), side carousel arrow buttons hide so cards (`width: min(17.5rem, 86%)`) snap-scroll cleanly without clipping copy while hinting the adjacent slide.
+  - 6 Topic Portal cards render dual light/dark imagery (`12` `<img>` nodes in DOM, automatically subscribed to `useDesignSystemTheme()` with `warmOppositeLayersOnToggle`) with `daily` mug focal alignment via `PortalWindowCardItem.focalClassName="object-[78%_55%]"` and zero broken images.
+  - On mobile touch viewports (`< 640px`), `PortalWindowCarousel` natively hides side arrow buttons (`hidden sm:inline-flex`) so cards (`w-[min(17.5rem,86%)] sm:w-[18.25rem]`) snap-scroll cleanly without clipping copy while hinting the adjacent slide.
   - Below-the-fold sections use `.nb-cv-auto` (`content-visibility: auto; contain-intrinsic-size`) to reduce initial main-thread rendering cost without CLS.
 
 ## 4. Navigation, Chrome & Theme Continuity
 
 - **3-Zone Floating Navigation (`UmbrellaFloatingNav`)**:
-  - Brand anchor (`buenhyden`) -> `/[locale]/`
+  - Brand anchor (`buenhyden`) -> `/[locale]/` (routed through Next.js `<Link>` via `<DesignSystemConfigProvider linkComponent={NextLinkAdapter}>`)
   - Umbrella groups: `기록 ▾` (All Archive + 6 topic portals) and `소개 ▾` (About, Experiences, Projects, Skills)
   - Right controls: `🔍 ⌘K` (`CommandPaletteModal`), `🌐 KO/EN` locale switcher, fixed-width `☀️/🌙` theme toggle, reading progress hairline on `/[locale]/entries/[slug]/`, and skip-to-content link.
-- **Before-Paint Theme Hydration & Cross-Tab Sync**: Synchronous inline script in `src/app/layout.tsx` sets `data-theme`, `colorScheme`, and `<meta name="color-scheme">` (`buenhyden-spatial-theme` or `prefers-color-scheme`) before first paint; `BlogShell.tsx` syncs cross-tab `storage` events and dispatches `nb-warm-opposite-theme` on toggle.
+- **Before-Paint Theme Hydration & Cross-Tab Sync**: `createThemeInitScript({ storageKey: "buenhyden-spatial-theme", skin: "blog" })` from `@buenhyden/design-system/theme/before-paint` sets `data-theme`, `data-skin`, and `documentElement.style.colorScheme` before first paint without mutating `<meta name="color-scheme">`; `BlogShell.tsx` delegates OS `matchMedia`, cross-tab `storage`, `<meta name="color-scheme">` syncing, and opposite-theme image warming to `<DesignSystemThemeProvider storageKey="buenhyden-spatial-theme" skin="blog" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`.
 - **Footer (`SiteFooter`)**: Personal colophon links with `businessInfo` strictly omitted.
 
 ## 5. Visual Media & 35mm Film Aesthetic
@@ -67,4 +69,4 @@ vendored local package:
   - `tech` -> `tech-spec` (allowed: `tech-spec`, `study-note`)
   - `making` -> `build-log` (allowed: `build-log`, `tech-spec`, `photo-journal`)
   - `culture` -> `critique` (allowed: `critique`, `essay`)
-- `<BlogEditorialAdSlot />` reserves explicit `min-height` containers (`120px` / `280px`) so optional AdSense or editorial series fallback causes zero Cumulative Layout Shift (CLS). See [PRODUCT.md](PRODUCT.md#4-production-seo-aeo--advertising-policy) for consent, privacy, and advertising policy.
+- `<BlogEditorialAdSlot />` reserves explicit `min-height` containers (`160px` footer/feed, `250px` sidebar) so optional AdSense or editorial series fallback causes zero Cumulative Layout Shift (CLS). See [PRODUCT.md](PRODUCT.md#4-production-seo-aeo--advertising-policy) for consent, privacy, and advertising policy.
