@@ -1,6 +1,6 @@
 ---
 title: "운영 안내 색인"
-version: "2.2.0"
+version: "2.2.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -34,6 +34,12 @@ Active Documents:
 | :--------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
 | [0001-design-system-usage.md](./0001-design-system-usage.md)                                         | `GDE-0001` — 로컬 벤더링 `@buenhyden/design-system` 스타일·웹폰트·테마·프리미티브 활용 및 갱신 가이드 |
 | [0002-web-implementation-and-content-pipeline.md](./0002-web-implementation-and-content-pipeline.md) | `GDE-0002` — Next.js 정적 라우트·`prebuild` 파이프라인·콘텐츠 로더·검색·SEO 구현 가이드               |
+
+Review Documents:
+
+| Path                                                                   | Purpose                                                                                           |
+| :--------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
+| [0003-code-review-and-pr-guide.md](./0003-code-review-and-pr-guide.md) | `GDE-0003` — 자동화 vs 의미적 리뷰 역할 분리, 위험 등급별 리뷰, PR 크기·트리아지·병합 운영 가이드 |
 
 ### Owners
 
