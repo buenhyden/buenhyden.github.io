@@ -1,0 +1,41 @@
+---
+name: Design System Release Notice
+
+# buenhyden/hy.design-system sends this event after it publishes a version.
+# GitHub runs it only from the default branch. It opens an issue and changes
+# no files, so a person decides when to update.
+on:
+  repository_dispatch:
+    types: [design-system-release]
+
+permissions: {}
+
+concurrency:
+  group: design-system-release
+  cancel-in-progress: false
+
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open an update issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ github.event.client_payload.version }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::The event has no valid version."
+            exit 1
+          fi
+          title="Update the design system to $VERSION"
+          titles="$(gh issue list --state all --limit 1000 --json title --jq '.[].title')"
+          if grep -Fxq -- "$title" <<< "$titles"; then
+            echo "An issue for $VERSION already exists."
+            exit 0
+          fi
+          gh issue create --title "$title" --body "\`@buenhyden/design-system\` and \`@buenhyden/design-tokens\` $VERSION are published. Install both at the same exact version and read \`dist/ai-context/MIGRATION_NOTES.json\` in the package before a major update."
