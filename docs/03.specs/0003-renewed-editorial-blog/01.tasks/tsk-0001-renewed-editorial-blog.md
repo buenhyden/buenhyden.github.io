@@ -1,8 +1,8 @@
 ---
 title: "Renewed Standalone Bilingual Editorial Blog Execution"
-version: "1.1.0"
+version: "1.2.0"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "frontend-implementer"
 updated: "2026-12-21"
 artifact_id: "SPEC-0003-TSK-0001"
@@ -130,38 +130,36 @@ through `SPEC-0003-AC-0006`.
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner | Reassigned To |
-| ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------- | ------------- |
-| SPEC-0003-AC-0001 | undecided | pending    | SPEC-0003-TSK-0001-EV-0001 | none     | none        | operator      | none          |
-| SPEC-0003-AC-0002 | undecided | pending    | SPEC-0003-TSK-0001-EV-0002 | none     | none        | operator      | none          |
-| SPEC-0003-AC-0003 | undecided | pending    | SPEC-0003-TSK-0001-EV-0003 | none     | none        | operator      | none          |
-| SPEC-0003-AC-0004 | undecided | pending    | SPEC-0003-TSK-0001-EV-0004 | none     | none        | operator      | none          |
-| SPEC-0003-AC-0005 | undecided | pending    | SPEC-0003-TSK-0001-EV-0005 | none     | none        | operator      | none          |
-| SPEC-0003-AC-0006 | undecided | pending    | SPEC-0003-TSK-0001-EV-0006 | none     | none        | operator      | none          |
+| Criterion         | Intent | Acceptance | Evidence                   | Decision                                                  | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | ------ | ---------- | -------------------------- | --------------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0003-AC-0001 | accept | accepted   | SPEC-0003-TSK-0001-EV-0001 | operator 2026-12-21: "SPEC-0003의 AC-0001~AC-0006을 수용" | operator    | SPEC-0003-TSK-0001 | none          |
+| SPEC-0003-AC-0002 | accept | accepted   | SPEC-0003-TSK-0001-EV-0002 | operator 2026-12-21: "SPEC-0003의 AC-0001~AC-0006을 수용" | operator    | SPEC-0003-TSK-0001 | none          |
+| SPEC-0003-AC-0003 | accept | accepted   | SPEC-0003-TSK-0001-EV-0007 | operator 2026-12-21: "SPEC-0003의 AC-0001~AC-0006을 수용" | operator    | SPEC-0003-TSK-0001 | none          |
+| SPEC-0003-AC-0004 | accept | accepted   | SPEC-0003-TSK-0001-EV-0004 | operator 2026-12-21: "SPEC-0003의 AC-0001~AC-0006을 수용" | operator    | SPEC-0003-TSK-0001 | none          |
+| SPEC-0003-AC-0005 | accept | accepted   | SPEC-0003-TSK-0001-EV-0005 | operator 2026-12-21: "SPEC-0003의 AC-0001~AC-0006을 수용" | operator    | SPEC-0003-TSK-0001 | none          |
+| SPEC-0003-AC-0006 | accept | accepted   | SPEC-0003-TSK-0001-EV-0006 | operator 2026-12-21: "SPEC-0003의 AC-0001~AC-0006을 수용" | operator    | SPEC-0003-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-- Operator acceptance of `SPEC-0003-AC-0001` through `SPEC-0003-AC-0006`. The
-  hosted deployment is no longer open: `EV-0007` records it.
+The operator accepted SPEC-0003-AC-0001 to SPEC-0003-AC-0006 on 2026-12-21; the rows take effect
+when the pull request carrying them is merged. Nothing remains open.
 
 #### Handoff
 
 ##### Promotion Receipt
 
-| Meaning                                                                                  | Owner                                                                                              | Disposition | Target                                                     | Consumer Update                                | Verification                                              | Accepted By | Residual                                                 |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- | ----------- | -------------------------------------------------------- |
-| Bilingual editorial blog product requirements and route scope                            | [REQ-0006](../../../01.requirements/0006-full-blog-redesign-ia.md)                                 | promoted    | `REQ-0006`                                                 | `PRODUCT.md`, `docs/01.requirements/README.md` | `npm run validate:docs` (`findings=0`)                    | pending     | none                                                     |
-| Renewed Next.js App Router and vendored design-system architecture                       | [PROD-AD-0006](../../../02.architecture/01.descriptions/0006-editorial-notebook-product.md)        | promoted    | `PROD-AD-0006`                                             | `DESIGN.md`, `docs/02.architecture/README.md`  | `npm run validate:docs` (`findings=0`)                    | pending     | none                                                     |
-| Rendering, sanitization, search isolation, and self-contained Pages provenance decisions | [PROD-ADR-0081](../../../02.architecture/02.decisions/0081-current-site-identity-and-rendering.md) | promoted    | `PROD-ADR-0081`, `PROD-ADR-0067`                           | `docs/02.architecture/02.decisions/README.md`  | `npm run validate:docs` (`findings=0`)                    | pending     | none                                                     |
-| Self-contained Pages build, export audit, and smoke verification procedure               | [RUN-0003](../../../05.operations/03.runbooks/0003-deploy.md)                                      | promoted    | `RUN-0003`                                                 | `.github/workflows/pages-build-deploy.yml`     | `npm run test:workflows` (17/17 PASS)                     | pending     | Hosted Pages run post-merge                              |
-| Workspace paths, quality commands, approval boundaries, and maintenance rules            | [WS-PRJ-0001](../../../00.workspace/01.project/0001-workspace.md)                                  | promoted    | `WS-PRJ-0001`, `WS-QUA-0001`, `WS-QUA-0002`, `WS-QUA-0003` | `README.md`, `AGENTS.md`                       | `node scripts/validation/validate-cross-links.mjs` (PASS) | pending     | none                                                     |
-| Agent scope boundaries, roles, and skills aligned to standalone blog                     | [.agents/governance/scopes.md](../../../../.agents/governance/scopes.md)                           | promoted    | `.agents/governance/scopes.md`                             | `.agents/`, `.claude/`, `.codex/`              | `npm run validate:boundary` (`findings=0`)                | pending     | Windows `.claude/skills/*` symlinks verified in Linux CI |
+| Meaning                                                                                  | Owner                                                                                              | Disposition | Target                                                     | Consumer Update                                | Verification                                              | Accepted By | Residual |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- | ----------- | -------- |
+| Bilingual editorial blog product requirements and route scope                            | [REQ-0006](../../../01.requirements/0006-full-blog-redesign-ia.md)                                 | promoted    | `REQ-0006`                                                 | `PRODUCT.md`, `docs/01.requirements/README.md` | `npm run validate:docs` (`findings=0`)                    | operator    | none     |
+| Renewed Next.js App Router and vendored design-system architecture                       | [PROD-AD-0006](../../../02.architecture/01.descriptions/0006-editorial-notebook-product.md)        | promoted    | `PROD-AD-0006`                                             | `DESIGN.md`, `docs/02.architecture/README.md`  | `npm run validate:docs` (`findings=0`)                    | operator    | none     |
+| Rendering, sanitization, search isolation, and self-contained Pages provenance decisions | [PROD-ADR-0081](../../../02.architecture/02.decisions/0081-current-site-identity-and-rendering.md) | promoted    | `PROD-ADR-0081`, `PROD-ADR-0067`                           | `docs/02.architecture/02.decisions/README.md`  | `npm run validate:docs` (`findings=0`)                    | operator    | none     |
+| Self-contained Pages build, export audit, and smoke verification procedure               | [RUN-0003](../../../05.operations/03.runbooks/0003-deploy.md)                                      | promoted    | `RUN-0003`                                                 | `.github/workflows/pages-build-deploy.yml`     | `npm run test:workflows` (17/17 PASS)                     | operator    | none     |
+| Workspace paths, quality commands, approval boundaries, and maintenance rules            | [WS-PRJ-0001](../../../00.workspace/01.project/0001-workspace.md)                                  | promoted    | `WS-PRJ-0001`, `WS-QUA-0001`, `WS-QUA-0002`, `WS-QUA-0003` | `README.md`, `AGENTS.md`                       | `node scripts/validation/validate-cross-links.mjs` (PASS) | operator    | none     |
+| Agent scope boundaries, roles, and skills aligned to standalone blog                     | [.agents/governance/scopes.md](../../../../.agents/governance/scopes.md)                           | promoted    | `.agents/governance/scopes.md`                             | `.agents/`, `.claude/`, `.codex/`              | `npm run validate:boundary` (`findings=0`)                | operator    | none     |
 
 ##### Next Owner
 
-- `doc-governor` and `qa-engineer` complete final verification of `WU-0003` and
-  `WU-0004`, then hand off to `devops-engineer` / operator for unit commits,
-  pull request merge, and post-merge live Pages smoke check.
+None; the package awaits retirement.
 
 ## 적용과 확인
 

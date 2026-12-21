@@ -1,10 +1,10 @@
 ---
 title: "명세 패키지 색인"
-version: "2.4.0"
+version: "2.4.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-21"
 layer: "specs"
 ---
 
@@ -28,13 +28,13 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 ### Paths
 
-Active Packages:
+진행 중인 패키지는 없습니다.
+
+Completed Packages Awaiting Retirement:
 
 | Path                                                           | Purpose                                                                |
 | :------------------------------------------------------------- | :--------------------------------------------------------------------- |
 | [0003-renewed-editorial-blog/](./0003-renewed-editorial-blog/) | SPEC-0003 — 독립 이중 언어 에디토리얼 블로그 리뉴얼 및 거버넌스 최신화 |
-
-퇴역 대기 완료 패키지는 없습니다.
 
 Retired Documents:
 
