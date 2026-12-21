@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.8.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.7.2...buenhyden.github.io-v0.8.0) (2026-12-21)
+
+
+### Features
+
+* **design-system:** Promote the v2 design system to main ([9b15bb5](https://github.com/buenhyden/buenhyden.github.io/commit/9b15bb53ae7632d0f8adf4e3e4032bbd934351fd))
+* **design-system:** Use the v2 packages from GitHub Packages ([d60d17b](https://github.com/buenhyden/buenhyden.github.io/commit/d60d17b8583231acf21959df9fe8b24a5d289c15))
+* **design-system:** Use the v2 packages from GitHub Packages ([b5f7d9d](https://github.com/buenhyden/buenhyden.github.io/commit/b5f7d9dbedd9477f82552bb6f11234e3078e24fa))
+
+
+### Bug Fixes
+
+* **design-system:** Keep the hero stage sticky and apply the review ([c8fbcae](https://github.com/buenhyden/buenhyden.github.io/commit/c8fbcae5032bceb1d742a2c027f131e601280856))
+
 ## [0.7.2](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.7.1...buenhyden.github.io-v0.7.2) (2026-12-21)
 
 
