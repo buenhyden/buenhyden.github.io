@@ -935,6 +935,15 @@ export async function renderSanitizedMarkdown(
     .use(remarkRehype, { allowDangerousHtml: false })
     .use(rehypeSlug)
     .use(() => (tree: Root) => {
+      // The page renders the title as the only h1: drop a leading body h1 that repeats it, demote any other.
+      const first = tree.children.find((n) => n.type === "element");
+      if (first?.type === "element" && first.tagName === "h1") {
+        tree.children.splice(tree.children.indexOf(first), 1);
+      }
+      visit(tree, "element", (node: Element) => {
+        if (node.tagName === "h1") node.tagName = "h2";
+      });
+
       // Collect TOC headings (H2..H4) after rehype-slug assigns deterministic IDs
       visit(tree, "element", (node: Element) => {
         const match = /^h([2-4])$/i.exec(node.tagName);
