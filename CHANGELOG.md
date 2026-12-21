@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.7.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.6.0...buenhyden.github.io-v0.7.0) (2026-12-19)
+
+
+### Features
+
+* **ui:** adopt @buenhyden/design-system v1.2.0 ([fda76d8](https://github.com/buenhyden/buenhyden.github.io/commit/fda76d8e7bcdf2e8325e521dadd73bab028be116))
+* **ui:** adopt design-system v1.2.0 and remove consumer workarounds ([a7d9340](https://github.com/buenhyden/buenhyden.github.io/commit/a7d93401307a989b587c3789ea32774bc500d2b7))
+* **ui:** promote design-system v1.2.0 adoption to main ([479fd9b](https://github.com/buenhyden/buenhyden.github.io/commit/479fd9b7607dfad3e68127d4a751962af8cf3e08))
+
+
+### Bug Fixes
+
+* **pages:** allow public images/content assets in Pages boundary check ([0184829](https://github.com/buenhyden/buenhyden.github.io/commit/01848298a8935b1b5736a6bf3e9cc400c894857b))
+* **pages:** allow public images/content assets in Pages boundary check ([b004413](https://github.com/buenhyden/buenhyden.github.io/commit/b00441337beb8d37f06d4f2c547845a122366248))
+* **pages:** exclude hidden dotfiles from Pages payload manifest ([20db9c8](https://github.com/buenhyden/buenhyden.github.io/commit/20db9c8944584d0b9f7ff0d010f18527ce5854ff))
+* **pages:** exclude hidden dotfiles from Pages payload manifest ([27d8cbb](https://github.com/buenhyden/buenhyden.github.io/commit/27d8cbb14b5f7d59edad9b30c5e8654a7bfed659))
+* **theme:** deduplicate color-scheme meta via viewport export ([5e5e0a1](https://github.com/buenhyden/buenhyden.github.io/commit/5e5e0a1968354fe791b03044546dfdbf7356397c))
+* **ui:** deduplicate color-scheme meta and balance mobile hero framing ([72c3c34](https://github.com/buenhyden/buenhyden.github.io/commit/72c3c34934ef9a9d12a76990427957c24c180942))
+* **ui:** load web fonts, fix mobile carousel clipping, and refine parallax ([854a15f](https://github.com/buenhyden/buenhyden.github.io/commit/854a15f0c244dbe09b1d01ca0b106c82a89c2445))
+* **ui:** load web fonts, fix mobile carousel clipping, and refine parallax ([8a2d630](https://github.com/buenhyden/buenhyden.github.io/commit/8a2d630d03b5e3e5b92b8030be4fa22110dd7dde))
+* **ui:** promote color-scheme meta and mobile hero polish to main ([324f3c6](https://github.com/buenhyden/buenhyden.github.io/commit/324f3c6cebe904acfd2c05210186a4b1a55a266b))
+* **ui:** promote MaruBuri font and hero polish to main ([8d054ea](https://github.com/buenhyden/buenhyden.github.io/commit/8d054ea3115244436ee8ffffb8531961df08d90d))
+* **ui:** promote web fonts, carousel, and parallax fixes to main ([7eeb584](https://github.com/buenhyden/buenhyden.github.io/commit/7eeb58452914bc06a3b8ab2e258cb5ac4ea1a65e))
+* **ui:** refine mobile hero sightline and reduced-motion opacity ([ac92656](https://github.com/buenhyden/buenhyden.github.io/commit/ac926564259c89783010fedf31852c8b7dd94f93))
+* **ui:** restore MaruBuri font, dedupe color-scheme, and polish hero ([5b80c6b](https://github.com/buenhyden/buenhyden.github.io/commit/5b80c6ba5ea16ddddb88e6b066ce8846a090ee76))
+* **ui:** restore MaruBuri font, dedupe color-scheme, and polish hero ([f8a53e5](https://github.com/buenhyden/buenhyden.github.io/commit/f8a53e547c7ff561a6d71b2b84d06d924911cbe4))
+
 ## [0.6.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.5.4...buenhyden.github.io-v0.6.0) (2026-12-18)
 
 
