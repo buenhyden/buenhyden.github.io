@@ -1,10 +1,10 @@
 ---
 title: "Renewed Standalone Bilingual Editorial Blog Execution"
-version: "1.0.0"
+version: "1.1.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "frontend-implementer"
-updated: "2026-12-18"
+updated: "2026-12-21"
 artifact_id: "SPEC-0003-TSK-0001"
 parent_ids: ["SPEC-0003-PLAN-0001"]
 layer: "specs"
@@ -118,6 +118,7 @@ through `SPEC-0003-AC-0006`.
 | SPEC-0003-TSK-0001-EV-0004 | SPEC-0003-AC-0004 | SPEC-0003-PLAN-0001-WU-0002 | automated | `05e08988af` (`./out/` @ `375/768/1440px`)               | Playwright 1.65.2 Chromium (`375/768/1440px`) | `npm run test:e2e`                                                                                                                                                      | 0    | PASS   | [static-export.spec.ts](../../../../tests/e2e/static-export.spec.ts)                                       | true     | none     |
 | SPEC-0003-TSK-0001-EV-0005 | SPEC-0003-AC-0005 | SPEC-0003-PLAN-0001-WU-0003 | automated | `05e08988af` (`.github/workflows/*`)                     | Node 26 `node --test`                         | `npm run test:workflows`                                                                                                                                                | 0    | PASS   | [validate-pages-workflow.mjs](../../../../.github/scripts/validate-pages-workflow.mjs)                     | true     | none     |
 | SPEC-0003-TSK-0001-EV-0006 | SPEC-0003-AC-0006 | SPEC-0003-PLAN-0001-WU-0004 | automated | `05e08988af` (`docs/`, `.agents/`, `scripts/`, `tests/`) | Stage 99 validators on Node 26                | `npm run validate:docs && node scripts/validation/audit-package-coherence.mjs --check && node scripts/validation/validate-cross-links.mjs && npm run validate:boundary` | 0    | PASS   | [validate-cross-links.mjs](../../../../scripts/validation/validate-cross-links.mjs)                        | true     | none     |
+| SPEC-0003-TSK-0001-EV-0007 | SPEC-0003-AC-0003 | SPEC-0003-PLAN-0001-WU-0003 | automated | `c773b0a52a` (`main`, release 0.7.0)                     | GitHub Actions `pages-build-deploy.yml`, curl | Pages run 50582524573 (build, deploy, live identity); on 2026-12-21 `curl` of every `sitemap.xml` URL (63 of 63 returned 200)                                           | 0    | PASS   | [pages-build-deploy.yml](../../../../.github/workflows/pages-build-deploy.yml)                             | true     | none     |
 
 ##### Resolution Links
 
@@ -140,9 +141,8 @@ through `SPEC-0003-AC-0006`.
 
 ##### Remaining Conditions
 
-- Pull request CI and hosted GitHub Actions Pages deployment (`pages-build-deploy.yml`)
-  run only after merge to `main`.
-- Operator criterion acceptance on merge.
+- Operator acceptance of `SPEC-0003-AC-0001` through `SPEC-0003-AC-0006`. The
+  hosted deployment is no longer open: `EV-0007` records it.
 
 #### Handoff
 
