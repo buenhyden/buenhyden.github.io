@@ -22,6 +22,9 @@ import type {
   TopicId,
 } from "@/lib/content-loader";
 
+// Keeps the timber window jamb in frame on portrait phones.
+const HERO_FOCAL = "object-[70%_56%] md:object-[60%_center] lg:object-center";
+
 function toVariant(entry?: ImageManifestEntry) {
   if (!entry) return undefined;
   return {
@@ -92,18 +95,21 @@ export function HomeLandingView({
         description={dict.home.heroDescription}
         planes={{
           horizon: {
+            focalClassName: HERO_FOCAL,
             dayVariant: toVariant(manifest["01"]),
             nightVariant: toVariant(manifest["02"]),
             dayAlt: "Daylight horizon",
             nightAlt: "Midnight horizon",
           },
           midplane: {
+            focalClassName: HERO_FOCAL,
             dayVariant: toVariant(manifest["03"]),
             nightVariant: toVariant(manifest["04"]),
             dayAlt: "",
             nightAlt: "",
           },
           foreground: {
+            focalClassName: HERO_FOCAL,
             dayVariant: toVariant(manifest["05"]),
             nightVariant: toVariant(manifest["06"]),
             dayAlt: "",
@@ -135,8 +141,6 @@ export function HomeLandingView({
             </ActionButton>
           </div>
         }
-        scrollCueText=""
-        scrollCueSubtext={undefined}
       />
 
       <OverlappingDeck>

@@ -1,10 +1,10 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.4.1"
+version: "2.4.3"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "PROD-AD-0006"
 adoption: "updated to reflect the renewed standalone bilingual blog (SPEC-0003) after business-site and API separation into hy-business.web"
 layer: "architecture"
@@ -23,8 +23,8 @@ This description covers the public web product that
 [REQ-0006](../../01.requirements/0006-full-blog-redesign-ia.md) and
 `SPEC-0003` (indexed in [Stage 03](../../03.specs/README.md)) specify: a
 statically exported bilingual (`ko` / `en`) Next.js App Router blog built from
-authored Markdown under `content/`, styled by the vendored
-`@buenhyden/design-system` (`vendor/design-system`), with six editorial topics,
+authored Markdown under `content/`, styled by the
+`@buenhyden/design-system` package, with six editorial topics,
 URL-synced `/[locale]/archive/` filtering, client-side `⌘K` weighted search,
 DRP-governed entry readers, and first-class profile routes.
 
@@ -70,12 +70,11 @@ identity is owned by [DESIGN.md](../../../DESIGN.md) and
 - The site is a pure static export with no runtime server: `output: "export"`
   and `trailingSlash: true` in `next.config.ts`.
 - Visual tokens, typography, motion, and component primitives come from the
-  vendored `@buenhyden/design-system` (`vendor/design-system`,
-  `styles/themes/blog.css`, `styles/typography-maruburi.css`,
+  `@buenhyden/design-system` and `@buenhyden/design-tokens` packages
+  (`css/themes/blog.css`, `css/typography-maruburi.css`,
   `styles/parallax-motion.css`, `styles/print-reader.css`) paired with `<head>`
   web-font links (`MaruBuri`, `Pretendard Variable`, `Newsreader`,
-  `JetBrains Mono`) in `src/app/layout.tsx`, eliminating external registry
-  tokens in CI. Operational consumption rules live in
+  `JetBrains Mono`) in `src/app/layout.tsx`. Operational consumption rules live in
   [GDE-0001](../../05.operations/01.guides/0001-design-system-usage.md).
 - Configuration is build-time JSON SSOT under `config/site/`,
   `config/taxonomy/`, and `config/schemas/` (validated by
@@ -113,9 +112,10 @@ flowchart LR
 
 Trade-offs:
 
-- **Vendored design system versus remote private registry**: vendoring
-  `@buenhyden/design-system` at `vendor/design-system` keeps GitHub Actions
-  builds completely self-contained with zero `NODE_AUTH_TOKEN` secrets.
+- **Private registry versus a vendored design system**: installing
+  `@buenhyden/design-system` from GitHub Packages makes the version explicit
+  and keeps build output out of this repository. In return, builds depend on
+  the registry, and pull requests from forks cannot install the package.
 - **Prebuild static feeds versus Next.js `route.ts`**: generating `robots.txt`,
   `sitemap.xml`, `rss.{ko,en}.xml`, `feed.xml`, and `search-index.{ko,en}.json`
   during `prebuild` avoids `trailingSlash: true` folder collisions in static
@@ -132,7 +132,7 @@ export, and Pages delivery.
 flowchart TB
   content[content/<br/>entries, topics, series, pages Markdown]
   config[config/<br/>site, taxonomy, schemas JSON]
-  vendor[vendor/design-system<br/>@buenhyden/design-system]
+  packages[GitHub Packages<br/>@buenhyden/design-system, design-tokens]
   prebuild[scripts/ prebuild<br/>media manifest, config validation, static SEO & search]
   generated[src/generated/ & public/<br/>image-manifest.json, search-index, RSS, sitemap, robots]
   app[src/<br/>Next.js App Router, content-loader, DRP reader]
@@ -143,7 +143,7 @@ flowchart TB
   config -- site, taxonomy & JSON schemas --> prebuild
   prebuild -- generated manifest & static feeds --> generated
   content -- sanitized Markdown AST --> app
-  vendor -- theme CSS & UI primitives --> app
+  packages -- theme CSS & UI primitives --> app
   generated -- manifests & static assets --> app
   app -- next build export --> out
   out -- verify:export passed --> deploy
@@ -192,7 +192,7 @@ Normal flow ("develop on `feature/*`, integrate on `dev`, deploy from `main`"):
    target `main` directly (running all affected tiers) and sync back into `dev`.
 4. A site-affecting merge to `main` (or approved `workflow_dispatch`) runs
    `.github/workflows/pages-build-deploy.yml` (non-site docs/governance/test
-   pushes are skipped via `paths-ignore`): `cache: "npm"`, clean provenance
+   pushes are skipped via `paths-ignore`): clean provenance
    rebuild (single `npm run build` [auto `prebuild`] -> `verify:export`),
    SHA-256 artifact audit, `actions/upload-pages-artifact` (`path: ./out`) ->
    `actions/deploy-pages` -> `smoke_post_deploy` (without repeating lint, unit
@@ -229,19 +229,19 @@ This architecture description is `active` for the renewed standalone blog
 
 Quality scenarios:
 
-| Attribute     | Scenario                                                         | Mechanism                                                                                                                                                      | Status   |
-| :------------ | :--------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------- |
-| Accessibility | Keyboard and screen-reader navigation across light/dark themes   | `tests/e2e/{static-export,functional-and-a11y}.spec.ts`, single `<main>`, single `viewport.colorScheme` meta, mobile non-clipping carousel, modal `aria-label` | observed |
-| Security      | Untrusted HTML or unsafe URLs in Markdown or JSON-LD             | `rehype-sanitize` allowlist, `src/lib/safe-json-ld.ts`, `tests/integration/markdown-pipeline.integration.test.ts`, `tests/unit/safe-json-ld.unit.test.ts`      | observed |
-| Integrity     | Zero broken links, missing images, or cross-locale search leaks  | `scripts/audit/verify-static-export.mjs`, `tests/contracts/content-and-boundary.contract.test.ts`                                                              | observed |
-| Portability   | Self-contained static build without runtime server or CI secrets | `next.config.ts`, `vendor/design-system/`, `npm run test:workflows`                                                                                            | observed |
+| Attribute     | Scenario                                                        | Mechanism                                                                                                                                                      | Status   |
+| :------------ | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------- |
+| Accessibility | Keyboard and screen-reader navigation across light/dark themes  | `tests/e2e/{static-export,functional-and-a11y}.spec.ts`, single `<main>`, single `viewport.colorScheme` meta, mobile non-clipping carousel, modal `aria-label` | observed |
+| Security      | Untrusted HTML or unsafe URLs in Markdown or JSON-LD            | `rehype-sanitize` allowlist, `src/lib/safe-json-ld.ts`, `tests/integration/markdown-pipeline.integration.test.ts`, `tests/unit/safe-json-ld.unit.test.ts`      | observed |
+| Integrity     | Zero broken links, missing images, or cross-locale search leaks | `scripts/audit/verify-static-export.mjs`, `tests/contracts/content-and-boundary.contract.test.ts`                                                              | observed |
+| Portability   | Static build without runtime server or repository secrets       | `next.config.ts`, `package-lock.json`, `npm run test:workflows`                                                                                                | observed |
 
 Risks:
 
 - Local verification does not replace GitHub Actions hosted execution or live
   GitHub Pages CDN propagation; live checks remain in `smoke_post_deploy`.
-- Vendored `vendor/design-system` requires explicit update PRs when upstream
-  design tokens change.
+- Dependabot cannot read the private packages, so design-system updates need a
+  manual pull request.
 
 Requirement mapping:
 
@@ -252,7 +252,7 @@ Requirement mapping:
 | REQ-0006-FR-0003        | observed | `src/app/[locale]/archive/page.tsx`, `src/components/ArchiveHubView.tsx`                                                                                  |
 | REQ-0006-FR-0004        | observed | `scripts/content/generate-static-seo-and-search.mjs`, `src/lib/client-search.ts`, `src/components/BlogShell.tsx`                                          |
 | REQ-0006-FR-0005        | observed | `src/app/layout.tsx`, `src/i18n/{ko,en}.ts`, `tests/e2e/{static-export,functional-and-a11y}.spec.ts`                                                      |
-| REQ-0006-FR-0006        | observed | `vendor/design-system/`, `src/app/layout.tsx`, `scripts/audit/verify-static-export.mjs`                                                                   |
+| REQ-0006-FR-0006        | observed | `package.json`, `src/app/layout.tsx`, `scripts/audit/verify-static-export.mjs`                                                                            |
 | REQ-0006-FR-0007        | observed | `scripts/validation/validate-repository-boundary.mjs`, `scripts/audit/verify-static-export.mjs`                                                           |
 | REQ-0006-FR-0008        | observed | `scripts/validate/validate-config-contracts.mjs`, `scripts/validate/content/validate-draft-guard.mjs`                                                     |
 | REQ-0006-FR-0009        | observed | `src/lib/content-loader.ts`, `src/lib/safe-json-ld.ts`, `tests/integration/markdown-pipeline.integration.test.ts`, `tests/unit/safe-json-ld.unit.test.ts` |

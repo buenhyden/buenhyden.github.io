@@ -97,9 +97,8 @@ export function BlogEditorialAdSlot({
   fallbackCtaHref,
   className = "",
 }: BlogAdSlotProps) {
-  // Gate DesignSystemEditorialAdSlot behind post-hydration mount because upstream
-  // v1.2.0 initializes `isActivated` via `typeof IntersectionObserver === "undefined"`,
-  // which evaluates to `true` on Node SSR and `false` during browser hydration (#418).
+  // Render the ad slot only after hydration. v1.2.0 needed this to avoid a hydration
+  // mismatch; v2 starts inactive on both sides, so the gate can be removed later.
   const [hydrated, setHydrated] = useState(false);
   const [adFailed, setAdFailed] = useState(!ADSENSE_CLIENT_ID);
 

@@ -52,6 +52,6 @@ All public routes are statically exported to `./out/` with `trailingSlash: true`
 
 ## 5. Quality & Delivery Boundary
 
-- Self-contained CI and GitHub Pages builds use the vendored `@buenhyden/design-system` with zero repository secrets (`NODE_AUTH_TOKEN` is never required).
+- CI and GitHub Pages builds install `@buenhyden/design-system` from GitHub Packages with the run's own read-only token and use zero repository secrets.
 - `scripts/audit/verify-static-export.mjs` verifies `./out/` (`.nojekyll`, `404.html`, real image byte sizes, zero broken internal links, zero cross-locale leakage, zero business/dev artifacts) before artifact upload.
 - Operational guides (design system consumption and web implementation pipeline), public-boundary/security/privacy rules, and deployment/smoke procedures are indexed in [docs/05.operations/README.md](docs/05.operations/README.md).

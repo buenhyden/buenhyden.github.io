@@ -3,11 +3,11 @@ name: "code-reviewer"
 description: "Full pipeline for automated code review. An agent team collaborates to systematically review 4 domains: style, security, performance, and architecture. Use this skill for any code review task including 'review this code', 'look at this code', 'code inspection', 'PR review', 'code quality analysis', 'security review', 'performance review', 'architecture review', 'code style check', etc. Also supports requests for specific domains only. Note: actual CI/CD integration, auto-fix, and Git commit/merge operations are outside the scope of this skill."
 metadata:
   title: "Code Reviewer — Automated Code Review Pipeline"
-  version: "1.10.0"
+  version: "1.10.1"
   type: "governance/skill"
   status: "active"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-19"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-CODE-REVIEWER"
 ---
 
@@ -171,7 +171,7 @@ Normal Flow:
 - Style: Semantic naming, cognitive complexity, comment accuracy, TypeScript/Next.js pattern consistency (no manual Prettier/ESLint overlap)
 - Security: `rehype-sanitize` XSS boundaries, `safe-json-ld.ts` escaping, URL protocol allowlists, public-boundary leakage
 - Performance: Static export bundle weight, CLS-safe media/ad containers, unnecessary client-side hydration or re-renders
-- Architecture: Static export (`output: 'export'`) invariants, `ko`/`en` locale isolation, vendored `@buenhyden/design-system` boundaries
+- Architecture: Static export (`output: 'export'`) invariants, `ko`/`en` locale isolation, `@buenhyden/design-system` boundaries
 - Comprehensive: Unified priorities, final verdict, action items
 
 Existing File Flow:

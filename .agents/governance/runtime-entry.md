@@ -1,10 +1,10 @@
 ---
 title: "Runtime Entry Shim Contract"
-version: "2.8.0"
+version: "2.8.1"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-PROVIDER-AGENTS-MD"
 ---
 
@@ -57,7 +57,7 @@ Working roots with an `AGENTS.md`: `src/` (the site's code), `scripts/`, `tests/
 
 `content/` has no `AGENTS.md`: the site build reads every Markdown file under it
 as a published post, so its Roles are named in [Scopes](scopes.md). The site's
-other top-level folders (`config/`, `public/`, `vendor/`) follow the
+other top-level folders (`config/`, `public/`) follow the
 repository root `AGENTS.md`.
 
 Each has a distinct write scope, owning Roles or Skills, or checks. Every other

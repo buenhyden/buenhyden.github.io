@@ -45,9 +45,6 @@ for (const vp of VIEWPORTS) {
         );
         const colorSchemeMetaCount = colorSchemeMetas.length;
         const colorScheme = colorSchemeMetas[0]?.getAttribute("content");
-        const scrollCueCount = document.querySelectorAll(
-          ".nb-hero-scroll-cue",
-        ).length;
         const cta = document.querySelector<HTMLElement>(
           'main a[href="/ko/archive/"]',
         );
@@ -70,9 +67,9 @@ for (const vp of VIEWPORTS) {
               portalTrack.getBoundingClientRect().width + 1
             : false;
         const planes = [
-          ".nb-hero-plane-0",
-          ".nb-hero-plane-1",
-          ".nb-hero-plane-2",
+          '.ds-plane[data-depth="0"]',
+          '.ds-plane[data-depth="1"]',
+          '.ds-plane[data-depth="2"]',
         ].map((sel) => Boolean(document.querySelector(sel)));
         return {
           mainCount,
@@ -80,7 +77,6 @@ for (const vp of VIEWPORTS) {
           hasPretendard,
           colorSchemeMetaCount,
           colorScheme,
-          scrollCueCount,
           ctaHeight,
           ctaFontSize,
           portalImgCount,
@@ -93,13 +89,26 @@ for (const vp of VIEWPORTS) {
       expect(landingChecks.hasPretendard).toBe(true);
       expect(landingChecks.colorSchemeMetaCount).toBe(1);
       expect(landingChecks.colorScheme).toBe("light dark");
-      expect(landingChecks.scrollCueCount).toBe(0);
       expect(landingChecks.ctaHeight).toBeGreaterThan(0);
       expect(landingChecks.ctaHeight).toBeLessThanOrEqual(52);
       expect(landingChecks.ctaFontSize).toBeGreaterThanOrEqual(13);
       expect(landingChecks.portalImgCount).toBe(12);
       expect(landingChecks.portalCardFitsTrack).toBe(true);
       expect(landingChecks.planes).toEqual([true, true, true]);
+
+      // The hero stage stays pinned while its track scrolls.
+      await page.evaluate(() => window.scrollTo(0, 200));
+      await expect
+        .poll(() =>
+          page.evaluate(() => [
+            window.scrollY,
+            Math.round(
+              document.querySelector("[data-ds-stage]")!.getBoundingClientRect()
+                .top,
+            ),
+          ]),
+        )
+        .toEqual([200, 0]);
 
       // Materialize lazy / content-visibility:auto images across scroll height
       await page.evaluate(async () => {

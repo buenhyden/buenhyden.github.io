@@ -1,10 +1,10 @@
 ---
 title: "frontend-implementer — Frontend Developer"
-version: "1.2.1"
+version: "1.2.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-FRONTEND-IMPLEMENTER"
 ---
 
@@ -29,7 +29,7 @@ This file is the canonical shared authority for the `frontend-implementer` role 
 - **03 Task**: Execute frontend implementation tasks following the TDD Red-Green-Refactor cycle.
 
 - **Allowed Write**: `src/app/**` · `src/components/**` · `src/i18n/**` ·
-  `public/images/**` · `vendor/design-system/**` · `config/site/**` ·
+  `public/images/**` · `config/site/**` ·
   `DESIGN.md`
 - **Forbidden Write**: `src/lib/**` and `scripts/{media,content,lib}/**`, which the
   Backend scope owns and `backend-implementer` changes; the CI/CD and build

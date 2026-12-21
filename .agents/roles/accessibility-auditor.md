@@ -1,10 +1,10 @@
 ---
 title: "accessibility-auditor - Accessibility Auditor"
-version: "1.5.1"
+version: "1.5.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-ACCESSIBILITY-AUDITOR"
 ---
 
@@ -32,7 +32,7 @@ This file is the canonical shared authority for the `accessibility-auditor` role
 
 - **Allowed Write**: `tests/**`
 - **Forbidden Write**: every other path, and the application source it audits —
-  `src/**`, `public/images/**`, `vendor/design-system/**` and `DESIGN.md` — which the Frontend
+  `src/**`, `public/images/**` and `DESIGN.md` — which the Frontend
   scope owns
 - **Activation**: when a changed surface affects interactive UI, semantic
   structure, media alternatives, or how published posts render, and before release
