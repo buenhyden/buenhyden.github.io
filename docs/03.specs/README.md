@@ -30,18 +30,15 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 진행 중인 패키지는 없습니다.
 
-Completed Packages Awaiting Retirement:
-
-| Path                                                           | Purpose                                                                |
-| :------------------------------------------------------------- | :--------------------------------------------------------------------- |
-| [0003-renewed-editorial-blog/](./0003-renewed-editorial-blog/) | SPEC-0003 — 독립 이중 언어 에디토리얼 블로그 리뉴얼 및 거버넌스 최신화 |
+퇴역 대기 완료 패키지는 없습니다.
 
 Retired Documents:
 
-| Identifier | Established                                                                                                                                                            | Current owner                                                                                                                                                                                                |
-| :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SPEC-0001  | Separation of the business site and `api/` Worker out of this repository into `hy-business.web`; completed and superseded by the standalone blog renewal on 2026-12-18 | `scripts/validation/validate-repository-boundary.mjs`, [WS-PRJ-0001](../00.workspace/01.project/0001-workspace.md), [PRODUCT.md](../../PRODUCT.md), and [SPEC-0003](./0003-renewed-editorial-blog/)          |
-| SPEC-0002  | The document gate in pull request CI and the move of the site's product documents into this repository; completed and retired on 2026-12-16                            | `.github/workflows/ci.yml` job Document & Boundary Gate with the [quality policy](../00.workspace/04.quality/0002-quality.md); REQ-0006, PROD-AD-0006, PROD-ADR-0006, PROD-ADR-0067, PROD-ADR-0081, RUN-0003 |
+| Identifier | Established                                                                                                                                                                                                                                | Current owner                                                                                                                                                                                                |
+| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SPEC-0001  | Separation of the business site and `api/` Worker out of this repository into `hy-business.web`; completed and superseded by the standalone blog renewal on 2026-12-18                                                                     | `scripts/validation/validate-repository-boundary.mjs`, [WS-PRJ-0001](../00.workspace/01.project/0001-workspace.md), [PRODUCT.md](../../PRODUCT.md), and SPEC-0003                                            |
+| SPEC-0002  | The document gate in pull request CI and the move of the site's product documents into this repository; completed and retired on 2026-12-16                                                                                                | `.github/workflows/ci.yml` job Document & Boundary Gate with the [quality policy](../00.workspace/04.quality/0002-quality.md); REQ-0006, PROD-AD-0006, PROD-ADR-0006, PROD-ADR-0067, PROD-ADR-0081, RUN-0003 |
+| SPEC-0003  | The standalone bilingual editorial blog: content and config contracts, Next.js static export with the vendored design system, self-contained CI and Pages workflows, and governance aligned with them; completed and retired on 2026-12-21 | REQ-0006, PROD-AD-0006, PROD-ADR-0067, PROD-ADR-0081 and RUN-0003; [WS-PRJ-0001](../00.workspace/01.project/0001-workspace.md) and the [quality policy](../00.workspace/04.quality/0002-quality.md)          |
 
 ### Owners
 
