@@ -14,7 +14,7 @@ updated: "2026-12-22"
 `https://buenhyden.github.io/`의 단독 이중언어(`ko` / `en`) 개인 에디토리얼 블로그 저장소입니다.
 Next.js 16 App Router 정적 내보내기(`output: "export"` -> `./out`, `trailingSlash: true`), React 19,
 TypeScript 6, Tailwind CSS v4와 GitHub Packages의 `@buenhyden/design-system` v2를
-사용해 런타임 서버 없이 빌드·검증·배포합니다. 설치에는 `read:packages` 토큰이 필요합니다([GDE-0001](./docs/05.operations/01.guides/0001-design-system-usage.md)).
+사용해 런타임 서버 없이 빌드·검증·배포합니다. 설치에는 `read:packages` 토큰이 필요합니다(`GDE-0001`, [운영 문서](./docs/05.operations/README.md)).
 
 6개 주제 서재(`daily`, `travel`, `learning`, `tech`, `making`, `culture`), 3-평면 패럴랙스 랜딩,
 URL 동기화 아카이브, 로케일 분리 `⌘K` 가중치 검색, DRP 독자 뷰, 프로필·경력·프로젝트·스킬·개인정보
