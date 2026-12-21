@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.7.0...buenhyden.github.io-v0.7.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** Promote the vite security fix and SPEC-0003 closure to main ([2ee2e08](https://github.com/buenhyden/buenhyden.github.io/commit/2ee2e087d389db83e3bcbdab2ba0a92a5019d67d))
+* **deps:** Raise vite to 8.3.8 ([156755e](https://github.com/buenhyden/buenhyden.github.io/commit/156755ed32e9903183eec623aaf1ae7555e3cea9))
+* **deps:** Raise vite to 8.3.8 ([95bce21](https://github.com/buenhyden/buenhyden.github.io/commit/95bce214a1e90b690f178cbe096fce59228aa132))
+
 ## [0.7.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.6.0...buenhyden.github.io-v0.7.0) (2026-12-19)
 
 
