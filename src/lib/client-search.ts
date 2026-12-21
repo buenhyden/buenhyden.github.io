@@ -2,7 +2,7 @@
  * Client-safe Weighted Multi-Token AND Search with Korean Particle Stripping (`src/lib/client-search.ts`).
  * Zero Node.js built-ins so browser CommandPaletteModal runs directly over
  * static `/search-index.ko.json` or `/search-index.en.json`, reusing
- * `@buenhyden/design-system/search/weighted-locale-search` for normalization and core particle stripping.
+ * `@buenhyden/design-system/core/search` for normalization and core particle stripping.
  */
 
 import {
@@ -57,7 +57,7 @@ export interface ClientSearchResult {
 
 /**
  * Extended compound Korean particles beyond the core 22-suffix list shipped in
- * `@buenhyden/design-system/search/weighted-locale-search`.
+ * `@buenhyden/design-system/core/search`.
  */
 const EXTENDED_KOREAN_PARTICLES = [
   "에서는",

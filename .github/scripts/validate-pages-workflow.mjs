@@ -137,14 +137,18 @@ export function validateWorkflowText(raw) {
     );
   if (/^ {4}inputs:/m.test(on)) errors.push("manual run must take no inputs");
 
-  if (/secrets\./.test(text))
+  if (/\bsecrets\b\s*[.[]/.test(text))
     errors.push("workflow must not read repository secrets");
-  const tokens = [
-    ...text.matchAll(/^\s*NODE_AUTH_TOKEN\s*:\s*(.+?)\s*$/gm),
-  ].map((m) => m[1]);
-  if (tokens.length !== 1 || tokens[0] !== "${{ github.token }}")
+  const install =
+    text.match(/^ {6}- name: Install dependencies\n(?: {8}.*\n)*/m)?.[0] ?? "";
+  const tokenUses = text.match(/github\.token|GITHUB_TOKEN/g) ?? [];
+  if (
+    !install.includes("\n          NODE_AUTH_TOKEN: ${{ github.token }}\n") ||
+    (text.match(/NODE_AUTH_TOKEN/g) ?? []).length !== 1 ||
+    tokenUses.length !== 1
+  )
     errors.push(
-      "NODE_AUTH_TOKEN must be set once, to the run's own github.token",
+      "NODE_AUTH_TOKEN must be set once, to the run's own github.token, on the install step only",
     );
 
   const uses = [...text.matchAll(/uses:\s*([^\s#]+)/g)].map((m) => m[1]);

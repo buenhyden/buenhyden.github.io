@@ -127,6 +127,26 @@ test("no repository secret may be used, and NODE_AUTH_TOKEN is only the run's ow
     "",
     "NODE_AUTH_TOKEN",
   );
+  assertRejects(
+    "persist-credentials: false",
+    "persist-credentials: false\n          token: ${{ secrets['ANY'] }}",
+    "secrets",
+  );
+  // The token must not reach other steps through job env or a second name.
+  assertRejects(
+    "          BLOG_ENV: production\n",
+    "          BLOG_ENV: production\n          GH_TOKEN: ${{ github.token }}\n",
+    "install step only",
+  );
+  const moved = workflow
+    .replace("          NODE_AUTH_TOKEN: ${{ github.token }}\n", "")
+    .replace(
+      "\njobs:\n",
+      "\nenv:\n  NODE_AUTH_TOKEN: ${{ github.token }}\n\njobs:\n",
+    );
+  assert.ok(
+    validateWorkflowText(moved).some((e) => e.includes("install step only")),
+  );
 });
 
 test("actions must be official and pinned to a full SHA", () => {

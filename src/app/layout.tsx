@@ -42,7 +42,7 @@ export const viewport: Viewport = {
 };
 
 /**
- * Synchronous before-paint theme hydration script from `@buenhyden/design-system/theme/before-paint`.
+ * Synchronous before-paint theme hydration script from `@buenhyden/design-system/core/theme-bootstrap`.
  * Reads `buenhyden-spatial-theme` or `prefers-color-scheme` and sets `data-color-mode`, `data-skin`,
  * and `documentElement.style.colorScheme` without mutating `<meta name="color-scheme">` (React 19 safe).
  */

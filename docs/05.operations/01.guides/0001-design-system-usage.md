@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.3.0"
+version: "1.3.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -75,7 +75,7 @@ layer: "operations"
 ```
 
 - **역할 분리**: Tailwind v4 `@theme inline`·`@custom-variant dark`는 `tailwind-theme.css`가, 기본 3-평면 반대방향 포인터 시차(`.ds-plane`)·독서 진행률 헤어라인(`.nb-reading-progress`)·인라인 스크롤 그림자(`.nb-scroll-fade-right`)·네이티브 `<dialog>`/`popover` 전환·`prefers-reduced-motion` 가드는 `parallax-motion.css`가, 본문 산문·`[data-reader-size]`·Shiki 이중 테마 규칙은 `prose.css`가 소유합니다. `src/app/globals.css`에는 사이트 고유 예외(중복 마크다운 `h1` 숨김, 한국어 `word-break: keep-all`, 모바일 표 가로 스크롤 가드)만 둡니다.
-- **분리 스킨 금지**: `styles/themes/business.css`와 `styles/themes/service.css`는 이 공개 블로그 저장소에서 import하지 않습니다.
+- **분리 스킨 금지**: `@buenhyden/design-tokens/css/themes/business.css`와 `service.css`는 이 공개 블로그 저장소에서 import하지 않습니다.
 
 #### 2. 웹폰트 로딩 계약 (`src/app/layout.tsx`, `src/app/globals.css`)
 
@@ -126,7 +126,7 @@ npm run test:e2e
   - 단일 `<main>` 랜드마크 (`document.querySelectorAll("main").length === 1`)
   - 단일 `<meta name="color-scheme">` (`length === 1`, 초기 `"light dark"`)
   - `MaruBuri` `@font-face` 등록·로드 및 `Pretendard Variable` 스타일시트 `<link>` 존재
-  - `.nb-hero-plane-0/1/2` 3-평면 패럴랙스 존재 및 `.nb-hero-scroll-cue` `0`개
+  - `.ds-plane[data-depth]` 3-평면 패럴랙스 존재 및 스크롤 중 첫 화면 고정(`[data-ds-stage]` `top` `0`)
   - 모바일 `375px` 캐러셀 카드 폭 `<=` 트랙 폭(좌우 텍스트 비-잘림), 가로 오버플로우 `0`, 깨진 이미지 `0`
 - `npm run verify:export`가 `./out/`의 링크·이미지·언어 격리·공개 경계를 종료 코드 `0`으로 통과합니다.
 
@@ -135,7 +135,7 @@ npm run test:e2e
 ### Symptoms
 
 - **한글 제목·본문이 시스템 폰트로 폴백됨**: `src/app/layout.tsx` `<head>`의 `MaruBuri` WOFF2 `@font-face`(`hangeul_static/webfont/MaruBuri/`) 또는 `pretendardvariable-dynamic-subset.min.css` `<link rel="stylesheet">`가 빠지거나 404 URL을 참조할 때 발생합니다.
-- **패럴랙스가 평면적으로 보이거나 모든 레이어가 같은 방향으로 움직임**: `src/app/globals.css`에서 `@buenhyden/design-system/styles/parallax-motion.css` import가 누락되었거나 수동 `.nb-hero-plane-*` 규칙이 `parallax-motion.css`를 덮어쓴 경우입니다.
+- **패럴랙스가 평면적으로 보이거나 모든 레이어가 같은 방향으로 움직임**: `src/app/globals.css`에서 `@buenhyden/design-system/styles/parallax-motion.css` import가 누락되었거나 수동 `.ds-plane` 규칙이 `parallax-motion.css`를 덮어쓴 경우입니다.
 - **모바일 `375–390px`에서 주제 카드 텍스트가 좌우로 잘림**: `PortalWindowCarousel` 양옆 `<`/`>` 버튼이 모바일 트랙 폭을 좁혀 고정 폭 카드가 클리핑되는 경우입니다.
 - **접근성 감사에서 중첩 `<main>` 또는 중복 `<meta name="color-scheme">`가 감지됨**: `BlogShell.tsx`에 `<main>`을 중복 선언했거나 `layout.tsx` `<head>`에 수동 `<meta name="color-scheme">`를 추가로 작성한 경우입니다.
 - **테마 토글 직후 오프스크린 카드 썸네일이 이전 테마로 잠시 남음**: `BlogShell.tsx`의 `<DesignSystemThemeProvider>`에서 `warmOppositeLayersOnToggle` 옵션이 빠졌거나 `nb-warm-opposite-theme` 이벤트 발행이 비활성화된 경우입니다.

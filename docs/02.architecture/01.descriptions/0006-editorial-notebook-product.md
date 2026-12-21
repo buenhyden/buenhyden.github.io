@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.4.2"
+version: "2.4.3"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
@@ -192,7 +192,7 @@ Normal flow ("develop on `feature/*`, integrate on `dev`, deploy from `main`"):
    target `main` directly (running all affected tiers) and sync back into `dev`.
 4. A site-affecting merge to `main` (or approved `workflow_dispatch`) runs
    `.github/workflows/pages-build-deploy.yml` (non-site docs/governance/test
-   pushes are skipped via `paths-ignore`): `cache: "npm"`, clean provenance
+   pushes are skipped via `paths-ignore`): clean provenance
    rebuild (single `npm run build` [auto `prebuild`] -> `verify:export`),
    SHA-256 artifact audit, `actions/upload-pages-artifact` (`path: ./out`) ->
    `actions/deploy-pages` -> `smoke_post_deploy` (without repeating lint, unit
