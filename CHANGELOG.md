@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.2](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.7.1...buenhyden.github.io-v0.7.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ci:** Limit Dependabot version updates to direct dependencies ([47c840d](https://github.com/buenhyden/buenhyden.github.io/commit/47c840d7cc6acbcf617b632cb9c35befd6941e92))
+* **ci:** Limit Dependabot version updates to direct dependencies ([dc8d8f4](https://github.com/buenhyden/buenhyden.github.io/commit/dc8d8f4e6a2af47e96914750af87c2a71ef0faa5))
+* **ci:** Promote the Dependabot fix to main ([d473e4b](https://github.com/buenhyden/buenhyden.github.io/commit/d473e4be6c3b5987a95d37e99a2cbde0b481f2ff))
+* **ci:** Promote the second Dependabot fix to main ([041883e](https://github.com/buenhyden/buenhyden.github.io/commit/041883e9935d1764595509ef65ae06e589b941bb))
+* **ci:** Stop Dependabot looking up the vendored design system ([e1dd155](https://github.com/buenhyden/buenhyden.github.io/commit/e1dd15523efca7b4f3b2549bc72b593d7bced728))
+* **ci:** Stop Dependabot looking up the vendored design system ([9cf95d6](https://github.com/buenhyden/buenhyden.github.io/commit/9cf95d6074bc0802a5950fb72a6e2f8213186999))
+
 ## [0.7.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.7.0...buenhyden.github.io-v0.7.1) (2026-12-21)
 
 
