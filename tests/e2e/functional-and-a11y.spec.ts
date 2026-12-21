@@ -36,15 +36,15 @@ test.describe("Functional Flows, Static Feeds & WCAG AA Accessibility", () => {
     await modal.getByRole("button", { name: "검색 닫기" }).click();
     await expect(modal).toBeHidden();
 
-    // 1b. Daylight/Midnight theme toggle syncs data-theme, meta color-scheme, and PortalWindowCarousel
+    // 1b. Daylight/Midnight theme toggle syncs data-color-mode, meta color-scheme, and PortalWindowCarousel
     const initialTheme = await page.evaluate(
-      () => document.documentElement.getAttribute("data-theme") || "light",
+      () => document.documentElement.getAttribute("data-color-mode") || "light",
     );
     const themeButton = page.getByRole("button", { name: /조명 테마 전환/ });
     await themeButton.click();
     const toggledTheme = initialTheme === "dark" ? "light" : "dark";
     await expect(page.locator("html")).toHaveAttribute(
-      "data-theme",
+      "data-color-mode",
       toggledTheme,
     );
     const carouselPictures = page.locator(
@@ -66,7 +66,7 @@ test.describe("Functional Flows, Static Feeds & WCAG AA Accessibility", () => {
     // Toggle back so subsequent assertions see clean default state
     await themeButton.click();
     await expect(page.locator("html")).toHaveAttribute(
-      "data-theme",
+      "data-color-mode",
       initialTheme,
     );
 
@@ -153,14 +153,9 @@ test.describe("Functional Flows, Static Feeds & WCAG AA Accessibility", () => {
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
-      // Upstream vendored `@buenhyden/design-system` components currently carry tracked
-      // `label-content-name-mismatch` (nav/footer/carousel aria-labels) and `color-contrast`
-      // (`text-accent` on `bg-accent-soft` 4.15:1) findings; fail immediately on any critical
-      // violation or any other serious WCAG 2.1 A/AA violation.
-      const upstreamTrackedSerious = new Set([
-        "label-content-name-mismatch",
-        "color-contrast",
-      ]);
+      // `label-content-name-mismatch` is experimental and rejects names such as "Search (⌘K)"
+      // for a visible "⌘K". Every other critical or serious WCAG 2.1 A/AA violation fails.
+      const upstreamTrackedSerious = new Set(["label-content-name-mismatch"]);
       const blocking = results.violations.filter(
         (v) =>
           v.impact === "critical" ||

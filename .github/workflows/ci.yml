@@ -1,7 +1,7 @@
 ---
 name: CI
 
-# Self-contained pull request checks using vendored @buenhyden/design-system.
+# Pull request checks. The design system comes from GitHub Packages with the run token.
 # Non-duplicated tiered QA aligned with condensed GitFlow (feature/* -> dev -> main, hotfix/* -> main):
 # - Every PR: commit_and_boundary runs repository boundary once (+ Commitlint range on non-promotion PRs).
 # - PR -> dev (Fast Integration Tier): 4-way path routing runs only affected fast jobs
@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
@@ -81,12 +82,17 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "26"
-          cache: "npm"
+          # Only pull request caches: other branches' caches are readable by forks.
+          cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
+          package-manager-cache: false
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@buenhyden"
 
       - name: Install dependencies
         shell: bash
         env:
           HUSKY: "0"
+          NODE_AUTH_TOKEN: ${{ github.token }}
         run: npm ci --no-audit --no-fund
 
       - name: Validate public repository boundary
@@ -157,12 +163,17 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "26"
-          cache: "npm"
+          # Only pull request caches: other branches' caches are readable by forks.
+          cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
+          package-manager-cache: false
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@buenhyden"
 
       - name: Install dependencies
         shell: bash
         env:
           HUSKY: "0"
+          NODE_AUTH_TOKEN: ${{ github.token }}
         run: npm ci --no-audit --no-fund
 
       - name: Validate config, structure, draft guard, and corpus contracts
@@ -194,12 +205,17 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "26"
-          cache: "npm"
+          # Only pull request caches: other branches' caches are readable by forks.
+          cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
+          package-manager-cache: false
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@buenhyden"
 
       - name: Install dependencies
         shell: bash
         env:
           HUSKY: "0"
+          NODE_AUTH_TOKEN: ${{ github.token }}
         run: npm ci --no-audit --no-fund
 
       - name: Lint, Typecheck, Copy Scan, Unit & Integration Tests
@@ -236,12 +252,17 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "26"
-          cache: "npm"
+          # Only pull request caches: other branches' caches are readable by forks.
+          cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
+          package-manager-cache: false
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@buenhyden"
 
       - name: Install dependencies
         shell: bash
         env:
           HUSKY: "0"
+          NODE_AUTH_TOKEN: ${{ github.token }}
         run: npm ci --no-audit --no-fund
 
       - name: Validate governed documents and links
@@ -289,12 +310,17 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "26"
-          cache: "npm"
+          # Only pull request caches: other branches' caches are readable by forks.
+          cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
+          package-manager-cache: false
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@buenhyden"
 
       - name: Install dependencies
         shell: bash
         env:
           HUSKY: "0"
+          NODE_AUTH_TOKEN: ${{ github.token }}
         run: npm ci --no-audit --no-fund
 
       - name: Restore Next.js build cache
@@ -302,7 +328,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .next/cache
-          key: nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'next.config.ts') }}-${{ hashFiles('src/**', 'vendor/**') }}
+          key: nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'next.config.ts') }}-${{ hashFiles('src/**') }}
           restore-keys: |
             nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'next.config.ts') }}-
 

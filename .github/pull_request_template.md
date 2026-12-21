@@ -18,7 +18,7 @@
 
 - [ ] **Low** — 일반 문서·가이드·단순 카피/오타 수정 (자동 게이트 + 간략 자가 점검)
 - [ ] **Medium** — 앱 UI/로직, 테스트, 콘텐츠/스키마 변경 (자동 게이트 + 의미적 체크리스트 자가 점검)
-- [ ] **High** — `.github/**`, `.husky/**`, `vendor/design-system/**`, `src/lib/{content-loader,safe-json-ld,seo}.ts`, `docs/00.workspace/**`, `hotfix/*` (자동 게이트 + 4-도메인 정밀 리뷰 필수)
+- [ ] **High** — `.github/**`, `.husky/**`, `.npmrc`, `src/lib/{content-loader,safe-json-ld,seo}.ts`, `docs/00.workspace/**`, `hotfix/*` (자동 게이트 + 4-도메인 정밀 리뷰 필수)
 
 ## Semantic Self-Review Checklist (의미적 리뷰 체크리스트)
 

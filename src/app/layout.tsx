@@ -5,8 +5,8 @@ import {
   LATIN_MONO_CDN_STYLESHEET_URL,
   MARUBURI_FONT_FACE_CSS,
   PRETENDARD_CDN_STYLESHEET_URL,
-  createThemeInitScript,
-} from "@buenhyden/design-system/theme/before-paint";
+} from "@buenhyden/design-system/core/fonts";
+import { createThemeBootstrapScript } from "@buenhyden/design-system/core/theme-bootstrap";
 import { SITE_METADATA_BASE } from "@/lib/seo";
 import "./globals.css";
 
@@ -42,11 +42,11 @@ export const viewport: Viewport = {
 };
 
 /**
- * Synchronous before-paint theme hydration script from `@buenhyden/design-system/theme/before-paint`.
- * Reads `buenhyden-spatial-theme` or `prefers-color-scheme` and sets `data-theme`, `data-skin`,
+ * Synchronous before-paint theme hydration script from `@buenhyden/design-system/core/theme-bootstrap`.
+ * Reads `buenhyden-spatial-theme` or `prefers-color-scheme` and sets `data-color-mode`, `data-skin`,
  * and `documentElement.style.colorScheme` without mutating `<meta name="color-scheme">` (React 19 safe).
  */
-const THEME_INIT_SCRIPT = createThemeInitScript({
+const THEME_INIT_SCRIPT = createThemeBootstrapScript({
   storageKey: "buenhyden-spatial-theme",
   skin: "blog",
 });
@@ -63,7 +63,7 @@ export default function RootLayout({
     <html
       lang="ko"
       data-skin="blog"
-      data-theme="light"
+      data-color-mode="light"
       data-site-signature={siteSignature}
       data-source-sha={sourceSha}
       suppressHydrationWarning

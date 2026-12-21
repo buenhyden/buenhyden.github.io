@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Contract for .github/workflows/pages-build-deploy.yml:
-// - Self-contained Next.js static export (`./out`) using vendored `@buenhyden/design-system`
-// - No repository secrets (no NODE_AUTH_TOKEN), no private repo clone
+// - Self-contained Next.js static export (`./out`) using `@buenhyden/design-system` from GitHub Packages
+// - No repository secrets, no private repo clone. NODE_AUTH_TOKEN is only the run's own `github.token`
 // - Official actions/* pinned to full 40-char commit SHAs
-// - Least-privilege permissions per job (`build`: contents: read; `deploy`: pages/id-token; `smoke_post_deploy`: {})
+// - Least-privilege permissions per job (`build`: contents: read, packages: read; `deploy`: pages/id-token; `smoke_post_deploy`: {})
 // - Runs `npm run build` (which triggers `prebuild` once) -> `npm run verify:export` in order
 // - Skips non-site docs/governance pushes via `paths-ignore` without ever ignoring `content/**`
 // - Uploads `./out` directly via `actions/upload-pages-artifact` and verifies live routes + 404.
@@ -13,7 +13,13 @@ import { fileURLToPath } from "node:url";
 
 const FULL_SHA_ACTION = /^[^@\s]+@[a-f0-9]{40}$/;
 const EXPECTED_JOB_PERMISSIONS = new Map([
-  ["build", new Map([["contents", "read"]])],
+  [
+    "build",
+    new Map([
+      ["contents", "read"],
+      ["packages", "read"],
+    ]),
+  ],
   [
     "deploy",
     new Map([
@@ -29,7 +35,6 @@ const EXPECTED_JOB_NEEDS = new Map([
   ["smoke_post_deploy", "deploy"],
 ]);
 const BUILD_COMMANDS = [
-  "vendor/design-system/package.json",
   "npm ci --no-audit --no-fund",
   "npm run build",
   "npm run verify:export",
@@ -132,11 +137,18 @@ export function validateWorkflowText(raw) {
     );
   if (/^ {4}inputs:/m.test(on)) errors.push("manual run must take no inputs");
 
-  if (/secrets\./.test(text))
+  if (/\bsecrets\b\s*[.[]/.test(text))
     errors.push("workflow must not read repository secrets");
-  if (/^\s*NODE_AUTH_TOKEN\s*:/m.test(text))
+  const install =
+    text.match(/^ {6}- name: Install dependencies\n(?: {8}.*\n)*/m)?.[0] ?? "";
+  const tokenUses = text.match(/github\.token|GITHUB_TOKEN/g) ?? [];
+  if (
+    !install.includes("\n          NODE_AUTH_TOKEN: ${{ github.token }}\n") ||
+    (text.match(/NODE_AUTH_TOKEN/g) ?? []).length !== 1 ||
+    tokenUses.length !== 1
+  )
     errors.push(
-      "workflow must not configure NODE_AUTH_TOKEN (use vendored design-system)",
+      "NODE_AUTH_TOKEN must be set once, to the run's own github.token, on the install step only",
     );
 
   const uses = [...text.matchAll(/uses:\s*([^\s#]+)/g)].map((m) => m[1]);

@@ -1,10 +1,10 @@
 ---
 title: "Workspace Maintenance Policy"
-version: "2.1.0"
+version: "2.1.1"
 type: "governance/workspace-maintenance-guide"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "WS-MNT-0001"
 scope:
   subject: "workspace"
@@ -34,7 +34,7 @@ document must keep before removal by the
 
 ### 입력과 전제
 
-- The root `package.json`, `package-lock.json`, and `vendor/design-system/package.json` define the
+- The root `package.json`, `package-lock.json`, and `.npmrc` define the
   dependencies.
 - `.github/workflows/` defines the pinned actions.
 - `.workspace/` is the ignored scratch surface described in the

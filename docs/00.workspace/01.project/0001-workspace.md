@@ -1,10 +1,10 @@
 ---
 title: "Workspace Purpose and Boundary Policy"
-version: "3.0.0"
+version: "3.0.1"
 type: "governance/workspace-project"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "WS-PRJ-0001"
 scope:
   subject: "workspace"
@@ -19,8 +19,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 ### 목적과 독자
 
 This repository builds, reviews, renews and delivers the standalone public blog
-at `https://buenhyden.github.io/`. It holds the Next.js site code, vendored
-design system, build-time configuration schemas and taxonomy, published
+at `https://buenhyden.github.io/`. It holds the Next.js site code, build-time configuration schemas and taxonomy, published
 bilingual Markdown posts, and delivery workflows, and it carries its own SDLC
 so that redesign and feature work can continue in it. The separate business
 site and engagement API now live in `hy-business.web` and are excluded from
@@ -53,7 +52,7 @@ have different authors, reviewers and checks.
 
 | Lane                     | What changes                                                                                                                   | Record and review                                                                                                      |
 | :----------------------- | :----------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
-| Site change              | `src/`, `vendor/`, `config/{site,schemas,templates}/`, `public/images/`, `scripts/`, `tests/`, `docs/`, agent and CI files     | The [SDLC](../03.process/0001-sdlc.md): Requirement, Spec, Plan and Task as the change needs; reviewed and merged here |
+| Site change              | `src/`, `config/{site,schemas,templates}/`, `public/images/`, `scripts/`, `tests/`, `docs/`, agent and CI files                | The [SDLC](../03.process/0001-sdlc.md): Requirement, Spec, Plan and Task as the change needs; reviewed and merged here |
 | Publication pull request | `content/**`, post assets under `public/images/content/`, and `config/taxonomy/**`, opened from the private writing repository | Reviewed by the publication Roles and merged here; it is not an SDLC change and opens no Spec package                  |
 
 Redesign is a site change: it follows the same SDLC, with `PRODUCT.md` and
@@ -92,7 +91,6 @@ exclusively to `hy-business.web` and are blocked by the public boundary check.
 | Root                      | Owns                                                                                                                                                 |
 | :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/`                    | The Next.js App Router application: routes, components, loader, SEO, and rendering                                                                   |
-| `vendor/design-system/`   | Local vendored `@buenhyden/design-system` package (`blog.css`, `typography-maruburi.css`, UI primitives)                                             |
 | `config/`                 | Typed site JSON (`config/site/`), taxonomy & DRP (`config/taxonomy/`), JSON schemas (`config/schemas/`), and content templates (`config/templates/`) |
 | `content/`                | Published bilingual entries, topics, series, and profile pages only                                                                                  |
 | `public/images/`          | Optimized `.avif`/`.webp` public images (`parallax`, `thumbnails`, `content`, `external`, `og`)                                                      |

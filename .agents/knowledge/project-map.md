@@ -1,10 +1,10 @@
 ---
 title: "Repository Project Map"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/knowledge"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-KNOWLEDGE-PROJECT-MAP"
 ---
 
@@ -14,7 +14,7 @@ artifact_id: "GOV-KNOWLEDGE-PROJECT-MAP"
 
 This repository exists to build, renew, and deliver the standalone public blog
 at `https://buenhyden.github.io/`. It holds the Next.js App Router site, the
-vendored `@buenhyden/design-system`, the published bilingual posts and their
+published bilingual posts and their
 taxonomy/schema contracts, optimized public images, prebuild/audit scripts, the
 SDLC record, and the agent governance that works on all of it.
 
@@ -34,12 +34,12 @@ The four areas below are the top-level division a reader needs before choosing a
 scope. Exact write ownership is decided by
 [`../governance/scopes.md`](../governance/scopes.md), not here.
 
-| Area           | Roots                                                               | What it is                                                                                                                     |
-| :------------- | :------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------- |
-| Site           | `src/`, `vendor/design-system/`, `config/`, `public/`               | Next.js App Router application, vendored design system, typed JSON configs/schemas, optimized images and prebuild static feeds |
-| Public content | `content/`                                                          | Published bilingual entries, topics, series, and profile pages                                                                 |
-| Governance     | `.agents/`, `.claude/`, `.codex/`, `docs/`                          | Agent policies, Roles, Skills, provider bindings and the SDLC record                                                           |
-| Automation     | `scripts/`, `tests/`, `.github/`, `.husky/`, `.agents/evaluations/` | Prebuild/audit/validation scripts, test suites, self-contained CI/Pages workflows, Git hooks, eval evidence                    |
+| Area           | Roots                                                               | What it is                                                                                                  |
+| :------------- | :------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------- |
+| Site           | `src/`, `config/`, `public/`                                        | Next.js App Router application, typed JSON configs/schemas, optimized images and prebuild static feeds      |
+| Public content | `content/`                                                          | Published bilingual entries, topics, series, and profile pages                                              |
+| Governance     | `.agents/`, `.claude/`, `.codex/`, `docs/`                          | Agent policies, Roles, Skills, provider bindings and the SDLC record                                        |
+| Automation     | `scripts/`, `tests/`, `.github/`, `.husky/`, `.agents/evaluations/` | Prebuild/audit/validation scripts, test suites, self-contained CI/Pages workflows, Git hooks, eval evidence |
 
 `config/` holds site configuration (`config/site/`), taxonomy and DRP policy
 (`config/taxonomy/`), JSON schemas (`config/schemas/`), and content templates
