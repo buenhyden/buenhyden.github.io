@@ -30,4 +30,14 @@ describe("Sanitized Bilingual Markdown Pipeline Integration (Shiki + rehype-sani
     expect(rendered.html).toContain("shiki");
     expect(rendered.headings[0]?.id).toBe("security-check");
   });
+
+  it("keeps the page title as the only h1: drops a leading body h1 and demotes later ones", async () => {
+    const rendered = await renderSanitizedMarkdown(
+      "# Same As Title\n\nIntro\n\n# Later",
+      { locale: "en" },
+    );
+    expect(rendered.html).not.toContain("<h1");
+    expect(rendered.html).not.toContain("Same As Title");
+    expect(rendered.html).toContain('<h2 id="later">Later</h2>');
+  });
 });
