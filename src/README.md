@@ -1,10 +1,10 @@
 ---
 title: "사이트 코드"
-version: "2.1.1"
+version: "2.1.2"
 type: "common/readme"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-19"
+updated: "2026-12-22"
 ---
 
 # 사이트 코드
@@ -12,12 +12,12 @@ updated: "2026-12-19"
 ## Overview
 
 단독 이중언어(`ko` / `en`) 개인 블로그(`https://buenhyden.github.io/`)의 Next.js App Router 정적 내보내기(`output: "export"`, `trailingSlash: true`) 애플리케이션 코드입니다.
-로컬 벤더링된 `@buenhyden/design-system`(`vendor/design-system`)을 소비해 정적 페이지·라우트, 블로그 UI 뷰, 로케일 분리 사전, 마크다운 정제 로더·검색·SEO 라이브러리와 `prebuild` 생성 미디어 매니페스트를 보관합니다.
+`@buenhyden/design-system`을 소비해 정적 페이지·라우트, 블로그 UI 뷰, 로케일 분리 사전, 마크다운 정제 로더·검색·SEO 라이브러리와 `prebuild` 생성 미디어 매니페스트를 보관합니다.
 제품 계약은 [PRODUCT.md](../PRODUCT.md), 시각·모션·접근성 계약은 [DESIGN.md](../DESIGN.md)가 소유합니다.
 
 ## Scope
 
-화면·라우트·구성요소·i18n·로더·검색·SEO 코드를 안내합니다. 게시본 본문(`content/`), 사이트 설정·분류·스키마 원본(`config/`), 벤더링된 디자인 시스템(`vendor/design-system/`), 자동화 스크립트(`scripts/`)와 테스트(`tests/`)는 각 폴더가 관리합니다.
+화면·라우트·구성요소·i18n·로더·검색·SEO 코드를 안내합니다. 게시본 본문(`content/`), 사이트 설정·분류·스키마 원본(`config/`), 자동화 스크립트(`scripts/`)와 테스트(`tests/`)는 각 폴더가 관리합니다.
 
 ## Structure
 

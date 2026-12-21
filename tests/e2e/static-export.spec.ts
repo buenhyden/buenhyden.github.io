@@ -70,9 +70,9 @@ for (const vp of VIEWPORTS) {
               portalTrack.getBoundingClientRect().width + 1
             : false;
         const planes = [
-          ".nb-hero-plane-0",
-          ".nb-hero-plane-1",
-          ".nb-hero-plane-2",
+          '.ds-plane[data-depth="0"]',
+          '.ds-plane[data-depth="1"]',
+          '.ds-plane[data-depth="2"]',
         ].map((sel) => Boolean(document.querySelector(sel)));
         return {
           mainCount,

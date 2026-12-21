@@ -2,8 +2,9 @@
 name: Pages CI Build and Deploy
 
 # Self-contained GitHub Pages delivery for https://buenhyden.github.io/.
-# Consumes vendored @buenhyden/design-system (file:./vendor/design-system) directly
-# from this repository — no NODE_AUTH_TOKEN, no repository secrets, no private clone.
+# Installs @buenhyden/design-system from GitHub Packages with the run's own read-only
+# token: no repository secret and no private clone. The packages must grant this
+# repository read access.
 on:
   push:
     branches: [main]
@@ -56,6 +57,7 @@ jobs:
     timeout-minutes: 25
     permissions:
       contents: read
+      packages: read
 
     steps:
       - name: Checkout this commit
@@ -72,18 +74,14 @@ jobs:
         with:
           node-version: "26"
           cache: "npm"
-
-      - name: Verify vendored design system
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -f vendor/design-system/package.json
-          test -d vendor/design-system/dist
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@buenhyden"
 
       - name: Install dependencies
         shell: bash
         env:
           HUSKY: "0"
+          NODE_AUTH_TOKEN: ${{ github.token }}
         run: npm ci --no-audit --no-fund
 
       - name: Build and audit static export

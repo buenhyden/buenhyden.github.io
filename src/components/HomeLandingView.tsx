@@ -135,8 +135,6 @@ export function HomeLandingView({
             </ActionButton>
           </div>
         }
-        scrollCueText=""
-        scrollCueSubtext={undefined}
       />
 
       <OverlappingDeck>

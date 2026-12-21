@@ -1,10 +1,10 @@
 ---
 title: "배포 Runbook"
-version: "2.3.0"
+version: "2.3.1"
 type: "operation/runbook"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "RUN-0003"
 layer: "operations"
 ---
@@ -20,7 +20,7 @@ layer: "operations"
 ### Targets
 
 이 저장소의 `.github/workflows/pages-build-deploy.yml`(Pages CI Build and Deploy)이 대상이다.
-이 workflow는 사이트 산출물에 영향이 있는 `main` push(`paths-ignore`로 문서·거버넌스·테스트 전용 푸시는 재배포를 생략) 또는 `main`에서의 수동 실행(`workflow_dispatch`)으로 현재 커밋만 빌드·검증·배포하며, 로컬에 벤더링된 `@buenhyden/design-system` (`vendor/design-system`)을 사용해 외부 비공개 저장소나 토큰 없이 자급자족으로 `./out`을 생성한다.
+이 workflow는 사이트 산출물에 영향이 있는 `main` push(`paths-ignore`로 문서·거버넌스·테스트 전용 푸시는 재배포를 생략) 또는 `main`에서의 수동 실행(`workflow_dispatch`)으로 현재 커밋만 빌드·검증·배포하며, GitHub Packages의 `@buenhyden/design-system`을 설치해 `./out`을 생성한다.
 
 ## Preflight
 
@@ -32,8 +32,8 @@ layer: "operations"
 ### Environment
 
 - 입력은 `main`의 정확한 커밋이다. workflow는 그 커밋을 checkout하고 `git rev-parse HEAD`가 `${BLOG_SOURCE_SHA}`와 일치하는지 확인한다.
-- 의존성 설치는 `vendor/design-system`을 로컬 `file:` 경로로 참조하며, `NODE_AUTH_TOKEN`이나 어떤 repository secret도 사용하지 않는다.
-- 배포는 GitHub Actions Pages(`github-pages` Environment)로 한다. `build` 작업은 `contents: read`만, `deploy` 작업만 `pages: write`와 `id-token: write`를, `smoke_post_deploy` 작업은 `permissions: {}`로 실행한다.
+- 의존성 설치는 실행마다 발급되는 `github.token`으로 GitHub Packages를 읽는다. repository secret은 쓰지 않는다. 설치가 `403`으로 실패하면 두 패키지 설정의 Manage Actions access에 이 저장소의 읽기 권한이 있는지 확인한다.
+- 배포는 GitHub Actions Pages(`github-pages` Environment)로 한다. `build` 작업은 `contents: read`와 `packages: read`만, `deploy` 작업만 `pages: write`와 `id-token: write`를, `smoke_post_deploy` 작업은 `permissions: {}`로 실행한다.
 
 ## Procedure
 
@@ -108,4 +108,4 @@ branch protection 변경, artifact 삭제, 교정 배포는 각각 별도 보호
 1. 승인이나 workflow 검증이 불확실하면 병합과 수동 실행을 멈춘다.
 2. 실패 시 비밀 없는 실행 식별자와 오류 요약을 보존한다. 권한을 넓히거나 secret을 추가해 우회하지 않는다.
 3. 배포를 되돌릴 때는 원인 커밋을 되돌리는 PR을 `main`에 병합해 다시 빌드·배포한다.
-4. `vendor/design-system` 갱신이 필요한 경우 [GDE-0001](../01.guides/0001-design-system-usage.md) 절차에 따라 디자인 시스템 원본 저장소에서 빌드한 산출물을 갱신 PR로 반입하고 `npm run quality:gate`로 재검증한다.
+4. 디자인 시스템 갱신이 필요한 경우 [GDE-0001](../01.guides/0001-design-system-usage.md) 절차에 따라 버전을 올리고 `npm run quality:gate`로 재검증한다.

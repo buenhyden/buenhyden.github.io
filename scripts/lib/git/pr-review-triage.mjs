@@ -45,14 +45,10 @@ const HIGH_RISK_EXACT_PATHS = new Set([
   "next.config.ts",
   "package.json",
   "package-lock.json",
+  ".npmrc",
 ]);
 
-const HIGH_RISK_PREFIXES = [
-  ".github/",
-  ".husky/",
-  "vendor/design-system/",
-  "docs/00.workspace/",
-];
+const HIGH_RISK_PREFIXES = [".github/", ".husky/", "docs/00.workspace/"];
 
 const MEDIUM_RISK_PREFIXES = [
   "src/",
@@ -289,9 +285,7 @@ export function inferReviewTriage({ files, headRef, isPromotion }) {
   if (
     normalizedFiles.some(
       (file) =>
-        file.startsWith("vendor/design-system/") ||
-        file.startsWith("src/components/") ||
-        file.startsWith("src/app/"),
+        file.startsWith("src/components/") || file.startsWith("src/app/"),
     )
   ) {
     focus.add("Design System & UI/CLS");

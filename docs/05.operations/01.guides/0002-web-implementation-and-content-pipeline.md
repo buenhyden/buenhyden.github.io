@@ -1,10 +1,10 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.1.1"
+version: "1.1.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "GDE-0002"
 layer: "operations"
 ---
@@ -158,7 +158,7 @@ npm run test:e2e
 - `defines`: [DESIGN.md](../../../DESIGN.md) — 시각 토큰, 타이포그래피, 패럴랙스, CLS 계약 원본
 - `requires`: `PROD-AD-0006` ([Stage 02 아키텍처](../../02.architecture/README.md)) — 컴포넌트·데이터 흐름 및 배포 토폴로지
 - `requires`: `SPEC-0003` ([Stage 03 명세](../../03.specs/README.md)) — 리뉴얼 구현 범위 및 수용 기준
-- `requires`: [GDE-0001](./0001-design-system-usage.md) — 벤더링 디자인 시스템 스타일·프리미티브 소비 가이드
+- `requires`: [GDE-0001](./0001-design-system-usage.md) — 디자인 시스템 스타일·프리미티브 소비 가이드
 - `requires`: [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) — 공개 경계·보안·개인정보 운영 정책
 - `operates`: [RUN-0003](../03.runbooks/0003-deploy.md) — 자급자족 정적 빌드·감사·배포 및 라이브 스모크 절차
 - `verifies`: [검증 Runbook](../../00.workspace/04.quality/0001-validation.md) — 변경 표면별 로컬 검증 명령

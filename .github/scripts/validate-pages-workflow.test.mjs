@@ -111,15 +111,20 @@ test("only push to main and a manual run may trigger it, and content/** is never
   );
 });
 
-test("no repository secret or NODE_AUTH_TOKEN may be used", () => {
+test("no repository secret may be used, and NODE_AUTH_TOKEN is only the run's own token", () => {
   assertRejects(
     "persist-credentials: false",
     "persist-credentials: false\n          token: ${{ secrets.ANY }}",
     "secrets",
   );
   assertRejects(
-    '          HUSKY: "0"',
-    '          HUSKY: "0"\n          NODE_AUTH_TOKEN: "dummy"',
+    "NODE_AUTH_TOKEN: ${{ github.token }}",
+    'NODE_AUTH_TOKEN: "dummy"',
+    "NODE_AUTH_TOKEN",
+  );
+  assertRejects(
+    "          NODE_AUTH_TOKEN: ${{ github.token }}\n",
+    "",
     "NODE_AUTH_TOKEN",
   );
 });
@@ -136,8 +141,8 @@ test("actions must be official and pinned to a full SHA", () => {
 
 test("each job keeps its exact permissions and order", () => {
   assertRejects(
-    "    permissions:\n      contents: read\n",
-    "    permissions:\n      contents: write\n",
+    "    permissions:\n      contents: read\n      packages: read\n",
+    "    permissions:\n      contents: read\n      packages: write\n",
     "build permissions",
   );
   assertRejects(
@@ -153,7 +158,7 @@ test("each job keeps its exact permissions and order", () => {
   assertRejects("    needs: build\n", "", "deploy must need build");
 });
 
-test("build checks out only this commit on main and verifies vendored design-system", () => {
+test("build checks out only this commit on main", () => {
   assertRejects(
     "    if: github.ref == 'refs/heads/main'\n",
     "",
@@ -168,11 +173,6 @@ test("build checks out only this commit on main and verifies vendored design-sys
     "persist-credentials: false",
     "persist-credentials: true",
     "persist credentials",
-  );
-  assertRejects(
-    "test -f vendor/design-system/package.json",
-    "true",
-    "vendor/design-system/package.json",
   );
 });
 
@@ -280,7 +280,7 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   const ci = read(path.resolve(scriptDir, "../workflows/ci.yml"));
   assert.doesNotMatch(ci, /secrets\./);
   assert.doesNotMatch(ci, /pull_request_target/);
-  assert.match(ci, /^permissions:\n {2}contents: read$/m);
+  assert.match(ci, /^permissions:\n {2}contents: read\n {2}packages: read$/m);
   assert.match(ci, /branches: \[main, dev\]/);
   for (const m of ci.matchAll(/uses:\s*([^\s#]+)/g))
     assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);

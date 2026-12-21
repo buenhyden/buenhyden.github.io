@@ -1,10 +1,10 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.2.2"
+version: "1.2.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-DEVOPS-ENGINEER"
 ---
 
@@ -62,8 +62,8 @@ Apply the DevOps Engineer responsibilities below as the authoritative contract f
   rebuilds and deploys `main` to GitHub Pages without repeating unit/E2E suites;
   a remote success is not local QA evidence.
 - **Environment**: Node.js >= 26 and a Next.js App Router static export
-  (`output: "export"`) served by GitHub Pages using the vendored
-  `vendor/design-system` package with zero repository secrets.
+  (`output: "export"`) served by GitHub Pages. The design system comes from GitHub
+  Packages with the run's own token and zero repository secrets.
 - **Content boundary**: Published posts arrive only by a publication pull
   request; an operations procedure never writes `content/**` directly.
 

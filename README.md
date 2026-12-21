@@ -1,10 +1,10 @@
 ---
 title: "buenhyden.github.io"
-version: "3.1.2"
+version: "3.1.3"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-19"
+updated: "2026-12-22"
 ---
 
 # buenhyden.github.io
@@ -13,8 +13,8 @@ updated: "2026-12-19"
 
 `https://buenhyden.github.io/`의 단독 이중언어(`ko` / `en`) 개인 에디토리얼 블로그 저장소입니다.
 Next.js 16 App Router 정적 내보내기(`output: "export"` -> `./out`, `trailingSlash: true`), React 19,
-TypeScript 6, Tailwind CSS v4와 로컬 벤더링된 `@buenhyden/design-system`(`vendor/design-system`)을
-사용해 외부 비공개 패키지 토큰이나 런타임 서버 없이 자급자족으로 빌드·검증·배포합니다.
+TypeScript 6, Tailwind CSS v4와 GitHub Packages의 `@buenhyden/design-system` v2를
+사용해 런타임 서버 없이 빌드·검증·배포합니다. 설치에는 `read:packages` 토큰이 필요합니다([GDE-0001](./docs/05.operations/01.guides/0001-design-system-usage.md)).
 
 6개 주제 서재(`daily`, `travel`, `learning`, `tech`, `making`, `culture`), 3-평면 패럴랙스 랜딩,
 URL 동기화 아카이브, 로케일 분리 `⌘K` 가중치 검색, DRP 독자 뷰, 프로필·경력·프로젝트·스킬·개인정보
@@ -74,7 +74,6 @@ npm run dev
 | Path                                                       | Purpose                                                                                                      |
 | :--------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
 | [src/](./src/README.md)                                    | Next.js App Router 페이지·컴포넌트·i18n·로더·검색·SEO·생성 매니페스트                                        |
-| [vendor/](./vendor/)                                       | 로컬 벤더링된 `@buenhyden/design-system` (테마 CSS·타이포그래피·패럴랙스·UI 프리미티브)                      |
 | [content/](./content/)                                     | 게시된 이중언어 항목(`entries`), 주제(`topics`), 시리즈(`series`), 프로필(`pages`)                           |
 | [config/](./config/README.md)                              | 타입화된 사이트 설정(`site/`), 분류·DRP(`taxonomy/`), JSON Schema(`schemas/`), 콘텐츠 템플릿(`templates/`)   |
 | [public/](./public/)                                       | 경량 `.avif`/`.webp` 공개 이미지 및 `prebuild` 생성 정적 피드·검색 색인                                      |

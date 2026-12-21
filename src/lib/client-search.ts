@@ -8,7 +8,7 @@
 import {
   normalizeLocaleSearchText,
   stripKoreanParticles,
-} from "@buenhyden/design-system/search/weighted-locale-search";
+} from "@buenhyden/design-system/core/search";
 
 export type ClientLocaleCode = "ko" | "en";
 
