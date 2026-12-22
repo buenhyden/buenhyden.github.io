@@ -1,6 +1,6 @@
 ---
 title: "qa-engineer — QA Engineer"
-version: "2.5.8"
+version: "2.5.9"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -23,7 +23,7 @@ across multiple execution Roles.
 ## Authority
 
 This file is the canonical shared authority for QA execution. The Role may write
-tests and QA configuration inside its assigned scope, but it must not approve its own completion.
+tests and evidence inside its assigned scope, but it must not approve its own completion.
 Independent acceptance belongs to `qa-reviewer`.
 
 ## Applies To
@@ -43,6 +43,8 @@ Independent acceptance belongs to `qa-reviewer`.
 - **Forbidden Write**: the implementation under test — `src/**` and
   `scripts/**` — which the Frontend and Backend scopes own; a failing test
   is returned to the implementer rather than made to pass by changing the code.
+  The runner configuration (`vitest.config.ts`, `playwright.config.ts`) belongs
+  to the Infrastructure scope; a needed change is handed to `devops-implementer`.
   `content/**` is also outside this Role.
 - **Activation**: when behavior is new or changing and before the declared
   phase gate, and again when a fix needs verification
@@ -82,9 +84,8 @@ I MUST halt and request human review if:
 Two outputs, and the second is never the last word: acceptance belongs to
 `qa-reviewer`, and this Role must not approve its own completion.
 
-1. **The tests themselves**, written under `tests/**`, with any runner configuration in the root
-   `vitest.config.ts` or `playwright.config.ts`. These are the deliverable; the evidence
-   describes them but does not replace them.
+1. **The tests themselves**, written under `tests/**`. These are the deliverable;
+   the evidence describes them but does not replace them.
 
 2. **The `handoff:qa-evidence` structured artifact**, returned to `qa-reviewer`
    and recorded in the Evidence table of the owning Task under
