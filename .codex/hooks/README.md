@@ -1,10 +1,10 @@
 ---
 title: "Codex Hook 전송"
-version: "1.2.6"
+version: "1.2.7"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 
 # Codex Hook 전송
@@ -34,8 +34,7 @@ Windows는 Git·Node로 부모 폴더의 `hook-runner.mjs`를 실행합니다. �
 부모 셸의 인용·변수 확장을 막도록 data URL로 등록하며, Git 환경 정리의 원본은
 `scripts/lib/git/git-env.mjs`입니다. 실제 Git 루트를 확인한 뒤 전송기를 실행합니다.
 POSIX는 `hook-runner.sh`와 bash·GNU `timeout`·Node를 사용합니다. Node.js 26 기준은
-[환경 헌장](../../docs/00.workspace/05.environment/0002-environment-charter.md)이 소유하고
-`scripts/validation/validate-runtime.mjs`가 패키지·CI와의 일치를 검사합니다.
+[환경 헌장](../../docs/00.workspace/05.environment/0002-environment-charter.md)이 소유합니다.
 
 전송기는 자신의 위치로 물리 Git 루트를 구하고 `CODEX_PROJECT_DIR`이 있으면 그 경로가 같은 루트인지 확인하며, 다르면 `CODEX_PROJECT_DIR_MISMATCH`로 종료합니다. 중첩 호출은 `CODEX_HOOK_REENTRY`로 거부하고 공유 코어 외의 정책이나 처분을 결정하지 않습니다. 이 폴더는 실행 파일을 보유하지 않습니다.
 

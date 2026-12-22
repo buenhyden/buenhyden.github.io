@@ -1,10 +1,10 @@
 ---
 title: "Claude 런타임 어댑터"
-version: "1.3.0"
+version: "1.3.1"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # .claude
@@ -32,7 +32,7 @@ Skill 구성원은 [공통 색인](../.agents/skills/README.md)에서, 공유 �
 
 ### Prerequisites
 
-Claude Code가 읽는 네이티브 설정·역할 투영·Hook 전송을 보관합니다. Hook 전송 `hooks/runtime-adapter.mjs`는 Node `.mjs`이며 Node.js 26 기준입니다(`.nvmrc`의 `26`, 루트 `package.json`의 `engines.node` `>=26`). 기준은 [환경 헌장](../docs/00.workspace/05.environment/0002-environment-charter.md)이 정하고 `scripts/validation/validate-runtime.mjs`가 패키지·CI와의 일치를 검사합니다.
+Claude Code가 읽는 네이티브 설정·역할 투영·Hook 전송을 보관합니다. Hook 전송 `hooks/runtime-adapter.mjs`는 Node `.mjs`이며 Node.js 26 기준입니다(`.nvmrc`의 `26`, 루트 `package.json`의 `engines.node` `>=26`). 기준은 [환경 헌장](../docs/00.workspace/05.environment/0002-environment-charter.md)이 정합니다.
 
 Claude의 로딩·지원·신뢰 조건은 [provider.md](provider.md)가 소유합니다.
 
