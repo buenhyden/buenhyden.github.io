@@ -4,7 +4,7 @@ status: active
 locale: en
 slug: privacy
 title: "Privacy, Cookies & Advertising Disclosure"
-description: "What this static personal blog stores in your browser, which external services it contacts, and why it sets no analytics or ad cookies."
+description: "What this static personal blog stores in your browser, which external services it contacts, and that it uses no analytics or ads."
 date: "2026-12-18T00:00:00+09:00"
 updated: "2026-12-22T00:00:00+09:00"
 draft: false
