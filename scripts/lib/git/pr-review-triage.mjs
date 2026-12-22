@@ -31,6 +31,16 @@ const CODE_AND_CONTENT_PATHS = new Set([
   "package-lock.json",
 ]);
 
+// Checks that read the real content, and the libraries they import.
+const CONTENT_CHECK_PATHS = [
+  "scripts/validate/",
+  "scripts/lib/workspace/",
+  "scripts/lib/docs/yaml-frontmatter.mjs",
+];
+
+// Provider hook code and registries that unit and integration tests read.
+const PROVIDER_CODE = /^\.(?:agents|claude|codex)\/.+\.(?:mjs|json)$/u;
+
 // Code that never reaches the exported site or its browser tests.
 const NON_SITE_CODE_PREFIXES = [
   ".husky/",
@@ -112,14 +122,14 @@ function normalizePath(filePath) {
 
 /**
  * Check whether a file path is a nested README/AGENTS/CLAUDE governance file.
+ * Under content/ and public/ the same name is a published file, not a guide.
  * @param {string} file
  * @returns {boolean}
  */
 function isNestedGovernanceMarkdown(file) {
   return (
-    file.endsWith("/README.md") ||
-    file.endsWith("/AGENTS.md") ||
-    file.endsWith("/CLAUDE.md")
+    !/^(?:content|public)\//u.test(file) &&
+    /\/(?:README|AGENTS|CLAUDE)\.md$/u.test(file)
   );
 }
 
@@ -153,6 +163,7 @@ export function classifyChangedFiles(files, { versionOnly = false } = {}) {
       DOCS_GOV_PREFIXES.some(under)
     ) {
       flags.docs_gov = true;
+      if (PROVIDER_CODE.test(file)) flags.app_code = true;
     } else if (GOVERNANCE_CODE_PREFIXES.some(under)) {
       flags.docs_gov = true;
       flags.app_code = true;
@@ -178,6 +189,7 @@ export function classifyChangedFiles(files, { versionOnly = false } = {}) {
       flags.app_code = true;
       if (!NON_SITE_CODE_PREFIXES.some(under)) flags.site = true;
     }
+    if (CONTENT_CHECK_PATHS.some(under)) flags.content_config = true;
   }
 
   return flags;
@@ -510,7 +522,10 @@ export function formatTriageSummary({
         "",
         "### Publication Path Gate",
         `- **FAILED**: \`publication/*\` PRs may only change \`content/**\`, \`public/images/content/**\`, or \`config/taxonomy/**\`. Disallowed files:`,
-        ...publicationCheck.disallowedFiles.map((file) => `  - \`${file}\``),
+        // Quoted: a file name may hold a line break that forges a summary line.
+        ...publicationCheck.disallowedFiles.map(
+          (file) => `  - \`${JSON.stringify(file)}\``,
+        ),
       );
     }
   }
@@ -619,7 +634,7 @@ function runCli() {
   if (!publicationCheck.valid) {
     process.stderr.write(
       `[publication-path-gate] Disallowed files in ${headRef}:\n${publicationCheck.disallowedFiles
-        .map((file) => `  - ${file}`)
+        .map((file) => `  - ${JSON.stringify(file)}`)
         .join("\n")}\n`,
     );
     process.exit(1);

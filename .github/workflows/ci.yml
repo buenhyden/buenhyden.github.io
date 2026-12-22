@@ -13,6 +13,8 @@ name: CI
 on:
   pull_request:
     branches: [main, dev]
+    # `edited`: a new base branch needs that branch's checks, and a new title its own.
+    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
 
 permissions:
@@ -120,17 +122,13 @@ jobs:
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_ACTOR: ${{ github.event.pull_request.user.login }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           author=""
           if [[ "${PR_ACTOR}" == "dependabot[bot]" ]]; then
             author="dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
           fi
-          # A re-run replays the old event, so read the title as it is now.
-          title="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq .title)" || title="${PR_TITLE}"
-          printf '%s\n' "${title}" | COMMIT_MESSAGE_AUTHOR="${author}" npx --no-install commitlint
+          printf '%s\n' "${PR_TITLE}" | COMMIT_MESSAGE_AUTHOR="${author}" npx --no-install commitlint
 
       - name: Validate PR commit messages
         if: needs.changes.outputs.is_promotion != 'true'

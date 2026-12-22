@@ -351,6 +351,12 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   assert.doesNotMatch(ci, /pull_request_target/);
   assert.match(ci, /^permissions:\n {2}contents: read\n {2}packages: read$/m);
   assert.match(ci, /branches: \[main, dev\]/);
+  // Without `edited`, a pull request moved from dev to main keeps its dev result.
+  for (const workflow of [ci, read(contractPath)])
+    assert.match(
+      workflow,
+      /^ {4}types: \[opened, synchronize, reopened, edited\]$/m,
+    );
   for (const m of ci.matchAll(/uses:\s*([^\s#]+)/g))
     assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
   assert.match(ci, /node scripts\/lib\/git\/pr-review-triage\.mjs/);

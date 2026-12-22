@@ -18,6 +18,21 @@ describe("PR Review Triage & CI Path Classifier", () => {
     [".agents/roles/style-inspector.md", ["docs_gov"]],
     ["src/README.md", ["docs_gov"]],
     ["CHANGELOG.md", ["docs_gov"]],
+    // The same file names are published when they sit in content/ or public/.
+    ["content/entries/README.md", ["content_config"]],
+    ["public/images/README.md", ["content_config"]],
+    // Tests read the provider hook code and registries.
+    [".claude/hooks/runtime-adapter.mjs", ["app_code", "docs_gov"]],
+    [".agents/roles/model-routing-registry.json", ["app_code", "docs_gov"]],
+    // A content check runs on the real content when it changes.
+    [
+      "scripts/validate/content/validate-draft-guard.mjs",
+      ["app_code", "content_config", "site"],
+    ],
+    [
+      "scripts/lib/docs/yaml-frontmatter.mjs",
+      ["app_code", "content_config", "docs_gov"],
+    ],
     // Validators and hook code are code as well as governance.
     ["scripts/validation/validate-agent-imports.mjs", ["app_code", "docs_gov"]],
     ["scripts/lib/docs/section-tree.mjs", ["app_code", "docs_gov"]],
@@ -292,6 +307,6 @@ describe("PR Review Triage & CI Path Classifier", () => {
     expect(summary).toContain("**L** (620 lines");
     expect(summary).toContain("0003-code-review-and-pr-guide.md");
     expect(summary).toContain("**FAILED**");
-    expect(summary).toContain("`src/app/layout.tsx`");
+    expect(summary).toContain('`"src/app/layout.tsx"`');
   });
 });
