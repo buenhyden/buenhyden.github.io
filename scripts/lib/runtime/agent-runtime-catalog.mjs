@@ -14,9 +14,8 @@ const MODEL_AUTHORITY_PATHS = [
 const REGISTRY_KEYS = ["schema_version", "provider_bindings", "roles"];
 // The readable projection of the Scope Matrix in
 // `.agents/governance/scopes.md`. The labels live here rather than being parsed
-// from that document so the runtime path carries no markdown dependency. The
-// equality between this list and the table is asserted by
-// `tests/runtime/role-contract-semantics.test.mjs`, which reads both.
+// from that document so the runtime path carries no markdown dependency. No test
+// compares the two: change this list and the table together.
 const SCOPE_LABELS = [
   "Governance",
   "Product",

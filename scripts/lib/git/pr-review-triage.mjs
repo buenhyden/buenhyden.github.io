@@ -245,6 +245,7 @@ export function inferReviewTriage({ files, headRef, isPromotion }) {
 
   const isHighRisk =
     normalizedRef.startsWith("hotfix/") ||
+    normalizedRef.startsWith("publication/") ||
     normalizedFiles.some(
       (file) =>
         HIGH_RISK_EXACT_PATHS.has(file) ||
@@ -253,7 +254,6 @@ export function inferReviewTriage({ files, headRef, isPromotion }) {
 
   const isMediumRisk =
     isPromotion ||
-    normalizedRef.startsWith("publication/") ||
     normalizedFiles.some((file) =>
       MEDIUM_RISK_PREFIXES.some((prefix) => file.startsWith(prefix)),
     );

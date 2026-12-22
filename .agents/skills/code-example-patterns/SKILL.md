@@ -3,11 +3,11 @@ name: "code-example-patterns"
 description: "Patterns for writing short, correct, and traceable code examples in technical documentation. Use when adding or reviewing code examples in documentation or posts."
 metadata:
   title: "Code Example Patterns"
-  version: "1.6.1"
+  version: "1.6.2"
   type: "governance/skill"
   status: "active"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-18"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-CODE-EXAMPLE-PATTERNS"
 ---
 
@@ -96,10 +96,10 @@ with the stated result. Include one relevant failure or limitation. If execution
 requires unavailable tools, data or permission, state unexecuted and why; do not
 install dependencies or change configuration just to validate a short example.
 
-When a change affects how the site renders code blocks in posts (highlighting,
-copy buttons, wrapping), the rendering is checked separately from the example's
-correctness by `tests/e2e/reader-rich-markdown.spec.ts`, which
-`npm run test:e2e` runs.
+When a change affects how the site renders code blocks in posts, check the
+rendering separately from the example. `npm run test:integration` covers sanitized,
+dual-theme code blocks; copy buttons and wrapping have no automated check and need
+a browser look.
 
 ### Limits
 

@@ -1,10 +1,10 @@
 ---
 title: "검증 Runbook"
-version: "2.4.0"
+version: "2.4.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "WS-QUA-0001"
 scope:
   subject: "workspace"
@@ -98,7 +98,7 @@ Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰�
    | 에이전트·공급자 연결      | `node scripts/validation/validate-agent-imports.mjs`                                                                      |
 
 3. 콘텐츠나 공개 표면이 바뀌면 `validate:config-contracts`, `validate:draft-guard:strict`,
-   `validate:boundary`, `test:contracts`를 함께 실행한다. 발행 PR은 이 네 검사가 기본이다.
+   `validate:content-structure`, `validate:boundary`, `test:contracts`를 함께 실행한다. 발행 PR은 이 다섯 검사가 기본이다.
 4. 생성물(`src/generated/image-manifest.json`, `public/search-index.{ko,en}.json`, 정적 RSS·사이트맵)만 단독 갱신할 때는 `npm run prebuild`를 실행하고, 정적 빌드를 함께 수행할 때는 `npm run build`가 `prebuild`를 1회 자동 실행하므로 중복 호출 없이 `npm run build` → `npm run verify:export`로 고정점을 확인한다.
 5. 위험이 요구하면 composed 검사를 고른다.
 

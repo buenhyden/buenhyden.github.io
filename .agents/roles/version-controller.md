@@ -1,10 +1,10 @@
 ---
 title: "version-controller — Version Controller"
-version: "1.3.0"
+version: "1.3.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-01"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-VERSION-CONTROLLER"
 ---
 
@@ -57,10 +57,9 @@ Apply the Version Controller responsibilities below as the authoritative contrac
 
 I MUST halt and request human review if:
 
-- A revision would change a current governed identity outside an approved
-  renumbering. Current identities stay protected until the final cutover; the
-  operator-approved one-time final renumbering (P17) is the exception, and this
-  Role verifies it rather than blocking it or starting one.
+- A revision would change a current governed identity. Current identities are
+  protected; a renumbering needs its own explicit operator approval, and this Role
+  never starts one.
 - The version increment cannot be justified from an actual content change.
 - Document metadata or status disagrees with the repository state it claims to describe.
 
@@ -68,7 +67,7 @@ I MUST halt and request human review if:
 
 The deliverable is the structured artifact returned under the handoff name the
 invoking Skill's Lane table gives it — `handoff:final-technical-document` in
-`technical-writer`, `handoff:final-sop-package` in `sop-writer` — sent to the
+`technical-writer` — sent to the
 approved output owner. This Role writes no document body and no file outside its
 Metadata allowed paths; a version-metadata change to a document another Role
 owns is returned to that author as a required revision.
@@ -93,8 +92,7 @@ Lane routing:
 1. Every document in the set has a status, version, updated date, and owner
    recorded; zero fields left blank.
 2. Every version increment names the content change that justifies it.
-3. Zero current governed identities change outside the approved final
-   renumbering.
+3. Zero current governed identities change without explicit operator approval.
 4. Every required revision carries a file and section reference.
 5. The consistency verdict is withheld until every blocker is resolved, or waived with
    a named approver on the record.
@@ -103,7 +101,7 @@ Lane routing:
 
 ```bash
 node scripts/validation/audit-metadata-revision.mjs
-node scripts/validation/validate-id-uniqueness.mjs
+node scripts/validation/validate-document-profiles.mjs --check
 ```
 
 The first checks that version, status, and updated metadata agree with the recorded

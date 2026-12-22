@@ -24,8 +24,8 @@ export const GOVERNANCE_SKILL_FILENAME = "SKILL.md";
  * its dedicated helper without duplicating it at the root. Stage 99 owns shapes, and
  * `00_System/Templates/**` still owns Vault and content templates. A bundled file
  * that restates any of those creates a second owner, which is the failure these
- * directories are most likely to introduce, so `skill-discovery-contract.test.mjs`
- * requires each bundled file to be reachable from its SKILL.md; an unreferenced copy
+ * directories are most likely to introduce, so `skill-resource-graph.mjs` reports
+ * every bundled file that is unreachable from its SKILL.md; an unreferenced copy
  * cannot accumulate unnoticed.
  */
 export const GOVERNANCE_SKILL_BUNDLE_DIRECTORIES = Object.freeze([

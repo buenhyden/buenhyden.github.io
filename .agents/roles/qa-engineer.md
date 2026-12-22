@@ -1,10 +1,10 @@
 ---
 title: "qa-engineer — QA Engineer"
-version: "2.5.6"
+version: "2.5.7"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-QA-ENGINEER"
 ---
 
@@ -129,10 +129,10 @@ returned as `handoff:verification-plan`.
 npm run typecheck
 npm run lint
 npm run test
-npm run qa:fast
 ```
 
-These run the tests this Role wrote and the fast quality lane around them.
+These run the static checks and the whole Vitest suite, including the tests this
+Role wrote.
 
 Select composed checks through [Quality policy](../../docs/00.workspace/04.quality/0002-quality.md) and
 apply [Approval policy](../../docs/00.workspace/04.quality/0003-approval.md) with active provider permissions

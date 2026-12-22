@@ -1,10 +1,10 @@
 ---
 title: "Codex Provider Notes"
-version: "2.20.2"
+version: "2.20.4"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-PROVIDER-CODEX"
 ---
 
@@ -167,7 +167,7 @@ credential, printed-secret, fetched-script and global Git configuration shapes
 named in [approval](../docs/00.workspace/04.quality/0003-approval.md), and retains
 existing fail-closed checks for opaque or unresolved shell execution, including
 `-File` and `-EncodedCommand`. Since 2026-11-14 the Git rules (a push to
-main, a forced push, work-discarding commands, alias writes, and a forced
+main or dev, a forced push, work-discarding commands, alias writes, and a forced
 `gh pr merge --admin`) are judged on that
 path too, because a command that needs no approval raises no prompt; the
 script-mutation rules stay at the prompt. After the
@@ -202,9 +202,11 @@ when it has no session shell, and through the session shell otherwise
 checked 2026-10-14). `cmd.exe` does not expand `$(git rev-parse --show-toplevel)`,
 so the POSIX `command` exits 127 there and the hook decides nothing, which is
 consistent with the forced removal that ran unrefused. Each hook therefore
-carries a `commandWindows` override that changes to the repository root inside
-bash and then runs `.codex/hook-runner.sh <event> <capability>`. On 2026-10-14
-that override was run through `cmd.exe /C`, `pwsh -Command` and `bash -lc` and
+carries a `commandWindows` override: an inline Node program that resolves the
+physical repository root and runs `.codex/hook-runner.mjs <event> <capability>`.
+The observations and the decision below, through 2026-11-05, concern an earlier
+override that ran `hook-runner.sh` through bash; they are not evidence for the
+Node transport. On 2026-10-14 the bash override was run through `cmd.exe /C`, `pwsh -Command` and `bash -lc` and
 returned the PreToolUse deny for a forced removal each time. Windows PowerShell
 5.1 strips its inner quotes and fails, and `bash` must resolve to Git Bash rather
 than the WSL launcher. The operator's live Codex session then refused a forced
@@ -212,11 +214,11 @@ removal at PreToolUse, recorded above.
 
 Decided 2026-11-05 on the operator's instruction (inc-2026-0002 follow-ups):
 
-- The supported Windows hook environment is Git Bash resolving as `bash` on
-  `PATH`, reached through `cmd.exe /C`, `pwsh` or Git Bash itself. Windows
-  PowerShell 5.1 as the session shell and the WSL `bash` launcher are not
-  supported; the hooks decide nothing there, as observed on 2026-10-14.
-- No in-hook failure signal is added. A transport that cannot start bash also
+- For the bash override, the supported Windows hook environment was Git Bash
+  resolving as `bash` on `PATH`; Windows PowerShell 5.1 as the session shell and
+  the WSL `bash` launcher were not supported. The Node transport has not been
+  observed in those two, so treat them as unverified.
+- No in-hook failure signal is added. A transport that cannot start also
   cannot run a SessionStart reporter, so such a signal would be absent exactly
   when it is needed. After a Codex upgrade or a change of shell, the operator
   confirms that a forced removal of an empty probe folder is refused at
@@ -230,11 +232,11 @@ shares workspace memory and session capture. Those stores refuse it with
 `MEMORY_UNSUPPORTED_FILESYSTEM` and `SESSION_CROSS_OS_FILESYSTEM`, and the session
 continues (observed 2026-12-02). The refusal is kept because a Windows writer
 ignores a WSL SQLite lock on 9p ([environment charter](../docs/00.workspace/05.environment/0002-environment-charter.md)).
-A session that needs shared memory or capture runs Codex from the Windows path
-(`D:log-data`). A separate WSL clone on ext4 has its own stores, which are not
+A session that needs shared memory or capture runs Codex from the Windows path.
+A separate WSL clone on ext4 has its own stores, which are not
 shared with this checkout.
 
-The project transport requires GNU timeout in the bash tool path. It kills the
+The POSIX transport requires GNU timeout in the bash tool path. It kills the
 shared child after 10 seconds, the same bound as
 `ADAPTER_TRANSPORT_TIMEOUT_MS`, buffers stdout until successful exit and rejects
 nested self-invocation with `CODEX_SHARED_HOOK_ACTIVE`. The temporary stdout
@@ -247,9 +249,9 @@ the provider. Failure discards partial, malformed and unsupported child stdout.
 
 The manifest's event budgets equal the registry's `native_timeout_s` (15 seconds
 for every event since 2026-10-21), above the 10-second shared-core deadline and
-two-second output check. A shorter native budget can prevent a report. Local
-tests prove process termination and returned output/status; provider enforcement
-needs its own observation.
+two-second output check. A shorter native budget can prevent a report. No local
+test in this repository covers process termination or returned output; both, and
+provider enforcement, need their own observation.
 The [official hook contract](https://learn.chatgpt.com/docs/hooks), checked
 2026-09-29, documents exit 2 for PreToolUse blocking and a structured deny for
 PermissionRequest. Do not infer every event's denial from a generic nonzero exit;
@@ -257,7 +259,7 @@ record fresh native behavior separately in the Task.
 
 Codex's session output does not name the hook that ran, so a run with many
 operator-level hooks cannot attribute a result to this project. Setting
-`CODEX_HOOK_TRACE_FILE` to a file path makes `hook-runner.sh` append one line per run:
+`CODEX_HOOK_TRACE_FILE` to a file path makes either transport append one line per run:
 UTC time, event, capability and the exit status Codex receives, including an
 early refusal before the core runs. It never records the
 payload, and a failed trace write leaves the hook's result unchanged. A trace

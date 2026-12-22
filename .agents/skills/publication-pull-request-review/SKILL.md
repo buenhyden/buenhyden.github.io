@@ -3,11 +3,11 @@ name: "publication-pull-request-review"
 description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets, the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the disclosure and dictionary checks, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
 metadata:
   title: "Publication Pull Request Review"
-  version: "1.7.1"
+  version: "1.7.2"
   type: "governance/skill"
   status: "active"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-18"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-PUBLICATION-PULL-REQUEST-REVIEW"
 ---
 
@@ -111,12 +111,8 @@ The human who owns the merge decides it. Related documents:
 ```bash
 git diff --name-status <base>...<head>
 npm run validate:config-contracts
-npm run build:ci
+npm run build
 ```
-
-`validate:config-contracts` needs `CONTENT_PREVIOUS_DICTIONARY_REVISION` and
-`CONTENT_EXPECTED_CLASSIFICATION_SHA256`; without them it exits with an input error, reported as
-not run.
 
 Only when this Skill's own definition or resources change:
 

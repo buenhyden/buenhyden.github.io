@@ -1,10 +1,10 @@
 ---
 title: "performance-analyst — Performance Analyst"
-version: "1.5.1"
+version: "1.5.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-PERFORMANCE-ANALYST"
 ---
 
@@ -142,18 +142,19 @@ optimization is MEDIUM; an informational or future item is LOW.
    figure, or a memory figure — or is labelled inferred with the profiling step
    that would confirm it.
 4. Every proposed optimization states its trade-off, or states that it has none.
-5. The bundle-pressure commands below are run and their results reported, or
+5. The export commands below are run and their results reported, or
    named as not run with the reason.
 
 ## Verification
 
 ```bash
-npm run validate:image-budget
-npm run validate:font-subsets
+npm run build
+npm run verify:export
 ```
 
-These are the repository's executable checks on the asset weight this Role
-reviews. For this static-export blog the hot paths are build-time content
+`verify:export` proves that every referenced local image exists and is not empty. No
+command here enforces an image, font or bundle budget, so report those sizes as
+measured or inferred. For this static-export blog the hot paths are build-time content
 processing under `scripts/{media,content}/**` and `src/lib/**`, the client bundles under
 `src/components/**`. Runtime complexity, memory, and query findings have no executable
 check here: they rest on the static analysis recorded above plus the profiling

@@ -1,10 +1,10 @@
 ---
 title: "사이트 루트 정적 파일"
-version: "1.2.1"
+version: "1.2.2"
 type: "common/readme"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # 사이트 루트 정적 파일
@@ -36,13 +36,13 @@ updated: "2026-12-15"
 
 1. 파일이 공개 루트에서 제공될 목적임을 확인합니다. 외부 서비스의 정확한 파일명·본문·경로를 유지합니다.
 2. 서비스가 허용하지 않은 설명·주석을 확인 파일이나 광고 선언에 넣지 않습니다.
-3. 원본만 이 폴더에 두고 생성 복사본은 무시된 웹 `public/`·`out/`에서 관리합니다.
+3. 원본만 이 폴더에 두고 생성 복사본은 `public/`·`out/`에서 관리합니다.
 4. 변경 뒤 최소 자산·내보내기 검증을 실행하고 워크플로 변경에는 워크플로 검증을 추가합니다.
-5. 자산 동기화는 폴더 전체를 복사하므로 모든 파일이 공개 후보입니다. 개인 노트·초안·
-   자격증명·스크린샷·임시 파일을 저장하지 않습니다.
+5. `prebuild`는 위 표의 두 파일만 이름으로 지정해 복사합니다. 새 파일을 게시하려면 복사 구현에도
+   이름을 추가합니다. 개인 노트·초안·자격증명·스크린샷·임시 파일을 저장하지 않습니다.
 6. `ads.txt`의 이름과 형식, `googlee06938ebbfcbac49.html`의 이름과 한 줄 확인 내용을 유지합니다.
 7. 서비스 종료나 확인 만료 시 저장소 참조를 `rg`로 조사하고 실제 소유자가 없음을 확인한 뒤
-   원본과 이 안내를 함께 갱신합니다. 생성 `README.md`도 원본이 아니라 무시된 복사본입니다.
+   원본과 이 안내를 함께 갱신합니다.
 
 ### 실행과 검증 명령
 
@@ -50,7 +50,7 @@ updated: "2026-12-15"
 문서만 고친 경우에는 문서·링크 검사를 사용하며, 여기에 나열된 명령은 실행 결과가 아닙니다.
 
 ```bash
-npm run preflight
+npm run build
 npm run verify:export
 ```
 
@@ -60,7 +60,6 @@ node .github/scripts/validate-pages-workflow.mjs
 
 ## Related Documents
 
-- [일반 이미지](../images/README.md)
 - [웹 빌드 흐름](../README.md)
-- [복사 구현](../scripts/build/README.md)
+- [복사 구현](../scripts/content/generate-static-seo-and-search.mjs)
 - [검증 명령](../package.json)

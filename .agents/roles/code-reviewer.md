@@ -1,10 +1,10 @@
 ---
 title: "code-reviewer — Code Reviewer"
-version: "1.4.10"
+version: "1.4.11"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-CODE-REVIEWER"
 ---
 
@@ -40,13 +40,13 @@ This file is the canonical shared authority for the `code-reviewer` role within 
 
 Apply the Code Reviewer responsibilities below as the authoritative contract for `code-reviewer`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
-Use the code-reviewer harness flow: parallel review dimensions -> synthesized report.
+Use the code-reviewer harness flow: one Primary review by default, plus a specialist only for a dimension the change reaches -> synthesized report.
 
 1. **Logic**: Are edge cases handled? Are types correct?
 2. **Security**: No secrets in code, no trust-boundary expansion, no unsafe patterns.
 3. **Spec compliance**: Does the implementation match `docs/03.specs/`?
 4. **Architecture**: No cross-boundary writes (e.g., frontend writing vault roots).
-5. **Build gate**: `npm run typecheck` + `npm run lint` both pass?
+5. **Build gate**: Does the caller's evidence show `npm run typecheck` + `npm run lint` passing on this revision?
 6. **Actions governance** (when `.github/**` is in scope): review against `docs/00.workspace/03.process/0004-git.md` for permissions, token model, action trust, CODEOWNERS effectiveness, and repository surface consistency.
 
 Report the reviewed revision, observed commands and exit codes, unreviewed
@@ -104,7 +104,9 @@ the surface it read, rather than being omitted from the list.
 
 ## Verification
 
-The build gate this review must confirm before it reports a verdict:
+The build gate this review must confirm from the caller's evidence before it
+reports a verdict. This Role has no shell; without that evidence, report the gate
+as not run:
 
 ```bash
 npm run typecheck

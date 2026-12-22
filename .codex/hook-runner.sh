@@ -73,7 +73,8 @@ fi
 # never forwarded. The deadline matches ADAPTER_TRANSPORT_TIMEOUT_MS in
 # scripts/lib/runtime/hook-capability-registry.mjs and stays below the native
 # timeout in .codex/hooks.json, so this transport reports the failure before
-# Codex discards the hook; tests/runtime/codex-runtime-adapter.test.mjs pins both.
+# Codex discards the hook. validate-agent-imports.mjs checks the native timeout;
+# nothing checks the 10s below, so change it together with that constant.
 CHILD_STATUS=0
 OUTPUT_FILE="$(mktemp)"
 timeout --signal=KILL 10s \

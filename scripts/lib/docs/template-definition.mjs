@@ -153,7 +153,7 @@ function derivedValidation(profile) {
         ]
       : ["A file outside the path rules is not classified as this profile."],
     regression: [
-      "render-governance-kit --check detects a Registry change the kit does not carry.",
+      "audit-metadata-revision reports a version regression or an invalid revision step.",
     ],
   };
 }
@@ -210,7 +210,7 @@ function derivedMigration(profile) {
   if (profile.sections?.tree) {
     return {
       meaning_map:
-        "Each old section's meaning is mapped to its new H2 and H3 in the adopting package's mapping table and its batch Tasks' heading maps, whose current record is the role template adoption row in `docs/01.requirements/0008-retired-package-history.md`.",
+        "Each old section's meaning is mapped to its new H2 and H3 in the adopting package's mapping table and its batch Tasks' heading maps.",
       retained_history:
         "Earlier forms remain in Git history; recorded hashes of migrated files stay observations of their time.",
       rollback: "Revert the role's migration commit.",

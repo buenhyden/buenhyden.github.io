@@ -1,17 +1,17 @@
 ---
 title: "사이트 설정 원본"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/readme"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 
 # 사이트 설정 원본
 
 ## Overview
 
-빌드 시점에 검증되는 타입화된 JSON 설정 원본(SSOT)입니다. 기존 Hugo TOML 계층(`_default/`, `development/`, `production/`)과 분리된 `business/` 계층을 종료하고, 사이트 설정(`site/`), 빌드 전용 분류·프로필 계약(`taxonomy/`), JSON Schema(`schemas/`)의 세 루트로 통합했습니다.
+빌드 시점에 검증되는 타입화된 JSON 설정 원본(SSOT)입니다. 기존 Hugo TOML 계층(`_default/`, `development/`, `production/`)과 분리된 `business/` 계층을 종료하고, 사이트 설정(`site/`), 빌드 전용 분류·프로필 계약(`taxonomy/`), JSON Schema(`schemas/`), 콘텐츠 템플릿(`templates/`)의 네 루트로 통합했습니다.
 
 ## Scope
 

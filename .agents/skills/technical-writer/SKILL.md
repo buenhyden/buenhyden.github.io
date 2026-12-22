@@ -3,11 +3,11 @@ name: "technical-writer"
 description: "Full pipeline for producing technical documentation. An agent team collaborates to cover structure design, body writing, diagrams, technical review, and version management — all in sequence. Use for requests like 'write technical documentation', 'create an API guide', 'write a user manual', 'produce architecture documentation', 'update technical docs', or 'revise and version the guide'. Triggers on: technical docs, API docs, user guides, runbooks, architecture documents."
 metadata:
   title: "Technical Writer — Technical Documentation Pipeline"
-  version: "1.6.2"
+  version: "1.6.3"
   type: "governance/skill"
   status: "active"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-TECHNICAL-WRITER"
 ---
 
@@ -245,14 +245,13 @@ These checks prove the persisted technical document:
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check
-node scripts/validation/validate-document-profiles.mjs --check
+node scripts/validation/validate-cross-links.mjs
 ```
 
 Only when this Skill's own definition, resources or projection change:
 
 ```bash
 node scripts/validation/validate-agent-imports.mjs
-node --test tests/runtime/skill-discovery-contract.test.mjs tests/runtime/skill-lane-contracts.test.mjs
 ```
 
 ### Limits

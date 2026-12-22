@@ -1,10 +1,10 @@
 ---
 title: "Agent Operation Policy"
-version: "2.0.1"
+version: "2.0.2"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-16"
+updated: "2026-12-22"
 artifact_id: "GOV-POL-AGENT-OPERATION"
 ---
 
@@ -103,7 +103,7 @@ Subagents inherit the controller's scope but not its authority to stage,
 commit, push, merge, release, deploy or expand file ownership unless explicitly
 delegated. The operator's standing decision for commit, feature-branch push,
 pull requests, tags, releases and workflows, and the refused direct pushes to
-`main` and forced merges, are owned by
+`main` or `dev` and forced merges, are owned by
 [Git Policy](../../docs/00.workspace/03.process/0004-git.md#remote-boundary).
 
 When delegating to a registered Role, do not pass a per-call model or effort
@@ -262,9 +262,9 @@ workspace and generation. A store whose marker names another purpose or
 workspace is refused before any write. Only an `active` workspace accepts
 writes.
 
-This repository ships no shared-memory command: no agent writes a memory record
-here, and a Task never cites one. Adopting a memory command needs its own
-decision naming its consumer, retention and failure behavior.
+`scripts/ops/workspace-memory.mjs` is in the tree but its use is not adopted: no
+agent writes a memory record here, and a Task never cites one. Adopting it needs
+its own decision naming its consumer, retention and failure behavior.
 
 `.claude/settings.json` sets `autoMemoryEnabled: false` and
 `.codex/config.toml` sets `generate_memories` and `use_memories` to false. They
