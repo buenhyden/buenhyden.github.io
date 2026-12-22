@@ -1,10 +1,10 @@
 ---
 title: "Workspace Purpose and Boundary Policy"
-version: "3.0.2"
+version: "3.1.0"
 type: "governance/workspace-project"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "WS-PRJ-0001"
 scope:
   subject: "workspace"
@@ -50,10 +50,10 @@ commands and the owners linked below.
 The repository accepts two kinds of change. They are kept apart because they
 have different authors, reviewers and checks.
 
-| Lane                     | What changes                                                                                                                   | Record and review                                                                                                      |
-| :----------------------- | :----------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
-| Site change              | `src/`, `config/{site,schemas,templates}/`, `public/images/`, `scripts/`, `tests/`, `docs/`, agent and CI files                | The [SDLC](../03.process/0001-sdlc.md): Requirement, Spec, Plan and Task as the change needs; reviewed and merged here |
-| Publication pull request | `content/**`, post assets under `public/images/content/`, and `config/taxonomy/**`, opened from the private writing repository | Reviewed by the publication Roles and merged here; it is not an SDLC change and opens no Spec package                  |
+| Lane                     | What changes                                                                                                                                                            | Record and review                                                                                                      |
+| :----------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| Site change              | `src/`, `config/{site,schemas,templates}/`, `public/images/`, `scripts/`, `tests/`, `docs/`, agent and CI files                                                         | The [SDLC](../03.process/0001-sdlc.md): Requirement, Spec, Plan and Task as the change needs; reviewed and merged here |
+| Publication pull request | `content/**`, post assets under `public/images/content/`, and `config/taxonomy/**`, opened from the private writing repository, or here for a page with no source there | Reviewed by the publication Roles and merged here; it is not an SDLC change and opens no Spec package                  |
 
 Redesign is a site change: it follows the same SDLC, with `PRODUCT.md` and
 `DESIGN.md` as the owners of the product purpose and the design system.
@@ -68,6 +68,7 @@ exclusively to `hy-business.web` and are blocked by the public boundary check.
    where posts are written. It is the only connection between the two
    repositories. Nothing else is synchronized: there is no shared governance,
    no export record and no tracked path of that repository here.
+   A page under `content/pages/` with no source there is edited here through the same kind of pull request, as the [Approval Policy](../04.quality/0003-approval.md#publication-pull-requests) sets.
 2. A publication pull request changes only `content/**` with the post assets it names under `public/images/content/` and `config/taxonomy/**`. One that also changes site code, configuration or workflows is sent
    back to be split; the site part follows the SDLC.
 3. `content/` holds published posts and profile pages only (`entries/`, `topics/`, `series/`, `pages/`). Drafts, private notes and source
