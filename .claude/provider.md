@@ -1,6 +1,6 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.11"
+version: "1.18.12"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -199,6 +199,10 @@ Skill folders. Fresh provider observations and required trust remain separate.
 - Put temporary files in the ignored `.workspace/`; the hook refuses a Write
   outside the repository. Change directory only in a subshell, `(cd dir && …)`,
   because a plain `cd` moves the session's working directory.
+- `next dev` can append an upgrade block to root `AGENTS.md`; check `git status` and
+  remove it before committing.
+- Push with plain `git push origin <branch>`; piped, refspec or `time`-wrapped Git
+  commands are refused.
 - Prefer JIT reads from `.agents/**` over broad context loading.
 - Keep provider-specific statements out of `README.md`.
 - Edit skill bodies under `.agents/skills/<skill-name>/SKILL.md`; .claude/skills contains individual native discovery links to that source.
