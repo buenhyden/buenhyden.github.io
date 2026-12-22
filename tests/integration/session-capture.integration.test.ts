@@ -33,7 +33,7 @@ function stored() {
       .all()
       .map((row) => JSON.parse(String(row.record)))
       .sort((a, b) => a.session_id.localeCompare(b.session_id))
-      .map(({ session_id, prompt }) => [session_id, prompt]);
+      .map(({ session_id, prompt, summary }) => [session_id, prompt, summary]);
   } finally {
     db.close();
   }
@@ -55,7 +55,8 @@ describe("session capture store", () => {
   it("redacts secrets and personal data before writing", () => {
     initializeWorkspace(root);
     capture("a", "goal password=hunter2value someone@example.com", NOW);
-    expect(stored()).toEqual([["a", "goal password=[REDACTED] [REDACTED]"]]);
+    const text = "goal password=[REDACTED] [REDACTED]";
+    expect(stored()).toEqual([["a", text, text]]);
   });
 
   it("drops content after 30 days and the event after 90 on an ordinary capture", () => {
@@ -65,10 +66,26 @@ describe("session capture store", () => {
     capture("old-5", "recent", NOW - 5 * DAY);
     capture("today", "fresh", NOW);
     expect(stored()).toEqual([
-      ["old-40", undefined],
-      ["old-5", "recent"],
-      ["today", "fresh"],
+      // The contract keeps the redacted summary for 90 days.
+      ["old-40", undefined, "aged"],
+      ["old-5", "recent", "recent"],
+      ["today", "fresh", "fresh"],
     ]);
+  });
+
+  it("expires an event left pending by a session that never captured again", () => {
+    initializeWorkspace(root);
+    const identity = path.join(root, ".workspace-memory/identity.json");
+    const spool = path.join(root, ".workspace-memory/spool/capture/claude");
+    const active = fs.readFileSync(identity, "utf8");
+    fs.writeFileSync(identity, active.replace('"active"', '"maintenance"'));
+    capture("ended", "pending", NOW - 100 * DAY);
+    expect(fs.readdirSync(spool)).toEqual(["ended.jsonl"]);
+    fs.writeFileSync(identity, active);
+
+    capture("today", "fresh", NOW);
+    expect(fs.readdirSync(spool)).toEqual([]);
+    expect(stored()).toEqual([["today", "fresh", "fresh"]]);
   });
 
   it("purges at most once a day", () => {
@@ -77,12 +94,12 @@ describe("session capture store", () => {
     // The first capture purged; 23 hours on nothing is due, a day on it is.
     capture("second", "x", NOW - 2000);
     capture("third", "x", NOW + 23 * 3_600_000);
-    expect(stored()[0]).toEqual(["first", "x"]);
+    expect(stored()[0]).toEqual(["first", "x", "x"]);
     capture("fourth", "x", NOW + DAY);
-    expect(stored()[0]).toEqual(["first", undefined]);
+    expect(stored()[0]).toEqual(["first", undefined, "x"]);
   });
 
-  it("is created and purged only by an explicit command", () => {
+  it("is created only by enable and can be purged by command", () => {
     expect(() => capture("a", "x", NOW)).toThrow();
     expect(fs.existsSync(path.join(root, ".workspace-memory"))).toBe(false);
     expect(run("purge").status).toBe(1);
@@ -99,6 +116,6 @@ describe("session capture store", () => {
       content_expired: 1,
       metadata_deleted: 0,
     });
-    expect(stored()).toEqual([["old", undefined]]);
+    expect(stored()).toEqual([["old", undefined, "x"]]);
   });
 });

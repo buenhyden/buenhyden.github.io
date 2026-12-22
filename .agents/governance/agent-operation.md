@@ -1,6 +1,6 @@
 ---
 title: "Agent Operation Policy"
-version: "2.0.4"
+version: "2.0.5"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -300,7 +300,9 @@ them automatically.
 - **Location and retention.** Events go to `sessions.sqlite3` through
   `scripts/lib/runtime/session-capture.mjs` and `session-store.mjs`; when the
   store is busy they wait in a bounded pending spool. Selected content expires
-  after 30 days and metadata after 90, from original occurrence. Once a
+  after 30 days. The redacted summary and the metadata expire after 90, as the
+  contract sets; the summary copies lines of the content, so a short prompt stays
+  readable for 90 days. Both count from original occurrence. Once a
   day a capture removes what expired; with no new session nothing runs, so
   use `node scripts/ops/session-capture.mjs purge`. Any process
   running as the same user can read the files.

@@ -282,11 +282,6 @@ export function captureEvent({
     agentId ?? null,
     eventId ? null : (redacted?.text ?? null),
   ]);
-  if (
-    sessionStorageBytes(root) >=
-    SESSION_LIMITS.bytes - SESSION_LIMITS.content
-  )
-    purgeSessions(root, { now });
   // The generation this event is admitted under; a pending envelope keeps it.
   let admitted;
   try {
@@ -297,6 +292,12 @@ export function captureEvent({
   let indexed;
   let purgeDue = false;
   try {
+    // Near the size limit, make room first; a closed store spools the event.
+    if (
+      sessionStorageBytes(root) >=
+      SESSION_LIMITS.bytes - SESSION_LIMITS.content
+    )
+      purgeSessions(root, { now });
     const done = [];
     indexed = withSessionTransaction(root, (db) => {
       const meta = storeMeta(db);
@@ -317,8 +318,12 @@ export function captureEvent({
     return spoolPending(root, record, identityInput, error.code, admitted);
   }
   // Retention runs once a day, after the event is stored. A failure here is
-  // reported as degraded capture, and the next event tries again.
-  if (purgeDue) purgeSessions(root, { now });
+  // reported as degraded capture, and the next event tries again. Events left
+  // pending by sessions that ended are ingested first, so they expire too.
+  if (purgeDue) {
+    ingestAllPending(root, { now });
+    purgeSessions(root, { now });
+  }
   return indexed;
 }
 
