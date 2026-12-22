@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.10.3](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.2...buenhyden.github.io-v0.10.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **runtime:** expire session summaries with their content ([6b2bd1f](https://github.com/buenhyden/buenhyden.github.io/commit/6b2bd1febe268d14beae2c7da41ee86f07506680))
+* **runtime:** expire session summaries with their content ([aad9c6c](https://github.com/buenhyden/buenhyden.github.io/commit/aad9c6c734e014d7786f223410924fd50351f694))
+* **runtime:** keep no prompt excerpt in session analysis ([28788a3](https://github.com/buenhyden/buenhyden.github.io/commit/28788a33579b79a9a691e9b3dc7cdae3601309dd))
+* **runtime:** match the purge filter to what indexing accepts ([4111cdb](https://github.com/buenhyden/buenhyden.github.io/commit/4111cdb2d02c7dfe33ead28e4475523e45f4f121))
+* **runtime:** purge past bad lines and expire refused markers ([9970c51](https://github.com/buenhyden/buenhyden.github.io/commit/9970c51ac7edf770e10d8699fe5cb9f202a48cd2))
+* **runtime:** purge past bad lines and expire refused markers ([9ce52b3](https://github.com/buenhyden/buenhyden.github.io/commit/9ce52b381e5aac1a75c218672a43932e0f752546))
+
 ## [0.10.2](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.1...buenhyden.github.io-v0.10.2) (2026-12-22)
 
 
