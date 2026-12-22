@@ -163,7 +163,7 @@ export const enDictionary: BlogDictionary = {
     privacyKicker: "Static Site Policy",
     privacyTitle: "Privacy, Cookies & Advertising",
     privacyDesc:
-      "How this static blog uses localStorage and consent-gated Google Analytics / AdSense cookies.",
+      "What this static blog stores in your browser, which external services it contacts, and that it uses no analytics or ads.",
   },
   search: {
     allScope: "All",
@@ -193,17 +193,17 @@ export const enDictionary: BlogDictionary = {
     privacyModalKicker: "Static Privacy Policy",
     privacyModalTitle: "Privacy, Cookies & Advertising Disclosure",
     privacyModalIntro:
-      "This publication is statically hosted and stores only theme/locale preferences locally. Analytics and ads load only with consent.",
+      "This static site keeps display settings and recent searches only in your browser. It does not currently use analytics or ad scripts.",
     privacyClose: "Close",
     privacyFullPage: "Read full privacy page",
     privacySections: [
       {
-        title: "Local Browser Storage Only",
-        body: "Theme mode, preferred locale (KO/EN), and up to 5 recent search queries stay strictly in your browser localStorage.",
+        title: "What Your Browser Stores",
+        body: "Theme, language (KO/EN), text size and up to 5 recent searches are kept in your browser localStorage. Signing in to comment with GitHub also stores comment sign-in data.",
       },
       {
-        title: "Consent-Gated Analytics & Google AdSense",
-        body: "Google Analytics and Google AdSense scripts load lazily only when enabled and consented.",
+        title: "Analytics, Ads & External Services",
+        body: "No analytics or ad scripts or cookies are used. Fonts load from Google Fonts, jsDelivr and Naver, and comments load from Giscus.",
       },
     ],
     copyrightText: "© 2026 buenhyden. All rights reserved.",
