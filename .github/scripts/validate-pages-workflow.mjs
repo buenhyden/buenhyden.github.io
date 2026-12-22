@@ -137,6 +137,8 @@ export function validateWorkflowText(raw) {
       "workflow must not run on pull requests or other repositories' events",
     );
   if (/^ {4}inputs:/m.test(on)) errors.push("manual run must take no inputs");
+  if (!/^ {2}cancel-in-progress: false$/m.test(text))
+    errors.push("a running deployment must not be cancelled");
 
   if (/\bsecrets\b\s*[.[]/.test(text))
     errors.push("workflow must not read repository secrets");

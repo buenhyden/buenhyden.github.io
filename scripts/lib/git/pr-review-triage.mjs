@@ -13,14 +13,44 @@ const DOCS_GOV_ROOT_FILES = new Set([
   "CHANGELOG.md",
 ]);
 
-const DOCS_GOV_PREFIXES = [
-  "docs/",
-  ".agents/",
-  ".claude/",
-  ".codex/",
+const DOCS_GOV_PREFIXES = ["docs/", ".agents/", ".claude/", ".codex/"];
+
+// Validators and hook code: linted and tested as code, and run by the document job.
+const GOVERNANCE_CODE_PREFIXES = [
   "scripts/validation/",
   "scripts/lib/docs/",
+  "scripts/lib/runtime/",
+  "scripts/ops/",
+  "scripts/setup/",
 ];
+
+// Code whose change can also break the content contracts.
+const CODE_AND_CONTENT_PATHS = new Set([
+  "src/lib/content-loader.ts",
+  "package.json",
+  "package-lock.json",
+]);
+
+// Code that never reaches the exported site or its browser tests.
+const NON_SITE_CODE_PREFIXES = [
+  ".husky/",
+  "scripts/lib/git/",
+  "scripts/lib/qa/",
+  "tests/unit/",
+  "tests/integration/",
+];
+
+const SITE_WORKFLOWS = new Set([
+  ".github/workflows/ci.yml",
+  ".github/workflows/pages-build-deploy.yml",
+]);
+
+const RELEASE_FILES = new Set([
+  ".release-please-manifest.json",
+  "CHANGELOG.md",
+  "package-lock.json",
+  "package.json",
+]);
 
 const GENERATED_EXACT_PATHS = new Set([
   "package-lock.json",
@@ -94,48 +124,117 @@ function isNestedGovernanceMarkdown(file) {
 }
 
 /**
- * Classify changed files into the 4 CI routing flags.
- * Mirrors the non-duplicated 4-way path routing contract in `.github/workflows/ci.yml`.
+ * Classify changed files into the CI routing flags read by `.github/workflows/ci.yml`.
+ * `site` marks a change that can alter the exported site or how it is built and
+ * tested; an unlisted path raises it, so a new path takes more checks, not fewer.
  * @param {string[]} files
- * @returns {{ app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean }}
+ * @param {{ versionOnly?: boolean }} [options]
+ * @returns {{ app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean, site: boolean }}
  */
-export function classifyChangedFiles(files) {
-  let app_code = false;
-  let content_config = false;
-  let docs_gov = false;
-  let workflows = false;
+export function classifyChangedFiles(files, { versionOnly = false } = {}) {
+  const flags = {
+    app_code: false,
+    content_config: false,
+    docs_gov: false,
+    workflows: false,
+    site: false,
+  };
+  // The same tree already passed the code and site checks under its old number.
+  if (versionOnly) return { ...flags, docs_gov: true };
 
   for (const rawFile of files) {
     const file = normalizePath(rawFile);
     if (!file) continue;
+    const under = (prefix) => file.startsWith(prefix);
 
     if (
       DOCS_GOV_ROOT_FILES.has(file) ||
       isNestedGovernanceMarkdown(file) ||
-      DOCS_GOV_PREFIXES.some((prefix) => file.startsWith(prefix))
+      DOCS_GOV_PREFIXES.some(under)
     ) {
-      docs_gov = true;
+      flags.docs_gov = true;
+    } else if (GOVERNANCE_CODE_PREFIXES.some(under)) {
+      flags.docs_gov = true;
+      flags.app_code = true;
+    } else if (CODE_AND_CONTENT_PATHS.has(file) || under("config/site/")) {
+      flags.app_code = true;
+      flags.content_config = true;
+      flags.site = true;
+    } else if (under("tests/contracts/")) {
+      flags.app_code = true;
+      flags.content_config = true;
     } else if (
-      file === "src/lib/content-loader.ts" ||
-      file.startsWith("tests/contracts/")
+      under("content/") ||
+      under("config/") ||
+      under("public/") ||
+      under("src/generated/")
     ) {
-      app_code = true;
-      content_config = true;
-    } else if (
-      file.startsWith("content/") ||
-      file.startsWith("config/") ||
-      file.startsWith("public/") ||
-      file.startsWith("src/generated/")
-    ) {
-      content_config = true;
-    } else if (file.startsWith(".github/")) {
-      workflows = true;
+      flags.content_config = true;
+    } else if (under(".github/")) {
+      flags.workflows = true;
+      if (under(".github/scripts/")) flags.app_code = true;
+      if (SITE_WORKFLOWS.has(file)) flags.site = true;
     } else {
-      app_code = true;
+      flags.app_code = true;
+      if (!NON_SITE_CODE_PREFIXES.some(under)) flags.site = true;
     }
   }
 
-  return { app_code, content_config, docs_gov, workflows };
+  return flags;
+}
+
+/**
+ * True when a change only moves the release version: the Release Please pull
+ * request and its sync back to `dev`. Decided from file content, so no branch
+ * name can claim it. An unreadable file is not a version-only change.
+ * @param {string[]} files
+ * @param {(file: string) => string} readBase
+ * @param {(file: string) => string} readHead
+ * @returns {boolean}
+ */
+export function isVersionOnlyChange(files, readBase, readHead) {
+  const changed = files.map(normalizePath).filter(Boolean);
+  if (!changed.includes("package.json")) return false;
+  if (!changed.every((file) => RELEASE_FILES.has(file))) return false;
+
+  const withoutVersion = (text) => {
+    const parsed = JSON.parse(text);
+    delete parsed.version;
+    if (parsed.packages?.[""]) delete parsed.packages[""].version;
+    return JSON.stringify(parsed);
+  };
+  try {
+    return changed
+      .filter((file) => file.startsWith("package"))
+      .every(
+        (file) =>
+          withoutVersion(readBase(file)) === withoutVersion(readHead(file)),
+      );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * True for a `dev -> main` pull request from this repository. A fork can name a
+ * branch `dev` too, and its code never passed the checks on this `dev`.
+ * @param {{ eventName: string, targetBranch: string, headRef: string, headRepo: string, baseRepo: string }} params
+ * @returns {boolean}
+ */
+export function isPromotionPullRequest({
+  eventName,
+  targetBranch,
+  headRef,
+  headRepo,
+  baseRepo,
+}) {
+  return (
+    eventName === "pull_request" &&
+    targetBranch === "main" &&
+    headRef === "dev" &&
+    headRepo !== "" &&
+    headRepo === baseRepo
+  );
 }
 
 /**
@@ -356,7 +455,7 @@ export function inferReviewTriage({ files, headRef, isPromotion }) {
  *   targetBranch: string,
  *   headRef: string,
  *   isPromotion: boolean,
- *   flags: { app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean },
+ *   flags: { app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean, site: boolean },
  *   size: { bucket: string, effectiveLines: number, totalFiles: number, ignoredFiles: number, exceedsSoftLimit: boolean },
  *   triage: { riskTier: string, focusAreas: string[] },
  *   publicationCheck: { isPublication: boolean, valid: boolean, disallowedFiles: string[] },
@@ -389,6 +488,7 @@ export function formatTriageSummary({
     `- Content/config/media changed: \`${flags.content_config}\``,
     `- Docs/governance changed: \`${flags.docs_gov}\``,
     `- Workflows/GitHub meta changed: \`${flags.workflows}\``,
+    `- Exported site affected: \`${flags.site}\``,
   ];
 
   if (size.exceedsSoftLimit && !isPromotion) {
@@ -430,10 +530,13 @@ function runCli() {
   const githubStepSummary = process.env.GITHUB_STEP_SUMMARY ?? "";
 
   const targetBranch = baseRef || "main";
-  const isPromotion =
-    eventName === "pull_request" &&
-    targetBranch === "main" &&
-    headRef === "dev";
+  const isPromotion = isPromotionPullRequest({
+    eventName,
+    targetBranch,
+    headRef,
+    headRepo: (process.env.HEAD_REPO ?? "").trim(),
+    baseRepo: (process.env.GITHUB_REPOSITORY ?? "").trim(),
+  });
 
   const hasValidBaseSha = /^[0-9a-f]{40}$/u.test(baseSha);
 
@@ -446,26 +549,31 @@ function runCli() {
     content_config: true,
     docs_gov: true,
     workflows: true,
+    site: true,
   };
 
   if (hasValidBaseSha) {
-    const nameOnlyOut = execFileSync(
-      "git",
-      ["diff", "--name-only", `${baseSha}...HEAD`],
-      { encoding: "utf8" },
-    );
-    changedFiles = nameOnlyOut
-      .split(/\r?\n/u)
+    const git = (...args) =>
+      execFileSync("git", args, {
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+      });
+    const range = `${baseSha}...HEAD`;
+    // --no-renames lists the path a moved file left, which needs its checks too.
+    changedFiles = git("diff", "--name-only", "--no-renames", "-z", range)
+      .split("\0")
       .map(normalizePath)
       .filter(Boolean);
+    numstatEntries = parseGitNumstat(git("diff", "--numstat", range));
 
-    const numstatOut = execFileSync(
-      "git",
-      ["diff", "--numstat", `${baseSha}...HEAD`],
-      { encoding: "utf8" },
-    );
-    numstatEntries = parseGitNumstat(numstatOut);
-    flags = classifyChangedFiles(changedFiles);
+    const mergeBase = git("merge-base", baseSha, "HEAD").trim();
+    flags = classifyChangedFiles(changedFiles, {
+      versionOnly: isVersionOnlyChange(
+        changedFiles,
+        (file) => git("show", `${mergeBase}:${file}`),
+        (file) => git("show", `HEAD:${file}`),
+      ),
+    });
   }
 
   const size = classifyPrSize(numstatEntries);
@@ -481,6 +589,7 @@ function runCli() {
     `content_config=${flags.content_config}`,
     `docs_gov=${flags.docs_gov}`,
     `workflows=${flags.workflows}`,
+    `site=${flags.site}`,
     `target_branch=${targetBranch}`,
     `is_promotion=${isPromotion}`,
     `pr_size=${size.bucket}`,
