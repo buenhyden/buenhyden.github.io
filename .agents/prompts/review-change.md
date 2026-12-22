@@ -1,6 +1,6 @@
 ---
 title: "Change Review Contract"
-version: "1.6.1"
+version: "1.6.2"
 type: "governance/prompt-contract"
 status: "active"
 owner: "prompt-engineer"
@@ -40,7 +40,9 @@ and its companion content-package and public-boundary checks instead.
 - The change scope as an explicit path list, not a description.
 - The acceptance criteria the change claims to satisfy, quoted from the owning
   specification.
-- The diff, at a named commit or against a named base.
+- The diff, at a named commit or against a named base. A reviewer without a shell
+  cannot produce it: save it under `.workspace/` and give the file path. Without
+  it, the review covers the named files, not the change, and says so.
 - The commands the implementer says they ran, with their results.
 - The recorded risk tier, the dimensions it needs and the scope left unreviewed.
 - For a follow-up review, the reviewed revision and its findings.

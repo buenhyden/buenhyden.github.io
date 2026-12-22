@@ -1,6 +1,6 @@
 ---
 title: "Agent Scope and Ownership Policy"
-version: "5.0.5"
+version: "5.0.6"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -35,12 +35,12 @@ the path.
 | Backend        | `src/lib/**`, `src/generated/**`, `public/*`, `scripts/media/**`, `scripts/content/**`, `scripts/lib/**` except `scripts/lib/runtime/**`                                                                                                                 | Content loading, prebuild media/SEO/search generators and shared scripts   | A change to what the build reads is checked against `config/schemas/` and `config/taxonomy/` |
 | QA             | `tests/**`, `scripts/test/**`, `scripts/validate/**`, `scripts/audit/**`, `.agents/evaluations/**`, and active task evidence                                                                                                                             | Test strategy, static export audit, checks and evidence                    | Evidence records real commands and results                                                   |
 | Infrastructure | `.github/**`, `package.json`, `package-lock.json`, `*.config.*`, `tsconfig.json`, `.husky/**`, `.nvmrc`, `.npmrc`, `release-please-config.json`, `.release-please-manifest.json`, `CHANGELOG.md`, `.prettierrc.json`, `.prettierignore`, `.editorconfig` | CI, Pages delivery, tooling and dependencies                               | Workflows run on GitHub-hosted runners with zero repository secrets for builds               |
-| Security       | `.gitignore`, `.gitattributes`, `.husky/**`, and trust boundaries across paths                                                                                                                                                                           | Secrets, untrusted input and the public boundary                           | Never expose secrets; escalate critical findings                                             |
+| Security       | `.gitignore`, `.husky/**`, and trust boundaries across paths                                                                                                                                                                                             | Secrets, untrusted input and the public boundary                           | Never expose secrets; escalate critical findings                                             |
 | Operations     | `docs/05.operations/**`                                                                                                                                                                                                                                  | Guides, policies, runbooks and incidents for running the site              | Operational change follows its runbook                                                       |
 | Public Content | `content/**`, `config/taxonomy/**`, `public/images/content/**`                                                                                                                                                                                           | Published posts, post assets and taxonomy contracts                        | Changes arrive only by a publication pull request                                            |
 
 `.husky/**` has Infrastructure and Security ownership with Infrastructure
-primary. Root `.gitignore` and `.gitattributes` are Security-primary with
+primary. Root `.gitignore` is Security-primary with
 Governance and Infrastructure ownership. `DESIGN.md` has Product, Architecture,
 Frontend and Documentation ownership with Frontend primary for redesign work and
 Product primary for what a page must do. `PRODUCT.md` is Product-primary.

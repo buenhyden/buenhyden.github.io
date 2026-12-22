@@ -1,6 +1,6 @@
 ---
 title: "doc-writer — Technical Writer"
-version: "1.1.8"
+version: "1.1.9"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -28,7 +28,7 @@ This file is the canonical shared authority for the `doc-writer` role within its
 - **Paths**: `.agents/roles/doc-writer.md`
 - **Tasks**: Use when work needs Technical Writer responsibilities, scope-specific decisions, or provider mirror parity for `doc-writer`.
 
-- **Allowed Write**: `docs/05.operations/**`
+- **Allowed Write**: `docs/05.operations/**` except `04.incidents/`
 - **Forbidden Write**: `content/**`, which the Public Content scope owns; the
   CI/CD and build surface owned by the Infrastructure scope; and the site code
   (`src/**`, `scripts/**`)

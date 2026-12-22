@@ -1,6 +1,6 @@
 ---
 title: "Repository Project Map"
-version: "2.0.3"
+version: "2.0.4"
 type: "governance/knowledge"
 status: "active"
 owner: "doc-governor"
@@ -36,7 +36,7 @@ scope. Exact write ownership is decided by
 
 | Area           | Roots                                                               | What it is                                                                                                  |
 | :------------- | :------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------- |
-| Site           | `src/`, `config/`, `public/`                                        | Next.js App Router application, typed JSON configs/schemas, optimized images and prebuild static feeds      |
+| Site           | `src/`, `config/`, `public/`, `root-files/`                         | Next.js App Router application, typed JSON configs/schemas, optimized images and prebuild static feeds      |
 | Public content | `content/`                                                          | Published bilingual entries, topics, series, and profile pages                                              |
 | Governance     | `.agents/`, `.claude/`, `.codex/`, `docs/`                          | Agent policies, Roles, Skills, provider bindings and the SDLC record                                        |
 | Automation     | `scripts/`, `tests/`, `.github/`, `.husky/`, `.agents/evaluations/` | Prebuild/audit/validation scripts, test suites, self-contained CI/Pages workflows, Git hooks, eval evidence |
@@ -49,7 +49,8 @@ reads every Markdown file under it as published content.
 
 `.workspace/` is a scratch root and belongs to no area. Nothing in it is
 tracked; it holds no durable claim, and nothing is promoted from it directly.
-`.workspace-memory/` holds the local session archive and is ignored by Git.
+`.workspace-memory/` holds the local session archive once the operator enables
+capture; it is ignored by Git and absent by default.
 
 ## Canonical Owners
 
@@ -98,9 +99,9 @@ that source's declared owner (routing maintenance here belongs to
 
 | Field           | Observation and reuse condition                                                                   |
 | :-------------- | :------------------------------------------------------------------------------------------------ |
-| source_revision | Renewed standalone blog tree (2026-12-18); compare relevant source bytes before reuse             |
+| source_revision | Standalone blog tree (2026-12-22); compare relevant source bytes before reuse                     |
 | scope           | Each subject's owner routing only; source prose and live provider behavior are not certified here |
-| observed_at     | 2026-12-18; owner paths verified against current tree                                             |
+| observed_at     | 2026-12-22; owner paths verified against current tree                                             |
 | review          | Navigation-only; semantic review belongs to each source owner                                     |
 | invalidated_by  | Source/path/owner change, deletion or sensitivity change                                          |
 | sensitivity     | Public repository routing; no secret or unpublished content retained                              |
