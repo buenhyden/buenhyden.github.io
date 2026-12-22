@@ -1,6 +1,6 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.9"
+version: "1.18.10"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -135,6 +135,10 @@ Skill folders. Fresh provider observations and required trust remain separate.
   they are not a security boundary on their own. The Git `deny` and the cost
   `ask` rules are repeated for `PowerShell`, which matches no `Bash` rule; no
   `allow` rule is, so PowerShell calls keep their native prompt.
+- A `Bash` matcher also runs for the commands of the `Monitor` tool (Claude Code
+  2.1.314 or later), so the bindings do not name `Monitor`. Naming it would send
+  WebSocket watches, which carry no command, to a hook that refuses them. Older
+  versions run Monitor commands without this hook.
 - PowerShell text is translated for the shared lexer before it is judged, and text
   that cannot be read that way is refused. A write cmdlet names no resolved
   target, so a `scoped-write` Role is refused it and uses Edit or Write instead.
