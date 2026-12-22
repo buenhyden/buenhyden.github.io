@@ -24,7 +24,7 @@ scope:
 
 ### 책임과 적용 범위
 
-<!-- 작성 규칙: Owns scope, behavior and the acceptance contract of the change. 적용 대상과 제외 범위를 설명한다. -->
+<!-- 작성 규칙: Owns scope, behavior and the acceptance contract of the change. 적용 대상과 제외 범위를 설명한다. 이 변경이 다루는 동작·입력·출력·경계와 승인된 쓰기 경로, 그대로 두는 동작과 운영 권한을 적는다. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -56,28 +56,10 @@ and delete its body rather than treating execution evidence as a permanent polic
 
 {{GOAL}}
 
-##### Consumers
-
-<!-- 작성 규칙: Name the readers, writers and checks that consume what
-     this change produces. -->
-
-{{CONSUMERS}}
-
-#### Scope
-
-##### In Scope
-
 <!-- 작성 규칙: Name the behaviour, inputs, outputs, boundaries and the
      approved write paths this change covers. -->
 
 {{IN_SCOPE}}
-
-##### Out of Scope
-
-<!-- 작성 규칙: Name the behaviour and operating authority this change
-     leaves unchanged. -->
-
-{{OUT_OF_SCOPE}}
 
 #### Behavior Contract
 
@@ -124,7 +106,7 @@ and delete its body rather than treating execution evidence as a permanent polic
 
 ### 적용 방법
 
-<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. -->
+<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. 이 변경의 결과를 읽고 쓰고 검사하는 소비자를 적는다. -->
 
 {{APPLICATION_METHOD}}
 

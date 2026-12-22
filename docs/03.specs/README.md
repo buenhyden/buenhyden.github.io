@@ -1,10 +1,10 @@
 ---
 title: "명세 패키지 색인"
-version: "2.4.3"
+version: "2.4.4"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 ---
 
@@ -54,8 +54,6 @@ Retired Documents:
 ## Usage
 
 ### Entry Points
-
-How to Work in This Area:
 
 관찰 가능한 동작과 수용 기준은 Spec, 실행 순서, 위험, 복구, 검사는 Plan, 실제 실행과 증거는 Task에 씁니다.
 재설계는 검증할 수 있는 크기의 패키지로 나누고 각 Spec이 바꾸는 `DESIGN.md` 절과 브라우저 검사를 적습니다.

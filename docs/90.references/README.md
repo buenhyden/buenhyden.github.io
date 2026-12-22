@@ -1,10 +1,10 @@
 ---
 title: "참조 자료 안내"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "references"
 ---
 
@@ -25,8 +25,6 @@ layer: "references"
 
 ### Paths
 
-직접 자식과 관련 원본은 아래 탐색 링크에서 확인합니다.
-
 Active Documents:
 
 | Path                                    | Purpose                                                       |
@@ -46,8 +44,6 @@ Active Documents:
 ## Usage
 
 ### Entry Points
-
-How to Work in This Area:
 
 형식, 식별자, 메타데이터는 [Registry](../99.templates/registry.json)와
 [템플릿 라우터](../99.templates/02.templates/README.md)에서 확인합니다. 출처와 관찰 날짜를 적고,

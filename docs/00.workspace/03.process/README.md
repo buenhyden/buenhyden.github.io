@@ -1,10 +1,10 @@
 ---
 title: "업무 흐름 기준 안내"
-version: "1.0.1"
+version: "1.0.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # 업무 흐름 기준 안내
@@ -23,8 +23,6 @@ updated: "2026-12-22"
 ## Current Contents
 
 ### Paths
-
-직접 자식과 관련 원본은 아래 탐색 링크에서 확인합니다.
 
 Active Documents:
 
@@ -48,8 +46,6 @@ Active Documents:
 ## Usage
 
 ### Entry Points
-
-How to Work in This Area:
 
 변경을 시작할 때 [SDLC](./0001-sdlc.md)에서 변경 유형과 필요한 기록을 고릅니다. 발행 PR은 SDLC 변경이 아닙니다.
 

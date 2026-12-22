@@ -1,10 +1,10 @@
 ---
 title: "템플릿 자원 안내"
-version: "3.0.0"
+version: "3.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope:
   subject: "pages"
   layer: "template"
@@ -60,9 +60,9 @@ adoption: "Operator design request, 2026-11-20; execution and acceptance remain 
 - [레지스트리](../registry.json)
 - [문서 정책](../../00.workspace/03.process/0003-documentation.md)
 
-#### Usage
+## 적용과 확인
 
-##### Entry Points
+### 적용 방법
 
 대상의 정확한 Registry 프로필을 선택하고 연결된 양식을 복사합니다.
 양식 기본값은 실제 승인·실행·게시 증거를 만들지 않습니다.
@@ -92,10 +92,6 @@ H1은 실제 문서 제목 하나로 두고 공통 H2/H3 이름과 순서를 그
 | Guide·Policy·Runbook         | 이해와 시작, 의무·예외의 결정자, 실제 트리거·명령·성공/실패·복구   |
 | Incident·Postmortem          | 실제 시각과 영향·복구 근거, 원인/추정 구분, 후속 owner와 열린 조치 |
 | Audit·Research·Data          | 관측 범위와 시점, 출처와 증거 강도, 해석 한계와 갱신 조건          |
-
-## 적용과 확인
-
-### 적용 방법
 
 등록된 양식의 자리표시자를 실제 사실로 채우고 작성 안내 주석을 제거합니다. Native 산출물은 선언된 payload만 추출합니다.
 

@@ -1,10 +1,10 @@
 ---
 title: "공통 에이전트 정책"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # 공통 에이전트 정책
@@ -26,8 +26,6 @@ updated: "2026-12-22"
 ## Current Contents
 
 ### Paths
-
-직접 자식과 관련 원본은 아래 탐색 링크에서 확인합니다.
 
 Active Documents:
 
@@ -82,8 +80,6 @@ Maintenance Rules:
 - [Stage 99](../../docs/99.templates/README.md)
 
 ### Checks
-
-Verification:
 
 [품질 정책](../../docs/00.workspace/04.quality/0002-quality.md)에서 위험과 변경 범위에 맞는 문서 형식·링크·거버넌스
 검증을 선택합니다.

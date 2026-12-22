@@ -1,10 +1,10 @@
 ---
 title: "Codex Hook 전송"
-version: "1.2.8"
+version: "1.2.9"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # Codex Hook 전송
@@ -23,8 +23,6 @@ Codex Hook 전송의 안내 폴더입니다. 실행 스크립트와 이벤트 �
 네이티브 전송과 루트·신뢰 조건은 [공급자 계약](../provider.md), 공통 행동은
 [하네스 정책](../../.agents/governance/harness.md)이 소유합니다. 어댑터는 정책이나
 처분을 결정하지 않습니다.
-
-직접 자식과 관련 원본은 아래 탐색 링크에서 확인합니다.
 
 ## Usage
 

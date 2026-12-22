@@ -1,10 +1,10 @@
 ---
 title: "문서 템플릿 안내"
-version: "4.0.0"
+version: "4.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope:
   subject: "pages"
   layer: "template"
@@ -57,9 +57,9 @@ TemplateDefinition 레코드를 검증합니다. Spec 템플릿 안의 `contract
 - [작업 흐름](../00.workspace/03.process/0001-sdlc.md)
 - [승인 경계](../00.workspace/04.quality/0003-approval.md)
 
-#### Usage
+## 적용과 확인
 
-##### Entry Points
+### 적용 방법
 
 Authoring Workflow:
 
@@ -68,7 +68,7 @@ Authoring Workflow:
 템플릿의 시작 상태와 `version` 기본값은 새 문서의 시작값일 뿐 승인, 실행, 공개의 증거가 아닙니다.
 
 공통 H2는 `문서 개요`, `내용 계약`, `적용과 확인`, `관계와 출처` 순서이며 각 H3는 공통 계약에 고정됩니다.
-역할별 본문은 `내용 계약 / 본문과 규칙` 아래 H4와 H5로 씁니다. 공통 H3가 이미 담는 목적, 범위, 확인, 관련 문서 섹션은
+역할별 본문은 `내용 계약 / 본문과 규칙` 아래 H4와 H5로 씁니다. 공통 H3가 이미 담는 목적, 범위, 전제, 적용 방법, 확인, 관련 문서 섹션은
 역할별 본문에 다시 만들지 않으며, 그 대응표는 공통 계약의 `covered_role_sections`입니다. `scope`는 실제 subject와
 layer(`workspace`, `product`, `agent`, `provider`, `template`, `reference`)를 적습니다.
 
@@ -78,12 +78,6 @@ Writing and Evidence:
 검증 주장은 [품질 정책](../00.workspace/04.quality/0002-quality.md), 완료와 종료는
 [수명주기 정책](../00.workspace/03.process/0002-document-lifecycle.md)이 소유합니다. 템플릿은 시작점이며 정책이나
 구현 증거가 아닙니다. 로컬 검증을 원격 CI, 공개, 배포 성공으로 해석하지 않습니다. UI 체계의 원본은 [DESIGN.md](../../DESIGN.md)입니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-등록된 양식의 자리표시자를 실제 사실로 채우고 작성 안내 주석을 제거합니다.
 
 ### 확인 기준
 

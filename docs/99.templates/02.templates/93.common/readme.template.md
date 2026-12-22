@@ -47,10 +47,6 @@ scope:
 
 {{STRUCTURE}}
 
-#### Usage
-
-{{USAGE}}
-
 ## 적용과 확인
 
 ### 적용 방법

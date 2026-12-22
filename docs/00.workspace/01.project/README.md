@@ -1,10 +1,10 @@
 ---
 title: "프로젝트 범위 기준 안내"
-version: "1.0.1"
+version: "1.0.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # 프로젝트 범위 기준 안내
@@ -25,8 +25,6 @@ updated: "2026-12-22"
 
 ### Paths
 
-직접 자식과 관련 원본은 아래 탐색 링크에서 확인합니다.
-
 Active Documents:
 
 | Path                                                       | Purpose                                                                                                               |
@@ -43,8 +41,6 @@ Active Documents:
 ## Usage
 
 ### Entry Points
-
-How to Work in This Area:
 
 사이트, 콘텐츠, 배포 작업 전에 [워크스페이스 정책](./0001-workspace.md)을 읽습니다.
 

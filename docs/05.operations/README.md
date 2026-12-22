@@ -1,10 +1,10 @@
 ---
 title: "운영 문서 안내"
-version: "2.4.0"
+version: "2.4.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "operations"
 ---
 
@@ -47,8 +47,6 @@ Incident는 `detected`, `investigating`, `mitigated`, `resolved`, Postmortem은 
 ## Usage
 
 ### Entry Points
-
-How to Work in This Area:
 
 관련 하위 색인에서 현재 소유 문서를 먼저 확인합니다. 새 문서의 형식, 경로, 식별자, 상태는
 [레지스트리](../99.templates/registry.json), 배치와 수명주기는 [문서 정책](../00.workspace/03.process/0003-documentation.md)과

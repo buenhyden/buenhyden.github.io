@@ -43,17 +43,9 @@ scope:
 
 {{INVOCATION}}
 
-#### Inputs
-
-{{INPUTS}}
-
 #### Output Contract
 
 {{OUTPUT_CONTRACT}}
-
-#### Validation
-
-{{VALIDATION}}
 
 #### Retirement
 

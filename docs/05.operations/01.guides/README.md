@@ -1,10 +1,10 @@
 ---
 title: "운영 안내 색인"
-version: "2.3.1"
+version: "2.3.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "operations"
 ---
 
@@ -47,8 +47,6 @@ Active Documents:
 ## Usage
 
 ### Entry Points
-
-How to Work in This Area:
 
 형식, 필수 heading, 경로, ID, 상태는 [레지스트리](../../99.templates/registry.json)에서 확인합니다.
 검증 명령은 [WS-QUA-0001](../../00.workspace/04.quality/0001-validation.md)에서 변경 범위에 맞게 고릅니다.

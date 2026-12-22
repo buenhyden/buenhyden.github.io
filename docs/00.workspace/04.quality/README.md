@@ -1,10 +1,10 @@
 ---
 title: "품질 기준 안내"
-version: "1.0.1"
+version: "1.0.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # 품질 기준 안내
@@ -23,8 +23,6 @@ updated: "2026-12-22"
 ## Current Contents
 
 ### Paths
-
-직접 자식과 관련 원본은 아래 탐색 링크에서 확인합니다.
 
 Active Documents:
 
@@ -46,8 +44,6 @@ Active Documents:
 ## Usage
 
 ### Entry Points
-
-How to Work in This Area:
 
 작업 전과 완료 전에 [품질 정책](./0002-quality.md)에서 필요한 검사를 고르고 [검증 Runbook](./0001-validation.md)으로 실행합니다.
 
