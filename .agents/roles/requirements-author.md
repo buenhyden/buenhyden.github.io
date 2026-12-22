@@ -1,10 +1,10 @@
 ---
 title: "requirements-author — Product Requirements Author"
-version: "0.6.0"
+version: "0.6.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-REQUIREMENTS-AUTHOR"
 ---
 
@@ -24,8 +24,9 @@ root `PRODUCT.md` is the product context they are read against.
 
 - Use `architect` for solution design, structure, and durable technical
   decisions once the requirement is settled.
-- Use `product-feedback-synthesizer` for turning raw feedback, audit findings,
-  and request signals into the `handoff:feature-brief` this Role then writes up.
+- In the `fullstack-website` product-planning lane, this Role turns the request,
+  feedback and audit findings into `handoff:feature-brief` before it writes the
+  settled requirement.
 
 ## Authority
 

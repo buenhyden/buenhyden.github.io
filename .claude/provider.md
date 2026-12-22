@@ -1,6 +1,6 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.4"
+version: "1.18.5"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -120,8 +120,8 @@ Skill folders. Fresh provider observations and required trust remain separate.
 - The `allow` list covers `git add`, `git commit`, `git push`, `git tag`, the
   pull-request flow (`gh pr create`, `view`, `checks`, `list`, `review` and
   `merge`), `gh release`, `gh workflow`, focused
-  `node --test .github/scripts/` runs and the named local validators, formatters and memory
-  CLI. The operator added these Git and GitHub actions on 2026-11-14 so they run
+  `node --test .github/scripts/` runs and the named local validators and formatters.
+  The operator added these Git and GitHub actions on 2026-11-14 so they run
   without a native prompt ([Git Policy](../docs/00.workspace/03.process/0004-git.md#remote-boundary)); an allow rule removes only the prompt, and
   the owner's approval under the Approval Policy still applies. Read-only Git
   runs without a rule; an explicit `git diff`/`log`/`show` rule would also allow
@@ -167,7 +167,6 @@ Skill folders. Fresh provider observations and required trust remain separate.
 - Use checked per-Skill relative links under .claude/skills. Each points to
   ../../.agents/skills/<name>; the canonical membership index stays in .agents.
   Do not add a provider-local membership README or copy common Skill bodies.
-  A common Skill's registered Codex support metadata is not a Claude permission.
 - Each working root listed in
   [`runtime-entry.md`](../.agents/governance/runtime-entry.md#working-root-loading)
   holds a `CLAUDE.md` containing exactly `@AGENTS.md`. Claude loads it lazily on a

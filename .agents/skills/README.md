@@ -1,10 +1,10 @@
 ---
 title: "Skill 라이브러리"
-version: "2.6.0"
+version: "2.6.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # Skill 라이브러리
@@ -64,7 +64,7 @@ Out of Scope:
 | [test-design-patterns/](./test-design-patterns/)                       | 개발·QA·보안 지원     |
 | [vulnerability-patterns/](./vulnerability-patterns/)                   | 개발·QA·보안 지원     |
 
-초안 오케스트레이터는 현재 없습니다. `public-boundary-check`와 `static-export-verification`은 초안(draft) 지원 Skill입니다.
+초안(draft) Skill은 현재 없습니다.
 
 평가의 대표 PASS 범위는 [평가 증거](../evaluations/README.md)와 그 결과 소유자가
 독립적으로 관리하며, 이 구성원 목록 전체가 평가됐다는 뜻이 아닙니다.

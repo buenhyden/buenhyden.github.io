@@ -1,6 +1,6 @@
 ---
 title: "code-reviewer — Code Reviewer"
-version: "1.4.11"
+version: "1.4.12"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -45,7 +45,7 @@ Use the code-reviewer harness flow: one Primary review by default, plus a specia
 1. **Logic**: Are edge cases handled? Are types correct?
 2. **Security**: No secrets in code, no trust-boundary expansion, no unsafe patterns.
 3. **Spec compliance**: Does the implementation match `docs/03.specs/`?
-4. **Architecture**: No cross-boundary writes (e.g., frontend writing vault roots).
+4. **Architecture**: No cross-boundary writes (e.g., a site change writing `content/**`).
 5. **Build gate**: Does the caller's evidence show `npm run typecheck` + `npm run lint` passing on this revision?
 6. **Actions governance** (when `.github/**` is in scope): review against `docs/00.workspace/03.process/0004-git.md` for permissions, token model, action trust, CODEOWNERS effectiveness, and repository surface consistency.
 

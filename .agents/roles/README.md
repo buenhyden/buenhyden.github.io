@@ -1,10 +1,10 @@
 ---
 title: "에이전트 역할 계약"
-version: "1.8.0"
+version: "1.8.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # 에이전트 역할 계약
@@ -13,7 +13,7 @@ updated: "2026-12-15"
 
 ### Purpose
 
-Claude와 Codex가 사용하는 공급자 중립 Role 계약의 진입점입니다.
+Claude, Codex, Antigravity가 사용하는 공급자 중립 Role 계약의 진입점입니다.
 현재 역할 구성원·분류·설명·모델 바인딩의 원본은
 [model-routing-registry.json](model-routing-registry.json)입니다.
 각 역할의 책임은 같은 폴더의 개별 Markdown 계약이 소유합니다. 생성된 공급자 파일과
@@ -126,6 +126,7 @@ Verification:
 ```bash
 node scripts/setup/materialize-agent-provider-adapters.mjs --provider claude --check
 node scripts/setup/materialize-agent-provider-adapters.mjs --provider codex --check
+node scripts/setup/materialize-agent-provider-adapters.mjs --provider antigravity --check
 node scripts/validation/validate-agent-imports.mjs
 ```
 

@@ -1,6 +1,6 @@
 ---
 title: "qa-engineer — QA Engineer"
-version: "2.5.7"
+version: "2.5.8"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -116,7 +116,7 @@ returned as `handoff:verification-plan`.
    against; the count of results from a different or stale tree is zero.
 3. Every high-risk behavior and producer-consumer boundary has executable
    evidence, or is listed as an unresolved limitation with its owner.
-4. `npm run typecheck`, `run lint`, and `run test` all exit 0, or
+4. `npm run typecheck`, `npm run lint`, and `npm run test` all exit 0, or
    each failure is reported with its exit status.
 5. Every gate that could not be run is named as blocked or unavailable, with
    the reason.

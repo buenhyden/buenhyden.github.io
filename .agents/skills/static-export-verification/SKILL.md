@@ -3,10 +3,10 @@ name: "static-export-verification"
 description: "Verify the static export of the site before a release: build it, then check routes, internal links, both languages, the build identity and, when two builds are compared, that the exports are equal. Uses the repository's own build and verify commands and reports their exits. Does not deploy, change content or run the full quality gate."
 metadata:
   title: "Static Export Verification"
-  version: "0.1.2"
+  version: "0.1.3"
   type: "governance/skill"
-  status: "draft"
-  owner: "agent-evaluation-analyst"
+  status: "active"
+  owner: "doc-governor"
   updated: "2026-12-22"
   artifact_id: "GOV-SKILL-STATIC-EXPORT-VERIFICATION"
 ---

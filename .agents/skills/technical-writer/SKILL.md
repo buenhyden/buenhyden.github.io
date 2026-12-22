@@ -3,10 +3,10 @@ name: "technical-writer"
 description: "Full pipeline for producing technical documentation. An agent team collaborates to cover structure design, body writing, diagrams, technical review, and version management — all in sequence. Use for requests like 'write technical documentation', 'create an API guide', 'write a user manual', 'produce architecture documentation', 'update technical docs', or 'revise and version the guide'. Triggers on: technical docs, API docs, user guides, runbooks, architecture documents."
 metadata:
   title: "Technical Writer — Technical Documentation Pipeline"
-  version: "1.6.3"
+  version: "1.6.4"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
+  owner: "doc-governor"
   updated: "2026-12-22"
   artifact_id: "GOV-SKILL-TECHNICAL-WRITER"
 ---

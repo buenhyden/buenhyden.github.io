@@ -1,6 +1,6 @@
 ---
 title: "doc-governor — Document Governor (Metadata Steward)"
-version: "1.3.9"
+version: "1.3.10"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -16,8 +16,8 @@ artifact_id: "GOV-ROLE-DOC-GOVERNOR"
 
 This shared role contract binds the `doc-governor` specialist to the `Governance` scope. Provider adapters import this file for Document Governor (Metadata Steward) responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
-- Use `multi-agent-systems-architect` for multi-agent topology, handoff design,
-  trust-boundary mapping, and provider runtime exposure planning.
+- Use `agent-runtime-engineer` for provider adapters, hook wiring and provider
+  runtime exposure.
 - Use `prompt-engineer` for provider/model prompt contract drift and
   prompt-template compatibility review.
 - Keep `doc-governor` focused on governed document shape, metadata, links,

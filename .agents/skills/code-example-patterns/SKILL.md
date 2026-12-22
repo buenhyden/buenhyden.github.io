@@ -3,10 +3,10 @@ name: "code-example-patterns"
 description: "Patterns for writing short, correct, and traceable code examples in technical documentation. Use when adding or reviewing code examples in documentation or posts."
 metadata:
   title: "Code Example Patterns"
-  version: "1.6.2"
+  version: "1.6.3"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
+  owner: "doc-governor"
   updated: "2026-12-22"
   artifact_id: "GOV-SKILL-CODE-EXAMPLE-PATTERNS"
 ---

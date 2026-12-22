@@ -3,10 +3,10 @@ name: "context-handoff-validation"
 description: "Compare a handoff receipt with current repository state and separately supplied controller authority before provider transfer, resumed work or a write-owner transition. Detect stale hashes, revoked approval, conflicting writers and incomplete checks. Does not generate approvals, execute recorded commands or replace code review."
 metadata:
   title: "Context Handoff Validation"
-  version: "0.5.7"
+  version: "0.5.8"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
+  owner: "doc-governor"
   updated: "2026-12-22"
   artifact_id: "GOV-SKILL-CONTEXT-HANDOFF-VALIDATION"
 ---

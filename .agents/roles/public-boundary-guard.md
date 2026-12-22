@@ -1,8 +1,8 @@
 ---
 title: "public-boundary-guard — Public Boundary Guard"
-version: "0.1.2"
+version: "0.1.3"
 type: "governance/role"
-status: "draft"
+status: "active"
 owner: "doc-governor"
 updated: "2026-12-22"
 artifact_id: "GOV-ROLE-PUBLIC-BOUNDARY-GUARD"
@@ -111,6 +111,7 @@ every file or check left unreviewed.
 
 ```bash
 npm run validate:config-contracts
+npm run validate:public-copy
 npm run validate:draft-guard:strict
 npm run validate:boundary
 npm run verify:export

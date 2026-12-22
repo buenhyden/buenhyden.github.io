@@ -3,11 +3,11 @@ name: "public-boundary-check"
 description: "Read-only check that a change is safe to make public: refuses drafts, private paths, personal addresses, secret-like values and terms that belong only to the source repository, in posts, code, configuration and documents. Runs the repository's boundary checks plus a search of the changed files and reports findings with redacted evidence. Does not fix, merge or release."
 metadata:
   title: "Public Boundary Check"
-  version: "0.1.1"
+  version: "0.1.2"
   type: "governance/skill"
-  status: "draft"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-12-18"
+  status: "active"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-PUBLIC-BOUNDARY-CHECK"
 ---
 

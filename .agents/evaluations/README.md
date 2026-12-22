@@ -1,10 +1,10 @@
 ---
 title: "에이전트 하네스 평가 증거"
-version: "2.0.0"
+version: "2.0.1"
 type: "common/stage-readme"
 status: "active"
-owner: "agent-evaluation-analyst"
-updated: "2026-12-15"
+owner: "doc-governor"
+updated: "2026-12-22"
 ---
 
 # 에이전트 하네스 평가 증거
