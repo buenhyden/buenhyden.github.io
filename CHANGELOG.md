@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.10.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.9.3...buenhyden.github.io-v0.10.0) (2026-12-22)
+
+
+### Features
+
+* **site:** gate ads on consent and fix the English page language ([5deff2f](https://github.com/buenhyden/buenhyden.github.io/commit/5deff2f9d75cf0f6d12822ddb24d8ab8a024c6a7))
+* **site:** gate ads on consent and fix the English page language ([aff4339](https://github.com/buenhyden/buenhyden.github.io/commit/aff43393ba3cc58de5daf695cc117f3a246321f4))
+
+
+### Bug Fixes
+
+* **content:** align the English privacy description with Korean ([8cb5c2a](https://github.com/buenhyden/buenhyden.github.io/commit/8cb5c2aebbe253bfb3e9d25c73349ea496e66508))
+* **content:** describe actual storage and services in privacy page ([49c019c](https://github.com/buenhyden/buenhyden.github.io/commit/49c019cbe046a68ce63aba3748bc09da49d81985))
+* **content:** describe actual storage and services in privacy page ([d1790e6](https://github.com/buenhyden/buenhyden.github.io/commit/d1790e62573f010be63cdba49789fd1b1740783b))
+* **content:** name the comment widget connection in privacy page ([1020c5b](https://github.com/buenhyden/buenhyden.github.io/commit/1020c5b81aa90105e0755e11dd7af53b3dee860e))
+* **i18n:** align the Korean and English privacy wording ([ad41fa3](https://github.com/buenhyden/buenhyden.github.io/commit/ad41fa334b08e96b5d67eaef12d4319dd3f64989))
+* **i18n:** match privacy copy to what the site does ([c9433af](https://github.com/buenhyden/buenhyden.github.io/commit/c9433af1dd09613f31c6c3946c2c3cb14cf83c2b))
+* **i18n:** match privacy copy to what the site does ([c88ea44](https://github.com/buenhyden/buenhyden.github.io/commit/c88ea44addd53cad3edc0fe0a2fd0bf859ccc3e9))
+* **i18n:** promote the corrected privacy copy to main ([533f77e](https://github.com/buenhyden/buenhyden.github.io/commit/533f77e95f1014814bd64f96471c58e5d508a8b4))
+* **site:** re-read ad consent when a page is restored ([fc11821](https://github.com/buenhyden/buenhyden.github.io/commit/fc11821167af3d63c81351cf68278ae8ae15988a))
+* **site:** stop ads in every tab on withdrawal and recover blocked slots ([0547328](https://github.com/buenhyden/buenhyden.github.io/commit/0547328df7b484b85e3477892eefae43f334d1b8))
+
 ## [0.9.3](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.9.2...buenhyden.github.io-v0.9.3) (2026-12-22)
 
 
