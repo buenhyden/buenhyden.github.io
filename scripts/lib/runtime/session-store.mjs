@@ -383,6 +383,16 @@ export function readSpoolFile(file) {
   return records;
 }
 
+/** Whether a parsed observation line carries the identity and time indexing needs. */
+const indexable = (record) =>
+  typeof record?.observation_id === "string" &&
+  record.observation_id !== "" &&
+  Number.isFinite(
+    Date.parse(
+      record.first_observed_at ?? record.observed_at ?? record.captured_at,
+    ),
+  );
+
 /**
  * The ingest position of a record: its first observation fixes its sequence and
  * times, so a redelivery never renews its clock. An expired ID is not revived.
@@ -717,11 +727,20 @@ export function purgeSessions(root, { now = Date.now(), before } = {}) {
     db.exec(
       "DELETE FROM sessions WHERE session_key NOT IN (SELECT session_key FROM events)",
     );
+    // The marker's key names a session, so it leaves with the other metadata.
+    db.prepare(
+      "DELETE FROM capture_state WHERE key LIKE 'pending-refused:%' AND (json_extract(value, '$.at') < ? OR json_extract(value, '$.at') <= ?)",
+    ).run(floorIso, metadataCut);
     // Observation files: keep valid, unexpired lines and an explicit gap for unreadable ones.
     for (const file of observationFiles(root)) {
       const input = readSpoolFile(file);
+      const records = input.filter(indexable);
+      const gaps =
+        input.invalid_lines +
+        Number(input.incomplete) +
+        (input.length - records.length);
       const kept = [];
-      if (input.incomplete || input.invalid_lines) {
+      if (gaps) {
         const stamp = new Date(at).toISOString();
         const stat = fs.statSync(file);
         kept.push(
@@ -738,14 +757,14 @@ export function purgeSessions(root, { now = Date.now(), before } = {}) {
             kind: "capture-gap",
             observed_at: stamp,
             occurred_at: stamp,
-            gap_count: input.invalid_lines + Number(input.incomplete),
+            gap_count: gaps,
             reason_category: "parser_error",
             content_mode: "metadata_only",
             leaves: [],
           }),
         );
       }
-      for (const record of input) {
+      for (const record of records) {
         const indexed = indexSessionRecord(db, record);
         const source = Date.parse(indexed.occurred_at);
         if (!indexed.ingest_seq || source < floor || source + 90 * DAY_MS <= at)

@@ -451,7 +451,10 @@ function ingestPending(db, root, provider, sessionId, meta, now) {
   }
   if (refused) {
     const key = `pending-refused:${provider}/${sessionId}`;
-    setRuntimeValue(db, key, runtimeValue(db, key, 0) + refused);
+    setRuntimeValue(db, key, {
+      count: (runtimeValue(db, key)?.count ?? 0) + refused,
+      at: new Date(now).toISOString(),
+    });
   }
   return claims;
 }
@@ -643,7 +646,8 @@ export function sessionStatus(root, { provider, session_id: sessionId }) {
           .all(`${provider}/${sessionId}`)
           .map(({ record }) => JSON.parse(record))
       : [],
-    refused: runtimeValue(db, `pending-refused:${provider}/${sessionId}`, 0),
+    refused:
+      runtimeValue(db, `pending-refused:${provider}/${sessionId}`)?.count ?? 0,
   }));
   const partialLines =
     refused + all.reduce((count, event) => count + (event.gap_count ?? 0), 0);

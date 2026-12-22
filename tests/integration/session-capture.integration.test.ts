@@ -4,7 +4,14 @@ import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { captureEvent } from "../../scripts/lib/runtime/session-capture.mjs";
+import {
+  captureEvent,
+  sessionStatus,
+} from "../../scripts/lib/runtime/session-capture.mjs";
+import {
+  readSessionRuntime,
+  runtimePath,
+} from "../../scripts/lib/runtime/session-store.mjs";
 import { initializeWorkspace } from "../../scripts/lib/runtime/workspace-init.mjs";
 
 const DAY = 86_400_000;
@@ -97,6 +104,54 @@ describe("session capture store", () => {
     expect(stored()[0]).toEqual(["first", "x", "x"]);
     capture("fourth", "x", NOW + DAY);
     expect(stored()[0]).toEqual(["first", undefined, "x"]);
+  });
+
+  it("purges past an observation line it cannot index and records the gap", () => {
+    initializeWorkspace(root);
+    const file = runtimePath(root, "observations/checks.jsonl");
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    const line = (id: string, at: number) =>
+      JSON.stringify({
+        observation_id: id,
+        observed_at: new Date(at).toISOString(),
+      });
+    fs.writeFileSync(
+      file,
+      [line("aged", NOW - 91 * DAY), "null", "{}", line("kept", NOW), ""].join(
+        "\n",
+      ),
+    );
+
+    capture("today", "fresh", NOW);
+    const [gap, kept, ...rest] = fs
+      .readFileSync(file, "utf8")
+      .trim()
+      .split("\n")
+      .map((text) => JSON.parse(text));
+    expect(gap).toMatchObject({ kind: "capture-gap", gap_count: 2 });
+    expect(kept.observation_id).toBe("kept");
+    expect(rest).toEqual([]);
+  });
+
+  it("forgets the session of a refused pending event after 90 days", () => {
+    initializeWorkspace(root);
+    const spool = path.join(root, ".workspace-memory/spool/capture/claude");
+    fs.mkdirSync(spool, { recursive: true });
+    fs.writeFileSync(path.join(spool, "ended.jsonl"), "{}\n");
+    const marked = () =>
+      Object.keys(readSessionRuntime(root)).filter((key) =>
+        key.includes("ended"),
+      );
+
+    capture("first", "x", NOW);
+    expect(marked()).toEqual(["pending-refused:claude/ended"]);
+    expect(
+      sessionStatus(root, { provider: "claude", session_id: "ended" }),
+    ).toMatchObject({ partial_lines: 1 });
+    capture("second", "x", NOW + 89 * DAY);
+    expect(marked()).toHaveLength(1);
+    capture("third", "x", NOW + 90 * DAY);
+    expect(marked()).toEqual([]);
   });
 
   it("is created only by enable and can be purged by command", () => {
