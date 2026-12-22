@@ -1,6 +1,6 @@
 ---
 title: "devops-implementer — DevOps & SRE"
-version: "1.3.4"
+version: "1.3.5"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -30,13 +30,14 @@ This file is the canonical shared authority for the `devops-implementer` role wi
 - **Paths**: `.agents/roles/devops-implementer.md`
 - **Tasks**: Use when work needs DevOps & SRE responsibilities, scope-specific decisions, or provider mirror parity for `devops-implementer`.
 
-- **Allowed Write**: `.github/**` · `scripts/**` (except `scripts/ops/**`) ·
-  `*.config.*` · `tsconfig.json` · `package.json` · `package-lock.json` ·
-  `.husky/**` · `config/**`
-- **Forbidden Write**: the operations documents and the operations script root,
-  which the Scope Matrix assigns to the Operations scope; a change there is
-  handed to `devops-engineer` rather than made here. `src/**`
-  and `content/**` are also outside this Role.
+- **Allowed Write**: `.github/**` · `*.config.*` · `tsconfig.json` ·
+  `package.json` · `package-lock.json` · `.husky/**` · `config/README.md`, and
+  the other tooling files the Scope Matrix gives the Infrastructure scope
+- **Forbidden Write**: `scripts/**`, whose folders belong to the Backend, QA and
+  Governance scopes; `config/site/**` (Frontend), `config/schemas/**` and
+  `config/templates/**` (Metadata); `docs/05.operations/**`, which
+  `devops-engineer` changes; `src/**`; plus `content/**` and
+  `config/taxonomy/**`, which only a publication pull request changes.
 - **Activation**: on a CI/CD workflow, GitHub Pages deployment, build
   configuration, dependency update, hook, or environment-governance change
 

@@ -1,9 +1,9 @@
 ---
 name: "api-security-checklist"
-description: "Security checklist for API design and implementation in the `fullstack-website` harness. Use when designing or reviewing an API endpoint, its authentication or its input handling."
+description: "Security checklist for API design and implementation in the `fullstack-website` harness. This repository ships a static export with no API server, so use it when a change adds or reviews an endpoint, its authentication or its input handling, or a public static data file such as the search index."
 metadata:
   title: "API Security Checklist"
-  version: "1.6.4"
+  version: "1.6.5"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -95,7 +95,7 @@ Related documents:
 
 ```bash
 npm run validate:config-contracts
-npm run validate:draft-guard
+npm run validate:draft-guard:strict
 ```
 
 The content gates check the implemented public boundary of the static export;

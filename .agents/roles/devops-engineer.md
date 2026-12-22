@@ -1,6 +1,6 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.2.5"
+version: "1.2.6"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -30,13 +30,13 @@ This file is the canonical shared authority for the `devops-engineer` role withi
 - **05 Runbook**: Author executable procedures for system management.
 - **05 Incident**: Drive incident mitigation and timeline recording.
 
-- **Allowed Write**: `docs/05.operations/**` · `scripts/ops/**`
+- **Allowed Write**: `docs/05.operations/**`
 - **Forbidden Write**: the CI/CD workflow surface under `.github/**`, the root
   build configuration (`*.config.*`) and package manifest (`package.json`,
-  `package-lock.json`), and the script roots outside `scripts/ops/**` — the
-  Scope Matrix assigns those to the Infrastructure scope, so a change there is
-  handed to `devops-implementer` rather than made here. `src/**` and
-  `content/**` are also outside this Role.
+  `package-lock.json`), which the Infrastructure scope owns and
+  `devops-implementer` changes; `scripts/ops/**`, the Governance scope's hook
+  runtime, which `agent-runtime-engineer` changes; every other script root;
+  `src/**`; and `content/**`.
 - **Activation**: when an operational control, deployment policy, runbook, or
   incident record needs authoring or revision
 

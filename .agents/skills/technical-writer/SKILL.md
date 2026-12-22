@@ -3,7 +3,7 @@ name: "technical-writer"
 description: "Full pipeline for producing technical documentation. An agent team collaborates to cover structure design, body writing, diagrams, technical review, and version management — all in sequence. Use for requests like 'write technical documentation', 'create an API guide', 'write a user manual', 'produce architecture documentation', 'update technical docs', or 'revise and version the guide'. Triggers on: technical docs, API docs, user guides, runbooks, architecture documents."
 metadata:
   title: "Technical Writer — Technical Documentation Pipeline"
-  version: "1.6.5"
+  version: "1.6.6"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -206,7 +206,7 @@ Expected: doc-writer marks all content-dependent sections as `[MISSING: ...]` an
 
 - **Structure ambiguity**: info-architect requests clarification from the user before proceeding. Do not guess the document type.
 - **Missing source material**: doc-writer notes gaps as `[MISSING: description]` placeholders rather than fabricating content.
-- **Diagram render failure**: diagram-maker falls back to an ASCII block and marks it `<!-- DIAGRAM FALLBACK -->`.
+- **Diagram render failure**: the block does not enter the document. diagram-maker fixes it, or doc-writer states the same content as a list.
 - **CRITICAL or HIGH findings unresolved after 2 iterations**: tech-reviewer escalates to the user with a summary of outstanding issues.
 - **Version conflict**: version-controller reads the existing version header (if any) and increments rather than resetting.
 

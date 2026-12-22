@@ -12,6 +12,7 @@ import { validateSectionTree } from "./section-tree.mjs";
 import {
   commonContractBinding,
   extractNativeTemplate,
+  envelopeSections,
   hasCommonEnvelope,
   projectRoleMetadata,
   projectRolePayload,
@@ -449,11 +450,11 @@ function validateMarkdownTemplate({
       ),
     );
   }
-  const declaredSections = [
-    ...profile.sections.required,
-    ...profile.sections.optional,
-  ];
-  for (const heading of profile.sections.required) {
+  const sections = common
+    ? envelopeSections(profile.sections).sections
+    : profile.sections;
+  const declaredSections = [...sections.required, ...sections.optional];
+  for (const heading of sections.required) {
     if (
       parsed.headings.filter((candidate) => candidate === heading).length !== 1
     ) {
@@ -469,7 +470,7 @@ function validateMarkdownTemplate({
   for (const heading of parsed.headings) {
     if (
       !declaredSections.includes(heading) ||
-      profile.sections.forbidden.includes(heading)
+      sections.forbidden.includes(heading)
     ) {
       findings.push(
         templateFinding(
@@ -482,27 +483,19 @@ function validateMarkdownTemplate({
   }
   // An adopted role's template shows every H2 and H3 of its tree, in order, so
   // an author starts from the whole form.
-  if (profile.sections.tree) {
-    for (const item of validateSectionTree(
-      document,
-      profile.sections.tree,
-      path,
-      {
-        templateMode: true,
-        requireAll: true,
-      },
-    ))
+  if (sections.tree) {
+    for (const item of validateSectionTree(document, sections.tree, path, {
+      templateMode: true,
+      requireAll: true,
+    }))
       findings.push(
         templateFinding("STAGE99_TEMPLATE_SECTION", path, item.message),
       );
   }
   const orderedRequired = parsed.headings.filter((heading) =>
-    profile.sections.required.includes(heading),
+    sections.required.includes(heading),
   );
-  if (
-    JSON.stringify(orderedRequired) !==
-    JSON.stringify(profile.sections.required)
-  ) {
+  if (JSON.stringify(orderedRequired) !== JSON.stringify(sections.required)) {
     findings.push(
       templateFinding(
         "STAGE99_TEMPLATE_SECTION_ORDER",

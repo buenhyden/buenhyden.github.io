@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.1.4"
+version: "1.1.5"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -107,7 +107,7 @@ layer: "operations"
 #### 4. 컴포넌트 경계 및 지연 로드 규칙 (`src/components/`)
 
 - `BlogShell.tsx`: `<CanonicalShell>` + `FloatingNav` 부품 + `<CommandPaletteModal>` + `<SiteFooter businessInfo={undefined} />`를 조합하며 `localStorage` 테마·로케일·최근 검색어 동기화를 소유합니다.
-- `EntryReaderView.tsx`: `TravelMaps.tsx`(Leaflet)는 `next/dynamic(..., { ssr: false })`로 `waypoints`가 존재하는 글에서만 지연 로드합니다.
+- `EntryReaderView.tsx`: `TravelMaps.tsx`(SVG)는 `next/dynamic(..., { ssr: false })`로 `waypoints`가 존재하는 글에서만 지연 로드합니다.
 - `EditorialAdSlot.tsx`(`BlogEditorialAdSlot`): 고정 `min-height` 컨테이너 안에서 `IntersectionObserver`(`rootMargin: '250px'`)로 `NEXT_PUBLIC_ADSENSE_CLIENT_ID` 설정 시에만 광고를 지연 로드하며, 미설정·차단 시 시리즈 추천 폴백을 렌더링합니다.
 - `JsonLdScript.tsx`: 반드시 `serializeSafeJsonLd()` 출력만 `<script type="application/ld+json">`에 삽입합니다.
 
@@ -143,7 +143,7 @@ npm run test:e2e
 - **클라이언트 빌드에서 `Module not found: Can't resolve 'fs'` 오류가 발생함**: `'use client'` 컴포넌트가 `src/lib/content-loader.ts` 또는 `src/lib/site-data.ts`의 런타임 값을 import한 경우입니다.
 - **정적 내보내기(`next build`) 중 `Page is missing "generateStaticParams()"` 오류가 발생함**: 동적 세그먼트(`[locale]`, `[slug]`, `[legacySlug]`) 라우트에서 모든 정적 파라미터 조합을 반환하지 못했거나 `output: "export"`와 호환되지 않는 동적 기능을 사용한 경우입니다.
 - **`npm run validate:config-contracts`가 프런트매터 또는 태그 오류로 중단됨**: `content/` 문서에 `config/taxonomy/tag-registry.json` 미등록 태그가 포함되었거나 필수 필드가 `config/schemas/*.schema.json`과 어긋난 경우입니다.
-- **`npm run verify:export`가 `hreflang` 불일치, 깨진 내부 링크, 또는 로케일 검색 누출을 보고함**: 대응 번역 파일이 없는 경로에 `alternates.languages`를 출력했거나 `public/search-index.{ko,en}.json`이 최신 `content/`와 동기화되지 않은 경우입니다.
+- **`npm run verify:export`가 깨진 내부 링크 또는 로케일 검색 누출을 보고함**: 링크 대상 경로가 없거나 `public/search-index.{ko,en}.json`이 최신 `content/`와 동기화되지 않은 경우입니다.
 - **검색(`⌘K`)이 최신 수정 글을 찾지 못함**: `content/` 수정 후 `npm run prebuild`(`generate:seo-search`)를 재실행하지 않은 경우입니다.
 
 ### Next Action

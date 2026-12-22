@@ -1,6 +1,6 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.10"
+version: "1.18.11"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -192,8 +192,13 @@ Skill folders. Fresh provider observations and required trust remain separate.
 
 - Run heavy test groups separately from other shell calls: under load the hook
   adapter denies a call after 10 seconds, inside its 15-second native limit.
+- Read-only subagents add that load too: every file they read runs hooks. Keep
+  shell calls few and serial until they finish.
 - For bulk edits, use Edit or `sed` with explicit file names; the shared hook
   can refuse an inline multi-file script.
+- Put temporary files in the ignored `.workspace/`; the hook refuses a Write
+  outside the repository. Change directory only in a subshell, `(cd dir && …)`,
+  because a plain `cd` moves the session's working directory.
 - Prefer JIT reads from `.agents/**` over broad context loading.
 - Keep provider-specific statements out of `README.md`.
 - Edit skill bodies under `.agents/skills/<skill-name>/SKILL.md`; .claude/skills contains individual native discovery links to that source.

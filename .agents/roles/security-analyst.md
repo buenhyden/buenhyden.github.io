@@ -1,6 +1,6 @@
 ---
 title: "security-analyst — Security Analyst"
-version: "1.5.3"
+version: "1.5.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -160,7 +160,7 @@ The report shape:
 2. Every finding names a file and a line that resolves at the reviewed commit.
 3. Every CRITICAL or HIGH finding states an attack scenario, a safe alternative,
    and an exploitability rating.
-4. `npm run audit:deps` is run and every reported advisory is listed in the
+4. The caller supplies the `npm run audit:deps` output and every reported advisory is listed in the
    dependency table with a disposition; a run that could not be performed is
    reported as not run.
 5. Zero secret values appear in the review artifact, the summary, the commit
@@ -176,7 +176,8 @@ npm run audit:deps
 npm run lint
 ```
 
-The first reads the root lockfile for known advisories; the second runs the
+The caller runs these; this Role quotes the supplied results. The first reads the
+root lockfile for known advisories; the second runs the
 lint rules over the same tree the review reads. Together they separate what the tooling already catches from what
 only analysis can. Injection, authorization, and design findings have no
 executable check; their gate is the review criterion above — every finding

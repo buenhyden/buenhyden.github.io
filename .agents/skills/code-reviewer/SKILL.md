@@ -1,9 +1,9 @@
 ---
 name: "code-reviewer"
-description: "Full pipeline for automated code review. An agent team collaborates to systematically review 4 domains: style, security, performance, and architecture. Use this skill for any code review task including 'review this code', 'look at this code', 'code inspection', 'PR review', 'code quality analysis', 'security review', 'performance review', 'architecture review', 'code style check', etc. Also supports requests for specific domains only. Note: actual CI/CD integration, auto-fix, and Git commit/merge operations are outside the scope of this skill."
+description: "Full pipeline for automated code review. An agent team collaborates to systematically review 4 domains: style, security, performance, and architecture. Use this skill for any code review task including 'review this code', 'look at this code', 'code inspection', 'PR review', 'code quality analysis', 'security review', 'performance review', 'architecture review', 'code style check', etc. Also supports requests for specific domains only. Do NOT use for a publication pull request (use publication-pull-request-review). Note: actual CI/CD integration, auto-fix, and Git commit/merge operations are outside the scope of this skill."
 metadata:
   title: "Code Reviewer — Automated Code Review Pipeline"
-  version: "1.10.3"
+  version: "1.10.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -81,7 +81,7 @@ retain useful partial results without calling the requested workflow complete.
 
 Execution Mode:
 
-**Agent Team** — 5 members communicate directly via targeted agent messages and cross-validate each other's work.
+**Agent Team** — up to 5 read-only reviewers. They cannot message each other, so each returns its handoff to the orchestrator, which passes on what another reviewer needs.
 
 | User Request Pattern            | Execution Mode        | Agents Deployed                                                         |
 | ------------------------------- | --------------------- | ----------------------------------------------------------------------- |
@@ -143,12 +143,12 @@ that domain and the synthesizer from the Execution Mode table. Unselected
 domains are outside the requested scope, not failed required reviews; missing
 selected reviewers still block acceptance.
 
-**Inter-team communication flow:**
+**What the orchestrator passes on:**
 
-- style-inspector -> Delivers sensitive info in comments to security-analyst, complex function lists to performance-analyst
-- security-analyst -> Delivers security measure performance impact to performance-analyst, authentication architecture to architecture-reviewer
-- performance-analyst -> Delivers structural bottlenecks to architecture-reviewer
-- review-synthesizer integrates all reviews. Requests additional analysis from relevant analysts when cross-domain conflicts are found
+- From style-inspector: sensitive information in comments to security-analyst, complex functions to performance-analyst
+- From security-analyst: the cost of a security measure to performance-analyst, authentication structure to architecture-reviewer
+- From performance-analyst: structural bottlenecks to architecture-reviewer
+- review-synthesizer integrates all reviews and names any cross-domain conflict; the orchestrator asks the relevant analyst again
 
 Phase 3: Integration and Final Artifacts:
 

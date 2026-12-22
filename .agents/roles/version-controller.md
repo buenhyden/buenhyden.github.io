@@ -1,6 +1,6 @@
 ---
 title: "version-controller — Version Controller"
-version: "1.3.2"
+version: "1.3.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -30,7 +30,7 @@ This file is the canonical shared authority for the `version-controller` role wi
 - **Paths**: `.agents/roles/version-controller.md`
 - **Tasks**: Use when work needs Version Controller responsibilities, scope-specific decisions, or provider mirror parity for `version-controller`.
 
-- **Allowed Write**: `docs/99.templates/**`, the path the Scope Matrix gives the
+- **Allowed Write**: `docs/99.templates/**`, one of the paths the Scope Matrix gives the
   Metadata row.
 - **Forbidden Write**: every repository path outside that root, including
   the rest of `docs/**`.
@@ -100,7 +100,7 @@ Lane routing:
 ## Verification
 
 ```bash
-node scripts/validation/audit-metadata-revision.mjs
+node scripts/validation/audit-metadata-revision.mjs --staged
 node scripts/validation/validate-document-profiles.mjs --check
 ```
 

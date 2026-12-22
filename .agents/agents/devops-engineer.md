@@ -1,6 +1,6 @@
 ---
 name: "devops-engineer"
-description: "Operational controls, deployment policies, runbooks and incident records under docs/05.operations/** and scripts/ops/**. Do NOT use for CI/CD workflows or build configuration (use devops-implementer)."
+description: "Operational controls, deployment policies, runbooks and incident records under docs/05.operations/**. Do NOT use for CI/CD workflows or build configuration (use devops-implementer)."
 model: "flash"
 subagent: true
 mainAgent: false
@@ -13,3 +13,6 @@ artifact_id: "GOV-ANTIGRAVITY-ROLE-DEVOPS-ENGINEER"
 
 Read `.agents/roles/devops-engineer.md` from the repository root.
 Read `.agents/governance/scopes.md` from the repository root before acting.
+
+Assigned model: `gemini-helium-medium`. The `model` field above accepts only a tier, so
+start the session with `agy --model` and this ID to run the Role on it.

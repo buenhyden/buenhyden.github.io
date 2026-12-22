@@ -2,7 +2,7 @@
 name: accessibility-auditor
 description: "WCAG-aligned accessibility review, keyboard-flow checks, semantic UI evidence, and assistive-technology findings."
 model: opus
-effort: medium
+effort: high
 disallowedTools: Agent
 artifact_id: GOV-CLAUDE-ROLE-ACCESSIBILITY-AUDITOR
 ---

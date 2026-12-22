@@ -1,6 +1,6 @@
 ---
 title: "performance-analyst — Performance Analyst"
-version: "1.5.4"
+version: "1.5.5"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -138,7 +138,7 @@ optimization is MEDIUM; an informational or future item is LOW.
    figure, or a memory figure — or is labelled inferred with the profiling step
    that would confirm it.
 4. Every proposed optimization states its trade-off, or states that it has none.
-5. The export commands below are run and their results reported, or
+5. The results of the export commands below, run by the caller, are quoted, or
    named as not run with the reason.
 
 ## Verification
@@ -148,7 +148,7 @@ npm run build
 npm run verify:export
 ```
 
-`verify:export` proves that every referenced local image exists and is not empty. No
+The caller runs these; this Role quotes the results. `verify:export` proves that every referenced local image exists and is not empty. No
 command here enforces an image, font or bundle budget, so report those sizes as
 measured or inferred. For this static-export blog the hot paths are build-time content
 processing under `scripts/{media,content}/**` and `src/lib/**`, and the client bundles under

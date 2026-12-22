@@ -1,6 +1,6 @@
 ---
 title: "Repository Vocabulary"
-version: "3.3.2"
+version: "3.3.3"
 type: "governance/vocabulary"
 status: "active"
 owner: "doc-governor"
@@ -26,7 +26,7 @@ owners.
 
 ## Scope
 
-The Repository Vocabulary table holds 43 core terms. They started from the
+The Core Terms table holds 43 core terms. They started from the
 common contract `repository-vocabulary` 3.0.1, whose Term IDs, terms and
 meanings this page keeps; from that start this repository maintains them on its
 own, and no other repository's change reaches this page. The Policy Owner links
@@ -59,7 +59,7 @@ does not create the authority to require anything. That authority comes from
 the operator and the owning policy, and rewording a rule in stronger words does
 not make an unenforced rule enforced.
 
-## Repository Vocabulary
+## Core Terms
 
 | Term ID                      | Term                    | Korean                 | Definition                                                                                                                                                                                                                                                                                                                                        | Not to Confuse                                                | Policy Owner                                                                                                                                    | Contract Version |
 | :--------------------------- | :---------------------- | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------- | :--------------- |

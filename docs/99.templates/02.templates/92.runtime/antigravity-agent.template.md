@@ -37,13 +37,13 @@ scope:
 
 <!-- 작성 규칙: 원래 형식과 실제 소비자 · 필수 native 필드·기능 · 공통 계약과의 대응 · 생성·파싱·실행 확인. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
-<!-- 읽기 전용 Role은 생성기가 tools를 read_file 하나로 제한한다. 쓰기 Role은 read_file·write_file·edit_file·run_command만 둔다. Antigravity는 잘못된 도구 이름에서 subagent가 멈출 수 있어 문서화된 이름만 쓴다. 식별자는 다른 공급자와 같은 artifact_id 키에 두며 실제 loader 허용 여부는 native 관측으로 확인한다. -->
+<!-- 읽기 전용 Role은 생성기가 tools를 read_file 하나로 제한한다. 쓰기 Role은 read_file·write_file·edit_file·run_command만 둔다. Antigravity는 잘못된 도구 이름에서 subagent가 멈출 수 있어 문서화된 이름만 쓴다. model 칸은 등급(inherit·flash·pro)만 받으므로 레지스트리의 실제 모델 ID는 본문에 적는다. 식별자는 다른 공급자와 같은 artifact_id 키에 두며 실제 loader 허용 여부는 native 관측으로 확인한다. -->
 
 ```native-payload
 ---
 name: "{{ROLE_NAME}}"
 description: "{{DESCRIPTION}}"
-model: "{{MODEL}}"
+model: "{{MODEL_TIER}}"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox
@@ -55,6 +55,9 @@ artifact_id: "{{ARTIFACT_ID}}"
 
 Read `{{SHARED_IMPORT}}` from the repository root.
 Read `{{SCOPE_IMPORT}}` from the repository root before acting.
+
+Assigned model: `{{MODEL_ID}}`. The `model` field above accepts only a tier, so
+start the session with `agy --model` and this ID to run the Role on it.
 ```
 
 ## 적용과 확인

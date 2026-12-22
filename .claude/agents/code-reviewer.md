@@ -2,7 +2,7 @@
 name: code-reviewer
 description: "Use for post-implementation code review, security review, logic validation, and spec compliance checks. Activate after implementation is complete and before a task is marked done. Read-only agent — reports issues, does not write code."
 model: opus
-effort: medium
+effort: high
 tools: Read, Glob, Grep
 disallowedTools: Write, Edit, MultiEdit, NotebookEdit, Bash, Agent
 artifact_id: GOV-CLAUDE-ROLE-CODE-REVIEWER

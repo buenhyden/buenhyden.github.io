@@ -1,10 +1,10 @@
 ---
 title: "연구 참조 색인"
-version: "2.0.0"
+version: "2.0.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 layer: "references"
 ---
 

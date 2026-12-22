@@ -40,14 +40,6 @@ scope:
 
 <!-- 작성 규칙: 질문·자료 묶음 목적 · 소속 자료·소유자 · 읽는 순서와 관계 · 공통 적용 한계. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
-#### Overview
-
-{{OVERVIEW}}
-
-#### Scope
-
-{{SCOPE}}
-
 #### Structure
 
 {{STRUCTURE}}
@@ -55,10 +47,6 @@ scope:
 #### Usage
 
 {{USAGE}}
-
-#### Related Documents
-
-{{RELATED_DOCUMENTS}}
 
 ## 적용과 확인
 

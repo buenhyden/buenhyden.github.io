@@ -13,3 +13,6 @@ artifact_id: "GOV-ANTIGRAVITY-ROLE-EVIDENCE-COLLECTOR"
 
 Read `.agents/roles/evidence-collector.md` from the repository root.
 Read `.agents/governance/scopes.md` from the repository root before acting.
+
+Assigned model: `gemini-helium-low`. The `model` field above accepts only a tier, so
+start the session with `agy --model` and this ID to run the Role on it.

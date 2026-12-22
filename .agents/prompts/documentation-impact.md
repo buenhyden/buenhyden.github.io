@@ -1,10 +1,10 @@
 ---
 title: "Documentation Impact Contract"
-version: "1.2.0"
+version: "1.2.1"
 type: "governance/prompt-contract"
 status: "active"
 owner: "prompt-engineer"
-updated: "2026-12-15"
+updated: "2026-12-22"
 artifact_id: "GOV-PROMPT-DOCUMENTATION-IMPACT"
 ---
 

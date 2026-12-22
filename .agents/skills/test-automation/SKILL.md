@@ -1,9 +1,9 @@
 ---
 name: "test-automation"
-description: "A test automation pipeline in which qa-engineer owns strategy, implementation, focused execution, integration and boundary checks, and risk-based coverage analysis while qa-reviewer provides independent read-only acceptance. Use this skill for requests like 'automate tests', 'write test code', 'create unit tests', 'write integration tests', 'analyze test coverage', 'create a test strategy', 'integrate tests into CI', and 'design test pyramid'. E2E/UI browser execution and load-test execution remain outside this skill."
+description: "A test automation pipeline in which qa-engineer owns strategy, implementation, focused execution, integration and boundary checks, and risk-based coverage analysis while qa-reviewer provides independent read-only acceptance. Use this skill for requests like 'automate tests', 'write test code', 'create unit tests', 'write integration tests', 'analyze test coverage', 'create a test strategy', 'define the test commands CI should run', and 'design test pyramid'. CI workflow edits belong to devops-implementer; E2E/UI browser execution and load-test execution remain outside this skill."
 metadata:
   title: "Test Automation — Test Automation Pipeline"
-  version: "2.7.4"
+  version: "2.7.5"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"

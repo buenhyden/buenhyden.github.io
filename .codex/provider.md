@@ -1,6 +1,6 @@
 ---
 title: "Codex Provider Notes"
-version: "2.20.7"
+version: "2.20.8"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -231,7 +231,7 @@ shared with this checkout.
 The POSIX transport requires GNU timeout in the bash tool path. It kills the
 shared child after 10 seconds, the same bound as
 `ADAPTER_TRANSPORT_TIMEOUT_MS`, buffers stdout until successful exit and rejects
-nested self-invocation with `CODEX_SHARED_HOOK_ACTIVE`. The temporary stdout
+nested self-invocation with `CODEX_HOOK_REENTRY`. The temporary stdout
 buffer preserves bytes for validation and is removed on exit. It forwards the exact
 empty non-decision without a second Node process. Other output has a two-second
 check for the core's canonical JSON and the event's allowed output shape.

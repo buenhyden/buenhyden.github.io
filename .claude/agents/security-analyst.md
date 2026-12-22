@@ -2,7 +2,7 @@
 name: security-analyst
 description: "Analyze code changes for trust-boundary, validation, and security-control issues."
 model: opus
-effort: medium
+effort: high
 tools: Read, Glob, Grep
 disallowedTools: Write, Edit, MultiEdit, NotebookEdit, Bash, Agent
 artifact_id: GOV-CLAUDE-ROLE-SECURITY-ANALYST

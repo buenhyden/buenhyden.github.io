@@ -48,7 +48,14 @@ const HIGH_RISK_EXACT_PATHS = new Set([
   ".npmrc",
 ]);
 
-const HIGH_RISK_PREFIXES = [".github/", ".husky/", "docs/00.workspace/"];
+const HIGH_RISK_PREFIXES = [
+  ".github/",
+  ".husky/",
+  ".agents/",
+  ".claude/",
+  ".codex/",
+  "docs/00.workspace/",
+];
 
 const MEDIUM_RISK_PREFIXES = [
   "src/",
