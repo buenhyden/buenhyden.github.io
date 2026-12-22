@@ -1,10 +1,10 @@
 ---
 title: "Claude Hook 전송"
-version: "1.5.0"
+version: "1.5.1"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # Claude Hook 전송
@@ -37,7 +37,7 @@ Claude 네이티브 Hook 전송의 진입점입니다. 공통 행동은
 
 ### Prerequisites
 
-전송 어댑터 `runtime-adapter.mjs`는 Node `.mjs`입니다. Node.js 26 기준입니다(`.nvmrc`의 `26`, 루트 `package.json`의 `engines.node` `>=26`). 기준은 [환경 헌장](../../docs/00.workspace/05.environment/0002-environment-charter.md)이 정하고 `scripts/validation/validate-runtime.mjs`가 패키지·CI와의 일치를 검사합니다. 어댑터는 제한된 시간 안에서 정리된 자식 환경으로 공유 코어를 호출합니다([provider.md](../provider.md)).
+전송 어댑터 `runtime-adapter.mjs`는 Node `.mjs`입니다. Node.js 26 기준입니다(`.nvmrc`의 `26`, 루트 `package.json`의 `engines.node` `>=26`). 기준은 [환경 헌장](../../docs/00.workspace/05.environment/0002-environment-charter.md)이 정합니다. 어댑터는 제한된 시간 안에서 정리된 자식 환경으로 공유 코어를 호출합니다([provider.md](../provider.md)).
 
 어댑터는 전송만 맡고 정책 결정·중립 직렬화·반복·추적·비밀값 제거는 공유 코어가 소유합니다. 문서화된 Claude 응답 필드만 내보내며 PreToolUse 응답에는 최상위 `systemMessage`를 쓰지 않습니다. 운영자 개인 Claude 구성이 같은 이벤트에 추가 Hook을 바인딩할 수 있고 그 중 하나가 거부할 수 있으므로, 개인 구성의 내용은 읽거나 복사하지 않고 운영자에게 확인합니다.
 
