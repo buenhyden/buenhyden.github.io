@@ -37,9 +37,15 @@ function stored() {
   );
   try {
     return db
-      .prepare("SELECT record FROM events")
+      .prepare("SELECT record, selected_content, summary FROM events")
       .all()
-      .map((row) => JSON.parse(String(row.record)))
+      .map((row) => {
+        const record = JSON.parse(String(row.record));
+        // The columns repeat the text, so they must lose it with the record.
+        expect(row.selected_content).toBe(record.prompt ?? null);
+        expect(row.summary).toBe(record.summary ?? null);
+        return record;
+      })
       .sort((a, b) => a.session_id.localeCompare(b.session_id))
       .map(({ session_id, prompt, summary }) => [session_id, prompt, summary]);
   } finally {
@@ -74,8 +80,8 @@ describe("session capture store", () => {
     capture("old-5", "recent", NOW - 5 * DAY);
     capture("today", "fresh", NOW);
     expect(stored()).toEqual([
-      // The contract keeps the redacted summary for 90 days.
-      ["old-40", undefined, "aged"],
+      // The redacted summary copies the content, so it leaves with it.
+      ["old-40", undefined, undefined],
       ["old-5", "recent", "recent"],
       ["today", "fresh", "fresh"],
     ]);
@@ -104,7 +110,7 @@ describe("session capture store", () => {
     capture("third", "x", NOW + 23 * 3_600_000);
     expect(stored()[0]).toEqual(["first", "x", "x"]);
     capture("fourth", "x", NOW + DAY);
-    expect(stored()[0]).toEqual(["first", undefined, "x"]);
+    expect(stored()[0]).toEqual(["first", undefined, undefined]);
   });
 
   it("purges past an observation line it cannot index and records the gap", () => {
@@ -183,6 +189,6 @@ describe("session capture store", () => {
       content_expired: 1,
       metadata_deleted: 0,
     });
-    expect(stored()).toEqual([["old", undefined, "x"]]);
+    expect(stored()).toEqual([["old", undefined, undefined]]);
   });
 });

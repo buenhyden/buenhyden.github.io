@@ -19,6 +19,7 @@ import {
   purgeSessions,
   readSpoolFile,
   runtimeValue,
+  CONTENT_FIELDS,
   SESSION_LIMITS,
   sessionStorageBytes,
   setRuntimeValue,
@@ -517,16 +518,7 @@ function captureRecord(
           ...record,
           captured_at: known.first_observed_at,
           observed_at: known.first_observed_at,
-        }).filter(
-          ([key]) =>
-            ![
-              "prompt",
-              "response",
-              "tool_result",
-              "summary",
-              "content_digest",
-            ].includes(key),
-        ),
+        }).filter(([key]) => !CONTENT_FIELDS.includes(key)),
       ));
   if (!existing && record.summary) {
     const used =
@@ -550,8 +542,7 @@ function captureRecord(
     indexed.content_mode === "redacted_selected_content" &&
     origin + 30 * 86400000 <= now.getTime()
   ) {
-    for (const key of ["prompt", "response", "tool_result", "content_digest"])
-      delete indexed[key];
+    for (const key of CONTENT_FIELDS) delete indexed[key];
     indexed.source_status = "content_expired";
   }
   if (
