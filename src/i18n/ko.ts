@@ -158,7 +158,7 @@ export const koDictionary: BlogDictionary = {
     privacyKicker: "Static Site Policy",
     privacyTitle: "개인정보 및 쿠키·광고 안내",
     privacyDesc:
-      "브라우저 로컬 저장소와 동의 기반 분석·Google AdSense 쿠키 처리 기준.",
+      "브라우저 저장 항목, 외부 글꼴·댓글 접속과 분석·광고 미사용 안내.",
   },
   search: {
     allScope: "전체",
@@ -189,17 +189,17 @@ export const koDictionary: BlogDictionary = {
     privacyModalKicker: "Static Privacy Policy",
     privacyModalTitle: "개인정보 및 쿠키·광고 안내",
     privacyModalIntro:
-      "이 블로그는 정적 사이트이며 테마·언어 설정만 브라우저 로컬에 저장합니다. 분석과 광고는 명시적 동의 시에만 동작합니다.",
+      "이 블로그는 정적 사이트이며 화면 설정과 최근 검색어 등을 브라우저에만 저장합니다. 현재 분석·광고 스크립트는 사용하지 않습니다.",
     privacyClose: "닫기",
     privacyFullPage: "전체 정책 페이지 보기",
     privacySections: [
       {
-        title: "로컬 저장소만 사용",
-        body: "조명 테마(낮/밤), 언어 에디션(KO/EN), 최근 검색어(최대 5개)는 브라우저 localStorage에만 보관됩니다.",
+        title: "브라우저에 저장하는 항목",
+        body: "조명 테마(낮/밤), 언어 에디션(KO/EN), 글자 크기, 최근 검색어(최대 5개)를 브라우저 localStorage에 보관합니다. GitHub로 댓글에 로그인하면 댓글 로그인 정보도 저장됩니다.",
       },
       {
-        title: "동의 기반 분석 및 Google AdSense",
-        body: "Google Analytics와 Google AdSense는 독자의 허용 설정이 있을 때만 지연 로드됩니다.",
+        title: "분석·광고와 외부 서비스",
+        body: "분석·광고 스크립트와 쿠키는 사용하지 않습니다. 글꼴은 Google Fonts, jsDelivr, 네이버 서버에서, 댓글은 Giscus에서 불러옵니다.",
       },
     ],
     copyrightText: "© 2026 buenhyden. All rights reserved.",
