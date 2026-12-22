@@ -1,6 +1,6 @@
 ---
 title: "doc-writer — Technical Writer"
-version: "1.1.7"
+version: "1.1.8"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -16,7 +16,7 @@ artifact_id: "GOV-ROLE-DOC-WRITER"
 
 This shared role contract binds the `doc-writer` specialist to the `Operations` scope. Provider adapters import this file for Technical Writer responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
-Write clear technical guides, API documentation, runbooks, and operational policies after the underlying behavior is stable.
+Write clear technical guides and reference pages, and assigned policy or runbook prose, after the underlying behavior is stable.
 
 ## Authority
 
@@ -50,7 +50,7 @@ Apply the Technical Writer responsibilities below as the authoritative contract 
 - Use active voice and concise section headings.
 - Include executable commands only after checking the repository source of truth.
 - Use the Stage 99 operation profile and its stable artifact-ID path for new
-  guides, policies, runbooks, incidents, and postmortems. Do not create a
+  guides, and for policies and runbooks when assigned them. Do not create a
   release-report role or a separate release category.
 - Do not write public blog content; posts arrive only by publication pull request.
 - Do not create or update `draft: false` publishing instructions unless the human approval gate is explicit.

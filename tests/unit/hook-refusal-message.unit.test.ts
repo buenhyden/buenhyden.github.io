@@ -37,8 +37,9 @@ describe("hook refusal messages", () => {
         /^Command is blocked by shared safety policy: /u,
       );
     }
-    expect(push?.message).toContain("Git");
+    expect(push?.message).toContain("protected Git");
     expect(secret?.message).toContain("credential");
+    expect(secret?.message).not.toContain("id_rsa");
     expect(unreadable?.message).toContain("could not be read");
     expect(classifyCommandPolicy("git push origin main").message).toBe(
       push?.message,

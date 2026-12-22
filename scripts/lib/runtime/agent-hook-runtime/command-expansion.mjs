@@ -1088,9 +1088,9 @@ function exposureCommandBlocked(command, existingTokens, depth = 0) {
 const REFUSALS = Object.freeze({
   unreadable: "the command text could not be read; run one simple command",
   action:
-    "a deletion, protected Git or gh action, script write or launcher form is refused",
+    "a deletion, protected Git or gh action, script write, plugin configuration read or launcher form is refused",
   exposure:
-    "a credential path, printed secret, fetched script or Git configuration is refused",
+    "a credential path, printed secret or environment, fetched script or Git configuration is refused",
 });
 
 const refuse = (kind) => ({
