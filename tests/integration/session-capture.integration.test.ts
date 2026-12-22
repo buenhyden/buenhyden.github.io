@@ -37,9 +37,15 @@ function stored() {
   );
   try {
     return db
-      .prepare("SELECT record FROM events")
+      .prepare("SELECT record, selected_content, summary FROM events")
       .all()
-      .map((row) => JSON.parse(String(row.record)))
+      .map((row) => {
+        const record = JSON.parse(String(row.record));
+        // The columns repeat the text, so they must lose it with the record.
+        expect(row.selected_content).toBe(record.prompt ?? null);
+        expect(row.summary).toBe(record.summary ?? null);
+        return record;
+      })
       .sort((a, b) => a.session_id.localeCompare(b.session_id))
       .map(({ session_id, prompt, summary }) => [session_id, prompt, summary]);
   } finally {
