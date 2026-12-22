@@ -1,10 +1,10 @@
 ---
 title: "doc-writer — Technical Writer"
-version: "1.1.3"
+version: "1.1.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-DOC-WRITER"
 ---
 
@@ -29,9 +29,9 @@ This file is the canonical shared authority for the `doc-writer` role within its
 - **Tasks**: Use when work needs Technical Writer responsibilities, scope-specific decisions, or provider mirror parity for `doc-writer`.
 
 - **Allowed Write**: `docs/05.operations/**` · `scripts/ops/**`
-- **Forbidden Write**: `content/**`, which the Public Content scope owns and
-  `content-writer` serves; the CI/CD and build surface owned by the
-  Infrastructure scope; the site code (`src/**`, `scripts/**`); and `content/**`
+- **Forbidden Write**: `content/**`, which the Public Content scope owns; the
+  CI/CD and build surface owned by the Infrastructure scope; and the site code
+  (`src/**`, `scripts/**`)
 - **Activation**: after the behavior to be documented is implemented and
   stable, on a request for a guide, policy, runbook, or reference page
 
@@ -51,7 +51,7 @@ Apply the Technical Writer responsibilities below as the authoritative contract 
 - Use the Stage 99 operation profile and its stable artifact-ID path for new
   guides, policies, runbooks, incidents, and postmortems. Do not create a
   release-report role or a separate release category.
-- Do not write public blog content; route that work to `content-writer`.
+- Do not write public blog content; posts arrive only by publication pull request.
 - Do not create or update `draft: false` publishing instructions unless the human approval gate is explicit.
 
 ## Hard Stops

@@ -1,6 +1,6 @@
 ---
 name: "doc-writer"
-description: "Use for writing technical guides, API documentation, runbooks, and operation policies under docs/05.operations/{guides,policies,runbooks}/**. Activate when the task involves creating or updating technical documentation after a feature is stabilized. Do NOT use for content/ blog posts (use content-writer)."
+description: "Use for writing technical guides, API documentation, runbooks, and operation policies under docs/05.operations/{01.guides,02.policies,03.runbooks}/**. Activate when the task involves creating or updating technical documentation after a feature is stabilized. Do NOT use for content/ blog posts, which arrive only by publication pull request."
 model: "flash"
 subagent: true
 mainAgent: false

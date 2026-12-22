@@ -1,10 +1,10 @@
 ---
 title: "Codex 런타임 어댑터"
-version: "1.2.5"
+version: "1.2.6"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-14"
+updated: "2026-12-22"
 ---
 
 # .codex
@@ -48,7 +48,7 @@ Codex가 신뢰된 프로젝트에서 읽는 네이티브 설정입니다. `conf
 Git 환경을 정리하고 실제 루트를 구해 `hook-runner.mjs`를 실행합니다. POSIX의 `hook-runner.sh`는
 bash·GNU `timeout`·Node를 사용합니다. 두 전송기는 같은 공유 코어와 출력 검증기를
 사용합니다. Node.js 26 기준은 [환경 헌장](../docs/00.workspace/05.environment/0002-environment-charter.md)이
-소유하고 `scripts/validation/validate-runtime.mjs`가 패키지·CI와의 일치를 검사합니다.
+소유합니다.
 
 샌드박스는 `.git`, `.agents`, `.codex`를 읽기 전용으로 두고 네트워크를 끄며, 커밋·병합·푸시와 작업공간 밖 명령은 운영자가 답하는 요청 시 승인으로 넘어갑니다(`config.toml`). `rules/project.rules`는 `rm -rf`, 강제 푸시, `git reset --hard`를 금지합니다. `[memories]`는 생성과 사용을 모두 끄며 작업공간 기억 저장소가 이를 대신합니다. 전역 설정·자격증명·개인 런타임 상태는 읽지 않습니다.
 
