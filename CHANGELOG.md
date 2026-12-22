@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.10.2](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.1...buenhyden.github.io-v0.10.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **runtime:** apply session retention daily and add its command ([bfa09e3](https://github.com/buenhyden/buenhyden.github.io/commit/bfa09e3b6c0c8c03c478baf4e8adc947098df182))
+* **runtime:** apply session retention daily and add its command ([86c50de](https://github.com/buenhyden/buenhyden.github.io/commit/86c50dee14cb101955ef5975b4a0aef20a29f31e))
+* **runtime:** expire pending session events and state summary life ([43ff07b](https://github.com/buenhyden/buenhyden.github.io/commit/43ff07be7a2d7d0f60bf0a9c60a3d8209f11a791))
+
 ## [0.10.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.0...buenhyden.github.io-v0.10.1) (2026-12-22)
 
 
