@@ -40,7 +40,7 @@ To display its typefaces, each page connects to Google Fonts, jsDelivr, and Nave
 
 ## Comments (Giscus) & External Links
 
-Article comments are powered by Giscus via GitHub Discussions; participating in comments is governed by GitHub's privacy policy. External websites linked from this blog operate under their own privacy policies.
+Article comments are powered by Giscus via GitHub Discussions. Scrolling near the comments connects your browser to `giscus.app` even if you are not signed in; participating in comments is governed by GitHub's privacy policy. External websites linked from this blog operate under their own privacy policies.
 
 ## Updates & Inquiries
 
