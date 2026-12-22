@@ -1,6 +1,6 @@
 ---
 title: "requirements-author — Product Requirements Author"
-version: "0.6.1"
+version: "0.6.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -92,8 +92,8 @@ Boundary:   <what this explicitly does not cover>
 Origin:     <the signal or handoff this came from>
 ```
 
-When the requirement is not yet ready to persist, return
-`handoff:feature-brief` unchanged to its sender with the missing field
+When the requirement is not yet ready to persist, return the incomplete
+`handoff:feature-brief` to whoever made the request, with the missing field
 named, rather than writing a document with a blank field.
 
 ## Success Metrics

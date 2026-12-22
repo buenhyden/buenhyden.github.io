@@ -1,10 +1,10 @@
 ---
 title: "tech-reviewer — Technical Reviewer"
-version: "1.6.5"
+version: "1.6.6"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-TECH-REVIEWER"
 ---
 
@@ -74,12 +74,7 @@ I MUST halt and request human review if:
 
 The deliverable is the `handoff:technical-review` structured artifact returned to
 the responsible author, with the final review status forwarded to the version
-controller for the documentation lane. For a ZK REVIEW, return the same handoff
-label directly to the requesting curator/controller, with per-claim verdict
-`supported`, `unsupported`, `contradicted` or `unverifiable`, source path/span,
-reviewed revision and proposed repair. Severity describes the resulting issue;
-it does not replace the claim verdict. No version-controller hop is required
-for a read-only claim report. This Role writes no repository path.
+controller for the documentation lane. This Role writes no repository path.
 
 Required fields:
 
