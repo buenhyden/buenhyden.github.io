@@ -3,10 +3,10 @@ name: "code-reviewer"
 description: "Full pipeline for automated code review. An agent team collaborates to systematically review 4 domains: style, security, performance, and architecture. Use this skill for any code review task including 'review this code', 'look at this code', 'code inspection', 'PR review', 'code quality analysis', 'security review', 'performance review', 'architecture review', 'code style check', etc. Also supports requests for specific domains only. Note: actual CI/CD integration, auto-fix, and Git commit/merge operations are outside the scope of this skill."
 metadata:
   title: "Code Reviewer — Automated Code Review Pipeline"
-  version: "1.10.1"
+  version: "1.10.2"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
+  owner: "doc-governor"
   updated: "2026-12-22"
   artifact_id: "GOV-SKILL-CODE-REVIEWER"
 ---

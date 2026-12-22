@@ -3,11 +3,11 @@ name: "information-architecture"
 description: "Structure guidance for knowledge systems, docs navigation, categorization, and findability. Use when organizing navigation, categories or document structure."
 metadata:
   title: "Information Architecture"
-  version: "1.5.1"
+  version: "1.5.2"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-INFORMATION-ARCHITECTURE"
 ---
 

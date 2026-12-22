@@ -1,6 +1,6 @@
 ---
 title: "performance-analyst — Performance Analyst"
-version: "1.5.2"
+version: "1.5.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -32,8 +32,7 @@ This file is the canonical shared authority for the `performance-analyst` role w
 `pre-edit-authority` is the single executable owner for Claude file edits and the shell forms listed in [Role Classification](README.md#classification); it does not close every write path. Any other shell write remains under the operator contract.
 
 - **Activation**: when a change touches a hot path, a data or network access
-  pattern, bundle composition, or asset weight, and when a pipeline lane needs
-  SLA metrics defined
+  pattern, bundle composition, or asset weight
 
 ## Working Rules
 
@@ -73,10 +72,7 @@ Apply the Performance Analyst responsibilities below as the authoritative contra
 
 Return the `handoff:performance-review` structured artifact to the
 orchestrator, and onward to `architecture-reviewer` for architecture-level
-bottlenecks and to `review-synthesizer` for the consolidated verdict. In the
-pipeline observability lane the same analysis is emitted as
-`handoff:monitoring-and-sla`, carrying the metric definitions, alert
-thresholds, and escalation owner that lane requires.
+bottlenecks and to `review-synthesizer` for the consolidated verdict.
 
 Every finding names a file and a line, quantifies its impact, and states its
 trade-off. A finding that could not be quantified is labelled as inferred from

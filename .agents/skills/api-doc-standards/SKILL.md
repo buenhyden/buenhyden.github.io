@@ -3,10 +3,10 @@ name: "api-doc-standards"
 description: "Standards for documenting request and response contracts, auth, errors, and examples in technical docs. Use when writing or reviewing API reference or endpoint documentation."
 metadata:
   title: "API Documentation Standards"
-  version: "1.6.2"
+  version: "1.6.3"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
+  owner: "doc-governor"
   updated: "2026-12-22"
   artifact_id: "GOV-SKILL-API-DOC-STANDARDS"
 ---

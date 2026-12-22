@@ -3,10 +3,10 @@ name: "component-patterns"
 description: "Frontend component composition and state patterns for the `fullstack-website` harness. Use when designing or changing frontend components or their state."
 metadata:
   title: "Component Patterns"
-  version: "1.6.1"
+  version: "1.6.2"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
+  owner: "doc-governor"
   updated: "2026-12-22"
   artifact_id: "GOV-SKILL-COMPONENT-PATTERNS"
 ---

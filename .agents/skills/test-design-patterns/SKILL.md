@@ -3,11 +3,11 @@ name: "test-design-patterns"
 description: "Patterns for writing stable, purposeful tests with clear setup, assertions, and failure intent. Use when writing or reviewing tests for clarity and stability."
 metadata:
   title: "Test Design Patterns"
-  version: "1.5.0"
+  version: "1.5.1"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-11-17"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-TEST-DESIGN-PATTERNS"
 ---
 

@@ -1,10 +1,10 @@
 ---
 title: "Handoff Receipt and Controller Context"
-version: "0.5.0"
+version: "0.5.1"
 type: "governance/skill-reference"
 status: "active"
-owner: "agent-evaluation-analyst"
-updated: "2026-11-18"
+owner: "doc-governor"
+updated: "2026-12-22"
 skill: "context-handoff-validation"
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "backend-implementer — Backend Developer"
-version: "1.3.2"
+version: "1.3.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -96,10 +96,9 @@ all of them, and these carry its own work:
   asking.
 
 The handoff is recorded in the owning Task under `docs/03.specs/**/01.tasks/`.
-When the fullstack or pipeline lane requests the design rather than the change,
-the same content is returned as `handoff:backend-plan`,
-`handoff:api-contract`, `handoff:schema-contract`, or
-`handoff:etl-elt-design`, according to the lane that asked.
+When the fullstack lane requests the design rather than the change, the same
+content is returned as `handoff:backend-plan` or `handoff:api-contract`,
+according to the lane that asked.
 
 ## Success Metrics
 

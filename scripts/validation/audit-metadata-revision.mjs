@@ -38,30 +38,9 @@ const repoRoot = path.resolve(
 );
 const TEMPLATE_SCAFFOLD_ROOT = "docs/99.templates/02.templates/";
 
-// `docs` is not the whole governed corpus. The Vault root READMEs declare
-// `updated` under the Vault registry's own profile, and nothing read it back:
-// every one of them carried a date behind its last content change. They join
-// the pathspec so the staged gate holds them to the same rule as Stage 99
-// documents. The rest of the Vault is deliberately out: those notes are
-// authored continuously and their `updated` is not a governed claim.
-const VAULT_ROOT_READMES = [
-  "00_System/README.md",
-  "10_Inbox/README.md",
-  "20_ZK/README.md",
-  "30_PARA/README.md",
-  "40_Journal/README.md",
-  "50_Calendar/README.md",
-  "60_Assets/README.md",
-];
 // Hidden roots contain shared governance and provider documents. Native files
 // without revision keys remain outside the pure metadata audit's claims.
-const GOVERNED_PATHSPEC = [
-  "docs",
-  ".agents",
-  ".claude",
-  ".codex",
-  ...VAULT_ROOT_READMES,
-];
+const GOVERNED_PATHSPEC = ["docs", ".agents", ".claude", ".codex"];
 
 function git(parameters, { allowFailure = false } = {}) {
   try {

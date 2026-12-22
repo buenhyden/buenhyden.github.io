@@ -1,10 +1,10 @@
 ---
 title: "security-analyst — Security Analyst"
-version: "1.5.1"
+version: "1.5.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-SECURITY-ANALYST"
 ---
 
@@ -81,8 +81,7 @@ Apply the Security Analyst responsibilities below as the authoritative contract 
 
 Return the `handoff:security-review` structured artifact to the orchestrator
 and onward to `review-synthesizer`. In the fullstack lane the same review is
-emitted as `handoff:implementation-review`, and in the research lane as
-`handoff:research-limitations`. Every finding is either resolved or explicitly
+emitted as `handoff:implementation-review`. Every finding is either resolved or explicitly
 dispositioned before completion is claimed.
 
 All ten OWASP categories are answered; a category not applicable to the change

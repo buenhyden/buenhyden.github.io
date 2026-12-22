@@ -1,6 +1,6 @@
 ---
 title: "검증 Runbook"
-version: "2.4.1"
+version: "2.4.2"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
@@ -132,7 +132,7 @@ PASS로 읽지 않는다.
 
 ##### Next Owner
 
-사이트 코드는 `frontend-implementer`, CI와 빌드는 `devops-engineer`, 콘텐츠와 공개 경계는 발행 검토
+사이트 코드는 `frontend-implementer`, CI와 빌드는 `devops-implementer`, 콘텐츠와 공개 경계는 발행 검토
 역할, 문서는 `doc-governor`가 다음 소유자다. 실패 명령, 종료 코드, 재검사 조건을 함께 넘긴다.
 
 ##### Recovery or Forward Repair

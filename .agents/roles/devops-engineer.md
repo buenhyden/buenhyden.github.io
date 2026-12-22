@@ -1,6 +1,6 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.2.3"
+version: "1.2.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -53,7 +53,8 @@ Apply the DevOps Engineer responsibilities below as the authoritative contract f
 4.  **MONITOR**: Establish SLIs/SLOs and alerting hooks defined in the Spec.
 
 - **CI/CD**: The composed local gate is `npm run quality:gate` (`lint`,
-  `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `build`,
+  `typecheck`, `validate:public-copy`, `validate:content-structure`, `test:unit`,
+  `test:integration`, `test:contracts`, `test:workflows`, `build`,
   `verify:export`, `test:e2e`).
   The pre-commit hook is a separate read-only staged gate. On GitHub-hosted
   runners, `.github/workflows/ci.yml` routes non-duplicated tiers across
@@ -93,11 +94,10 @@ Each follows the Stage 99 operation profile, which owns the document's section
 shape; that shape is not restated here. A supporting automation script belongs
 in `scripts/ops/**` and is referenced by the runbook that calls it.
 
-Alongside the document, return the deployment design fields the
-`handoff:scheduler-dag` and `handoff:monitoring-and-sla` lanes consume: the
-dependency order and retry boundary, the SLI and SLO definitions, the alert
-thresholds, and the escalation owner. Every command a runbook states must have
-been run, or be marked as unverified with the reason it could not be dry-run.
+Alongside the document, return the dependency order and retry boundary, the SLI
+and SLO definitions, the alert thresholds, and the escalation owner. Every
+command a runbook states must have been run, or be marked as unverified with the
+reason it could not be dry-run.
 
 ## Success Metrics
 

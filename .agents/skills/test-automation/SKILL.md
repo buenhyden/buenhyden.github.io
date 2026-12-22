@@ -3,11 +3,11 @@ name: "test-automation"
 description: "A test automation pipeline in which qa-engineer owns strategy, implementation, focused execution, integration and boundary checks, and risk-based coverage analysis while qa-reviewer provides independent read-only acceptance. Use this skill for requests like 'automate tests', 'write test code', 'create unit tests', 'write integration tests', 'analyze test coverage', 'create a test strategy', 'integrate tests into CI', and 'design test pyramid'. E2E/UI browser execution and load-test execution remain outside this skill."
 metadata:
   title: "Test Automation — Test Automation Pipeline"
-  version: "2.7.1"
+  version: "2.7.2"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-TEST-AUTOMATION"
 ---
 

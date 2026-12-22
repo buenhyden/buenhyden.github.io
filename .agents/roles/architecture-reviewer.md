@@ -1,10 +1,10 @@
 ---
 title: "architecture-reviewer — Architecture Reviewer"
-version: "1.4.3"
+version: "1.4.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-11-23"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-ARCHITECTURE-REVIEWER"
 ---
 
@@ -71,9 +71,7 @@ Apply the Architecture Reviewer responsibilities below as the authoritative cont
 ## Output Contract
 
 Return the `handoff:architecture-review` structured artifact to the
-orchestrator and onward to `review-synthesizer`. In the pipeline design lane
-the same review is emitted as `handoff:pipeline-review`, recording readiness,
-risks, and the follow-up required before implementation.
+orchestrator and onward to `review-synthesizer`.
 
 Every finding names a module or file, states the scope of impact when the code
 changes, and gives a refactoring direction with ordered steps. The SOLID

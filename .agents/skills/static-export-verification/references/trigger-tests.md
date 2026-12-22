@@ -1,10 +1,10 @@
 ---
 title: "Trigger Tests: static-export-verification"
-version: "0.1.0"
+version: "0.1.1"
 type: "governance/skill-reference"
-status: "draft"
+status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 skill: "static-export-verification"
 ---
 

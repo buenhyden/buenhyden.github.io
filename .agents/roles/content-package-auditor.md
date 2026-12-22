@@ -1,6 +1,6 @@
 ---
 title: "content-package-auditor — Content Package Auditor"
-version: "1.7.2"
+version: "1.7.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -33,8 +33,9 @@ contract.
   reads that posts do not carry, a route no component renders, a taxonomy term the site cannot
   label, or a rendering profile value no consumer reads.
 
-- **Allowed Read**: `content/**` · `config/taxonomy/**` · `src/generated/**` · `src/lib/**` ·
-  `src/components/**` · `src/app/**` · `docs/99.templates/**`
+- **Allowed Read**: `content/**` · `config/taxonomy/**` · `config/schemas/**` ·
+  `src/generated/**` · `src/lib/**` · `src/i18n/**` · `src/components/**` · `src/app/**` ·
+  `docs/99.templates/**`
 - **Allowed Write**: — (read only)
 - **Forbidden Write**: everywhere, including `src/**` · `content/**` · `config/**`
 

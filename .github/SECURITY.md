@@ -11,7 +11,7 @@ Reports may cover:
 - the GitHub Actions workflows and the Pages deployment of this repository
 - token or secret handling in this repository
 - published content or configuration that exposes private material
-- vulnerabilities in the site under `src/` or the `blog-api` Worker under `api/`
+- vulnerabilities in the site under `src/`
 
 General questions and non-sensitive bugs use the task issue template.
 

@@ -50,7 +50,6 @@ const REGISTRY_SCHEMA_PATH = `${relative(
 const APPROVED_LAYERS = new Set([
   "sdlc",
   "common",
-  "vault",
   "content",
   "runtime",
   "historical",

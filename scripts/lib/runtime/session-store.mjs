@@ -199,7 +199,7 @@ export function probeSessionPurpose(
   } catch (error) {
     if (recover || LOCK_CODES.has(error?.errcode & 0xff)) return;
     throw new Error(
-      "SESSION_RECOVERY_REQUIRED: sessions.sqlite3 cannot be read without recovery; nothing was changed. Confirm it is this workspace's store, then run session-analysis.mjs recover.",
+      "SESSION_RECOVERY_REQUIRED: sessions.sqlite3 cannot be read without recovery; nothing was changed. Confirm it is this workspace's store before recovering it.",
       { cause: error },
     );
   } finally {

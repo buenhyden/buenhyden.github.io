@@ -1008,7 +1008,7 @@ export function analysisNotice(root, now = Date.now()) {
   const run = state.last_run;
   if (!run) return null;
   if (run.status !== "succeeded" && run.status !== "skipped")
-    return `Session analysis: last run ${run.status} at ${run.finished_at}. Check node scripts/ops/session-analysis.mjs status.`;
+    return `Session analysis: last run ${run.status} at ${run.finished_at}.`;
   if (
     !state.last_success_at ||
     now - Date.parse(state.last_success_at) > STALE_SUCCESS_MS
@@ -1019,7 +1019,7 @@ export function analysisNotice(root, now = Date.now()) {
     (item) => !reviewCoversProposal(reviews[item.proposal_id], item),
   ).length;
   if (waiting)
-    return `Session analysis: ${waiting} proposal(s) wait for a decision. Run node scripts/ops/session-analysis.mjs status.`;
+    return `Session analysis: ${waiting} proposal(s) wait for a decision.`;
   return null;
 }
 

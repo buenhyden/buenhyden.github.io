@@ -1,10 +1,10 @@
 ---
 title: "Commit Message Contract"
-version: "1.1.0"
+version: "1.1.1"
 type: "governance/prompt-contract"
 status: "active"
 owner: "prompt-engineer"
-updated: "2026-12-15"
+updated: "2026-12-22"
 artifact_id: "GOV-PROMPT-COMMIT-MESSAGE"
 ---
 
@@ -70,10 +70,10 @@ check that was not run.
 
 Retire this contract if commit-message derivation moves into a tool that owns
 both the input scope and the validation. Repoint
-[`../governance/0004-git.md`](../../docs/00.workspace/03.process/0004-git.md) in the same change.
+[Git policy](../../docs/00.workspace/03.process/0004-git.md) in the same change.
 
 ## Related Documents
 
 - [`README.md`](README.md)
-- [`../governance/0004-git.md`](../../docs/00.workspace/03.process/0004-git.md)
+- [Git policy](../../docs/00.workspace/03.process/0004-git.md)
 - [`../governance/harness.md`](../governance/harness.md)
