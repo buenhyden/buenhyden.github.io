@@ -52,10 +52,11 @@ function AdSenseLazyMount({
         script.dataset.buenhydenAdsense = "true";
         script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}`;
         script.addEventListener("error", onError);
-        // A blocked script must not look loaded to the slot on the next page.
-        script.addEventListener("error", (event) =>
-          (event.currentTarget as HTMLScriptElement).remove(),
-        );
+        // A blocked script must not look loaded, or leave requests queued, on the next page.
+        script.addEventListener("error", (event) => {
+          (event.currentTarget as HTMLScriptElement).remove();
+          delete (window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle;
+        });
         document.head.appendChild(script);
         watchConsentWithdrawal();
       }

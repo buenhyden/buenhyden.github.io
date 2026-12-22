@@ -17,12 +17,15 @@ function readConsent() {
   }
 }
 
+/** This tab, another tab, and a back/forward restore that may have missed either. */
+const CONSENT_SIGNALS = [CONSENT_EVENT, "storage", "pageshow"];
+
 function subscribe(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(CONSENT_EVENT, onChange);
+  for (const type of CONSENT_SIGNALS) window.addEventListener(type, onChange);
   return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(CONSENT_EVENT, onChange);
+    for (const type of CONSENT_SIGNALS) {
+      window.removeEventListener(type, onChange);
+    }
   };
 }
 
@@ -55,7 +58,7 @@ function reloadIfWithdrawn() {
  * withdrawal here, in another tab or before a back/forward restore needs a fresh page.
  */
 export function watchConsentWithdrawal() {
-  for (const type of [CONSENT_EVENT, "storage", "pageshow"]) {
+  for (const type of CONSENT_SIGNALS) {
     window.addEventListener(type, reloadIfWithdrawn);
   }
 }

@@ -120,6 +120,23 @@ describe("AdSense consent", () => {
     },
   );
 
+  it("re-reads consent when a page whose ads never loaded is restored", async () => {
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class extends ImmediateIntersectionObserver {
+        observe() {}
+      },
+    );
+    window.localStorage.setItem(CONSENT_KEY, "granted");
+    const mode = await renderPage("ca-pub-test");
+    expect(mode()).toBe("adsense-lazy");
+    expect(adScript()).toBeNull();
+
+    window.localStorage.removeItem(CONSENT_KEY);
+    fireEvent(window, new Event("pageshow"));
+    expect(mode()).toBe("editorial-fallback");
+  });
+
   it("withdraws consent even when storage refuses writes", async () => {
     vi.spyOn(window.location, "reload").mockImplementation(() => {});
     window.localStorage.setItem(CONSENT_KEY, "granted");
