@@ -48,10 +48,10 @@ All public routes are statically exported to `./out/` with `trailingSlash: true`
 - Every route generates canonical metadata (`metadataBase: https://buenhyden.github.io`) and emits `alternates.languages` (`ko` <-> `en` `hreflang`) **only** when the translated counterpart `.md` / `.en.md` exists on disk.
 - Localized `1200x630` Open Graph / Twitter cards resolve from `entry.cover` -> topic light card.
 - JSON-LD (`BlogPosting` with AEO `abstract`/`keywords`, `CreativeWork`/`SoftwareSourceCode`, `Person`, `BreadcrumbList`) is serialized through `src/lib/safe-json-ld.ts` escaping `<` to `\u003c`.
-- Consent-gated Google AdSense is the sole permitted advertising surface (`BlogEditorialAdSlot` in `src/components/EditorialAdSlot.tsx`), lazy-loaded via `IntersectionObserver` (`rootMargin: '250px'`) only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is configured, which stays unset until the site has a consent control, and degrading gracefully to editorial series recommendations when unset or blocked (CLS container dimensions are specified in [DESIGN.md](DESIGN.md#6-visual-reader-postures-drp--cls-container-guards)).
+- Consent-gated Google AdSense is the sole permitted advertising surface (`BlogEditorialAdSlot` in `src/components/EditorialAdSlot.tsx`), lazy-loaded via `IntersectionObserver` (`rootMargin: '250px'`) only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is configured and the visitor has consented in the footer privacy dialog (`src/components/AdConsent.tsx`), and degrading gracefully to editorial series recommendations when unset, not consented or blocked (CLS container dimensions are specified in [DESIGN.md](DESIGN.md#6-visual-reader-postures-drp--cls-container-guards)).
 
 ## 5. Quality & Delivery Boundary
 
 - CI and GitHub Pages builds install `@buenhyden/design-system` from GitHub Packages with the run's own read-only token and use zero repository secrets.
-- `scripts/audit/verify-static-export.mjs` verifies `./out/` (`.nojekyll`, `404.html`, real image byte sizes, zero broken internal links, zero cross-locale leakage, zero business/dev artifacts) before artifact upload.
+- `scripts/audit/verify-static-export.mjs` verifies `./out/` (`.nojekyll`, `404.html`, real image byte sizes, zero broken internal links, zero cross-locale leakage, matching `<html lang>`, zero business/dev artifacts) before artifact upload.
 - Operational guides (design system consumption and web implementation pipeline), public-boundary/security/privacy rules, and deployment/smoke procedures are indexed in [docs/05.operations/README.md](docs/05.operations/README.md).
