@@ -1,6 +1,6 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.8"
+version: "1.18.9"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -135,7 +135,7 @@ Skill folders. Fresh provider observations and required trust remain separate.
   they are not a security boundary on their own. The Git `deny` and the cost
   `ask` rules are repeated for `PowerShell`, which matches no `Bash` rule; no
   `allow` rule is, so PowerShell calls keep their native prompt.
-- PowerShell text is rewritten for the shared lexer before it is judged, and text
+- PowerShell text is translated for the shared lexer before it is judged, and text
   that cannot be read that way is refused. A write cmdlet names no resolved
   target, so a `scoped-write` Role is refused it and uses Edit or Write instead.
 - A cost entry names `test:e2e` and every package entrypoint that composes it,

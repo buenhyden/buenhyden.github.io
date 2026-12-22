@@ -525,51 +525,17 @@ export function executableBasename(token) {
  */
 const WINDOWS_RISK_WORDS =
   /(?:^|[^A-Za-z0-9-])(?:rm|ri|del|erase|rd|rmdir|remove-item|iex|invoke-expression|invoke-command|icm|start-process|saps)(?:$|[^A-Za-z0-9-])/iu;
-const WINDOWS_META = { cmd: /[\^%!]/u, powershell: /[`(){}+@[\]]/u };
-// Characters each shell drops when it builds a word: cmd escapes, PowerShell
-// quotes, backticks and string concatenation.
-const WINDOWS_JOINERS = { cmd: /[\^"]/gu, powershell: /[`'"+]/gu };
 
 /**
- * A POSIX lexer misreads PowerShell expressions and cmd escapes or variables,
- * so a script that uses them near a removal or eval word fails closed.
- * ponytail: word heuristic, a real PowerShell/cmd parser if this over-blocks.
+ * A POSIX lexer misreads cmd escapes and variables, so a cmd script that uses
+ * them near a removal or eval word fails closed. cmd drops `^` and `"` in words.
+ * ponytail: word heuristic, a real cmd parser if this over-blocks.
  */
-export function windowsScriptMisreadRisk(payload, shell) {
+export function windowsScriptMisreadRisk(payload) {
   return (
-    WINDOWS_META[shell].test(payload) &&
-    WINDOWS_RISK_WORDS.test(payload.replace(WINDOWS_JOINERS[shell], ""))
+    /[\^%!]/u.test(payload) &&
+    WINDOWS_RISK_WORDS.test(payload.replace(/[\^"]/gu, ""))
   );
-}
-
-// A here-string is one quoted word once its own quotes are dropped.
-const POWERSHELL_HERE_STRING = /@(['"])[ \t]*\r?\n([\s\S]*?)\r?\n\1@/gu;
-// `& (...)` runs whatever the expression builds, so its name cannot be read.
-const POWERSHELL_COMPUTED_CALL = /(?:^|[^&])&\s*\(/u;
-// Listing the environment prints every variable, as `printenv` does.
-const POWERSHELL_ENVIRONMENT_DUMP =
-  /\benv:[\\/]?\*?(?=$|[\s;|)'"])|GetEnvironmentVariables/iu;
-
-/**
- * PowerShell text rewritten so the POSIX lexer reads the same words: a backtick
- * escapes, a backslash is only a path separator and a here-string is one word.
- * Text that cannot be read that way returns undefined and the caller refuses it.
- */
-export function powerShellAsPosix(script) {
-  const text = script
-    .replace(
-      POWERSHELL_HERE_STRING,
-      (_, quote, body) => quote + body.replaceAll(quote, "") + quote,
-    )
-    .replace(/`\r?\n/gu, " ")
-    .replace(/`['"]/gu, "")
-    .replaceAll("`", "")
-    .replaceAll("\\", "/");
-  return windowsScriptMisreadRisk(script, "powershell") ||
-    POWERSHELL_COMPUTED_CALL.test(text) ||
-    POWERSHELL_ENVIRONMENT_DUMP.test(text)
-    ? undefined
-    : text;
 }
 
 /** The script `cmd /c` or `cmd /k` runs; without either nothing nested runs. */

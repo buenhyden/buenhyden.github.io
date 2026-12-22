@@ -9,7 +9,7 @@ import {
   loadHookCapabilityRegistry,
 } from "../hook-capability-registry.mjs";
 import { parseApplyPatchPaths } from "./apply-patch-paths.mjs";
-import { powerShellAsPosix } from "./command-rules.mjs";
+import { translatePowerShell } from "./powershell-translate.mjs";
 import {
   classifyCommandPolicy,
   classifyExposurePolicy,
@@ -189,7 +189,7 @@ function shellWriteDecision({
       code: "SHELL_COMMAND_MISSING",
       message: "A shell call without a command cannot be judged.",
     };
-  const command = judgedCommand(envelope);
+  const { text: command, writes } = readShellCommand(envelope);
   if (command === undefined) return classifyCommandPolicy(command);
   const removal =
     classifyRemovalPolicy(command) ?? classifyExposurePolicy(command);
@@ -202,8 +202,7 @@ function shellWriteDecision({
       message: "Command may continue through native authorization.",
     };
   }
-  if (writesThroughPowerShell(envelope))
-    return classifyWritePolicy({ paths: [] });
+  if (writes) return classifyWritePolicy({ paths: [] });
   const paths = extractShellWriteTargets({
     command,
     cwd: envelope.cwd,
@@ -363,21 +362,15 @@ const NATIVE_EDIT_TOOLS = Object.freeze([
 // which the shared command policy denies.
 const NATIVE_COMMAND_TOOLS = Object.freeze(["Bash", "PowerShell"]);
 
-// The command text the POSIX rules judge. PowerShell text that cannot be read as
-// such words comes back undefined, which the command policy denies.
-function judgedCommand({ command, toolName }) {
-  return toolName === "PowerShell" && typeof command === "string"
-    ? powerShellAsPosix(command)
-    : command;
-}
-
-// ponytail: this names a write, not its target, so a caller whose writes are
-// judged by path is refused; resolve cmdlet targets if those Roles need them.
-const POWERSHELL_WRITE =
-  /(?:^|[^\w-])(?:(?:set|add|clear)-content|set-item|out-file|tee-object|(?:new|copy|move|rename|remove)-item|expand-archive|export-\w+|start-process|sc|ac|clc|ni|cpi|copy|mi|move|ren|rni|ri|del|erase|rd|rmdir|md)(?:$|[^\w-])|\[(?:system\.)?io\./iu;
-
-function writesThroughPowerShell({ command, toolName }) {
-  return toolName === "PowerShell" && POWERSHELL_WRITE.test(command);
+// The command text the POSIX rules judge. PowerShell text that cannot be read
+// comes back undefined, which the command policy denies. `writes` says a cmdlet
+// write is named, without its target.
+// ponytail: a caller whose writes are judged by path is refused such a write;
+// resolve cmdlet targets if those Roles need them.
+function readShellCommand({ command, toolName }) {
+  if (toolName !== "PowerShell" || typeof command !== "string")
+    return { text: command, writes: false };
+  return translatePowerShell(command) ?? { text: undefined, writes: false };
 }
 
 function nativeWritePaths(payload) {
@@ -529,11 +522,12 @@ function briefAdmissionDecision({ envelope, workspaceRoot, shell }) {
     return undefined;
   }
   if (state === undefined || state === "current") return undefined;
+  const { text: command, writes } = readShellCommand(envelope);
   if (
     shell &&
-    !writesThroughPowerShell(envelope) &&
+    !writes &&
     extractShellWriteTargets({
-      command: judgedCommand(envelope),
+      command,
       cwd: envelope.cwd,
       workspaceRoot,
     }).length === 0
@@ -702,7 +696,7 @@ const CAPABILITY_POLICY_HANDLERS = Object.freeze({
       if (!NATIVE_COMMAND_TOOLS.includes(envelope.toolName)) {
         return classifyCommandPolicy(undefined);
       }
-      return classifyCommandPolicy(judgedCommand(envelope));
+      return classifyCommandPolicy(readShellCommand(envelope).text);
     },
   }),
   "pre-edit-authority": Object.freeze({
