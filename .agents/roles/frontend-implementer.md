@@ -1,6 +1,6 @@
 ---
 title: "frontend-implementer — Frontend Developer"
-version: "1.2.3"
+version: "1.2.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -30,7 +30,7 @@ This file is the canonical shared authority for the `frontend-implementer` role 
 
 - **Allowed Write**: `src/app/**` · `src/components/**` · `src/i18n/**` ·
   `public/images/**` · `config/site/**` ·
-  `DESIGN.md`
+  `DESIGN.md` · `README.md` · `src/README.md`
 - **Forbidden Write**: `src/lib/**` and `scripts/{media,content,lib}/**`, which the
   Backend scope owns and `backend-implementer` changes; the CI/CD and build
   configuration surface owned by the Infrastructure scope and reached through

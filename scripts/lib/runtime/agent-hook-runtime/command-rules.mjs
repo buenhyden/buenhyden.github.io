@@ -525,20 +525,16 @@ export function executableBasename(token) {
  */
 const WINDOWS_RISK_WORDS =
   /(?:^|[^A-Za-z0-9-])(?:rm|ri|del|erase|rd|rmdir|remove-item|iex|invoke-expression|invoke-command|icm|start-process|saps)(?:$|[^A-Za-z0-9-])/iu;
-const WINDOWS_META = { cmd: /[\^%!]/u, powershell: /[`(){}+@[\]]/u };
-// Characters each shell drops when it builds a word: cmd escapes, PowerShell
-// quotes, backticks and string concatenation.
-const WINDOWS_JOINERS = { cmd: /[\^"]/gu, powershell: /[`'"+]/gu };
 
 /**
- * A POSIX lexer misreads PowerShell expressions and cmd escapes or variables,
- * so a script that uses them near a removal or eval word fails closed.
- * ponytail: word heuristic, a real PowerShell/cmd parser if this over-blocks.
+ * A POSIX lexer misreads cmd escapes and variables, so a cmd script that uses
+ * them near a removal or eval word fails closed. cmd drops `^` and `"` in words.
+ * ponytail: word heuristic, a real cmd parser if this over-blocks.
  */
-export function windowsScriptMisreadRisk(payload, shell) {
+export function windowsScriptMisreadRisk(payload) {
   return (
-    WINDOWS_META[shell].test(payload) &&
-    WINDOWS_RISK_WORDS.test(payload.replace(WINDOWS_JOINERS[shell], ""))
+    /[\^%!]/u.test(payload) &&
+    WINDOWS_RISK_WORDS.test(payload.replace(/[\^"]/gu, ""))
   );
 }
 

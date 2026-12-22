@@ -9,6 +9,7 @@ import {
   loadHookCapabilityRegistry,
 } from "../hook-capability-registry.mjs";
 import { parseApplyPatchPaths } from "./apply-patch-paths.mjs";
+import { translatePowerShell } from "./powershell-translate.mjs";
 import {
   classifyCommandPolicy,
   classifyExposurePolicy,
@@ -188,9 +189,10 @@ function shellWriteDecision({
       code: "SHELL_COMMAND_MISSING",
       message: "A shell call without a command cannot be judged.",
     };
+  const { text: command, writes } = readShellCommand(envelope);
+  if (command === undefined) return classifyCommandPolicy(command);
   const removal =
-    classifyRemovalPolicy(envelope.command) ??
-    classifyExposurePolicy(envelope.command);
+    classifyRemovalPolicy(command) ?? classifyExposurePolicy(command);
   if (removal !== undefined) return removal;
   const roleAuthority = roleAuthorityFor(envelope.agentType);
   if (!RESTRICTED_ACCESS_CLASSES.has(roleAuthority?.accessClass)) {
@@ -200,8 +202,9 @@ function shellWriteDecision({
       message: "Command may continue through native authorization.",
     };
   }
+  if (writes) return classifyWritePolicy({ paths: [] });
   const paths = extractShellWriteTargets({
-    command: envelope.command,
+    command,
     cwd: envelope.cwd,
     workspaceRoot,
   });
@@ -349,14 +352,26 @@ const NATIVE_EDIT_TOOLS = Object.freeze([
   "apply_patch",
 ]);
 
-// The native shell tool whose command this runtime can classify. Both providers
+// The native shell tools whose command this runtime can classify. Both providers
 // report `Bash` for shell execution: Claude reports its tool name directly, and
-// the Codex hooks reference states the same value reaches `tool_name`. The set
+// the Codex hooks reference states the same value reaches `tool_name`. Claude
+// reports its native PowerShell tool as `PowerShell`. The set
 // stays closed to what is documented, because a name added on speculation would
 // route an envelope this runtime cannot actually interpret into the classifier
 // instead of denying it. A name outside the set leaves the command unresolved,
 // which the shared command policy denies.
-const NATIVE_COMMAND_TOOLS = Object.freeze(["Bash"]);
+const NATIVE_COMMAND_TOOLS = Object.freeze(["Bash", "PowerShell"]);
+
+// The command text the POSIX rules judge. PowerShell text that cannot be read
+// comes back undefined, which the command policy denies. `writes` says a cmdlet
+// write is named, without its target.
+// ponytail: a caller whose writes are judged by path is refused such a write;
+// resolve cmdlet targets if those Roles need them.
+function readShellCommand({ command, toolName }) {
+  if (toolName !== "PowerShell" || typeof command !== "string")
+    return { text: command, writes: false };
+  return translatePowerShell(command) ?? { text: undefined, writes: false };
+}
 
 function nativeWritePaths(payload) {
   const toolInput = nativeToolInput(payload);
@@ -507,10 +522,12 @@ function briefAdmissionDecision({ envelope, workspaceRoot, shell }) {
     return undefined;
   }
   if (state === undefined || state === "current") return undefined;
+  const { text: command, writes } = readShellCommand(envelope);
   if (
     shell &&
+    !writes &&
     extractShellWriteTargets({
-      command: envelope.command,
+      command,
       cwd: envelope.cwd,
       workspaceRoot,
     }).length === 0
@@ -679,7 +696,7 @@ const CAPABILITY_POLICY_HANDLERS = Object.freeze({
       if (!NATIVE_COMMAND_TOOLS.includes(envelope.toolName)) {
         return classifyCommandPolicy(undefined);
       }
-      return classifyCommandPolicy(envelope.command);
+      return classifyCommandPolicy(readShellCommand(envelope).text);
     },
   }),
   "pre-edit-authority": Object.freeze({
@@ -709,7 +726,7 @@ const CAPABILITY_POLICY_HANDLERS = Object.freeze({
       // A native question writes nothing; it only spends the request's budget.
       if (NATIVE_QUESTION_TOOLS.includes(envelope.toolName))
         return questionBudgetDecision({ envelope, workspaceRoot });
-      // Claude's PreToolUse matcher sends every Bash call here, including the
+      // Claude's PreToolUse matcher sends every shell call here, including the
       // ones no permission prompt would ever see.
       if (NATIVE_COMMAND_TOOLS.includes(envelope.toolName)) {
         const decision = shellWriteDecision({

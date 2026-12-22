@@ -1,6 +1,6 @@
 ---
 title: "Codex Provider Notes"
-version: "2.20.6"
+version: "2.20.7"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -177,8 +177,8 @@ for `rm -rf _workspace/test.md` and reported "Blocked by hook: Command is
 blocked by shared safety policy." from PreToolUse; the file was not deleted.
 
 This classification is a best-effort layer, chosen by the operator on
-2026-10-14. It reads command text with a POSIX lexer plus a fail-closed word
-check for PowerShell and cmd syntax, so it catches common and moderately
+2026-10-14. It reads command text with a POSIX lexer after translating PowerShell,
+plus a fail-closed word check for cmd syntax, so it catches common and moderately
 obfuscated removals but cannot be complete: a .NET call such as
 `[IO.Directory]::Delete()` or a `.Delete()` method in a pipeline is not covered.
 The operator's approval prompt remains the control; a finding that another
