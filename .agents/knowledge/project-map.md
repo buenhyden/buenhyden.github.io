@@ -1,6 +1,6 @@
 ---
 title: "Repository Project Map"
-version: "2.0.4"
+version: "2.0.5"
 type: "governance/knowledge"
 status: "active"
 owner: "doc-governor"
@@ -34,12 +34,12 @@ The four areas below are the top-level division a reader needs before choosing a
 scope. Exact write ownership is decided by
 [`../governance/scopes.md`](../governance/scopes.md), not here.
 
-| Area           | Roots                                                               | What it is                                                                                                  |
-| :------------- | :------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------- |
-| Site           | `src/`, `config/`, `public/`, `root-files/`                         | Next.js App Router application, typed JSON configs/schemas, optimized images and prebuild static feeds      |
-| Public content | `content/`                                                          | Published bilingual entries, topics, series, and profile pages                                              |
-| Governance     | `.agents/`, `.claude/`, `.codex/`, `docs/`                          | Agent policies, Roles, Skills, provider bindings and the SDLC record                                        |
-| Automation     | `scripts/`, `tests/`, `.github/`, `.husky/`, `.agents/evaluations/` | Prebuild/audit/validation scripts, test suites, self-contained CI/Pages workflows, Git hooks, eval evidence |
+| Area           | Roots                                                               | What it is                                                                                                                                                      |
+| :------------- | :------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site           | `src/`, `config/`, `public/`, `root-files/`                         | Next.js App Router application, typed JSON configs/schemas, optimized images and prebuild static feeds; `root-files/` holds the files served from the site root |
+| Public content | `content/`                                                          | Published bilingual entries, topics, series, and profile pages                                                                                                  |
+| Governance     | `.agents/`, `.claude/`, `.codex/`, `docs/`                          | Agent policies, Roles, Skills, provider bindings and the SDLC record                                                                                            |
+| Automation     | `scripts/`, `tests/`, `.github/`, `.husky/`, `.agents/evaluations/` | Prebuild/audit/validation scripts, test suites, self-contained CI/Pages workflows, Git hooks, eval evidence                                                     |
 
 `config/` holds site configuration (`config/site/`), taxonomy and DRP policy
 (`config/taxonomy/`), JSON schemas (`config/schemas/`), and content templates

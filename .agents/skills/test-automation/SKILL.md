@@ -3,7 +3,7 @@ name: "test-automation"
 description: "A test automation pipeline in which qa-engineer owns strategy, implementation, focused execution, integration and boundary checks, and risk-based coverage analysis while qa-reviewer provides independent read-only acceptance. Use this skill for requests like 'automate tests', 'write test code', 'create unit tests', 'write integration tests', 'analyze test coverage', 'create a test strategy', 'define the test commands CI should run', and 'design test pyramid'. CI workflow edits belong to devops-implementer; E2E/UI browser execution and load-test execution remain outside this skill."
 metadata:
   title: "Test Automation — Test Automation Pipeline"
-  version: "2.7.6"
+  version: "2.7.7"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -55,7 +55,7 @@ evidence to `qa-reviewer` for independent, read-only acceptance.
 | Strategy      | Method                               | Purpose                                                                 |
 | ------------- | ------------------------------------ | ----------------------------------------------------------------------- |
 | Handoff-based | `handoff:<label>` via agent messages | Share test design and review artifacts without repository scratch files |
-| Message-based | targeted agent messages              | Real-time delivery of key information, fix requests                     |
+| Message-based | orchestrator relays to an agent      | Key information, fix requests                                           |
 | Task-based    | owning Task progress                 | Progress tracking, dependency management                                |
 
 Runtime and Handoff Acceptance:

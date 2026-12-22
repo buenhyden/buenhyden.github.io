@@ -3,7 +3,7 @@ name: "code-reviewer"
 description: "Full pipeline for automated code review. An agent team collaborates to systematically review 4 domains: style, security, performance, and architecture. Use this skill for any code review task including 'review this code', 'look at this code', 'code inspection', 'PR review', 'code quality analysis', 'security review', 'performance review', 'architecture review', 'code style check', etc. Also supports requests for specific domains only. Do NOT use for a publication pull request (use publication-pull-request-review). Note: actual CI/CD integration, auto-fix, and Git commit/merge operations are outside the scope of this skill."
 metadata:
   title: "Code Reviewer — Automated Code Review Pipeline"
-  version: "1.10.6"
+  version: "1.10.7"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -52,11 +52,11 @@ Extension skills that enhance each agent's domain expertise:
 | `vulnerability-patterns` | security-analyst                           | Repository CWE patterns, reachable entry/sink evidence and safe alternatives        |
 | `refactoring-catalog`    | architecture-reviewer, performance-analyst | Observed symptoms, behavior-preserving changes, caller risk and regression evidence |
 
-| Strategy      | Method                               | Purpose                                                         |
-| ------------- | ------------------------------------ | --------------------------------------------------------------- |
-| Handoff-based | `handoff:<label>` via agent messages | Share primary review artifacts without repository scratch files |
-| Message-based | orchestrator relays to a reviewer    | Key information and additional analysis requests                |
-| Task-based    | owning Task progress                 | Progress tracking, dependency management                        |
+| Strategy      | Method                               | Purpose                                                                                |
+| ------------- | ------------------------------------ | -------------------------------------------------------------------------------------- |
+| Handoff-based | `handoff:<label>` via agent messages | Share primary review artifacts without repository scratch files, except the input diff |
+| Message-based | orchestrator relays to a reviewer    | Key information and additional analysis requests                                       |
+| Task-based    | owning Task progress                 | Progress tracking, dependency management                                               |
 
 Handoff label convention: `handoff:<domain>-review`.
 
@@ -114,8 +114,8 @@ Phase 1: Preparation (Performed directly by the orchestrator):
    - **Review Scope** (optional): If only specific domains were requested
    - **Context** (optional): PR description, related issues, change rationale
    - **Style Guide** (optional): Team-specific conventions
-2. Package the scope and source references as `handoff:review-input`. The reviewers
-   have no shell, so save the diff under `.workspace/` and pass its path with the
+2. Package the scope and source references as `handoff:review-input`. When a reviewer
+   has no shell, save the diff under `.workspace/` and pass its path; always pass the
    base and head revisions.
 3. Identify the target code and determine the review scope.
 4. Pass existing user-provided artifacts by reference or message and skip the corresponding phase.
