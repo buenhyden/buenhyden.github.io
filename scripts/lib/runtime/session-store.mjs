@@ -383,15 +383,16 @@ export function readSpoolFile(file) {
   return records;
 }
 
-/** Whether a parsed observation line carries the identity and time indexing needs. */
-const indexable = (record) =>
-  typeof record?.observation_id === "string" &&
-  record.observation_id !== "" &&
-  Number.isFinite(
-    Date.parse(
-      record.first_observed_at ?? record.observed_at ?? record.captured_at,
-    ),
+/** Whether indexSessionRecord accepts a parsed observation line: its identity, and a time whose expiry is still a date. */
+const indexable = (record) => {
+  const id = record?.event_id ?? record?.observation_id;
+  if (typeof id !== "string" || !id || id !== record.observation_id)
+    return false;
+  const stamp = Date.parse(
+    record.first_observed_at ?? record.observed_at ?? record.captured_at,
   );
+  return Number.isFinite(new Date(stamp + 90 * DAY_MS).getTime());
+};
 
 /**
  * The ingest position of a record: its first observation fixes its sequence and
@@ -627,8 +628,9 @@ export function sessionSnapshot(root) {
     const seen = new Set(records.map((record) => record.event_id));
     for (const file of observationFiles(root))
       for (const record of readSpoolFile(file)) {
+        if (!indexable(record)) continue;
         const id = record.observation_id;
-        if (!id || seen.has(id)) continue;
+        if (seen.has(id)) continue;
         const indexed = indexSessionRecord(db, record);
         if (indexed.ingest_seq) {
           seen.add(id);

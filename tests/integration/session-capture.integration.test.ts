@@ -9,6 +9,7 @@ import {
   sessionStatus,
 } from "../../scripts/lib/runtime/session-capture.mjs";
 import {
+  readSessionRecords,
   readSessionRuntime,
   runtimePath,
 } from "../../scripts/lib/runtime/session-store.mjs";
@@ -117,10 +118,21 @@ describe("session capture store", () => {
       });
     fs.writeFileSync(
       file,
-      [line("aged", NOW - 91 * DAY), "null", "{}", line("kept", NOW), ""].join(
-        "\n",
-      ),
+      [
+        line("aged", NOW - 91 * DAY),
+        "null",
+        "{}",
+        line("no-expiry", 8.64e15),
+        line("two-ids", NOW).replace("{", '{"event_id":1,'),
+        line("kept", NOW),
+        "",
+      ].join("\n"),
     );
+    expect(
+      readSessionRecords(root).map(
+        (record: { observation_id: string }) => record.observation_id,
+      ),
+    ).toEqual(["aged", "kept"]);
 
     capture("today", "fresh", NOW);
     const [gap, kept, ...rest] = fs
@@ -128,7 +140,7 @@ describe("session capture store", () => {
       .trim()
       .split("\n")
       .map((text) => JSON.parse(text));
-    expect(gap).toMatchObject({ kind: "capture-gap", gap_count: 2 });
+    expect(gap).toMatchObject({ kind: "capture-gap", gap_count: 4 });
     expect(kept.observation_id).toBe("kept");
     expect(rest).toEqual([]);
   });
