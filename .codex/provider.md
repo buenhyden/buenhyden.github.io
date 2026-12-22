@@ -1,6 +1,6 @@
 ---
 title: "Codex Provider Notes"
-version: "2.20.5"
+version: "2.20.6"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -59,10 +59,12 @@ Root AGENTS.md, .codex native files, and common Skill discovery through
 - Observed 2026-09-27: Codex CLI 0.157.1 offers every project Role to
   `spawn_agent`, and a project manifest replaces a personal agent of the same
   name; 0.155.1 offered almost none. Ask a session for its `spawn_agent` roles
-  before relying on a Role under an older CLI. A spawned Role takes its model,
-  effort and `developer_instructions` from its manifest but
-  [inherits the parent's sandbox and approvals](https://learn.chatgpt.com/docs/agent-configuration/subagents),
-  so run a read-only Role from a read-only parent session.
+  before relying on a Role under an older CLI.
+- A spawned Role takes its model, effort and `developer_instructions` from its
+  manifest. Per the
+  [provider documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents),
+  it inherits the parent's sandbox and approvals, so run a read-only Role from a
+  read-only parent session.
 - The Codex bindings use the GPT-6 family; each class's model and effort come
   from the model-routing registry, which follows the newest released models
   rather than what one subscription offers. `gpt-6.3-astra` is limited to the

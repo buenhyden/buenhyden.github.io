@@ -3,7 +3,7 @@ name: "test-automation"
 description: "A test automation pipeline in which qa-engineer owns strategy, implementation, focused execution, integration and boundary checks, and risk-based coverage analysis while qa-reviewer provides independent read-only acceptance. Use this skill for requests like 'automate tests', 'write test code', 'create unit tests', 'write integration tests', 'analyze test coverage', 'create a test strategy', 'integrate tests into CI', and 'design test pyramid'. E2E/UI browser execution and load-test execution remain outside this skill."
 metadata:
   title: "Test Automation — Test Automation Pipeline"
-  version: "2.7.3"
+  version: "2.7.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -129,11 +129,11 @@ Examples:
 
 Normal Flow:
 
-**Prompt**: "Add tests for the client search in `src/lib/client-search.ts`. Its edge cases are not covered."
+**Prompt**: "Add tests for the client search in `src/lib/client-search.ts`. Its edge cases are not fully covered."
 **Expected Result**:
 
 - Strategy: Vitest with the existing suite layout, risk-based priorities
-- Unit: Empty query, no match and tag match cases under `tests/unit/`
+- Unit: Missing cases such as an empty query, under `tests/unit/`
 - Integration: Only when the change crosses the generated search index, under `tests/integration/`
 - Coverage: Per-module gap analysis, P0/P1 additional test suggestions
 - Review: Full consistency verification across all items

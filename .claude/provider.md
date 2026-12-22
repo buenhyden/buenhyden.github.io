@@ -1,6 +1,6 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.6"
+version: "1.18.7"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -181,8 +181,8 @@ Skill folders. Fresh provider observations and required trust remain separate.
 - Do not edit or document `.claude/settings.local.json`; it is an ignored local
   override.
 
-- Run heavy test groups separately from other shell calls: the pre-edit hook
-  has a 15-second limit and blocks the call when it times out under load.
+- Run heavy test groups separately from other shell calls: under load the hook
+  adapter denies a call after 10 seconds, inside its 15-second native limit.
 - For bulk edits, use Edit or `sed` with explicit file names; the shared hook
   can refuse an inline multi-file script.
 - Prefer JIT reads from `.agents/**` over broad context loading.

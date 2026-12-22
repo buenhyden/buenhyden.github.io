@@ -1,6 +1,6 @@
 ---
 title: "Agent Harness and Automation Policy"
-version: "2.1.2"
+version: "2.1.3"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -71,10 +71,12 @@ An Antigravity agent file cannot name a model: its
 [`model` field](https://antigravity.google/docs/subagents) takes only `inherit`,
 `flash` or `pro`, and no documentation maps a tier to a model. The planning and
 frontier Roles therefore use `inherit` and follow the session model. Start the
-session on the newest Gemini planning model, which `agy models` lists:
+session on the newest Gemini planning model (Gemini Neon as of 2026-12-22), with
+the ID that `agy models` lists for it at `High`:
 
 ```bash
-agy --model gemini-4-neon-high
+agy models
+agy --model <model-id>
 ```
 
 A session started on another model runs those Roles on that model. The balanced
