@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.3](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.9.2...buenhyden.github.io-v0.9.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **agents:** close review gaps in roles, ads policy and triage ([84db637](https://github.com/buenhyden/buenhyden.github.io/commit/84db6379fba1eb27087aff2a66ded62b7b3669a3))
+
 ## [0.9.2](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.9.1...buenhyden.github.io-v0.9.2) (2026-12-22)
 
 
