@@ -1,10 +1,10 @@
 ---
 title: "연구 참조 색인"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "references"
 ---
 
@@ -48,8 +48,6 @@ Active Documents:
 - [참조 자료 안내](../README.md)
 
 ### Checks
-
-Verification:
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check

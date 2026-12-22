@@ -18,7 +18,7 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: Help a reader complete one task. 실제 독자와 이 문서로 수행할 일을 설명한다. 첫 줄에 `독자 목적: tutorial|how-to|reference|explanation` 중 하나를 적는다. -->
+<!-- 작성 규칙: Help a reader complete one task. 실제 독자와 이 문서로 수행할 일을 설명한다. 첫 줄에 `독자 목적: tutorial|how-to|reference|explanation` 중 하나를 적는다. 독자가 얻는 결과를 적는다. -->
 
 독자 목적: {{READER_NEED}}
 
@@ -26,7 +26,7 @@ scope:
 
 ### 책임과 적용 범위
 
-<!-- 작성 규칙: Owns the procedure, prerequisites and verification for that task. 적용 대상과 제외 범위를 설명한다. -->
+<!-- 작성 규칙: Owns the procedure, prerequisites and verification for that task. 적용 대상과 제외 범위를 설명한다. 이 Guide가 다루지 않는 일과 그 일을 소유한 문서를 적는다. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -34,35 +34,13 @@ scope:
 
 ### 입력과 전제
 
-<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. -->
+<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. 필요한 지식, 도구 판본, 시작 상태, 접근 권한과 승인, 보호 대상을 적는다. -->
 
 {{INPUTS_AND_PRECONDITIONS}}
 
 ### 본문과 규칙
 
-<!-- 작성 규칙: 독자의 목적과 전제 · 설명과 사용 예 · 결과 확인 · 관련 참조. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
-
-#### Purpose
-
-##### Outcome
-
-<!-- 작성 규칙: 독자가 얻는 결과와 이 Guide가 다루지 않는 일, 그 일을 소유한 문서를 적는다. -->
-
-{{OUTCOME}}
-
-#### Prerequisites
-
-##### Environment
-
-<!-- 작성 규칙: 필요한 지식, 도구 판본, 입력과 시작 상태를 적는다. -->
-
-{{ENVIRONMENT}}
-
-##### Authority
-
-<!-- 작성 규칙: 필요한 접근 권한과 승인, 보호 대상을 적는다. -->
-
-{{AUTHORITY}}
+<!-- 작성 규칙: 설명과 사용 예 · 실패 대응과 다음 조치. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
 #### Procedure
 
@@ -71,12 +49,6 @@ scope:
 <!-- 작성 규칙: 실제 확인한 정상 흐름을 적고 명령 순서는 소유 Runbook으로 연결한다. 순서가 있는 절차는 `Step | Action | Expected Result | On Failure` 표로 적는다. tutorial은 작은 단계와 단계별 기대 관찰, how-to는 상황별 절차, reference는 정확한 옵션·필드·제약, explanation은 맥락·이유·대안·관계를 담는다. -->
 
 {{STEPS}}
-
-##### Expected Results
-
-<!-- 작성 규칙: 결과 확인 방법과 성공·실패 관측을 적는다. -->
-
-{{EXPECTED_RESULTS}}
 
 #### Troubleshooting
 
@@ -102,7 +74,7 @@ scope:
 
 ### 확인 기준
 
-<!-- 작성 규칙: 성공·실패 조건과 실제 검증 근거를 기록한다. 문서 lifecycle과 실행·검증·인수를 구분한다. -->
+<!-- 작성 규칙: 성공·실패 조건과 실제 검증 근거를 기록한다. 문서 lifecycle과 실행·검증·인수를 구분한다. 결과 확인 방법과 성공·실패 관측을 적는다. -->
 
 {{VERIFICATION_CRITERIA}}
 

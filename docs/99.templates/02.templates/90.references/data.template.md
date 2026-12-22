@@ -24,7 +24,7 @@ scope:
 
 ### 책임과 적용 범위
 
-<!-- 작성 규칙: Owns the result and how it was produced. 적용 대상과 제외 범위를 설명한다. -->
+<!-- 작성 규칙: Owns the result and how it was produced. 적용 대상과 제외 범위를 설명한다. 관측 단위와 범위, 권한의 한계를 적는다. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -38,21 +38,7 @@ scope:
 
 ### 본문과 규칙
 
-<!-- 작성 규칙: 자료 출처와 획득 범위 · 형식·필드 의미 · 품질·유효성·제약 · 소비자와 사용 방법. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
-
-#### Purpose
-
-##### Consumers
-
-<!-- 작성 규칙: State the data's intended use and the current consumers that read it. -->
-
-{{CONSUMERS}}
-
-##### Boundaries
-
-<!-- 작성 규칙: State the unit of observation, the observation scope and the authority limits. -->
-
-{{BOUNDARIES}}
+<!-- 작성 규칙: 자료 출처와 획득 범위 · 형식·필드 의미 · 품질·유효성·제약. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
 #### Provenance
 
@@ -88,7 +74,7 @@ scope:
 
 ### 적용 방법
 
-<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. -->
+<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. 자료의 의도한 용도와 현재 소비자를 적는다. -->
 
 {{APPLICATION_METHOD}}
 

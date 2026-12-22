@@ -1,10 +1,10 @@
 ---
 title: "공통 에이전트 거버넌스"
-version: "3.1.1"
+version: "3.1.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # 공통 에이전트 거버넌스
@@ -27,8 +27,6 @@ updated: "2026-12-22"
 ## Current Contents
 
 ### Paths
-
-직접 자식과 관련 원본은 아래 탐색 링크에서 확인합니다.
 
 Authority:
 
@@ -91,8 +89,6 @@ Stage 99 Registry, 이 라우터와 교차 링크 검사 범위를 한 변경에
 - [공통 지식 안내](knowledge/README.md)
 
 ### Checks
-
-Verification:
 
 검증 선택과 증거의 수준은 [품질 정책](../docs/00.workspace/04.quality/0002-quality.md)이 소유합니다.
 공통 루트나 공급자 연결 변경은 관련 가져오기·문서·링크와 집중 런타임 검증을

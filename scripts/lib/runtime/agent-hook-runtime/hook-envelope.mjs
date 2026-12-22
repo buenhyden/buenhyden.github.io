@@ -610,7 +610,7 @@ function captureHandler(kind) {
         decision = {
           outcome: "allow",
           code: "SESSION_CAPTURE_DEGRADED",
-          message: "Session event was not captured.",
+          message: "Session capture or its retention failed.",
         };
       }
       if (

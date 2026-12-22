@@ -17,13 +17,13 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: Give people the project's entry point: purpose, map, first steps and references. 실제 독자와 이 문서로 수행할 일을 설명한다. -->
+<!-- 작성 규칙: Give people the project's entry point: purpose, map, first steps and references. 실제 독자와 이 문서로 수행할 일을 설명한다. 프로젝트의 목적과 실제로 지원하는 범위를 적는다. -->
 
 {{PURPOSE_AND_READERS}}
 
 ### 책임과 적용 범위
 
-<!-- 작성 규칙: Owns the repository's human entry and its map of canonical entry points. 적용 대상과 제외 범위를 설명한다. -->
+<!-- 작성 규칙: Owns the repository's human entry and its map of canonical entry points. 적용 대상과 제외 범위를 설명한다. 비목표를 적는다. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -31,37 +31,15 @@ scope:
 
 ### 입력과 전제
 
-<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. -->
+<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. 실제로 필요한 도구, 환경과 권한을 적는다. -->
 
 {{INPUTS_AND_PRECONDITIONS}}
 
 ### 본문과 규칙
 
-<!-- 작성 규칙: 해당 경로의 목적 · 현행 내용과 소유자 · 읽기·사용 순서 · 관련 링크. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
+<!-- 작성 규칙: 현행 내용과 소유자. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
 <!-- 작성 규칙: README 본문은 한국어 `합니다` 체로 작성한다. -->
-
-#### Purpose
-
-##### Outcome
-
-<!-- 작성 규칙: 프로젝트의 목적, 실제로 지원하는 범위와 비목표를 적는다. -->
-
-{{OUTCOME}}
-
-#### Getting Started
-
-##### Prerequisites
-
-<!-- 작성 규칙: 실제로 필요한 도구, 환경과 권한을 적는다. -->
-
-{{PREREQUISITES}}
-
-##### First Use
-
-<!-- 작성 규칙: 시작 명령, 검사와 기대 결과를 적는다. -->
-
-{{FIRST_USE}}
 
 #### Repository Map
 
@@ -91,7 +69,7 @@ scope:
 
 ### 적용 방법
 
-<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. -->
+<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. 시작 명령, 검사와 기대 결과를 적는다. -->
 
 {{APPLICATION_METHOD}}
 

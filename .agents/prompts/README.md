@@ -1,10 +1,10 @@
 ---
 title: "공통 프롬프트 계약"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/stage-readme"
 status: "active"
 owner: "prompt-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # 공통 프롬프트 계약
@@ -38,8 +38,6 @@ Out of Scope:
 ## Current Contents
 
 ### Paths
-
-직접 자식과 관련 원본은 아래 탐색 링크에서 확인합니다.
 
 해당 계약의 `Invocation`이 지정하는 시점에 읽습니다. 읽기가 승인이나 범위 확대를
 뜻하지 않습니다. [승인 정책](../../docs/00.workspace/04.quality/0003-approval.md)과

@@ -1,10 +1,10 @@
 ---
 title: "에이전트 하네스 평가 증거"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # 에이전트 하네스 평가 증거
@@ -68,8 +68,6 @@ Local Constraints:
 - [활성 Skill 구성원](../skills/README.md)
 
 ### Checks
-
-Verification:
 
 평가 문서를 추가하거나 고치면 문서 형식·링크와 에이전트 연결 검사를 선택합니다.
 여기에 나열된 명령은 실행 결과가 아닙니다.

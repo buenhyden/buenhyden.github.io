@@ -167,25 +167,31 @@ export function projectRequirementRows(
  */
 export function envelopeSections(sections) {
   const covered = commonDocumentContract.covered_role_sections;
-  const isCovered = (title) => Object.hasOwn(covered, title);
+  // A key is a bare title, or `Parent/Child` when the title alone is ambiguous.
+  const isCovered = (title, parent) =>
+    Object.hasOwn(covered, title) ||
+    Object.hasOwn(covered, `${parent}/${title}`);
   const dropped = [];
   let tree;
   if (sections.tree) {
     tree = [];
     for (const node of sections.tree) {
       const all = node.children ?? [];
-      const children = all.filter(({ title }) => !isCovered(title));
+      const children = all.filter(({ title }) => !isCovered(title, node.title));
       if (all.length ? children.length === 0 : isCovered(node.title)) {
         dropped.push(node.title);
         continue;
       }
       for (const { title } of all)
-        if (isCovered(title)) dropped.push(`${node.title}/${title}`);
+        if (isCovered(title, node.title))
+          dropped.push(`${node.title}/${title}`);
       tree.push({ ...node, children });
     }
   } else {
     dropped.push(
-      ...[...sections.required, ...sections.optional].filter(isCovered),
+      ...[...sections.required, ...sections.optional].filter((title) =>
+        isCovered(title),
+      ),
     );
   }
   const keep = (titles) =>

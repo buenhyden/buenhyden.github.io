@@ -282,11 +282,6 @@ export function captureEvent({
     agentId ?? null,
     eventId ? null : (redacted?.text ?? null),
   ]);
-  if (
-    sessionStorageBytes(root) >=
-    SESSION_LIMITS.bytes - SESSION_LIMITS.content
-  )
-    purgeSessions(root, { now });
   // The generation this event is admitted under; a pending envelope keeps it.
   let admitted;
   try {
@@ -294,10 +289,20 @@ export function captureEvent({
   } catch {
     // No identity: the store open below reports why.
   }
+  let indexed;
+  let purgeDue = false;
   try {
+    // Near the size limit, make room first; a closed store spools the event.
+    if (
+      sessionStorageBytes(root) >=
+      SESSION_LIMITS.bytes - SESSION_LIMITS.content
+    )
+      purgeSessions(root, { now });
     const done = [];
-    const indexed = withSessionTransaction(root, (db) => {
+    indexed = withSessionTransaction(root, (db) => {
       const meta = storeMeta(db);
+      purgeDue =
+        Math.abs(now.getTime() - runtimeValue(db, "purged_at", 0)) >= DAY_MS;
       done.push(...ingestPending(db, root, provider, sessionId, meta, now));
       return captureRecord(
         db,
@@ -308,11 +313,18 @@ export function captureEvent({
       );
     });
     for (const consumed of done) fs.rmSync(consumed, { force: true });
-    return indexed;
   } catch (error) {
     if (!PENDABLE.has(error?.code)) throw error;
     return spoolPending(root, record, identityInput, error.code, admitted);
   }
+  // Retention runs once a day, after the event is stored. A failure here is
+  // reported as degraded capture, and the next event tries again. Events left
+  // pending by sessions that ended are ingested first, so they expire too.
+  if (purgeDue) {
+    ingestAllPending(root, { now });
+    purgeSessions(root, { now });
+  }
+  return indexed;
 }
 
 // A store that is temporarily closed to writers keeps the event pending.
@@ -323,6 +335,7 @@ const PENDABLE = new Set([
   "VERIFY_TOKEN_INVALID",
 ]);
 const PENDING_LIMIT_BYTES = 1024 * 1024;
+const DAY_MS = 86_400_000;
 
 const storeMeta = (db) =>
   Object.fromEntries(

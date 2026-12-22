@@ -19,7 +19,7 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: Plan how a Spec is implemented, verified and promoted. 실제 독자와 이 문서로 수행할 일을 설명한다. -->
+<!-- 작성 규칙: Plan how a Spec is implemented, verified and promoted. 실제 독자와 이 문서로 수행할 일을 설명한다. 부모 Spec을 인용하고 이 Plan이 내놓는 결과를 적는다. -->
 
 {{PURPOSE_AND_READERS}}
 
@@ -33,7 +33,7 @@ scope:
 
 ### 입력과 전제
 
-<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. -->
+<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. 작업에 필요한 기존 계약, 소비자, 권한, 환경과 근거가 되는 Architecture·ADR 소유자를 적는다. -->
 
 {{INPUTS_AND_PRECONDITIONS}}
 
@@ -42,12 +42,6 @@ scope:
 <!-- 작성 규칙: 작업 단위와 소비자 · 의존성과 병렬 가능 범위 · 소유 경로·권한·자원 · 구현·검증·복구 계획. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
 #### Overview
-
-##### Outcome
-
-<!-- 작성 규칙: Cite the parent Spec and state what this Plan delivers. -->
-
-{{OUTCOME}}
 
 ##### Constraints
 
@@ -62,14 +56,6 @@ scope:
 {{CONSTRAINTS}}
 
 #### Dependencies
-
-##### Prerequisites
-
-<!-- 작성 규칙: Name the existing contracts, consumers, permissions and
-     environment the work needs, including the Architecture or ADR owners it
-     relies on. -->
-
-{{PREREQUISITES}}
 
 ##### Shared Resources
 

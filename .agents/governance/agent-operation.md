@@ -1,6 +1,6 @@
 ---
 title: "Agent Operation Policy"
-version: "2.0.3"
+version: "2.0.5"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -265,8 +265,10 @@ writes.
 No hook creates that state. In a clone without `.workspace-memory/`, session
 capture stores nothing and reports `SESSION_CAPTURE_DEGRADED`, the question
 budget is not counted and no brief can be admitted; the edit and command rules
-still apply. The agent then keeps the question budget itself. Initializing the
-store starts keeping redacted session content, so the operator decides it.
+still apply. The agent then keeps the question budget itself. Only the operator
+turns the store on, with `node scripts/ops/session-capture.mjs enable`, because
+from then on redacted session content is kept. Deleting `.workspace-memory/`
+turns it off and removes everything kept.
 
 `scripts/ops/workspace-memory.mjs` is in the tree but its use is not adopted: no
 agent writes a memory record here, and a Task never cites one. Adopting it needs
@@ -288,8 +290,9 @@ them automatically.
 - **What is kept.** `prompt-capture` keeps selected visible requests and
   corrections; `turn-capture` keeps only the native last assistant message,
   never transcript bodies or hidden reasoning; `tool-capture` keeps exit code,
-  outcome and reason category only. Values a hook does not send stay empty
-  rather than invented.
+  outcome and reason category only. Claude sends none of these on success and no
+  failure event is bound, so its tool results stay `unknown`. Values a hook does
+  not send stay empty rather than invented.
 - **Redaction.** Before anything is written, private keys, `key=value` secrets,
   bearer tokens, known token formats, email addresses and phone and resident
   numbers become `[REDACTED]`. This is a heuristic, not a guarantee. An input
@@ -297,7 +300,11 @@ them automatically.
 - **Location and retention.** Events go to `sessions.sqlite3` through
   `scripts/lib/runtime/session-capture.mjs` and `session-store.mjs`; when the
   store is busy they wait in a bounded pending spool. Selected content expires
-  after 30 days and metadata after 90, from original occurrence. Any process
+  after 30 days. The redacted summary and the metadata expire after 90, as the
+  contract sets; the summary copies lines of the content, so a short prompt stays
+  readable for 90 days. Both count from original occurrence. Once a
+  day a capture removes what expired; with no new session nothing runs, so
+  use `node scripts/ops/session-capture.mjs purge`. Any process
   running as the same user can read the files.
 - **Reliability.** A failed capture never blocks the prompt or the turn: the
   hook answers allow and reports the degradation. Sessions run without project

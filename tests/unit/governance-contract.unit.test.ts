@@ -36,14 +36,33 @@ describe("Governance contracts", () => {
       tree: [
         {
           title: "Purpose",
-          children: [{ title: "Audience" }, { title: "Outcome" }],
+          children: [{ title: "Audience" }, { title: "Trigger" }],
         },
         { title: "Responsibility", children: [{ title: "Purpose" }] },
       ],
     });
     expect(tree.dropped).toEqual(["Purpose/Audience", "Responsibility"]);
     expect(tree.sections.tree).toEqual([
-      { title: "Purpose", children: [{ title: "Outcome" }] },
+      { title: "Purpose", children: [{ title: "Trigger" }] },
     ]);
+
+    // "Parent/Child" covers the child under that parent only.
+    const scoped = envelopeSections({
+      required: ["Preflight", "Boundaries", "Purpose"],
+      optional: [],
+      tree: [
+        {
+          title: "Preflight",
+          children: [{ title: "Authority" }, { title: "Environment" }],
+        },
+        { title: "Boundaries", children: [{ title: "Authority" }] },
+        {
+          title: "Purpose",
+          children: [{ title: "Boundaries" }, { title: "Trigger" }],
+        },
+      ],
+    });
+    expect(scoped.dropped).toEqual(["Preflight", "Purpose/Boundaries"]);
+    expect(scoped.sections.required).toEqual(["Boundaries", "Purpose"]);
   });
 });
