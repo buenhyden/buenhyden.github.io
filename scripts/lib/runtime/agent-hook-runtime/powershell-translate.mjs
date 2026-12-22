@@ -20,20 +20,23 @@ const REDIRECT = /[1-6*]?>(?:&[12]|>)?/y;
 const VARIABLE =
   /\$(?:\{([^}]*)\}|((?:env|global|local|private|script|using|variable):\w+|\w+|[?$^]))/iy;
 const ASSIGNMENT =
-  /(?:\[[^\]\n'"]*\]+\s*)*\$(?:\{[^}\n]*\}|[\w:]+)(?:\.\w+|\[(?:[^\]\n$(]|\$\w+)*\])*(?:\s*,\s*\$[\w:]+)*\s*(?:[-+*/%]|\?\?)?=(?!=)/y;
+  /(?:\[[^\]\n'"]*\]+\s*)*\$(?:\{[^}\n]*\}|[\w:]+)(?:\.\w+|\[(?:[^\]\n$(]|\$\w+\b)*\])*(?:\s*,\s*\$[\w:]+)*\s*(?:[-+*/%]|\?\?)?=(?!=)/y;
+const ASSIGNMENT_TAIL = /(?:\.\w+|\[[^\]\n$(]*\])*\s*(?:[-+*/%]|\?\?)?=(?!=)/y;
 const HASH_KEY = /(?:[\w.-]+|'[^'\n]*'|"[^"$`\n]*"|\$\w+)\s*=/y;
 const ESCAPES = { 0: "", a: "\x07", b: "\b", f: "\f", n: "\n", r: "\r" };
 Object.assign(ESCAPES, { t: "\t", v: "\v" });
 
 // Keywords whose parentheses and braces hold the commands; the rest is syntax.
 const BLOCK_KEYWORDS = new Set(
-  "if elseif while until for foreach switch catch trap function filter param class enum data".split(
+  "if elseif while until for foreach switch catch trap function filter workflow configuration class enum data".split(
     " ",
   ),
 );
 // Keywords a command or block may follow directly.
 const PREFIX_KEYWORDS = new Set(
-  "else do try finally begin process end clean return throw exit".split(" "),
+  "else do try finally begin process end clean dynamicparam return throw exit".split(
+    " ",
+  ),
 );
 const FETCHERS = new Set(
   "curl wget iwr irm invoke-webrequest invoke-restmethod".split(" "),
@@ -44,7 +47,7 @@ const ENVIRONMENT_READERS = new Set(
   ),
 );
 const WRITERS = new Set(
-  "set-content sc add-content ac clear-content clc set-item si out-file tee-object tee new-item ni mkdir md copy-item cpi cp copy move-item mi mv move rename-item rni ren remove-item ri rm del erase rd rmdir expand-archive compress-archive start-process saps start".split(
+  "set-content sc add-content ac clear-content clc set-item si out-file tee-object tee new-item ni mkdir md copy-item cpi cp copy move-item mi mv move rename-item rni ren remove-item ri rm del erase rd rmdir expand-archive compress-archive start-transcript start-process saps start pwsh powershell cmd".split(
     " ",
   ),
 );
@@ -89,8 +92,13 @@ function startedCommand(words) {
   return file === undefined ? "echo" : [file.posix, ...args].join(" ");
 }
 
-function read(source) {
+function read(script) {
+  // PowerShell also ends a line at a lone carriage return.
+  const source = script.replace(/\r\n?/gu, "\n").replaceAll("\u0085", " ");
   const hoisted = [];
+  // Texts of the groups in the current statement, kept beside it so that a
+  // pipeline still feeds the commands of a block.
+  let groups = [];
   let index = 0;
   let depth = 0;
   let writes = false;
@@ -143,7 +151,7 @@ function read(source) {
   function addSubexpression(word) {
     index += 2;
     const group = statements(")");
-    hoisted.push(group.text);
+    groups.push(group.text);
     // Bash refuses a fetch whose output is expanded into a word as well.
     if (group.fetches) refuse();
     word.dynamic = true;
@@ -232,14 +240,15 @@ function read(source) {
   function readWord() {
     const word = { plain: "", posix: "", dynamic: false, bare: true };
     const start = index;
-    // A member name built from a string, variable or expression cannot be read.
+    // A call whose member name is a string, variable or expression cannot be read.
+    let computed = false;
     const memberPending = () =>
       index > start &&
       /[$[.:]/u.test(source[start]) &&
       (source[index - 1] === "." || source.startsWith("::", index - 2));
     while (index < source.length && !WORD_END.test(source[index])) {
       const character = source[index];
-      if (/['"$\u2018-\u201e]/u.test(character) && memberPending()) refuse();
+      if (/['"$\u2018-\u201e]/u.test(character)) computed ||= memberPending();
       if (SINGLE_QUOTES.includes(character)) {
         word.bare = false;
         addLiteral(word);
@@ -290,9 +299,10 @@ function read(source) {
         index += 1;
       }
     }
+    const pending = memberPending();
     if (
-      memberPending() &&
-      (source[index] === "(" || source.startsWith("::", index - 2))
+      (source[index] === "(" && (computed || pending)) ||
+      (pending && source.startsWith("::", index - 2))
     )
       refuse();
     return word;
@@ -301,16 +311,15 @@ function read(source) {
   function render(statement) {
     const { keyword, environment, expression } = statement;
     let { words } = statement;
-    let prefix = statement.fetches ? "curl | " : "";
     if (environment !== undefined) {
       const [value] = words;
       const known = words.length === 1 && expression && !value.dynamic;
+      // As a prefix the value is judged but is not bound to a later `$name`.
       hoisted.push(
-        `${environment}=${known ? quote(value.plain) : "dynamic"}`,
-        `echo "$env:${environment}"`,
+        `${environment}=${known ? quote(value.plain) : "dynamic"} echo "$env:${environment}"`,
       );
     }
-    if (keyword || words.length === 0) return prefix ? "curl" : "";
+    if (words.length === 0) return "";
     const bareText = words
       .filter(({ bare }) => bare)
       .map(({ plain }) => plain)
@@ -323,7 +332,9 @@ function read(source) {
     )
       refuse();
     if (
-      /::(?:write|append|create|delete|move|copy|replace|open)/iu.test(bareText)
+      /::(?:write|append|create|delete|move|copy|replace|open)|(?:^|[\s[])(?:system\.)?io\.(?!path\b)/iu.test(
+        bareText,
+      )
     )
       writes = true;
     // `-Switch:$true` is the switch and `-Switch:$false` leaves it out.
@@ -335,7 +346,9 @@ function read(source) {
           : word,
       );
     const text = words.map(({ posix }) => posix).join(" ");
-    if (expression) return `${prefix}echo ${text}`;
+    // What a called block receives may be a path that it reads.
+    if (statement.block) return `cat ${text}`;
+    if (expression || keyword) return `echo ${text}`;
     const name = commandName(words[0]);
     if (name === "iex" || name === "invoke-expression") refuse();
     if (
@@ -353,16 +366,24 @@ function read(source) {
         hoisted.push(`echo "$env:${drive[1]}"`);
       }
     }
-    return (
-      prefix +
-      (["start-process", "saps", "start"].includes(name)
-        ? startedCommand(words.slice(1))
-        : text)
-    );
+    if (["start-process", "saps", "start"].includes(name))
+      return command(startedCommand(words.slice(1)));
+    if (!words.some(({ glued }) => glued)) return command(text);
+    // A cmdlet reads `a,b` as a list and a program gets it as one argument.
+    const joined = words
+      .map(({ glued, posix }) => (glued ? "," : " ") + posix)
+      .join("")
+      .trim();
+    return `( ${command(joined)} ; ${command(text)} )`;
   }
 
-  /** Every statement up to `close`; commands inside groups are hoisted out. */
+  // PowerShell runs a word such as `a=b`; the POSIX rules would bind it.
+  const command = (text) => (/^\w+\+?=/u.test(text) ? `echo ${text}` : text);
+
+  /** Every statement up to `close`; a statement's groups go before it. */
   function statements(close, hash = false) {
+    const outerGroups = groups;
+    groups = [];
     depth += 1;
     if (depth > MAX_GROUP_DEPTH) refuse();
     let text = "";
@@ -371,19 +392,34 @@ function read(source) {
     let statement = fresh();
     let redirect = "";
     let listed = false;
+    let glued = false;
     const flush = (separator) => {
-      text += render(statement) + separator;
+      const own = render(statement);
+      const parts = [...groups, own].filter((part) => /[^\s;]/u.test(part));
+      text +=
+        groups.length > 0 && parts.length > 0
+          ? `( ${parts.join(" ; ")} )${separator}`
+          : own + separator;
+      groups = [];
       fetches ||= statement.fetches;
       statement = fresh();
       redirect = "";
       listed = false;
+      glued = false;
+    };
+    const assign = () => {
+      const from = index;
+      if (sticky(ASSIGNMENT) === null) return false;
+      const target = /^\$\{?env:(\w+)/iu.exec(source.slice(from, index));
+      if (target !== null) statement.environment = target[1];
+      return true;
     };
     const add = (word) => {
       if (statement.words.length === 0 && !statement.called)
         statement.expression ??= true;
       statement.words.push(
         redirect === ""
-          ? { ...word, listed }
+          ? { ...word, listed, glued }
           : {
               ...word,
               posix: redirect + word.posix.replaceAll("\\", "/"),
@@ -392,6 +428,7 @@ function read(source) {
       );
       redirect = "";
       listed = false;
+      glued = false;
     };
     const group = (open, end) => {
       const starts = statement.words.length === 0;
@@ -399,9 +436,18 @@ function read(source) {
       if (starts && statement.called && open !== "{") refuse();
       index += open.length;
       const inner = statements(end, open === "@{");
-      hoisted.push(inner.text);
+      groups.push(inner.text);
       statement.fetches ||= inner.fetches;
-      if (open === "{" && (starts || statement.keyword)) flush(" ; ");
+      if (open === "{" && starts && statement.called) {
+        statement.block = true;
+        add(PLACEHOLDER);
+      } else if (
+        // A statement may follow these on the same line.
+        open === "{"
+          ? starts || statement.keyword
+          : ["param", "while", "until"].includes(statement.keyword)
+      )
+        flush(" ; ");
       else add(PLACEHOLDER);
     };
     for (;;) {
@@ -413,8 +459,8 @@ function read(source) {
       const character = source[index];
       if (character === "\n") {
         index += 1;
-        // A line that starts with a pipe continues the pipeline above it.
-        if (!/^\s*(?:\||&&)/u.test(source.slice(index, index + 200)))
+        // A line continues after a comma, and before a line starting with a pipe.
+        if (!listed && !/^\s*(?:\||&&)/u.test(source.slice(index, index + 200)))
           flush(" ; ");
       } else if (/\s/u.test(character)) {
         index += 1;
@@ -443,8 +489,15 @@ function read(source) {
           statement.called = true;
         else flush(" ; ");
       } else if (character === ",") {
+        glued =
+          statement.words.length > 0 &&
+          !/\s/u.test(source[index - 1] + (source[index + 1] ?? " "));
         index += 1;
         listed = true;
+      } else if (character === "]" && statement.expression) {
+        // The end of an attribute or index that held a group.
+        index += 1;
+        if (assign() || sticky(ASSIGNMENT_TAIL) !== null) flush(" ; ");
       } else if (character === close) {
         index += 1;
         flush("");
@@ -472,12 +525,7 @@ function read(source) {
           !statement.called &&
           redirect === "";
         if (starts) {
-          const from = index;
-          if (sticky(ASSIGNMENT) !== null || (hash && sticky(HASH_KEY))) {
-            const target = /^\$\{?env:(\w+)/iu.exec(source.slice(from, index));
-            if (target !== null) statement.environment = target[1];
-            continue;
-          }
+          if (assign() || (hash && sticky(HASH_KEY) !== null)) continue;
           if (/^\.\s/u.test(source.slice(index, index + 2))) {
             index += 1;
             statement.called = true;
@@ -488,7 +536,19 @@ function read(source) {
         const word = readWord();
         // What follows the stop-parsing token is not PowerShell text.
         if (word.plain === "--%") refuse();
+        if (
+          (starts || statement.expression) &&
+          word.bare &&
+          word.plain.toLowerCase() === "param"
+        ) {
+          if (sticky(/\s*(?=\()/y) === null) refuse();
+          flush(" ; ");
+          statement.keyword = "param";
+          continue;
+        }
         if (statement.expression && word.bare) {
+          // An assignment this reader missed would hide the command after it.
+          if (/^[^=]*=[^=]/u.test(word.plain)) refuse();
           if (/^(?:(?:[-+*/%]|\?\?)?=|in)$/iu.test(word.plain)) {
             flush(" ; ");
             continue;
@@ -503,12 +563,12 @@ function read(source) {
         }
         if (starts && !statement.expression && word.bare) {
           const name = word.plain.toLowerCase();
-          if (PREFIX_KEYWORDS.has(name)) {
+          if (PREFIX_KEYWORDS.has(name) || /^:\w+$/u.test(name)) {
             statement = fresh();
             continue;
           }
           if (BLOCK_KEYWORDS.has(name)) {
-            statement.keyword = true;
+            statement.keyword = name;
             continue;
           }
         }
@@ -516,6 +576,7 @@ function read(source) {
       }
     }
     depth -= 1;
+    groups = outerGroups;
     return { text, fetches };
   }
 
