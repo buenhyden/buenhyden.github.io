@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.9.2](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.9.1...buenhyden.github.io-v0.9.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **hooks:** follow blocks and chained targets in PowerShell ([788d990](https://github.com/buenhyden/buenhyden.github.io/commit/788d990e5b835f01bf2a5382c4633ac8fcff8217))
+* **hooks:** follow blocks and chained targets in PowerShell ([4b2b512](https://github.com/buenhyden/buenhyden.github.io/commit/4b2b512ec4b2e2d8863ae801b1ed05d2b60689a6))
+* **hooks:** judge PowerShell tool commands like Bash ([65ad0dc](https://github.com/buenhyden/buenhyden.github.io/commit/65ad0dc71a33e9096043fbeda120f6e324eb68a4))
+* **hooks:** judge PowerShell tool commands like Bash ([42704b7](https://github.com/buenhyden/buenhyden.github.io/commit/42704b75c8d6b3cdee520de380fe2db73bcdb13a))
+* **hooks:** judge what follows every PowerShell assignment ([a339c21](https://github.com/buenhyden/buenhyden.github.io/commit/a339c21fa4f907753a913ef0807de8c3e446f7c5))
+* **hooks:** keep PowerShell blocks in place when judging ([29f1512](https://github.com/buenhyden/buenhyden.github.io/commit/29f1512c05763898a517ccb80c537f0905598637))
+* **hooks:** translate PowerShell text before judging it ([1fdc1cf](https://github.com/buenhyden/buenhyden.github.io/commit/1fdc1cf99f2025f87714909678e954bc571dd81b))
+
 ## [0.9.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.9.0...buenhyden.github.io-v0.9.1) (2026-12-22)
 
 
