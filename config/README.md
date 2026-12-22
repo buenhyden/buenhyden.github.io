@@ -1,9 +1,9 @@
 ---
 title: "사이트 설정 원본"
-version: "2.0.3"
+version: "2.0.4"
 type: "common/readme"
 status: "active"
-owner: "devops-engineer"
+owner: "devops-implementer"
 updated: "2026-12-22"
 ---
 

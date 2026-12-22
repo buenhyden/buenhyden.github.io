@@ -1,6 +1,6 @@
 ---
 title: "Agent Scope and Ownership Policy"
-version: "5.0.3"
+version: "5.0.4"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -57,8 +57,8 @@ A working-root `AGENTS.md` and its `CLAUDE.md` shim, at the paths listed in
 their path's own scopes: the `agent-runtime-engineer` Role maintains them while
 the root's owner still governs the root.
 
-The root `README.md` and the `README.md` of `src/`, `scripts/` and `config/`
-belong to the scope of the Role their frontmatter `owner` names, and that Role
+The root `README.md` and `src/README.md` belong to Frontend, `scripts/README.md` to
+Backend and `config/README.md` to Infrastructure; the Role in their frontmatter `owner`
 maintains them. Release Please writes `CHANGELOG.md`; no Role edits it by hand.
 Files directly under `public/`, except `public/favicon.svg`, are build output of
 `scripts/content/**`: change the generator or its `root-files/**` source, then
