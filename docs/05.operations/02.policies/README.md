@@ -1,10 +1,10 @@
 ---
 title: "운영 정책 색인"
-version: "2.1.0"
+version: "2.1.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "operations"
 ---
 
@@ -44,8 +44,6 @@ Active Documents:
 ## Usage
 
 ### Entry Points
-
-How to Work in This Area:
 
 형식, 필수 heading, 경로, ID, 상태는 [레지스트리](../../99.templates/registry.json)에서 확인합니다.
 token이나 비밀값 예외는 범위, 소유자, 만료, 폐기 경로를 함께 적습니다.

@@ -1,10 +1,10 @@
 ---
 title: "작업 시스템 구조 안내"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # 작업 시스템 구조 안내
@@ -24,8 +24,6 @@ updated: "2026-12-22"
 ## Current Contents
 
 ### Paths
-
-직접 자식과 관련 원본은 아래 탐색 링크에서 확인합니다.
 
 | Path                                            | Purpose                                          |
 | :---------------------------------------------- | :----------------------------------------------- |

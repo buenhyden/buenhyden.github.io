@@ -1,10 +1,10 @@
 ---
 title: "Claude 런타임 어댑터"
-version: "1.3.1"
+version: "1.3.2"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # .claude
@@ -25,8 +25,6 @@ Skill 구성원은 [공통 색인](../.agents/skills/README.md)에서, 공유 �
 [공통 라우터](../.agents/README.md)가 연결하는 소유 문서에서 확인합니다. 무시되는 개인 설정·메모리는
 공유 원본이 아니며 거버넌스 이관을 위해 내용을 읽지 않습니다. 어댑터는 게시 풀 리퀘스트
 병합·공개·신뢰 승인을 부여하지 않습니다.
-
-직접 자식과 관련 원본은 아래 탐색 링크에서 확인합니다.
 
 ## Usage
 

@@ -1,10 +1,10 @@
 ---
 title: "에이전트 역할 계약"
-version: "1.8.3"
+version: "1.8.4"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # 에이전트 역할 계약
@@ -115,8 +115,6 @@ Shell writes:
 - [공통 정책](../governance/README.md)
 
 ### Checks
-
-Verification:
 
 [하네스 정책](../governance/harness.md)과 [품질 정책](../../docs/00.workspace/04.quality/0002-quality.md)에서
 변경 범위에 맞는 카탈로그·생성·가져오기 검증을 선택합니다. 원본을 먼저 수정하고

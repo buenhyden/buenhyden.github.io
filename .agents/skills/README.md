@@ -1,10 +1,10 @@
 ---
 title: "Skill 라이브러리"
-version: "2.6.2"
+version: "2.6.3"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # Skill 라이브러리
@@ -111,8 +111,6 @@ Naming and Layout:
 - [공통 정책](../governance/README.md)
 
 ### Checks
-
-Verification:
 
 [품질 정책](../../docs/00.workspace/04.quality/0002-quality.md)이 범위별 검증을 선택합니다.
 구성원·원본·공급자 연결의 일치를 검사하고 실제 실행 증거는 소유 Task에 남깁니다.

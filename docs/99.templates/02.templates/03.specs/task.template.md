@@ -34,7 +34,7 @@ scope:
 
 ### 입력과 전제
 
-<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. -->
+<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. 정확한 입력 판본, 실제로 받은 승인과 쓰기 범위, 따르는 결정을 적는다. -->
 
 {{INPUTS_AND_PRECONDITIONS}}
 
@@ -50,13 +50,6 @@ scope:
      Task serves, and what it does. -->
 
 {{OBJECTIVE_AND_PARENT}}
-
-##### Inputs and Authority
-
-<!-- 작성 규칙: Name the exact input revision, the approval and write scope
-     actually granted, the decisions relied on and the prerequisites. -->
-
-{{INPUTS_AND_AUTHORITY}}
 
 #### Execution Log
 

@@ -1,10 +1,10 @@
 ---
 title: "지속적인 요구사항"
-version: "2.2.1"
+version: "2.2.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "requirements"
 ---
 
@@ -51,8 +51,6 @@ Requirement Package는 `REQ-####`이며 내부 요구 ID는 `REQ-####-FR-####`, 
 ## Usage
 
 ### Entry Points
-
-How to Work in This Area:
 
 문서 형식, 필수 섹션, 파일명, ID는 [Registry](../99.templates/registry.json)의 `sdlc/requirement`에서 확인합니다.
 요구를 추가하거나 바꾸면 이 목록과 영향을 받는 링크를 함께 갱신합니다.

@@ -1,10 +1,10 @@
 ---
 title: "운영 실행 절차 색인"
-version: "2.2.0"
+version: "2.2.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-23"
 layer: "operations"
 ---
 
@@ -51,8 +51,6 @@ Retired Documents:
 ## Usage
 
 ### Entry Points
-
-How to Work in This Area:
 
 형식, 필수 heading, 경로, ID, 상태는 [레지스트리](../../99.templates/registry.json)에서 확인합니다.
 존재하는 명령, workflow, 스크립트만 적고 루트 `package.json`과 `.github/workflows/`에서 먼저 확인합니다.

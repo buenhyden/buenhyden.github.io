@@ -54,10 +54,6 @@ scope:
 
 #### Scope
 
-##### In Scope
-
-{{IN_SCOPE}}
-
 ##### Constraints and Exclusions
 
 {{CONSTRAINTS_AND_EXCLUSIONS}}

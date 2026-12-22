@@ -23,7 +23,7 @@ scope:
 
 ### 책임과 적용 범위
 
-<!-- 작성 규칙: Owns the root's scope, Roles, Skills, policies and checks. 적용 대상과 제외 범위를 설명한다. -->
+<!-- 작성 규칙: Owns the root's scope, Roles, Skills, policies and checks. 적용 대상과 제외 범위를 설명한다. 작업 루트의 목적, 다루는 디렉터리와 `.agents/governance/scopes.md`의 쓰기 범위를 적고, 그 밖의 작업은 별도 승인이 필요하다고 밝힌다. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -48,15 +48,6 @@ first; this file adds what is specific to this root. The sibling `CLAUDE.md`
 holds exactly `@AGENTS.md`, so Claude loads this file for work in the root.
 
 #### Scope
-
-##### Allowed Scope
-
-<!-- 작성 규칙: State the root's purpose for an agent, the directories it
-     covers and the write scope from `.agents/governance/scopes.md`. -->
-
-{{PURPOSE}}
-
-{{SCOPE}}, as defined in `.agents/governance/scopes.md`. Work outside it needs its own approval.
 
 ##### Instruction Precedence
 
