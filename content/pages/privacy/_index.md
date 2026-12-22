@@ -4,9 +4,9 @@ status: active
 locale: ko
 slug: privacy
 title: "개인정보 및 쿠키·광고 안내"
-description: "정적 블로그의 로컬 저장소 사용 범위와 동의 기반 Google Analytics·Google AdSense 쿠키 안내."
+description: "정적 블로그의 브라우저 저장 항목, 외부 글꼴·댓글 접속과 분석·광고 미사용 안내."
 date: "2026-12-18T00:00:00+09:00"
-updated: "2026-12-18T00:00:00+09:00"
+updated: "2026-12-22T00:00:00+09:00"
 draft: false
 antiHarvestContact:
   obfuscatedEmail: true
@@ -27,14 +27,16 @@ url: /privacy/
 - `buenhyden-spatial-theme`: 낮(라이트) / 밤(다크) 테마 선택 값
 - `buenhyden-locale`: 선호 언어 에디션(`ko` / `en`)
 - `buenhyden-recent-searches`: 최근 검색어(최대 5개, 검색창에서 즉시 삭제 가능)
-- `buenhyden-consent`: 분석·광고 동의 여부
+- `buenhyden-reader-font-size`: 글 읽기 화면의 글자 크기
+- `giscus-session`: 댓글을 쓰려고 GitHub로 로그인한 경우에만 저장되는 댓글 로그인 정보
 
-## 동의 기반 분석 및 Google AdSense 쿠키
+## 분석 및 광고
 
-Google Analytics 4(GA4)와 Google AdSense는 독자가 사이트 내 동의 패널에서 명시적으로 허용한 경우에만 스크립트를 로드합니다. 동의하지 않거나 거부를 선택하면 분석·광고 스크립트와 관련 서드파티 쿠키가 로드되지 않습니다.
+이 블로그는 현재 Google Analytics 같은 방문 분석 도구와 Google AdSense 같은 광고 스크립트를 사용하지 않습니다. 따라서 분석·광고 목적의 쿠키도 저장하지 않습니다. 앞으로 도입한다면 먼저 이 안내를 고치고, 독자가 동의한 뒤에만 스크립트를 로드합니다.
 
-- **Google Analytics**: 방문 페이지 흐름과 읽기 경험을 이해하기 위한 익명 통계 수집에 사용됩니다.
-- **Google AdSense**: 광고 제공 및 빈도 제한을 위해 Google 및 협력사가 쿠키를 사용할 수 있습니다. 맞춤 광고 설정은 [Google 광고 설정](https://adssettings.google.com/)에서 변경할 수 있습니다.
+## 외부 글꼴
+
+글꼴을 표시하기 위해 페이지를 열 때 Google Fonts, jsDelivr, 네이버(`hangeul.pstatic.net`) 서버에 접속합니다. 이때 접속에 필요한 IP 주소와 브라우저 정보가 해당 서버에 전달될 수 있습니다.
 
 ## 댓글(Giscus) 및 외부 링크
 
