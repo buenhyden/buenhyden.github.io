@@ -50,8 +50,9 @@ const MODEL_TIERS = {
     working: ["gpt-6.2-sol", "gpt-6-luna"],
   },
   claude: { planning: ["fable"], working: ["opus", "sonnet", "haiku"] },
-  // Antigravity agent files take a model tier, not a model name.
-  antigravity: { planning: ["pro"], working: ["pro", "flash"] },
+  // Antigravity agent files take only inherit, flash or pro, never a model name.
+  // inherit follows the session model; the pro tier names no documented model.
+  antigravity: { planning: ["inherit"], working: ["inherit", "flash"] },
 };
 
 const finding = (code, path, message) => ({ code, path, message });

@@ -1,7 +1,7 @@
 ---
 name: "security-analyst"
 description: "Analyze code changes for trust-boundary, validation, and security-control issues."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

@@ -1,7 +1,7 @@
 ---
 name: "code-reviewer"
 description: "Use for post-implementation code review, security review, logic validation, and spec compliance checks. Activate after implementation is complete and before a task is marked done. Read-only agent — reports issues, does not write code."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

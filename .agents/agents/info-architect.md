@@ -1,7 +1,7 @@
 ---
 name: "info-architect"
 description: "Design document structure, reader flow, and information hierarchy for technical documentation."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

@@ -1,7 +1,7 @@
 ---
 name: "review-synthesizer"
 description: "Synthesize multi-track review findings into a single prioritized verdict and next-step list."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

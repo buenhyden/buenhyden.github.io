@@ -1,7 +1,7 @@
 ---
 name: "doc-governor"
 description: "SDLC compliance auditing, link integrity, and metadata stewardship."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

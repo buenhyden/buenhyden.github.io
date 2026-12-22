@@ -1,7 +1,7 @@
 ---
 name: "qa-reviewer"
 description: "Independently and read-only review test strategy, implementation, coverage, CI integration, and same-tree completion evidence."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

@@ -1,10 +1,10 @@
 ---
 title: "Agent Harness and Automation Policy"
-version: "2.1.1"
+version: "2.1.2"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-POL-HARNESS"
 ---
 
@@ -66,6 +66,21 @@ governance was copied from the private writing repository. It is a description
 of the provider, not evidence for this repository, until it is observed here
 again and recorded in a Task. Gemini CLI is not a supported provider. Manual
 prose is never automatic-hook evidence.
+
+An Antigravity agent file cannot name a model: its
+[`model` field](https://antigravity.google/docs/subagents) takes only `inherit`,
+`flash` or `pro`, and no documentation maps a tier to a model. The planning and
+frontier Roles therefore use `inherit` and follow the session model. Start the
+session on the newest Gemini planning model, which `agy models` lists:
+
+```bash
+agy --model gemini-4-neon-high
+```
+
+A session started on another model runs those Roles on that model. The balanced
+and fast Roles stay on `flash`, whose actual model is not guaranteed. The
+bindings are owned by the
+[model registry](../roles/model-routing-registry.json).
 
 The repository binds no MCP server: it has no `.mcp.json`, and
 `.codex/config.toml` sets no `mcp_servers`. Servers that a session shows come

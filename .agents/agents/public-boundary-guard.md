@@ -1,7 +1,7 @@
 ---
 name: "public-boundary-guard"
 description: "Refuse drafts, private paths, personal addresses, secret-like values and source-only terms in any change before it becomes public."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox
