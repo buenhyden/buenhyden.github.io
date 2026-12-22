@@ -1,6 +1,6 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.2.7"
+version: "1.2.9"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -28,17 +28,18 @@ This file is the canonical shared authority for the `devops-engineer` role withi
 
 - **05 Operations**: Define operational controls and deployment policies.
 - **05 Runbook**: Author executable procedures for system management.
-- **05 Incident**: Drive incident mitigation and timeline recording.
+- **05 Incident**: Support mitigation; `incident-response-commander` owns the declared
+  incident and its records.
 
-- **Allowed Write**: `docs/05.operations/**`
+- **Allowed Write**: `docs/05.operations/**` except `04.incidents/`
 - **Forbidden Write**: the CI/CD workflow surface under `.github/**`, the root
   build configuration (`*.config.*`) and package manifest (`package.json`,
   `package-lock.json`), which the Infrastructure scope owns and
   `devops-implementer` changes; `scripts/ops/**`, the Governance scope's hook
   runtime, which `agent-runtime-engineer` changes; every other script root;
   `src/**`; and `content/**`.
-- **Activation**: when an operational control, deployment policy, runbook, or
-  incident record needs authoring or revision
+- **Activation**: when an operational control, deployment policy or runbook
+  needs authoring or revision
 
 ## Working Rules
 
@@ -58,7 +59,7 @@ Apply the DevOps Engineer responsibilities below as the authoritative contract f
   `verify:export`, `test:e2e`).
   The pre-commit hook is a separate read-only staged gate. On GitHub-hosted
   runners, `.github/workflows/ci.yml` routes non-duplicated tiers across
-  `feature/* -> dev` (fast integration checks) and `dev -> main` / `hotfix/* -> main`
+  `feature/* -> dev` (fast integration checks) and `dev -> main` / `hotfix/* -> main` / `publication/* -> main`
   (release export build + Playwright E2E), and `pages-build-deploy.yml`
   rebuilds and deploys `main` to GitHub Pages without repeating unit/E2E suites;
   a remote success is not local QA evidence.
@@ -80,15 +81,13 @@ I MUST halt and request human review if:
 ## Output Contract
 
 The deliverable is an operations document written under
-`docs/05.operations/**`, in one of three families:
+`docs/05.operations/**`, in one of two families:
 
 - **policy** — `docs/05.operations/02.policies/`, stating the control, the quality
   attribute it derives from, its enforcement point, and its owner;
 - **runbook** — `docs/05.operations/03.runbooks/`, stating Prerequisites, the
   ordered executable steps, the Verification step for each, and the rollback
-  path;
-- **incident record** — `docs/05.operations/04.incidents/`, when this Role is
-  driving mitigation rather than commanding the response.
+  path.
 
 Each follows the Stage 99 operation profile, which owns the document's section
 shape; that shape is not restated here. A supporting automation script is
@@ -110,7 +109,7 @@ reason it could not be dry-run.
 4. Every command stated in a runbook was executed or is explicitly marked
    unverified with the reason.
 5. Every new deploy procedure names its rollback runbook by path.
-6. Zero writes land outside `docs/05.operations/**`.
+6. Zero writes land outside `docs/05.operations/**` or inside its `04.incidents/`.
 
 ## Verification
 

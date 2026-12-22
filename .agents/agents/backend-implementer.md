@@ -1,6 +1,6 @@
 ---
 name: "backend-implementer"
-description: "Server-side implementation, API development, and database integration."
+description: "Build-time content loading, the media, SEO and search generators, and shared scripts of the static site (src/lib/**, scripts/{media,content,lib}/**). The site has no server, API or database."
 model: "flash"
 subagent: true
 mainAgent: false

@@ -1,6 +1,6 @@
 ---
 name: incident-response-commander
-description: "Incident response coordination, runbook use, postmortem readiness, and corrective-action routing."
+description: "Owns a declared incident: response coordination, the incident record and postmortem, runbook use, and corrective-action routing."
 model: fable
 effort: medium
 artifact_id: GOV-CLAUDE-ROLE-INCIDENT-RESPONSE-COMMANDER

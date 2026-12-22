@@ -3,7 +3,7 @@ name: "public-boundary-check"
 description: "Read-only check that a change is safe to make public: refuses drafts, private paths, personal addresses, secret-like values and terms that belong only to the source repository, in posts, code, configuration and documents. Runs the repository's boundary checks plus a search of the changed files and reports findings with redacted evidence. Does not fix, merge or release."
 metadata:
   title: "Public Boundary Check"
-  version: "0.1.4"
+  version: "0.1.5"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -86,6 +86,10 @@ request's head repository.
 - A source-only term: refuse in posts, code, configuration and current documents. Naming the source
   repository as the origin of publication pull requests is allowed, and a historical
   record that only mentions the separation may keep it, which the report states.
+- A change that sets `NEXT_PUBLIC_ADSENSE_CLIENT_ID`, adds an ad or analytics script, or adds a
+  browser-storage key: refuse unless the conditions of POL-0001-R07 and R08 in the
+  [operations policies](../../../docs/05.operations/02.policies/README.md)
+  are met and recorded, because the published notice says what the site stores and loads.
 
 5\. Report each refusal with its rule, path, line and redacted evidence, and the verdict.
 

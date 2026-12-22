@@ -1,6 +1,6 @@
 ---
 title: "security-analyst — Security Analyst"
-version: "1.5.4"
+version: "1.5.5"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -57,7 +57,8 @@ Apply the Security Analyst responsibilities below as the authoritative contract 
   and JSON-LD escaping (`safe-json-ld.ts`), anti-harvesting contact email
   assembly on About, and the GitHub Actions workflows under `.github/workflows/`
   (least-privilege token permissions, SHA-pinned third-party actions, zero
-  build secrets, untrusted pull-request input including publication PRs).
+  build secrets, untrusted pull-request input including publication PRs), and the ad
+  consent gate (`src/components/AdConsent.tsx`): no ad script loads before consent.
 
 - **From Style Inspector**: Receive sensitive information in comments and security-related TODOs
 - **To Performance Analyst**: Share performance impact of security measures (encryption, validation)

@@ -3,7 +3,7 @@ name: "static-export-verification"
 description: "Verify the static export of the site before a release: build it, then check routes, internal links, both languages and, when two builds are compared, that the exports are equal. Uses the repository's own build and verify commands and reports their exits. Records the source revision; the deploy workflow checks the build identity. Does not deploy, change content or run the full quality gate."
 metadata:
   title: "Static Export Verification"
-  version: "0.1.5"
+  version: "0.1.6"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -53,7 +53,9 @@ and [verify-static-export.mjs](../../../scripts/audit/verify-static-export.mjs).
 npm run build
 ```
 
-`npm run build` runs `prebuild` first, then writes the export to `out/`. `build:ci` skips
+`npm run build` runs `prebuild`, writes the export to `out/`, then `postbuild`
+(the [language step](../../../scripts/README.md)) sets `lang="en"` on the English pages, so do not call
+`next build` directly. `build:ci` runs that language step itself but skips
 `prebuild`, so it can export stale search, feed and sitemap files. A failure stops the procedure.
 
 2\. Build identity:
@@ -68,13 +70,13 @@ npm run verify:export
 ```
 
 This checks the required root files and hub routes, internal links, images, JSON-LD, search and RSS
-language separation, and forbidden artifacts. It does not compare every post with the export, so
+language separation, `<html lang>` per locale folder, and forbidden artifacts. It does not compare every post with the export, so
 check that each published post has its page in `out/`.
 
 4\. Both languages:
 
-From the files in `out/`, confirm every post has its Korean and English page, each page
-declares its language, and the alternate-language links point at each other. Report a post with one
+From the files in `out/`, confirm every post has its Korean and English page and the
+alternate-language links point at each other. Report a post with one
 language only as a finding.
 
 5\. Browser smoke: `npm run test:e2e` is cost-guarded. Report it as NOT_RUN unless it was approved

@@ -1,9 +1,9 @@
 ---
 name: "fullstack-website"
-description: "Active fullstack website development harness orchestrator for product planning, UX, frontend architecture, frontend implementation, backend/API design, QA, release, and security review. Use for website-specific feature delivery planning and approved implementation."
+description: "Harness that plans and implements a feature or redesign of this static blog through product, UX, architecture, implementation, QA and release lanes. Use for feature delivery; to review existing code use code-reviewer, and for tests alone use test-automation."
 metadata:
   title: "Fullstack Website — Development Harness"
-  version: "1.9.5"
+  version: "1.9.6"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -47,6 +47,7 @@ deployment approval.
 
 - Read `DESIGN.md` before visual or layout work when the task touches UI/UX.
 - Preserve static-export compatibility and existing Next.js validation gates.
+- Ads, third-party scripts and browser storage follow POL-0001-R07 and R08 in the [operations policies](../../../docs/05.operations/02.policies/README.md).
 - Treat web implementation as gated by current Requirement and Architecture owners, an executing Spec package when required, and the validation ladder.
 - Keep release and deployment output as evidence unless an explicit deployment approval exists.
 
@@ -92,7 +93,7 @@ Workflow:
 3. **Architecture**: define components, routes, data flow, static export constraints, and rollback notes.
 4. **API Contract**: define backend/API or fixture boundary, error model, and security constraints.
 5. **Implementation**: `frontend-implementation` and `backend-implementation` apply the smallest approved patch under web implementation gates.
-6. **Test**: `qa-verification` runs the relevant lint, typecheck, unit, browser, build, and export checks; `qa-acceptance` accepts or rejects that evidence independently.
+6. **Test**: `qa-verification` runs the relevant lint, typecheck, public-copy, unit, integration, browser, build, and export checks; `qa-acceptance` accepts or rejects that evidence independently.
 7. **Deploy and Rollback**: prepare release notes and rollback evidence without external deployment unless approved.
 8. **Review**: capture QA and security findings before completion.
 
@@ -167,12 +168,14 @@ the [site automation scripts](../../../scripts/README.md), or `config/**`:
 ```bash
 npm run typecheck
 npm run lint
+npm run validate:public-copy
 npm run test:contracts
 npm run test:unit
+npm run test:integration
 ```
 
 Release readiness adds `npm run build` and `npm run verify:export`, selected
-through the quality policy.
+through the quality policy. UI changes also select the cost-guarded `npm run test:e2e`.
 
 Only when this Skill's own definition, resources or projection change:
 

@@ -1,6 +1,6 @@
 ---
 title: "Agent Harness and Automation Policy"
-version: "2.1.7"
+version: "2.1.8"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -242,7 +242,12 @@ fails closed only for failures the adapter observes itself: it cancels its own
 child at `ADAPTER_TRANSPORT_TIMEOUT_MS` and converts the failure into a deny.
 The ordering is the guarantee, so the validator rejects a blocking capability
 whose native timeout is at or below that bound. Past the native timeout the
-provider owns the outcome, and a stalled hook is therefore not a gate. Never
+provider owns the outcome: Claude blocks the action because both blocking
+bindings set `onFailure: "block"`, while on Codex and Antigravity a stalled hook
+is not a gate. A refusal names its cause: a rule kind for a policy decision, or a
+failure code such as `CLAUDE_ADAPTER_TIMEOUT` when the request was never judged.
+After a timeout, lower the load and retry the same call; do not take another
+route to the refused action. Never
 claim that a local nonzero status alone proves a native denial. Fresh project
 trust, hook delivery and resulting permission behavior need separate evidence.
 
@@ -284,8 +289,9 @@ or configuration keys to express one.
    needed for the changed behavior.
 3. Implement shared runtime behavior.
 4. Bind only supported providers.
-5. Materialize generated adapters from the canonical source with
-   `node scripts/setup/materialize-agent-provider-adapters.mjs`.
+5. Materialize generated adapters from the canonical source, once per provider,
+   with `node scripts/setup/materialize-agent-provider-adapters.mjs --provider <claude|codex|antigravity>`;
+   add `--check` to compare without writing.
 6. Validate membership, imports, runtime coverage, permissions, and negative
    cases.
 7. Record activation evidence in the executing Spec task when one exists, or

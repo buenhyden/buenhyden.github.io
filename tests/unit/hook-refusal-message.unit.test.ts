@@ -1,0 +1,74 @@
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  classifyCommandPolicy,
+  classifyExposurePolicy,
+  classifyRemovalPolicy,
+} from "../../scripts/lib/runtime/agent-hook-runtime/command-expansion.mjs";
+
+const repoRoot = path.resolve(import.meta.dirname, "../..");
+
+function runAdapter(args: string[], input: string) {
+  const child = spawnSync(
+    process.execPath,
+    [path.join(repoRoot, ".claude/hooks/runtime-adapter.mjs"), ...args],
+    {
+      encoding: "utf8",
+      input,
+      env: { ...process.env, CLAUDE_PROJECT_DIR: repoRoot },
+    },
+  );
+  return JSON.parse(child.stdout);
+}
+
+describe("hook refusal messages", () => {
+  it("names the kind of shared rule that refused a command", () => {
+    const push = classifyRemovalPolicy("git push origin main");
+    const secret = classifyExposurePolicy("cat ~/.ssh/id_rsa");
+    const unreadable = classifyRemovalPolicy("git status 'open");
+
+    for (const decision of [push, secret, unreadable]) {
+      expect(decision).toMatchObject({
+        outcome: "deny",
+        code: "COMMAND_BLOCKED",
+      });
+      expect(decision?.message).toMatch(
+        /^Command is blocked by shared safety policy: /u,
+      );
+    }
+    expect(push?.message).toContain("protected Git");
+    expect(secret?.message).toContain("credential");
+    expect(secret?.message).not.toContain("id_rsa");
+    expect(unreadable?.message).toContain("could not be read");
+    expect(classifyCommandPolicy("git push origin main").message).toBe(
+      push?.message,
+    );
+    expect(classifyCommandPolicy("git status").outcome).toBe("allow");
+  });
+
+  it("shows the Claude adapter's failure code to the agent and still denies", () => {
+    const output = runAdapter(
+      ["PreToolUse", "pre-edit-authority"],
+      JSON.stringify({ hook_event_name: "Stop" }),
+    ).hookSpecificOutput;
+
+    expect(output.permissionDecision).toBe("deny");
+    expect(output.permissionDecisionReason).toContain(
+      "CLAUDE_EVENT_CAPABILITY_MISMATCH",
+    );
+  });
+
+  it("never echoes the refused input", () => {
+    const output = runAdapter(
+      ["PreToolUse", "pre-edit-authority"],
+      "not json planted-value",
+    ).hookSpecificOutput;
+
+    expect(output.permissionDecision).toBe("deny");
+    expect(output.permissionDecisionReason).toContain(
+      "CLAUDE_STDIN_SINGLE_JSON_OBJECT",
+    );
+    expect(output.permissionDecisionReason).not.toContain("planted-value");
+  });
+});
