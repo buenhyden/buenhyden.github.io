@@ -4,6 +4,7 @@
 // - No repository secrets, no private repo clone. NODE_AUTH_TOKEN is only the run's own `github.token`
 // - Official actions/* pinned to full 40-char commit SHAs
 // - Least-privilege permissions per job (`build`: contents: read, packages: read; `deploy`: pages/id-token; `smoke_post_deploy`: {})
+// - Refuses to build unless the checked-out commit equals the run's own `github.sha`
 // - Runs `npm run build` (which triggers `prebuild` once) -> `npm run verify:export` in order
 // - Skips non-site docs/governance pushes via `paths-ignore` without ever ignoring `content/**`
 // - Uploads `./out` directly via `actions/upload-pages-artifact` and verifies live routes + 404.
@@ -185,6 +186,23 @@ export function validateWorkflowText(raw) {
     errors.push("build must run only on refs/heads/main");
   if (/^ {10}repository:/m.test(build) || /^ {10}ref:/m.test(build))
     errors.push("build must check out only this commit");
+  const buildStep =
+    build
+      .split(/^ {6}- /m)
+      .find((step) => /^ {10}npm run build$/m.test(step)) ?? "";
+  // The comparison stops the step only under `set -e` and with nothing after it
+  // on its line. Only comments may stand between it and the single build command,
+  // so no command can switch the commit in between.
+  if (
+    !/^ {10}BLOG_SOURCE_SHA: \$\{\{ github\.sha \}\}$/m.test(buildStep) ||
+    !/^ {8}run: \|\n {10}set -euo pipefail\n {10}test "\$\(git rev-parse HEAD\)" = "\$\{BLOG_SOURCE_SHA\}"\n(?: {10}#.*\n)* {10}npm run build$/m.test(
+      buildStep,
+    ) ||
+    (build.match(/\bnpm run build\b/g) ?? []).length !== 1
+  )
+    errors.push(
+      "build must compare the checked-out commit with github.sha before npm run build",
+    );
   if (!/persist-credentials: false/.test(build))
     errors.push("checkout must not persist credentials");
   if (/^\s*npm run prebuild\s*$/m.test(build))
