@@ -214,6 +214,21 @@ test("build refuses a checkout that is not the run's own commit", () => {
     "BLOG_SOURCE_SHA: ${{ github.ref_name }}",
     message,
   );
+  assertRejects(
+    compare,
+    compare + "          git checkout origin/dev\n",
+    message,
+  );
+  assertRejects(
+    "      - name: Verify public artifact boundaries\n",
+    "      - name: Build again\n        run: |\n          git checkout origin/dev\n          npm run build\n\n      - name: Verify public artifact boundaries\n",
+    message,
+  );
+  assertRejects(
+    strict + compare,
+    '          BLOG_SOURCE_SHA="$(git rev-parse HEAD)"\n' + strict + compare,
+    message,
+  );
   const late = workflow
     .replace(compare, "")
     .replace("          npm run build\n", (line) => line + compare);

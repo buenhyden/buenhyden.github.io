@@ -191,12 +191,14 @@ export function validateWorkflowText(raw) {
       .split(/^ {6}- /m)
       .find((step) => /^ {10}npm run build$/m.test(step)) ?? "";
   // The comparison stops the step only under `set -e` and with nothing after it
-  // on its line, so these exact lines are required ahead of the build command.
+  // on its line. Only comments may stand between it and the single build command,
+  // so no command can switch the commit in between.
   if (
     !/^ {10}BLOG_SOURCE_SHA: \$\{\{ github\.sha \}\}$/m.test(buildStep) ||
-    !/^ {10}set -euo pipefail\n {10}test "\$\(git rev-parse HEAD\)" = "\$\{BLOG_SOURCE_SHA\}"\n(?: {10}.*\n)*? {10}npm run build$/m.test(
+    !/^ {8}run: \|\n {10}set -euo pipefail\n {10}test "\$\(git rev-parse HEAD\)" = "\$\{BLOG_SOURCE_SHA\}"\n(?: {10}#.*\n)* {10}npm run build$/m.test(
       buildStep,
-    )
+    ) ||
+    (build.match(/\bnpm run build\b/g) ?? []).length !== 1
   )
     errors.push(
       "build must compare the checked-out commit with github.sha before npm run build",
