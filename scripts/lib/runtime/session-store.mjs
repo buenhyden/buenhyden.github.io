@@ -675,6 +675,7 @@ export function purgeSessions(root, { now = Date.now(), before } = {}) {
     const floor = Math.max(previousFloor, before ? Date.parse(before) : 0);
     const floorIso = new Date(floor).toISOString();
     setRuntimeValue(db, "purge_before", floor);
+    setRuntimeValue(db, "purged_at", at);
     const stale = db
       .prepare(
         "SELECT event_id FROM ingest WHERE occurred_at < ? OR occurred_at <= ?",
