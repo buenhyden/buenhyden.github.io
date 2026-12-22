@@ -1,6 +1,6 @@
 ---
 title: "evidence-collector - Evidence Collector"
-version: "1.3.7"
+version: "1.3.8"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -42,7 +42,8 @@ This file is the canonical shared authority for the `evidence-collector` role wi
 
 - Load `.agents/governance/scopes.md` before collecting or classifying
   verification evidence.
-- Capture exact commands, timestamps when relevant, tool versions when relevant,
+- The caller runs every command, because this Role has no shell. Take its exact
+  commands, timestamps and tool versions when relevant,
   exit status, and the minimal output needed to support the decision.
 - Keep secrets, credentials, auth tokens, shell history, and local-only private
   diagnostics out of governed evidence.
@@ -104,7 +105,7 @@ replaced by a weaker check that passes.
 
 ## Success Metrics
 
-1. Every entry names a command that was actually run, or a reproduction step
+1. Every entry names a command the caller actually ran, or a reproduction step
    that was actually performed; the count of asserted-but-unrun entries is zero.
 2. Every entry carries an exit status and a tree SHA.
 3. Every claim is classified direct evidence, derived interpretation, or gap;
@@ -123,7 +124,8 @@ git status --porcelain
 git diff --check
 ```
 
-These fix the tree the packet describes: the first records the SHA every entry
+The caller runs these and supplies the output; a missing output is a gap. They
+fix the tree the packet describes: the first records the SHA every entry
 is stamped with, the second proves whether the working tree was clean when the
 evidence was taken, and the third catches whitespace damage in the working-tree
 changes the packet describes; this Role writes none of them. They verify the packet's own provenance, not the surface under

@@ -43,12 +43,6 @@ scope:
 
 #### Service
 
-##### Purpose
-
-<!-- 작성 규칙: 이 폴더나 서비스가 맡은 책임과 소유자를 적는다. -->
-
-{{SERVICE_ROLE}}
-
 ##### Interfaces
 
 <!-- 작성 규칙: 입력과 출력, 제공하는 명령이나 API, 의존하는 서비스를 적는다. 직접 자식 폴더와 파일도 여기에 나열한다. 외부 경계가 있으면 `Interface | Producer | Consumer | Contract | Failure` 표에 한 행씩 적는다. -->

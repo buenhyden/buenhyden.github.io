@@ -1,10 +1,10 @@
 ---
 title: "Trigger Tests: test-automation"
-version: "0.1.1"
+version: "0.1.2"
 type: "governance/skill-reference"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-11"
+updated: "2026-12-22"
 skill: "test-automation"
 ---
 

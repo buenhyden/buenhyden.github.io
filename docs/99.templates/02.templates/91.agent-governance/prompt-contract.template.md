@@ -17,7 +17,7 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: Define a reusable prompt's input, output and validation contract. 실제 독자와 이 문서로 수행할 일을 설명한다. -->
+<!-- 작성 규칙: Define a reusable prompt's input, output and validation contract. 실제 독자와 이 문서로 수행할 일을 설명한다. 수정한 프롬프트는 이전 판의 변경분이 아니라 전체 내용을 다시 적는다. -->
 
 {{PURPOSE_AND_READERS}}
 
@@ -38,13 +38,6 @@ scope:
 ### 본문과 규칙
 
 <!-- 작성 규칙: 실행 목표와 범위 · 확인된 입력·의존 설계 · 무엇을 어떻게 구현할지 · 검증·완료·정리·다음 단계. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
-
-#### Overview
-
-<!-- 작성 규칙: State the prompt's full content. A revised prompt replaces
-     its predecessor whole; it never lists only the changes to an earlier one. -->
-
-{{OVERVIEW}}
 
 #### Invocation
 
@@ -68,10 +61,6 @@ scope:
      delete the section when none applies. -->
 
 {{RETIREMENT}}
-
-#### Related Documents
-
-{{RELATED_DOCUMENTS}}
 
 ## 적용과 확인
 

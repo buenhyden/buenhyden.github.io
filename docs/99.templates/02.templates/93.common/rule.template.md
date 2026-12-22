@@ -39,29 +39,13 @@ scope:
 
 <!-- 작성 규칙: 적용 대상과 규범 · 집행 소유자 · 예외와 결정 권한 · 변경·검토 조건. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
-#### Overview
-
-{{OVERVIEW}}
-
 #### Authority
 
 {{AUTHORITY}}
 
-#### Applies To
-
-{{APPLIES_TO}}
-
 #### Working Rules
 
 {{WORKING_RULES}}
-
-#### Verification
-
-{{VERIFICATION}}
-
-#### Related Documents
-
-{{RELATED_DOCUMENTS}}
 
 ## 적용과 확인
 

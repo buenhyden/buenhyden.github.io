@@ -1,6 +1,6 @@
 ---
 name: publication-reviewer
-description: "Review an incoming publication pull request: allowed paths only, both language copies, no draft, no private paths, personal addresses or secret-like values, passing disclosure and dictionary checks; reports a verdict for the human merge and never merges."
+description: "Review an incoming publication pull request: allowed paths only, both language copies, no draft, no private paths, personal addresses or secret-like values and a passing content contract; reports a verdict for the human merge and never merges."
 model: sonnet
 effort: medium
 tools: Read, Glob, Grep

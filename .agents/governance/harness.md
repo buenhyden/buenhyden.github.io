@@ -1,6 +1,6 @@
 ---
 title: "Agent Harness and Automation Policy"
-version: "2.1.6"
+version: "2.1.7"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -67,22 +67,25 @@ of the provider, not evidence for this repository, until it is observed here
 again and recorded in a Task. Gemini CLI is not a supported provider. Manual
 prose is never automatic-hook evidence.
 
-An Antigravity agent file cannot name a model: its
-[`model` field](https://antigravity.google/docs/subagents) takes only `inherit`,
-`flash` or `pro`, and no documentation maps a tier to a model. The planning and
-frontier Roles therefore use `inherit` and follow the session model. Start the
-session on the newest Gemini planning model (Gemini Neon as of 2026-12-22), with
-the ID that `agy models` lists for it at `High`:
+The [model registry](../roles/model-routing-registry.json) names the newest
+released model of each provider and one effort per semantic class. A class has
+the same effort for Claude, Codex and Antigravity, and the import check fails
+when it differs.
+
+An Antigravity agent file cannot select a model ID: its
+[`model` field](https://antigravity.google/docs/subagents) accepts only a tier
+(`inherit`, `flash` or `pro`). The generator writes the tier in that field and
+the assigned model ID with its effort in the file's body. To run an `inherit`
+Role on its assigned model, start the session with that ID:
 
 ```bash
 agy models
 agy --model <model-id>
 ```
 
-A session started on another model runs those Roles on that model. The balanced
-and fast Roles stay on `flash`, whose actual model is not guaranteed. The
-bindings are owned by the
-[model registry](../roles/model-routing-registry.json).
+A session started on another model runs those Roles on that model. Roles on
+`flash` use the model the provider maps to that tier, which is not guaranteed to
+be the assigned one.
 
 The repository binds no MCP server: it has no `.mcp.json`, and
 `.codex/config.toml` sets no `mcp_servers`. Servers that a session shows come

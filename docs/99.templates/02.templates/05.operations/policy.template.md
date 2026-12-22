@@ -48,12 +48,6 @@ scope:
 
 {{CONTROL_OBJECTIVE}}
 
-##### Applies To
-
-<!-- 작성 규칙: 적용 대상, 환경과 소비자, 적용하지 않는 조건과 다른 정본과의 경계를 적는다. -->
-
-{{APPLIES_TO}}
-
 #### Rules
 
 ##### Requirements

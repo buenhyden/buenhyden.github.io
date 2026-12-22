@@ -1,9 +1,9 @@
 ---
 name: "publication-pull-request-review"
-description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets, the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the disclosure and dictionary checks, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
+description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets, the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the content contract, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
 metadata:
   title: "Publication Pull Request Review"
-  version: "1.7.4"
+  version: "1.7.5"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -69,12 +69,12 @@ Run the `public-boundary-check` procedure on the changed files.
 Every private path, personal address, secret-like value or source-only term is a blocker. Report
 the path, line and redacted evidence, never the value.
 
-5\. Content contract and disclosure:
+5\. Content contract:
 
 Run the checks below on the head checkout and record their exits. `validate:config-contracts` checks
 posts and taxonomy against `config/schemas/*.schema.json`; `validate:draft-guard:strict` and
 `npm run validate:boundary` (indexed in [scripts/README.md](../../../scripts/README.md))
-verify zero drafts and zero private/business paths. When CI
+verify zero drafts and no tracked path from the source or business repository. When CI
 already ran them on the same head revision, quote the CI result instead of rerunning.
 
 6\. Verdict:

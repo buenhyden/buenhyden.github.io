@@ -2,7 +2,7 @@
 name: agent-runtime-engineer
 description: "Provider adapter, hook, native-manifest, and runtime-compatibility engineering."
 model: opus
-effort: medium
+effort: high
 artifact_id: GOV-CLAUDE-ROLE-AGENT-RUNTIME-ENGINEER
 ---
 

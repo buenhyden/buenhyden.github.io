@@ -201,10 +201,10 @@ function derivedMigration(profile) {
   if (profile.common_document) {
     return {
       meaning_map:
-        "P04 wraps template definitions in the common document envelope. The original role H2/H3 payload becomes H4/H5 under 내용 계약 > 본문과 규칙; Registry sections and package table bindings retain their semantic identities. Existing authored documents are migrated separately in P05, not implicitly by this projection.",
+        "The common document envelope wraps the role payload: its H2/H3 become H4/H5 under 내용 계약 > 본문과 규칙, without the sections the contract's covered_role_sections maps to a common H3; Registry sections and package table bindings retain their semantic identities. Authored documents outside the envelope keep the flat role form.",
       retained_history:
-        "Issued IDs, existing decisions and earlier adoption evidence remain unchanged. Native payload syntax is preserved. The prior 0160 role-section adoption remains historical evidence, not P04 completion evidence.",
-      rollback: "Revert the P04 template and consumer changes together.",
+        "Issued IDs, existing decisions and earlier adoption evidence remain unchanged. Native payload syntax is preserved.",
+      rollback: "Revert the template and consumer changes together.",
     };
   }
   if (profile.sections?.tree) {
@@ -294,11 +294,11 @@ function commonExtensions(profile, definition) {
     {
       condition: "The profile has a common_document binding.",
       owner: "docs/99.templates/registry.json",
-      delta: `The semantic role payload is projected from Registry profiles[id=${profile.id}].sections under 내용 계약 > 본문과 규칙. Original H2/H3 become H4/H5, preserving the complete 13-field role nodes in sections.tree (or required/optional/order when flat). Existing TemplateDefinition tables retain their original semantic heading paths and columns; consumers resolve those paths against the extracted role payload. Native profiles use common_document.definition and preserve their native payload instead of adding document fields to the output.`,
+      delta: `The semantic role payload is projected from Registry profiles[id=${profile.id}].sections under 내용 계약 > 본문과 규칙. Original H2/H3 become H4/H5; a section the contract's covered_role_sections maps to a common H3 is left out. Existing TemplateDefinition tables retain their original semantic heading paths and columns; consumers resolve those paths against the extracted role payload. Native profiles use common_document.definition and preserve their native payload instead of adding document fields to the output.`,
       validation:
         "validate-document-profiles checks the common envelope and the extracted role payload; native materializers extract native-payload before rendering.",
       expiry_or_review:
-        "Review at P05 authored-document migration and P17 final cutover; do not renumber issued IDs in P04.",
+        "Review when the common contract changes; issued IDs are never renumbered.",
     },
   ];
 }

@@ -2,7 +2,7 @@
 name: architecture-reviewer
 description: "Review architectural consistency, layering, and contract boundaries after implementation or spec changes."
 model: opus
-effort: medium
+effort: high
 tools: Read, Glob, Grep
 disallowedTools: Write, Edit, MultiEdit, NotebookEdit, Bash, Agent
 artifact_id: GOV-CLAUDE-ROLE-ARCHITECTURE-REVIEWER

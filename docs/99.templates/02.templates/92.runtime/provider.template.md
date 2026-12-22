@@ -39,10 +39,6 @@ scope:
 
 <!-- 작성 규칙: 지원 제품·버전·실행면 · native 설정·event·권한 · 공통 계약 adapter · 지원·미지원·실제 관측. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
-#### Overview
-
-{{OVERVIEW}}
-
 #### Authority
 
 {{AUTHORITY}}
@@ -54,14 +50,6 @@ scope:
 #### Runtime Boundary
 
 {{PROVIDER_CONTRACT}}
-
-#### Verification
-
-{{VERIFICATION}}
-
-#### Related Documents
-
-{{RELATED_DOCUMENTS}}
 
 ## 적용과 확인
 

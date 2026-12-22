@@ -50,9 +50,11 @@ const MODEL_TIERS = {
     working: ["gpt-6.2-sol", "gpt-6-luna"],
   },
   claude: { planning: ["fable"], working: ["opus", "sonnet", "haiku"] },
-  // Antigravity agent files take only inherit, flash or pro, never a model name.
-  // inherit follows the session model; the pro tier names no documented model.
-  antigravity: { planning: ["inherit"], working: ["inherit", "flash"] },
+  // agy lists each model as <model>-<effort>, so these hold the part before it.
+  antigravity: {
+    planning: ["gemini-4-neon"],
+    working: ["gemini-4-carbon", "gemini-helium"],
+  },
 };
 
 const finding = (code, path, message) => ({ code, path, message });
@@ -202,6 +204,16 @@ export async function validateRoleCatalog({ repoRoot, registry }) {
       );
     }
     for (const [semanticClass, binding] of Object.entries(bindings)) {
+      const shared = providerBindings[PROVIDERS[0]]?.[semanticClass]?.effort;
+      if (binding?.effort !== shared) {
+        findings.push(
+          finding(
+            "REGISTRY_EFFORT_PARITY_DRIFT",
+            REGISTRY_PATH,
+            `${provider}.${semanticClass} effort must equal the ${PROVIDERS[0]} effort for the class.`,
+          ),
+        );
+      }
       const tier = semanticClass === "planning" ? "planning" : "working";
       if (!MODEL_TIERS[provider][tier].includes(binding?.model)) {
         findings.push(

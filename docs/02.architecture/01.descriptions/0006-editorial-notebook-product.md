@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.4.5"
+version: "2.4.6"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
@@ -21,7 +21,7 @@ scope:
 
 This description covers the public web product that
 [REQ-0006](../../01.requirements/0006-full-blog-redesign-ia.md) and
-`SPEC-0003` (indexed in [Stage 03](../../03.specs/README.md)) specify: a
+the retired `SPEC-0003` (indexed in [Stage 03](../../03.specs/README.md)) specified: a
 statically exported bilingual (`ko` / `en`) Next.js App Router blog built from
 authored Markdown under `content/`, styled by the
 `@buenhyden/design-system` package, with six editorial topics,
@@ -54,7 +54,7 @@ identity is owned by [DESIGN.md](../../../DESIGN.md) and
 
 ### 입력과 전제
 
-- `REQ-0006` and `SPEC-0003` define the six-topic editorial blog, URL-synced
+- `REQ-0006` defines the six-topic editorial blog, URL-synced
   archive facets, `⌘K` locale-partitioned static search, DRP-governed reader,
   profile routes, and pure static SEO/AEO feeds.
 - Public deployment, content publication, and `draft: false` transitions need
@@ -107,7 +107,7 @@ flowchart LR
   reader -- posts comments --> giscus
   reader -- lazy ad slot when configured --> adsense
   classDef external stroke-dasharray: 4 4
-  class pages,giscus,adsense external
+  class source,giscus,adsense external
 ```
 
 Trade-offs:
@@ -223,7 +223,7 @@ Durable product, design, and operational rules live in
 ### 적용 방법
 
 This architecture description is `active` for the renewed standalone blog
-(`SPEC-0003`). Related decisions are indexed in
+that `SPEC-0003` delivered. Related decisions are indexed in
 [Decisions index](../02.decisions/README.md).
 
 ### 확인 기준
@@ -257,7 +257,7 @@ Requirement mapping:
 | REQ-0006-FR-0007        | observed | `scripts/validation/validate-repository-boundary.mjs`, `scripts/audit/verify-static-export.mjs`                                                           |
 | REQ-0006-FR-0008        | observed | `scripts/validate/validate-config-contracts.mjs`, `scripts/validate/content/validate-draft-guard.mjs`                                                     |
 | REQ-0006-FR-0009        | observed | `src/lib/content-loader.ts`, `src/lib/safe-json-ld.ts`, `tests/integration/markdown-pipeline.integration.test.ts`, `tests/unit/safe-json-ld.unit.test.ts` |
-| REQ-0006-FR-0010        | observed | `src/lib/seo.ts`, `scripts/audit/verify-static-export.mjs`                                                                                                |
+| REQ-0006-FR-0010        | observed | `src/lib/seo.ts`                                                                                                                                          |
 | REQ-0006-FR-0011        | observed | `src/app/[locale]/pages/{about,projects,skills}/`, `src/app/[locale]/privacy/page.tsx`                                                                    |
 | REQ-0006-IF-0001..0004  | observed | `next.config.ts`, `scripts/media/build-content-media.mjs`, `src/components/EditorialAdSlot.tsx`                                                           |
 | REQ-0006-NFR-0001..0003 | observed | `tests/e2e/{static-export,functional-and-a11y}.spec.ts`, `.github/scripts/validate-pages-workflow.test.mjs`                                               |
@@ -268,7 +268,7 @@ Requirement mapping:
 
 - requires: [Editorial Notebook Product Requirements](../../01.requirements/0006-full-blog-redesign-ia.md)
 - defines: [Current site identity and rendering](../02.decisions/0081-current-site-identity-and-rendering.md)
-- relates: Renewed Editorial Blog Spec (`SPEC-0003`, indexed in [Stage 03](../../03.specs/README.md))
+- relates: Renewed Editorial Blog Spec (`SPEC-0003`, retired; indexed in [Stage 03](../../03.specs/README.md))
 - relates: [Design system usage guide](../../05.operations/01.guides/0001-design-system-usage.md)
 - relates: [Web implementation and content pipeline guide](../../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md)
 - relates: [Public boundary, security, and privacy policy](../../05.operations/02.policies/0001-public-boundary-and-privacy-policy.md)

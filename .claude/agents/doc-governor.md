@@ -2,7 +2,7 @@
 name: doc-governor
 description: "SDLC compliance auditing, link integrity, and metadata stewardship."
 model: opus
-effort: medium
+effort: high
 artifact_id: GOV-CLAUDE-ROLE-DOC-GOVERNOR
 ---
 

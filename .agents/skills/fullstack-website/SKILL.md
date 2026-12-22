@@ -3,7 +3,7 @@ name: "fullstack-website"
 description: "Active fullstack website development harness orchestrator for product planning, UX, frontend architecture, frontend implementation, backend/API design, QA, release, and security review. Use for website-specific feature delivery planning and approved implementation."
 metadata:
   title: "Fullstack Website — Development Harness"
-  version: "1.9.4"
+  version: "1.9.5"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -103,9 +103,7 @@ Maintenance Gate:
 Keep `fullstack-website` active only while its current Lane contract and
 focused validator remain current. The focused validator,
 `validate-agent-imports.mjs`, verifies that the Skill and the Roles it names
-still resolve. No
-representative evaluation is recorded for this harness; the harness membership
-audit reports that as a gap, not a failure (see
+still resolve. No representative evaluation is recorded for this harness (see
 `.agents/evaluations/README.md`).
 
 Resume Boundary:

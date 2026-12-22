@@ -48,7 +48,7 @@ All public routes are statically exported to `./out/` with `trailingSlash: true`
 - Every route generates canonical metadata (`metadataBase: https://buenhyden.github.io`) and emits `alternates.languages` (`ko` <-> `en` `hreflang`) **only** when the translated counterpart `.md` / `.en.md` exists on disk.
 - Localized `1200x630` Open Graph / Twitter cards resolve from `entry.cover` -> topic light card.
 - JSON-LD (`BlogPosting` with AEO `abstract`/`keywords`, `CreativeWork`/`SoftwareSourceCode`, `Person`, `BreadcrumbList`) is serialized through `src/lib/safe-json-ld.ts` escaping `<` to `\u003c`.
-- Consented Google AdSense is the sole permitted advertising surface (`BlogEditorialAdSlot` in `src/components/EditorialAdSlot.tsx`), lazy-loaded via `IntersectionObserver` (`rootMargin: '250px'`) only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is configured, and degrading gracefully to editorial series recommendations when unset or blocked (CLS container dimensions are specified in [DESIGN.md](DESIGN.md#6-visual-reader-postures-drp--cls-container-guards)).
+- Consent-gated Google AdSense is the sole permitted advertising surface (`BlogEditorialAdSlot` in `src/components/EditorialAdSlot.tsx`), lazy-loaded via `IntersectionObserver` (`rootMargin: '250px'`) only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is configured, which stays unset until the site has a consent control, and degrading gracefully to editorial series recommendations when unset or blocked (CLS container dimensions are specified in [DESIGN.md](DESIGN.md#6-visual-reader-postures-drp--cls-container-guards)).
 
 ## 5. Quality & Delivery Boundary
 

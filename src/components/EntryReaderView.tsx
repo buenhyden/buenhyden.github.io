@@ -255,7 +255,7 @@ export function EntryReaderView({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Primary Reading Column */}
           <div className="min-w-0 lg:col-span-8" data-reader-size={fontSize}>
-            {/* Lazy MapLibre/SVG TravelMaps ONLY when waypoints exist */}
+            {/* Lazy SVG TravelMaps ONLY when waypoints exist */}
             {entry.waypoints && entry.waypoints.length > 0 && (
               <LazyTravelMaps
                 waypoints={entry.waypoints}

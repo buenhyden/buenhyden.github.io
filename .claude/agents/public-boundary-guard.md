@@ -2,7 +2,7 @@
 name: public-boundary-guard
 description: "Refuse drafts, private paths, personal addresses, secret-like values and source-only terms in any change before it becomes public."
 model: opus
-effort: medium
+effort: high
 tools: Read, Glob, Grep
 disallowedTools: Write, Edit, MultiEdit, NotebookEdit, Bash, Agent
 artifact_id: GOV-CLAUDE-ROLE-PUBLIC-BOUNDARY-GUARD

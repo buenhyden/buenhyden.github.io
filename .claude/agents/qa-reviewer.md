@@ -2,7 +2,7 @@
 name: qa-reviewer
 description: "Independently and read-only review test strategy, implementation, coverage, CI integration, and same-tree completion evidence."
 model: opus
-effort: medium
+effort: high
 tools: Read, Glob, Grep
 disallowedTools: Write, Edit, MultiEdit, NotebookEdit, Bash, Agent
 artifact_id: GOV-CLAUDE-ROLE-QA-REVIEWER

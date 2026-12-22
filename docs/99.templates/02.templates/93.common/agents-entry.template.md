@@ -111,12 +111,6 @@ Skills:
 
 #### Verification
 
-##### Checks
-
-```bash
-{{CHECK}}
-```
-
 ##### Reporting
 
 <!-- 작성 규칙: State where results are recorded and what a passing check
@@ -137,6 +131,10 @@ Skills:
 <!-- 작성 규칙: 성공·실패 조건과 실제 검증 근거를 기록한다. 문서 lifecycle과 실행·검증·인수를 구분한다. -->
 
 {{VERIFICATION_CRITERIA}}
+
+```bash
+{{CHECK}}
+```
 
 ## 관계와 출처
 
