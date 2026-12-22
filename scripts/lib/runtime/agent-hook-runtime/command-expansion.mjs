@@ -29,6 +29,7 @@ import {
   rangeHasPotentialRemoval,
   scriptMutationInvocationBlocked,
 } from "./command-rules.mjs";
+import { translatePowerShell } from "./powershell-translate.mjs";
 
 const COMMAND_LAUNCHERS = new Set(["command", "env", "nice", "sudo"]);
 // Wrappers whose options are not parsed here run a later word as the command, so
@@ -483,7 +484,7 @@ function broadRemovalCommandBlocked(
         );
         if (script.opaque) return true;
         if (script.payload === undefined) break;
-        if (windowsScriptMisreadRisk(script.payload, "cmd")) return true;
+        if (windowsScriptMisreadRisk(script.payload)) return true;
         const nestedTokens = lexShellCommand(script.payload);
         if (nestedTokens === undefined) return true;
         enqueueShellSegments(
@@ -503,8 +504,9 @@ function broadRemovalCommandBlocked(
           environment,
         );
         if (script.opaque) return true;
-        if (windowsScriptMisreadRisk(script.payload, "powershell")) return true;
-        const nestedTokens = lexShellCommand(script.payload);
+        const translated = translatePowerShell(script.payload);
+        if (translated === undefined) return true;
+        const nestedTokens = lexShellCommand(translated.text);
         if (nestedTokens === undefined) return true;
         enqueueShellSegments(
           nestedTokens,
@@ -955,8 +957,14 @@ function commandExposed(args, depth) {
   const name = executableBasename(args[0]);
   const operands = args.slice(1);
   const payload = shellPayload(name, args);
-  if (payload !== undefined)
-    return exposureCommandBlocked(payload, undefined, depth + 1);
+  if (payload !== undefined) {
+    const text = POWERSHELL_LAUNCHERS.has(name)
+      ? translatePowerShell(payload)?.text
+      : payload;
+    return (
+      text === undefined || exposureCommandBlocked(text, undefined, depth + 1)
+    );
+  }
   if (
     name === "gh" &&
     args[1] === "auth" &&

@@ -1,6 +1,6 @@
 ---
 title: "에이전트 역할 계약"
-version: "1.8.2"
+version: "1.8.3"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -90,7 +90,7 @@ Shell writes:
 실행 소유자가 정합니다. 지원 목록을 이 색인에 복제하지 않습니다.
 [Hook 입력 판정](../../scripts/lib/runtime/agent-hook-runtime/hook-envelope.mjs)이 도구·역할
 식별을 받고 [셸 대상 파서](../../scripts/lib/runtime/agent-hook-runtime/shell-write-targets.mjs)가
-대상을 해석합니다. 제한 역할의 Claude `Bash`는 쓰기 대상별 선언을 검사하고 다른
+대상을 해석합니다. 제한 역할의 Claude `Bash`와 `PowerShell`은 쓰기 대상별 선언을 검사하고(대상을 알 수 없는 PowerShell 쓰기 cmdlet은 거절합니다) 다른
 호출자는 이전 판정을 유지합니다. 권한 요청 시 명령 안전성은 별도 `permission-authority`가 판단합니다.
 역할 이름이 없는 호출과 Codex 호출의 식별 한계는 실제 경로 제한의 증거로 취급하지 않습니다.
 해석할 수 없는 변수·작업 위치·명령, 작업공간 밖·`/dev/`·`~` 대상과 인터프리터·

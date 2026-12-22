@@ -1,6 +1,6 @@
 ---
 title: "backend-implementer — Backend Developer"
-version: "1.3.4"
+version: "1.3.5"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -28,7 +28,8 @@ This file is the canonical shared authority for the `backend-implementer` role w
 
 - **03 Task**: Execute backend implementation tasks following the TDD Red-Green-Refactor cycle.
 
-- **Allowed Write**: `src/lib/**` · `scripts/{media,content,lib}/**`
+- **Allowed Write**: `src/lib/**` · `scripts/{media,content,lib}/**` ·
+  `scripts/README.md`
 - **Forbidden Write**: `src/app/**`, `src/components/**`, `public/images/**`
   and `DESIGN.md`, which the Frontend scope owns and
   `frontend-implementer` changes; the CI/CD and build configuration surface
