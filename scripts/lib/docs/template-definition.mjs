@@ -153,7 +153,7 @@ function derivedValidation(profile) {
         ]
       : ["A file outside the path rules is not classified as this profile."],
     regression: [
-      "render-governance-kit --check detects a Registry change the kit does not carry.",
+      "audit-metadata-revision reports a version regression or an invalid revision step.",
     ],
   };
 }
