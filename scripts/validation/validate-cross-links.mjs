@@ -253,21 +253,6 @@ function executableSurfaceFiles() {
 const registry = JSON.parse(
   read(path.join(repo, "docs/99.templates/registry.json")),
 );
-const vaultRegistryPath = path.join(
-  repo,
-  "config/schemas/document-profile-registry.json",
-);
-const vaultRegistry = exists(vaultRegistryPath)
-  ? JSON.parse(read(vaultRegistryPath))
-  : { profiles: [], scope_roots: [] };
-const vaultSourcePatterns = vaultRegistry.profiles
-  .filter((profile) => ["vault", "system"].includes(profile.layer))
-  .flatMap((profile) =>
-    profile.match.path_regexes.map((pattern) => new RegExp(pattern, "u")),
-  );
-const isVaultSource = (source) =>
-  vaultRegistry.scope_roots.some((root) => startsPath(rel(source), root)) &&
-  vaultSourcePatterns.some((pattern) => pattern.test(rel(source)));
 let verifiedPublicHistory = new Map();
 function candidateFiles() {
   if (selectedFiles)
@@ -730,11 +715,6 @@ function parsedCodeAndYamlSources(sources, ts, yaml) {
 }
 function authoredSourceTexts(source, parsed, toml) {
   const name = rel(source);
-  if (
-    name.startsWith("scripts/validation/records/") &&
-    path.extname(source) === ".json"
-  )
-    return [];
   const raw = read(source);
   if (registry.profiles.some((profile) => profile.template === name))
     return [raw];
@@ -772,13 +752,10 @@ function validateAuthoredSources(parseFragment, ts, yaml, toml) {
           frontmatterBlock(sourceText),
         );
       const active = activeText(sourceText);
-      if (
-        !isVaultSource(source) &&
-        !verifiedPublicHistory.has(sourceRelative)
-      ) {
+      if (!verifiedPublicHistory.has(sourceRelative)) {
         for (const match of active.matchAll(wikilinkPattern))
           errors.push(
-            `${sourceRelative} -> [[${extractWikilinkTarget(match[1])}]] WikiLinks require a registered Vault source; use a relative Markdown link`,
+            `${sourceRelative} -> [[${extractWikilinkTarget(match[1])}]] WikiLinks are not used here; use a relative Markdown link`,
           );
       }
       for (const link of [

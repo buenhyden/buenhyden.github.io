@@ -1,8 +1,6 @@
 import { posix } from "node:path";
 
-// Vault notes default to Korean; a temporary research request is written in English.
-const VAULT_ROOT =
-  /^(?:10_Inbox|20_ZK|30_PARA|40_Journal|50_Calendar|60_Assets)\//u;
+// A temporary research request is written in English.
 const SCRATCH_REQUEST =
   /^\.workspace\/topic-research\/[a-z0-9가-힣_-]+\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\/request\.prompt\.md$/u;
 
@@ -28,9 +26,7 @@ export function resolveDocumentLanguage({ sourcePath, profile, targetPath }) {
         ? "en"
         : SCRATCH_REQUEST.test(target)
           ? "en"
-          : VAULT_ROOT.test(target)
-            ? "ko"
-            : null;
+          : null;
   const declared = profile?.language?.prose;
   if (declared !== undefined && !["ko", "en"].includes(declared)) {
     throw new Error(`Invalid document language for ${target}`);

@@ -17,7 +17,6 @@ const GOVERNED_ROOTS = Object.freeze([
   ".agents/",
   ".claude/",
   ".codex/",
-  "scripts/governance/fixtures/",
 ]);
 
 const APPROVED_ID_PATTERNS = Object.freeze([
@@ -134,8 +133,6 @@ function semanticClassForPath(filePath) {
   for (const pattern of APPROVED_ID_PATTERNS) {
     if (pattern.expression.test(filePath)) return pattern.semanticClass;
   }
-  if (filePath.startsWith("scripts/governance/fixtures/"))
-    return "governance-fixture";
   if (/^\.(?:agents|claude|codex)\//u.test(filePath)) return "agent-governance";
   if (filePath.startsWith("docs/01.requirements/")) return "requirement";
   if (filePath.startsWith("docs/02.architecture/")) return "architecture";

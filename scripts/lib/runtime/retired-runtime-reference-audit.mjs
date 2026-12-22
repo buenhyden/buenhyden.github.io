@@ -39,7 +39,6 @@ export const PROVIDER_MAINTENANCE_DOCUMENT_PATHS = Object.freeze([
   ".codex/agents/README.md",
   ".codex/hooks/README.md",
   ".agents/skills/README.md",
-  ".agents/roles/multi-agent-systems-architect.md",
 ]);
 
 function isRecord(value) {
