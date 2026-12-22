@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — scripts"
-version: "1.0.2"
+version: "1.0.3"
 type: "common/agents-entry"
 status: "active"
 owner: "devops-implementer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 
 # AGENTS.md — scripts
@@ -88,6 +88,7 @@ approvals, results or independent reviews.
 npm run lint
 npm run test:contracts
 npm run test:unit
+npm run test:integration
 npm run test:workflows
 node scripts/validation/validate-agent-imports.mjs
 ```

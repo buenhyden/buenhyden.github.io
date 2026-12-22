@@ -1,10 +1,10 @@
 ---
 title: "Approval and Protected Action Policy"
-version: "2.3.0"
+version: "2.4.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-23"
 artifact_id: "WS-QUA-0003"
 scope:
   subject: "workspace"
@@ -70,7 +70,13 @@ directly with operator approval and is back-merged into `dev`.
 
 A publication pull request comes from `blog-data`, the private writing
 repository, and changes only `content/**` with the post assets it names under
-`public/images/content/` and `config/taxonomy/**`. Before merge:
+`public/images/content/` and `config/taxonomy/**`.
+
+A page under `content/pages/` that has no source in `blog-data` is edited here
+instead, on a `publication/<slug>` branch from `main`. That pull request follows
+the same path limits, reviews and operator merge.
+
+Before merge:
 
 - the `publication-reviewer` Role reviews the posts for public readiness;
 - the `content-package-auditor` Role checks them against the content package;
