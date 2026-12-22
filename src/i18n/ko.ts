@@ -199,7 +199,7 @@ export const koDictionary: BlogDictionary = {
       },
       {
         title: "분석·광고와 외부 서비스",
-        body: "분석·광고 스크립트와 쿠키는 사용하지 않습니다. 글꼴은 Google Fonts, jsDelivr, 네이버 서버에서, 댓글은 Giscus에서 불러옵니다.",
+        body: "분석·광고용 스크립트와 쿠키는 사용하지 않습니다. 글꼴은 Google Fonts, jsDelivr, 네이버 서버에서, 댓글은 Giscus에서 불러옵니다.",
       },
     ],
     copyrightText: "© 2026 buenhyden. All rights reserved.",

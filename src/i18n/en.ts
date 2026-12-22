@@ -163,7 +163,7 @@ export const enDictionary: BlogDictionary = {
     privacyKicker: "Static Site Policy",
     privacyTitle: "Privacy, Cookies & Advertising",
     privacyDesc:
-      "What this static blog stores in your browser, which external services it contacts, and why it sets no analytics or ad cookies.",
+      "What this static blog stores in your browser, which external services it contacts, and that it uses no analytics or ads.",
   },
   search: {
     allScope: "All",
