@@ -20,8 +20,12 @@ const REDIRECT = /[1-6*]?>(?:&[12]|>)?/y;
 const VARIABLE =
   /\$(?:\{([^}]*)\}|((?:env|global|local|private|script|using|variable):\w+|\w+|[?$^]))/iy;
 const ASSIGNMENT =
-  /(?:\[[^\]\n'"]*\]+\s*)*\$(?:\{[^}\n]*\}|[\w:]+)(?:\.\w+|\[(?:[^\]\n$(]|\$\w+\b)*\])*(?:\s*,\s*\$[\w:]+)*\s*(?:[-+*/%]|\?\?)?=(?!=)/y;
-const ASSIGNMENT_TAIL = /(?:\.\w+|\[[^\]\n$(]*\])*\s*(?:[-+*/%]|\?\?)?=(?!=)/y;
+  /(?:\[[^\]\n'"({]*\]+\s*)*\$(?:\{[^}\n]*\}|[\w:]+)(?:\.\w+|\[(?:[^\]\n$({]|\$\w+\b)*\])*(?:\s*,\s*\$[\w:]+)*\s*(?:[-+*/%]|\?\?)?=(?!=)/y;
+const CONSTANTS = new Map([
+  ["true", "true"],
+  ["false", "false"],
+  ["null", "/dev/null"],
+]);
 const HASH_KEY = /(?:[\w.-]+|'[^'\n]*'|"[^"$`\n]*"|\$\w+)\s*=/y;
 const ESCAPES = { 0: "", a: "\x07", b: "\b", f: "\f", n: "\n", r: "\r" };
 Object.assign(ESCAPES, { t: "\t", v: "\v" });
@@ -127,9 +131,7 @@ function read(script) {
 
   function addVariable(word, name) {
     const environment = /^env:(\w+)$/iu.exec(name);
-    const literal = { true: "true", false: "false", null: "/dev/null" }[
-      name.toLowerCase()
-    ];
+    const literal = CONSTANTS.get(name.toLowerCase());
     if (literal !== undefined) {
       word.plain += literal;
       word.posix += literal;
@@ -237,10 +239,13 @@ function read(script) {
     index = close.lastIndex;
   }
 
-  function readWord() {
-    const word = { plain: "", posix: "", dynamic: false, bare: true };
+  /** One word; in an expression it ends before `=`, which assigns. */
+  function readWord(expression) {
     const start = index;
-    // A call whose member name is a string, variable or expression cannot be read.
+    const word = { plain: "", posix: "", dynamic: false, bare: true };
+    word.code = !/['"\u2018-\u201e]/u.test(source[start]);
+    // A member named by a string, variable or expression cannot be read when it
+    // is called or static.
     let computed = false;
     const memberPending = () =>
       index > start &&
@@ -248,7 +253,11 @@ function read(script) {
       (source[index - 1] === "." || source.startsWith("::", index - 2));
     while (index < source.length && !WORD_END.test(source[index])) {
       const character = source[index];
-      if (/['"$\u2018-\u201e]/u.test(character)) computed ||= memberPending();
+      if (expression && character === "=" && index > start) break;
+      if (/['"$\u2018-\u201e]/u.test(character) && memberPending()) {
+        if (source[index - 1] === ":") refuse();
+        computed = true;
+      }
       if (SINGLE_QUOTES.includes(character)) {
         word.bare = false;
         addLiteral(word);
@@ -311,17 +320,17 @@ function read(script) {
   function render(statement) {
     const { keyword, environment, expression } = statement;
     let { words } = statement;
-    if (environment !== undefined) {
+    for (const name of environment ?? []) {
       const [value] = words;
       const known = words.length === 1 && expression && !value.dynamic;
       // As a prefix the value is judged but is not bound to a later `$name`.
       hoisted.push(
-        `${environment}=${known ? quote(value.plain) : "dynamic"} echo "$env:${environment}"`,
+        `${name}=${known ? quote(value.plain) : "dynamic"} echo "$env:${name}"`,
       );
     }
     if (words.length === 0) return "";
     const bareText = words
-      .filter(({ bare }) => bare)
+      .filter(({ bare, code }) => bare || (expression && code))
       .map(({ plain }) => plain)
       .join(" ");
     // Text these run or print is built at run time, so it cannot be read here.
@@ -345,6 +354,7 @@ function read(script) {
           ? { ...word, posix: word.plain.slice(0, -5) }
           : word,
       );
+    if (words.length === 0) return "";
     const text = words.map(({ posix }) => posix).join(" ");
     // What a called block receives may be a path that it reads.
     if (statement.block) return `cat ${text}`;
@@ -354,7 +364,11 @@ function read(script) {
     if (
       WRITERS.has(name) ||
       name.startsWith("export-") ||
-      words.some(({ plain }) => /^-outf/iu.test(plain))
+      words.some(({ plain }) => /^-outf/iu.test(plain)) ||
+      (name === "new-object" &&
+        words.some(
+          ({ plain, dynamic }) => dynamic || /(?:^|[:.])io\./iu.test(plain),
+        ))
     )
       writes = true;
     if (FETCHERS.has(name)) statement.fetches = true;
@@ -410,8 +424,9 @@ function read(script) {
     const assign = () => {
       const from = index;
       if (sticky(ASSIGNMENT) === null) return false;
-      const target = /^\$\{?env:(\w+)/iu.exec(source.slice(from, index));
-      if (target !== null) statement.environment = target[1];
+      statement.environment = [
+        ...source.slice(from, index).matchAll(/\$\{?env:(\w+)/giu),
+      ].map(([, name]) => name);
       return true;
     };
     const add = (word) => {
@@ -442,10 +457,13 @@ function read(script) {
         statement.block = true;
         add(PLACEHOLDER);
       } else if (
-        // A statement may follow these on the same line.
+        // A statement may follow these on the same line; a loop body stays with
+        // the condition that feeds it.
         open === "{"
           ? starts || statement.keyword
-          : ["param", "while", "until"].includes(statement.keyword)
+          : statement.keyword === "param" ||
+            (["while", "until"].includes(statement.keyword) &&
+              !/^\s*\{/u.test(source.slice(index, index + 200)))
       )
         flush(" ; ");
       else add(PLACEHOLDER);
@@ -497,7 +515,15 @@ function read(script) {
       } else if (character === "]" && statement.expression) {
         // The end of an attribute or index that held a group.
         index += 1;
-        if (assign() || sticky(ASSIGNMENT_TAIL) !== null) flush(" ; ");
+        if (assign()) flush(" ; ");
+      } else if (
+        character === "=" &&
+        statement.expression &&
+        statement.words.length > 0
+      ) {
+        // An assignment `assign` could not read; what follows is a command.
+        index += 1;
+        flush(" ; ");
       } else if (character === close) {
         index += 1;
         flush("");
@@ -526,14 +552,16 @@ function read(script) {
           redirect === "";
         if (starts) {
           if (assign() || (hash && sticky(HASH_KEY) !== null)) continue;
-          if (/^\.\s/u.test(source.slice(index, index + 2))) {
+          if (
+            /^\.[\s'"$({\u2018-\u201e]/u.test(source.slice(index, index + 2))
+          ) {
             index += 1;
             statement.called = true;
             continue;
           }
           statement.expression = /[$@[!+\-'"\u2018-\u201e]/u.test(character);
         }
-        const word = readWord();
+        const word = readWord(statement.expression);
         // What follows the stop-parsing token is not PowerShell text.
         if (word.plain === "--%") refuse();
         if (
@@ -547,9 +575,7 @@ function read(script) {
           continue;
         }
         if (statement.expression && word.bare) {
-          // An assignment this reader missed would hide the command after it.
-          if (/^[^=]*=[^=]/u.test(word.plain)) refuse();
-          if (/^(?:(?:[-+*/%]|\?\?)?=|in)$/iu.test(word.plain)) {
+          if (/^in$/iu.test(word.plain)) {
             flush(" ; ");
             continue;
           }
