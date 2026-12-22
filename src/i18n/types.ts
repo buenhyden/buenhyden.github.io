@@ -154,6 +154,9 @@ export interface BlogDictionary {
     privacyClose: string;
     privacyFullPage: string;
     privacySections: readonly { title: string; body: string }[];
+    adConsentTitle: string;
+    adConsentLabel: string;
+    adConsentHint: string;
     copyrightText: string;
     topLabel: string;
   };

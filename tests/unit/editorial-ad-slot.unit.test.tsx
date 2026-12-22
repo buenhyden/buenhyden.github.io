@@ -109,6 +109,7 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
     }
     vi.stubGlobal("IntersectionObserver", ImmediateIntersectionObserver);
     vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT_ID", "ca-pub-test-123456");
+    window.localStorage.setItem("buenhyden-consent", "granted");
     const pushSpy = vi.fn();
     (
       window as unknown as { adsbygoogle?: { push: typeof pushSpy } }
@@ -152,6 +153,7 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       expect(pushSpy).toHaveBeenCalledTimes(1);
     } finally {
       vi.unstubAllEnvs();
+      window.localStorage.clear();
       vi.stubGlobal("IntersectionObserver", OriginalIO);
       delete (window as unknown as { adsbygoogle?: unknown }).adsbygoogle;
       document.querySelector('script[data-buenhyden-adsense="true"]')?.remove();

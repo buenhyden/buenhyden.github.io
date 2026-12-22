@@ -202,6 +202,10 @@ export const koDictionary: BlogDictionary = {
         body: "분석·광고용 스크립트와 쿠키는 사용하지 않습니다. 글꼴은 Google Fonts, jsDelivr, 네이버 서버에서, 댓글은 Giscus에서 불러옵니다.",
       },
     ],
+    adConsentTitle: "광고 동의",
+    adConsentLabel: "Google AdSense 광고와 광고 쿠키 사용에 동의합니다",
+    adConsentHint:
+      "동의하기 전에는 광고를 불러오지 않습니다. 언제든 선택을 해제해 철회할 수 있으며, 선택은 이 브라우저에만 저장됩니다.",
     copyrightText: "© 2026 buenhyden. All rights reserved.",
     topLabel: "맨 위로",
   },

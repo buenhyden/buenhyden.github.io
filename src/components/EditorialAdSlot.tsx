@@ -5,6 +5,7 @@ import {
   EditorialAdSlot as DesignSystemEditorialAdSlot,
   type EditorialAdSlotVariant,
 } from "@buenhyden/design-system";
+import { ADSENSE_CLIENT_ID, useAdConsent } from "./AdConsent";
 
 export interface BlogAdSlotProps {
   variant?: EditorialAdSlotVariant;
@@ -16,9 +17,6 @@ export interface BlogAdSlotProps {
   fallbackCtaHref: string;
   className?: string;
 }
-
-const ADSENSE_CLIENT_ID =
-  process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || "";
 
 function AdSenseLazyMount({
   activated,
@@ -84,8 +82,9 @@ function AdSenseLazyMount({
  * - Delegates `IntersectionObserver` (`250px` lazy activation) and CLS-safe
  *   `min-height` reservation to `@buenhyden/design-system`'s `<EditorialAdSlot />`
  *   via `adRenderSlot` and `minHeightClass`.
- * - Loads AdSense only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is configured; falls back
- *   cleanly to editorial series recommendation when unset or blocked.
+ * - Loads AdSense only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is configured and the
+ *   visitor has consented; falls back cleanly to editorial series recommendation when
+ *   unset, not consented or blocked.
  */
 export function BlogEditorialAdSlot({
   variant = "article-footer",
@@ -115,7 +114,8 @@ export function BlogEditorialAdSlot({
       ? "min-h-[250px]"
       : "min-h-[160px]";
 
-  const useAdSense = Boolean(ADSENSE_CLIENT_ID) && !adFailed;
+  const consented = useAdConsent();
+  const useAdSense = Boolean(ADSENSE_CLIENT_ID) && consented && !adFailed;
 
   return (
     <div

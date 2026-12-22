@@ -206,6 +206,10 @@ export const enDictionary: BlogDictionary = {
         body: "No analytics or ad scripts or cookies are used. Fonts load from Google Fonts, jsDelivr and Naver, and comments load from Giscus.",
       },
     ],
+    adConsentTitle: "Ad consent",
+    adConsentLabel: "I agree to Google AdSense ads and advertising cookies",
+    adConsentHint:
+      "No ads load until you agree. Clear the box at any time to withdraw. Your choice is stored only in this browser.",
     copyrightText: "© 2026 buenhyden. All rights reserved.",
     topLabel: "Back to top",
   },
