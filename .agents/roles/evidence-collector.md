@@ -1,6 +1,6 @@
 ---
 title: "evidence-collector - Evidence Collector"
-version: "1.3.6"
+version: "1.3.7"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -21,7 +21,7 @@ instead of redefining the role.
 
 ## Authority
 
-This file is the canonical shared authority for the `evidence-collector` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `evidence-collector` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

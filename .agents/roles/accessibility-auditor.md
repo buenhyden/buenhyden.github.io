@@ -1,6 +1,6 @@
 ---
 title: "accessibility-auditor - Accessibility Auditor"
-version: "1.5.3"
+version: "1.5.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -21,7 +21,7 @@ assistive-technology findings instead of redefining the role.
 
 ## Authority
 
-This file is the canonical shared authority for the `accessibility-auditor` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `accessibility-auditor` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

@@ -1,7 +1,7 @@
 ---
 name: "architecture-reviewer"
 description: "Review architectural consistency, layering, and contract boundaries after implementation or spec changes."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

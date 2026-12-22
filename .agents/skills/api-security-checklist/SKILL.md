@@ -3,7 +3,7 @@ name: "api-security-checklist"
 description: "Security checklist for API design and implementation in the `fullstack-website` harness. Use when designing or reviewing an API endpoint, its authentication or its input handling."
 metadata:
   title: "API Security Checklist"
-  version: "1.6.3"
+  version: "1.6.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `api-security-checklist` procedure. `.claude/skills/api-security-checklist` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/api-security-checklist/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 

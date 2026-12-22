@@ -1,7 +1,7 @@
 ---
 name: "requirements-author"
 description: "Author durable product requirements and acceptance outcomes without prescribing solution design."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

@@ -1,6 +1,6 @@
 ---
 title: "devops-implementer — DevOps & SRE"
-version: "1.3.3"
+version: "1.3.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -22,7 +22,7 @@ documents are read here and owned by the Operations scope.
 
 ## Authority
 
-This file is the canonical shared authority for the `devops-implementer` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `devops-implementer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

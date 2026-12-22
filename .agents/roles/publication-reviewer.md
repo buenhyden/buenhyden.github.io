@@ -1,6 +1,6 @@
 ---
 title: "publication-reviewer — Publication Pull Request Reviewer"
-version: "1.3.2"
+version: "1.3.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -125,6 +125,7 @@ then FAIL.
 
 ```bash
 npm run validate:config-contracts
+npm run validate:content-structure
 npm run validate:draft-guard:strict
 npm run validate:boundary
 npm run test:contracts

@@ -1,6 +1,6 @@
 ---
 title: "requirements-author — Product Requirements Author"
-version: "0.6.2"
+version: "0.6.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -30,7 +30,7 @@ root `PRODUCT.md` is the product context they are read against.
 
 ## Authority
 
-This file is the canonical shared authority for the `requirements-author` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `requirements-author` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

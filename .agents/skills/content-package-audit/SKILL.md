@@ -3,7 +3,7 @@ name: "content-package-audit"
 description: "Audit the content package (published posts, config/taxonomy dictionary, tag registry and rendering profile) against the site types and components that read it, then propose scope-approved patches to docs/99.templates. Use when they disagree - a LoadedEntry field the site reads that posts never carry, a static route that no component renders, a taxonomy term the site cannot label, or a rendering profile key no reader uses. It audits and patches Stage 99 contracts; it does not change posts or site code."
 metadata:
   title: "Content Package Audit Skill"
-  version: "1.9.3"
+  version: "1.9.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `content-package-audit` procedure. `.claude/skills/content-package-audit` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/content-package-audit/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 

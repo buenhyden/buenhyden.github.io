@@ -1,10 +1,10 @@
 ---
 title: "diagram-maker — Diagram Maker"
-version: "1.2.5"
+version: "1.2.6"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-11-23"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-DIAGRAM-MAKER"
 ---
 
@@ -20,7 +20,7 @@ Create diagrams that clarify architecture, data flow, process flow, and technica
 
 ## Authority
 
-This file is the canonical shared authority for the `diagram-maker` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `diagram-maker` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

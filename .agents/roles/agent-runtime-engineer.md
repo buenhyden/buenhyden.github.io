@@ -1,10 +1,10 @@
 ---
 title: "agent-runtime-engineer — Agent Runtime Engineer"
-version: "1.3.1"
+version: "1.3.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-AGENT-RUNTIME-ENGINEER"
 ---
 
@@ -107,12 +107,14 @@ Two outputs, each with its own destination.
 
 ```bash
 node scripts/setup/materialize-agent-provider-adapters.mjs --provider codex --check
+node scripts/setup/materialize-agent-provider-adapters.mjs --provider claude --check
+node scripts/setup/materialize-agent-provider-adapters.mjs --provider antigravity --check
 node scripts/setup/materialize-skill-provider-links.mjs --check
 node scripts/validation/validate-agent-imports.mjs
 ```
 
-The first two read this Role's own generated adapter surface and Skill links;
-the third confirms that every Role mirror still resolves its shared import.
+The first three read this Role's own generated adapters for each provider and the
+fourth reads the Skill links; the last confirms that every Role mirror still resolves its shared import.
 
 ## Related Documents
 

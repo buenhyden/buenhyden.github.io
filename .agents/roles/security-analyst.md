@@ -1,6 +1,6 @@
 ---
 title: "security-analyst — Security Analyst"
-version: "1.5.2"
+version: "1.5.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -18,7 +18,7 @@ This shared role contract binds the `security-analyst` specialist to the `Securi
 
 ## Authority
 
-This file is the canonical shared authority for the `security-analyst` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `security-analyst` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

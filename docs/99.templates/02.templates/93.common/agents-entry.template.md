@@ -4,7 +4,7 @@ version: "0.1.0"
 type: "common/agents-entry"
 status: "active"
 owner: "{{OWNER}}"
-updated: "2026-11-22"
+updated: "2026-12-22"
 adoption: "{{ADOPTION_BASIS}}"
 scope:
   subject: "{{SCOPE_SUBJECT}}"
@@ -43,7 +43,7 @@ scope:
      from the root folder, not from this template. -->
 
 Agent entry for this working root. People read `README.md` in the same folder.
-The repository `AGENTS.md` and the Stage 00 router `.agents/README.md` apply
+The repository `AGENTS.md` and the common router `.agents/README.md` apply
 first; this file adds what is specific to this root. The sibling `CLAUDE.md`
 holds exactly `@AGENTS.md`, so Claude loads this file for work in the root.
 

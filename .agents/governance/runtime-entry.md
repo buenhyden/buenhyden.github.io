@@ -1,6 +1,6 @@
 ---
 title: "Runtime Entry Shim Contract"
-version: "2.8.2"
+version: "2.8.3"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -12,7 +12,7 @@ artifact_id: "GOV-PROVIDER-AGENTS-MD"
 
 ## Overview
 
-AGENTS.md is the provider-neutral common entry: it routes to the Stage 00
+AGENTS.md is the provider-neutral common entry: it routes to the common
 router, states the core scope, evidence and approval rules, and names each
 provider binding. CLAUDE.md is the Claude shim that imports it. Neither entry
 duplicates policy bodies.
@@ -25,7 +25,7 @@ duplicates policy bodies.
 | Claude      | `CLAUDE.md`, importing `AGENTS.md` | `.claude/**` and [Claude provider notes](../../.claude/provider.md) |
 | Antigravity | `.agents/` native discovery        | `.agents/hooks.json` and `.agents/agents/`, generated               |
 
-## Common Authority and Retired Runtime Copies
+## Common Authority and Generated Projections
 
 The real .agents directory owns common source. Besides it, the only provider
 outputs under .agents are Antigravity's generated members, .agents/agents and
@@ -69,7 +69,7 @@ own scope, Roles or checks, and list it here in the same change.
 
 An `AGENTS.md` uses relative Markdown links `[label](path)`, never wikilinks or
 `@` imports. It links to its sources rather than restating
-them: the Stage 00 router, the Role contracts in `.agents/roles/`, the Skills in
+them: the common router, the Role contracts in `.agents/roles/`, the Skills in
 `.agents/skills/`, the execution contracts in `.agents/governance/`, the Claude mirrors in
 `.claude/agents/` and `.claude/skills/`, and the Codex projections in
 `.codex/agents/`.
@@ -103,7 +103,7 @@ map.
 ## Verification
 
 The provider validators require both native shims to route to
-`.agents/README.md` and require the real common root while rejecting the former root and unrelated retired providers.
+`.agents/README.md` and require the real common root and reject any member outside its closed set.
 `validate-agent-imports.mjs` also requires the set of nested `AGENTS.md` files,
 the set of nested `CLAUDE.md` shims and the working-root list above to be equal,
 each shim to be exactly `@AGENTS.md` and a newline, and each nested `AGENTS.md`

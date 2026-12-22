@@ -1,7 +1,7 @@
 ---
 name: "incident-response-commander"
 description: "Incident response coordination, runbook use, postmortem readiness, and corrective-action routing."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

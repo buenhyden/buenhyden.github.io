@@ -1,10 +1,10 @@
 ---
 title: "Runtime Coverage Matrix"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-15"
+updated: "2026-12-22"
 artifact_id: "GOV-PROVIDER-RUNTIME-COVERAGE-MATRIX"
 ---
 
@@ -26,7 +26,7 @@ registries named below.
 | Exact model binding       |           Registry-owned            |              Registry-owned               |                Registry-owned                |
 | Configured hook transport |           Native adapter            |              Native adapter               |      `scripts/ops/antigravity-hook.mjs`      |
 | Shared skills             |       Per-Skill native links        | Native Skill root; invocation unverified  |       Native read of `.agents/skills`        |
-| Shared Stage 00 policy    |           Native imports            |      Explicit read through root shim      |       Explicit read through root shim        |
+| Shared policy             |           Native imports            |      Explicit read through root shim      |       Explicit read through root shim        |
 | Working-root `AGENTS.md`  | Lazy `CLAUDE.md` shim; hook context | Git root to start directory; hook context |                 Hook context                 |
 
 "Derived" is a repository property: the materializer and its parity checks

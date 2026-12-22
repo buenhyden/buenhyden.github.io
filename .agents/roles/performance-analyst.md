@@ -1,6 +1,6 @@
 ---
 title: "performance-analyst — Performance Analyst"
-version: "1.5.3"
+version: "1.5.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -18,7 +18,7 @@ This shared role contract binds the `performance-analyst` specialist to the `QA`
 
 ## Authority
 
-This file is the canonical shared authority for the `performance-analyst` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `performance-analyst` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 
@@ -151,7 +151,7 @@ npm run verify:export
 `verify:export` proves that every referenced local image exists and is not empty. No
 command here enforces an image, font or bundle budget, so report those sizes as
 measured or inferred. For this static-export blog the hot paths are build-time content
-processing under `scripts/{media,content}/**` and `src/lib/**`, the client bundles under
+processing under `scripts/{media,content}/**` and `src/lib/**`, and the client bundles under
 `src/components/**`. Runtime complexity, memory, and query findings have no executable
 check here: they rest on the static analysis recorded above plus the profiling
 recommendations, and an unquantified finding is reported as inferred rather

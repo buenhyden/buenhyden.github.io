@@ -1,6 +1,6 @@
 ---
 title: "Codex Provider Notes"
-version: "2.20.4"
+version: "2.20.6"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -56,15 +56,19 @@ Root AGENTS.md, .codex native files, and common Skill discovery through
   Role and scope contract. Native names match filenames. Exact model and effort
   values come only from the common model-routing registry. Descriptions do not
   prove tool enforcement, account entitlement or native invocation.
-- Observed 2026-09-27: Codex CLI 0.155.1 offered `spawn_agent` only the operator's
-  personal agents; 50 of the 52 project Role names were absent. 0.157.1 offers all 52, and a
-  project manifest replaces a personal agent of the same name. Ask a session for
-  its `spawn_agent` roles before relying on a Role under an older CLI. A spawned
-  `qa-reviewer` ran with its manifest's model, effort, read-only sandbox and
-  `developer_instructions` (then `gpt-5.6-sol`, `medium`).
+- Observed 2026-09-27: Codex CLI 0.157.1 offers every project Role to
+  `spawn_agent`, and a project manifest replaces a personal agent of the same
+  name; 0.155.1 offered almost none. Ask a session for its `spawn_agent` roles
+  before relying on a Role under an older CLI.
+- A spawned Role takes its model, effort and `developer_instructions` from its
+  manifest. Per the
+  [provider documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents),
+  it inherits the parent's sandbox and approvals, so run a read-only Role from a
+  read-only parent session.
 - The Codex bindings use the GPT-6 family; each class's model and effort come
-  from the model-routing registry. `gpt-6-astra` is limited to the `planning`
-  class (design and planning Roles); keep it off every other class.
+  from the model-routing registry, which follows the newest released models
+  rather than what one subscription offers. `gpt-6.3-astra` is limited to the
+  `planning` class (design and planning Roles); keep it off every other class.
 - Hooks are declared once in hooks.json. Do not add duplicate inline hooks.
   Windows uses hook-runner.mjs through commandWindows; POSIX uses hook-runner.sh.
   Both derive the physical root from their own location and validate
@@ -97,9 +101,8 @@ explicitly before executing its procedure. Current status/artifact_id fields
 remain repository extensions; native parsing and portable-spec conformance are
 separate from the repository contract.
 
-Observed 2026-11-14 with Codex CLI 0.167.2: a read-only `codex exec` listed the 33
-project Skills open to implicit selection.
-The same run warned "Exceeded skills context budget. All skill descriptions were
+Observed 2026-11-14 with Codex CLI 0.167.2: a read-only `codex exec` listed the
+project Skills open to implicit selection and warned "Exceeded skills context budget. All skill descriptions were
 removed and 500 additional skills were not included", caused by the operator's
 personal Skills. Without descriptions Codex selects a project Skill less
 reliably, so name the Skill or its `SKILL.md` path when a procedure must run.
@@ -113,9 +116,8 @@ fresh provider session. Rereading files in a running session is not fresh-start
 loading evidence.
 
 Project hooks require normal project and exact-definition trust. Never use a
-trust bypass or global activation to manufacture an execution result. No Skill
-plugin, new server, new model, config.toml or .rules file is introduced merely to
-achieve symmetry with Claude. The project `config.toml` turns off Codex memory
+trust bypass or global activation to manufacture an execution result. Do not add
+a plugin, server or config key merely for symmetry with Claude. The project `config.toml` turns off Codex memory
 generation and use in favour of the shared workspace store and sets the approval
 defaults below. It applies once the project is trusted and outranks the user
 config; CLI flags, profiles and managed requirements can still override it.
@@ -126,8 +128,7 @@ Reviewed 2026-10-13 against the
 [approval policy](../docs/00.workspace/04.quality/0003-approval.md) with Codex CLI 0.160.0 and the
 [config reference](https://learn.chatgpt.com/docs/config-file/config-reference) and
 [approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security.md)
-pages. The project config previously set none of these keys, so the session took
-whatever the user layer or CLI chose. It now sets `approval_policy = "on-request"`,
+pages. The project config sets `approval_policy = "on-request"`,
 `approvals_reviewer = "user"`, `sandbox_mode = "workspace-write"` and
 `[sandbox_workspace_write] network_access = false`. Workspace-write keeps `.git`,
 `.agents` and `.codex` read-only, so commit, merge, push, networked commands and
@@ -185,12 +186,10 @@ form passes is expected and is not by itself a regression.
 
 ## Stop Hook Observation
 
-A fresh `codex exec` on 2026-10-13 printed `hook: Stop Failed` while no project
-layer bound Stop (the binding was removed in `41c614250b`, 2026-09-01), so that
-failure came from a non-project layer such as the operator's user, system,
-managed or plugin hooks. Its contents were not read. Since 2026-11-18 the project
-binds Stop again, to the non-blocking `turn-capture` capability (Agent Operation
-Policy, Session Capture), and `UserPromptSubmit` to `prompt-capture`. A changed
+The project binds Stop to the non-blocking `turn-capture` capability (Agent
+Operation Policy, Session Capture) and `UserPromptSubmit` to `prompt-capture`. A
+`hook: Stop Failed` line does not by itself implicate them: the operator's user,
+system, managed or plugin hooks can bind the same event. A changed
 `hooks.json` changes the hook hashes, so Codex runs the new and changed project
 hooks only after the operator trusts them again in an interactive session.
 
@@ -204,20 +203,13 @@ so the POSIX `command` exits 127 there and the hook decides nothing, which is
 consistent with the forced removal that ran unrefused. Each hook therefore
 carries a `commandWindows` override: an inline Node program that resolves the
 physical repository root and runs `.codex/hook-runner.mjs <event> <capability>`.
-The observations and the decision below, through 2026-11-05, concern an earlier
-override that ran `hook-runner.sh` through bash; they are not evidence for the
-Node transport. On 2026-10-14 the bash override was run through `cmd.exe /C`, `pwsh -Command` and `bash -lc` and
-returned the PreToolUse deny for a forced removal each time. Windows PowerShell
-5.1 strips its inner quotes and fails, and `bash` must resolve to Git Bash rather
-than the WSL launcher. The operator's live Codex session then refused a forced
-removal at PreToolUse, recorded above.
+The live refusal recorded above (2026-10-14) used an earlier override that ran
+`hook-runner.sh` through bash, so it is not evidence for the Node transport.
 
 Decided 2026-11-05 on the operator's instruction (inc-2026-0002 follow-ups):
 
-- For the bash override, the supported Windows hook environment was Git Bash
-  resolving as `bash` on `PATH`; Windows PowerShell 5.1 as the session shell and
-  the WSL `bash` launcher were not supported. The Node transport has not been
-  observed in those two, so treat them as unverified.
+- The Node transport has not been observed with Windows PowerShell 5.1 as the
+  session shell or with the WSL `bash` launcher, so treat both as unverified.
 - No in-hook failure signal is added. A transport that cannot start also
   cannot run a SessionStart reporter, so such a signal would be absent exactly
   when it is needed. After a Codex upgrade or a change of shell, the operator

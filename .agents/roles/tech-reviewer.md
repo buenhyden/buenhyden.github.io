@@ -1,6 +1,6 @@
 ---
 title: "tech-reviewer — Technical Reviewer"
-version: "1.6.6"
+version: "1.6.7"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -20,7 +20,7 @@ Review technical documentation for correctness, traceability, security posture, 
 
 ## Authority
 
-This file is the canonical shared authority for the `tech-reviewer` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `tech-reviewer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

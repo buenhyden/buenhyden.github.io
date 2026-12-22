@@ -15,7 +15,7 @@ import {
   sectionText,
 } from "./document-closure.mjs";
 import { createRequire } from "node:module";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -51,14 +51,7 @@ const moduleDirectory = moduleUrl.startsWith("file:")
   ? dirname(fileURLToPath(moduleUrl))
   : resolve(process.cwd(), "scripts/lib/docs");
 const repoRoot = resolve(moduleDirectory, "../../..");
-const requireBase = moduleUrl.startsWith("file:")
-  ? resolve(
-      repoRoot,
-      existsSync(resolve(repoRoot, "node_modules"))
-        ? "package.json"
-        : "site/web/package.json",
-    )
-  : resolve(process.cwd(), "package.json");
+const requireBase = resolve(repoRoot, "package.json");
 // Section-owned keys name a Registry package_contract table, in the form the
 // document's package uses.
 let registryJson;

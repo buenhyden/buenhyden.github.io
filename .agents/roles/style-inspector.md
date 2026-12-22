@@ -1,10 +1,10 @@
 ---
 title: "style-inspector — Style Inspector"
-version: "1.5.0"
+version: "1.5.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-STYLE-INSPECTOR"
 ---
 
@@ -18,7 +18,7 @@ This shared role contract binds the `style-inspector` specialist to the `QA` sco
 
 ## Authority
 
-This file is the canonical shared authority for the `style-inspector` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `style-inspector` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

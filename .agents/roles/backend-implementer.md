@@ -1,6 +1,6 @@
 ---
 title: "backend-implementer — Backend Developer"
-version: "1.3.3"
+version: "1.3.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -18,7 +18,7 @@ This shared role contract binds the `backend-implementer` specialist to the `Bac
 
 ## Authority
 
-This file is the canonical shared authority for the `backend-implementer` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `backend-implementer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 
