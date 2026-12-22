@@ -1,10 +1,10 @@
 ---
 title: "review-synthesizer — Review Synthesizer"
-version: "1.4.4"
+version: "1.4.6"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-11-23"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-REVIEW-SYNTHESIZER"
 ---
 
@@ -18,7 +18,7 @@ This shared role contract binds the `review-synthesizer` specialist to the `QA` 
 
 ## Authority
 
-This file is the canonical shared authority for the `review-synthesizer` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `review-synthesizer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 
@@ -77,10 +77,7 @@ I MUST halt and request human review if:
 
 ## Output Contract
 
-Return the `handoff:review-summary` structured artifact to the orchestrator. In
-the research lane the same synthesis is emitted as
-`handoff:cross-verification` for the contradiction matrix and
-`handoff:research-synthesis` for the evidence-weighted report.
+Return the `handoff:review-summary` structured artifact to the orchestrator.
 
 Every finding carries the domain review item number it came from, so the
 verdict traces back to the judgement that produced it. A track that did not

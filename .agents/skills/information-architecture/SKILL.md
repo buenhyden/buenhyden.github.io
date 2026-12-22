@@ -3,11 +3,11 @@ name: "information-architecture"
 description: "Structure guidance for knowledge systems, docs navigation, categorization, and findability. Use when organizing navigation, categories or document structure."
 metadata:
   title: "Information Architecture"
-  version: "1.5.1"
+  version: "1.5.3"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-INFORMATION-ARCHITECTURE"
 ---
 
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `information-architecture` procedure. `.claude/skills/information-architecture` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/information-architecture/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 

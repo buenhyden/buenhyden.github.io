@@ -1,10 +1,10 @@
 ---
 title: "performance-analyst — Performance Analyst"
-version: "1.5.1"
+version: "1.5.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-PERFORMANCE-ANALYST"
 ---
 
@@ -18,7 +18,7 @@ This shared role contract binds the `performance-analyst` specialist to the `QA`
 
 ## Authority
 
-This file is the canonical shared authority for the `performance-analyst` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `performance-analyst` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 
@@ -32,8 +32,7 @@ This file is the canonical shared authority for the `performance-analyst` role w
 `pre-edit-authority` is the single executable owner for Claude file edits and the shell forms listed in [Role Classification](README.md#classification); it does not close every write path. Any other shell write remains under the operator contract.
 
 - **Activation**: when a change touches a hot path, a data or network access
-  pattern, bundle composition, or asset weight, and when a pipeline lane needs
-  SLA metrics defined
+  pattern, bundle composition, or asset weight
 
 ## Working Rules
 
@@ -73,10 +72,7 @@ Apply the Performance Analyst responsibilities below as the authoritative contra
 
 Return the `handoff:performance-review` structured artifact to the
 orchestrator, and onward to `architecture-reviewer` for architecture-level
-bottlenecks and to `review-synthesizer` for the consolidated verdict. In the
-pipeline observability lane the same analysis is emitted as
-`handoff:monitoring-and-sla`, carrying the metric definitions, alert
-thresholds, and escalation owner that lane requires.
+bottlenecks and to `review-synthesizer` for the consolidated verdict.
 
 Every finding names a file and a line, quantifies its impact, and states its
 trade-off. A finding that could not be quantified is labelled as inferred from
@@ -142,19 +138,20 @@ optimization is MEDIUM; an informational or future item is LOW.
    figure, or a memory figure — or is labelled inferred with the profiling step
    that would confirm it.
 4. Every proposed optimization states its trade-off, or states that it has none.
-5. The bundle-pressure commands below are run and their results reported, or
+5. The export commands below are run and their results reported, or
    named as not run with the reason.
 
 ## Verification
 
 ```bash
-npm run validate:image-budget
-npm run validate:font-subsets
+npm run build
+npm run verify:export
 ```
 
-These are the repository's executable checks on the asset weight this Role
-reviews. For this static-export blog the hot paths are build-time content
-processing under `scripts/{media,content}/**` and `src/lib/**`, the client bundles under
+`verify:export` proves that every referenced local image exists and is not empty. No
+command here enforces an image, font or bundle budget, so report those sizes as
+measured or inferred. For this static-export blog the hot paths are build-time content
+processing under `scripts/{media,content}/**` and `src/lib/**`, and the client bundles under
 `src/components/**`. Runtime complexity, memory, and query findings have no executable
 check here: they rest on the static analysis recorded above plus the profiling
 recommendations, and an unquantified finding is reported as inferred rather

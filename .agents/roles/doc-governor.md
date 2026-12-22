@@ -1,10 +1,10 @@
 ---
 title: "doc-governor — Document Governor (Metadata Steward)"
-version: "1.3.8"
+version: "1.3.11"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-DOC-GOVERNOR"
 ---
 
@@ -16,8 +16,8 @@ artifact_id: "GOV-ROLE-DOC-GOVERNOR"
 
 This shared role contract binds the `doc-governor` specialist to the `Governance` scope. Provider adapters import this file for Document Governor (Metadata Steward) responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
-- Use `multi-agent-systems-architect` for multi-agent topology, handoff design,
-  trust-boundary mapping, and provider runtime exposure planning.
+- Use `agent-runtime-engineer` for provider adapters, hook wiring and provider
+  runtime exposure.
 - Use `prompt-engineer` for provider/model prompt contract drift and
   prompt-template compatibility review.
 - Keep `doc-governor` focused on governed document shape, metadata, links,
@@ -25,7 +25,7 @@ This shared role contract binds the `doc-governor` specialist to the `Governance
 
 ## Authority
 
-This file is the canonical shared authority for the `doc-governor` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `doc-governor` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 
@@ -116,12 +116,11 @@ Two outputs, each with its own destination.
 
 ```bash
 node scripts/validation/validate-agent-imports.mjs
-node scripts/validation/audit-doc-template-consumers.mjs --check
 node scripts/validation/validate-document-profiles.mjs --check
 node scripts/validation/validate-cross-links.mjs
 ```
 
-These four are this Role's own output: they are the checks the audit report
+These three are this Role's own output: they are the checks the audit report
 summarizes, not a generic gate borrowed from another owner.
 
 ## Related Documents

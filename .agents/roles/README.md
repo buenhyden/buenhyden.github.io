@@ -1,10 +1,10 @@
 ---
 title: "에이전트 역할 계약"
-version: "1.8.0"
+version: "1.8.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # 에이전트 역할 계약
@@ -13,7 +13,7 @@ updated: "2026-12-15"
 
 ### Purpose
 
-Claude와 Codex가 사용하는 공급자 중립 Role 계약의 진입점입니다.
+Claude, Codex, Antigravity가 사용하는 공급자 중립 Role 계약의 진입점입니다.
 현재 역할 구성원·분류·설명·모델 바인딩의 원본은
 [model-routing-registry.json](model-routing-registry.json)입니다.
 각 역할의 책임은 같은 폴더의 개별 Markdown 계약이 소유합니다. 생성된 공급자 파일과
@@ -64,7 +64,7 @@ Declared Authority:
 `access_class`는 모든 역할에 필수이고 `write_paths`는 `scoped-write`에서 필수이며
 다른 두 분류에서는 허용되지 않습니다. 누락은 권한 상속이 아니라 스키마 오류입니다.
 `read-only`, `scoped-write`, `full-write` 선언은 실제 런타임의 강제 범위와 구분합니다.
-`full-write` 선언은 이전 미선언 상태의 투영을 유지하고 권한 선택을 명시합니다.
+`full-write`는 투영에 추가 도구 제한을 넣지 않겠다는 명시적 선택입니다.
 `scoped-write`는 네이티브 경로 제한을 만들지 않으며 역할 이름이 전달된 Claude 편집
 도구의 선언 경로와 물리 도착 경로를 공유 Hook이 검사합니다. 하드 링크는 구분하지 않습니다.
 작업공간 탈출과 보호 경로 판정이 먼저 적용되어 선언 경로가 그 거절을 해제하지 않습니다.
@@ -95,9 +95,8 @@ Shell writes:
 역할 이름이 없는 호출과 Codex 호출의 식별 한계는 실제 경로 제한의 증거로 취급하지 않습니다.
 해석할 수 없는 변수·작업 위치·명령, 작업공간 밖·`/dev/`·`~` 대상과 인터프리터·
 패키지 관리자·빌드·Git 등 파서가 지원하지 않는 실행 형태는 대상 판정에 도달하지 않습니다.
-경로 범위 감사는 역할을 모르며 커밋을 역할별로 차단하지 않습니다. 2026-09-23 운영자
-결정은 해석 불가능한 모든 `scoped-write` 명령을 거절하는 방식이 읽기와 테스트도
-막으므로 채택하지 않았습니다. 이 판정은 우발적 쓰기를 일부 막지만
+경로 범위 감사는 역할을 모르며 커밋을 역할별로 차단하지 않습니다. 해석 불가능한
+모든 `scoped-write` 명령을 거절하면 읽기와 테스트도 막히므로 그렇게 하지 않습니다. 이 판정은 우발적 쓰기를 일부 막지만
 의도적으로 시도한 쓰기까지 차단하지는 않습니다.
 
 - [에이전트 운영](../governance/agent-operation.md)
@@ -126,6 +125,7 @@ Verification:
 ```bash
 node scripts/setup/materialize-agent-provider-adapters.mjs --provider claude --check
 node scripts/setup/materialize-agent-provider-adapters.mjs --provider codex --check
+node scripts/setup/materialize-agent-provider-adapters.mjs --provider antigravity --check
 node scripts/validation/validate-agent-imports.mjs
 ```
 

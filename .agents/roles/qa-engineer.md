@@ -1,10 +1,10 @@
 ---
 title: "qa-engineer — QA Engineer"
-version: "2.5.6"
+version: "2.5.8"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-QA-ENGINEER"
 ---
 
@@ -116,7 +116,7 @@ returned as `handoff:verification-plan`.
    against; the count of results from a different or stale tree is zero.
 3. Every high-risk behavior and producer-consumer boundary has executable
    evidence, or is listed as an unresolved limitation with its owner.
-4. `npm run typecheck`, `run lint`, and `run test` all exit 0, or
+4. `npm run typecheck`, `npm run lint`, and `npm run test` all exit 0, or
    each failure is reported with its exit status.
 5. Every gate that could not be run is named as blocked or unavailable, with
    the reason.
@@ -129,10 +129,10 @@ returned as `handoff:verification-plan`.
 npm run typecheck
 npm run lint
 npm run test
-npm run qa:fast
 ```
 
-These run the tests this Role wrote and the fast quality lane around them.
+These run the static checks and the whole Vitest suite, including the tests this
+Role wrote.
 
 Select composed checks through [Quality policy](../../docs/00.workspace/04.quality/0002-quality.md) and
 apply [Approval policy](../../docs/00.workspace/04.quality/0003-approval.md) with active provider permissions

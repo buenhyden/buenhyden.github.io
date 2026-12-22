@@ -3,11 +3,11 @@ name: "refactoring-catalog"
 description: "Common refactoring directions reviewers can suggest when code quality issues are found."
 metadata:
   title: "Refactoring Catalog"
-  version: "1.5.0"
+  version: "1.5.2"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-11-17"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-REFACTORING-CATALOG"
 ---
 
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `refactoring-catalog` procedure. `.claude/skills/refactoring-catalog` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/refactoring-catalog/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 

@@ -1,10 +1,10 @@
 ---
 title: "지속적인 요구사항"
-version: "2.2.0"
+version: "2.2.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 layer: "requirements"
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: "architect"
 description: "System design, Architecture Description/ADR/Spec authoring, and structural trade-offs."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

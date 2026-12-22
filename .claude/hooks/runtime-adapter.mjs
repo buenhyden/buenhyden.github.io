@@ -226,7 +226,7 @@ function emitFailure({ binding, code, event }) {
               hookSpecificOutput: {
                 hookEventName: event,
                 additionalContext:
-                  "Reload the Stage 00 router and active task before continuing.",
+                  "Reload the common router and active task before continuing.",
               },
             }
           : { systemMessage: unavailable },

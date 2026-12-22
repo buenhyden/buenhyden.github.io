@@ -181,6 +181,13 @@ describe("PR Review Triage & CI Path Classifier", () => {
     expect(highRisk.riskTier).toBe("High");
     expect(highRisk.focusAreas).toContain("Security & Trust Boundary");
     expect(highRisk.focusAreas).toContain("Actions & CI Governance");
+
+    const publication = inferReviewTriage({
+      files: ["content/posts/new-post/ko.md"],
+      headRef: "publication/new-post",
+      isPromotion: false,
+    });
+    expect(publication.riskTier).toBe("High");
   });
 
   it("formats a markdown step summary with soft-limit note and publication gate status", () => {
@@ -202,7 +209,7 @@ describe("PR Review Triage & CI Path Classifier", () => {
         exceedsSoftLimit: true,
       },
       triage: {
-        riskTier: "Medium",
+        riskTier: "High",
         focusAreas: [
           "Security & Trust Boundary",
           "Content & Publication Boundary",

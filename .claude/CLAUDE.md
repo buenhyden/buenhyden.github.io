@@ -1,10 +1,10 @@
 ---
 title: "Claude Runtime Adapter"
-version: "1.3.0"
+version: "1.3.1"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-11-06"
+updated: "2026-12-22"
 artifact_id: "GOV-PROVIDER-CLAUDE-CLAUDE"
 ---
 
@@ -12,7 +12,7 @@ artifact_id: "GOV-PROVIDER-CLAUDE-CLAUDE"
 
 ## Overview
 
-This file binds Claude Code to the shared Stage 00 router. It owns startup
+This file binds Claude Code to the shared common router. It owns startup
 order and Claude-native paths only; shared behavior remains in
 `.agents/**`.
 

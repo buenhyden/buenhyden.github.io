@@ -1,16 +1,16 @@
 ---
 title: "AGENTS — docs"
-version: "1.0.0"
+version: "1.0.1"
 type: "common/agents-entry"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # AGENTS.md — docs
 
 Agent entry for this working root. People read [README.md](README.md). The repository entry
-[AGENTS.md](../AGENTS.md) and the [Stage 00 router](../.agents/README.md) apply first; this
+[AGENTS.md](../AGENTS.md) and the [common router](../.agents/README.md) apply first; this
 file adds what is specific to this root.
 
 ## Scope
@@ -26,7 +26,7 @@ Documentation, Product, Architecture, Operations and Metadata scopes, as defined
 Work in another working root follows that root's own `AGENTS.md`; the list is in
 [Runtime entry](../.agents/governance/runtime-entry.md). This file restates no policy and widens no
 approval: a Role, Skill or path named here grants no approval, and the repository
-[AGENTS.md](../AGENTS.md) and the [Stage 00 router](../.agents/README.md) stay above it.
+[AGENTS.md](../AGENTS.md) and the [common router](../.agents/README.md) stay above it.
 
 ## Workflow
 

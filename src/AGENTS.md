@@ -1,6 +1,6 @@
 ---
 title: "AGENTS — src"
-version: "1.0.1"
+version: "1.0.2"
 type: "common/agents-entry"
 status: "active"
 owner: "frontend-implementer"
@@ -10,7 +10,7 @@ updated: "2026-12-22"
 # AGENTS.md — src
 
 Agent entry for this working root. People read [README.md](README.md). The repository entry
-[AGENTS.md](../AGENTS.md) and the [Stage 00 router](../.agents/README.md) apply first; this
+[AGENTS.md](../AGENTS.md) and the [common router](../.agents/README.md) apply first; this
 file adds what is specific to this root.
 
 ## Scope
@@ -26,7 +26,7 @@ Frontend scope for `app`, `components` and styles; Backend scope for `lib`, as d
 Work in another working root follows that root's own `AGENTS.md`; the list is in
 [Runtime entry](../.agents/governance/runtime-entry.md). This file restates no policy and widens no
 approval: a Role, Skill or path named here grants no approval, and the repository
-[AGENTS.md](../AGENTS.md) and the [Stage 00 router](../.agents/README.md) stay above it.
+[AGENTS.md](../AGENTS.md) and the [common router](../.agents/README.md) stay above it.
 
 ## Workflow
 

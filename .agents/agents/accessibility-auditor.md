@@ -1,7 +1,7 @@
 ---
 name: "accessibility-auditor"
 description: "WCAG-aligned accessibility review, keyboard-flow checks, semantic UI evidence, and assistive-technology findings."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

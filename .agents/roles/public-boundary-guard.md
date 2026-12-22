@@ -1,10 +1,10 @@
 ---
 title: "public-boundary-guard — Public Boundary Guard"
-version: "0.1.1"
+version: "0.1.3"
 type: "governance/role"
-status: "draft"
+status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-PUBLIC-BOUNDARY-GUARD"
 ---
 
@@ -53,7 +53,7 @@ changed files of the change under review. Refuse:
 
 1. **Drafts**: any post with `draft: true`, and any draft named by the disclosure or the export.
 2. **Private paths**: references to files of the source repository's private note roots (the
-   `PRIVATE_ROOTS` list in `public-content-boundary.mjs`), `.workspace/`, absolute local paths and
+   `FOREIGN_ROOT` pattern in `scripts/validation/validate-repository-boundary.mjs`), `.workspace/`, absolute local paths and
    `file:` locators.
 3. **Personal addresses**: e-mail addresses, phone numbers and street addresses other than the
    site's published contact details.
@@ -111,6 +111,7 @@ every file or check left unreviewed.
 
 ```bash
 npm run validate:config-contracts
+npm run validate:public-copy
 npm run validate:draft-guard:strict
 npm run validate:boundary
 npm run verify:export

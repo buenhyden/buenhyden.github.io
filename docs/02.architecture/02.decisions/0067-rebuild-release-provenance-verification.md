@@ -1,10 +1,10 @@
 ---
 title: "Rebuild Release Provenance Verification"
-version: "0.5.0"
+version: "0.5.3"
 type: "sdlc/product-architecture-decision"
 status: "accepted"
 owner: "architect"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "PROD-ADR-0067"
 adoption: "accepted in the source repository as ADR-0067 (0.3.6); moved here as PROD-ADR-0067 under SPEC-0002 (operator 2026-12-16: 'approve options (1) to (3)')"
 layer: "architecture"
@@ -44,16 +44,18 @@ it asked for.
 
 #### 개발 맥락과 제약
 
-The current release path already rebuilds the private site's source in a
-separate public Pages builder and verifies its source identity. The workspace
+At acceptance, the release path rebuilt the private site's source in a
+separate public Pages builder and verified its source identity; this repository
+now builds its own commit. The workspace
 architecture owns the private/public handoff; the deployment runbook owns the
 operator procedure. Neither a successful local build nor a filename proves that
 a reusable artifact is bound to the approved source.
 
-The existing deployment-provenance suite independently uses different full
-40-character source SHAs and requires `SOURCE_SHA_MISMATCH` for the wrong source.
-Its seven tests passed in the local 2026-10-03 WU03 execution. That evidence does
-not prove a hosted run, a signed attestation, or a SLSA level. This record states
+When this decision was accepted, the deployment-provenance suite of the private
+source repository used different full 40-character source SHAs and required
+`SOURCE_SHA_MISMATCH` for the wrong source. Its seven tests passed in the local
+2026-10-03 WU03 execution; that suite is not in this repository. That evidence
+does not prove a hosted run, a signed attestation, or a SLSA level. This record states
 why the release contract keeps exact source identity rather than introducing
 artifact reuse based only on a previously successful build.
 
@@ -123,7 +125,7 @@ permission and cleanup contracts.
 
 #### 운영 영향 및 이관 대상
 
-The current local manifest/export tests remain useful evidence of source
+At acceptance, the local manifest/export tests were useful evidence of source
 identity validation, and release builders retain the cost of rebuilding from
 the pinned source. Delivery readiness still needs successful authorized source
 and target runs plus smoke evidence; local tests cannot replace those results.
@@ -142,8 +144,12 @@ The decision matches the existing release implementation; the operator procedure
 
 ### 확인 기준
 
-The deployment-provenance negative suite verifies the rejection of a wrong
-source. Hosted delivery is verified only by executed hosted runs.
+The Pages workflow contract suite requires the deploy workflow to compare the
+checked-out commit with the run's own commit SHA before the build, and rejects a
+workflow that drops, weakens or reorders that comparison. It reads the workflow
+text and does not run the comparison: the negative fixture for a wrong source
+stayed in the private source repository. Hosted delivery is verified only by
+executed hosted runs.
 
 ## 관계와 출처
 
@@ -151,7 +157,7 @@ source. Hosted delivery is verified only by executed hosted runs.
 
 - defines: AD-0001 Workspace control-plane architecture, in the private source repository
 - operates: [Deployment runbook](../../05.operations/03.runbooks/0003-deploy.md)
-- verifies: Pages workflow contract suite (`.github/scripts/validate-pages-workflow.test.mjs`) and static export tree comparison (`tests/unit/scripts-audit.unit.test.ts`)
+- verifies: Pages workflow contract suite (`.github/scripts/validate-pages-workflow.test.mjs`)
 - implements: Public Pages deploy workflow (`.github/workflows/pages-build-deploy.yml`)
 
 ### 외부 근거

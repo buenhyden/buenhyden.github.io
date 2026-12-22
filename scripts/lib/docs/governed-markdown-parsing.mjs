@@ -37,8 +37,8 @@ const TOP_LEVEL_KEY =
   /^(?:("(?:[^"\\]|\\.)*")|('(?:[^']|'')*')|([^:]+?))\s*:(?:[ \t].*|)$/;
 
 // Locate the fences without parsing YAML or normalizing the caller's bytes.
-// Vault requires content between the fences; governed documents also accept
-// an immediately adjacent closing fence.
+// By default content is required between the fences; governed documents also
+// accept an immediately adjacent closing fence.
 export function splitMarkdownFrontmatter(
   raw,
   { allowAdjacentClosing = false, allowClosingSuffix = false } = {},

@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.1.3"
+version: "1.1.4"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -66,7 +66,7 @@ layer: "operations"
 | `src/app/page.tsx`                                            | `/`                                            | 기본 한국어(`ko`) Active-Theme LCP 랜딩 (`HomeLandingView`)                                                                                            |
 | `src/app/[locale]/layout.tsx`                                 | `/{ko,en}/*` 공통 레이아웃                     | 활성 로케일 사전만 로드(`getDictionary(locale)`), `BlogShell` 마운트                                                                                   |
 | `src/app/[locale]/page.tsx`                                   | `/{ko,en}/`                                    | 3-평면 패럴랙스 히어로, 6개 주제 포털, 최신 글, 시리즈, 4개 대표 프로젝트 (`HomeLandingView`)                                                          |
-| `src/app/[locale]/archive/page.tsx`                           | `/{ko,en}/archive/`                            | URL 동기화 패싯 필터(`topic`, `series`, `tag`, `format`, `q` via `history.replaceState`, `ArchiveHubView`)                                             |
+| `src/app/[locale]/archive/page.tsx`                           | `/{ko,en}/archive/`                            | URL 동기화 패싯 필터(`topic`, `tag`, `sort`, `view`, `q` via `history.replaceState`, `ArchiveHubView`)                                                 |
 | `src/app/[locale]/entries/[slug]/page.tsx`                    | `/{ko,en}/entries/[slug]/`                     | DRP 독서 뷰, 폰트 크기 전환, 목차, `?from=` 이전/다음 스트림, 조건부 `TravelMaps`, 백링크, `BlogEditorialAdSlot`, `GiscusComments` (`EntryReaderView`) |
 | `src/app/[locale]/pages/about/page.tsx`                       | `/{ko,en}/pages/about/`                        | 저자 소개 및 비수확 연락 채널 카드(`ProfileViews`, `config/site/author.config.json`)                                                                   |
 | `src/app/[locale]/pages/about/experiences/page.tsx`           | `/{ko,en}/pages/about/experiences/`            | `career \| personal \| study` 트랙 필터 타임라인 (`ProfileViews`)                                                                                      |
@@ -98,7 +98,7 @@ layer: "operations"
 | :----------------------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/lib/content-loader.ts`                | 서버·빌드만   | `*.md`(`ko`) / `*.en.md`(`en`) 분리 파싱, `TOPIC_PROFILE_POLICY`(DRP) 폴백, `remark-parse`+`gfm`+`math` -> `rehype-slug` -> 듀얼 테마 `shiki` -> `rehype-katex` -> `rehype-sanitize`(`https:/http:/mailto:` 허용), 양방향 백링크(`entries <-> projects <-> skills <-> experiences`) 계산. `'use client'`에서 import 금지. |
 | `src/lib/site-data.ts`                     | 서버·빌드만   | React `cache()` 기반 로케일 번들·`image-manifest.json`·`config/site/author.config.json` 접근자. 원시 `config/taxonomy/`·`config/schemas/` JSON을 클라이언트 번들에 포함시키지 않음.                                                                                                                                       |
-| `src/lib/client-search.ts`                 | 클라이언트    | Node.js 내장 모듈이 없는 순수 브라우저 검색기. 한국어 조사 제거(`stripKoreanParticlesClient`)와 다중 토큰 AND 가중치 순위(`Title×5 > Tags×4 > Headings×2.5 > Summary×1.5 > Body×1`)를 활성 로케일 색인에서만 수행.                                                                                                        |
+| `src/lib/client-search.ts`                 | 클라이언트    | Node.js 내장 모듈이 없는 순수 브라우저 검색기. 한국어 조사 제거(`stripKoreanParticlesClient`)와 다중 토큰 AND 가중치 순위(`Title×5 > Tags×4 > Headings×2.5 > Summary×1.5 > Body×0.5`)를 활성 로케일 색인에서만 수행.                                                                                                      |
 | `src/lib/seo.ts`                           | 서버·빌드만   | `metadataBase: https://buenhyden.github.io`, 정규 URL(`canonical`), OG 이미지 폴백(`entry.cover` -> 주제 라이트 카드), 대응 번역 파일 존재 시에만 `alternates.languages`(`ko` <-> `en`) 생성.                                                                                                                             |
 | `src/lib/safe-json-ld.ts`                  | 서버·빌드만   | `BlogPosting`(AEO `abstract`/`keywords` 포함), `CreativeWork`/`SoftwareSourceCode`, `Person`, `BreadcrumbList` 생성 및 `<`, `>`, `&`, U+2028/2029 유니코드 이스케이프.                                                                                                                                                    |
 | `src/lib/streams.ts`                       | 공용 순수함수 | `?from=all` 또는 `?from=<topic>` 쿼리를 해석해 독자 하단의 문맥형 이전/다음 글 스트림을 계산.                                                                                                                                                                                                                             |
@@ -157,7 +157,7 @@ npm run test:e2e
 - `defines`: [PRODUCT.md](../../../PRODUCT.md) — 제품 목적, 공개 라우트, SEO/AEO, AdSense 계약 원본
 - `defines`: [DESIGN.md](../../../DESIGN.md) — 시각 토큰, 타이포그래피, 패럴랙스, CLS 계약 원본
 - `requires`: `PROD-AD-0006` ([Stage 02 아키텍처](../../02.architecture/README.md)) — 컴포넌트·데이터 흐름 및 배포 토폴로지
-- `requires`: `SPEC-0003` ([Stage 03 명세](../../03.specs/README.md)) — 리뉴얼 구현 범위 및 수용 기준
+- `requires`: `REQ-0006` ([Stage 01 요구사항](../../01.requirements/README.md)) — 제품 요구사항 및 수용 기준
 - `requires`: [GDE-0001](./0001-design-system-usage.md) — 디자인 시스템 스타일·프리미티브 소비 가이드
 - `requires`: [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) — 공개 경계·보안·개인정보 운영 정책
 - `operates`: [RUN-0003](../03.runbooks/0003-deploy.md) — 자급자족 정적 빌드·감사·배포 및 라이브 스모크 절차

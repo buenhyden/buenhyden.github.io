@@ -3,11 +3,11 @@ name: "publication-pull-request-review"
 description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets, the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the disclosure and dictionary checks, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
 metadata:
   title: "Publication Pull Request Review"
-  version: "1.7.1"
+  version: "1.7.4"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-12-18"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-PUBLICATION-PULL-REQUEST-REVIEW"
 ---
 
@@ -86,7 +86,7 @@ PASS only when steps 1 to 5 all pass. Return the verdict in the shape the
 
 A blocker makes the verdict FAIL; the fix belongs to the source repository, which sends a new
 revision of the pull request, and the review restarts on that revision. A required check that
-cannot run (for example, the content contract without its operator-supplied inputs) also makes the
+cannot run (for example, because dependencies are not installed) also makes the
 verdict FAIL, with the reason "check not run", not a claim that the content is wrong.
 
 ## Outputs
@@ -111,12 +111,12 @@ The human who owns the merge decides it. Related documents:
 ```bash
 git diff --name-status <base>...<head>
 npm run validate:config-contracts
-npm run build:ci
+npm run validate:draft-guard:strict
+npm run validate:content-structure
+npm run validate:boundary
+npm run test:contracts
+npm run build
 ```
-
-`validate:config-contracts` needs `CONTENT_PREVIOUS_DICTIONARY_REVISION` and
-`CONTENT_EXPECTED_CLASSIFICATION_SHA256`; without them it exits with an input error, reported as
-not run.
 
 Only when this Skill's own definition or resources change:
 

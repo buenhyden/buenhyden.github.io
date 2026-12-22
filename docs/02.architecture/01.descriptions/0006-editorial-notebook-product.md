@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.4.3"
+version: "2.4.5"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
@@ -173,18 +173,19 @@ Normal flow ("develop on `feature/*`, integrate on `dev`, deploy from `main`"):
 
 1. Every pull request runs `.github/workflows/ci.yml` common gate
    `commit_and_boundary` (single-owner `validate:boundary`, changed-file
-   Prettier `--check`, and Commitlint range check on non-promotion PRs) and
+   Prettier `--check`, PR-title Commitlint, and a Commitlint range check on non-promotion PRs) and
    classifies changed paths into four buckets (`app_code`, `content_config`,
    `docs_gov`, `workflows`).
 2. A feature pull request into `dev` runs Fast Integration Tier (`cache: "npm"`):
-   only affected fast jobs execute (`code` [lint, typecheck, contracts, unit;
-   plus `test:workflows` when `.github/**` changed], `documents` [Stage 99
-   profiles, `validate-cross-links`, 5x index parity, package coherence, agent
-   imports, lifecycle range], and `content_contracts` [schemas & draft guard])
+   only affected fast jobs execute (`code` [lint, typecheck, public copy, unit,
+   integration; plus `test:workflows` when `.github/**` changed], `documents`
+   [Stage 99 profiles, `validate-cross-links`, 5x index parity, package
+   coherence, agent imports, lifecycle range], and `content_contracts` [schemas,
+   draft guard, content structure, corpus contracts])
    — skipping heavy static export builds and Playwright Chromium E2E.
 3. A promotion pull request from `dev` into `main` runs Release/Promotion Tier:
    `release_verification` (only when app/content/workflow paths changed: draft
-   guard, single `npm run build` [auto `prebuild`], `verify:export`, cached
+   guard, content structure, single `npm run build` [auto `prebuild`], `verify:export`, cached
    `.next/cache` & Playwright Chromium `test:e2e`), `documents` lifecycle range
    check, and `validate-pages-contract.yml` (`validate`) — skipping redundant
    `code` checks already gated on `dev` and skipping `release_verification` on

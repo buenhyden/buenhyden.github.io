@@ -1,6 +1,6 @@
 ---
 title: "Workspace Purpose and Boundary Policy"
-version: "3.0.1"
+version: "3.0.2"
 type: "governance/workspace-project"
 status: "active"
 owner: "doc-governor"
@@ -95,7 +95,7 @@ exclusively to `hy-business.web` and are blocked by the public boundary check.
 | `content/`                | Published bilingual entries, topics, series, and profile pages only                                                                                  |
 | `public/images/`          | Optimized `.avif`/`.webp` public images (`parallax`, `thumbnails`, `content`, `external`, `og`)                                                      |
 | `scripts/`                | Prebuild media/SEO/search generators, export audit, validation, and agent runtime scripts                                                            |
-| `tests/`                  | Contract (`tests/contracts`), unit (`tests/unit`), and Playwright static-export E2E (`tests/e2e`) tests                                              |
+| `tests/`                  | Contract (`tests/contracts`), unit (`tests/unit`), integration (`tests/integration`), and Playwright static-export E2E (`tests/e2e`) tests           |
 | `docs/`                   | SDLC records and these work policies                                                                                                                 |
 | `.agents/` and providers  | Agent entry, Roles, Skills and provider bindings                                                                                                     |
 | `PRODUCT.md`, `DESIGN.md` | Product purpose, route/SEO/AdSense contracts; visual, typography, parallax, and CLS design contract                                                  |

@@ -33,22 +33,14 @@ const DOCUMENT_CONTRACTS_PATH = relative(
   REPO_ROOT,
   DOCUMENT_CONTRACTS_ROOT,
 ).replaceAll("\\", "/");
-export const PROFILE_REGISTRY_PATH =
-  "config/schemas/document-profile-registry.json";
 export const EXTERNAL_REGISTRY_PATHS = Object.freeze([
   `${DOCUMENT_CONTRACTS_PATH}/format-profile-registry.json`,
-  PROFILE_REGISTRY_PATH,
 ]);
 
 const FINAL_TEMPLATE_ROOT = "docs/99.templates/02.templates/";
 
 function readJson(repoRoot, path) {
   return JSON.parse(readFileSync(resolve(repoRoot, path), "utf8"));
-}
-
-/** The Vault and content profile registry as committed JSON, without validation. */
-export function readProfileRegistry(root = REPO_ROOT) {
-  return readJson(root, PROFILE_REGISTRY_PATH);
 }
 
 function registryValidator(repoRoot) {

@@ -3,11 +3,11 @@ name: "api-doc-standards"
 description: "Standards for documenting request and response contracts, auth, errors, and examples in technical docs. Use when writing or reviewing API reference or endpoint documentation."
 metadata:
   title: "API Documentation Standards"
-  version: "1.6.1"
+  version: "1.6.4"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-12-18"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-API-DOC-STANDARDS"
 ---
 
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `api-doc-standards` procedure. `.claude/skills/api-doc-standards` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/api-doc-standards/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 
@@ -51,7 +51,7 @@ Worked contract: partitioned static search indexes:
 
 [generate-static-seo-and-search.mjs](../../../scripts/content/generate-static-seo-and-search.mjs)
 builds `public/search-index.ko.json` and `public/search-index.en.json`;
-`src/lib/search.ts` consumes the active locale file. In production these are
+`src/lib/client-search.ts` queries the active locale file. In production these are
 static public artifacts, not authenticated server routes.
 
 - Request: `GET /search-index.ko.json` or `GET /search-index.en.json`, no request body or authentication header.
@@ -95,11 +95,10 @@ Related documents:
 
 ### Checks
 
-Run the search and Worker fixtures without requesting a live service:
+Run the search fixtures without requesting a live service:
 
 ```bash
-npm test -- tests/unit/lib/search/search-engine.unit.test.ts
-(cd api && npm test)
+npm test -- tests/unit/content-loader.unit.test.ts
 ```
 
 These fixtures do not prove the complete index response shape or HTTP delivery.

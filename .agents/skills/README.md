@@ -1,10 +1,10 @@
 ---
 title: "Skill 라이브러리"
-version: "2.6.0"
+version: "2.6.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # Skill 라이브러리
@@ -64,7 +64,7 @@ Out of Scope:
 | [test-design-patterns/](./test-design-patterns/)                       | 개발·QA·보안 지원     |
 | [vulnerability-patterns/](./vulnerability-patterns/)                   | 개발·QA·보안 지원     |
 
-초안 오케스트레이터는 현재 없습니다. `public-boundary-check`와 `static-export-verification`은 초안(draft) 지원 Skill입니다.
+초안(draft) Skill은 현재 없습니다.
 
 평가의 대표 PASS 범위는 [평가 증거](../evaluations/README.md)와 그 결과 소유자가
 독립적으로 관리하며, 이 구성원 목록 전체가 평가됐다는 뜻이 아닙니다.
@@ -74,7 +74,7 @@ Out of Scope:
 Provider Discovery and Exposure:
 
 Codex는 이 실제 공통 루트를 사용하고 Claude는 공통 폴더를 가리키는 상대 심볼릭 링크를
-사용합니다. 이전 `.codex/skills` 경로는 유지하지 않습니다. 발견·실제 호출·승인은
+사용합니다. 공급자 전용 사본인 `.codex/skills`는 만들지 않습니다. 발견·실제 호출·승인은
 별도 증거이며 심볼릭 링크만으로 호출을 입증할 수 없습니다.
 
 공급자별 지원과 명시적 호출 조건은 [Codex](../../.codex/provider.md)와
@@ -90,7 +90,7 @@ Codex는 이 실제 공통 루트를 사용하고 Claude는 공통 폴더를 가
 
 ### Entry Points
 
-이 영역을 사용하거나 수정할 때 아래 Transition and Exit의 정규 진입점을 따릅니다.
+이 영역을 사용하거나 수정할 때 아래 이름·배치 규칙과 Checks의 검증을 따릅니다.
 
 Naming and Layout:
 

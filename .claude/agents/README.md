@@ -1,6 +1,6 @@
 ---
 title: "Claude 에이전트 미러"
-version: "1.3.7"
+version: "1.3.8"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -64,7 +64,7 @@ node scripts/validation/validate-agent-imports.mjs
 
 현재 이 폴더를 운영하는 Runbook입니다. 전체 색인은 [운영 실행 절차 색인](../../docs/05.operations/03.runbooks/README.md)입니다.
 
-- [WS-QUA-0001 검증 Runbook](../../docs/05.operations/03.runbooks/README.md): 변경 표면에 맞는 검증 선택과 실행
+- [WS-QUA-0001 검증 Runbook](../../docs/00.workspace/04.quality/0001-validation.md): 변경 표면에 맞는 검증 선택과 실행
 
 문서 형식과 수명주기는 Stage 99와 현재 거버넌스 원본을 따릅니다.
 

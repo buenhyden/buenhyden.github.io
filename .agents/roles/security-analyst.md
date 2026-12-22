@@ -1,10 +1,10 @@
 ---
 title: "security-analyst — Security Analyst"
-version: "1.5.1"
+version: "1.5.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-SECURITY-ANALYST"
 ---
 
@@ -18,7 +18,7 @@ This shared role contract binds the `security-analyst` specialist to the `Securi
 
 ## Authority
 
-This file is the canonical shared authority for the `security-analyst` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `security-analyst` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 
@@ -81,8 +81,7 @@ Apply the Security Analyst responsibilities below as the authoritative contract 
 
 Return the `handoff:security-review` structured artifact to the orchestrator
 and onward to `review-synthesizer`. In the fullstack lane the same review is
-emitted as `handoff:implementation-review`, and in the research lane as
-`handoff:research-limitations`. Every finding is either resolved or explicitly
+emitted as `handoff:implementation-review`. Every finding is either resolved or explicitly
 dispositioned before completion is claimed.
 
 All ten OWASP categories are answered; a category not applicable to the change

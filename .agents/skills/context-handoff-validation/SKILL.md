@@ -3,11 +3,11 @@ name: "context-handoff-validation"
 description: "Compare a handoff receipt with current repository state and separately supplied controller authority before provider transfer, resumed work or a write-owner transition. Detect stale hashes, revoked approval, conflicting writers and incomplete checks. Does not generate approvals, execute recorded commands or replace code review."
 metadata:
   title: "Context Handoff Validation"
-  version: "0.5.6"
+  version: "0.5.8"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-CONTEXT-HANDOFF-VALIDATION"
 ---
 
@@ -120,7 +120,6 @@ stops on `INPUT_ACCESS`. Delete the inputs after recording the result.
 node .agents/skills/context-handoff-validation/scripts/validate-handoff.mjs --help
 node .agents/skills/context-handoff-validation/scripts/validate-handoff.mjs --receipt <scratch>/receipt.json --context <scratch>/context.json --repo .
 node .agents/skills/context-handoff-validation/scripts/validate-handoff.mjs --receipt <scratch>/receipt.json --context <scratch>/context.json --repo . --brief <scratch>/brief.json --request <scratch>/request.json
-node --test tests/runtime/handoff-validation.test.mjs tests/runtime/handoff-cli.test.mjs
 ```
 
 A separately selected controller Git binary can be pinned with the paired

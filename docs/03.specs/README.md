@@ -1,10 +1,10 @@
 ---
 title: "명세 패키지 색인"
-version: "2.4.1"
+version: "2.4.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-21"
+updated: "2026-12-22"
 layer: "specs"
 ---
 
@@ -36,7 +36,7 @@ Retired Documents:
 
 | Identifier | Established                                                                                                                                                                                                                                | Current owner                                                                                                                                                                                                |
 | :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SPEC-0001  | Separation of the business site and `api/` Worker out of this repository into `hy-business.web`; completed and superseded by the standalone blog renewal on 2026-12-18                                                                     | `scripts/validation/validate-repository-boundary.mjs`, [WS-PRJ-0001](../00.workspace/01.project/0001-workspace.md), [PRODUCT.md](../../PRODUCT.md), and SPEC-0003                                            |
+| SPEC-0001  | Separation of the business site and `api/` Worker out of this repository into `hy-business.web`; completed and superseded by the standalone blog renewal on 2026-12-18                                                                     | `scripts/validation/validate-repository-boundary.mjs`, [WS-PRJ-0001](../00.workspace/01.project/0001-workspace.md), [PRODUCT.md](../../PRODUCT.md), and REQ-0006                                             |
 | SPEC-0002  | The document gate in pull request CI and the move of the site's product documents into this repository; completed and retired on 2026-12-16                                                                                                | `.github/workflows/ci.yml` job Document & Boundary Gate with the [quality policy](../00.workspace/04.quality/0002-quality.md); REQ-0006, PROD-AD-0006, PROD-ADR-0006, PROD-ADR-0067, PROD-ADR-0081, RUN-0003 |
 | SPEC-0003  | The standalone bilingual editorial blog: content and config contracts, Next.js static export with the vendored design system, self-contained CI and Pages workflows, and governance aligned with them; completed and retired on 2026-12-21 | REQ-0006, PROD-AD-0006, PROD-ADR-0067, PROD-ADR-0081 and RUN-0003; [WS-PRJ-0001](../00.workspace/01.project/0001-workspace.md) and the [quality policy](../00.workspace/04.quality/0002-quality.md)          |
 

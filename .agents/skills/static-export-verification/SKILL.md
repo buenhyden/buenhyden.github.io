@@ -3,11 +3,11 @@ name: "static-export-verification"
 description: "Verify the static export of the site before a release: build it, then check routes, internal links, both languages, the build identity and, when two builds are compared, that the exports are equal. Uses the repository's own build and verify commands and reports their exits. Does not deploy, change content or run the full quality gate."
 metadata:
   title: "Static Export Verification"
-  version: "0.1.1"
+  version: "0.1.4"
   type: "governance/skill"
-  status: "draft"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-12-18"
+  status: "active"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-STATIC-EXPORT-VERIFICATION"
 ---
 
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `static-export-verification` procedure. `.claude/skills/static-export-verification` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills; usually `qa-engineer` or `devops-engineer`.
+- **Agents**: Agents routed to this Skill; usually `qa-engineer` or `devops-engineer`.
 - **Paths**: `.agents/skills/static-export-verification/SKILL.md`
 - **Tasks**: Use when a release, or a merged publication pull request, needs evidence that the
   built site is complete and correct.
@@ -50,49 +50,35 @@ and [verify-static-export.mjs](../../../scripts/audit/verify-static-export.mjs).
 1\. Build the export:
 
 ```bash
-npm run build:ci
-npm run build:manifest
+npm run build
 ```
 
-`build:ci` builds the production profile into `out/` and checks the knowledge disclosure against
-the posts. A failure stops the procedure.
+`npm run build` runs `prebuild` first, then writes the export to `out/`. `build:ci` skips
+`prebuild`, so it can export stale search, feed and sitemap files. A failure stops the procedure.
 
 2\. Build identity:
 
-```bash
-npm run verify:provenance
-npm run verify:html-signature
-```
-
-The manifest names the source and builder; every HTML page carries the signature, source SHA and
-language identifier.
+No local command checks the build manifest or the HTML signature; the deploy workflow does. Report build identity as NOT_RUN and
+record the source SHA you built from.
 
 3\. Routes and links:
-
-```bash
-npm run verify:route-map
-npm run validate:taxonomy-slugs
-npm run validate:internal-links -- --profile production
-```
-
-The route map matches the posts; taxonomy pages exist for every generated slug; every internal
-link resolves and the export holds no private path. With `--profile production` the link check
-also compares posts, routes, search, sitemap, language and image references with the published
-set; without a profile that comparison is NOT_RUN and must be reported so.
-
-4\. Both languages:
-
-From the step 3 and step 2 results, confirm every post has its Korean and English page, each page
-declares its language, and the alternate-language links point at each other. Report a post with one
-language only as a finding.
-
-5\. Export checks and smoke:
 
 ```bash
 npm run verify:export
 ```
 
-Thumbnail registry, image budget, internal links and the request smoke test over `out/`.
+This checks the required root files and hub routes, internal links, images, JSON-LD, search and RSS
+language separation, and forbidden artifacts. It does not compare every post with the export, so
+check that each published post has its page in `out/`.
+
+4\. Both languages:
+
+From the files in `out/`, confirm every post has its Korean and English page, each page
+declares its language, and the alternate-language links point at each other. Report a post with one
+language only as a finding.
+
+5\. Browser smoke: `npm run test:e2e` is cost-guarded. Report it as NOT_RUN unless it was approved
+and run.
 
 6\. Export equality (when two builds must match, such as a rebuild of the same revision or a
 build in CI against a local build):
@@ -133,12 +119,11 @@ The release owner decides the release from this evidence.
 ### Checks
 
 ```bash
-npm run prebuild
 npm run build
 npm run verify:export
 ```
 
-The export tree equality check is covered by its unit test in `tests/unit/scripts-audit.unit.test.ts`.
+The export tree equality check is covered by `tests/integration/scripts-cli.integration.test.ts`.
 
 Only when this Skill's own definition or resources change:
 
@@ -150,5 +135,5 @@ node scripts/validation/validate-document-profiles.mjs --check
 ### Limits
 
 A pass covers the local export of the checked revision. It does not prove the deployed site,
-external link availability or browser behaviour beyond the request smoke test; the release browser
+external link availability or browser behaviour; the release browser
 suite (`npm run test:e2e`) and checks on the deployed address are separate evidence.

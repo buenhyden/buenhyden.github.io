@@ -1,10 +1,10 @@
 ---
 title: "architect — Software Architect"
-version: "1.1.6"
+version: "1.1.7"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-ARCHITECT"
 ---
 
@@ -18,7 +18,7 @@ This shared role contract binds the `architect` specialist to the `Architecture`
 
 ## Authority
 
-This file is the canonical shared authority for the `architect` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `architect` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

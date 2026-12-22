@@ -3,7 +3,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { parseReadmeGitEntries } from "../lib/docs/readme-navigation.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -23,29 +23,19 @@ import { expectedArtifactId } from "../lib/docs/document-artifact-identity.mjs";
 import {
   DOCUMENT_REGISTRY_PATH,
   EXTERNAL_REGISTRY_PATHS,
-  PROFILE_REGISTRY_PATH,
   loadDocumentRegistry,
 } from "../lib/docs/document-registry.mjs";
 import { existingWorktreePaths } from "../lib/docs/worktree-paths.mjs";
 import { selectDocumentClosure } from "../lib/qa/document-closure.mjs";
 import { parseRepositoryIdentity } from "../lib/docs/document-link-targets.mjs";
-import { fieldTypeFindings } from "../lib/docs/field-registry-types.mjs";
 import { packageValidation } from "./audit-package-coherence.mjs";
 import { trackedGovernanceOwnershipFindings } from "../lib/docs/governance-ownership.mjs";
 import { trackedArchiveBoundaryFindings } from "../lib/docs/archive-boundary.mjs";
 
 const REGISTRY_PATH = DOCUMENT_REGISTRY_PATH;
-const FEDERATED_REGISTRY_PATHS = [
-  EXTERNAL_REGISTRY_PATHS[0],
-  REGISTRY_PATH,
-  EXTERNAL_REGISTRY_PATHS[1],
-];
-const REGISTRY_PATH_BY_ID = new Map([
-  ["sdlc-common", REGISTRY_PATH],
-  ["site-content", PROFILE_REGISTRY_PATH],
-]);
+const FEDERATED_REGISTRY_PATHS = [EXTERNAL_REGISTRY_PATHS[0], REGISTRY_PATH];
 const USAGE =
-  "Usage: node scripts/validation/validate-document-profiles.mjs [--registry sdlc-common|site-content] --check|--report|--json";
+  "Usage: node scripts/validation/validate-document-profiles.mjs --check|--report|--json";
 const OPERATIONS_ROOT = "docs/05.operations";
 const APPROVED_OPERATIONS_MEMBERS = Object.freeze([
   "01.guides",
@@ -65,27 +55,15 @@ const STAGE_00_BLOCKING_CODES = new Set([
   "DCP_YAML",
 ]);
 function parseCli(args) {
-  const values = [...args];
-  let registryId = "sdlc-common";
-  const registryFlag = values.indexOf("--registry");
-  if (registryFlag !== -1) {
-    registryId = values[registryFlag + 1];
-    values.splice(registryFlag, 2);
-  }
   if (
-    values.length !== 1 ||
-    !["--check", "--report", "--json"].includes(values[0]) ||
-    !REGISTRY_PATH_BY_ID.has(registryId)
+    args.length !== 1 ||
+    !["--check", "--report", "--json"].includes(args[0])
   ) {
     process.stderr.write(`${USAGE}\n`);
     process.exitCode = 2;
     return null;
   }
-  return {
-    mode: values[0],
-    registryId,
-    registryPath: REGISTRY_PATH_BY_ID.get(registryId),
-  };
+  return { mode: args[0] };
 }
 
 /**
@@ -160,13 +138,7 @@ export function trackedDocumentTargets(options = {}) {
   const extensions = governedExtensions(options.registry);
   const governed = (filePath) =>
     [...extensions].some((suffix) => filePath.endsWith(suffix));
-  const pathspecs =
-    options.registryId === "site-content"
-      ? (options.registry?.scope_roots ?? [])
-      : [
-          ...(options.registry?.scope_roots ?? ["docs"]),
-          ".github/repository-surface.md",
-        ];
+  const pathspecs = options.registry?.scope_roots ?? ["docs"];
   const trackedPaths =
     options.paths ??
     execFileSync(
@@ -206,13 +178,6 @@ export function trackedDocumentTargets(options = {}) {
   // template is validated by the Stage 99 canonical-template checks; letting it
   // also enter the document target set would judge a placeholder document
   // against the profile it teaches.
-  //
-  // This used to apply to `sdlc-common` alone, which left the Vault registry
-  // doing exactly what the paragraph above rules out: sixty of its profiles name
-  // a template under `00_System/Templates/`, and those files were graded as
-  // documents, so `__TITLE__` and an unset `domain:` were reported as a bad
-  // status and a non-string value. A declared template is a template in either
-  // registry.
   const canonicalTemplates = new Set(
     (options.registry?.profiles ?? [])
       .filter((profile) => !profile.transition)
@@ -220,54 +185,13 @@ export function trackedDocumentTargets(options = {}) {
         [template, common?.definition].filter(Boolean),
       ),
   );
-  // Three Vault capture templates are declared by no profile: one document type
-  // has a template per capture channel and the contract names one of them. Those
-  // files were graded as documents, which reported `__STATUS__` as an invalid
-  // status and an unset `domain:` as a non-string value.
-  //
-  // A template names itself in the `template` provenance field; an instance names
-  // the template it came from. That separates cleanly across all 2156 Vault
-  // documents — 36 name themselves, and every one of those sits in a directory
-  // that already holds a declared template. Requiring that directory keeps a
-  // stray self-reference in a content root from exempting itself from validation.
-  // Reusable instruction templates under the template root, such as Research
-  // prompts, have no declaring profile since the managed prompt root retired.
-  const templateDirectories = new Set(
-    [...canonicalTemplates].filter(Boolean).map(dirname),
-  );
-  const namesItselfAsTemplate = (filePath) => {
-    if (!templateDirectories.has(dirname(filePath))) return false;
-    let text;
-    try {
-      text = readFileSync(join(repoRoot, filePath), "utf8");
-    } catch {
-      return false;
-    }
-    const lines = text.split("\n");
-    if (lines[0] !== "---") return false;
-    const closing = lines.indexOf("---", 1);
-    if (closing === -1) return false;
-    const declaration = lines
-      .slice(1, closing)
-      .find((candidate) => candidate.startsWith("template:"));
-    if (!declaration) return false;
-    const value = declaration
-      .slice("template:".length)
-      .replace(/\s+#.*$/u, "")
-      .trim()
-      .replace(/^"|"$/gu, "");
-    return value === filePath;
-  };
-
   // A working-root CLAUDE.md is a one-line `@AGENTS.md` import shim, not a
   // document; validate-agent-imports.mjs pins its location and exact bytes.
   const isClaudeEntryShim = (filePath) =>
     /(?:^|\/)CLAUDE\.md$/u.test(filePath) && filePath !== ".claude/CLAUDE.md";
   const selected = [...new Set([...trackedPaths, ...filesystemPaths])].filter(
     (filePath) =>
-      !canonicalTemplates.has(filePath) &&
-      !namesItselfAsTemplate(filePath) &&
-      !isClaudeEntryShim(filePath),
+      !canonicalTemplates.has(filePath) && !isClaudeEntryShim(filePath),
   );
   const paths = (
     options.paths ? selected : existingWorktreePaths(repoRoot, selected)
@@ -475,7 +399,7 @@ function artifactIdIn(blob, filePath, registry, compiledMatchers, parsed) {
   }
   if (typeof value !== "string") return null;
   const identity = value.trim();
-  if (identity === "" || /^(?:\{\{|__|<%)/u.test(identity)) return null;
+  if (identity === "" || /^(?:\{\{|__)/u.test(identity)) return null;
   const expected = expectedArtifactId({
     path: filePath,
     profile,
@@ -537,7 +461,7 @@ function validateArtifactIdReuseResult({
     if (
       typeof identity !== "string" ||
       identity.length === 0 ||
-      /^(?:\{\{|__|<%)/u.test(identity)
+      /^(?:\{\{|__)/u.test(identity)
     )
       continue;
     const paths = claims.get(identity) ?? [];
@@ -612,10 +536,6 @@ export function validateStage00Frontmatter(options = {}) {
     federatedRegistries,
     targets,
   });
-  // The stage-path parity branch that stood here read `frontmatter.stage` on
-  // `common:governance`. Neither survives: `stage` is forbidden by every
-  // profile, so the forbidden-key check fires first, and no registry has
-  // published that profile since the Stage 00 split.
   const profileFindings = [...result.findings];
   const findings = profileFindings.filter(({ code }) =>
     STAGE_00_BLOCKING_CODES.has(code),
@@ -643,21 +563,13 @@ export function main(args = process.argv.slice(2)) {
   const cli = parseCli(args);
   if (!cli) return;
   try {
-    const prepared = prepareDocumentProfiles({ registryId: cli.registryId });
+    const prepared = prepareDocumentProfiles();
     const result = validateProfileTargets(prepared);
     const payload = documentProfilePayload(prepared, result, cli.mode.slice(2));
-    if (prepared.fieldRegistryTypes) {
-      payload.field_registry_types = prepared.fieldRegistryTypes;
-      payload.findings.push(...fieldTypeFindings(prepared.fieldRegistryTypes));
-      payload.counts.findings = payload.findings.length;
-    }
     process.stdout.write(
       cli.mode === "--json"
         ? `${JSON.stringify(payload, null, 2)}\n`
-        : textReport(payload) +
-            (prepared.fieldRegistryTypes
-              ? `Field Registry type reconciliation (conflicts fail --check): ${JSON.stringify(prepared.fieldRegistryTypes.counts)}\n`
-              : ""),
+        : textReport(payload),
     );
     if (cli.mode === "--check" && payload.findings.length > 0)
       process.exitCode = 1;
@@ -667,24 +579,14 @@ export function main(args = process.argv.slice(2)) {
   }
 }
 
-export function prepareDocumentProfiles({
-  registryId = "sdlc-common",
-  repoRoot = ".",
-  impact,
-} = {}) {
+export function prepareDocumentProfiles({ repoRoot = ".", impact } = {}) {
   const federatedRegistries = [
     JSON.parse(
       readFileSync(join(repoRoot, FEDERATED_REGISTRY_PATHS[0]), "utf8"),
     ),
     loadDocumentRegistry({ repoRoot }),
-    JSON.parse(
-      readFileSync(join(repoRoot, FEDERATED_REGISTRY_PATHS[2]), "utf8"),
-    ),
   ];
-  const registryIndex = FEDERATED_REGISTRY_PATHS.indexOf(
-    REGISTRY_PATH_BY_ID.get(registryId),
-  );
-  const registry = federatedRegistries[registryIndex];
+  const [, registry] = federatedRegistries;
   const registryFindings = federatedRegistries.flatMap((candidate, index) =>
     index === 1
       ? []
@@ -698,7 +600,6 @@ export function prepareDocumentProfiles({
   const allTargets = trackedDocumentTargets({
     federatedRegistries,
     registry,
-    registryId,
     repoRoot,
   }).map((target) =>
     target.bytes
@@ -755,8 +656,7 @@ export function prepareDocumentProfiles({
           parsed: closure.parsed.get(target.path),
         }))
     : allTargets;
-  const retiredHolders =
-    registryId === "sdlc-common" ? retiredIdentityHolders({ repoRoot }) : null;
+  const retiredHolders = retiredIdentityHolders({ repoRoot });
   const trackedEntries = parseReadmeGitEntries(
     execFileSync("git", ["-C", repoRoot, "ls-files", "--stage", "-z"], {
       encoding: "utf8",
@@ -773,7 +673,6 @@ export function prepareDocumentProfiles({
           parsed: closure.parsed.get(target.path),
         }))
       : allTargets,
-    registryId,
     repoRoot,
     retiredHolders,
     trackedEntries,
@@ -786,29 +685,16 @@ export function documentProfilePayload(
   mode = "check",
   packageAudit,
 ) {
-  const { targets, registry, registryId, repoRoot, retiredHolders } = prepared;
-  const operationsFindings =
-    registryId === "sdlc-common"
-      ? validateTrackedOperationsCategories({ repoRoot })
-      : [];
-  const incidentFindings =
-    registryId === "sdlc-common" ? validateIncidentBundles({ targets }) : [];
-  const reuseResult =
-    registryId === "sdlc-common"
-      ? validateArtifactIdReuseResult({
-          targets: prepared.identityTargets ?? targets,
-          registry,
-          retiredHolders: retiredHolders ?? new Map(),
-        })
-      : { findings: [] };
-  const ownershipFindings =
-    registryId === "sdlc-common"
-      ? trackedGovernanceOwnershipFindings({ repoRoot })
-      : [];
-  const archiveFindings =
-    registryId === "sdlc-common"
-      ? trackedArchiveBoundaryFindings({ repoRoot })
-      : [];
+  const { targets, registry, repoRoot, retiredHolders } = prepared;
+  const operationsFindings = validateTrackedOperationsCategories({ repoRoot });
+  const incidentFindings = validateIncidentBundles({ targets });
+  const reuseResult = validateArtifactIdReuseResult({
+    targets: prepared.identityTargets ?? targets,
+    registry,
+    retiredHolders: retiredHolders ?? new Map(),
+  });
+  const ownershipFindings = trackedGovernanceOwnershipFindings({ repoRoot });
+  const archiveFindings = trackedArchiveBoundaryFindings({ repoRoot });
   const findings = [
     ...result.findings,
     ...operationsFindings,
@@ -818,7 +704,6 @@ export function documentProfilePayload(
     ...archiveFindings,
   ];
   const execution =
-    registryId === "sdlc-common" &&
     registry.package_contract.execution_owner === "task"
       ? (packageAudit ?? packageValidation(repoRoot, { registry }))
       : null;
@@ -831,7 +716,7 @@ export function documentProfilePayload(
       })),
     );
   return {
-    registry: REGISTRY_PATH_BY_ID.get(registryId),
+    registry: REGISTRY_PATH,
     mode,
     counts: {
       targets: targets.length,

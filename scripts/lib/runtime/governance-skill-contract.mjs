@@ -1,14 +1,9 @@
 import { validateSkillResourceGraph } from "./skill-resource-graph.mjs";
-import { WEB_ROOT } from "../workspace/repository-layout.mjs";
-import { readdir, readFile, readlink, realpath } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { readdir, readlink, realpath } from "node:fs/promises";
 import { join } from "node:path";
 import { lstatIfPresent } from "./provider-runtime-surface.mjs";
 import { parseMarkdownDocument } from "../docs/governed-markdown-parsing.mjs";
 import { projectSkillMetadata } from "../docs/skill-metadata.mjs";
-
-const require = createRequire(join(WEB_ROOT, "package.json"));
-const yaml = require("js-yaml");
 
 export const GOVERNANCE_SKILL_ROOT = ".agents/skills";
 export const GOVERNANCE_SKILL_PROFILE_ID = "governance/skill";
@@ -21,11 +16,10 @@ export const GOVERNANCE_SKILL_FILENAME = "SKILL.md";
  *
  * The allowlist stays closed, and membership here is permission to hold content, not
  * permission to duplicate it. The repository gate selects and aggregates checks; a Skill bundle may own
- * its dedicated helper without duplicating it at the root. Stage 99 owns shapes, and
- * `00_System/Templates/**` still owns Vault and content templates. A bundled file
+ * its dedicated helper without duplicating it at the root. Stage 99 owns shapes. A bundled file
  * that restates any of those creates a second owner, which is the failure these
- * directories are most likely to introduce, so `skill-discovery-contract.test.mjs`
- * requires each bundled file to be reachable from its SKILL.md; an unreferenced copy
+ * directories are most likely to introduce, so `skill-resource-graph.mjs` reports
+ * every bundled file that is unreachable from its SKILL.md; an unreferenced copy
  * cannot accumulate unnoticed.
  */
 export const GOVERNANCE_SKILL_BUNDLE_DIRECTORIES = Object.freeze([
@@ -33,22 +27,6 @@ export const GOVERNANCE_SKILL_BUNDLE_DIRECTORIES = Object.freeze([
   "references",
   "assets",
 ]);
-
-/**
- * A provider's own discovery policy has nowhere else to live, because the provider
- * reads it from the Skill folder. It stays a closed map rather than a flag a Skill
- * can set for itself, so adding a native surface is a reviewed change to this
- * contract and not a side effect of creating a folder.
- */
-export const GOVERNANCE_SKILL_NATIVE_SUPPORT = Object.freeze({
-  "vault-organizer": Object.freeze({
-    directory: "agents",
-    file: "openai.yaml",
-    policy: Object.freeze({
-      policy: Object.freeze({ allow_implicit_invocation: false }),
-    }),
-  }),
-});
 
 const finding = (code, message) => ({ code, message });
 
@@ -246,31 +224,24 @@ export async function validateGovernanceSkillLayout({ repoRoot }) {
     const children = await readdir(join(root, entry.name), {
       withFileTypes: true,
     });
-    const native = GOVERNANCE_SKILL_NATIVE_SUPPORT[entry.name];
-    const nativePolicy = native !== undefined;
     const bundles = children.filter((child) =>
       GOVERNANCE_SKILL_BUNDLE_DIRECTORIES.includes(child.name),
     );
     const allowed = [
       GOVERNANCE_SKILL_FILENAME,
       ...bundles.map((child) => child.name),
-      ...(nativePolicy ? [native.directory] : []),
     ];
     if (
       children.length !== allowed.length ||
       children.some((child) => !allowed.includes(child.name)) ||
       !children
         .find((child) => child.name === GOVERNANCE_SKILL_FILENAME)
-        ?.isFile() ||
-      (nativePolicy &&
-        !children
-          .find((child) => child.name === native.directory)
-          ?.isDirectory())
+        ?.isFile()
     ) {
       add(
         "SKILL_LAYOUT",
         skillPath,
-        `Skill packages admit ${GOVERNANCE_SKILL_FILENAME}, the bundled directories ${GOVERNANCE_SKILL_BUNDLE_DIRECTORIES.join(", ")}, and their registered native support path.`,
+        `Skill packages admit ${GOVERNANCE_SKILL_FILENAME} and the bundled directories ${GOVERNANCE_SKILL_BUNDLE_DIRECTORIES.join(", ")}.`,
       );
       continue;
     }
@@ -304,42 +275,6 @@ export async function validateGovernanceSkillLayout({ repoRoot }) {
         path: skillPath + "/" + item.path,
       })),
     );
-    if (nativePolicy) {
-      const supportPath = skillPath + "/" + native.directory;
-      const support = await readdir(join(repoRoot, supportPath), {
-        withFileTypes: true,
-      });
-      if (
-        support.length !== 1 ||
-        support[0].name !== native.file ||
-        !support[0].isFile()
-      ) {
-        add(
-          "SKILL_LAYOUT",
-          supportPath,
-          `The registered support directory admits only a regular ${native.file}.`,
-        );
-        continue;
-      }
-      const policyPath = supportPath + "/" + native.file;
-      try {
-        const policy = yaml.load(
-          await readFile(join(repoRoot, policyPath), "utf8"),
-        );
-        if (JSON.stringify(policy) !== JSON.stringify(native.policy)) {
-          throw new Error(
-            `Native policy must equal ${JSON.stringify(native.policy)} exactly.`,
-          );
-        }
-      } catch (error) {
-        if (error.code) throw error;
-        add(
-          "SKILL_NATIVE_POLICY",
-          policyPath,
-          "Vault organizer requires the closed explicit-invocation native policy.",
-        );
-      }
-    }
   }
   if (await lstatIfPresent(join(repoRoot, ".codex/skills"))) {
     add(

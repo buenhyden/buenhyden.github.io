@@ -1,6 +1,6 @@
 ---
 title: "doc-writer — Technical Writer"
-version: "1.1.4"
+version: "1.1.6"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -20,7 +20,7 @@ Write clear technical guides, API documentation, runbooks, and operational polic
 
 ## Authority
 
-This file is the canonical shared authority for the `doc-writer` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `doc-writer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 
@@ -28,7 +28,7 @@ This file is the canonical shared authority for the `doc-writer` role within its
 - **Paths**: `.agents/roles/doc-writer.md`
 - **Tasks**: Use when work needs Technical Writer responsibilities, scope-specific decisions, or provider mirror parity for `doc-writer`.
 
-- **Allowed Write**: `docs/05.operations/**` · `scripts/ops/**`
+- **Allowed Write**: `docs/05.operations/**`
 - **Forbidden Write**: `content/**`, which the Public Content scope owns; the
   CI/CD and build surface owned by the Infrastructure scope; and the site code
   (`src/**`, `scripts/**`)
@@ -66,7 +66,7 @@ I MUST halt and request human review if:
 
 Two outputs, each with its own destination.
 
-1. **The document**, written under `docs/05.operations/{guides,policies,runbooks}/`
+1. **The document**, written under `docs/05.operations/{01.guides,02.policies,03.runbooks}/`
    at its stable artifact-ID path. It follows the Stage 99 operation profile,
    which owns its section shape and its frontmatter taxonomy; that shape is not
    restated here.

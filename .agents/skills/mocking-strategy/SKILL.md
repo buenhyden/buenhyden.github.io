@@ -3,11 +3,11 @@ name: "mocking-strategy"
 description: "Guidance for choosing real integrations, fakes, and mocks in the local test pyramid. Use when choosing between real dependencies, fakes and mocks for a test."
 metadata:
   title: "Mocking Strategy"
-  version: "1.5.0"
+  version: "1.5.2"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-11-17"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-MOCKING-STRATEGY"
 ---
 
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `mocking-strategy` procedure. `.claude/skills/mocking-strategy` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/mocking-strategy/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 

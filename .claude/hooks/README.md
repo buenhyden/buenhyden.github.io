@@ -1,6 +1,6 @@
 ---
 title: "Claude Hook 전송"
-version: "1.5.1"
+version: "1.5.3"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -53,8 +53,8 @@ Capability Bindings:
 
 PreToolUse에서 공유 코어가 허용 결정에 안내 문맥을 붙이면, 어댑터는 `hookSpecificOutput.additionalContext`만
 전달하고 허용으로 처리합니다. 최상위 `systemMessage`는 PreToolUse 응답에 쓰지 않습니다.
-작업 루트 아래 파일을 편집할 때 적용되는 `AGENTS.md` 목록이 이 경로로 전달되며, 그 규칙과 문구는
-[하네스 정책](../../.agents/governance/harness.md)이 소유합니다. SessionStart는 `session_id`와 `source`를 코어에 넘깁니다.
+작업 루트 아래 파일을 편집할 때 적용되는 `AGENTS.md` 목록이 이 경로로 전달되며, 그 규칙은
+[런타임 진입 계약](../../.agents/governance/runtime-entry.md#working-root-loading)이 소유합니다. SessionStart는 `session_id`와 `source`를 코어에 넘깁니다.
 
 UserPromptSubmit은 `session_id`, 지원되는 `turn_id`/`prompt_id`, 현재 `prompt`를
 기존 공유 코어에 전달합니다. 공용 intake는 요청 본문을 출력에 복제하지 않고
@@ -76,7 +76,7 @@ node scripts/validation/validate-agent-imports.mjs
 
 현재 이 폴더를 운영하는 Runbook입니다. 전체 색인은 [운영 실행 절차 색인](../../docs/05.operations/03.runbooks/README.md)입니다.
 
-- [WS-QUA-0001 검증 Runbook](../../docs/05.operations/03.runbooks/README.md): 변경 표면에 맞는 검증 선택과 실행
+- [WS-QUA-0001 검증 Runbook](../../docs/00.workspace/04.quality/0001-validation.md): 변경 표면에 맞는 검증 선택과 실행
 
 문서 형식과 수명주기는 Stage 99와 현재 거버넌스 원본을 따릅니다.
 

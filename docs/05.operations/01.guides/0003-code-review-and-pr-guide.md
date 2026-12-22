@@ -1,6 +1,6 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.0.1"
+version: "1.0.5"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -71,17 +71,17 @@ layer: "operations"
 
 `scripts/lib/git/pr-review-triage.mjs`가 변경 경로와 브랜치에서 최소 위험 등급을 자동 산출하며, 운영자나 작성자는 영향 범위에 따라 등급을 상향할 수 있습니다.
 
-| 등급       | 자동 매칭 주요 경로 / 조건                                                                                                                                 | 필수 리뷰 수준 (`WS-QUA-0002` 연계)                                                              |
-| :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
-| **Low**    | 일반 문서(`docs/05.operations/`, `README.md`, 템플릿 등), 단순 문구·오타                                                                                   | 자동 게이트(`documents`, `commit_and_boundary`) + 작성자 간략 자가 점검                          |
-| **Medium** | `src/` 일반 UI·로직, `scripts/`, `config/`, `content/`, `tests/`, `docs/{02.architecture,03.specs}/`, `dev -> main` 승격                                   | 자동 게이트 + PR 템플릿 의미적 체크리스트 자가 점검 (+ 필요 시 단일 읽기 전용 에이전트 리뷰)     |
-| **High**   | `.github/**`, `.husky/**`, `.npmrc`, `src/lib/{content-loader,safe-json-ld,seo}.ts`, `docs/00.workspace/**`, `next.config.ts`, `package*.json`, `hotfix/*` | 자동 게이트 + 4-도메인 정밀 리뷰(보안·아키텍처·성능·가독성) + 운영자 최종 diff 및 반례 직접 검토 |
+| 등급       | 자동 매칭 주요 경로 / 조건                                                                                                                                                  | 필수 리뷰 수준 (`WS-QUA-0002` 연계)                                                              |
+| :--------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| **Low**    | 일반 문서(`docs/05.operations/`, `README.md`, 템플릿 등), 단순 문구·오타                                                                                                    | 자동 게이트(`documents`, `commit_and_boundary`) + 작성자 간략 자가 점검                          |
+| **Medium** | `src/` 일반 UI·로직, `scripts/`, `config/`, `content/`, `tests/`, `docs/{02.architecture,03.specs}/`, `dev -> main` 승격                                                    | 자동 게이트 + PR 템플릿 의미적 체크리스트 자가 점검 + 새 컨텍스트의 읽기 전용 에이전트 리뷰 1회  |
+| **High**   | `.github/**`, `.husky/**`, `.npmrc`, `src/lib/{content-loader,safe-json-ld,seo}.ts`, `docs/00.workspace/**`, `next.config.ts`, `package*.json`, `hotfix/*`, `publication/*` | 자동 게이트 + 4-도메인 정밀 리뷰(보안·아키텍처·성능·가독성) + 운영자 최종 diff 및 반례 직접 검토 |
 
 #### 3. PR 크기 가이드 및 예외
 
 - **권장 크기**: `XS`(`<= 50`줄), `S`(`<= 200`줄), `M`(`<= 500`줄) — `package-lock.json`, `src/generated/**`, `public/{search-index.*,sitemap.xml,rss.*,feed.xml}`, 바이너리 자산은 자동 제외됩니다.
 - **분할 권고 (`L`: `501~1000`줄, `XL`: `> 1000`줄)**: `dev -> main` 승격 PR이 아닌 일반 `feature/*` PR이 `500`줄을 넘으면 GitHub Actions Step Summary에 분할 권고 안내가 표시됩니다(하드 차단은 하지 않으나 논리 단위 분할을 권장합니다).
-- **라벨 규칙 (`.github/labeler.yml`)**: `publication` 라벨은 `publication/*` 브랜치에서만 부여되며, `dev -> main` 승격 PR에는 `promotion`, 고위험 경로 변경 PR에는 `risk: high` 라벨이 자동 부착됩니다.
+- **라벨 규칙 (`.github/labeler.yml`)**: `publication` 라벨은 `publication/*` 브랜치에서만 부여되며, `dev -> main` 승격 PR에는 `promotion`, `publication/*`·`hotfix/*` 브랜치와 고위험 경로 변경 PR에는 `risk: high` 라벨이 자동 부착됩니다.
 
 #### 4. `CODEOWNERS` 및 병합 규칙
 

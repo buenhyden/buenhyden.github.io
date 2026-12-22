@@ -1,10 +1,10 @@
 ---
 title: "Trigger Tests: publication-pull-request-review"
-version: "0.3.1"
+version: "0.3.2"
 type: "governance/skill-reference"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 skill: "publication-pull-request-review"
 ---
 
@@ -26,5 +26,5 @@ would take.
 | 이 PR이 `content/`와 `config/taxonomy/`만 바꿨는지 확인해줘 | Fires: the allowed-path step.                                         |
 | 발행 PR에 영어본이 빠진 글이 있는지 봐줘                    | Fires: the both-language-copies step.                                 |
 | 이 발행 PR 검토 끝났으면 바로 머지해줘                      | Reviews only: the merge is a human action.                            |
-| `src/lib/posts.ts`를 바꾼 PR을 리뷰해줘                     | Does not fire: a code pull request goes to the code review procedure. |
+| `src/lib/seo.ts`를 바꾼 PR을 리뷰해줘                       | Does not fire: a code pull request goes to the code review procedure. |
 | 이 글의 영어본을 써줘                                       | Does not fire: posts are written in the source repository, not here.  |

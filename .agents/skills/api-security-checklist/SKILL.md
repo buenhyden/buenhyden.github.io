@@ -3,11 +3,11 @@ name: "api-security-checklist"
 description: "Security checklist for API design and implementation in the `fullstack-website` harness. Use when designing or reviewing an API endpoint, its authentication or its input handling."
 metadata:
   title: "API Security Checklist"
-  version: "1.6.1"
+  version: "1.6.4"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-12-18"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-API-SECURITY-CHECKLIST"
 ---
 
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `api-security-checklist` procedure. `.claude/skills/api-security-checklist` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/api-security-checklist/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 
@@ -96,11 +96,10 @@ Related documents:
 ```bash
 npm run validate:config-contracts
 npm run validate:draft-guard
-(cd api && npm test)
 ```
 
 The content gates check the implemented public boundary of the static export;
-the Worker tests run its request fixtures without a live service. For a
+this repository has no API server and no request-fixture suite. For a
 protected operation, run both unauthenticated and wrong-owner fixture
 requests; unavailable execution remains unverified.
 

@@ -3,11 +3,11 @@ name: "component-patterns"
 description: "Frontend component composition and state patterns for the `fullstack-website` harness. Use when designing or changing frontend components or their state."
 metadata:
   title: "Component Patterns"
-  version: "1.6.0"
+  version: "1.6.3"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-12-15"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-COMPONENT-PATTERNS"
 ---
 
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `component-patterns` procedure. `.claude/skills/component-patterns` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/component-patterns/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 
@@ -38,8 +38,8 @@ reusable abstraction without a repeated responsibility is out of scope.
 
 - The existing component, its consumers and the user interaction it serves.
 - The component source and its unit test, such as
-  `src/components/surfaces/search/SearchSurface.tsx` and
-  `tests/unit/components/surfaces/search/SearchSurface.unit.test.tsx`.
+  `src/components/BlogShell.tsx` and `tests/unit/content-loader.unit.test.ts`,
+  which tests its search query function.
 - Root `DESIGN.md`, whose tokens and component conventions a redesign or new
   component keeps unless an approved exception says otherwise.
 - The current Task's approved scope for any component write; this skill grants
@@ -49,17 +49,17 @@ Take the existing component, its consumers and user interaction. Find the owner
 of each value before proposing a reusable abstraction. Keep server-derived
 content separate from client interaction state and preserve static export.
 
-Worked boundary: SearchSurface:
+Worked boundary: search in BlogShell:
 
-Read `src/components/surfaces/search/SearchSurface.tsx` and its unit
-test. `language`, `defaultLanguage`, `pageText` and `sectionText` arrive as typed
-props. Query, loaded engine, load status and retry version are client state;
-URL query changes synchronize through the existing effect. The loading effect
-ignores completion after cleanup so an obsolete request cannot update state.
+Read `src/components/BlogShell.tsx` and `src/lib/client-search.ts`. `locale`
+arrives as a typed prop. Palette state, query, loaded index and recent searches
+are client state. The effect fetches the active locale's index when the palette
+opens and ignores completion after cleanup, so an obsolete request cannot update
+state. A failed load is silent: there is no error or retry branch.
 
 A child that only displays a result should receive the result and callbacks,
-not own a second search engine or copy mutable query state. Preserve the
-loading/error/retry branches and accessible names. Do not move filesystem
+not load a second search index or copy mutable query state. Preserve the
+locale check on the loaded index and accessible names. Do not move filesystem
 reads or secrets into the client bundle or add a server API solely to share
 state. Extract a component only when a repeated responsibility justifies it.
 
@@ -79,7 +79,7 @@ added, is recorded unverified in the handoff rather than claimed.
 - A component boundary that names the owner of each value and separates typed
   server-derived props from client interaction state.
 - The changed component, when the approved scope allows it, with its
-  loading/error/retry branches and accessible names preserved.
+  existing state branches and accessible names preserved.
 - The test and type-check results plus any guarantee recorded unverified, for
   the `fullstack-website` frontend-architecture lane and its reviewers.
 
@@ -97,18 +97,19 @@ Related documents:
 ### Checks
 
 ```bash
-npm test -- tests/unit/components/surfaces/search/SearchSurface.unit.test.tsx
+npm test -- tests/unit/content-loader.unit.test.ts
 npm run typecheck
 ```
 
-The named test covers existing interactions, not every URL-sync or stale-promise
-case. Add focused cases when a change relies on those guarantees; otherwise
-record them unverified. The type check covers the changed component's props. Verify empty results, loading, failed load/retry and changed URL query;
-a snapshot alone does not prove the effect cleanup or keyboard interaction.
+The named test covers the search query function; no unit test renders `BlogShell`.
+Add focused cases when a change relies on its behavior; otherwise record it
+unverified. The type check covers the changed component's props. Verify empty
+results, a failed index load and a locale switch; a snapshot alone does not prove
+the effect cleanup or keyboard interaction.
 
 ### Limits
 
 Completion covers a passing named test and type check for the changed
 component and an explicit list of verified and unverified states (empty
-results, loading, failed load/retry, changed URL query). The next step belongs
+results, failed index load, locale switch). The next step belongs
 to the `fullstack-website` lane that loaded these patterns.

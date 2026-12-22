@@ -1,10 +1,10 @@
 ---
 title: "evidence-collector - Evidence Collector"
-version: "1.3.5"
+version: "1.3.7"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-11-23"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-EVIDENCE-COLLECTOR"
 ---
 
@@ -21,7 +21,7 @@ instead of redefining the role.
 
 ## Authority
 
-This file is the canonical shared authority for the `evidence-collector` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `evidence-collector` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 
@@ -77,10 +77,7 @@ This file is the canonical shared authority for the `evidence-collector` role wi
 
 An evidence packet returned to the agent that will act on it. The owning Task
 records it in its Evidence table under `docs/03.specs/**/01.tasks/`; this Role
-supplies the packet and does not write the Task document. Where a Skill lane
-already names the packet, it is emitted under that lane's label:
-`handoff:source-profile`, `handoff:web-sources`, `handoff:scholarly-sources`,
-`handoff:repository-evidence`, or `handoff:cross-verification`.
+supplies the packet and does not write the Task document.
 
 Required fields per entry:
 

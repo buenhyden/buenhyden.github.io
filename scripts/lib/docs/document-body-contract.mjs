@@ -15,7 +15,7 @@ import {
   sectionText,
 } from "./document-closure.mjs";
 import { createRequire } from "node:module";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -51,14 +51,7 @@ const moduleDirectory = moduleUrl.startsWith("file:")
   ? dirname(fileURLToPath(moduleUrl))
   : resolve(process.cwd(), "scripts/lib/docs");
 const repoRoot = resolve(moduleDirectory, "../../..");
-const requireBase = moduleUrl.startsWith("file:")
-  ? resolve(
-      repoRoot,
-      existsSync(resolve(repoRoot, "node_modules"))
-        ? "package.json"
-        : "site/web/package.json",
-    )
-  : resolve(process.cwd(), "package.json");
+const requireBase = resolve(repoRoot, "package.json");
 // Section-owned keys name a Registry package_contract table, in the form the
 // document's package uses.
 let registryJson;
@@ -93,18 +86,12 @@ const isEmpty = (value) =>
   value === "" ||
   (Array.isArray(value) && value.length === 0) ||
   (isPlainObject(value) && Object.keys(value).length === 0);
-// Two template dialects meet here. Stage 99 writes `{{NAME}}`; the Vault's own
-// templates, and the Templater configuration that fills them, write
-// `__NAME__`. Recognising only the first made every Vault template's seeded value
-// look like a violation of the profile it teaches — `__STATUS__` as a status
-// outside the enum, `__CREATED__` as a malformed date. This is consulted in
-// template mode alone, so an authored document gains nothing from either form.
-// Manual-insert forms that Templater fills write a `<% … %>` expression instead.
+// Stage 99 templates write `{{NAME}}`, and its machine-format templates `__NAME__`.
+// This is consulted in template mode alone, so an authored document gains nothing
+// from either form.
 const isTemplatePlaceholder = (value) =>
   typeof value === "string" &&
-  (/\{[^{}]+\}/u.test(value) ||
-    /__[A-Z][A-Z0-9_]*__/u.test(value) ||
-    /<%[^]*?%>/u.test(value));
+  (/\{[^{}]+\}/u.test(value) || /__[A-Z][A-Z0-9_]*__/u.test(value));
 
 export function validateAuthoredFrontmatterGrammar(frontmatter, sourcePath) {
   if (validateDocumentFrontmatterSchema(frontmatter)) return [];
@@ -265,7 +252,7 @@ function validateFrontmatter(parsed, sourcePath, profile, templateMode) {
       continue;
     }
     if (
-      !["vault", "content"].includes(profile.layer) &&
+      profile.layer !== "content" &&
       optional.has(key) &&
       isEmpty(value) &&
       !(value === null && rule.nullable === true)
@@ -700,11 +687,7 @@ function validateSections(
     }
   }
 
-  // MOC headings are role-appropriate navigation choices, not a fixed reading sequence.
-  const sectionOrder =
-    profile.id === "vault:zk/moc" || profile.id === "vault:zk/moc-non-cs"
-      ? []
-      : (contract.order ?? contract.required);
+  const sectionOrder = contract.order ?? contract.required;
   const orderIndex = new Map(
     sectionOrder.map((heading, index) => [heading, index]),
   );
@@ -744,7 +727,7 @@ function validateSections(
   // every undeclared heading out and then compares only what is left.
   //
   // The closer comes from the same list that check uses. Reading it from
-  // `required` instead would report twenty-one Vault documents that place their
+  // `required` instead would report documents that place their
   // optional sections exactly where their own `sections.order` puts them.
   const closer = sectionOrder.at(-1);
   const closerAt =

@@ -3,11 +3,11 @@ name: "diagram-patterns"
 description: "Guidance for choosing and writing diagrams that clarify technical documents without adding noise. Use when a document needs a diagram or an existing diagram is reviewed."
 metadata:
   title: "Diagram Patterns"
-  version: "1.5.0"
+  version: "1.5.2"
   type: "governance/skill"
   status: "active"
-  owner: "agent-evaluation-analyst"
-  updated: "2026-11-17"
+  owner: "doc-governor"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-DIAGRAM-PATTERNS"
 ---
 
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `diagram-patterns` procedure. `.claude/skills/diagram-patterns` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/diagram-patterns/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 

@@ -1,7 +1,7 @@
 ---
 name: "agent-runtime-engineer"
 description: "Provider adapter, hook, native-manifest, and runtime-compatibility engineering."
-model: "pro"
+model: "inherit"
 subagent: true
 mainAgent: false
 commandExecutionPolicy: sandbox

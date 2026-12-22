@@ -1,6 +1,6 @@
 ---
 title: "backend-implementer — Backend Developer"
-version: "1.3.2"
+version: "1.3.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -18,7 +18,7 @@ This shared role contract binds the `backend-implementer` specialist to the `Bac
 
 ## Authority
 
-This file is the canonical shared authority for the `backend-implementer` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `backend-implementer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 
@@ -96,10 +96,9 @@ all of them, and these carry its own work:
   asking.
 
 The handoff is recorded in the owning Task under `docs/03.specs/**/01.tasks/`.
-When the fullstack or pipeline lane requests the design rather than the change,
-the same content is returned as `handoff:backend-plan`,
-`handoff:api-contract`, `handoff:schema-contract`, or
-`handoff:etl-elt-design`, according to the lane that asked.
+When the fullstack lane requests the design rather than the change, the same
+content is returned as `handoff:backend-plan` or `handoff:api-contract`,
+according to the lane that asked.
 
 ## Success Metrics
 

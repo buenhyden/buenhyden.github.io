@@ -196,6 +196,46 @@ test("build checks out only this commit on main", () => {
   );
 });
 
+test("build refuses a checkout that is not the run's own commit", () => {
+  const strict = "          set -euo pipefail\n";
+  const compare =
+    '          test "$(git rev-parse HEAD)" = "${BLOG_SOURCE_SHA}"\n';
+  const message = "compare the checked-out commit";
+  assertRejects(compare, "", message);
+  assertRejects(compare, compare.replace("\n", " || true\n"), message);
+  assertRejects(compare, compare.replace("test", "# test"), message);
+  assertRejects(
+    strict + compare,
+    "          set -uo pipefail\n" + compare,
+    message,
+  );
+  assertRejects(
+    "BLOG_SOURCE_SHA: ${{ github.sha }}",
+    "BLOG_SOURCE_SHA: ${{ github.ref_name }}",
+    message,
+  );
+  assertRejects(
+    compare,
+    compare + "          git checkout origin/dev\n",
+    message,
+  );
+  assertRejects(
+    "      - name: Verify public artifact boundaries\n",
+    "      - name: Build again\n        run: |\n          git checkout origin/dev\n          npm run build\n\n      - name: Verify public artifact boundaries\n",
+    message,
+  );
+  assertRejects(
+    strict + compare,
+    '          BLOG_SOURCE_SHA="$(git rev-parse HEAD)"\n' + strict + compare,
+    message,
+  );
+  const late = workflow
+    .replace(compare, "")
+    .replace("          npm run build\n", (line) => line + compare);
+  assert.ok(late.includes(compare));
+  assert.ok(validateWorkflowText(late).some((e) => e.includes(message)));
+});
+
 test("build runs build (with automatic prebuild) -> verify:export without duplicate prebuild", () => {
   assertRejects(
     "          npm run verify:export\n",
@@ -374,7 +414,10 @@ test("release and labeler workflows pin their actions and guard their tokens", (
     labelerConfig,
     /"promotion":\n {2}- head-branch: \["\^dev\$"\]/m,
   );
-  assert.match(labelerConfig, /"risk: high":/);
+  assert.match(
+    labelerConfig,
+    /"risk: high":\n {2}- head-branch: \["\^publication\/\.\*", "\^hotfix\/\.\*"\]\n {2}- changed-files:/,
+  );
   for (const text of [release, labeler])
     for (const m of text.matchAll(/uses:\s*([^\s#]+)/g))
       assert.match(m[1], /^[^@\s]+@[a-f0-9]{40}$/);

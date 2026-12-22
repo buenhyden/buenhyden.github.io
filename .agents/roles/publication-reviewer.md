@@ -1,10 +1,10 @@
 ---
 title: "publication-reviewer — Publication Pull Request Reviewer"
-version: "1.3.1"
+version: "1.3.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-PUBLICATION-REVIEWER"
 ---
 
@@ -40,7 +40,7 @@ must not give it merge or write authority.
 `pre-edit-authority` is the single executable owner for Claude file edits and the shell forms listed in [Role Classification](README.md#classification); it does not close every write path. Any other shell write remains under the operator contract.
 
 - **Activation**: when a pull request is classified as a publication pull request (it changes
-  `content/`, `config/taxonomy/` or `src/generated/`) and a human asks for its review.
+  `content/`, `public/images/content/` or `config/taxonomy/`) and a human asks for its review.
 
 ## Loading Rule
 
@@ -125,6 +125,7 @@ then FAIL.
 
 ```bash
 npm run validate:config-contracts
+npm run validate:content-structure
 npm run validate:draft-guard:strict
 npm run validate:boundary
 npm run test:contracts

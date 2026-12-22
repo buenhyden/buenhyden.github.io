@@ -11,6 +11,8 @@ export default defineConfig({
     pool: "forks",
     maxWorkers: 2,
     testTimeout: 20000,
+    // The contract suite parses the whole bilingual corpus in one beforeAll.
+    hookTimeout: 60000,
     // Default to Node so pure logic, integration, and contract tests avoid happy-dom startup cost.
     // React component tests opt into `// @vitest-environment happy-dom`.
     environment: "node",
