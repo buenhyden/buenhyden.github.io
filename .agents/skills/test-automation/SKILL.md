@@ -3,7 +3,7 @@ name: "test-automation"
 description: "A test automation pipeline in which qa-engineer owns strategy, implementation, focused execution, integration and boundary checks, and risk-based coverage analysis while qa-reviewer provides independent read-only acceptance. Use this skill for requests like 'automate tests', 'write test code', 'create unit tests', 'write integration tests', 'analyze test coverage', 'create a test strategy', 'define the test commands CI should run', and 'design test pyramid'. CI workflow edits belong to devops-implementer; E2E/UI browser execution and load-test execution remain outside this skill."
 metadata:
   title: "Test Automation — Test Automation Pipeline"
-  version: "2.7.5"
+  version: "2.7.7"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -55,7 +55,7 @@ evidence to `qa-reviewer` for independent, read-only acceptance.
 | Strategy      | Method                               | Purpose                                                                 |
 | ------------- | ------------------------------------ | ----------------------------------------------------------------------- |
 | Handoff-based | `handoff:<label>` via agent messages | Share test design and review artifacts without repository scratch files |
-| Message-based | targeted agent messages              | Real-time delivery of key information, fix requests                     |
+| Message-based | orchestrator relays to an agent      | Key information, fix requests                                           |
 | Task-based    | owning Task progress                 | Progress tracking, dependency management                                |
 
 Runtime and Handoff Acceptance:
@@ -87,10 +87,10 @@ and skip the corresponding step.
 
 Agent Composition:
 
-| Agent       | File                           | Role                                                  | Type            |
-| ----------- | ------------------------------ | ----------------------------------------------------- | --------------- |
-| qa-engineer | `.agents/roles/qa-engineer.md` | Strategy, test changes, execution, boundary, coverage | general-purpose |
-| qa-reviewer | `.agents/roles/qa-reviewer.md` | Independent read-only test-quality acceptance         | general-purpose |
+| Agent       | File                           | Role                                                  |
+| ----------- | ------------------------------ | ----------------------------------------------------- |
+| qa-engineer | `.agents/roles/qa-engineer.md` | Strategy, test changes, execution, boundary, coverage |
+| qa-reviewer | `.agents/roles/qa-reviewer.md` | Independent read-only test-quality acceptance         |
 
 Workflow:
 
@@ -202,6 +202,7 @@ bypass a denial. The following focused commands do not replace a required gate:
 ```bash
 npm run test
 npm run test:unit
+npm run test:integration
 ```
 
 ### Limits

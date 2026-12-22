@@ -1,9 +1,9 @@
 ---
 name: "publication-pull-request-review"
-description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets, the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the content contract, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
+description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets and the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the content contract, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
 metadata:
   title: "Publication Pull Request Review"
-  version: "1.7.6"
+  version: "1.7.7"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
