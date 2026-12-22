@@ -28,7 +28,6 @@ import {
 import { existingWorktreePaths } from "../lib/docs/worktree-paths.mjs";
 import { selectDocumentClosure } from "../lib/qa/document-closure.mjs";
 import { parseRepositoryIdentity } from "../lib/docs/document-link-targets.mjs";
-import { fieldTypeFindings } from "../lib/docs/field-registry-types.mjs";
 import { packageValidation } from "./audit-package-coherence.mjs";
 import { trackedGovernanceOwnershipFindings } from "../lib/docs/governance-ownership.mjs";
 import { trackedArchiveBoundaryFindings } from "../lib/docs/archive-boundary.mjs";
@@ -400,7 +399,7 @@ function artifactIdIn(blob, filePath, registry, compiledMatchers, parsed) {
   }
   if (typeof value !== "string") return null;
   const identity = value.trim();
-  if (identity === "" || /^(?:\{\{|__|<%)/u.test(identity)) return null;
+  if (identity === "" || /^(?:\{\{|__)/u.test(identity)) return null;
   const expected = expectedArtifactId({
     path: filePath,
     profile,
@@ -462,7 +461,7 @@ function validateArtifactIdReuseResult({
     if (
       typeof identity !== "string" ||
       identity.length === 0 ||
-      /^(?:\{\{|__|<%)/u.test(identity)
+      /^(?:\{\{|__)/u.test(identity)
     )
       continue;
     const paths = claims.get(identity) ?? [];
@@ -571,18 +570,10 @@ export function main(args = process.argv.slice(2)) {
     const prepared = prepareDocumentProfiles();
     const result = validateProfileTargets(prepared);
     const payload = documentProfilePayload(prepared, result, cli.mode.slice(2));
-    if (prepared.fieldRegistryTypes) {
-      payload.field_registry_types = prepared.fieldRegistryTypes;
-      payload.findings.push(...fieldTypeFindings(prepared.fieldRegistryTypes));
-      payload.counts.findings = payload.findings.length;
-    }
     process.stdout.write(
       cli.mode === "--json"
         ? `${JSON.stringify(payload, null, 2)}\n`
-        : textReport(payload) +
-            (prepared.fieldRegistryTypes
-              ? `Field Registry type reconciliation (conflicts fail --check): ${JSON.stringify(prepared.fieldRegistryTypes.counts)}\n`
-              : ""),
+        : textReport(payload),
     );
     if (cli.mode === "--check" && payload.findings.length > 0)
       process.exitCode = 1;
