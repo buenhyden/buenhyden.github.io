@@ -38,7 +38,7 @@ scope:
 
 ### 본문과 규칙
 
-<!-- 작성 규칙: 동작·오류 계약 · 입출력 및 인터페이스 · 수용 기준 · 검증 경계와 비대상. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
+<!-- 작성 규칙: 동작·오류 계약 · 입출력 및 인터페이스 · 수용 기준 · 검증 경계. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
 #### Overview
 
@@ -55,11 +55,6 @@ and delete its body rather than treating execution evidence as a permanent polic
      by its ID and current owner in prose. -->
 
 {{GOAL}}
-
-<!-- 작성 규칙: Name the behaviour, inputs, outputs, boundaries and the
-     approved write paths this change covers. -->
-
-{{IN_SCOPE}}
 
 #### Behavior Contract
 
