@@ -4,9 +4,9 @@ status: active
 locale: en
 slug: privacy
 title: "Privacy, Cookies & Advertising Disclosure"
-description: "How this static personal blog uses browser localStorage and consent-gated Google Analytics and Google AdSense cookies."
+description: "What this static personal blog stores in your browser, which external services it contacts, and that it uses no analytics or ads."
 date: "2026-12-18T00:00:00+09:00"
-updated: "2026-12-18T00:00:00+09:00"
+updated: "2026-12-22T00:00:00+09:00"
 draft: false
 antiHarvestContact:
   obfuscatedEmail: true
@@ -27,18 +27,20 @@ To preserve your reading experience, the site stores only the following keys in 
 - `buenhyden-spatial-theme`: Daylight (light) or Midnight (dark) theme preference
 - `buenhyden-locale`: Preferred language edition (`ko` / `en`)
 - `buenhyden-recent-searches`: Up to 5 recent search queries (clearable in the search UI)
-- `buenhyden-consent`: Your analytics and advertising consent choice
+- `buenhyden-reader-font-size`: Text size on article pages
+- `giscus-session`: Comment sign-in data, stored only if you sign in with GitHub to comment
 
-## Consent-Gated Analytics & Google AdSense Cookies
+## Analytics & Advertising
 
-Google Analytics 4 (GA4) and Google AdSense scripts load **only** after you explicitly opt in via the site's consent control. If you decline or leave consent unset, neither analytics nor ad scripts—or their associated third-party cookies—are loaded.
+This blog does not currently use analytics tools such as Google Analytics or advertising scripts such as Google AdSense, so it sets no analytics or advertising cookies. If that changes, this page will be updated first, and those scripts will load only after you consent.
 
-- **Google Analytics**: Used strictly for aggregate, anonymized readership metrics to improve site structure and legibility.
-- **Google AdSense**: When consented, Google and its partners may use cookies to serve and cap ads. You can manage personalized advertising preferences at [Google Ads Settings](https://adssettings.google.com/).
+## External Fonts
+
+To display its typefaces, each page connects to Google Fonts, jsDelivr, and Naver (`hangeul.pstatic.net`) servers. Those servers may receive the IP address and browser information needed to make the connection.
 
 ## Comments (Giscus) & External Links
 
-Article comments are powered by Giscus via GitHub Discussions; participating in comments is governed by GitHub's privacy policy. External websites linked from this blog operate under their own privacy policies.
+Article comments are powered by Giscus via GitHub Discussions. Scrolling near the comments connects your browser to `giscus.app` even if you are not signed in; participating in comments is governed by GitHub's privacy policy. External websites linked from this blog operate under their own privacy policies.
 
 ## Updates & Inquiries
 
