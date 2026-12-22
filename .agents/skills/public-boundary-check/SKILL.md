@@ -3,7 +3,7 @@ name: "public-boundary-check"
 description: "Read-only check that a change is safe to make public: refuses drafts, private paths, personal addresses, secret-like values and terms that belong only to the source repository, in posts, code, configuration and documents. Runs the repository's boundary checks plus a search of the changed files and reports findings with redacted evidence. Does not fix, merge or release."
 metadata:
   title: "Public Boundary Check"
-  version: "0.1.3"
+  version: "0.1.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -71,7 +71,7 @@ git diff -U0 <base>...<head> | grep -nE '^\+.*(ghp_|github_pat_|gho_|sk-[A-Za-z0
 git diff -U0 <base>...<head> | grep -niE '^\+.*(api[_-]?key|secret|password|token)[[:space:]]*[:=][[:space:]]*[^[:space:]]{8,}'
 ```
 
-Then search the added lines for the source repository's local path, and for the names of
+Then search the added lines for the source repository's name and local path, and for the names of
 its note-taking tool, its intake pipeline and its draft queue. These names are not written in this
 file so that the file itself passes the check; take them from the operator or the publication pull
 request's head repository.

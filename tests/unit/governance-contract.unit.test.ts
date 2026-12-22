@@ -29,5 +29,21 @@ describe("Governance contracts", () => {
     expect(dropped).toEqual(["Overview", "References"]);
     expect(sections.required).toEqual(["Authority"]);
     expect(sections.optional).toEqual([]);
+
+    const tree = envelopeSections({
+      required: ["Purpose", "Responsibility"],
+      optional: [],
+      tree: [
+        {
+          title: "Purpose",
+          children: [{ title: "Audience" }, { title: "Outcome" }],
+        },
+        { title: "Responsibility", children: [{ title: "Purpose" }] },
+      ],
+    });
+    expect(tree.dropped).toEqual(["Purpose/Audience", "Responsibility"]);
+    expect(tree.sections.tree).toEqual([
+      { title: "Purpose", children: [{ title: "Outcome" }] },
+    ]);
   });
 });

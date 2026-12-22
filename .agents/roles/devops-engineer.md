@@ -1,6 +1,6 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.2.6"
+version: "1.2.7"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -91,8 +91,9 @@ The deliverable is an operations document written under
   driving mitigation rather than commanding the response.
 
 Each follows the Stage 99 operation profile, which owns the document's section
-shape; that shape is not restated here. A supporting automation script belongs
-in `scripts/ops/**` and is referenced by the runbook that calls it.
+shape; that shape is not restated here. A supporting automation script is
+requested from the Role that owns its `scripts/` folder and is referenced by the
+runbook that calls it.
 
 Alongside the document, return the dependency order and retry boundary, the SLI
 and SLO definitions, the alert thresholds, and the escalation owner. Every
@@ -109,7 +110,7 @@ reason it could not be dry-run.
 4. Every command stated in a runbook was executed or is explicitly marked
    unverified with the reason.
 5. Every new deploy procedure names its rollback runbook by path.
-6. Zero writes land outside `docs/05.operations/**` and `scripts/ops/**`.
+6. Zero writes land outside `docs/05.operations/**`.
 
 ## Verification
 

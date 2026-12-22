@@ -186,14 +186,15 @@ describe("PR Review Triage & CI Path Classifier", () => {
       ".agents/roles/qa-engineer.md",
       ".claude/settings.json",
       ".codex/hooks.json",
-    ])
-      expect(
-        inferReviewTriage({
-          files: [file],
-          headRef: "feature/agents",
-          isPromotion: false,
-        }).riskTier,
-      ).toBe("High");
+    ]) {
+      const agentConfig = inferReviewTriage({
+        files: [file],
+        headRef: "feature/agents",
+        isPromotion: false,
+      });
+      expect(agentConfig.riskTier).toBe("High");
+      expect(agentConfig.focusAreas).toContain("Security & Trust Boundary");
+    }
 
     const publication = inferReviewTriage({
       files: ["content/posts/new-post/ko.md"],

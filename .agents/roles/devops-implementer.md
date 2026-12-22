@@ -1,6 +1,6 @@
 ---
 title: "devops-implementer — DevOps & SRE"
-version: "1.3.5"
+version: "1.3.6"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -91,7 +91,7 @@ all of them, and these carry its own work:
 - **Commit** — the exact SHA the build and workflow validation ran against;
 - **Owned paths** — the Infrastructure allowed-write set above, stated
   explicitly;
-- **Changed** — every workflow, build config, hook, and script created,
+- **Changed** — every workflow, build config and hook created,
   modified, or deleted;
 - **Intentionally untouched** — the in-scope surface deliberately left alone,
   with the reason;
@@ -125,8 +125,7 @@ no external deployment happens under it without explicit approval.
    or in the named commit.
 5. No secret value appears in a workflow, config file, or the handoff; secrets
    are referenced by name only.
-6. Zero writes land in the operations document family or the operations script
-   root.
+6. Zero writes land in `docs/05.operations/**` or `scripts/**`.
 
 ## Verification
 

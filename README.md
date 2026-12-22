@@ -126,7 +126,7 @@ npm run dev
 
 1. 모든 PR은 `changes`(4분류 경로 라우팅·비생성 diff 크기 `XS~XL`·최소 리스크 등급·`publication/*` 허용 경로 게이트)와 공통 관문(`commit_and_boundary`: `validate:boundary` 1회, 변경 파일 Prettier `--check`, PR 제목·커밋 범위 Commitlint)을 통과하고 변경 영역에 필요한 작업만 실행합니다.
 2. `feature/* -> dev` 통합 PR에서는 Fast Integration Tier(`code`[`lint`·`typecheck`·`validate:public-copy`·`test:unit`·`test:integration`], `content_contracts`[`validate:config-contracts`·`validate:draft-guard:strict`·`validate:content-structure`·`test:contracts`], `documents`[교차 링크 포함])만 `cache: "npm"`으로 실행하고 무거운 정적 빌드·Playwright E2E·`validate-pages-contract.yml`은 실행하지 않습니다.
-3. `main` 대상 PR(`dev` 승격, `hotfix/*`, `publication/*`)에서는 사이트·콘텐츠·워크플로 변경 시에만 Release/Promotion Tier(단일 `npm run build`[자동 `prebuild`]·`verify:export`·캐시된 병렬 Playwright E2E + `@axe-core/playwright` WCAG AA)와 `validate`가 실행됩니다. 승격 PR은 `dev`에서 이미 검증된 단위·통합·린트·콘텐츠 검사를 다시 실행하지 않고, `hotfix/*`·`publication/*` PR은 변경 영역의 2번 작업도 함께 실행합니다.
+3. `main` 대상 PR(`dev` 승격, `hotfix/*`, `publication/*`)에서는 사이트·콘텐츠·워크플로 변경 시에만 Release/Promotion Tier(단일 `npm run build`[자동 `prebuild`]·`verify:export`·캐시된 병렬 Playwright E2E + `@axe-core/playwright` WCAG AA)와 `validate`가 실행됩니다. 승격 PR은 `dev`에서 이미 검증된 단위·통합·린트 검사와 `test:contracts`를 다시 실행하지 않으며(초안·콘텐츠 구조 검사는 빌드 전에 다시 실행), `hotfix/*`·`publication/*` PR은 변경 영역의 2번 작업도 함께 실행합니다.
 4. 사이트 산출물에 영향이 있는 `main` 병합(또는 승인된 수동 실행) 시 Pages 배포 워크플로가 외부 비밀값 없이 자급자족으로 `npm ci` -> `npm run build`(자동 `prebuild`) -> `npm run verify:export`를 수행하고 `./out`을 GitHub Pages에 배포한 뒤 `smoke_post_deploy`로 라이브 라우트·피드·404·HTML 서명을 검증합니다(문서·거버넌스·테스트 전용 푸시는 `paths-ignore`로 불필요 재배포 생략).
 
 ### Related Documentation

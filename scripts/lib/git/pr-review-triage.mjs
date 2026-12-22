@@ -277,6 +277,7 @@ export function inferReviewTriage({ files, headRef, isPromotion }) {
       (file) =>
         HIGH_RISK_EXACT_PATHS.has(file) ||
         file.startsWith(".github/") ||
+        /^\.(?:agents|claude|codex)\//u.test(file) ||
         file.startsWith(".husky/"),
     )
   ) {
