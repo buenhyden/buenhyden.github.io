@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.0...buenhyden.github.io-v0.10.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **agents:** settle incident ownership and refusal wording ([7e1f228](https://github.com/buenhyden/buenhyden.github.io/commit/7e1f22888fd311ac5a18fca7829551c54463263a))
+
 ## [0.10.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.9.3...buenhyden.github.io-v0.10.0) (2026-12-22)
 
 
