@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.9.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.9.0...buenhyden.github.io-v0.9.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **agents:** let Antigravity planning roles inherit the session model ([c5f3087](https://github.com/buenhyden/buenhyden.github.io/commit/c5f3087f580f789efe79a0da0ce1bf561ece8eba))
+* **agents:** resolve the follow-ups from the prompt audit review ([2096ac3](https://github.com/buenhyden/buenhyden.github.io/commit/2096ac3943ce9dffc97ef8416130f8c0fd94b94d))
+* **agents:** resolve the follow-ups from the prompt audit review ([dbd617b](https://github.com/buenhyden/buenhyden.github.io/commit/dbd617b23bc559c513f05c648ca803bc6447aa44))
+
 ## [0.9.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.8.0...buenhyden.github.io-v0.9.0) (2026-12-22)
 
 
