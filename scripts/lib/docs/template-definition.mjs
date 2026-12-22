@@ -210,7 +210,7 @@ function derivedMigration(profile) {
   if (profile.sections?.tree) {
     return {
       meaning_map:
-        "Each old section's meaning is mapped to its new H2 and H3 in the adopting package's mapping table and its batch Tasks' heading maps, whose current record is the role template adoption row in `docs/01.requirements/0008-retired-package-history.md`.",
+        "Each old section's meaning is mapped to its new H2 and H3 in the adopting package's mapping table and its batch Tasks' heading maps.",
       retained_history:
         "Earlier forms remain in Git history; recorded hashes of migrated files stay observations of their time.",
       rollback: "Revert the role's migration commit.",

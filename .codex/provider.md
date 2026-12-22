@@ -1,6 +1,6 @@
 ---
 title: "Codex Provider Notes"
-version: "2.20.3"
+version: "2.20.4"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -249,9 +249,9 @@ the provider. Failure discards partial, malformed and unsupported child stdout.
 
 The manifest's event budgets equal the registry's `native_timeout_s` (15 seconds
 for every event since 2026-10-21), above the 10-second shared-core deadline and
-two-second output check. A shorter native budget can prevent a report. Local
-tests prove process termination and returned output/status; provider enforcement
-needs its own observation.
+two-second output check. A shorter native budget can prevent a report. No local
+test in this repository covers process termination or returned output; both, and
+provider enforcement, need their own observation.
 The [official hook contract](https://learn.chatgpt.com/docs/hooks), checked
 2026-09-29, documents exit 2 for PreToolUse blocking and a structured deny for
 PermissionRequest. Do not infer every event's denial from a generic nonzero exit;
