@@ -453,6 +453,8 @@ const SESSION_FIELDS = [
   "terminal_event_id",
 ];
 const CONTENT_KEYS = ["prompt", "response", "tool_result"];
+/** Record fields that hold or derive from selected content; they expire together after 30 days. */
+export const CONTENT_FIELDS = [...CONTENT_KEYS, "summary", "content_digest"];
 
 function fieldObservations(values, fields) {
   return JSON.stringify(
@@ -696,7 +698,7 @@ export function purgeSessions(root, { now = Date.now(), before } = {}) {
       .map(({ event_id: id }) => id);
     const contentRows = db
       .prepare(
-        "SELECT event_id, record FROM events WHERE selected_content IS NOT NULL AND occurred_at <= ?",
+        "SELECT event_id, record FROM events WHERE (selected_content IS NOT NULL OR summary IS NOT NULL) AND occurred_at <= ?",
       )
       .all(contentCut);
     if (floor > previousFloor || stale.length || contentRows.length)
@@ -710,12 +712,11 @@ export function purgeSessions(root, { now = Date.now(), before } = {}) {
       .prepare("DELETE FROM events WHERE occurred_at < ? OR occurred_at <= ?")
       .run(floorIso, metadataCut).changes;
     const strip = db.prepare(
-      "UPDATE events SET selected_content = NULL, record = ? WHERE event_id = ?",
+      "UPDATE events SET selected_content = NULL, summary = NULL, record = ? WHERE event_id = ?",
     );
     for (const row of contentRows) {
       const record = JSON.parse(row.record);
-      if (!CONTENT_KEYS.some((key) => Object.hasOwn(record, key))) continue;
-      for (const key of [...CONTENT_KEYS, "content_digest"]) delete record[key];
+      for (const key of CONTENT_FIELDS) delete record[key];
       record.source_status = "content_expired";
       strip.run(JSON.stringify(record), row.event_id);
       result.content_expired++;
