@@ -7,15 +7,31 @@ import {
   CanonicalShell,
   CommandPaletteModal,
   DesignSystemConfigProvider,
-  DesignSystemThemeProvider,
   DualModeFilmFilterDefs,
-  SiteFooter,
-  UmbrellaFloatingNav,
+  FloatingNavBrand,
+  FloatingNavClosesPanel,
+  FloatingNavMenuGroup,
+  FloatingNavMenuItem,
+  FloatingNavMobileDialog,
+  FloatingNavReadingHairline,
+  FloatingNavRoot,
+  FloatingNavSearchButton,
+  FloatingNavThemeToggle,
+  FloatingNavUtilityZone,
+  LocaleSwitcher,
+  SiteFooterBrandEthos,
+  SiteFooterColophon,
+  SiteFooterColophonLink,
+  SiteFooterContactLinks,
+  SiteFooterPrivacyDialog,
+  SiteFooterRoot,
+  SiteFooterSitemapGroup,
+  SiteFooterTopButton,
+  WebThemeProvider,
   useDesignSystemTheme,
   type CommandPaletteGroup,
   type CommandPaletteItem,
   type DesignSystemLinkProps,
-  type UmbrellaNavGroup,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
 import type { LocaleCode, TopicId } from "@/lib/content-loader";
@@ -33,6 +49,40 @@ export interface BlogShellProps {
   dict: BlogDictionary;
   topicCounts: Record<TopicId, number>;
   children: React.ReactNode;
+}
+
+interface NavItem {
+  id: string;
+  label: string;
+  subtitle?: string;
+  href: string;
+  active?: boolean;
+  count?: number;
+  categoryTone?: string;
+}
+
+interface NavGroup {
+  id: string;
+  label: string;
+  active?: boolean;
+  featuredItem?: NavItem;
+  sectionHeading?: string;
+  items: readonly NavItem[];
+}
+
+function renderNavItem(item: NavItem) {
+  return (
+    <FloatingNavMenuItem
+      key={item.id}
+      href={item.href}
+      active={item.active}
+      description={item.subtitle}
+      count={item.count}
+      categoryTone={item.categoryTone}
+    >
+      {item.label}
+    </FloatingNavMenuItem>
+  );
 }
 
 function NextLinkAdapter({
@@ -193,7 +243,7 @@ function BlogShellInner({
     });
   }, []);
 
-  const umbrellaGroups = useMemo<UmbrellaNavGroup[]>(() => {
+  const umbrellaGroups = useMemo<NavGroup[]>(() => {
     const topicIds: TopicId[] = [
       "daily",
       "travel",
@@ -302,53 +352,100 @@ function BlogShellInner({
     [persistRecentSearch, router, searchQuery],
   );
 
+  const navLinks = umbrellaGroups.map((group) => (
+    <FloatingNavMenuGroup
+      key={group.id}
+      label={group.label}
+      active={group.active}
+    >
+      {group.featuredItem && renderNavItem(group.featuredItem)}
+      {group.sectionHeading && (
+        <p className="px-3 py-1.5 font-mono text-xs text-ink-muted sm:col-span-full">
+          {group.sectionHeading}
+        </p>
+      )}
+      {group.items.map(renderNavItem)}
+    </FloatingNavMenuGroup>
+  ));
+  const localeSwitcherProps = {
+    locales: [
+      { code: "ko", label: "한국어", short: "KO" },
+      { code: "en", label: "English", short: "EN" },
+    ],
+    activeLocale: locale,
+    onSelectLocale: handleSelectLocale,
+  };
+
   const headerNode = (
-    <UmbrellaFloatingNav
-      brandName="buenhyden"
-      brandHref={`/${locale}/`}
-      isBrandActive={pathname === "/" || pathname === `/${locale}/`}
-      umbrellaGroups={umbrellaGroups}
-      onOpenSearch={() => setPaletteOpen(true)}
-      searchLabel={dict.nav.searchLabel}
-      searchShortcutHint={dict.nav.searchShortcut}
-      locales={[
-        { code: "ko", label: "한국어", short: "KO" },
-        { code: "en", label: "English", short: "EN" },
-      ]}
-      activeLocale={locale}
-      onSelectLocale={handleSelectLocale}
-      localeSectionLabel={dict.nav.localeSectionLabel}
-      theme={theme}
-      onToggleTheme={toggleTheme}
-      themeToggleLabel={dict.nav.themeToggleLabel}
-      readingProgress={readingProgress}
-      openMenuLabel={dict.nav.openMenuLabel}
-      closeMenuLabel={dict.nav.closeMenuLabel}
-      onNavigateHref={(href) => router.push(href)}
-    />
+    <FloatingNavRoot>
+      <FloatingNavBrand
+        href={`/${locale}/`}
+        active={pathname === "/" || pathname === `/${locale}/`}
+      >
+        buenhyden
+      </FloatingNavBrand>
+      {navLinks}
+      <FloatingNavUtilityZone>
+        <FloatingNavSearchButton
+          label={dict.nav.searchLabel}
+          shortcutHint={dict.nav.searchShortcut}
+          onClick={() => setPaletteOpen(true)}
+        />
+        <div className="hidden md:block">
+          <LocaleSwitcher {...localeSwitcherProps} />
+        </div>
+        <FloatingNavThemeToggle
+          theme={theme}
+          label={dict.nav.themeToggleLabel}
+          onToggle={toggleTheme}
+        />
+        <FloatingNavMobileDialog
+          title="buenhyden"
+          openLabel={dict.nav.openMenuLabel}
+          closeLabel={dict.nav.closeMenuLabel}
+        >
+          {navLinks}
+          <section className="space-y-2 rounded-xl border border-rim bg-canvas-subtle/50 p-3">
+            <p className="text-xs font-semibold text-ink">
+              {dict.nav.localeSectionLabel}
+            </p>
+            <FloatingNavClosesPanel>
+              <LocaleSwitcher variant="segmented" {...localeSwitcherProps} />
+            </FloatingNavClosesPanel>
+          </section>
+        </FloatingNavMobileDialog>
+      </FloatingNavUtilityZone>
+      {readingProgress !== null && (
+        <FloatingNavReadingHairline progress={readingProgress} />
+      )}
+    </FloatingNavRoot>
   );
 
   const footerNode = (
-    <SiteFooter
-      brandName="buenhyden"
-      brandHref={`/${locale}/`}
-      ethosLines={dict.footer.ethosLines}
-      contactLinks={[
-        {
-          id: "github",
-          label: "GitHub",
-          href: "https://github.com/buenhyden",
-          icon: "github",
-          external: true,
-        },
-        {
-          id: "rss",
-          label: locale === "en" ? "RSS (EN)" : "RSS (KO)",
-          href: locale === "en" ? "/rss.en.xml" : "/rss.ko.xml",
-          icon: "rss",
-        },
-      ]}
-      sitemapGroups={[
+    <SiteFooterRoot>
+      <SiteFooterBrandEthos name="buenhyden" href={`/${locale}/`}>
+        {dict.footer.ethosLines.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+        <SiteFooterContactLinks
+          links={[
+            {
+              id: "github",
+              label: "GitHub",
+              href: "https://github.com/buenhyden",
+              icon: "github",
+              external: true,
+            },
+            {
+              id: "rss",
+              label: locale === "en" ? "RSS (EN)" : "RSS (KO)",
+              href: locale === "en" ? "/rss.en.xml" : "/rss.ko.xml",
+              icon: "rss",
+            },
+          ]}
+        />
+      </SiteFooterBrandEthos>
+      {[
         {
           heading: dict.footer.sitemapArchiveHeading,
           twoColumnGrid: true,
@@ -412,27 +509,58 @@ function BlogShellInner({
             { label: "Sitemap", href: "/sitemap.xml" },
           ],
         },
-      ]}
-      copyrightText={dict.footer.copyrightText}
-      topButtonLabel={dict.footer.topLabel}
-      onScrollTop={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      privacyNotice={{
-        triggerLabel: dict.footer.privacyTrigger,
-        modalKicker: dict.footer.privacyModalKicker,
-        modalTitle: dict.footer.privacyModalTitle,
-        modalIntro: dict.footer.privacyModalIntro,
-        closeLabel: dict.footer.privacyClose,
-        fullPageHref: `/${locale}/privacy/`,
-        fullPageLabel: dict.footer.privacyFullPage,
-        sections: dict.footer.privacySections,
-      }}
-      colophonLinks={[
-        { id: "rss-ko", label: "rss.ko.xml", href: "/rss.ko.xml" },
-        { id: "rss-en", label: "rss.en.xml", href: "/rss.en.xml" },
-        { id: "sitemap", label: "sitemap.xml", href: "/sitemap.xml" },
-      ]}
-      businessInfo={undefined}
-    />
+      ].map((group) => (
+        <SiteFooterSitemapGroup
+          key={group.heading}
+          heading={group.heading}
+          items={group.items}
+          twoColumns={group.twoColumnGrid}
+        />
+      ))}
+      <SiteFooterColophon copyright={dict.footer.copyrightText}>
+        <SiteFooterColophonLink href="/rss.ko.xml">
+          rss.ko.xml
+        </SiteFooterColophonLink>
+        <SiteFooterColophonLink href="/rss.en.xml">
+          rss.en.xml
+        </SiteFooterColophonLink>
+        <SiteFooterColophonLink href="/sitemap.xml">
+          sitemap.xml
+        </SiteFooterColophonLink>
+        <SiteFooterPrivacyDialog
+          triggerLabel={dict.footer.privacyTrigger}
+          kicker={dict.footer.privacyModalKicker}
+          title={dict.footer.privacyModalTitle}
+          intro={dict.footer.privacyModalIntro}
+          closeLabel={dict.footer.privacyClose}
+          fullPage={{
+            href: `/${locale}/privacy/`,
+            label: dict.footer.privacyFullPage,
+          }}
+        >
+          <div className="space-y-4">
+            {dict.footer.privacySections.map((section) => (
+              <section
+                key={section.title}
+                className="rounded-xl border border-rim bg-canvas-subtle/50 p-4 sm:p-5"
+              >
+                <h3 className="break-keep text-sm font-semibold text-ink">
+                  {section.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+                  {section.body}
+                </p>
+              </section>
+            ))}
+          </div>
+        </SiteFooterPrivacyDialog>
+        <SiteFooterTopButton
+          label={dict.footer.topLabel}
+          ariaLabel={dict.footer.topLabel}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        />
+      </SiteFooterColophon>
+    </SiteFooterRoot>
   );
 
   return (
@@ -509,7 +637,7 @@ function BlogShellInner({
 export function BlogShell(props: BlogShellProps) {
   return (
     <DesignSystemConfigProvider linkComponent={NextLinkAdapter}>
-      <DesignSystemThemeProvider
+      <WebThemeProvider
         defaultTheme="light"
         skin="blog"
         storageKey={THEME_STORAGE_KEY}
@@ -518,7 +646,7 @@ export function BlogShell(props: BlogShellProps) {
         warmOppositeLayersOnToggle
       >
         <BlogShellInner {...props} />
-      </DesignSystemThemeProvider>
+      </WebThemeProvider>
     </DesignSystemConfigProvider>
   );
 }
