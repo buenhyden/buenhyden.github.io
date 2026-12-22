@@ -1,6 +1,6 @@
 ---
 title: "Rebuild Release Provenance Verification"
-version: "0.5.1"
+version: "0.5.2"
 type: "sdlc/product-architecture-decision"
 status: "accepted"
 owner: "architect"
@@ -50,10 +50,11 @@ architecture owns the private/public handoff; the deployment runbook owns the
 operator procedure. Neither a successful local build nor a filename proves that
 a reusable artifact is bound to the approved source.
 
-The existing deployment-provenance suite independently uses different full
-40-character source SHAs and requires `SOURCE_SHA_MISMATCH` for the wrong source.
-Its seven tests passed in the local 2026-10-03 WU03 execution. That evidence does
-not prove a hosted run, a signed attestation, or a SLSA level. This record states
+When this decision was accepted, the deployment-provenance suite of the private
+source repository used different full 40-character source SHAs and required
+`SOURCE_SHA_MISMATCH` for the wrong source. Its seven tests passed in the local
+2026-10-03 WU03 execution; that suite is not in this repository. That evidence
+does not prove a hosted run, a signed attestation, or a SLSA level. This record states
 why the release contract keeps exact source identity rather than introducing
 artifact reuse based only on a previously successful build.
 
@@ -142,8 +143,10 @@ The decision matches the existing release implementation; the operator procedure
 
 ### 확인 기준
 
-The deployment-provenance negative suite verifies the rejection of a wrong
-source. Hosted delivery is verified only by executed hosted runs.
+The Pages workflow contract suite requires the deploy workflow to compare the
+checked-out commit with the run's own commit SHA before the build, and rejects a
+workflow that drops, weakens or reorders that comparison. It reads the workflow
+text and does not run the comparison. Hosted delivery is verified only by executed hosted runs.
 
 ## 관계와 출처
 

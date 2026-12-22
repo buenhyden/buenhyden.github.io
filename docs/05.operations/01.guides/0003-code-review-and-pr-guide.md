@@ -1,6 +1,6 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.0.4"
+version: "1.0.5"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -81,7 +81,7 @@ layer: "operations"
 
 - **권장 크기**: `XS`(`<= 50`줄), `S`(`<= 200`줄), `M`(`<= 500`줄) — `package-lock.json`, `src/generated/**`, `public/{search-index.*,sitemap.xml,rss.*,feed.xml}`, 바이너리 자산은 자동 제외됩니다.
 - **분할 권고 (`L`: `501~1000`줄, `XL`: `> 1000`줄)**: `dev -> main` 승격 PR이 아닌 일반 `feature/*` PR이 `500`줄을 넘으면 GitHub Actions Step Summary에 분할 권고 안내가 표시됩니다(하드 차단은 하지 않으나 논리 단위 분할을 권장합니다).
-- **라벨 규칙 (`.github/labeler.yml`)**: `publication` 라벨은 `publication/*` 브랜치에서만 부여되며, `dev -> main` 승격 PR에는 `promotion`, 고위험 경로 변경 PR에는 `risk: high` 라벨이 자동 부착됩니다.
+- **라벨 규칙 (`.github/labeler.yml`)**: `publication` 라벨은 `publication/*` 브랜치에서만 부여되며, `dev -> main` 승격 PR에는 `promotion`, `publication/*`·`hotfix/*` 브랜치와 고위험 경로 변경 PR에는 `risk: high` 라벨이 자동 부착됩니다.
 
 #### 4. `CODEOWNERS` 및 병합 규칙
 
