@@ -1,6 +1,6 @@
 ---
 title: "doc-writer — Technical Writer"
-version: "1.1.6"
+version: "1.1.7"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -33,7 +33,8 @@ This file is the canonical shared authority for the `doc-writer` role within its
   CI/CD and build surface owned by the Infrastructure scope; and the site code
   (`src/**`, `scripts/**`)
 - **Activation**: after the behavior to be documented is implemented and
-  stable, on a request for a guide, policy, runbook, or reference page
+  stable, on a request for a guide or reference page; `devops-engineer` owns policy
+  and runbook content, and this Role writes that prose only when assigned it
 
 ## Working Rules
 

@@ -1,6 +1,6 @@
 ---
 title: "publication-reviewer — Publication Pull Request Reviewer"
-version: "1.3.4"
+version: "1.3.5"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -128,6 +128,7 @@ npm run validate:content-structure
 npm run validate:draft-guard:strict
 npm run validate:boundary
 npm run test:contracts
+npm run build
 ```
 
 These check the posts and taxonomy against `config/schemas/*.schema.json`, confirm zero drafts or

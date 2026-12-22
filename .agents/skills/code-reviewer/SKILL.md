@@ -3,7 +3,7 @@ name: "code-reviewer"
 description: "Full pipeline for automated code review. An agent team collaborates to systematically review 4 domains: style, security, performance, and architecture. Use this skill for any code review task including 'review this code', 'look at this code', 'code inspection', 'PR review', 'code quality analysis', 'security review', 'performance review', 'architecture review', 'code style check', etc. Also supports requests for specific domains only. Do NOT use for a publication pull request (use publication-pull-request-review). Note: actual CI/CD integration, auto-fix, and Git commit/merge operations are outside the scope of this skill."
 metadata:
   title: "Code Reviewer — Automated Code Review Pipeline"
-  version: "1.10.4"
+  version: "1.10.5"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -236,7 +236,7 @@ Related documents:
 The review report is accepted against its handoff acceptance contract; this read-only command confirms the reviewed change set matches the scope the report names:
 
 ```bash
-git diff --stat
+git diff --stat <base>...<head>
 ```
 
 Only when this Skill's own definition, resources or projection change:

@@ -1,6 +1,6 @@
 ---
 title: "backend-implementer — Backend Developer"
-version: "1.3.6"
+version: "1.3.7"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -55,7 +55,8 @@ Apply the Backend Developer responsibilities below as the authoritative contract
 - **Framework**: Next.js App Router built as a static export (`output: "export"`,
   `trailingSlash: true`); the site has no runtime API routes or backend server.
   All data preparation (image manifest, config contract validation, static SEO
-  feeds, and partitioned KO/EN search indexes) runs at `prebuild`.
+  feeds, and partitioned KO/EN search indexes) runs at `prebuild`; `postbuild`
+  (`scripts/content/set-export-html-lang.mjs`) sets `lang="en"` on the English pages.
 - **Formatting**: Format and lint before staging. The pre-commit hook is a
   read-only gate over the staged bytes and never rewrites them; a failure is
   fixed explicitly and restaged.
@@ -126,7 +127,8 @@ npm run test:contracts
 
 All read the code this Role wrote: the first proves the contracts type-check,
 the second that the module surface conforms, and the next two run the unit and
-contract tests that carry the behavior evidence.
+contract tests that carry the behavior evidence. A change to what the build reads or
+to the `postbuild` script also runs `npm run build` and `npm run verify:export`.
 
 ## Related Documents
 

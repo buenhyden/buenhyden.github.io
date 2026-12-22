@@ -1,6 +1,6 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.2.7"
+version: "1.2.8"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -28,7 +28,8 @@ This file is the canonical shared authority for the `devops-engineer` role withi
 
 - **05 Operations**: Define operational controls and deployment policies.
 - **05 Runbook**: Author executable procedures for system management.
-- **05 Incident**: Drive incident mitigation and timeline recording.
+- **05 Incident**: Support mitigation; `incident-response-commander` owns the declared
+  incident and its records.
 
 - **Allowed Write**: `docs/05.operations/**`
 - **Forbidden Write**: the CI/CD workflow surface under `.github/**`, the root
@@ -37,8 +38,8 @@ This file is the canonical shared authority for the `devops-engineer` role withi
   `devops-implementer` changes; `scripts/ops/**`, the Governance scope's hook
   runtime, which `agent-runtime-engineer` changes; every other script root;
   `src/**`; and `content/**`.
-- **Activation**: when an operational control, deployment policy, runbook, or
-  incident record needs authoring or revision
+- **Activation**: when an operational control, deployment policy or runbook
+  needs authoring or revision
 
 ## Working Rules
 
@@ -58,7 +59,7 @@ Apply the DevOps Engineer responsibilities below as the authoritative contract f
   `verify:export`, `test:e2e`).
   The pre-commit hook is a separate read-only staged gate. On GitHub-hosted
   runners, `.github/workflows/ci.yml` routes non-duplicated tiers across
-  `feature/* -> dev` (fast integration checks) and `dev -> main` / `hotfix/* -> main`
+  `feature/* -> dev` (fast integration checks) and `dev -> main` / `hotfix/* -> main` / `publication/* -> main`
   (release export build + Playwright E2E), and `pages-build-deploy.yml`
   rebuilds and deploys `main` to GitHub Pages without repeating unit/E2E suites;
   a remote success is not local QA evidence.

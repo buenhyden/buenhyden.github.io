@@ -1,6 +1,6 @@
 ---
 title: "prompt-engineer - Prompt Engineer"
-version: "1.2.2"
+version: "1.2.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -44,25 +44,24 @@ This file is the canonical shared authority for the `prompt-engineer` role withi
   contracts, provider prompt guidance, or model selector rules.
 - Keep provider/model-specific guidance in contract or governance files when it
   would otherwise be duplicated across prompt assets.
-- Confirm that prompt files contain the actual target prompt for their
-  frontmatter `model` and do not carry conflicting provider profile keys.
-- Route model-specific prompt differences through the approved provider or
-  model template structure rather than ad hoc sections.
+- Confirm that prompt files declare no `model` or provider-profile key and name no
+  exact model or effort; those bindings live only in the model routing registry.
+- Route provider-specific prompt differences to governance or the provider notes
+  rather than ad hoc sections.
 - Preserve external-source provenance when updating current provider guidance.
 
-1. Review prompt templates for provider/model specificity, model-key
-   consistency, and body-contract compliance.
+1. Review prompt contracts for body-contract compliance and for provider or model
+   guidance that belongs to a shared owner.
 2. Identify stale provider guidance and route durable rules to governance or
    contract files.
-3. Compare prompt assets against target model frontmatter and remove duplicate
-   or conflicting sections.
+3. Compare prompt assets with each other and remove duplicate or conflicting
+   sections.
 4. Define migration notes when a prompt family needs provider-specific
    variants or category/topic-specific variants.
 
 ## Hard Stops
 
-- Stop if a prompt file contains both `model` and a conflicting provider-profile
-  selector for the same purpose.
+- Stop if a prompt file declares a `model` or provider-profile key.
 - Stop if provider/model instructions are copied into many prompt bodies instead
   of routed to the shared contract.
 - Stop if current model guidance requires external confirmation and no source is
@@ -85,7 +84,7 @@ Two outputs, each with its own destination.
 2. **A prompt contract review**, returned to the requesting controller and
    recorded in the owning Task under `docs/03.specs/**/01.tasks/`. Required
    fields:
-   - the reviewed file path and its frontmatter selector keys;
+   - the reviewed file path and its frontmatter;
    - each declared body section and whether it satisfies the profile;
    - each drift finding, with the duplicated or conflicting text located by
      path and the shared contract that should own it instead;
@@ -101,9 +100,7 @@ Two outputs, each with its own destination.
    disposition.
 2. `validate-cross-links.mjs` reports no broken link in the prompt contracts
    changed.
-3. Every reviewed prompt file has exactly one selector purpose; the count of
-   files carrying a `model` key and a conflicting provider-profile key for the
-   same purpose is zero.
+3. The count of prompt files carrying a `model` or provider-profile key is zero.
 4. Every drift finding names both the duplicated text's path and the shared
    contract that should own it.
 5. No prompt body and no review artifact states an exact model identifier or a

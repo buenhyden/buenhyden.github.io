@@ -1,6 +1,6 @@
 ---
 title: "diagram-maker — Diagram Maker"
-version: "1.2.6"
+version: "1.2.7"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -91,7 +91,7 @@ Lane routing:
 
 - Receive structure and placement guidance from the information architect.
 - Send diagrams to the technical reviewer for correctness checks.
-- Send final diagram inventory to version control for release tracking.
+- Send the final diagram inventory to `version-controller` for its consistency verdict.
 
 ## Success Metrics
 

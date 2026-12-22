@@ -1,6 +1,6 @@
 ---
 title: "Claude Hook 전송"
-version: "1.5.3"
+version: "1.5.4"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -80,4 +80,4 @@ node scripts/validation/validate-agent-imports.mjs
 
 문서 형식과 수명주기는 Stage 99와 현재 거버넌스 원본을 따릅니다.
 
-차단 성격의 자식 실패는 어댑터가 네이티브 제한 시간 전에 문서화된 거부 JSON으로 돌려줍니다. 네이티브 제한 시간이 지나면 출력이 버려지고 PreToolUse를 막지 않으며, 실행 실패나 공급자의 이른 취소는 어댑터가 관찰할 수 없는 한계로 기록합니다([provider.md](../provider.md) Native Failure Observation). 정적 검사가 실패하면 변경을 멈추고 원본과 설정의 불일치를 고칩니다. 운영 소유자는 `agent-runtime-engineer`입니다.
+차단 성격의 자식 실패는 어댑터가 네이티브 제한 시간 전에 문서화된 거부 JSON으로 돌려줍니다. 거부 사유에는 정책 규칙의 종류나 `CLAUDE_ADAPTER_TIMEOUT` 같은 실패 코드가 들어갑니다. 시간 초과는 요청을 판정하지 못했다는 뜻이므로 부하를 줄이고 같은 호출을 다시 시도합니다. 네이티브 제한 시간이 지나거나 Hook을 시작하지 못하면 어댑터의 출력은 없지만, 차단 바인딩 두 개는 `onFailure: "block"`이라 Claude Code가 동작을 막습니다. 다른 이벤트는 막지 않습니다([provider.md](../provider.md) Native Failure Observation). 정적 검사가 실패하면 변경을 멈추고 원본과 설정의 불일치를 고칩니다. 운영 소유자는 `agent-runtime-engineer`입니다.

@@ -1,6 +1,6 @@
 ---
 title: "frontend-implementer — Frontend Developer"
-version: "1.2.5"
+version: "1.2.6"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -57,6 +57,9 @@ Apply the Frontend Developer responsibilities below as the authoritative contrac
 - **Styling**: Tailwind CSS v4 and existing `DESIGN.md` token/component conventions.
 - **Accessibility**: Meet the WCAG 2.2 AA baseline and the stricter local rules
   `DESIGN.md` states in all components.
+- **Ads**: an ad script loads only through the consent gate
+  (`src/components/AdConsent.tsx`); a change there runs
+  `npm test -- tests/unit/ad-consent.unit.test.tsx tests/unit/editorial-ad-slot.unit.test.tsx`.
 
 ## Hard Stops
 

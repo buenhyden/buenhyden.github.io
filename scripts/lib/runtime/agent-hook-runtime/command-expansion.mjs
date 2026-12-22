@@ -1083,14 +1083,33 @@ function exposureCommandBlocked(command, existingTokens, depth = 0) {
   return false;
 }
 
-function centrallyBlockedCommand(command) {
+// The refusal names the kind of rule, never the command text, so an agent can pick
+// an allowed form instead of guessing and no refused value is echoed.
+const REFUSALS = Object.freeze({
+  unreadable: "the command text could not be read; run one simple command",
+  action:
+    "a deletion, protected Git or gh action, script write or launcher form is refused",
+  exposure:
+    "a credential path, printed secret, fetched script or Git configuration is refused",
+});
+
+const refuse = (kind) => ({
+  outcome: "deny",
+  code: "COMMAND_BLOCKED",
+  message: `Command is blocked by shared safety policy: ${REFUSALS[kind]}.`,
+});
+
+function centralRefusal(command) {
+  if (typeof command !== "string" || command.trim() === "") return "unreadable";
   const tokens = lexShellCommand(command);
-  if (tokens === undefined) return true;
-  if (broadRemovalCommandBlocked(command, tokens)) return true;
-  if (exposureCommandBlocked(command, tokens)) return true;
+  if (tokens === undefined) return "unreadable";
+  if (broadRemovalCommandBlocked(command, tokens)) return "action";
+  if (exposureCommandBlocked(command, tokens)) return "exposure";
   return /(?:\bsk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]+)/u.test(
     command,
-  );
+  )
+    ? "exposure"
+    : undefined;
 }
 
 // Every shell call reaches the pre-tool hook, including the ones the sandbox
@@ -1105,40 +1124,28 @@ export function classifyRemovalPolicy(command) {
   // A command the lexer cannot read cannot be judged against the Git rules, so one
   // naming git, gh or rm is refused here as at the prompt; Bash may still run it,
   // for example after a trailing comment holding a lone quote.
-  return typeof command === "string" &&
-    ((lexShellCommand(command) === undefined &&
-      UNREADABLE_GUARDED.test(command)) ||
-      broadRemovalCommandBlocked(command, undefined, { removalOnly: true }))
-    ? {
-        outcome: "deny",
-        code: "COMMAND_BLOCKED",
-        message: "Command is blocked by shared safety policy.",
-      }
+  if (typeof command !== "string") return undefined;
+  if (
+    lexShellCommand(command) === undefined &&
+    UNREADABLE_GUARDED.test(command)
+  )
+    return refuse("unreadable");
+  return broadRemovalCommandBlocked(command, undefined, { removalOnly: true })
+    ? refuse("action")
     : undefined;
 }
 
 // Like removal, exposure is refused on every shell call, not only at a prompt.
 export function classifyExposurePolicy(command) {
   return typeof command === "string" && exposureCommandBlocked(command)
-    ? {
-        outcome: "deny",
-        code: "COMMAND_BLOCKED",
-        message: "Command is blocked by shared safety policy.",
-      }
+    ? refuse("exposure")
     : undefined;
 }
 
 export function classifyCommandPolicy(command) {
-  const blocked =
-    typeof command !== "string" ||
-    command.trim() === "" ||
-    centrallyBlockedCommand(command);
-  return blocked
-    ? {
-        outcome: "deny",
-        code: "COMMAND_BLOCKED",
-        message: "Command is blocked by shared safety policy.",
-      }
+  const refusal = centralRefusal(command);
+  return refusal !== undefined
+    ? refuse(refusal)
     : {
         outcome: "allow",
         code: "COMMAND_ALLOWED",

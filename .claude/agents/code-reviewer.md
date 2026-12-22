@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: "Use for post-implementation code review, security review, logic validation, and spec compliance checks. Activate after implementation is complete and before a task is marked done. Read-only agent — reports issues, does not write code."
+description: "Primary post-implementation code review: logic, spec compliance and a first security pass. A change that crosses a trust boundary also goes to security-analyst. Activate after implementation is complete and before a task is marked done. Read-only agent — reports issues, does not write code."
 model: opus
 effort: high
 tools: Read, Glob, Grep
