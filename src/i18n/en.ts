@@ -209,7 +209,7 @@ export const enDictionary: BlogDictionary = {
     adConsentTitle: "Ad consent",
     adConsentLabel: "I agree to Google AdSense ads and advertising cookies",
     adConsentHint:
-      "No ads load until you agree. Clear the box at any time to withdraw. Your choice is stored only in this browser.",
+      "No ads load until you agree. Clear the box at any time to withdraw. Your choice is stored only in this browser, so you cannot agree if it blocks storage.",
     copyrightText: "© 2026 buenhyden. All rights reserved.",
     topLabel: "Back to top",
   },

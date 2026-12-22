@@ -95,8 +95,54 @@ describe("AdSense consent", () => {
 
     fireEvent.click(checkbox);
     expect(mode()).toBe("editorial-fallback");
-    expect(window.localStorage.getItem(CONSENT_KEY)).toBe("denied");
-    expect(reload).toHaveBeenCalledTimes(1);
+    expect(window.localStorage.getItem(CONSENT_KEY)).toBeNull();
+    expect(reload).toHaveBeenCalled();
+  });
+
+  it.each(["storage", "pageshow"])(
+    "reloads a page that already runs ads when a %s event reveals withdrawal elsewhere",
+    async (type) => {
+      const reload = vi
+        .spyOn(window.location, "reload")
+        .mockImplementation(() => {});
+      window.localStorage.setItem(CONSENT_KEY, "granted");
+      await renderPage("ca-pub-test");
+      await waitFor(() => expect(adScript()).not.toBeNull());
+      // The script outlives the slot after client-side navigation.
+      cleanup();
+
+      window.dispatchEvent(new Event(type));
+      expect(reload).not.toHaveBeenCalled();
+
+      window.localStorage.removeItem(CONSENT_KEY);
+      window.dispatchEvent(new Event(type));
+      expect(reload).toHaveBeenCalled();
+    },
+  );
+
+  it("withdraws consent even when storage refuses writes", async () => {
+    vi.spyOn(window.location, "reload").mockImplementation(() => {});
+    window.localStorage.setItem(CONSENT_KEY, "granted");
+    const mode = await renderPage("ca-pub-test");
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("quota");
+    });
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "동의합니다" }));
+    expect(window.localStorage.getItem(CONSENT_KEY)).toBeNull();
+    expect(mode()).toBe("editorial-fallback");
+  });
+
+  it("falls back on every page when the ad script is blocked", async () => {
+    window.localStorage.setItem(CONSENT_KEY, "granted");
+    for (let page = 0; page < 2; page += 1) {
+      const mode = await renderPage("ca-pub-test");
+      await waitFor(() => expect(adScript()).not.toBeNull());
+      fireEvent.error(adScript()!);
+      await waitFor(() => expect(mode()).toBe("editorial-fallback"));
+      expect(adScript()).toBeNull();
+      cleanup();
+    }
   });
 
   it("shows no control and ignores a stored choice while ads are not configured", async () => {

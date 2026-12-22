@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useSyncExternalStore } from "react";
+import React, { useId, useSyncExternalStore } from "react";
 
 export const ADSENSE_CLIENT_ID =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || "";
@@ -32,17 +32,31 @@ export function useAdConsent() {
 
 function saveConsent(granted: boolean) {
   try {
-    window.localStorage.setItem(CONSENT_KEY, granted ? "granted" : "denied");
+    if (granted) window.localStorage.setItem(CONSENT_KEY, "granted");
+    // Removing, unlike writing, also works when storage is full.
+    else window.localStorage.removeItem(CONSENT_KEY);
   } catch {
-    // Blocked storage keeps the choice at "no consent".
+    // Consent that cannot be stored is not consent.
   }
   window.dispatchEvent(new Event(CONSENT_EVENT));
-  // A script that already ran cannot be unloaded, so withdrawal needs a fresh page.
+}
+
+function reloadIfWithdrawn() {
   if (
-    !granted &&
+    !readConsent() &&
     document.querySelector('script[data-buenhyden-adsense="true"]')
   ) {
     window.location.reload();
+  }
+}
+
+/**
+ * Call when the ad script is added. A script that already ran cannot be unloaded, so
+ * withdrawal here, in another tab or before a back/forward restore needs a fresh page.
+ */
+export function watchConsentWithdrawal() {
+  for (const type of [CONSENT_EVENT, "storage", "pageshow"]) {
+    window.addEventListener(type, reloadIfWithdrawn);
   }
 }
 
@@ -57,6 +71,7 @@ export function AdConsentControl({
   hint: string;
 }) {
   const granted = useAdConsent();
+  const hintId = useId();
   if (!ADSENSE_CLIENT_ID) return null;
 
   return (
@@ -66,12 +81,16 @@ export function AdConsentControl({
         <input
           type="checkbox"
           className="h-5 w-5 shrink-0 accent-accent"
+          aria-describedby={hintId}
           checked={granted}
           onChange={(event) => saveConsent(event.target.checked)}
         />
         {label}
       </label>
-      <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+      <p
+        id={hintId}
+        className="mt-1.5 text-xs leading-relaxed text-ink-secondary"
+      >
         {hint}
       </p>
     </section>

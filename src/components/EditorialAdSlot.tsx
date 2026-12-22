@@ -5,7 +5,11 @@ import {
   EditorialAdSlot as DesignSystemEditorialAdSlot,
   type EditorialAdSlotVariant,
 } from "@buenhyden/design-system";
-import { ADSENSE_CLIENT_ID, useAdConsent } from "./AdConsent";
+import {
+  ADSENSE_CLIENT_ID,
+  useAdConsent,
+  watchConsentWithdrawal,
+} from "./AdConsent";
 
 export interface BlogAdSlotProps {
   variant?: EditorialAdSlotVariant;
@@ -36,17 +40,24 @@ function AdSenseLazyMount({
     const slotKey = `${clientId}:${adSlotId || "auto"}`;
     if (pushedSlotKeyRef.current === slotKey) return;
     try {
-      const existing = document.querySelector<HTMLScriptElement>(
+      let script = document.querySelector<HTMLScriptElement>(
         'script[data-buenhyden-adsense="true"]',
       );
-      if (!existing) {
-        const script = document.createElement("script");
+      if (script) {
+        script.addEventListener("error", onError);
+      } else {
+        script = document.createElement("script");
         script.async = true;
         script.crossOrigin = "anonymous";
         script.dataset.buenhydenAdsense = "true";
         script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}`;
-        script.onerror = onError;
+        script.addEventListener("error", onError);
+        // A blocked script must not look loaded to the slot on the next page.
+        script.addEventListener("error", (event) =>
+          (event.currentTarget as HTMLScriptElement).remove(),
+        );
         document.head.appendChild(script);
+        watchConsentWithdrawal();
       }
       const win = window as unknown as { adsbygoogle?: unknown[] };
       win.adsbygoogle = win.adsbygoogle || [];
