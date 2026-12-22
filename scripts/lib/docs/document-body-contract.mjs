@@ -39,6 +39,7 @@ import { validateSectionTree } from "./section-tree.mjs";
 import { projectSkillMetadata } from "./skill-metadata.mjs";
 import {
   extractNativeTemplate,
+  envelopeSections,
   hasCommonEnvelope,
   projectRoleMetadata,
   projectRolePayload,
@@ -915,7 +916,7 @@ export function validateDocument(input, templateMode) {
     ...validateSections(
       parsed,
       sourcePath,
-      profile,
+      common ? { ...profile, ...envelopeSections(profile.sections) } : profile,
       templateMode,
       opaqueTailValidated,
     ),

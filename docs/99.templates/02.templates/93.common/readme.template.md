@@ -41,14 +41,6 @@ scope:
 
 <!-- 작성 규칙: README 본문은 한국어 `합니다` 체로 작성한다. 단계 아래 README에는 frontmatter 끝에 `layer`를 추가해 그 단계 디렉터리에서 숫자 접두를 뗀 값을 쓰고, `.agents/`, `docs/99.templates/`처럼 단계가 없는 경로에서는 쓰지 않는다. -->
 
-#### Overview
-
-{{OVERVIEW}}
-
-#### Scope
-
-{{SCOPE}}
-
 #### Structure
 
 <!-- 작성 규칙: 직접 자식 폴더와 문서만 나열하고 README 자신과 하위 구성원은 펼치지 않는다. -->
@@ -58,10 +50,6 @@ scope:
 #### Usage
 
 {{USAGE}}
-
-#### Related Documents
-
-{{RELATED_DOCUMENTS}}
 
 ## 적용과 확인
 

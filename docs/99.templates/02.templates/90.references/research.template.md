@@ -48,12 +48,6 @@ scope:
 
 {{QUESTION}}
 
-##### Scope
-
-<!-- 작성 규칙: State what the research covers and excludes. -->
-
-{{SCOPE}}
-
 #### Sources
 
 ##### Primary Sources

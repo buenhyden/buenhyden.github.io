@@ -1,6 +1,6 @@
 ---
 title: "agent-runtime-engineer — Agent Runtime Engineer"
-version: "1.3.2"
+version: "1.3.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -33,11 +33,10 @@ with the applicable governance owner and independent reviewer.
   Role catalog and provider-native schema evidence.
 
 - **Allowed Write**: `AGENTS.md` · `CLAUDE.md` · `RTK.md` · `.claude/**` ·
-  `.codex/**` · `.agents/**` · `scripts/validation/**` · `.agents/evaluations/**`,
-  the working-root `AGENTS.md` and `CLAUDE.md` entries listed in
-  `.agents/governance/runtime-entry.md`, and the shared hook runtime
-  `scripts/ops/agent-hook-runtime.mjs` and `scripts/lib/runtime/**` named by
-  the Harness policy; runtime tests stay with `qa-engineer`
+  `.codex/**` · `.agents/**` · `scripts/{validation,ops,setup}/**` ·
+  `scripts/lib/runtime/**`, and the working-root `AGENTS.md` and `CLAUDE.md`
+  entries listed in `.agents/governance/runtime-entry.md`; runtime tests stay
+  with `qa-engineer`
 - **Forbidden Write**: every path outside that set, including `src/**`,
   `config/**`, `docs/05.operations/**`, and `content/**`
 - **Activation**: on a provider adapter, hook binding, native manifest, or

@@ -1,10 +1,10 @@
 ---
 title: "프로젝트 범위 기준 안내"
-version: "1.0.0"
+version: "1.0.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # 프로젝트 범위 기준 안내

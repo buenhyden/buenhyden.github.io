@@ -3,7 +3,7 @@ name: "public-boundary-check"
 description: "Read-only check that a change is safe to make public: refuses drafts, private paths, personal addresses, secret-like values and terms that belong only to the source repository, in posts, code, configuration and documents. Runs the repository's boundary checks plus a search of the changed files and reports findings with redacted evidence. Does not fix, merge or release."
 metadata:
   title: "Public Boundary Check"
-  version: "0.1.2"
+  version: "0.1.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -55,7 +55,8 @@ Every changed file is either reviewed below or reported under Not Checked.
 2\. Run the executable boundary checks and record their exits:
 
 - `npm run validate:boundary` — repository boundary validator (`validate-repository-boundary.mjs`, indexed in [scripts/README.md](../../../scripts/README.md))
-  (forbids business-only roots, source-only terms, private note roots, and local absolute paths).
+  (forbids tracked paths of the business and source repositories, and source-only terms in governance
+  text; it does not read posts, code or configuration, and it does not look for local absolute paths).
 - `npm run validate:draft-guard:strict` — refuses any `draft: true` file under `content/`.
 - After a build, `npm run verify:export` — verifies zero broken links, zero raw `mailto:` on About, zero cross-locale leakage, and zero business/dev artifacts in `out/`.
 
@@ -82,7 +83,8 @@ request's head repository.
 - An e-mail address, phone number or street address: refuse unless it is the site's published
   contact detail or a documentation example such as `example.com`.
 - A secret-like value: refuse, even in a test fixture, unless it is an obvious placeholder.
-- A source-only term: refuse in posts, code, configuration and current documents; a historical
+- A source-only term: refuse in posts, code, configuration and current documents. Naming the source
+  repository as the origin of publication pull requests is allowed, and a historical
   record that only mentions the separation may keep it, which the report states.
 
 5\. Report each refusal with its rule, path, line and redacted evidence, and the verdict.

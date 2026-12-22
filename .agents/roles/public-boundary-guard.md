@@ -1,6 +1,6 @@
 ---
 title: "public-boundary-guard — Public Boundary Guard"
-version: "0.1.3"
+version: "0.1.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -39,8 +39,8 @@ checks (`scripts/audit/verify-static-export.mjs`); this Role reads their results
 
 `pre-edit-authority` is the single executable owner for Claude file edits and the shell forms listed in [Role Classification](README.md#classification); it does not close every write path. Any other shell write remains under the operator contract.
 
-- **Activation**: on a review request for a change that is about to be merged or released, or
-  from `publication-reviewer` for a publication pull request.
+- **Activation**: on a review request for a change that is about to be merged or released, or when
+  the controller reviews a publication pull request.
 
 ## Loading Rule
 
@@ -51,16 +51,16 @@ checks (`scripts/audit/verify-static-export.mjs`); this Role reads their results
 Follow the [public-boundary-check](../skills/public-boundary-check/SKILL.md) procedure on the
 changed files of the change under review. Refuse:
 
-1. **Drafts**: any post with `draft: true`, and any draft named by the disclosure or the export.
+1. **Drafts**: any post with `draft: true`.
 2. **Private paths**: references to files of the source repository's private note roots (the
    `FOREIGN_ROOT` pattern in `scripts/validation/validate-repository-boundary.mjs`), `.workspace/`, absolute local paths and
    `file:` locators.
 3. **Personal addresses**: e-mail addresses, phone numbers and street addresses other than the
    site's published contact details.
 4. **Secret-like values**: tokens, keys, passwords, private keys and credentials, whatever the file.
-5. **Source-only terms**: the source repository's name or local path, and the names of its
-   note-taking tool, its private roots, its intake pipeline and its draft queue, in any file that
-   is not a historical record.
+5. **Source-only terms**: the source repository's local path, and the names of its note-taking
+   tool, its private roots, its intake pipeline and its draft queue, in any file that is not a
+   historical record. Naming the repository as the source of publication pull requests is allowed.
 
 Report each finding with its path, line and redacted evidence.
 
@@ -117,15 +117,17 @@ npm run validate:boundary
 npm run verify:export
 ```
 
-These are the executable boundary checks: the content contract refuses private references in
-posts, the public copy check refuses forbidden text in the app, components and configuration, and
-the export link check refuses private paths in the export. The caller runs them; this Role quotes
-their exits and adds the search review of the
-[public-boundary-check](../skills/public-boundary-check/SKILL.md) procedure.
+These are the executable boundary checks. The content contract checks schemas and image
+references, the draft guard refuses drafts, the public copy check covers interface wording, the
+boundary check refuses foreign paths and, in governance text only, source-only terms, and the
+export check covers links and stray artifacts. None of them finds a private path, an address or a
+secret in posts, code or configuration: the search in the
+[public-boundary-check](../skills/public-boundary-check/SKILL.md) procedure does that. The caller
+runs both; this Role quotes the exits and judges the hits.
 
 ## Related Documents
 
 - [public-boundary-check](../skills/public-boundary-check/SKILL.md) — the procedure
-- [publication-reviewer](publication-reviewer.md) — calls this Role for publication pull requests
+- [publication-reviewer](publication-reviewer.md) — uses this verdict for publication pull requests; the controller invokes both
 - [security-analyst](security-analyst.md) — wider security review
 - [Scopes](../governance/scopes.md)

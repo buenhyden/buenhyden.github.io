@@ -1,6 +1,6 @@
 ---
 title: "qa-engineer — QA Engineer"
-version: "2.5.9"
+version: "2.5.10"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -38,10 +38,11 @@ Independent acceptance belongs to `qa-reviewer`.
 - **03 Task**: Verify implementation and record evidence in the applicable task.
 - **05 Incident**: Support anomaly detection and verification of fixes.
 
-- **Allowed Write**: `tests/**` · `.agents/evaluations/**`, and the
-  active task evidence in the owning Task under `docs/03.specs/**/01.tasks/`
-- **Forbidden Write**: the implementation under test — `src/**` and
-  `scripts/**` — which the Frontend and Backend scopes own; a failing test
+- **Allowed Write**: `tests/**` · `scripts/{test,validate,audit}/**` ·
+  `.agents/evaluations/**`, and the active task evidence in the owning Task
+  under `docs/03.specs/**/01.tasks/`
+- **Forbidden Write**: the implementation under test — `src/**` and the other
+  `scripts/**` folders — which its owning scope changes; a failing test
   is returned to the implementer rather than made to pass by changing the code.
   The runner configuration (`vitest.config.ts`, `playwright.config.ts`) belongs
   to the Infrastructure scope; a needed change is handed to `devops-implementer`.

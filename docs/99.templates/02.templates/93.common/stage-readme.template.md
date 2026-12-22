@@ -41,20 +41,6 @@ scope:
 
 <!-- 작성 규칙: README 본문은 한국어 `합니다` 체로 작성한다. 단계 아래 README에는 frontmatter 끝에 `layer`를 추가해 그 단계 디렉터리에서 숫자 접두를 뗀 값을 쓰고, `.agents/`, `docs/99.templates/`처럼 단계가 없는 경로에서는 쓰지 않는다. -->
 
-#### Responsibility
-
-##### Purpose
-
-<!-- 작성 규칙: 이 단계가 무엇을 소유하는지와 읽는 사람을 적는다. -->
-
-{{PURPOSE}}
-
-##### Excluded Responsibilities
-
-<!-- 작성 규칙: 이 단계가 소유하지 않는 의미와 그 소유자, 들어오고 나가는 정보의 경계를 적는다. -->
-
-{{EXCLUDED_RESPONSIBILITIES}}
-
 #### Current Contents
 
 ##### Paths
@@ -80,12 +66,6 @@ Active Documents:
 <!-- 작성 규칙: 문서를 만들 때 쓰는 템플릿과 검토·승인 경로, 요구·설계·작업·운영 단계의 이웃 문서를 적는다. -->
 
 {{ENTRY_POINTS}}
-
-##### Checks
-
-<!-- 작성 규칙: 상태 전이, 승격, 처분과 그 소비자, 확인 명령을 적는다. -->
-
-{{CHECKS}}
 
 ## 적용과 확인
 

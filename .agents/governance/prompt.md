@@ -1,10 +1,10 @@
 ---
 title: "Prompt Governance Policy"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 artifact_id: "GOV-POL-PROMPT"
 ---
 

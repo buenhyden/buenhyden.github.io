@@ -1,6 +1,6 @@
 ---
 title: "incident-response-commander - Incident Response Commander"
-version: "1.2.2"
+version: "1.2.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -30,7 +30,7 @@ This file is the canonical shared authority for the `incident-response-commander
 - **Tasks**: Use when an incident bundle, runbook, operational policy, or
   postmortem flow needs coordinated response and evidence discipline.
 
-- **Allowed Write**: `docs/05.operations/**` · `scripts/ops/**`
+- **Allowed Write**: `docs/05.operations/**`
 - **Forbidden Write**: the CI/CD workflow and build surface owned by the
   Infrastructure scope, which is reached through `devops-implementer`; `src/**`;
   and `content/**`. External systems — the GitHub Pages deployment, credentials, and

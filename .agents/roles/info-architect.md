@@ -1,6 +1,6 @@
 ---
 title: "info-architect — Information Architect"
-version: "1.1.6"
+version: "1.1.8"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -28,9 +28,9 @@ This file is the canonical shared authority for the `info-architect` role within
 - **Paths**: `.agents/roles/info-architect.md`
 - **Tasks**: Use when work needs Information Architect responsibilities, scope-specific decisions, or provider mirror parity for `info-architect`.
 
-- **Allowed Write**: `docs/99.templates/**`, the path the Scope Matrix gives the
+- **Allowed Write**: `docs/99.templates/**` · `config/schemas/**` · `config/templates/**`, the paths the Scope Matrix gives the
   Metadata row.
-- **Forbidden Write**: every repository path outside that root, including
+- **Forbidden Write**: every repository path outside those roots, including
   the rest of `docs/**`.
 - **Activation**: before a governed document is written, when its structure,
   hierarchy, or navigation placement has to be decided.

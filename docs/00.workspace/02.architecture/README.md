@@ -1,10 +1,10 @@
 ---
 title: "작업 시스템 구조 안내"
-version: "2.0.0"
+version: "2.0.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # 작업 시스템 구조 안내
@@ -51,4 +51,4 @@ updated: "2026-12-15"
 ### Checks
 
 `node scripts/validation/validate-document-profiles.mjs --check`와
-`node scripts/validation/validate-document-index-parity.mjs`가 형식, 식별자, 색인 정합성을 검사합니다.
+`node scripts/validation/validate-document-index-parity.mjs`가 하위 폴더별 디렉터리 인자(`--adr-directory` 등)를 받아 형식, 식별자, 색인 정합성을 검사합니다.

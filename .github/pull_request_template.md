@@ -18,7 +18,7 @@
 
 - [ ] **Low** — 일반 문서·가이드·단순 카피/오타 수정 (자동 게이트 + 간략 자가 점검)
 - [ ] **Medium** — 앱 UI/로직, 테스트, 콘텐츠/스키마 변경 (자동 게이트 + 의미적 체크리스트 자가 점검 + 읽기 전용 에이전트 리뷰 1회)
-- [ ] **High** — `.github/**`, `.husky/**`, `.npmrc`, `src/lib/{content-loader,safe-json-ld,seo}.ts`, `docs/00.workspace/**`, `next.config.ts`, `package*.json`, `hotfix/*`, `publication/*` (자동 게이트 + 4-도메인 정밀 리뷰 + 운영자 최종 diff·기준·반례 직접 검토)
+- [ ] **High** — `.github/**`, `.husky/**`, `.npmrc`, `src/lib/{content-loader,safe-json-ld,seo}.ts`, `docs/00.workspace/**`, `.agents/**`, `.claude/**`, `.codex/**`, `next.config.ts`, `package*.json`, `hotfix/*`, `publication/*` (자동 게이트 + 4-도메인 정밀 리뷰 + 운영자 최종 diff·기준·반례 직접 검토)
 
 ## Semantic Self-Review Checklist (의미적 리뷰 체크리스트)
 

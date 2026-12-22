@@ -1,6 +1,6 @@
 ---
 title: "AGENTS — scripts"
-version: "1.0.1"
+version: "1.0.2"
 type: "common/agents-entry"
 status: "active"
 owner: "devops-implementer"
@@ -19,7 +19,7 @@ file adds what is specific to this root.
 
 The prebuild media and SEO/search generators (`media`, `content`), the static export auditor (`audit`), the config, content and export checks (`validate`), the static test server (`test`), the shared libraries (`lib`), and the governance validators (`validation`), setup (`setup`) and hook runtime (`ops`).
 
-Backend scope for `media`, `content` and `lib`; QA scope for `audit`, `validate` and `test`; Governance scope for `validation`, `setup` and `ops`, as defined in [Scopes](../.agents/governance/scopes.md). Work outside it needs its own approval.
+Backend scope for `media`, `content` and `lib`; QA scope for `audit`, `validate` and `test`; Governance scope for `validation`, `setup`, `ops` and `lib/runtime`, as defined in [Scopes](../.agents/governance/scopes.md). Work outside it needs its own approval.
 
 ### Instruction Precedence
 
@@ -43,7 +43,6 @@ Skill's canonical `SKILL.md` before using it.
 
 Roles:
 
-- [devops-implementer](../.agents/roles/devops-implementer.md) — Claude [mirror](../.claude/agents/devops-implementer.md), Codex [projection](../.codex/agents/devops-implementer.toml)
 - [backend-implementer](../.agents/roles/backend-implementer.md) — Claude [mirror](../.claude/agents/backend-implementer.md), Codex [projection](../.codex/agents/backend-implementer.toml)
 - [qa-engineer](../.agents/roles/qa-engineer.md) — Claude [mirror](../.claude/agents/qa-engineer.md), Codex [projection](../.codex/agents/qa-engineer.toml)
 - [agent-runtime-engineer](../.agents/roles/agent-runtime-engineer.md) — Claude [mirror](../.claude/agents/agent-runtime-engineer.md), Codex [projection](../.codex/agents/agent-runtime-engineer.toml)

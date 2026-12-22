@@ -18,7 +18,9 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: Help a reader complete one task. 실제 독자와 이 문서로 수행할 일을 설명한다. -->
+<!-- 작성 규칙: Help a reader complete one task. 실제 독자와 이 문서로 수행할 일을 설명한다. 첫 줄에 `독자 목적: tutorial|how-to|reference|explanation` 중 하나를 적는다. -->
+
+독자 목적: {{READER_NEED}}
 
 {{PURPOSE_AND_READERS}}
 
@@ -41,14 +43,6 @@ scope:
 <!-- 작성 규칙: 독자의 목적과 전제 · 설명과 사용 예 · 결과 확인 · 관련 참조. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
 #### Purpose
-
-##### Audience
-
-<!-- 작성 규칙: 첫 줄에 `독자 목적: tutorial|how-to|reference|explanation` 중 하나를 적고, 누가 어떤 상황에서 이 Guide를 쓰는지 한국어로 적는다. -->
-
-독자 목적: {{READER_NEED}}
-
-{{AUDIENCE}}
 
 ##### Outcome
 

@@ -1,6 +1,6 @@
 ---
 title: "tech-reviewer — Technical Reviewer"
-version: "1.6.7"
+version: "1.6.8"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -108,10 +108,11 @@ Documentation-lane routing:
 node scripts/validation/validate-cross-links.mjs
 ```
 
-This resolves every link the reviewed document asserts, which is the one class of
+The caller runs this and any command check below; quote the supplied results and
+mark the rest unverified. It resolves every link the reviewed document asserts, which is the one class of
 claim a script can settle. The rest — whether a command still runs, whether a
-configuration key still exists — is settled by executing it against the repository
-and recording the result in the findings as verified or unverified.
+configuration key still exists — is settled by reading its source or by the caller running it,
+and the findings record it as verified or unverified.
 
 ## Related Documents
 

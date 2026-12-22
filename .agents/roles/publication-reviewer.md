@@ -1,6 +1,6 @@
 ---
 title: "publication-reviewer — Publication Pull Request Reviewer"
-version: "1.3.3"
+version: "1.3.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -61,8 +61,8 @@ procedure. It checks, in order:
 3. **No draft**: no changed copy carries `draft: true`.
 4. **Public boundary**: no private path, personal address or secret-like value, run through the
    [public-boundary-check](../skills/public-boundary-check/SKILL.md) procedure.
-5. **Disclosure and dictionary**: the content contract and the build checks that compare the
-   disclosure and the classification dictionary with the posts pass on the pull request head.
+5. **Content contract**: the content contract, draft guard and boundary checks, and the build,
+   pass on the pull request head.
 6. **Verdict**: report PASS or FAIL with every blocker, for the human who decides the merge.
 
 ## Hard Stops
@@ -97,14 +97,13 @@ Return `handoff:publication-review` to the human who decides the merge. This Rol
 
 ### Checks
 
-| Check                     | Command or method | Result             |
-| :------------------------ | :---------------- | :----------------- |
-| Allowed paths             | changed-file list | PASS / FAIL        |
-| Both language copies      | changed-file list | PASS / FAIL        |
-| No draft                  | frontmatter read  | PASS / FAIL        |
-| Public boundary           | boundary check    | PASS / FAIL        |
-| Content contract          | <command>         | exit <n> / not run |
-| Disclosure and dictionary | <command>         | exit <n> / not run |
+| Check                | Command or method | Result             |
+| :------------------- | :---------------- | :----------------- |
+| Allowed paths        | changed-file list | PASS / FAIL        |
+| Both language copies | changed-file list | PASS / FAIL        |
+| No draft             | frontmatter read  | PASS / FAIL        |
+| Public boundary      | boundary check    | PASS / FAIL        |
+| Content contract     | <command>         | exit <n> / not run |
 
 **Human action**: merge, or return the blockers to the source repository.
 ```

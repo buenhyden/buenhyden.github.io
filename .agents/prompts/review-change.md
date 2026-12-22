@@ -1,10 +1,10 @@
 ---
 title: "Change Review Contract"
-version: "1.6.0"
+version: "1.6.1"
 type: "governance/prompt-contract"
 status: "active"
 owner: "prompt-engineer"
-updated: "2026-12-15"
+updated: "2026-12-22"
 artifact_id: "GOV-PROMPT-REVIEW-CHANGE"
 ---
 

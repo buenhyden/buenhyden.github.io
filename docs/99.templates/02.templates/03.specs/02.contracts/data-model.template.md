@@ -41,10 +41,6 @@ scope:
 
 <!-- 작성 규칙: 개체와 식별 · 필드 자료형·제약 · 관계와 상태 · 읽기·쓰기·이관 경계. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
-#### Overview
-
-{{OVERVIEW}}
-
 #### Entities
 
 {{ENTITIES}}
@@ -56,10 +52,6 @@ scope:
 #### Constraints
 
 {{CONSTRAINTS}}
-
-#### Related Documents
-
-{{RELATED_DOCUMENTS}}
 
 ## 적용과 확인
 

@@ -45,6 +45,14 @@ const ANTIGRAVITY_TOOLS = Object.freeze({
   "scoped-write": ["read_file"],
   "full-write": ["read_file", "write_file", "edit_file", "run_command"],
 });
+// The agent file's `model` field takes a tier (inherit, flash or pro), never a
+// model ID. inherit follows the session model; the file body names the exact ID.
+const ANTIGRAVITY_TIERS = Object.freeze({
+  planning: "inherit",
+  frontier: "inherit",
+  balanced: "flash",
+  fast: "flash",
+});
 // Runtime projections are templated from the runtime template root. They used to
 // sit beside the shared role contract under governance/, which conflated the
 // authority with the three surfaces that project it.
@@ -215,6 +223,8 @@ export function renderProviderOutput({ registry, roleId, provider, template }) {
   if (provider === "antigravity") {
     const tools = ANTIGRAVITY_TOOLS[role.access_class];
     if (!tools) throw new Error(`Unknown access class: ${role.access_class}`);
+    const tier = ANTIGRAVITY_TIERS[role.semantic_class];
+    if (!tier) throw new Error(`No Antigravity tier: ${role.semantic_class}`);
     requireSafeUnquotedYamlToken({
       label: "Antigravity role name",
       value: roleId,
@@ -229,7 +239,8 @@ export function renderProviderOutput({ registry, roleId, provider, template }) {
       replacements: {
         ROLE_NAME: roleId,
         DESCRIPTION: yamlScalar(role.description).slice(1, -1),
-        MODEL: binding.model,
+        MODEL_TIER: tier,
+        MODEL_ID: `${binding.model}-${binding.effort}`,
         // Fills the quoted list item, so the result is ["read_file", "write_file", ...].
         TOOLS: tools.join(`", "`),
         ARTIFACT_ID: `GOV-ANTIGRAVITY-ROLE-${roleId.toUpperCase()}`,

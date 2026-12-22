@@ -39,19 +39,11 @@ scope:
 
 <!-- 작성 규칙: 용어 · 적용 범위 · 정의와 독자 · 정본 소유자·관련 규칙. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
-#### Purpose
-
-{{PURPOSE}}
-
-#### Scope
-
-{{SCOPE}}
-
 #### Normative Language
 
 {{NORMATIVE_LANGUAGE}}
 
-#### Repository Vocabulary
+#### Core Terms
 
 <!-- 공통 glossary는 아래 Term ID 표를 소유한다. 로컬 glossary는 이 표를 복제하지 않고 .agents/knowledge/glossary.md를 연결한다. -->
 
@@ -70,10 +62,6 @@ scope:
 #### Maintenance
 
 {{MAINTENANCE}}
-
-#### References
-
-{{REFERENCES}}
 
 ## 적용과 확인
 

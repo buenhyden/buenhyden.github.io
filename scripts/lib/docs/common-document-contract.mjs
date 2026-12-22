@@ -160,6 +160,48 @@ export function projectRequirementRows(
   });
 }
 
+/**
+ * The role sections a common-envelope document still writes. A childless role
+ * section whose meaning a common H3 owns is dropped, and so is a parent whose
+ * children are all dropped. Documents without the envelope keep the full list.
+ */
+export function envelopeSections(sections) {
+  const covered = commonDocumentContract.covered_role_sections;
+  const isCovered = (title) => Object.hasOwn(covered, title);
+  const dropped = [];
+  let tree;
+  if (sections.tree) {
+    tree = [];
+    for (const node of sections.tree) {
+      const all = node.children ?? [];
+      const children = all.filter(({ title }) => !isCovered(title));
+      if (all.length ? children.length === 0 : isCovered(node.title)) {
+        dropped.push(node.title);
+        continue;
+      }
+      for (const { title } of all)
+        if (isCovered(title)) dropped.push(`${node.title}/${title}`);
+      tree.push({ ...node, children });
+    }
+  } else {
+    dropped.push(
+      ...[...sections.required, ...sections.optional].filter(isCovered),
+    );
+  }
+  const keep = (titles) =>
+    titles?.filter((title) => !dropped.includes(title)) ?? titles;
+  return {
+    dropped,
+    sections: {
+      ...sections,
+      required: keep(sections.required),
+      optional: keep(sections.optional),
+      ...(sections.order && { order: keep(sections.order) }),
+      ...(tree && { tree }),
+    },
+  };
+}
+
 export function hasCommonEnvelope(parsed) {
   return (
     Object.hasOwn(parsed.frontmatter ?? {}, "scope") ||
@@ -258,6 +300,16 @@ export function validateCommonDocument(
       })
     )
       report(`Empty common section: ${heading.text}`);
+  }
+  if (profile.common_document.output === "document") {
+    const { dropped } = envelopeSections(profile.sections);
+    let parent = "";
+    for (const { level, text } of projectRolePayload(parsed).headings) {
+      if (level === 2) parent = text;
+      const path = level === 3 ? `${parent}/${text}` : text;
+      if ((level === 2 || level === 3) && dropped.includes(path))
+        report(`Role section repeats a common section: ${path}`);
+    }
   }
   try {
     projectCommonMetadata(parsed.frontmatter, profile, { templateMode });

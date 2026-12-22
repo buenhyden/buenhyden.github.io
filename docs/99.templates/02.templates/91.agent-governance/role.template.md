@@ -41,17 +41,9 @@ scope:
 
 @.agents/governance/scopes.md
 
-#### Overview
-
-{{OVERVIEW}}
-
 #### Authority
 
 {{AUTHORITY}}
-
-#### Applies To
-
-{{APPLIES_TO}}
 
 #### Working Rules
 
@@ -68,14 +60,6 @@ scope:
 #### Success Metrics
 
 {{SUCCESS_METRICS}}
-
-#### Verification
-
-{{VERIFICATION}}
-
-#### Related Documents
-
-{{RELATED_DOCUMENTS}}
 
 ## 적용과 확인
 

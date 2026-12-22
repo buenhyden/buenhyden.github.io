@@ -1,10 +1,10 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.1.0"
+version: "3.1.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "WS-PRC-0003"
 scope:
   subject: "workspace"
@@ -184,7 +184,7 @@ Follow the [Authoring Workflow](#authoring-workflow) with the
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check
 node scripts/validation/validate-cross-links.mjs
-node scripts/validation/validate-document-index-parity.mjs
+node scripts/validation/validate-document-index-parity.mjs --requirement-directory docs/01.requirements
 npx prettier --check docs
 ```
 
