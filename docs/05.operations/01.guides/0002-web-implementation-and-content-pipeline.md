@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.1.5"
+version: "1.1.6"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -75,7 +75,7 @@ layer: "operations"
 | `src/app/[locale]/pages/about-projects/[legacySlug]/page.tsx` | `/{ko,en}/pages/about-projects/project-1..14/` | 구 `project-1..14` 슬러그에서 의미 슬러그로의 정적 리다이렉트(`noindex, follow`)                                                                       |
 | `src/app/[locale]/pages/skills/page.tsx`                      | `/{ko,en}/pages/skills/`                       | 6개 기술 도메인 및 3단계 스택(`production`, `personal`, `learning`)                                                                                    |
 | `src/app/[locale]/pages/skills/[slug]/page.tsx`               | `/{ko,en}/pages/skills/[slug]/`                | 도메인 상세 및 연관 프로젝트·게시글 백링크                                                                                                             |
-| `src/app/[locale]/privacy/page.tsx`                           | `/{ko,en}/privacy/`                            | 정적 블로그 `localStorage`·동의 기반 GA4/AdSense 쿠키 고지                                                                                             |
+| `src/app/[locale]/privacy/page.tsx`                           | `/{ko,en}/privacy/`                            | 정적 블로그 `localStorage`·외부 서비스·분석과 광고 미사용 고지                                                                                         |
 | `src/app/not-found.tsx`                                       | `/404.html`                                    | 존재하지 않거나 은퇴한 구 경로 복구 화면 (`NotFoundView`)                                                                                              |
 
 #### 2. `prebuild` 3단계 빌드 전 파이프라인 (`scripts/`)
@@ -108,12 +108,12 @@ layer: "operations"
 
 - `BlogShell.tsx`: `<CanonicalShell>` + `FloatingNav` 부품 + `<CommandPaletteModal>` + `<SiteFooter businessInfo={undefined} />`를 조합하며 `localStorage` 테마·로케일·최근 검색어 동기화를 소유합니다.
 - `EntryReaderView.tsx`: `TravelMaps.tsx`(SVG)는 `next/dynamic(..., { ssr: false })`로 `waypoints`가 존재하는 글에서만 지연 로드합니다.
-- `EditorialAdSlot.tsx`(`BlogEditorialAdSlot`): 고정 `min-height` 컨테이너 안에서 `IntersectionObserver`(`rootMargin: '250px'`)로 `NEXT_PUBLIC_ADSENSE_CLIENT_ID` 설정 시에만 광고를 지연 로드하며, 미설정·차단 시 시리즈 추천 폴백을 렌더링합니다.
+- `EditorialAdSlot.tsx`(`BlogEditorialAdSlot`): 고정 `min-height` 컨테이너 안에서 `IntersectionObserver`(`rootMargin: '250px'`)로 `NEXT_PUBLIC_ADSENSE_CLIENT_ID`가 설정되고 방문자가 동의했을 때만 광고를 지연 로드하며, 미설정·미동의·차단 시 시리즈 추천 폴백을 렌더링합니다. 동의와 철회는 `AdConsent.tsx`가 푸터 개인정보 안내 창에서 처리합니다.
 - `JsonLdScript.tsx`: 반드시 `serializeSafeJsonLd()` 출력만 `<script type="application/ld+json">`에 삽입합니다.
 
 #### 5. 로컬 개발 및 검증 실행 순서
 
-`npm run build`는 npm 라이프사이클 훅으로 `prebuild`를 1회 자동 실행하므로 빌드 직전에 `npm run prebuild`를 중복 호출하지 않습니다(`prebuild`만 단독으로 산출물 갱신할 때만 별도 실행).
+`npm run build`가 끝나면 `postbuild`가 `out/en/` 문서의 `<html lang>`을 `en`으로 고치며, `verify:export`가 이를 확인합니다. `npm run build`는 npm 라이프사이클 훅으로 `prebuild`를 1회 자동 실행하므로 빌드 직전에 `npm run prebuild`를 중복 호출하지 않습니다(`prebuild`만 단독으로 산출물 갱신할 때만 별도 실행).
 
 ```bash
 npm run lint

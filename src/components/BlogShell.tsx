@@ -39,6 +39,7 @@ import {
   queryClientStaticIndex,
   type ClientStaticSearchIndex,
 } from "@/lib/client-search";
+import { AdConsentControl } from "./AdConsent";
 
 const THEME_STORAGE_KEY = "buenhyden-spatial-theme";
 const LOCALE_STORAGE_KEY = "buenhyden-locale";
@@ -552,6 +553,11 @@ function BlogShellInner({
                 </p>
               </section>
             ))}
+            <AdConsentControl
+              title={dict.footer.adConsentTitle}
+              label={dict.footer.adConsentLabel}
+              hint={dict.footer.adConsentHint}
+            />
           </div>
         </SiteFooterPrivacyDialog>
         <SiteFooterTopButton

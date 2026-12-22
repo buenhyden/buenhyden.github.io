@@ -15,6 +15,7 @@
  *     `*.business.ts(x)`) and zero dev/sandbox artifacts (`nano-vault-overrides`,
  *     `DevPreviewBar`, `sw.js`, `secrets.ts`) in `./out/` or `src/`.
  *  7. Zero symlinks inside `./out/`.
+ *  8. `<html lang>` is `en` under `./out/en/` and `ko` everywhere else.
  */
 
 import fs from "node:fs";
@@ -228,6 +229,15 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
   for (const { full, rel } of htmlFiles) {
     stats.htmlFiles += 1;
     const html = fs.readFileSync(full, "utf8");
+
+    // The exported document language must match the locale folder
+    const expectedLang = rel.startsWith("en/") ? "en" : "ko";
+    const lang = /<html\b[^>]*\blang="([^"]*)"/i.exec(html)?.[1];
+    if (lang !== expectedLang) {
+      errors.push(
+        `Wrong document language in ${rel}: ${lang ?? "none"}, expected ${expectedLang}`,
+      );
+    }
 
     // Check internal links
     let match;
