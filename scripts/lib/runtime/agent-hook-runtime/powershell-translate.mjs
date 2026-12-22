@@ -27,6 +27,8 @@ const CONSTANTS = new Map([
   ["null", "/dev/null"],
 ]);
 const HASH_KEY = /(?:[\w.-]+|'[^'\n]*'|"[^"$`\n]*"|\$\w+)\s*=/y;
+// The space and comments before the brace of a block.
+const BEFORE_BODY = /(?:\s|#[^\n]*\n|<#(?:[^#]|#(?!>))*#>)*(?=\{)/y;
 const ESCAPES = { 0: "", a: "\x07", b: "\b", f: "\f", n: "\n", r: "\r" };
 Object.assign(ESCAPES, { t: "\t", v: "\v" });
 
@@ -139,6 +141,7 @@ function read(script) {
     }
     const local = name.replace(/^\w+:/u, "");
     word.dynamic = true;
+    if (environment) word.environment = environment[1];
     word.posix += environment
       ? `"$env:${environment[1]}"`
       : `"$${/^[A-Za-z_]\w*$/u.test(local) ? local : "_"}"`;
@@ -424,9 +427,11 @@ function read(script) {
     const assign = () => {
       const from = index;
       if (sticky(ASSIGNMENT) === null) return false;
-      statement.environment = [
-        ...source.slice(from, index).matchAll(/\$\{?env:(\w+)/giu),
-      ].map(([, name]) => name);
+      // `$env:A = $b = 1` assigns to both.
+      const names = source.slice(from, index).matchAll(/\$\{?env:(\w+)/giu);
+      (statement.environment ??= []).push(
+        ...[...names].map(([, name]) => name),
+      );
       return true;
     };
     const add = (word) => {
@@ -463,7 +468,7 @@ function read(script) {
           ? starts || statement.keyword
           : statement.keyword === "param" ||
             (["while", "until"].includes(statement.keyword) &&
-              !/^\s*\{/u.test(source.slice(index, index + 200)))
+              sticky(BEFORE_BODY) === null)
       )
         flush(" ; ");
       else add(PLACEHOLDER);
@@ -476,6 +481,8 @@ function read(script) {
       }
       const character = source[index];
       if (character === "\n") {
+        // A block may open on a later line than its keyword.
+        if (statement.keyword && sticky(BEFORE_BODY) !== null) continue;
         index += 1;
         // A line continues after a comma, and before a line starting with a pipe.
         if (!listed && !/^\s*(?:\||&&)/u.test(source.slice(index, index + 200)))
@@ -523,6 +530,9 @@ function read(script) {
       ) {
         // An assignment `assign` could not read; what follows is a command.
         index += 1;
+        (statement.environment ??= []).push(
+          ...statement.words.flatMap(({ environment }) => environment ?? []),
+        );
         flush(" ; ");
       } else if (character === close) {
         index += 1;
