@@ -1,10 +1,10 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.3"
+version: "1.18.4"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-PROVIDER-CLAUDE"
 ---
 
@@ -15,17 +15,12 @@ This file contains Claude Code-specific guidance only. The shared router is
 
 ## Overview
 
-> Dated observations below were made before this repository's governance was
-> copied from the private writing repository. They describe provider behaviour
-> and are not evidence for this repository until observed here again.
-
-UserPromptSubmit's existing adapter now carries shared request-intake context.
+The UserPromptSubmit adapter carries shared request-intake context.
 The [hook transport](hooks/README.md) preserves native turn identifiers when
 present; the common owner supplies a fresh invocation identity otherwise.
-Current source and local adapter checks are distinct from actual native
-delivery, trust and user-visible briefing, which remain unobserved on the
-selected host until its environment is ready. No native turn field is invented
-for an installation that does not supply one.
+Local adapter checks do not show native delivery, trust or user-visible
+briefing. No native turn field is invented for an installation that does not
+supply one.
 
 This file defines Claude Code adapter behavior only. Workspace policies remain
 under `docs/00.workspace/`; common agent execution contracts remain under `.agents/`.
@@ -71,11 +66,11 @@ Skill folders. Fresh provider observations and required trust remain separate.
   allowlist excludes those paths and delegation; it is not a process sandbox.
   Hooks, provider communication and managed permissions remain separate.
   Native Windows has no Claude shell sandbox; any claim covering hooks or the
-  whole process needs an observed outer boundary. The selected execution and
-  deferred P07 checks belong to the [environment owner](../docs/00.workspace/05.environment/0002-environment-charter.md).
-  This follows the current [subagent tool rules](https://code.claude.com/docs/en/sub-agents)
-  and [sandbox scope](https://code.claude.com/docs/en/sandboxing), checked 2026-11-20
-  against installed Claude 2.1.327; native success is recorded in the owning Task.
+  whole process needs an observed outer boundary. The selected execution belongs
+  to the [environment owner](../docs/00.workspace/05.environment/0002-environment-charter.md).
+  See the [subagent tool rules](https://code.claude.com/docs/en/sub-agents)
+  and [sandbox scope](https://code.claude.com/docs/en/sandboxing); native success
+  is recorded in the owning Task.
 - Keep root `CLAUDE.md` within the thin-shim structure owned by
   [`runtime-entry.md`](../.agents/governance/runtime-entry.md); route shared details to
   `.agents/**` and Claude runtime wiring to `.claude/**`.
@@ -163,9 +158,9 @@ Skill folders. Fresh provider observations and required trust remain separate.
   agent import and the matching shared scope import.
 - Claude mirrors bind model aliases (`fable`, `opus`, `sonnet`, `haiku`), which
   resolve to the current release of each family. `fable` is limited to the
-  `planning` class. Observed 2026-09-27: Claude Code loads every project mirror
-  over a same-named personal agent, and every recorded run whose model differed
-  from its mirror had a per-call `model` override from the delegating session.
+  `planning` class. A project mirror loads over a same-named personal agent, and
+  a per-call `model` override from the delegating session replaces the mirror's
+  model.
 - Do not copy role instructions into `.claude/agents/*.md`; update the
   canonical shared contract under `.agents/roles/*.md`
   instead.
@@ -200,19 +195,15 @@ Skill folders. Fresh provider observations and required trust remain separate.
 
 ## Native Failure Observation
 
-The [official hook contract](https://code.claude.com/docs/en/hooks), checked
-2026-09-29, distinguishes event outcomes: PreToolUse supports exit-2 blocking,
+The [official hook contract](https://code.claude.com/docs/en/hooks)
+distinguishes event outcomes: PreToolUse supports exit-2 blocking,
 while PermissionRequest uses a structured deny decision. By default a hook that
 cannot start or reaches its native timeout lets the action proceed. The adapter
 returns documented deny JSON for blocking child failures before its native
-deadline. Since Claude Code 2.1.295, `onFailure: "block"` makes a failed hook act
-as the event's block (a deny on PermissionRequest); the two blocking bindings set
-it, and `validate-agent-imports.mjs` requires it there and nowhere else. On
-2026-11-18, installed 2.1.326 with a loopback model blocked Bash when the hook
-script was missing or timed out with the setting, and ran it without the
-setting or when the hook succeeded. Earlier provider cancellation remains a
-native observation limit. Repository fixtures do not certify project trust or
-delivery.
+deadline. `onFailure: "block"` (Claude Code 2.1.295 or later) makes a failed hook
+act as the event's block (a deny on PermissionRequest); the two blocking bindings
+set it, and `validate-agent-imports.mjs` requires it there and nowhere else.
+Repository fixtures do not certify project trust or delivery.
 
 An explicitly requested model/effort override records its reason and available
 account evidence. Unsupported-model responses stop the requested lane pending

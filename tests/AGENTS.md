@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — tests"
-version: "1.0.0"
+version: "1.0.1"
 type: "common/agents-entry"
 status: "active"
 owner: "qa-engineer"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # AGENTS.md — tests
@@ -17,7 +17,7 @@ file adds what is specific to this root.
 
 ### Allowed Scope
 
-The site's tests grouped by kind: `contracts` (content, taxonomy, schema, boundary), `unit` (loader, search, sanitize, components, scripts), and `e2e` (Playwright checks on `./out`). A test protects a current behaviour; a test of removed behaviour is deleted with it.
+The site's tests grouped by kind: `contracts` (content, taxonomy, schema, boundary), `unit` (loader, search, sanitize, components, scripts), `integration` (markdown pipeline, script CLIs), and `e2e` (Playwright checks on `./out`). A test protects a current behaviour; a test of removed behaviour is deleted with it.
 
 QA scope, as defined in [Scopes](../.agents/governance/scopes.md). Work outside it needs its own approval.
 
@@ -85,6 +85,7 @@ approvals, results or independent reviews.
 ```bash
 npm run test:contracts
 npm run test:unit
+npm run test:integration
 npm run test:workflows
 npm run test:e2e
 ```

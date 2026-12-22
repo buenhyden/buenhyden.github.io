@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — src"
-version: "1.0.0"
+version: "1.0.1"
 type: "common/agents-entry"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # AGENTS.md — src
@@ -91,8 +91,11 @@ approvals, results or independent reviews.
 ```bash
 npm run lint
 npm run typecheck
+npm run validate:public-copy
 npm run test:unit
-npm run build:ci
+npm run test:integration
+npm run build
+npm run verify:export
 ```
 
 ### Reporting
