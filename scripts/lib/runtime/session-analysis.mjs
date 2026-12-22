@@ -327,7 +327,6 @@ export function analyseWindow(root, day, { records, highWatermark } = {}) {
       if (event.kind !== "prompt" || !event.prompt) continue;
       const key = sessionDigest(root, normalize(event.prompt));
       const entry = prompts.get(key) ?? {
-        excerpt: event.prompt.slice(0, 120),
         events: [],
         sessions: new Set(),
       };
@@ -467,7 +466,6 @@ export function analyseWindow(root, day, { records, highWatermark } = {}) {
           source_event_ids: entry.events,
           frequency: entry.events.length,
           conditions: `Sessions ${[...entry.sessions].join(", ")}`,
-          excerpt: entry.excerpt,
           hypothesis:
             "Hypothesis: a shared rule, memory or Skill could carry this instruction.",
           proposed_change:

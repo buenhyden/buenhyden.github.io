@@ -19,6 +19,7 @@ import {
   purgeSessions,
   readSpoolFile,
   runtimeValue,
+  CONTENT_FIELDS,
   SESSION_LIMITS,
   sessionStorageBytes,
   setRuntimeValue,
@@ -451,7 +452,10 @@ function ingestPending(db, root, provider, sessionId, meta, now) {
   }
   if (refused) {
     const key = `pending-refused:${provider}/${sessionId}`;
-    setRuntimeValue(db, key, runtimeValue(db, key, 0) + refused);
+    setRuntimeValue(db, key, {
+      count: (runtimeValue(db, key)?.count ?? 0) + refused,
+      at: new Date(now).toISOString(),
+    });
   }
   return claims;
 }
@@ -514,16 +518,7 @@ function captureRecord(
           ...record,
           captured_at: known.first_observed_at,
           observed_at: known.first_observed_at,
-        }).filter(
-          ([key]) =>
-            ![
-              "prompt",
-              "response",
-              "tool_result",
-              "summary",
-              "content_digest",
-            ].includes(key),
-        ),
+        }).filter(([key]) => !CONTENT_FIELDS.includes(key)),
       ));
   if (!existing && record.summary) {
     const used =
@@ -547,8 +542,7 @@ function captureRecord(
     indexed.content_mode === "redacted_selected_content" &&
     origin + 30 * 86400000 <= now.getTime()
   ) {
-    for (const key of ["prompt", "response", "tool_result", "content_digest"])
-      delete indexed[key];
+    for (const key of CONTENT_FIELDS) delete indexed[key];
     indexed.source_status = "content_expired";
   }
   if (
@@ -643,7 +637,8 @@ export function sessionStatus(root, { provider, session_id: sessionId }) {
           .all(`${provider}/${sessionId}`)
           .map(({ record }) => JSON.parse(record))
       : [],
-    refused: runtimeValue(db, `pending-refused:${provider}/${sessionId}`, 0),
+    refused:
+      runtimeValue(db, `pending-refused:${provider}/${sessionId}`)?.count ?? 0,
   }));
   const partialLines =
     refused + all.reduce((count, event) => count + (event.gap_count ?? 0), 0);

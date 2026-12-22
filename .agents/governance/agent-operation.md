@@ -1,10 +1,10 @@
 ---
 title: "Agent Operation Policy"
-version: "2.0.5"
+version: "2.0.7"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-POL-AGENT-OPERATION"
 ---
 
@@ -299,11 +299,11 @@ them automatically.
   over 1 MiB is kept as metadata only.
 - **Location and retention.** Events go to `sessions.sqlite3` through
   `scripts/lib/runtime/session-capture.mjs` and `session-store.mjs`; when the
-  store is busy they wait in a bounded pending spool. Selected content expires
-  after 30 days. The redacted summary and the metadata expire after 90, as the
-  contract sets; the summary copies lines of the content, so a short prompt stays
-  readable for 90 days. Both count from original occurrence. Once a
-  day a capture removes what expired; with no new session nothing runs, so
+  store is busy they wait in a bounded pending spool. Selected content and its
+  redacted summary expire after 30 days and the metadata after 90, as the
+  contract sets. Both count from original occurrence; the marker of a refused
+  pending event expires 90 days after the last refusal. Once a day a capture
+  removes what expired; with no new session nothing runs, so
   use `node scripts/ops/session-capture.mjs purge`. Any process
   running as the same user can read the files.
 - **Reliability.** A failed capture never blocks the prompt or the turn: the

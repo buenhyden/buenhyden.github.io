@@ -4,7 +4,15 @@ import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { captureEvent } from "../../scripts/lib/runtime/session-capture.mjs";
+import {
+  captureEvent,
+  sessionStatus,
+} from "../../scripts/lib/runtime/session-capture.mjs";
+import {
+  readSessionRecords,
+  readSessionRuntime,
+  runtimePath,
+} from "../../scripts/lib/runtime/session-store.mjs";
 import { initializeWorkspace } from "../../scripts/lib/runtime/workspace-init.mjs";
 
 const DAY = 86_400_000;
@@ -29,9 +37,15 @@ function stored() {
   );
   try {
     return db
-      .prepare("SELECT record FROM events")
+      .prepare("SELECT record, selected_content, summary FROM events")
       .all()
-      .map((row) => JSON.parse(String(row.record)))
+      .map((row) => {
+        const record = JSON.parse(String(row.record));
+        // The columns repeat the text, so they must lose it with the record.
+        expect(row.selected_content).toBe(record.prompt ?? null);
+        expect(row.summary).toBe(record.summary ?? null);
+        return record;
+      })
       .sort((a, b) => a.session_id.localeCompare(b.session_id))
       .map(({ session_id, prompt, summary }) => [session_id, prompt, summary]);
   } finally {
@@ -66,8 +80,8 @@ describe("session capture store", () => {
     capture("old-5", "recent", NOW - 5 * DAY);
     capture("today", "fresh", NOW);
     expect(stored()).toEqual([
-      // The contract keeps the redacted summary for 90 days.
-      ["old-40", undefined, "aged"],
+      // The redacted summary copies the content, so it leaves with it.
+      ["old-40", undefined, undefined],
       ["old-5", "recent", "recent"],
       ["today", "fresh", "fresh"],
     ]);
@@ -96,7 +110,66 @@ describe("session capture store", () => {
     capture("third", "x", NOW + 23 * 3_600_000);
     expect(stored()[0]).toEqual(["first", "x", "x"]);
     capture("fourth", "x", NOW + DAY);
-    expect(stored()[0]).toEqual(["first", undefined, "x"]);
+    expect(stored()[0]).toEqual(["first", undefined, undefined]);
+  });
+
+  it("purges past an observation line it cannot index and records the gap", () => {
+    initializeWorkspace(root);
+    const file = runtimePath(root, "observations/checks.jsonl");
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    const line = (id: string, at: number) =>
+      JSON.stringify({
+        observation_id: id,
+        observed_at: new Date(at).toISOString(),
+      });
+    fs.writeFileSync(
+      file,
+      [
+        line("aged", NOW - 91 * DAY),
+        "null",
+        "{}",
+        line("no-expiry", 8.64e15),
+        line("two-ids", NOW).replace("{", '{"event_id":1,'),
+        line("kept", NOW),
+        "",
+      ].join("\n"),
+    );
+    expect(
+      readSessionRecords(root).map(
+        (record: { observation_id: string }) => record.observation_id,
+      ),
+    ).toEqual(["aged", "kept"]);
+
+    capture("today", "fresh", NOW);
+    const [gap, kept, ...rest] = fs
+      .readFileSync(file, "utf8")
+      .trim()
+      .split("\n")
+      .map((text) => JSON.parse(text));
+    expect(gap).toMatchObject({ kind: "capture-gap", gap_count: 4 });
+    expect(kept.observation_id).toBe("kept");
+    expect(rest).toEqual([]);
+  });
+
+  it("forgets the session of a refused pending event after 90 days", () => {
+    initializeWorkspace(root);
+    const spool = path.join(root, ".workspace-memory/spool/capture/claude");
+    fs.mkdirSync(spool, { recursive: true });
+    fs.writeFileSync(path.join(spool, "ended.jsonl"), "{}\n");
+    const marked = () =>
+      Object.keys(readSessionRuntime(root)).filter((key) =>
+        key.includes("ended"),
+      );
+
+    capture("first", "x", NOW);
+    expect(marked()).toEqual(["pending-refused:claude/ended"]);
+    expect(
+      sessionStatus(root, { provider: "claude", session_id: "ended" }),
+    ).toMatchObject({ partial_lines: 1 });
+    capture("second", "x", NOW + 89 * DAY);
+    expect(marked()).toHaveLength(1);
+    capture("third", "x", NOW + 90 * DAY);
+    expect(marked()).toEqual([]);
   });
 
   it("is created only by enable and can be purged by command", () => {
@@ -116,6 +189,6 @@ describe("session capture store", () => {
       content_expired: 1,
       metadata_deleted: 0,
     });
-    expect(stored()).toEqual([["old", undefined, "x"]]);
+    expect(stored()).toEqual([["old", undefined, undefined]]);
   });
 });
