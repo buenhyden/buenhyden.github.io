@@ -1,6 +1,6 @@
 ---
 title: "Agent Operation Policy"
-version: "2.0.2"
+version: "2.0.3"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -261,6 +261,12 @@ state, and each store carries a `store_meta` table naming its purpose,
 workspace and generation. A store whose marker names another purpose or
 workspace is refused before any write. Only an `active` workspace accepts
 writes.
+
+No hook creates that state. In a clone without `.workspace-memory/`, session
+capture stores nothing and reports `SESSION_CAPTURE_DEGRADED`, the question
+budget is not counted and no brief can be admitted; the edit and command rules
+still apply. The agent then keeps the question budget itself. Initializing the
+store starts keeping redacted session content, so the operator decides it.
 
 `scripts/ops/workspace-memory.mjs` is in the tree but its use is not adopted: no
 agent writes a memory record here, and a Task never cites one. Adopting it needs

@@ -1,9 +1,9 @@
 ---
 name: "refactoring-catalog"
-description: "Common refactoring directions reviewers can suggest when code quality issues are found."
+description: "Small behavior-preserving refactoring directions. Use when asked to refactor or deduplicate code, or when a review finds a code quality issue."
 metadata:
   title: "Refactoring Catalog"
-  version: "1.5.2"
+  version: "1.5.3"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"

@@ -1,6 +1,6 @@
 ---
 title: "Runtime Coverage Matrix"
-version: "2.0.1"
+version: "2.0.2"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -101,7 +101,9 @@ or a provider binding changes.
 
 ```bash
 node scripts/validation/validate-agent-imports.mjs
-node scripts/setup/materialize-agent-provider-adapters.mjs --check
+node scripts/setup/materialize-agent-provider-adapters.mjs --provider claude --check
+node scripts/setup/materialize-agent-provider-adapters.mjs --provider codex --check
+node scripts/setup/materialize-agent-provider-adapters.mjs --provider antigravity --check
 ```
 
 ## Related Documents

@@ -1,6 +1,6 @@
 ---
 title: "qa-engineer — QA Engineer"
-version: "2.5.10"
+version: "2.5.11"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -134,7 +134,8 @@ npm run test
 ```
 
 These run the static checks and the whole Vitest suite, including the tests this
-Role wrote.
+Role wrote. A change to `scripts/audit/verify-static-export.mjs` also runs
+`npm run build` and `npm run verify:export`, because the audit reads `out/`.
 
 Select composed checks through [Quality policy](../../docs/00.workspace/04.quality/0002-quality.md) and
 apply [Approval policy](../../docs/00.workspace/04.quality/0003-approval.md) with active provider permissions

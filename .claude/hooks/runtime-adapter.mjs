@@ -176,10 +176,14 @@ function childDiagnostic(stderr, fallback) {
   }
 }
 
+// The code is one of this file's constants or a name childDiagnostic matched, so
+// showing it to the agent echoes no input.
 function failureMessage(code) {
-  return code === "MALFORMED_SECURITY_INPUT"
-    ? "Malformed security-sensitive hook input was rejected."
-    : "The governed hook runtime could not validate this request.";
+  if (code === "MALFORMED_SECURITY_INPUT")
+    return "Malformed security-sensitive hook input was rejected.";
+  if (code === "CLAUDE_ADAPTER_TIMEOUT")
+    return `The governed hook runtime timed out before judging this request (${code}). The machine is busy: retry the same call when the load drops, not another route.`;
+  return `The governed hook runtime could not validate this request (${code}).`;
 }
 
 function emitFailure({ binding, code, event }) {
@@ -216,8 +220,7 @@ function emitFailure({ binding, code, event }) {
     return;
   }
   if (binding !== undefined) {
-    const unavailable =
-      "The governed hook runtime was unavailable; inspect the redacted diagnostic.";
+    const unavailable = `The governed hook runtime was unavailable (${code}); this event was not blocked.`;
     process.stdout.write(
       `${JSON.stringify(
         ADVISORY_CONTEXT_EVENTS.has(event)

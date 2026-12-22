@@ -1,6 +1,6 @@
 ---
 title: "Repository Project Map"
-version: "2.0.2"
+version: "2.0.3"
 type: "governance/knowledge"
 status: "active"
 owner: "doc-governor"
@@ -79,7 +79,8 @@ tracked; it holds no durable claim, and nothing is promoted from it directly.
 
 Commands are owned by `package.json`. The composed entry points are
 `npm run prebuild` (`build:media`, `validate:config-contracts`,
-`generate:seo-search`), `npm run verify:export` (static export audit on `./out`),
+`generate:seo-search`), `npm run build` (with its `postbuild` step, which sets the page
+language on English pages), `npm run verify:export` (static export audit on `./out`),
 `npm run test:e2e` (Playwright checks on `./out`), and `npm run quality:gate`
 (`lint`, `typecheck`, `validate:public-copy`, `validate:content-structure`,
 `test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`,

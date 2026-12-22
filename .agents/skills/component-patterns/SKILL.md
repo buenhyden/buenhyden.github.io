@@ -3,7 +3,7 @@ name: "component-patterns"
 description: "Frontend component composition and state patterns for the `fullstack-website` harness. Use when designing or changing frontend components or their state."
 metadata:
   title: "Component Patterns"
-  version: "1.6.3"
+  version: "1.6.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -62,6 +62,11 @@ not load a second search index or copy mutable query state. Preserve the
 locale check on the loaded index and accessible names. Do not move filesystem
 reads or secrets into the client bundle or add a server API solely to share
 state. Extract a component only when a repeated responsibility justifies it.
+
+Ad consent has one owner: read it with `useAdConsent()` from `src/components/AdConsent.tsx`, never
+from a local copy, and render no ad script without it. Withdrawal reloads the page to drop a loaded
+script. Check a change with
+`npm test -- tests/unit/ad-consent.unit.test.tsx tests/unit/editorial-ad-slot.unit.test.tsx`.
 
 ### Failure Handling
 

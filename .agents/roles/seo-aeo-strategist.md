@@ -1,6 +1,6 @@
 ---
 title: "seo-aeo-strategist - SEO/AEO Strategist"
-version: "1.2.3"
+version: "1.2.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -35,7 +35,8 @@ This file is the canonical shared authority for the `seo-aeo-strategist` role wi
 - **Forbidden Write**: every repository path. `content/**` changes only through
   a publication pull request, so a post-level fix is requested from the post's
   source and arrives with the next publication pull request. Site-level SEO
-  changes — `scripts/content/generate-static-seo-and-search.mjs`, route metadata in `src/app/**`,
+  changes — `scripts/content/generate-static-seo-and-search.mjs`, the page language set by
+  `scripts/content/set-export-html-lang.mjs`, route metadata in `src/app/**`,
   structured data, and the site config under `config/**` — are routed to
   `frontend-implementer` or `backend-implementer`.
 - **Activation**: when published posts, generated metadata, internal links,

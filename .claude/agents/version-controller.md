@@ -1,6 +1,6 @@
 ---
 name: version-controller
-description: "Maintain version metadata, document revision notes, and document status and consistency verdicts for governed outputs."
+description: "Verdicts on version metadata, revision notes, status and consistency of a governed document set before it closes; revisions go back to their authors."
 model: sonnet
 effort: medium
 artifact_id: GOV-CLAUDE-ROLE-VERSION-CONTROLLER
