@@ -22,18 +22,18 @@ updated: "2026-12-19"
 
 ### Interfaces
 
-| 직계 항목                    | 찾을 내용                                                                                                         |
-| :--------------------------- | :---------------------------------------------------------------------------------------------------------------- |
-| [audit/](./audit/)           | `out/` 정적 내보내기 감사 스크립트                                                                                |
-| [content/](./content/)       | 빌드 전 정적 RSS·Sitemap·Robots·KO/EN 검색 색인 생성기, 빌드 후 영어 페이지 언어 표시(`set-export-html-lang.mjs`) |
-| [media/](./media/)           | `public/images/` 기반 `src/generated/image-manifest.json` 생성기                                                  |
-| [validate/](./validate/)     | 설정 계약·초안 차단·저장소 구조·내보내기 비교·공개 문구 검증                                                      |
-| [test/](./test/README.md)    | 정적 내보내기 테스트 서버(`serve-static-out.mjs`)                                                                 |
-| [lib/](./lib/)               | 가져오기 전용 공유 구현: 문서(`docs`), 런타임(`runtime`), Git(`git`), QA(`qa`), 작업공간(`workspace`)             |
-| [validation/](./validation/) | 문서 프로필·색인·패키지 일관성·교차 링크·공개 경계·에이전트 검사기                                                |
-| [setup/](./setup/)           | 에이전트 공급자 투영·Skill 링크 생성                                                                              |
-| [ops/](./ops/)               | 에이전트 Hook 런타임·작업 공간 기억·전역 Git Hook 연결·크로스플랫폼 Husky 설치                                    |
-| [AGENTS.md](./AGENTS.md)     | 에이전트용 작업 루트 진입                                                                                         |
+| 직계 항목                    | 찾을 내용                                                                                             |
+| :--------------------------- | :---------------------------------------------------------------------------------------------------- |
+| [audit/](./audit/)           | `out/` 정적 내보내기 감사 스크립트                                                                    |
+| [content/](./content/)       | 빌드 전 정적 RSS·Sitemap·Robots·KO/EN 검색 색인 생성기, 빌드 후 영어 페이지 언어 표시                 |
+| [media/](./media/)           | `public/images/` 기반 `src/generated/image-manifest.json` 생성기                                      |
+| [validate/](./validate/)     | 설정 계약·초안 차단·저장소 구조·내보내기 비교·공개 문구 검증                                          |
+| [test/](./test/README.md)    | 정적 내보내기 테스트 서버(`serve-static-out.mjs`)                                                     |
+| [lib/](./lib/)               | 가져오기 전용 공유 구현: 문서(`docs`), 런타임(`runtime`), Git(`git`), QA(`qa`), 작업공간(`workspace`) |
+| [validation/](./validation/) | 문서 프로필·색인·패키지 일관성·교차 링크·공개 경계·에이전트 검사기                                    |
+| [setup/](./setup/)           | 에이전트 공급자 투영·Skill 링크 생성                                                                  |
+| [ops/](./ops/)               | 에이전트 Hook 런타임·작업 공간 기억·전역 Git Hook 연결·크로스플랫폼 Husky 설치                        |
+| [AGENTS.md](./AGENTS.md)     | 에이전트용 작업 루트 진입                                                                             |
 
 Related Documents:
 
