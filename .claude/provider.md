@@ -1,6 +1,6 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.7"
+version: "1.18.8"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -128,11 +128,16 @@ Skill folders. Fresh provider observations and required trust remain separate.
   `--output` writes. Deletion and the cost-guarded entrypoints stay outside it.
   `deny` blocks force push, hard reset and credential files (`.env`, `~/.ssh`,
   `~/.aws`, `~/.config/gh`); `ask` keeps secrets prompting in every mode, and no
-  `ask` rule names an allowed command, because `ask` outranks `allow`. The shared hook still judges every shell call: a push to `main` or `dev`,
+  `ask` rule names an allowed command, because `ask` outranks `allow`. The shared hook still judges every `Bash` and `PowerShell` call: a push to `main` or `dev`,
   a forced push, work-discarding Git commands and a forced merge
   (`gh pr merge --admin`) are refused. Bypass mode is
-  disabled. Bash rules match command text, not the program, so they are not a
-  security boundary on their own.
+  disabled. Bash and PowerShell rules match command text, not the program, so
+  they are not a security boundary on their own. The Git `deny` and the cost
+  `ask` rules are repeated for `PowerShell`, which matches no `Bash` rule; no
+  `allow` rule is, so PowerShell calls keep their native prompt.
+- PowerShell text is rewritten for the shared lexer before it is judged, and text
+  that cannot be read that way is refused. A write cmdlet names no resolved
+  target, so a `scoped-write` Role is refused it and uses Edit or Write instead.
 - A cost entry names `test:e2e` and every package entrypoint that composes it,
   not only the innermost one. The suite's parts (`prebuild`, `build`,
   `build:ci`, `verify:export`, `test:contracts`, `test:unit`) stay focused checks that Quality

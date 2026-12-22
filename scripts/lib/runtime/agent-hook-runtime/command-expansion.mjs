@@ -22,6 +22,7 @@ import {
   parseCmdPayload,
   parseNiceLauncher,
   parsePowerShellPayload,
+  powerShellAsPosix,
   parseShellPayload,
   REMOVAL_COMMANDS,
   windowsScriptMisreadRisk,
@@ -503,8 +504,9 @@ function broadRemovalCommandBlocked(
           environment,
         );
         if (script.opaque) return true;
-        if (windowsScriptMisreadRisk(script.payload, "powershell")) return true;
-        const nestedTokens = lexShellCommand(script.payload);
+        const payload = powerShellAsPosix(script.payload);
+        if (payload === undefined) return true;
+        const nestedTokens = lexShellCommand(payload);
         if (nestedTokens === undefined) return true;
         enqueueShellSegments(
           nestedTokens,

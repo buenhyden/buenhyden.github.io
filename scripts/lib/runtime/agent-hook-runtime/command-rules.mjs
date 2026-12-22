@@ -542,6 +542,36 @@ export function windowsScriptMisreadRisk(payload, shell) {
   );
 }
 
+// A here-string is one quoted word once its own quotes are dropped.
+const POWERSHELL_HERE_STRING = /@(['"])[ \t]*\r?\n([\s\S]*?)\r?\n\1@/gu;
+// `& (...)` runs whatever the expression builds, so its name cannot be read.
+const POWERSHELL_COMPUTED_CALL = /(?:^|[^&])&\s*\(/u;
+// Listing the environment prints every variable, as `printenv` does.
+const POWERSHELL_ENVIRONMENT_DUMP =
+  /\benv:[\\/]?\*?(?=$|[\s;|)'"])|GetEnvironmentVariables/iu;
+
+/**
+ * PowerShell text rewritten so the POSIX lexer reads the same words: a backtick
+ * escapes, a backslash is only a path separator and a here-string is one word.
+ * Text that cannot be read that way returns undefined and the caller refuses it.
+ */
+export function powerShellAsPosix(script) {
+  const text = script
+    .replace(
+      POWERSHELL_HERE_STRING,
+      (_, quote, body) => quote + body.replaceAll(quote, "") + quote,
+    )
+    .replace(/`\r?\n/gu, " ")
+    .replace(/`['"]/gu, "")
+    .replaceAll("`", "")
+    .replaceAll("\\", "/");
+  return windowsScriptMisreadRisk(script, "powershell") ||
+    POWERSHELL_COMPUTED_CALL.test(text) ||
+    POWERSHELL_ENVIRONMENT_DUMP.test(text)
+    ? undefined
+    : text;
+}
+
 /** The script `cmd /c` or `cmd /k` runs; without either nothing nested runs. */
 export function parseCmdPayload(tokens, launcherIndex, end, environment) {
   for (let cursor = launcherIndex + 1; cursor < end; cursor += 1) {
