@@ -32,7 +32,7 @@ floating navigation, command palette, and footer chrome are consumed from the
 - **Prose & UI**: `Pretendard Variable` dynamic subset (`15px–18px` scalable via `[data-reader-size="sm|md|lg|xl"] .reader-article-prose` from `prose.css`, persisted in `localStorage`).
 - **Companion Metadata Slips & Code**: `JetBrains Mono` at `>= 12px` meeting WCAG AA contrast in both daylight (`data-color-mode="light"`) and midnight (`data-color-mode="dark"`) themes.
 - **Dual-Theme Code Highlighting**: Build-time `shiki` (`github-light` / `github-dark`) rendered through `rehype-sanitize` with CSS custom properties (`--shiki-light`, `--shiki-dark`) styled by `@buenhyden/design-system/styles/prose.css`.
-- **Color Scheme & Focus**: Single `<meta name="color-scheme" content="light dark">` emitted via Next.js `viewport.colorScheme` in `src/app/layout.tsx`, synced post-hydration by `DesignSystemThemeProvider` (`syncColorSchemeMeta`, reverting to `"light dark"` when matching OS preference) and matched via `:has(> head > meta[name="color-scheme"])` + `[data-color-mode]` in `src/app/globals.css`; visible `2px solid var(--nb-accent)` `:focus-visible` outlines, single top-level `<main id="main-content">` landmark (`CanonicalShell`), and localized `aria-label` props (`inputAriaLabel`, `closeLabel`, `removeRecentLabel`) on `CommandPaletteModal` and carousel arrows.
+- **Color Scheme & Focus**: Single `<meta name="color-scheme" content="light dark">` emitted via Next.js `viewport.colorScheme` in `src/app/layout.tsx`, synced post-hydration by `WebThemeProvider` (`syncColorSchemeMeta`, reverting to `"light dark"` when matching OS preference) and matched via `:has(> head > meta[name="color-scheme"])` + `[data-color-mode]` in `src/app/globals.css`; visible `2px solid var(--nb-accent)` `:focus-visible` outlines, single top-level `<main id="main-content">` landmark (`CanonicalShell`), and localized `aria-label` props (`inputAriaLabel`, `closeLabel`, `removeRecentLabel`) on `CommandPaletteModal` and carousel arrows.
 
 ## 3. 3-Plane 2.5D Parallax Hero & Responsive Focal Contract
 
@@ -47,11 +47,11 @@ floating navigation, command palette, and footer chrome are consumed from the
 
 ## 4. Navigation, Chrome & Theme Continuity
 
-- **3-Zone Floating Navigation (`UmbrellaFloatingNav`)**:
+- **3-Zone Floating Navigation (`FloatingNav`)**:
   - Brand anchor (`buenhyden`) -> `/[locale]/` (routed through Next.js `<Link>` via `<DesignSystemConfigProvider linkComponent={NextLinkAdapter}>`)
   - Umbrella groups: `기록 ▾` (All Archive + 6 topic portals) and `소개 ▾` (About, Experiences, Projects, Skills)
   - Right controls: `🔍 ⌘K` (`CommandPaletteModal`), `🌐 KO/EN` locale switcher, fixed-width `☀️/🌙` theme toggle, reading progress hairline on `/[locale]/entries/[slug]/`, and skip-to-content link.
-- **Before-Paint Theme Hydration & Cross-Tab Sync**: `createThemeBootstrapScript({ storageKey: "buenhyden-spatial-theme", skin: "blog" })` from `@buenhyden/design-system/core/theme-bootstrap` sets `data-color-mode`, `data-skin`, and `documentElement.style.colorScheme` before first paint without mutating `<meta name="color-scheme">`; `BlogShell.tsx` delegates OS `matchMedia`, cross-tab `storage`, `<meta name="color-scheme">` syncing, and opposite-theme image warming to `<DesignSystemThemeProvider storageKey="buenhyden-spatial-theme" skin="blog" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`.
+- **Before-Paint Theme Hydration & Cross-Tab Sync**: `createThemeBootstrapScript({ storageKey: "buenhyden-spatial-theme", skin: "blog" })` from `@buenhyden/design-system/core/theme-bootstrap` sets `data-color-mode`, `data-skin`, and `documentElement.style.colorScheme` before first paint without mutating `<meta name="color-scheme">`; `BlogShell.tsx` delegates OS `matchMedia`, cross-tab `storage`, `<meta name="color-scheme">` syncing, and opposite-theme image warming to `<WebThemeProvider storageKey="buenhyden-spatial-theme" skin="blog" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`.
 - **Footer (`SiteFooter`)**: Personal colophon links with `businessInfo` strictly omitted.
 
 ## 5. Visual Media & 35mm Film Aesthetic
