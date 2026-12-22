@@ -1,10 +1,10 @@
 ---
 title: "content-package-auditor — Content Package Auditor"
-version: "1.7.1"
+version: "1.7.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-CONTENT-PACKAGE-AUDITOR"
 ---
 
@@ -53,7 +53,7 @@ Load `.agents/governance/scopes.md` and
 - **Producers**: posts under `content/`, `config/taxonomy/topics-and-facets.json`,
   `config/taxonomy/tag-registry.json`, `config/taxonomy/rendering-profiles.json`, and
   `config/schemas/*.schema.json`.
-- **Readers**: `src/lib/content-loader.ts`, `src/lib/seo.ts`, `src/lib/search.ts`,
+- **Readers**: `src/lib/content-loader.ts`, `src/lib/seo.ts`, `src/lib/client-search.ts`,
   `src/i18n/{ko,en}.ts`, and the components under `src/components/**` and `src/app/**`.
 - **Boundary**: content package shape <-> the types and props that read it.
 
@@ -63,7 +63,7 @@ Load `.agents/governance/scopes.md` and
 
 Audit these five boundaries:
 
-1. **Frontmatter fields**: every `PostMeta` field the site reads is present, or optional, in the
+1. **Frontmatter fields**: every `LoadedEntry` field the site reads is present, or optional, in the
    posts; required and optional agree with the component assumptions.
 2. **Static routes**: generated static paths in `src/app/[locale]/**` match the
    canonical `content/{entries,topics,series,pages}/` layout in both languages.

@@ -1,6 +1,6 @@
 ---
 title: "사이트 코드"
-version: "2.1.2"
+version: "2.1.3"
 type: "common/readme"
 status: "active"
 owner: "frontend-implementer"
@@ -49,8 +49,10 @@ updated: "2026-12-22"
 ```bash
 npm run lint
 npm run typecheck
+npm run validate:public-copy
 npm run test:contracts
 npm run test:unit
+npm run test:integration
 npm run build
 npm run verify:export
 npm run test:e2e

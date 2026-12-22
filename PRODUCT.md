@@ -41,7 +41,7 @@ All public routes are statically exported to `./out/` with `trailingSlash: true`
 - **Strict Locale Isolation**:
   - Routes load only the active locale dictionary (`src/i18n/ko.ts` or `src/i18n/en.ts`).
   - `prebuild` emits strictly partitioned static files: `public/search-index.ko.json`, `public/search-index.en.json`, `public/rss.ko.xml`, `public/rss.en.xml`, `public/feed.xml`, `public/sitemap.xml`, `public/robots.txt`, and `public/.nojekyll`.
-  - Client search (`src/lib/client-search.ts`) supports Korean particle stripping and weighted multi-token AND ranking (`Title×5 > Tags×4 > Headings×2.5 > Summary×1.5`) with zero cross-language leakage.
+  - Client search (`src/lib/client-search.ts`) supports Korean particle stripping and weighted multi-token AND ranking (`Title×5 > Tags×4 > Headings×2.5 > Summary×1.5 > Body×0.5`) with zero cross-language leakage.
 
 ## 4. Production SEO, AEO & Advertising Policy
 

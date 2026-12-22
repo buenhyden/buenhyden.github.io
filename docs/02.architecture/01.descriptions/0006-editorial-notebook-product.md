@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.4.3"
+version: "2.4.4"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
@@ -177,10 +177,11 @@ Normal flow ("develop on `feature/*`, integrate on `dev`, deploy from `main`"):
    classifies changed paths into four buckets (`app_code`, `content_config`,
    `docs_gov`, `workflows`).
 2. A feature pull request into `dev` runs Fast Integration Tier (`cache: "npm"`):
-   only affected fast jobs execute (`code` [lint, typecheck, contracts, unit;
-   plus `test:workflows` when `.github/**` changed], `documents` [Stage 99
-   profiles, `validate-cross-links`, 5x index parity, package coherence, agent
-   imports, lifecycle range], and `content_contracts` [schemas & draft guard])
+   only affected fast jobs execute (`code` [lint, typecheck, public copy, unit,
+   integration; plus `test:workflows` when `.github/**` changed], `documents`
+   [Stage 99 profiles, `validate-cross-links`, 5x index parity, package
+   coherence, agent imports, lifecycle range], and `content_contracts` [schemas,
+   draft guard, content structure, corpus contracts])
    — skipping heavy static export builds and Playwright Chromium E2E.
 3. A promotion pull request from `dev` into `main` runs Release/Promotion Tier:
    `release_verification` (only when app/content/workflow paths changed: draft

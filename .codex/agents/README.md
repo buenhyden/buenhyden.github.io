@@ -1,6 +1,6 @@
 ---
 title: "Codex 에이전트 매니페스트"
-version: "1.3.6"
+version: "1.3.7"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -35,7 +35,7 @@ Codex와 다른 공급자는 각자의 네이티브 구문을 유지하며 역�
 
 ### Prerequisites
 
-Codex가 읽는 TOML 매니페스트입니다. 매니페스트를 만드는 생성기와 검증기는 Node `.mjs`이며 Node.js 26 기준입니다(`.nvmrc`의 `26`, 루트 `package.json`의 `engines.node` `>=26`). 기준은 [환경 헌장](../../docs/05.operations/02.policies/README.md)이 정합니다.
+Codex가 읽는 TOML 매니페스트입니다. 매니페스트를 만드는 생성기와 검증기는 Node `.mjs`이며 Node.js 26 기준입니다(`.nvmrc`의 `26`, 루트 `package.json`의 `engines.node` `>=26`). 기준은 [환경 헌장](../../docs/00.workspace/05.environment/0002-environment-charter.md)이 정합니다.
 
 쓰기 대상은 생성기가 만드는 역할별 `*.toml` 매니페스트뿐이며 하위 폴더를 만들지 않습니다. 역할 지시문은 복사하지 않고 `developer_instructions`가 원본 `.agents/roles/<agent-name>.md`로 연결합니다. 모델값은 레지스트리에서 도출하며 매니페스트를 직접 고쳐 원본과의 불일치를 숨기지 않습니다. `.codex/config.toml`은 이 폴더의 파일을 쓰는 실행에도 요청 시 승인과 작업공간 쓰기 샌드박스를 적용합니다.
 
@@ -64,7 +64,7 @@ node scripts/validation/validate-agent-imports.mjs
 
 현재 이 폴더를 운영하는 Runbook입니다. 전체 색인은 [운영 실행 절차 색인](../../docs/05.operations/03.runbooks/README.md)입니다.
 
-- [WS-QUA-0001 검증 Runbook](../../docs/05.operations/03.runbooks/README.md): 변경 표면에 맞는 검증 선택과 실행
+- [WS-QUA-0001 검증 Runbook](../../docs/00.workspace/04.quality/0001-validation.md): 변경 표면에 맞는 검증 선택과 실행
 
 문서 형식과 수명주기는 Stage 99와 현재 거버넌스 원본을 따릅니다.
 

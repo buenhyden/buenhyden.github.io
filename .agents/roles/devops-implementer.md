@@ -1,10 +1,10 @@
 ---
 title: "devops-implementer — DevOps & SRE"
-version: "1.3.2"
+version: "1.3.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-DEVOPS-IMPLEMENTER"
 ---
 
@@ -49,7 +49,7 @@ Load `docs/00.workspace/03.process/0004-git.md` before any `.github/**` task.
 
 Apply the DevOps & SRE responsibilities below as the authoritative contract for `devops-implementer`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
-- **Jamstack deploy**: GitHub Pages via `npm run build:ci` → static export in
+- **Jamstack deploy**: GitHub Pages via `npm run build` → static export in
   `out/` → `pages-build-deploy.yml` uploads and deploys the artifact from `main`.
 - **GitHub Actions**: All CI/CD lives in `.github/workflows/` and runs on
   GitHub-hosted runners: `ci.yml` routes non-duplicated tiers across `dev`
@@ -72,7 +72,7 @@ Apply the DevOps & SRE responsibilities below as the authoritative contract for 
 - Every new deploy procedure must have a corresponding rollback runbook in
   `docs/05.operations/03.runbooks/`. That runbook is authored by the Operations
   scope owner, so stop and hand off instead of writing it here.
-- Run `npm run build:ci` locally to validate before pushing CI changes.
+- Run `npm run build` locally to validate before pushing CI changes.
 
 ## Output Contract
 
@@ -113,7 +113,7 @@ no external deployment happens under it without explicit approval.
 
 ## Success Metrics
 
-1. `npm run build:ci` and `npm run verify:export` exit 0 locally before the CI
+1. `npm run build` and `npm run verify:export` exit 0 locally before the CI
    change is pushed.
 2. `npm run test:workflows` exits 0, or each finding names the workflow file it
    rejects.
@@ -130,7 +130,7 @@ no external deployment happens under it without explicit approval.
 ## Verification
 
 ```bash
-npm run build:ci
+npm run build
 npm run verify:export
 npm run test:workflows
 ```

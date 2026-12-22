@@ -1,10 +1,10 @@
 ---
 title: "template-patcher — Template Tech Writer"
-version: "1.7.0"
+version: "1.7.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-TEMPLATE-PATCHER"
 ---
 
@@ -45,15 +45,13 @@ Frontend Boundary Contract Tests (Next.js / Static Site):
 
 TypeScript Shape Verification:
 
-- [ ] `Post` field usage: `src/lib/posts.ts` definition vs component consumption
-- [ ] `PostMeta` optional/required alignment: `src/lib/posts.ts` vs page props
-- [ ] `RouteNode` shape: `route-map.json` generator vs consumer components
+- [ ] `LoadedEntry` field usage: `src/lib/content-loader.ts` definition vs component consumption
+- [ ] `LoadedEntry` optional/required alignment: `src/lib/content-loader.ts` vs page props
+- [ ] Search document shape: `scripts/content/generate-static-seo-and-search.mjs` vs `src/lib/client-search.ts`
 
 Route Map Integrity:
 
-```bash
-npm run verify:route-map
-```
+- [ ] `generateStaticParams` in `src/app/[locale]/**` covers every loaded entry, project and skill
 
 RSC / Client Component Boundary:
 
@@ -63,7 +61,7 @@ RSC / Client Component Boundary:
 Build Smoke:
 
 ```bash
-npm run build:ci
+npm run build
 npm run verify:export
 ```
 ````
@@ -77,7 +75,7 @@ npm run verify:export
 
 Frontend Data Contract (Next.js Static Site):
 
-- **Build-time Producer**: `src/lib/content/` or `src/lib/posts.ts`
+- **Build-time Producer**: `src/lib/content-loader.ts`
 - **Consumer Components**: `src/components/**/*.tsx`
 - **Type Contract File**: path to the TypeScript interface
 - **Draft Filter Guarantee**: producers and consumers enforce the same `draft` filtering

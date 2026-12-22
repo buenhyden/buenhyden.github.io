@@ -1,10 +1,10 @@
 ---
 title: "작업 시스템 유지 안내"
-version: "2.0.0"
+version: "2.0.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-15"
+updated: "2026-12-22"
 ---
 
 # 작업 시스템 유지 안내
@@ -27,9 +27,9 @@ updated: "2026-12-15"
 
 Active Documents:
 
-| Path                                         | Purpose                                                                                                                          |
-| :------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| [0001-maintenance.md](./0001-maintenance.md) | `WS-MNT-0001` — 의존성 갱신, 링크 점검, `.workspace/` 정리 — `audit:deps`, `validate:internal-links`, `validate-cross-links.mjs` |
+| Path                                         | Purpose                                                                                                                |
+| :------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| [0001-maintenance.md](./0001-maintenance.md) | `WS-MNT-0001` — 의존성 갱신, 링크 점검, `.workspace/` 정리 — `audit:deps`, `verify:export`, `validate-cross-links.mjs` |
 
 ### Owners
 
@@ -47,5 +47,5 @@ Active Documents:
 
 ### Checks
 
-`npm run audit:deps`, `npm run validate:internal-links`,
+`npm run audit:deps`, `npm run verify:export`,
 `node scripts/validation/validate-cross-links.mjs`가 유지 상태를 확인합니다.

@@ -462,12 +462,9 @@ const machineDocumentConsumers = {
     "docs/00.workspace/03.process/0003-documentation.md",
     "docs/00.workspace/03.process/0002-document-lifecycle.md",
     ".agents/prompts/documentation-impact.md",
-    ".github/repository-surface.md",
     "scripts/lib/docs/document-registry.mjs",
     "scripts/lib/docs/document-retention.mjs",
-    "scripts/validation/audit-doc-template-consumers.mjs",
     "scripts/validation/audit-lifecycle-transitions.mjs",
-    "scripts/validation/validate-cross-links.sh",
     "scripts/validation/validate-cross-links.mjs",
   ]),
 };

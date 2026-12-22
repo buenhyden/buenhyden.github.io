@@ -1,13 +1,13 @@
 ---
 name: "content-package-audit"
-description: "Audit the content package (published posts, config/taxonomy dictionary, tag registry and rendering profile) against the site types and components that read it, then propose scope-approved patches to docs/99.templates. Use when they disagree - a PostMeta or RouteNode field the site reads that posts never carry, a route the indexer produces that no component renders, a taxonomy term the site cannot label, or a rendering profile key no reader uses. It audits and patches Stage 99 contracts; it does not change posts or site code."
+description: "Audit the content package (published posts, config/taxonomy dictionary, tag registry and rendering profile) against the site types and components that read it, then propose scope-approved patches to docs/99.templates. Use when they disagree - a LoadedEntry field the site reads that posts never carry, a static route that no component renders, a taxonomy term the site cannot label, or a rendering profile key no reader uses. It audits and patches Stage 99 contracts; it does not change posts or site code."
 metadata:
   title: "Content Package Audit Skill"
-  version: "1.9.1"
+  version: "1.9.2"
   type: "governance/skill"
   status: "active"
   owner: "agent-evaluation-analyst"
-  updated: "2026-12-18"
+  updated: "2026-12-22"
   artifact_id: "GOV-SKILL-CONTENT-PACKAGE-AUDIT"
 ---
 
@@ -45,7 +45,7 @@ Positive and negative trigger cases live in [`references/trigger-tests.md`](refe
 
 The boundary under audit: posts such as `content/entries/<key>/index.md` and `index.en.md`, the
 files under `config/taxonomy/`, the code that reads them
-(`src/lib/posts.ts`, `src/lib/indexer.ts`, `src/lib/content/**`), the components, and the
+(`src/lib/content-loader.ts`), the components, and the
 `docs/99.templates/` contracts involved. A template patch also needs current scope approval for the
 exact Stage 99 delta.
 
@@ -75,7 +75,7 @@ commands, exits, reviewed revision and checked/unchecked boundaries. Missing
 producer evidence or required QA blocks completion; a label alone is insufficient.
 
 Example: a post in `content/entries/<key>/index.md` carries `type` and `url`, while a component
-derives its route from a retired folder. Trace the post through `posts.ts` and `indexer.ts` to the
+derives its route from a retired folder. Trace the post through `content-loader.ts` to the
 component before calling it a mismatch. A needed content fix goes back to the source repository as
 a new publication pull request; a site fix goes to its implementer; this workflow may only patch
 approved Stage 99 contracts.
@@ -119,8 +119,8 @@ checks that read both sides of that boundary:
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check
 npm run typecheck
-npm run verify:route-map
-npm run validate:taxonomy-index
+npm run validate:config-contracts
+npm run test:contracts
 npm run test:unit
 ```
 
@@ -132,6 +132,6 @@ node scripts/validation/validate-agent-imports.mjs
 
 ### Limits
 
-The checks show that document profiles, reader types, the route map, the taxonomy index and unit
+The checks show that document profiles, reader types, config contracts, the tag registry and unit
 tests agree after the patch. Completion also needs producer evidence and the required QA result.
 Content fixes go to the source repository and site fixes to their implementers.

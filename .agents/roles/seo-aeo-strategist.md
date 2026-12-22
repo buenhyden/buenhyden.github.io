@@ -1,10 +1,10 @@
 ---
 title: "seo-aeo-strategist - SEO/AEO Strategist"
-version: "1.2.1"
+version: "1.2.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-SEO-AEO-STRATEGIST"
 ---
 
@@ -35,7 +35,7 @@ This file is the canonical shared authority for the `seo-aeo-strategist` role wi
 - **Forbidden Write**: every repository path. `content/**` changes only through
   a publication pull request, so a post-level fix is requested from the post's
   source and arrives with the next publication pull request. Site-level SEO
-  changes — `scripts/content/generate-seo.mjs`, route metadata in `src/app/**`,
+  changes — `scripts/content/generate-static-seo-and-search.mjs`, route metadata in `src/app/**`,
   structured data, and the site config under `config/**` — are routed to
   `frontend-implementer` or `backend-implementer`.
 - **Activation**: when published posts, generated metadata, internal links,
@@ -107,15 +107,15 @@ command that would prove the fix.
 
 ```bash
 npm run validate:config-contracts
-npm run validate:taxonomy-slugs
-npm run validate:internal-links
+npm run test:contracts
+npm run verify:export
 ```
 
-The first two check the published posts' metadata and taxonomy against the
+The first two check the published posts' metadata and tags against the
 content contract; the third checks internal links in the static export, so it
-needs a prior `npm run build:ci`. The browser check
-`tests/e2e/structured-data-export.spec.ts`, run by `npm run test:e2e`,
-covers the generated structured data; a check that was not run is reported as
+needs a prior `npm run build`. The browser check
+`tests/e2e/functional-and-a11y.spec.ts`, run by `npm run test:e2e`,
+checks structured data on one entry page; a check that was not run is reported as
 not run.
 
 ## Related Documents
@@ -124,4 +124,4 @@ not run.
 - `.agents/governance/scopes.md`
 - `content/`
 - `config/taxonomy/`
-- `scripts/content/generate-seo.mjs`
+- `scripts/content/generate-static-seo-and-search.mjs`

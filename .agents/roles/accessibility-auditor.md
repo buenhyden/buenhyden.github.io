@@ -1,6 +1,6 @@
 ---
 title: "accessibility-auditor - Accessibility Auditor"
-version: "1.5.2"
+version: "1.5.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -112,12 +112,12 @@ resting on a single tool result is labelled as such.
 ## Verification
 
 ```bash
-npm run build:ci
+npm run build
 npm run test:e2e
 ```
 
 The browser run reads the static export in `out/`, so the build comes first.
-It runs `tests/e2e/a11y-smoke.spec.ts` alongside the other release
+It runs `tests/e2e/functional-and-a11y.spec.ts` alongside the other release
 browser specs, so it exercises the surface this Role reviews. It is not full
 coverage: keyboard, semantic, and assistive-technology dimensions with no
 executable check are gated by the manual inspection notes above, and an

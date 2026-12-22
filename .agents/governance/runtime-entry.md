@@ -1,6 +1,6 @@
 ---
 title: "Runtime Entry Shim Contract"
-version: "2.8.1"
+version: "2.8.2"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -19,10 +19,11 @@ duplicates policy bodies.
 
 ## Supported Shims
 
-| Runtime | Root entry                         | Adapter                                                             |
-| :------ | :--------------------------------- | :------------------------------------------------------------------ |
-| Codex   | `AGENTS.md` (native)               | `.codex/**` and [Codex provider notes](../../.codex/provider.md)    |
-| Claude  | `CLAUDE.md`, importing `AGENTS.md` | `.claude/**` and [Claude provider notes](../../.claude/provider.md) |
+| Runtime     | Root entry                         | Adapter                                                             |
+| :---------- | :--------------------------------- | :------------------------------------------------------------------ |
+| Codex       | `AGENTS.md` (native)               | `.codex/**` and [Codex provider notes](../../.codex/provider.md)    |
+| Claude      | `CLAUDE.md`, importing `AGENTS.md` | `.claude/**` and [Claude provider notes](../../.claude/provider.md) |
+| Antigravity | `.agents/` native discovery        | `.agents/hooks.json` and `.agents/agents/`, generated               |
 
 ## Common Authority and Retired Runtime Copies
 

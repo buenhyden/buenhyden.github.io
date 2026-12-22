@@ -1,6 +1,6 @@
 ---
 title: "Repository Project Map"
-version: "2.0.1"
+version: "2.0.2"
 type: "governance/knowledge"
 status: "active"
 owner: "doc-governor"
@@ -53,27 +53,27 @@ tracked; it holds no durable claim, and nothing is promoted from it directly.
 
 ## Canonical Owners
 
-| Subject                                                | Canonical owner                                                                                              | Rechecked by                              |
-| :----------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- | :---------------------------------------- |
-| What this repository is, for a human                   | [`../../README.md`](../../README.md)                                                                         | Reading the root README                   |
-| Product intent, routes, SEO/AEO and AdSense policy     | [`../../PRODUCT.md`](../../PRODUCT.md)                                                                       | Reading the product contract              |
-| Visual design, typography, parallax and CLS authority  | [`../../DESIGN.md`](../../DESIGN.md)                                                                         | Frontend scope loading rule               |
-| Site application code                                  | [`../../src/README.md`](../../src/README.md)                                                                 | `npm run typecheck`, `npm run test:unit`  |
-| Site settings, taxonomy, schemas and content templates | [`../../config/README.md`](../../config/README.md)                                                           | `npm run validate:config-contracts`       |
-| Prebuild, audit, validation and agent scripts          | [`../../scripts/README.md`](../../scripts/README.md)                                                         | The `package.json` scripts that call them |
-| Test suites (`contracts`, `unit`, `e2e`)               | [`../../tests/README.md`](../../tests/README.md)                                                             | `npm run test`, `npm run test:e2e`        |
-| Publication pull request review                        | [`../../docs/00.workspace/04.quality/0003-approval.md`](../../docs/00.workspace/04.quality/0003-approval.md) | Reading the approval policy               |
-| Durable, solution-independent outcomes                 | [`../../docs/01.requirements/README.md`](../../docs/01.requirements/README.md)                               | Stage 01 index parity                     |
-| Current structure and durable decisions                | [`../../docs/02.architecture/README.md`](../../docs/02.architecture/README.md)                               | Stage 02 index parity                     |
-| Active change contracts and their evidence             | [`../../docs/03.specs/README.md`](../../docs/03.specs/README.md)                                             | Stage 03 index parity                     |
-| Operator guides, policies, runbooks                    | [`../../docs/05.operations/README.md`](../../docs/05.operations/README.md)                                   | Stage 05 index parity                     |
-| Non-authoritative research and audits                  | [`../../docs/90.references/README.md`](../../docs/90.references/README.md)                                   | Reading the reference index               |
-| Document shape, profile, and identity                  | [`../../docs/99.templates/README.md`](../../docs/99.templates/README.md)                                     | `validate-document-profiles.mjs --check`  |
-| Shared agent policy                                    | [`../governance/README.md`](../governance/README.md)                                                         | `validate-agent-imports.mjs`              |
-| Role contracts and model bindings                      | [`../roles/README.md`](../roles/README.md)                                                                   | `validate-agent-imports.mjs`              |
-| Reusable workflow procedures                           | [`../skills/README.md`](../skills/README.md)                                                                 | `validate-agent-imports.mjs`              |
-| Reusable prompt contracts                              | [`../prompts/README.md`](../prompts/README.md)                                                               | `validate-document-profiles.mjs --check`  |
-| Representative behavior evidence                       | [`../evaluations/README.md`](../evaluations/README.md)                                                       | Reading the eval index                    |
+| Subject                                                 | Canonical owner                                                                                              | Rechecked by                              |
+| :------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------- | :---------------------------------------- |
+| What this repository is, for a human                    | [`../../README.md`](../../README.md)                                                                         | Reading the root README                   |
+| Product intent, routes, SEO/AEO and AdSense policy      | [`../../PRODUCT.md`](../../PRODUCT.md)                                                                       | Reading the product contract              |
+| Visual design, typography, parallax and CLS authority   | [`../../DESIGN.md`](../../DESIGN.md)                                                                         | Frontend scope loading rule               |
+| Site application code                                   | [`../../src/README.md`](../../src/README.md)                                                                 | `npm run typecheck`, `npm run test:unit`  |
+| Site settings, taxonomy, schemas and content templates  | [`../../config/README.md`](../../config/README.md)                                                           | `npm run validate:config-contracts`       |
+| Prebuild, audit, validation and agent scripts           | [`../../scripts/README.md`](../../scripts/README.md)                                                         | The `package.json` scripts that call them |
+| Test suites (`contracts`, `unit`, `integration`, `e2e`) | [`../../tests/README.md`](../../tests/README.md)                                                             | `npm run test`, `npm run test:e2e`        |
+| Publication pull request review                         | [`../../docs/00.workspace/04.quality/0003-approval.md`](../../docs/00.workspace/04.quality/0003-approval.md) | Reading the approval policy               |
+| Durable, solution-independent outcomes                  | [`../../docs/01.requirements/README.md`](../../docs/01.requirements/README.md)                               | Stage 01 index parity                     |
+| Current structure and durable decisions                 | [`../../docs/02.architecture/README.md`](../../docs/02.architecture/README.md)                               | Stage 02 index parity                     |
+| Active change contracts and their evidence              | [`../../docs/03.specs/README.md`](../../docs/03.specs/README.md)                                             | Stage 03 index parity                     |
+| Operator guides, policies, runbooks                     | [`../../docs/05.operations/README.md`](../../docs/05.operations/README.md)                                   | Stage 05 index parity                     |
+| Non-authoritative research and audits                   | [`../../docs/90.references/README.md`](../../docs/90.references/README.md)                                   | Reading the reference index               |
+| Document shape, profile, and identity                   | [`../../docs/99.templates/README.md`](../../docs/99.templates/README.md)                                     | `validate-document-profiles.mjs --check`  |
+| Shared agent policy                                     | [`../governance/README.md`](../governance/README.md)                                                         | `validate-agent-imports.mjs`              |
+| Role contracts and model bindings                       | [`../roles/README.md`](../roles/README.md)                                                                   | `validate-agent-imports.mjs`              |
+| Reusable workflow procedures                            | [`../skills/README.md`](../skills/README.md)                                                                 | `validate-agent-imports.mjs`              |
+| Reusable prompt contracts                               | [`../prompts/README.md`](../prompts/README.md)                                                               | `validate-document-profiles.mjs --check`  |
+| Representative behavior evidence                        | [`../evaluations/README.md`](../evaluations/README.md)                                                       | Reading the eval index                    |
 
 ## Maintenance
 
@@ -81,7 +81,8 @@ Commands are owned by `package.json`. The composed entry points are
 `npm run prebuild` (`build:media`, `validate:config-contracts`,
 `generate:seo-search`), `npm run verify:export` (static export audit on `./out`),
 `npm run test:e2e` (Playwright checks on `./out`), and `npm run quality:gate`
-(`lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `build`,
+(`lint`, `typecheck`, `validate:public-copy`, `validate:content-structure`,
+`test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`,
 `verify:export`, `test:e2e`).
 
 When an owner in the table above moves, its row is rewritten or removed in the
