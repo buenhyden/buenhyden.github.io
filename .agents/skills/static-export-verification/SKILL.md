@@ -3,7 +3,7 @@ name: "static-export-verification"
 description: "Verify the static export of the site before a release: build it, then check routes, internal links, both languages, the build identity and, when two builds are compared, that the exports are equal. Uses the repository's own build and verify commands and reports their exits. Does not deploy, change content or run the full quality gate."
 metadata:
   title: "Static Export Verification"
-  version: "0.1.3"
+  version: "0.1.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `static-export-verification` procedure. `.claude/skills/static-export-verification` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills; usually `qa-engineer` or `devops-engineer`.
+- **Agents**: Agents routed to this Skill; usually `qa-engineer` or `devops-engineer`.
 - **Paths**: `.agents/skills/static-export-verification/SKILL.md`
 - **Tasks**: Use when a release, or a merged publication pull request, needs evidence that the
   built site is complete and correct.
@@ -119,7 +119,6 @@ The release owner decides the release from this evidence.
 ### Checks
 
 ```bash
-npm run prebuild
 npm run build
 npm run verify:export
 ```

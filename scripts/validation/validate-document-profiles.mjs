@@ -536,10 +536,6 @@ export function validateStage00Frontmatter(options = {}) {
     federatedRegistries,
     targets,
   });
-  // The stage-path parity branch that stood here read `frontmatter.stage` on
-  // `common:governance`. Neither survives: `stage` is forbidden by every
-  // profile, so the forbidden-key check fires first, and no registry has
-  // published that profile since the Stage 00 split.
   const profileFindings = [...result.findings];
   const findings = profileFindings.filter(({ code }) =>
     STAGE_00_BLOCKING_CODES.has(code),

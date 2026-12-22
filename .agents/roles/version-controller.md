@@ -1,6 +1,6 @@
 ---
 title: "version-controller — Version Controller"
-version: "1.3.1"
+version: "1.3.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -22,7 +22,7 @@ workflows are out of scope.
 
 ## Authority
 
-This file is the canonical shared authority for the `version-controller` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `version-controller` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

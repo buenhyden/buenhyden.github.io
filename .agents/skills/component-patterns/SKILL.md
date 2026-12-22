@@ -3,7 +3,7 @@ name: "component-patterns"
 description: "Frontend component composition and state patterns for the `fullstack-website` harness. Use when designing or changing frontend components or their state."
 metadata:
   title: "Component Patterns"
-  version: "1.6.2"
+  version: "1.6.3"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `component-patterns` procedure. `.claude/skills/component-patterns` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/component-patterns/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 

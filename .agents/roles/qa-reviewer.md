@@ -1,10 +1,10 @@
 ---
 title: "qa-reviewer — QA Reviewer"
-version: "2.5.3"
+version: "2.5.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-11-23"
+updated: "2026-12-22"
 artifact_id: "GOV-ROLE-QA-REVIEWER"
 ---
 
@@ -140,8 +140,9 @@ table: the reviewer
 returns findings to `qa-engineer` rather than fixing them, and the verdict
 follows from the listed findings.
 
-Re-run the commands `qa-engineer` reported, in the tree under review, whenever a
-passing claim cannot otherwise be tied to that tree.
+This Role has no shell. When a passing claim cannot be tied to the tree under
+review, ask the caller to re-run the commands `qa-engineer` reported in that
+tree; until then the claim stays unaccepted.
 
 ## Related Documents
 

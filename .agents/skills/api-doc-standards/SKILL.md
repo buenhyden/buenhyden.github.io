@@ -3,7 +3,7 @@ name: "api-doc-standards"
 description: "Standards for documenting request and response contracts, auth, errors, and examples in technical docs. Use when writing or reviewing API reference or endpoint documentation."
 metadata:
   title: "API Documentation Standards"
-  version: "1.6.3"
+  version: "1.6.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `api-doc-standards` procedure. `.claude/skills/api-doc-standards` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/api-doc-standards/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 

@@ -45,7 +45,10 @@ const BINDING_KEYS = ["model", "effort"];
 const PROVIDERS = [...PROVIDER_NAMES];
 // Validate the approved alias tiers without changing the registry projection.
 const MODEL_TIERS = {
-  codex: { planning: ["gpt-6-astra"], working: ["gpt-6-sol", "gpt-6-luna"] },
+  codex: {
+    planning: ["gpt-6.3-astra"],
+    working: ["gpt-6.2-sol", "gpt-6-luna"],
+  },
   claude: { planning: ["fable"], working: ["opus", "sonnet", "haiku"] },
   // Antigravity agent files take a model tier, not a model name.
   antigravity: { planning: ["pro"], working: ["pro", "flash"] },

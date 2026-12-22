@@ -3,7 +3,7 @@ name: "technical-writer"
 description: "Full pipeline for producing technical documentation. An agent team collaborates to cover structure design, body writing, diagrams, technical review, and version management — all in sequence. Use for requests like 'write technical documentation', 'create an API guide', 'write a user manual', 'produce architecture documentation', 'update technical docs', or 'revise and version the guide'. Triggers on: technical docs, API docs, user guides, runbooks, architecture documents."
 metadata:
   title: "Technical Writer — Technical Documentation Pipeline"
-  version: "1.6.4"
+  version: "1.6.5"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `technical-writer` procedure. `.claude/skills/technical-writer` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/technical-writer/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 
@@ -192,9 +192,9 @@ Examples:
 
 **Normal flow:**
 
-> "Write API reference documentation for the `/posts` endpoint. It accepts GET with optional `tag` and `limit` query params, returns a paginated JSON array of posts."
+> "Write a reference for the generated search index `public/search-index.ko.json`: each field, its source and which component reads it."
 
-Expected: structure outline → draft with parameter table → no diagrams → review pass → versioned output.
+Expected: structure outline → draft with field table → no diagrams → review pass → versioned output.
 
 **Error flow:**
 

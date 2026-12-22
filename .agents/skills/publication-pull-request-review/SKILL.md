@@ -3,7 +3,7 @@ name: "publication-pull-request-review"
 description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets, the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the disclosure and dictionary checks, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
 metadata:
   title: "Publication Pull Request Review"
-  version: "1.7.3"
+  version: "1.7.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -86,7 +86,7 @@ PASS only when steps 1 to 5 all pass. Return the verdict in the shape the
 
 A blocker makes the verdict FAIL; the fix belongs to the source repository, which sends a new
 revision of the pull request, and the review restarts on that revision. A required check that
-cannot run (for example, the content contract without its operator-supplied inputs) also makes the
+cannot run (for example, because dependencies are not installed) also makes the
 verdict FAIL, with the reason "check not run", not a claim that the content is wrong.
 
 ## Outputs

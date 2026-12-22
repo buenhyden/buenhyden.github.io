@@ -3,7 +3,7 @@ name: "code-example-patterns"
 description: "Patterns for writing short, correct, and traceable code examples in technical documentation. Use when adding or reviewing code examples in documentation or posts."
 metadata:
   title: "Code Example Patterns"
-  version: "1.6.3"
+  version: "1.6.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `code-example-patterns` procedure. `.claude/skills/code-example-patterns` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/code-example-patterns/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 

@@ -1,6 +1,6 @@
 ---
 title: "Skill 라이브러리"
-version: "2.6.1"
+version: "2.6.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -74,7 +74,7 @@ Out of Scope:
 Provider Discovery and Exposure:
 
 Codex는 이 실제 공통 루트를 사용하고 Claude는 공통 폴더를 가리키는 상대 심볼릭 링크를
-사용합니다. 이전 `.codex/skills` 경로는 유지하지 않습니다. 발견·실제 호출·승인은
+사용합니다. 공급자 전용 사본인 `.codex/skills`는 만들지 않습니다. 발견·실제 호출·승인은
 별도 증거이며 심볼릭 링크만으로 호출을 입증할 수 없습니다.
 
 공급자별 지원과 명시적 호출 조건은 [Codex](../../.codex/provider.md)와
@@ -90,7 +90,7 @@ Codex는 이 실제 공통 루트를 사용하고 Claude는 공통 폴더를 가
 
 ### Entry Points
 
-이 영역을 사용하거나 수정할 때 아래 Transition and Exit의 정규 진입점을 따릅니다.
+이 영역을 사용하거나 수정할 때 아래 이름·배치 규칙과 Checks의 검증을 따릅니다.
 
 Naming and Layout:
 

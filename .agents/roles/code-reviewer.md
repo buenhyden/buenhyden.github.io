@@ -1,6 +1,6 @@
 ---
 title: "code-reviewer — Code Reviewer"
-version: "1.4.12"
+version: "1.4.13"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -21,7 +21,7 @@ vulnerabilities, spec compliance, and architectural consistency.
 
 ## Authority
 
-This file is the canonical shared authority for the `code-reviewer` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `code-reviewer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 

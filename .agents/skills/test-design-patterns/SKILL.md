@@ -3,7 +3,7 @@ name: "test-design-patterns"
 description: "Patterns for writing stable, purposeful tests with clear setup, assertions, and failure intent. Use when writing or reviewing tests for clarity and stability."
 metadata:
   title: "Test Design Patterns"
-  version: "1.5.1"
+  version: "1.5.2"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -19,7 +19,7 @@ metadata:
 
 This shared skill contract owns the `test-design-patterns` procedure. `.claude/skills/test-design-patterns` is a symlink to this folder, so this file is the only body and no provider copy exists.
 
-- **Agents**: Agents routed through Stage 00 skills.
+- **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/test-design-patterns/SKILL.md`
 - **Tasks**: Use when the skill description matches the current task.
 

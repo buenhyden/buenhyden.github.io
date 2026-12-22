@@ -3,7 +3,7 @@ name: "fullstack-website"
 description: "Active fullstack website development harness orchestrator for product planning, UX, frontend architecture, frontend implementation, backend/API design, QA, release, and security review. Use for website-specific feature delivery planning and approved implementation."
 metadata:
   title: "Fullstack Website — Development Harness"
-  version: "1.9.3"
+  version: "1.9.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -19,7 +19,7 @@ metadata:
 
 This active skill defines the orchestrator workflow for the `fullstack-website` harness. It is website-specific and static-export aware, with explicit product, UX, frontend, backend/API, QA, release, and security review lanes.
 
-- **Agents**: Stage 00 agents routed through an active fullstack website workflow.
+- **Agents**: Agents routed through an active fullstack website workflow.
 - **Paths**: `.agents/skills/fullstack-website/SKILL.md`, an approved executing Spec package when required, and approved web implementation surfaces.
 - **Tasks**: Use when a request needs website feature planning, UX design, React/Next.js implementation planning, API contract design, QA, release evidence, and security review.
 

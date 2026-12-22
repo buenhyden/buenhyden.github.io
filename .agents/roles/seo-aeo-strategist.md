@@ -1,6 +1,6 @@
 ---
 title: "seo-aeo-strategist - SEO/AEO Strategist"
-version: "1.2.2"
+version: "1.2.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -21,7 +21,7 @@ instead of redefining the role.
 
 ## Authority
 
-This file is the canonical shared authority for the `seo-aeo-strategist` role within its declared Stage 00 scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+This file is the canonical shared authority for the `seo-aeo-strategist` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
 
 ## Applies To
 
