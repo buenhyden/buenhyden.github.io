@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.9.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.8.0...buenhyden.github.io-v0.9.0) (2026-12-22)
+
+
+### Features
+
+* **design-system:** move to @buenhyden/design-system 3.0.0 ([ed07490](https://github.com/buenhyden/buenhyden.github.io/commit/ed07490c869ea9456e4395d7b2448cb3e0e137c7))
+* **design-system:** move to @buenhyden/design-system 3.0.0 ([5262152](https://github.com/buenhyden/buenhyden.github.io/commit/5262152db72de9256ea39419e95c699813b51ab2))
+* **design-system:** Promote design system 3.0.0 to main ([8ca2725](https://github.com/buenhyden/buenhyden.github.io/commit/8ca2725c6f21a81adb3dc71f8211c45db1973e5e))
+
+
+### Bug Fixes
+
+* **content:** keep the entry title as the page's only h1 ([6849ab7](https://github.com/buenhyden/buenhyden.github.io/commit/6849ab7cdf34cf41927554f792163286ce16c2ab))
+* **content:** keep the entry title as the page's only h1 ([d32c538](https://github.com/buenhyden/buenhyden.github.io/commit/d32c538808305020815a60d30a419d8dd78a968e))
+* **content:** Promote the single entry h1 and dependency updates to main ([302b0a9](https://github.com/buenhyden/buenhyden.github.io/commit/302b0a98c91888bc2810fa0841aed10926a50af9))
+
 ## [0.8.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.7.2...buenhyden.github.io-v0.8.0) (2026-12-21)
 
 
