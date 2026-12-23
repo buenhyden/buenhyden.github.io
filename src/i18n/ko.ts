@@ -98,6 +98,7 @@ export const koDictionary: BlogDictionary = {
     expandTocPrefix: "전체 목차 펼치기",
     collapseToc: "목차 접기",
     fontSizeLabel: "본문 글자 크기",
+    fontSizes: { sm: "작게", md: "보통", lg: "크게", xl: "아주 크게" },
     readingTimeSuffix: "분 읽기",
     prevLabel: "이전 글",
     nextLabel: "다음 글",
@@ -108,11 +109,19 @@ export const koDictionary: BlogDictionary = {
     relatedExperiences: "관련 연대기",
     copyLink: "링크 복사",
     copiedLink: "복사됨",
+    copyFailed: "복사하지 못했습니다",
     adFallbackKicker: "Editorial Series",
     adFallbackTitle: "AI 에이전트 시스템 설계 노트 연재",
     adFallbackDesc:
       "에이전트 메모리 경계, 조회·재검증, 다층 LLM 평가, MCP 프로토콜 책임 분담을 한 흐름으로 이어 읽어보세요.",
     adFallbackCta: "기술 서재 이어보기",
+  },
+  prose: {
+    copyLabel: "복사",
+    copiedLabel: "복사됨",
+    copyFailedLabel: "복사하지 못했습니다",
+    zoomLabel: "그림 크게 보기",
+    closeLabel: "닫기",
   },
   about: {
     kicker: "About & Practice",

@@ -583,7 +583,7 @@ function BlogShellInner({
         header={headerNode}
         footer={footerNode}
       >
-        <div className="min-h-[70vh] w-full">{children}</div>
+        <div className="min-h-page w-full">{children}</div>
       </CanonicalShell>
 
       <CommandPaletteModal

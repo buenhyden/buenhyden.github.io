@@ -1,3 +1,5 @@
+import type { ReaderSize } from "@buenhyden/design-system";
+
 export interface BlogDictionary {
   locale: "ko" | "en";
   siteTitle: string;
@@ -72,6 +74,7 @@ export interface BlogDictionary {
     expandTocPrefix: string;
     collapseToc: string;
     fontSizeLabel: string;
+    fontSizes: Record<ReaderSize, string>;
     readingTimeSuffix: string;
     prevLabel: string;
     nextLabel: string;
@@ -82,10 +85,19 @@ export interface BlogDictionary {
     relatedExperiences: string;
     copyLink: string;
     copiedLink: string;
+    copyFailed: string;
     adFallbackKicker: string;
     adFallbackTitle: string;
     adFallbackDesc: string;
     adFallbackCta: string;
+  };
+  /** Spread into `ArticleProse`, so the keys are its prop names. */
+  prose: {
+    copyLabel: string;
+    copiedLabel: string;
+    copyFailedLabel: string;
+    zoomLabel: string;
+    closeLabel: string;
   };
   about: {
     kicker: string;

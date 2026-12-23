@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useSyncExternalStore } from "react";
+import { CheckboxField } from "@buenhyden/design-system";
 
 export const ADSENSE_CLIENT_ID =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || "";
@@ -73,29 +74,36 @@ export function AdConsentControl({
   label: string;
   hint: string;
 }) {
+  const id = useId();
   const granted = useAdConsent();
-  const hintId = useId();
   if (!ADSENSE_CLIENT_ID) return null;
 
   return (
-    <section className="rounded-xl border border-rim bg-canvas-subtle/50 p-4 sm:p-5">
-      <h3 className="break-keep text-sm font-semibold text-ink">{title}</h3>
-      <label className="mt-1.5 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink">
-        <input
-          type="checkbox"
-          className="h-5 w-5 shrink-0 accent-accent"
-          aria-describedby={hintId}
-          checked={granted}
-          onChange={(event) => saveConsent(event.target.checked)}
-        />
-        {label}
-      </label>
+    <div
+      role="group"
+      aria-labelledby={`${id}-title`}
+      aria-describedby={`${id}-hint`}
+      className="rounded-xl border border-rim bg-canvas-subtle/50 p-4 sm:p-5"
+    >
+      <h3
+        id={`${id}-title`}
+        className="break-keep text-sm font-semibold text-ink"
+      >
+        {title}
+      </h3>
+      {/* Not the field's own hint: that one is inside the label, so a click on it consents. */}
       <p
-        id={hintId}
-        className="mt-1.5 text-xs leading-relaxed text-ink-secondary"
+        id={`${id}-hint`}
+        className="mt-1.5 break-keep text-xs leading-relaxed text-ink-secondary"
       >
         {hint}
       </p>
-    </section>
+      <CheckboxField
+        className="mt-3"
+        checked={granted}
+        onChange={saveConsent}
+        label={label}
+      />
+    </div>
   );
 }

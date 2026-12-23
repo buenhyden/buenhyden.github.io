@@ -71,7 +71,7 @@ function AdSenseLazyMount({
 
   if (!activated) {
     return (
-      <div className="flex h-full min-h-[120px] items-center justify-center font-mono text-xs text-ink-muted">
+      <div className="flex h-full min-h-30 items-center justify-center font-mono text-xs text-ink-muted">
         Sponsored slot reserved
       </div>
     );
@@ -79,8 +79,7 @@ function AdSenseLazyMount({
 
   return (
     <ins
-      className="adsbygoogle block w-full"
-      style={{ display: "block", minHeight: "120px" }}
+      className="adsbygoogle block min-h-30 w-full"
       data-ad-client={clientId}
       data-ad-slot={adSlotId || "auto"}
       data-ad-format="auto"
@@ -123,8 +122,8 @@ export function BlogEditorialAdSlot({
 
   const minHeightClass =
     variant === "article-sidebar" || variant === "sidebar-companion"
-      ? "min-h-[250px]"
-      : "min-h-[160px]";
+      ? "min-h-62.5" // 250px, the sidebar reservation in DESIGN.md
+      : "min-h-ad-slot";
 
   const consented = useAdConsent();
   const useAdSense = Boolean(ADSENSE_CLIENT_ID) && consented && !adFailed;

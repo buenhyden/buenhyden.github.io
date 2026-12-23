@@ -155,7 +155,7 @@ export function HomeLandingView({
             </h2>
             <Link
               href={`/${locale}/archive/`}
-              className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-accent hover:text-ink"
+              className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-ink-secondary hover:text-ink"
             >
               <span>{dict.home.viewAllArchive}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -205,8 +205,8 @@ export function HomeLandingView({
                   data-category={s.topic}
                   className="rounded-2xl border border-rim bg-canvas-subtle/50 p-6 sm:p-7"
                 >
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-category">
-                    <Layers className="h-3.5 w-3.5" />
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-secondary">
+                    <Layers className="h-3.5 w-3.5 text-category" />
                     <span>{dict.topics[s.topic].label}</span>
                     <span aria-hidden="true">·</span>
                     <span>{s.totalParts} parts</span>
@@ -227,7 +227,7 @@ export function HomeLandingView({
                           href={`/${locale}/entries/${entrySlug}/?from=${s.topic}`}
                           className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rim bg-surface px-3 py-1.5 text-xs text-ink transition-colors hover:border-category"
                         >
-                          <span className="font-mono text-category">
+                          <span className="font-mono text-ink-secondary">
                             {String(idx + 1).padStart(2, "0")}.
                           </span>
                           <span className="line-clamp-1">{matched.title}</span>
@@ -252,7 +252,7 @@ export function HomeLandingView({
             </h2>
             <Link
               href={`/${locale}/pages/projects/`}
-              className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-accent hover:text-ink"
+              className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-ink-secondary hover:text-ink"
             >
               <span>{dict.home.viewAllProjects}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -268,10 +268,10 @@ export function HomeLandingView({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
-                    <span className="text-accent">{proj.domain}</span>
+                    <span className="text-ink">{proj.domain}</span>
                     <span className="tabular-nums">{proj.period}</span>
                   </div>
-                  <h3 className="mt-2 font-serif text-lg font-semibold text-ink group-hover:text-accent">
+                  <h3 className="mt-2 font-serif text-lg font-semibold text-ink underline-offset-4 group-hover:underline">
                     {proj.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-secondary">

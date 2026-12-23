@@ -7,6 +7,7 @@ import {
   PRETENDARD_CDN_STYLESHEET_URL,
 } from "@buenhyden/design-system/core/fonts";
 import { createThemeBootstrapScript } from "@buenhyden/design-system/core/theme-bootstrap";
+import { THEME_SKIN_TOKENS } from "@buenhyden/design-tokens";
 import { SITE_METADATA_BASE } from "@/lib/seo";
 import "./globals.css";
 
@@ -36,8 +37,14 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf7f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0e14" },
+    {
+      media: "(prefers-color-scheme: light)",
+      color: THEME_SKIN_TOKENS.blog.light.canvas,
+    },
+    {
+      media: "(prefers-color-scheme: dark)",
+      color: THEME_SKIN_TOKENS.blog.dark.canvas,
+    },
   ],
 };
 
@@ -63,6 +70,7 @@ export default function RootLayout({
     <html
       lang="ko"
       data-skin="blog"
+      data-scroll-behavior="smooth"
       data-color-mode="light"
       data-site-signature={siteSignature}
       data-source-sha={sourceSha}
@@ -84,7 +92,7 @@ export default function RootLayout({
         <link rel="stylesheet" href={LATIN_MONO_CDN_STYLESHEET_URL} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-accent-soft selection:text-accent">
+      <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-accent-soft selection:text-ink">
         {children}
       </body>
     </html>

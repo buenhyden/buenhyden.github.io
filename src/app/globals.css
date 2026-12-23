@@ -4,65 +4,9 @@
 @import "katex/dist/katex.min.css";
 @import "@buenhyden/design-tokens/css/tailwind-theme.css";
 @import "@buenhyden/design-tokens/css/themes/blog.css";
+@import "@buenhyden/design-system/styles/site-base.css";
 @import "@buenhyden/design-system/styles/parallax-motion.css";
 @import "@buenhyden/design-system/styles/prose.css";
 @import "@buenhyden/design-system/styles/print-reader.css";
 
 @source "../../node_modules/@buenhyden/design-system/dist";
-
-@layer base {
-  html {
-    scroll-padding-top: 5.5rem;
-    color-scheme: light dark;
-    background-color: var(--nb-canvas);
-    color: var(--nb-ink);
-  }
-
-  html:has(> head > meta[name="color-scheme"][content="light"]),
-  html[data-color-mode="light"] {
-    color-scheme: light;
-  }
-
-  html:has(> head > meta[name="color-scheme"][content="dark"]),
-  html[data-color-mode="dark"] {
-    color-scheme: dark;
-  }
-
-  body {
-    background-color: var(--nb-canvas);
-    color: var(--nb-ink);
-    font-family: var(--font-sans);
-    /* clip, not hidden: hidden makes body a scroll box and breaks position: sticky. */
-    overflow-x: clip;
-    text-rendering: optimizeLegibility;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--nb-accent);
-    outline-offset: 2px;
-  }
-}
-
-/* ============================================================================
- * Blog-Specific Editorial Prose Refinements
- * (Base `.ds-prose` / `.reader-article-prose`, `[data-reader-size]` scale, and
- * Shiki `--shiki-light` / `--shiki-dark` rules come from
- * `@buenhyden/design-system/styles/prose.css`.)
- * ============================================================================ */
-
-/* Entry H1 is rendered in SubpageParallaxStage; suppress duplicate markdown H1 */
-.reader-article-prose h1 {
-  display: none;
-}
-
-/* Korean phrase-preserving line wrap inside long-form prose */
-.reader-article-prose p {
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-
-/* Prevent wide markdown tables from causing horizontal scroll overflow on 375px viewports */
-.reader-article-prose table {
-  display: block;
-  overflow-x: auto;
-}
