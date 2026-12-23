@@ -99,6 +99,18 @@ describe("AdSense consent", () => {
     expect(reload).toHaveBeenCalled();
   });
 
+  it("does not take a click on the explanation as consent", async () => {
+    const mode = await renderPage("ca-pub-test");
+    const group = screen.getByRole("group");
+    const hint = document.getElementById(
+      group.getAttribute("aria-describedby")!,
+    );
+
+    fireEvent.click(hint!);
+    expect(window.localStorage.getItem(CONSENT_KEY)).toBeNull();
+    expect(mode()).toBe("editorial-fallback");
+  });
+
   it.each(["storage", "pageshow"])(
     "reloads a page that already runs ads when a %s event reveals withdrawal elsewhere",
     async (type) => {

@@ -103,6 +103,7 @@ export const enDictionary: BlogDictionary = {
     expandTocPrefix: "Show all sections",
     collapseToc: "Collapse sections",
     fontSizeLabel: "Reader font size",
+    fontSizes: { sm: "Small", md: "Medium", lg: "Large", xl: "Extra large" },
     readingTimeSuffix: "min read",
     prevLabel: "Previous",
     nextLabel: "Next",
@@ -113,11 +114,19 @@ export const enDictionary: BlogDictionary = {
     relatedExperiences: "Related Chronicle",
     copyLink: "Copy link",
     copiedLink: "Copied",
+    copyFailed: "Could not copy",
     adFallbackKicker: "Editorial Series",
     adFallbackTitle: "AI Agent Systems Architecture Notes",
     adFallbackDesc:
       "Continue exploring memory boundaries, retrieval revalidation, multi-grader LLM evaluations, and MCP tool architecture.",
     adFallbackCta: "Explore Tech Archive",
+  },
+  prose: {
+    copyLabel: "Copy",
+    copiedLabel: "Copied",
+    copyFailedLabel: "Could not copy",
+    zoomLabel: "Enlarge picture",
+    closeLabel: "Close",
   },
   about: {
     kicker: "About & Practice",

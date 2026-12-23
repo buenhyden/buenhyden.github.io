@@ -3,11 +3,14 @@
 import React, { useMemo, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Lock, Mail } from "lucide-react";
 import {
+  ActionButton,
   AppLink as Link,
+  ArticleProse,
   ContactChannelsCard,
   ExternalLinksBar,
   FilterChipBar,
   OverlappingDeck,
+  SectionSubNav,
   SubpageParallaxStage,
   useUrlSyncedFacetState,
   type ContactChannelItem,
@@ -65,26 +68,14 @@ function ProfileSubNavBar({
       href: `/${locale}/pages/skills/`,
     },
   ];
+  // Wrap on phones too: the package's row scrolls sideways there and can hide the current page.
+  // Nothing scrolls then, so drop the edge fade, which would blur the last item.
   return (
-    <nav
-      aria-label={dict.nav.aboutSectionHeading}
-      className="mb-8 flex flex-wrap gap-2 border-b border-rim pb-4"
-    >
-      {items.map((item) => (
-        <Link
-          key={item.id}
-          href={item.href}
-          aria-current={active === item.id ? "page" : undefined}
-          className={`inline-flex min-h-10 items-center rounded-xl border px-4 py-2 text-xs font-medium transition-colors ${
-            active === item.id
-              ? "border-accent bg-accent-soft text-accent"
-              : "border-rim bg-surface text-ink-secondary hover:border-accent hover:text-ink"
-          }`}
-        >
-          {item.label}
-        </Link>
-      ))}
-    </nav>
+    <SectionSubNav
+      className="*:flex-wrap *:mask-none!"
+      ariaLabel={dict.nav.aboutSectionHeading}
+      items={items.map((item) => ({ ...item, active: item.id === active }))}
+    />
   );
 }
 
@@ -151,9 +142,10 @@ export function AboutView({
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 lg:col-span-7">
-            <div
-              className="reader-article-prose ds-prose"
-              dangerouslySetInnerHTML={{ __html: page.rendered.html }}
+            <ArticleProse
+              html={page.rendered.html}
+              isTitleHidden
+              {...dict.prose}
             />
           </div>
 
@@ -168,14 +160,14 @@ export function AboutView({
               copiedLabel={dict.about.copiedLabel}
               headerAction={
                 !emailRevealed ? (
-                  <button
-                    type="button"
+                  <ActionButton
+                    variant="secondary"
+                    size="sm"
+                    leadingIcon={<Mail className="h-3.5 w-3.5 text-accent" />}
                     onClick={() => setEmailRevealed(true)}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rim bg-surface px-3 py-1.5 font-mono text-xs font-medium text-ink transition-colors hover:border-accent"
                   >
-                    <Mail className="h-3.5 w-3.5 text-accent" />
-                    <span>{dict.about.revealEmailLabel}</span>
-                  </button>
+                    {dict.about.revealEmailLabel}
+                  </ActionButton>
                 ) : undefined
               }
             />
@@ -273,7 +265,7 @@ export function ExperiencesView({
               className="rounded-2xl border border-rim bg-canvas-subtle/50 p-6 sm:p-7"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                <span className="rounded-md border border-rim bg-surface px-2.5 py-0.5 text-accent">
+                <span className="rounded-md border border-rim bg-surface px-2.5 py-0.5 text-ink">
                   {trackLabel(exp.track)}
                 </span>
                 <span className="text-ink-muted">{exp.workingPeriod}</span>
@@ -376,7 +368,7 @@ export function ProjectsHubView({
           state.visibility === "all" &&
           featured.length > 0 && (
             <section className="mb-10">
-              <p className="mb-4 font-mono text-xs text-accent">
+              <p className="mb-4 font-mono text-xs text-ink-secondary">
                 {dict.about.featuredBadge}
               </p>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -387,10 +379,10 @@ export function ProjectsHubView({
                     className="group rounded-2xl border border-rim bg-canvas-subtle/60 p-6 transition-colors hover:border-accent"
                   >
                     <div className="flex items-center justify-between font-mono text-xs text-ink-muted">
-                      <span className="text-accent">{proj.domain}</span>
+                      <span className="text-ink">{proj.domain}</span>
                       <span className="tabular-nums">{proj.period}</span>
                     </div>
-                    <h2 className="mt-2 font-serif text-lg font-semibold text-ink group-hover:text-accent">
+                    <h2 className="mt-2 font-serif text-lg font-semibold text-ink underline-offset-4 group-hover:underline">
                       {proj.title}
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
@@ -448,10 +440,10 @@ export function ProjectsHubView({
             >
               <div>
                 <div className="flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
-                  <span className="text-accent">{proj.domain}</span>
+                  <span className="text-ink">{proj.domain}</span>
                   <span>{proj.period}</span>
                 </div>
-                <h3 className="mt-2 font-serif text-base font-semibold text-ink group-hover:text-accent">
+                <h3 className="mt-2 font-serif text-base font-semibold text-ink underline-offset-4 group-hover:underline">
                   {proj.title}
                 </h3>
                 <p className="mt-1.5 text-sm text-ink-secondary">
@@ -498,7 +490,7 @@ export function ProjectDetailView({
         eyebrow={
           <Link
             href={`/${locale}/pages/projects/`}
-            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-category hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{dict.about.projectsTitle}</span>
@@ -506,9 +498,7 @@ export function ProjectDetailView({
         }
         metaLine={
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-secondary">
-            <span className="font-semibold text-category">
-              {project.domain}
-            </span>
+            <span className="font-semibold text-ink">{project.domain}</span>
             <span aria-hidden="true">·</span>
             <span>{project.period}</span>
             <span aria-hidden="true">·</span>
@@ -526,9 +516,10 @@ export function ProjectDetailView({
       <OverlappingDeck>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 lg:col-span-8">
-            <div
-              className="reader-article-prose ds-prose"
-              dangerouslySetInnerHTML={{ __html: project.rendered.html }}
+            <ArticleProse
+              html={project.rendered.html}
+              isTitleHidden
+              {...dict.prose}
             />
           </div>
 
@@ -648,13 +639,13 @@ export function SkillsHubView({
             >
               <div>
                 <div className="flex items-center justify-between font-mono text-xs text-ink-muted">
-                  <span className="text-accent">{skill.code}</span>
+                  <span className="text-ink">{skill.code}</span>
                   <span>
                     {skill.backlinks.projects.length}{" "}
                     {dict.about.evidenceProjects}
                   </span>
                 </div>
-                <h2 className="mt-2 font-serif text-xl font-semibold text-ink group-hover:text-accent">
+                <h2 className="mt-2 font-serif text-xl font-semibold text-ink underline-offset-4 group-hover:underline">
                   {skill.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
@@ -714,14 +705,14 @@ export function SkillDetailView({
         eyebrow={
           <Link
             href={`/${locale}/pages/skills/`}
-            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-category hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{dict.about.skillsTitle}</span>
           </Link>
         }
         metaLine={
-          <div className="font-mono text-xs text-category">
+          <div className="font-mono text-xs text-ink-secondary">
             {skill.code} · {skill.domainName}
           </div>
         }
@@ -743,7 +734,7 @@ export function SkillDetailView({
                   key={tier.key}
                   className="rounded-2xl border border-rim bg-canvas-subtle/50 p-4"
                 >
-                  <p className="font-mono text-xs font-semibold text-category">
+                  <p className="font-mono text-xs font-semibold text-ink">
                     {tier.label}
                   </p>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
@@ -760,9 +751,10 @@ export function SkillDetailView({
               ))}
             </div>
 
-            <div
-              className="reader-article-prose ds-prose"
-              dangerouslySetInnerHTML={{ __html: skill.rendered.html }}
+            <ArticleProse
+              html={skill.rendered.html}
+              isTitleHidden
+              {...dict.prose}
             />
           </div>
 
@@ -770,7 +762,7 @@ export function SkillDetailView({
             <div className="rounded-2xl border border-rim bg-canvas-subtle/50 p-5 text-xs space-y-4">
               {skill.backlinks.projects.length > 0 && (
                 <div className="space-y-2">
-                  <p className="font-mono text-xs font-semibold text-category">
+                  <p className="font-mono text-xs font-semibold text-ink">
                     {dict.about.evidenceProjects} (
                     {skill.backlinks.projects.length})
                   </p>
@@ -791,7 +783,7 @@ export function SkillDetailView({
 
               {skill.backlinks.entries.length > 0 && (
                 <div className="border-t border-rim pt-3 space-y-2">
-                  <p className="font-mono text-xs font-semibold text-category">
+                  <p className="font-mono text-xs font-semibold text-ink">
                     {dict.about.evidenceEntries} (
                     {skill.backlinks.entries.length})
                   </p>
@@ -838,7 +830,7 @@ export function PrivacyView({
         eyebrow={
           <Link
             href={`/${locale}/`}
-            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-accent hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>buenhyden</span>
@@ -854,10 +846,7 @@ export function PrivacyView({
       />
 
       <OverlappingDeck>
-        <div
-          className="reader-article-prose ds-prose max-w-[68ch]"
-          dangerouslySetInnerHTML={{ __html: page.rendered.html }}
-        />
+        <ArticleProse html={page.rendered.html} isTitleHidden {...dict.prose} />
       </OverlappingDeck>
     </div>
   );
