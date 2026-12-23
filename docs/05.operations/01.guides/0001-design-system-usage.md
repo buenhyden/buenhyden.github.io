@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.5.2"
+version: "1.6.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -40,7 +40,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 - 저장소 루트에서 Node.js 26(`.nvmrc` 기준)과 설치된 의존성(`npm ci`)이 준비되어 있어야 합니다.
 - 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.1.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
-- 설치 토큰: 로컬에서는 `read:packages` 권한만 가진 개인 토큰을 자신의 `~/.npmrc`에 `//npm.pkg.github.com/:_authToken=<토큰>`으로 둡니다. 저장소에는 넣지 않습니다. CI는 실행마다 발급되는 `github.token`을 쓰므로 secret 등록이 필요 없습니다. 두 패키지의 설정(Manage Actions access)에 이 저장소의 읽기 권한이 있어야 합니다.
+- 설치 토큰: 로컬에서는 `read:packages` 권한만 가진 개인 토큰(classic)이 필요합니다. 등록과 설치는 아래 [로컬 설치 절차](#7-로컬-설치-절차)를 따릅니다. 저장소에는 넣지 않습니다. CI는 실행마다 발급되는 `github.token`을 쓰므로 secret 등록이 필요 없습니다. 두 패키지의 설정(Manage Actions access)에 이 저장소의 읽기 권한이 있어야 합니다.
 - 외부 포크의 PR은 비공개 패키지를 설치할 수 없어 CI가 실패합니다. 운영자가 내용을 검토한 뒤 저장소 안의 브랜치로 옮겨 실행합니다.
 - 스타일 진입점: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/BlogShell.tsx`가 현재 소비 경계입니다.
 - `src/`와 `tests/` 수정은 승인된 기능 작업 범위(`feature/*` → `dev`) 안에서 수행하며, 패키지 자체의 수정은 디자인 시스템 원본 저장소에서 하고 새 버전으로 받습니다.
@@ -137,10 +137,44 @@ npm run test:e2e
 
 4. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
 
+###### 7. 로컬 설치 절차
+
+패키지는 GitHub Packages 레지스트리에서 `npm ci`로만 받습니다. 릴리스 파일을 직접 풀거나 `package-lock.json`의 해시를 손으로 고치지 않습니다. 1~2단계는 PC마다 한 번, 토큰이 만료되면 다시 합니다.
+
+1. GitHub의 Settings → Developer settings → Personal access tokens → Tokens (classic)에서 토큰을 만듭니다. 권한은 `read:packages` 하나만 고르고 만료일을 정합니다. GitHub Packages는 fine-grained 토큰을 받지 않습니다.
+2. 자신의 터미널에서 아래 명령을 실행하고, 사용자 이름에 GitHub 계정, 비밀번호에 토큰을 입력합니다. npm이 토큰을 사용자 폴더의 `.npmrc`에 저장합니다. 토큰을 명령줄, 채팅, 저장소의 `.npmrc`에 쓰지 않습니다.
+
+   ```bash
+   npm login --scope=@buenhyden --auth-type=legacy --registry=https://npm.pkg.github.com
+   ```
+
+3. 두 패키지를 읽을 수 있는지 확인합니다. 버전과 해시가 나와야 합니다.
+
+   ```bash
+   npm view @buenhyden/design-tokens@3.1.0 version dist.integrity
+   npm view @buenhyden/design-system@3.1.0 version dist.integrity
+   ```
+
+4. 실행 중인 개발 서버를 끄고 lockfile대로 설치합니다. `npm ci`는 `node_modules`를 지우고 다시 만들며, 받은 파일의 해시가 lockfile과 다르면 멈춥니다.
+
+   ```bash
+   npm ci
+   npm ls @buenhyden/design-tokens @buenhyden/design-system
+   git status --short
+   ```
+
+   두 패키지가 `package.json`과 같은 버전으로 나오고, `package.json`과 `package-lock.json`이 바뀌지 않아야 합니다.
+
+5. 버전이 바뀌었으면 `.next/cache/webpack` 폴더를 지우고, 위 갱신 절차의 검증 명령을 실행합니다.
+
 #### Troubleshooting
 
 ##### Symptoms
 
+- **`npm ci`나 `npm view`가 `E401`로 실패함**: 토큰이 등록되지 않았거나 만료됐습니다. 로컬 설치 절차의 1~2단계를 다시 합니다.
+- **`npm ci`가 `E403`이나 `E404`로 실패함**: 토큰에 `read:packages` 권한이 없거나 계정에 패키지 읽기 권한이 없습니다. 버전 번호가 실제로 있는지도 확인합니다.
+- **`npm ci`가 `EPERM`으로 실패함(Windows)**: 이 저장소의 개발 서버 같은 프로그램이 `node_modules`의 파일을 쓰고 있습니다. 이때 `node_modules`는 일부만 지워진 상태로 남습니다. 그 프로그램을 끄고 `npm ci`를 처음부터 다시 실행합니다.
+- **`npm ci`가 `EINTEGRITY`로 실패함**: 받은 파일이 lockfile의 해시와 다릅니다. 해시를 손으로 고치지 말고 멈춘 뒤 `hy.design-system`의 릴리스를 확인합니다.
 - **한글 제목·본문이 시스템 폰트로 폴백됨**: `src/app/layout.tsx` `<head>`의 `MaruBuri` WOFF2 `@font-face`(`hangeul_static/webfont/MaruBuri/`) 또는 `pretendardvariable-dynamic-subset.min.css` `<link rel="stylesheet">`가 빠지거나 404 URL을 참조할 때 발생합니다.
 - **패럴랙스가 평면적으로 보이거나 모든 레이어가 같은 방향으로 움직임**: `src/app/globals.css`에서 `@buenhyden/design-system/styles/parallax-motion.css` import가 누락되었거나 수동 `.ds-plane` 규칙이 `parallax-motion.css`를 덮어쓴 경우입니다.
 - **모바일 `375–390px`에서 주제 카드 텍스트가 좌우로 잘림**: `PortalWindowCarousel` 양옆 `<`/`>` 버튼이 모바일 트랙 폭을 좁혀 고정 폭 카드가 클리핑되는 경우입니다.
