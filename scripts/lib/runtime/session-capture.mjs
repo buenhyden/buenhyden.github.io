@@ -292,13 +292,14 @@ export function captureEvent({
   }
   let indexed;
   let purgeDue = false;
+  let failure;
   try {
     // Near the size limit, make room first; a closed store spools the event.
     if (
       sessionStorageBytes(root) >=
       SESSION_LIMITS.bytes - SESSION_LIMITS.content
     )
-      purgeSessions(root, { now });
+      purgeSessions(root, { now, daily: false });
     const done = [];
     indexed = withSessionTransaction(root, (db) => {
       const meta = storeMeta(db);
@@ -315,16 +316,20 @@ export function captureEvent({
     });
     for (const consumed of done) fs.rmSync(consumed, { force: true });
   } catch (error) {
-    if (!PENDABLE.has(error?.code)) throw error;
-    return spoolPending(root, record, identityInput, error.code, admitted);
+    if (PENDABLE.has(error?.code))
+      return spoolPending(root, record, identityInput, error.code, admitted);
+    if (!purgeDue) throw error;
+    failure = error;
   }
-  // Retention runs once a day, after the event is stored. A failure here is
-  // reported as degraded capture, and the next event tries again. Events left
-  // pending by sessions that ended are ingested first, so they expire too.
+  // Retention runs once a day, after the event is stored or a full store refused
+  // it. A failure here is reported as degraded capture, and the next event tries
+  // again. Events left pending by sessions that ended are ingested first, so they
+  // expire too.
   if (purgeDue) {
     ingestAllPending(root, { now });
     purgeSessions(root, { now });
   }
+  if (failure) throw failure;
   return indexed;
 }
 
@@ -444,8 +449,10 @@ function ingestPending(db, root, provider, sessionId, meta, now) {
           meta,
         );
         db.exec("RELEASE pending_event");
-      } catch {
+      } catch (error) {
         db.exec("ROLLBACK TO pending_event; RELEASE pending_event");
+        // A full store is not the envelope's fault: keep the file for later.
+        if (error?.code === "QUOTA_EXCEEDED") throw error;
         refused += 1;
       }
     }
@@ -559,7 +566,10 @@ function captureRecord(
     sessionStorageBytes(root) + Buffer.byteLength(JSON.stringify(indexed)) >
     SESSION_LIMITS.bytes
   )
-    throw new Error("Session body quota exceeded; capture gap, no raw spill.");
+    throw Object.assign(
+      new Error("Session body quota exceeded; capture gap, no raw spill."),
+      { code: "QUOTA_EXCEEDED" },
+    );
   storeEvent(db, indexed, { generation: meta.generation });
   if (indexed.summary) addTurnSummary(db, sessionKey, turn, indexed.summary);
   return indexed;

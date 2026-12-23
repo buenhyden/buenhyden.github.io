@@ -25,7 +25,7 @@ for (const vp of VIEWPORTS) {
     });
     test.afterEach(() => expect(pageErrors).toEqual([]));
 
-    test("the landing page has no overflow, a pinned hero and loaded images", async ({
+    test("the landing page has no overflow and the expected layout", async ({
       page,
     }) => {
       await page.goto("/", { waitUntil: "networkidle" });
@@ -97,8 +97,12 @@ for (const vp of VIEWPORTS) {
       expect(landingChecks.portalImgCount).toBe(12);
       expect(landingChecks.portalCardFitsTrack).toBe(true);
       expect(landingChecks.planes).toEqual([true, true, true]);
+    });
 
-      // The hero stage stays pinned while its track scrolls.
+    test("the landing hero stays pinned while its track scrolls", async ({
+      page,
+    }) => {
+      await page.goto("/", { waitUntil: "networkidle" });
       await page.evaluate(() => window.scrollTo(0, 200));
       await expect
         .poll(() =>
@@ -111,7 +115,10 @@ for (const vp of VIEWPORTS) {
           ]),
         )
         .toEqual([200, 0]);
+    });
 
+    test("the landing images all load", async ({ page }) => {
+      await page.goto("/", { waitUntil: "networkidle" });
       // Materialize lazy / content-visibility:auto images across scroll height
       await page.evaluate(async () => {
         const step = Math.max(300, window.innerHeight);

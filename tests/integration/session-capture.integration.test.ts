@@ -6,14 +6,18 @@ import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   captureEvent,
+  ingestAllPending,
   sessionStatus,
 } from "../../scripts/lib/runtime/session-capture.mjs";
 import {
+  SESSION_LIMITS,
   readSessionRecords,
   readSessionRuntime,
   runtimePath,
+  sessionStorageBytes,
 } from "../../scripts/lib/runtime/session-store.mjs";
 import { initializeWorkspace } from "../../scripts/lib/runtime/workspace-init.mjs";
+import { workspaceLayout } from "../../scripts/lib/runtime/workspace-layout.mjs";
 
 const DAY = 86_400_000;
 const NOW = Date.parse("2027-01-15T00:00:00.000Z");
@@ -51,6 +55,28 @@ function stored() {
   } finally {
     db.close();
   }
+}
+
+const pendingFiles = () =>
+  fs.readdirSync(path.join(root, ".workspace-memory/spool/capture/claude"));
+
+/** Capture one event while the store is closed, so it waits in the spool. */
+function leavePending(sessionId: string, at: number) {
+  const identity = path.join(root, ".workspace-memory/identity.json");
+  const active = fs.readFileSync(identity, "utf8");
+  fs.writeFileSync(identity, active.replace(/"active"/u, '"maintenance"'));
+  capture(sessionId, "pending", at);
+  fs.writeFileSync(identity, active);
+}
+
+/** Grow the analysis file, which shares the quota, until `free` bytes remain. */
+function fillStore(free: number) {
+  fs.writeFileSync(workspaceLayout(root).analysisDb, "");
+  const used = sessionStorageBytes(root);
+  fs.truncateSync(
+    workspaceLayout(root).analysisDb,
+    SESSION_LIMITS.bytes - used - free,
+  );
 }
 
 const run = (...args: string[]) =>
@@ -100,6 +126,24 @@ describe("session capture store", () => {
     capture("today", "fresh", NOW);
     expect(fs.readdirSync(spool)).toEqual([]);
     expect(stored()).toEqual([["today", "fresh", "fresh"]]);
+  });
+
+  it("expires a pending event of an ended session near the size limit even if the capture is refused", () => {
+    initializeWorkspace(root);
+    leavePending("ended", NOW - 100 * DAY);
+    fillStore(SESSION_LIMITS.content / 2);
+    expect(() => capture("today", "fresh", NOW)).toThrow(/quota/u);
+    expect(pendingFiles()).toEqual([]);
+  });
+
+  it("keeps a pending event that a full store cannot take", () => {
+    initializeWorkspace(root);
+    leavePending("ended", NOW - DAY);
+    fillStore(0);
+    expect(() => ingestAllPending(root, { now: new Date(NOW) })).toThrow(
+      /quota/u,
+    );
+    expect(pendingFiles()).toHaveLength(1);
   });
 
   it("purges at most once a day", () => {

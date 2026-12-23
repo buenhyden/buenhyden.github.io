@@ -673,8 +673,12 @@ export function replaceSessionFile(file, value) {
  * Expiry of captured data: content after 30 days, metadata after 90 days or
  * before an explicit purge floor. Expired IDs keep a marker so a redelivery is
  * not revived. Analysis data is expired by the analysis store's own purge.
+ * `daily: false` leaves the once-a-day run due, for a caller that only makes room.
  */
-export function purgeSessions(root, { now = Date.now(), before } = {}) {
+export function purgeSessions(
+  root,
+  { now = Date.now(), before, daily = true } = {},
+) {
   const at = Number(new Date(now));
   if (
     !Number.isFinite(at) ||
@@ -689,7 +693,7 @@ export function purgeSessions(root, { now = Date.now(), before } = {}) {
     const floor = Math.max(previousFloor, before ? Date.parse(before) : 0);
     const floorIso = new Date(floor).toISOString();
     setRuntimeValue(db, "purge_before", floor);
-    setRuntimeValue(db, "purged_at", at);
+    if (daily) setRuntimeValue(db, "purged_at", at);
     const stale = db
       .prepare(
         "SELECT event_id FROM ingest WHERE occurred_at < ? OR occurred_at <= ?",

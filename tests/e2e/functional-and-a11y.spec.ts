@@ -43,6 +43,9 @@ test.describe("Functional flows", () => {
     const modal = page.getByRole("dialog");
     const modalSearchbox = modal.getByRole("searchbox");
     await expect(modalSearchbox).toBeVisible();
+    // The empty query lists default entries, so first prove the query filters them.
+    await modalSearchbox.fill("zzqxjv");
+    await expect(modal.locator("button[data-cmd-idx]")).toHaveCount(0);
     await modalSearchbox.fill("아키텍처를");
     await expect(modal.locator("button[data-cmd-idx]").first()).toBeVisible();
     await modal.getByRole("button", { name: "검색 닫기" }).click();
@@ -136,7 +139,9 @@ test.describe("Functional flows", () => {
       waitUntil: "networkidle",
     });
     expect(res404?.status()).toBe(404);
-    await expect(page.locator("h1").first()).toBeVisible();
+    await expect(page.locator("h1").first()).toContainText(
+      "페이지를 찾을 수 없습니다",
+    );
   });
 });
 
