@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useSyncExternalStore } from "react";
+import React, { useId, useSyncExternalStore } from "react";
 import { CheckboxField } from "@buenhyden/design-system";
 
 export const ADSENSE_CLIENT_ID =
@@ -74,19 +74,36 @@ export function AdConsentControl({
   label: string;
   hint: string;
 }) {
+  const id = useId();
   const granted = useAdConsent();
   if (!ADSENSE_CLIENT_ID) return null;
 
   return (
-    <section className="rounded-xl border border-rim bg-canvas-subtle/50 p-4 sm:p-5">
-      <h3 className="break-keep text-sm font-semibold text-ink">{title}</h3>
+    <div
+      role="group"
+      aria-labelledby={`${id}-title`}
+      aria-describedby={`${id}-hint`}
+      className="rounded-xl border border-rim bg-canvas-subtle/50 p-4 sm:p-5"
+    >
+      <h3
+        id={`${id}-title`}
+        className="break-keep text-sm font-semibold text-ink"
+      >
+        {title}
+      </h3>
+      {/* Not the field's own hint: that one is inside the label, so a click on it consents. */}
+      <p
+        id={`${id}-hint`}
+        className="mt-1.5 break-keep text-xs leading-relaxed text-ink-secondary"
+      >
+        {hint}
+      </p>
       <CheckboxField
         className="mt-3"
         checked={granted}
         onChange={saveConsent}
         label={label}
-        hint={hint}
       />
-    </section>
+    </div>
   );
 }

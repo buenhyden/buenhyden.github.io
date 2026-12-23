@@ -128,6 +128,7 @@ export default function TravelMaps({
               key={pt.order}
               variant={isSelected ? "primary" : "secondary"}
               size="sm"
+              className="shrink! whitespace-normal!"
               aria-pressed={isSelected}
               leadingIcon={<MapPin className="h-3 w-3" />}
               onClick={() => setSelectedOrder(pt.order)}

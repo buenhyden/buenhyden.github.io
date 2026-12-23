@@ -86,7 +86,7 @@ describe("AdSense consent", () => {
       .spyOn(window.location, "reload")
       .mockImplementation(() => {});
     const mode = await renderPage("ca-pub-test");
-    const checkbox = screen.getByRole("checkbox", { name: /^동의합니다/ });
+    const checkbox = screen.getByRole("checkbox", { name: "동의합니다" });
 
     fireEvent.click(checkbox);
     await waitFor(() => expect(adScript()).not.toBeNull());
@@ -97,6 +97,18 @@ describe("AdSense consent", () => {
     expect(mode()).toBe("editorial-fallback");
     expect(window.localStorage.getItem(CONSENT_KEY)).toBeNull();
     expect(reload).toHaveBeenCalled();
+  });
+
+  it("does not take a click on the explanation as consent", async () => {
+    const mode = await renderPage("ca-pub-test");
+    const group = screen.getByRole("group");
+    const hint = document.getElementById(
+      group.getAttribute("aria-describedby")!,
+    );
+
+    fireEvent.click(hint!);
+    expect(window.localStorage.getItem(CONSENT_KEY)).toBeNull();
+    expect(mode()).toBe("editorial-fallback");
   });
 
   it.each(["storage", "pageshow"])(
@@ -145,7 +157,7 @@ describe("AdSense consent", () => {
       throw new Error("quota");
     });
 
-    fireEvent.click(screen.getByRole("checkbox", { name: /^동의합니다/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "동의합니다" }));
     expect(window.localStorage.getItem(CONSENT_KEY)).toBeNull();
     expect(mode()).toBe("editorial-fallback");
   });
