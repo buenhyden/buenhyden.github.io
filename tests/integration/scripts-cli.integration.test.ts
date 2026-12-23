@@ -161,13 +161,14 @@ describe("verify-static-export.mjs CLI", () => {
       "script-only": `<script>const page = '${text}';</script>`,
       empty: `<h1><span> </span></h1><div class="ds-prose"><p></p></div>`,
       parked: `<div hidden id="S:0">${text}</div>`,
+      "list-only": `<h1>Title</h1><div class="ds-prose"><div></div><ul><li>Item</li></ul></div>`,
     };
     for (const [slug, body] of Object.entries(pages)) {
       const dir = path.join(outDir, "ko", "entries", slug);
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(
         path.join(dir, "index.html"),
-        `<!doctype html><html lang="ko"><body>${body}</body></html>`,
+        `<!doctype html><html lang="ko"><body>${body}<footer><p>Footer</p></footer></body></html>`,
       );
     }
 
@@ -190,6 +191,7 @@ describe("verify-static-export.mjs CLI", () => {
       );
     }
     expect(audit.stderr).not.toContain("ko/entries/served/");
+    expect(audit.stderr).not.toContain("ko/entries/list-only/");
   });
 });
 

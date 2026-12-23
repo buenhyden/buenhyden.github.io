@@ -16,6 +16,7 @@
  *     `DevPreviewBar`, `sw.js`, `secrets.ts`) in `./out/` or `src/`.
  *  7. Zero symlinks inside `./out/`.
  *  8. `<html lang>` is `en` under `./out/en/` and `ko` everywhere else.
+ *  9. Every exported entry serves one non-empty `<h1>` and body text without JavaScript.
  */
 
 import fs from "node:fs";
@@ -330,8 +331,16 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
           `Entry must serve one h1 in its static HTML, found ${titles.length}: ${rel}`,
         );
       }
-      const prose = served.split(/class="[^"]*\bds-prose\b[^"]*"[^>]*>/)[1];
-      if (!prose || !/<p\b[^>]*>(?:\s*<[^/][^>]*>)*\s*[^<\s]/i.test(prose)) {
+      // Only the prose element counts: the footer and related links after it have text too.
+      const afterProse =
+        served.split(/<div\b[^>]*class="[^"]*\bds-prose\b[^"]*"[^>]*>/)[1] ??
+        "";
+      let depth = 1;
+      const proseEnd = [...afterProse.matchAll(/<(\/?)div\b/gi)].find(
+        ([, close]) => (depth += close ? -1 : 1) === 0,
+      )?.index;
+      const body = afterProse.slice(0, proseEnd ?? 0);
+      if (!body.replace(/<[^>]*>/g, "").trim()) {
         errors.push(`Entry body is missing from its static HTML: ${rel}`);
       }
     }

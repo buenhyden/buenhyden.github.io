@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.3.0"
+version: "1.3.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -112,7 +112,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ###### 4. 컴포넌트 경계 및 지연 로드 규칙 (`src/components/`)
 
 - `BlogShell.tsx`: `<CanonicalShell>` + `FloatingNav` 부품 + `<CommandPaletteModal>` + `<SiteFooter businessInfo={undefined} />`를 조합하며 `localStorage` 테마·로케일·최근 검색어 동기화를 소유합니다.
-- **글은 정적 HTML만으로 읽을 수 있어야 합니다.** 정적 내보내기는 `useSearchParams()`를 부르는 컴포넌트부터 가장 가까운 `<Suspense>`까지를 비워 둡니다. 그래서 주소의 쿼리는 화면을 그리지 않는 작은 컴포넌트(`EntryReaderView.tsx`의 `ReadFromParam`)에서만 읽고, 그 컴포넌트만 `<Suspense>`로 감쌉니다. 글 화면이나 페이지 전체를 `<Suspense fallback={null}>`로 감싸지 않습니다. `verify:export`가 글마다 `h1` 하나와 본문을 확인합니다.
+- **글은 정적 HTML만으로 읽을 수 있어야 합니다.** 정적 내보내기는 `useSearchParams()`를 부르는 컴포넌트부터 가장 가까운 `<Suspense>`까지를 비워 둡니다. 그래서 글 화면에서는 주소의 쿼리를 아무것도 그리지 않는 작은 컴포넌트(`EntryReaderView.tsx`의 `ReadFromParam`)에서만 읽고, 그 컴포넌트만 `<Suspense>`로 감쌉니다. `useSearchParams()`를 부르는 화면 전체를 `<Suspense fallback={null}>`로 감싸면 그 화면이 정적 HTML에서 통째로 빠집니다. 이 훅을 부르지 않는 화면의 `<Suspense>`는 해당하지 않습니다. `verify:export`가 글마다 내용이 있는 `h1` 하나와 본문 영역의 글자를 확인합니다.
 - `EntryReaderView.tsx`: `TravelMaps.tsx`(SVG)는 `next/dynamic(..., { ssr: false })`로 `waypoints`가 존재하는 글에서만 지연 로드합니다.
 - `EditorialAdSlot.tsx`(`BlogEditorialAdSlot`): 고정 `min-height` 컨테이너 안에서 `IntersectionObserver`(`rootMargin: '250px'`)로 `NEXT_PUBLIC_ADSENSE_CLIENT_ID`가 설정되고 방문자가 동의했을 때만 광고를 지연 로드하며, 미설정·미동의·차단 시 시리즈 추천 폴백을 렌더링합니다. 동의와 철회는 `AdConsent.tsx`가 푸터 개인정보 안내 창에서 처리합니다.
 - `JsonLdScript.tsx`: 반드시 `serializeSafeJsonLd()` 출력만 `<script type="application/ld+json">`에 삽입합니다.
@@ -143,14 +143,14 @@ npm run test:e2e
 - **정적 내보내기(`next build`) 중 `Page is missing "generateStaticParams()"` 오류가 발생함**: 동적 세그먼트(`[locale]`, `[slug]`, `[legacySlug]`) 라우트에서 모든 정적 파라미터 조합을 반환하지 못했거나 `output: "export"`와 호환되지 않는 동적 기능을 사용한 경우입니다.
 - **`npm run validate:config-contracts`가 프런트매터 또는 태그 오류로 중단됨**: `content/` 문서에 `config/taxonomy/tag-registry.json` 미등록 태그가 포함되었거나 필수 필드가 `config/schemas/*.schema.json`과 어긋난 경우입니다.
 - **`npm run verify:export`가 깨진 내부 링크 또는 로케일 검색 누출을 보고함**: 링크 대상 경로가 없거나 `public/search-index.{ko,en}.json`이 최신 `content/`와 동기화되지 않은 경우입니다.
-- **`npm run verify:export`가 `Entry must serve one h1` 또는 `Entry body is missing`을 보고함**: 글 화면이 `useSearchParams()`와 같은 `<Suspense>` 안에 들어가 정적 HTML에서 빠졌거나, 글에 `h1`이 둘 이상인 경우입니다.
+- **`npm run verify:export`가 `Entry must serve one h1` 또는 `Entry body is missing`을 보고함**: `found 0`과 본문 누락이 함께 나오면 글 화면이 `useSearchParams()`와 같은 `<Suspense>` 안에 들어가 정적 HTML에서 빠진 경우입니다. `found 0`만 나오면 제목이 비었고, `found 2` 이상이면 페이지에 `h1`이 더 있습니다. 본문 누락만 나오면 글의 본문에 글자가 없거나 본문 컴포넌트가 내용을 정적 HTML에 넣지 않은 경우입니다.
 - **검색(`⌘K`)이 최신 수정 글을 찾지 못함**: `content/` 수정 후 `npm run prebuild`(`generate:seo-search`)를 재실행하지 않은 경우입니다.
 
 ##### Next Action
 
 1. `src/lib/content-loader.ts`에서 `'use client'`로 넘길 때는 `import type`만 사용하고, 런타임 데이터는 Server Component(`page.tsx`)에서 직렬화된 plain object props로 전달합니다.
 2. `content/` 또는 `config/`를 변경했다면 정적 산출물만 빠르게 갱신할 때는 `npm run prebuild`를, 전체 내보내기 검증까지 수행할 때는 `npm run build`(자동 `prebuild` 포함)와 `npm run verify:export`를 실행해 `./out/`을 재검증합니다.
-3. 글의 제목이나 본문이 정적 HTML에서 빠졌다면 쿼리를 읽는 부분만 별도 컴포넌트로 떼어 `<Suspense>` 안에 두고, 다시 빌드해 `verify:export`를 실행합니다.
+3. 글 검사가 실패했다면 원인에 맞게 고치고, 다시 빌드해 `verify:export`를 실행합니다. 글 화면이 통째로 빠졌다면 쿼리를 읽는 부분만 별도 컴포넌트로 떼어 `<Suspense>` 안에 둡니다. 제목이 비었거나 본문에 글자가 없다면 `content/entries/<slug>/`의 원고를 확인합니다. 원고에 본문이 있는데도 빠졌다면 `ArticleProse`가 정적 HTML에 내용을 넣는지 확인합니다. `h1`이 둘 이상이면 제목이 아닌 쪽을 `h2` 이하로 바꿉니다.
 4. 공개 경계 위반, 초안 혼입, 또는 보안 정제 실패가 확인되면 [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) 기준에 따라 원인을 제거하고, 배포 관련 실패는 [RUN-0003](../03.runbooks/0003-deploy.md)의 중단·복구 절차를 따릅니다.
 
 ## 적용과 확인
@@ -163,7 +163,7 @@ npm run test:e2e
 
 - `npm run prebuild`가 설정 스키마·태그·초안 검증을 통과하고 `src/generated/image-manifest.json` 및 `public/` 정적 SEO·검색 산출물을 오류 없이 갱신합니다.
 - `npm run lint`, `npm run typecheck`, `npm run test:contracts`, `npm run test:unit`, `npm run test:workflows`가 종료 코드 `0`으로 통과합니다.
-- `npm run build` 후 `npm run verify:export`가 `./out/`의 `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크 무결성, 글마다 정적 HTML의 `h1` 하나와 본문, `ko`/`en` 검색 색인 격리, 안전한 JSON-LD, About 페이지 원시 `mailto:` 부재, 사업·개발 아티팩트 부재를 모두 통과합니다.
+- `npm run build` 후 `npm run verify:export`가 `./out/`의 `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크 무결성, 글마다 정적 HTML의 `h1` 하나와 본문 글자, `ko`/`en` 검색 색인 격리, 안전한 JSON-LD, About 페이지 원시 `mailto:` 부재, 사업·개발 아티팩트 부재를 모두 통과합니다.
 - `npm run test:e2e`가 `375px`, `768px`, `1440px` 뷰포트에서 모든 핵심 라우트와 회귀 불변식을 통과합니다.
 
 ## 관계와 출처
