@@ -15,11 +15,11 @@
 "promotion":
   - head-branch: ["^dev$"]
 
-# A publication pull request from blog-data must originate from a publication/* branch.
+# Publication pull requests only: the branch name decides, whichever repository it came from.
 "publication":
   - head-branch: ["^publication/.*"]
 
-# High-risk branches, and security, CI/CD, governance or dependency changes.
+# Same paths as HIGH_RISK_* in scripts/lib/git/pr-review-triage.mjs; a unit test compares them.
 "risk: high":
   - head-branch: ["^publication/.*", "^hotfix/.*"]
   - changed-files:
@@ -34,6 +34,9 @@
           - ".claude/**/*"
           - ".codex/**/*"
           - "docs/00.workspace/**/*"
+          - "scripts/lib/git/**/*"
+          - "scripts/lib/runtime/**/*"
+          - "scripts/ops/**/*"
           - "next.config.ts"
           - "package.json"
           - "package-lock.json"

@@ -200,6 +200,10 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
         errors.push(`Forbidden artifact found in static export: ${rel}`);
       }
     }
+    // The deployment refuses Markdown in the artifact, so a pull request must too.
+    if (rel.endsWith(".md")) {
+      errors.push(`Markdown source found in static export: ${rel}`);
+    }
     if (
       stat.isFile() &&
       rel.endsWith(".html") &&

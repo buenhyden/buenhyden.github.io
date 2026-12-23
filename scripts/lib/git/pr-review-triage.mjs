@@ -78,7 +78,8 @@ const PUBLICATION_ALLOWED_PREFIXES = [
   "config/taxonomy/",
 ];
 
-const HIGH_RISK_EXACT_PATHS = new Set([
+// The one list of high-risk paths; a unit test keeps `.github/labeler.yml` equal to it.
+export const HIGH_RISK_EXACT_PATHS = new Set([
   "src/lib/content-loader.ts",
   "src/lib/safe-json-ld.ts",
   "src/lib/seo.ts",
@@ -88,13 +89,16 @@ const HIGH_RISK_EXACT_PATHS = new Set([
   ".npmrc",
 ]);
 
-const HIGH_RISK_PREFIXES = [
+export const HIGH_RISK_PREFIXES = [
   ".github/",
   ".husky/",
   ".agents/",
   ".claude/",
   ".codex/",
   "docs/00.workspace/",
+  "scripts/lib/git/",
+  "scripts/lib/runtime/",
+  "scripts/ops/",
 ];
 
 const MEDIUM_RISK_PREFIXES = [
@@ -387,9 +391,8 @@ export function inferReviewTriage({ files, headRef, isPromotion }) {
     normalizedFiles.some(
       (file) =>
         HIGH_RISK_EXACT_PATHS.has(file) ||
-        file.startsWith(".github/") ||
-        /^\.(?:agents|claude|codex)\//u.test(file) ||
-        file.startsWith(".husky/"),
+        (!file.startsWith("docs/") &&
+          HIGH_RISK_PREFIXES.some((prefix) => file.startsWith(prefix))),
     )
   ) {
     focus.add("Security & Trust Boundary");
