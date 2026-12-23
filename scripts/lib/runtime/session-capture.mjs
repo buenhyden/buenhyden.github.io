@@ -295,6 +295,8 @@ export function captureEvent({
   let failure;
   try {
     // Near the size limit, make room first; a closed store spools the event.
+    // ponytail: file size never shrinks, so a store that was once full purges on
+    // every event; subtract the free pages here too if that becomes slow.
     if (
       sessionStorageBytes(root) >=
       SESSION_LIMITS.bytes - SESSION_LIMITS.content
@@ -569,12 +571,16 @@ function captureRecord(
   if (
     origin < runtimeValue(db, "purge_before", 0) ||
     origin + 90 * 86400000 <= now.getTime()
-  )
+  ) {
+    // Never stored, so its ingest row must not wait for the next purge.
+    if (!existing)
+      db.prepare("DELETE FROM ingest WHERE event_id = ?").run(record.event_id);
     return {
       ...indexed,
       source_status: "content_expired",
       completeness: { status: "gap", reason: "expired_or_purged" },
     };
+  }
   if (existing) return indexed;
   // A purge frees pages inside the file without shrinking it; they are reusable.
   const reusable =

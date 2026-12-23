@@ -10,6 +10,7 @@ import {
 } from "../../scripts/lib/runtime/session-capture.mjs";
 import {
   SESSION_LIMITS,
+  purgeSessions,
   readSessionRecords,
   readSessionRuntime,
   runtimePath,
@@ -147,6 +148,38 @@ describe("session capture store", () => {
     expect([purge.status, purge.stderr]).toEqual([0, ""]);
     expect(stored()).toEqual([["old", undefined, undefined]]);
     expect(pendingFiles()).toHaveLength(1);
+  });
+
+  it("purges within the file's own pages, so a full file can still be purged", () => {
+    initializeWorkspace(root);
+    for (let i = 0; i < 150; i++) capture(`old-${i}`, "x", NOW - 100 * DAY + i);
+    const { sessionsDb } = workspaceLayout(root);
+    const before = fs.statSync(sessionsDb).size;
+    purgeSessions(root, { now: NOW });
+    expect(stored()).toEqual([]);
+    expect(fs.statSync(sessionsDb).size).toBe(before);
+  });
+
+  it("purges and expires the other sessions when one pending file fails", () => {
+    const now = Date.now();
+    initializeWorkspace(root);
+    capture("old", "aged", now - 40 * DAY);
+    leavePending("ended", now - 100 * DAY);
+    fs.mkdirSync(
+      path.join(root, ".workspace-memory/spool/capture/claude/broken.jsonl"),
+    );
+    expect(run("purge").status).toBe(1);
+    expect(stored()).toEqual([["old", undefined, undefined]]);
+    expect(pendingFiles().join()).not.toContain("ended");
+    const db = new DatabaseSync(workspaceLayout(root).sessionsDb, {
+      readOnly: true,
+    });
+    // The expired event leaves no ingest row behind; only "old" has one.
+    const { n } = db.prepare("SELECT count(*) AS n FROM ingest").get() as {
+      n: number;
+    };
+    db.close();
+    expect(n).toBe(1);
   });
 
   it("captures again in the space a purge freed in a full store", () => {

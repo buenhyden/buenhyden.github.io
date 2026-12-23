@@ -711,10 +711,12 @@ export function purgeSessions(
         "purge_generation",
         runtimeValue(db, "purge_generation", 0) + 1,
       );
-    for (const id of stale) setRuntimeValue(db, "expired:" + id, true);
     result.metadata_deleted = db
       .prepare("DELETE FROM events WHERE occurred_at < ? OR occurred_at <= ?")
       .run(floorIso, metadataCut).changes;
+    // After the delete, so the markers reuse its pages: growing a full file
+    // would fail the size check and roll the whole purge back.
+    for (const id of stale) setRuntimeValue(db, "expired:" + id, true);
     const strip = db.prepare(
       "UPDATE events SET selected_content = NULL, summary = NULL, record = ? WHERE event_id = ?",
     );
