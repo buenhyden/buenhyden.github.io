@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.10.7](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.6...buenhyden.github.io-v0.10.7) (2026-12-23)
+
+
+### Bug Fixes
+
+* **audit:** fail the export when an entry body is empty ([22d4818](https://github.com/buenhyden/buenhyden.github.io/commit/22d48188c9df2f00d376e1047505b0ecee157d68))
+* **entries:** serve the entry title and body in the static HTML ([0589473](https://github.com/buenhyden/buenhyden.github.io/commit/058947397f2503531365f20bf7a2f7f8765521d6))
+* **entries:** serve the entry title and body in the static HTML ([048451b](https://github.com/buenhyden/buenhyden.github.io/commit/048451bb3e87164d9b9e109d219afa9aa6005fff))
+
 ## [0.10.6](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.5...buenhyden.github.io-v0.10.6) (2026-12-23)
 
 
