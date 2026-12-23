@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const VIEWPORTS = [
   { name: "mobile-375", width: 375, height: 812 },
@@ -6,30 +6,32 @@ const VIEWPORTS = [
   { name: "desktop-1440", width: 1440, height: 900 },
 ] as const;
 
+const canScrollX = (page: Page) =>
+  page.evaluate(() => {
+    window.scrollTo(80, 0);
+    const scrolled = window.scrollX !== 0;
+    window.scrollTo(0, 0);
+    return scrolled;
+  });
+
 for (const vp of VIEWPORTS) {
   test.describe(`Responsive Layout & Visual Invariants @ ${vp.name}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height } });
 
-    test("renders landing, archive, and entry reader with zero overflow, valid parallax, and loaded images", async ({
+    let pageErrors: string[];
+    test.beforeEach(({ page }) => {
+      pageErrors = [];
+      page.on("pageerror", (err) => pageErrors.push(err.message));
+    });
+    test.afterEach(() => expect(pageErrors).toEqual([]));
+
+    test("the landing page has no overflow, a pinned hero and loaded images", async ({
       page,
     }) => {
-      const consoleErrors: string[] = [];
-      page.on("pageerror", (err) => consoleErrors.push(err.message));
-
-      // 1. Root Korean Landing (`/`)
       await page.goto("/", { waitUntil: "networkidle" });
       await expect(page.locator("h1").first()).toBeVisible();
 
-      const rootCanScrollX = await page.evaluate(() => {
-        window.scrollTo(80, 0);
-        const x = window.scrollX;
-        window.scrollTo(0, 0);
-        return x;
-      });
-      expect(
-        rootCanScrollX,
-        `Horizontal scroll overflow on / at ${vp.name}`,
-      ).toBe(0);
+      expect(await canScrollX(page)).toBe(false);
 
       const landingChecks = await page.evaluate(async () => {
         await document.fonts.ready;
@@ -142,43 +144,27 @@ for (const vp of VIEWPORTS) {
           .map((img) => img.getAttribute("src")),
       );
       expect(brokenHomeImages).toEqual([]);
+    });
 
-      // 2. Archive Hub (`/ko/archive/?topic=tech`)
+    test("the archive has no horizontal overflow", async ({ page }) => {
       await page.goto("/ko/archive/?topic=tech", { waitUntil: "networkidle" });
       await expect(page.locator("h1").first()).toBeVisible();
-      const archiveCanScrollX = await page.evaluate(() => {
-        window.scrollTo(80, 0);
-        const x = window.scrollX;
-        window.scrollTo(0, 0);
-        return x;
-      });
-      expect(
-        archiveCanScrollX,
-        `Horizontal scroll overflow on /ko/archive/ at ${vp.name}`,
-      ).toBe(0);
+      expect(await canScrollX(page)).toBe(false);
+    });
 
-      // 3. Entry Reader (`/ko/entries/mcp-architecture-host-client-server/`)
+    test("the entry reader has no overflow and one color-scheme tag", async ({
+      page,
+    }) => {
       await page.goto(
         "/ko/entries/mcp-architecture-host-client-server/?from=tech",
         { waitUntil: "networkidle" },
       );
       await expect(page.locator("article h1").first()).toBeVisible();
-      const readerCanScrollX = await page.evaluate(() => {
-        window.scrollTo(80, 0);
-        const x = window.scrollX;
-        window.scrollTo(0, 0);
-        return x;
-      });
-      expect(
-        readerCanScrollX,
-        `Horizontal scroll overflow on entry reader at ${vp.name}`,
-      ).toBe(0);
+      expect(await canScrollX(page)).toBe(false);
       const readerColorSchemeCount = await page.evaluate(
         () => document.querySelectorAll('meta[name="color-scheme"]').length,
       );
       expect(readerColorSchemeCount).toBe(1);
-
-      expect(consoleErrors).toEqual([]);
     });
   });
 }

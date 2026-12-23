@@ -1,10 +1,10 @@
 ---
 title: "사이트 테스트"
-version: "3.1.0"
+version: "3.2.0"
 type: "common/service-readme"
 status: "active"
 owner: "qa-engineer"
-updated: "2026-12-19"
+updated: "2026-12-23"
 ---
 
 # 사이트 테스트
@@ -22,13 +22,13 @@ GitHub Pages 워크플로 계약 테스트는 `.github/scripts/validate-pages-wo
 
 ### Interfaces
 
-| 직계 항목                      | 찾을 내용                                                                                                          |
-| :----------------------------- | :----------------------------------------------------------------------------------------------------------------- |
-| [unit/](./unit/)               | 1초 이내 순수 로직(가중치 검색·조사 제거·스트림·JSON-LD·DRP·보호 브랜치 가드) 및 React 컴포넌트 Vitest 단위 테스트 |
-| [integration/](./integration/) | Shiki/KaTeX/sanitize 마크다운 파이프라인 및 검증·감사·Husky CLI 자식 프로세스 Vitest 통합 테스트                   |
-| [contracts/](./contracts/)     | 단일 코퍼스 로드 기반 태그 레지스트리·초안 무누출·KO/EN 검색 색인 격리·`src/` 위생 Vitest 계약 테스트              |
-| [e2e/](./e2e/)                 | Playwright 병렬 `./out` 반응형(`375/768/1440px`), 기능·피드·404 및 `@axe-core/playwright` WCAG AA 브라우저 테스트  |
-| [AGENTS.md](./AGENTS.md)       | 에이전트용 테스트 작업 루트 진입                                                                                   |
+| 직계 항목                      | 찾을 내용                                                                                                                |
+| :----------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| [unit/](./unit/)               | 프로세스를 띄우거나 실제 콘텐츠·분류 설정을 읽지 않는 순수 로직과 React 컴포넌트 Vitest 단위 테스트                      |
+| [integration/](./integration/) | Shiki/KaTeX/sanitize 마크다운 파이프라인 및 검증·감사·Husky CLI·Hook 어댑터 자식 프로세스 Vitest 통합 테스트             |
+| [contracts/](./contracts/)     | 실제 코퍼스와 `config/taxonomy`의 태그 레지스트리·초안 무누출·KO/EN 검색 색인 격리·주제별 프로필(DRP) Vitest 계약 테스트 |
+| [e2e/](./e2e/)                 | Playwright 병렬 `./out` 반응형(`375/768/1440px`), 기능·피드·404 및 `@axe-core/playwright` WCAG AA 브라우저 테스트        |
+| [AGENTS.md](./AGENTS.md)       | 에이전트용 테스트 작업 루트 진입                                                                                         |
 
 Related Documents:
 
@@ -52,10 +52,11 @@ Node.js 26 이상이 필요하며, 기준은 `package.json`의 `engines.node`(`>
 
 Local Constraints:
 
-1. 초고속 순수 로직·컴포넌트는 `tests/unit/`, Shiki·CLI·임시 FS 통합은 `tests/integration/`, 실제 코퍼스·검색 격리 계약은 `tests/contracts/`, `./out` 브라우저·접근성 검증은 `tests/e2e/`에 둡니다.
+1. 순수 로직·컴포넌트는 `tests/unit/`, Shiki·자식 프로세스·임시 FS 통합은 `tests/integration/`, 실제 콘텐츠·`config/`를 읽는 계약은 `tests/contracts/`, `./out` 브라우저·접근성 검증은 `tests/e2e/`에 둡니다.
 2. 테스트는 현재 구현된 동작만 보호하며, 폐기된 경로·스크립트·프로필의 기대값을 재생산하지 않습니다.
-3. 비밀값·배포 토큰·자격증명은 문서·테스트·로그에 노출하지 않습니다.
-4. 변경 뒤 관련 명령과 실제 결과를 소유 Task에 기록합니다.
+3. E2E는 한 테스트에 한 흐름만 담아, 앞선 실패가 다른 흐름을 가리지 않게 합니다.
+4. 비밀값·배포 토큰·자격증명은 문서·테스트·로그에 노출하지 않습니다.
+5. 변경 뒤 관련 명령과 실제 결과를 소유 Task에 기록합니다.
 
 ## Checks
 

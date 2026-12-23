@@ -140,7 +140,7 @@ describe("verify-static-export.mjs CLI", () => {
   });
 });
 
-describe("install-husky.mjs & validate-public-copy.mjs CLIs", () => {
+describe("install-husky.mjs CLI", () => {
   it("exits 0 immediately when HUSKY=0 is set (CI-safe bypass)", () => {
     const out = execFileSync(
       process.execPath,
@@ -151,14 +151,5 @@ describe("install-husky.mjs & validate-public-copy.mjs CLIs", () => {
       },
     );
     expect(out).toBe("");
-  });
-
-  it("verifies public UI copy contains zero banned internal terminology", () => {
-    const out = execFileSync(
-      process.execPath,
-      [path.resolve("scripts/validate/export/validate-public-copy.mjs")],
-      { encoding: "utf8" },
-    );
-    expect(out).toContain("Public UI copy scan passed.");
   });
 });

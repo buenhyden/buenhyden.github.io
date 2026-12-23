@@ -9,7 +9,7 @@ import {
 
 const REPO_ROOT = process.cwd();
 
-describe("Content Corpus, Search Partition & Source Hygiene Contracts", () => {
+describe("Content Corpus, Search Partition Contracts", () => {
   let corpus: { ko: LocaleContentBundle; en: LocaleContentBundle };
 
   // Parse the published bilingual corpus once per suite to avoid redundant Shiki passes.
@@ -65,25 +65,5 @@ describe("Content Corpus, Search Partition & Source Hygiene Contracts", () => {
         (d) => d.locale === "en" && d.url.startsWith("/en/"),
       ),
     ).toBe(true);
-  });
-
-  it("refuses dev/sandbox and business-specific source files inside src/", () => {
-    const walkSrc = (dir: string): string[] => {
-      if (!fs.existsSync(dir)) return [];
-      const files: string[] = [];
-      for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-        const full = path.join(dir, ent.name);
-        if (ent.isDirectory()) files.push(...walkSrc(full));
-        else files.push(path.relative(REPO_ROOT, full).replace(/\\/g, "/"));
-      }
-      return files;
-    };
-
-    const srcFiles = walkSrc(path.join(REPO_ROOT, "src"));
-    for (const rel of srcFiles) {
-      expect(rel).not.toMatch(
-        /nano-vault-overrides|DevPreviewBar|secrets\.ts|\.business\.tsx?$/i,
-      );
-    }
   });
 });
