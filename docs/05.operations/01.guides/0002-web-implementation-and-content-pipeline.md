@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.3.1"
+version: "1.3.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -143,14 +143,14 @@ npm run test:e2e
 - **정적 내보내기(`next build`) 중 `Page is missing "generateStaticParams()"` 오류가 발생함**: 동적 세그먼트(`[locale]`, `[slug]`, `[legacySlug]`) 라우트에서 모든 정적 파라미터 조합을 반환하지 못했거나 `output: "export"`와 호환되지 않는 동적 기능을 사용한 경우입니다.
 - **`npm run validate:config-contracts`가 프런트매터 또는 태그 오류로 중단됨**: `content/` 문서에 `config/taxonomy/tag-registry.json` 미등록 태그가 포함되었거나 필수 필드가 `config/schemas/*.schema.json`과 어긋난 경우입니다.
 - **`npm run verify:export`가 깨진 내부 링크 또는 로케일 검색 누출을 보고함**: 링크 대상 경로가 없거나 `public/search-index.{ko,en}.json`이 최신 `content/`와 동기화되지 않은 경우입니다.
-- **`npm run verify:export`가 `Entry must serve one h1` 또는 `Entry body is missing`을 보고함**: `found 0`과 본문 누락이 함께 나오면 글 화면이 `useSearchParams()`와 같은 `<Suspense>` 안에 들어가 정적 HTML에서 빠진 경우입니다. `found 0`만 나오면 제목이 비었고, `found 2` 이상이면 페이지에 `h1`이 더 있습니다. 본문 누락만 나오면 글의 본문에 글자가 없거나 본문 컴포넌트가 내용을 정적 HTML에 넣지 않은 경우입니다.
+- **`npm run verify:export`가 `Entry must serve one h1` 또는 `Entry body is missing`을 보고함**: `found 0`과 본문 누락이 함께 나오면 글 화면이 `useSearchParams()`와 같은 `<Suspense>` 안에 들어가 정적 HTML에서 빠진 경우입니다. `found 0`만 나오면 제목이 비었고, `found 2` 이상이면 페이지에 `h1`이 더 있습니다. 본문 누락만 나오면 글의 본문에 글자가 없거나 본문 컴포넌트가 내용을 정적 HTML에 넣지 않은 경우입니다. 글자 없이 사진만 있는 글도 본문 누락으로 봅니다. 이미지 설명이나 링크 제목에 `<h1>`, `<script>` 같은 태그 이름을 꺾쇠까지 쓰면 정상인 글도 실패할 수 있습니다.
 - **검색(`⌘K`)이 최신 수정 글을 찾지 못함**: `content/` 수정 후 `npm run prebuild`(`generate:seo-search`)를 재실행하지 않은 경우입니다.
 
 ##### Next Action
 
 1. `src/lib/content-loader.ts`에서 `'use client'`로 넘길 때는 `import type`만 사용하고, 런타임 데이터는 Server Component(`page.tsx`)에서 직렬화된 plain object props로 전달합니다.
 2. `content/` 또는 `config/`를 변경했다면 정적 산출물만 빠르게 갱신할 때는 `npm run prebuild`를, 전체 내보내기 검증까지 수행할 때는 `npm run build`(자동 `prebuild` 포함)와 `npm run verify:export`를 실행해 `./out/`을 재검증합니다.
-3. 글 검사가 실패했다면 원인에 맞게 고치고, 다시 빌드해 `verify:export`를 실행합니다. 글 화면이 통째로 빠졌다면 쿼리를 읽는 부분만 별도 컴포넌트로 떼어 `<Suspense>` 안에 둡니다. 제목이 비었거나 본문에 글자가 없다면 `content/entries/<slug>/`의 원고를 확인합니다. 원고에 본문이 있는데도 빠졌다면 `ArticleProse`가 정적 HTML에 내용을 넣는지 확인합니다. `h1`이 둘 이상이면 제목이 아닌 쪽을 `h2` 이하로 바꿉니다.
+3. 글 검사가 실패했다면 원인에 맞게 고치고, 다시 빌드해 `verify:export`를 실행합니다. 글 화면이 통째로 빠졌다면 쿼리를 읽는 부분만 별도 컴포넌트로 떼어 `<Suspense>` 안에 둡니다. 제목이 비었거나 본문에 글자가 없다면 `content/entries/<slug>/`의 원고를 확인합니다. 원고에 본문이 있는데도 빠졌다면 `ArticleProse`가 정적 HTML에 내용을 넣는지 확인합니다. `h1`이 둘 이상이면 제목이 아닌 쪽을 `h2` 이하로 바꿉니다. 사진만 있는 글에는 설명 문장을 넣고, 이미지 설명과 링크 제목의 태그 이름은 꺾쇠 없이 씁니다.
 4. 공개 경계 위반, 초안 혼입, 또는 보안 정제 실패가 확인되면 [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) 기준에 따라 원인을 제거하고, 배포 관련 실패는 [RUN-0003](../03.runbooks/0003-deploy.md)의 중단·복구 절차를 따릅니다.
 
 ## 적용과 확인
