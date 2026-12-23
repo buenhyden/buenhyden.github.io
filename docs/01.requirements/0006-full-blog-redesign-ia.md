@@ -1,19 +1,49 @@
 ---
 title: "Editorial Notebook Product Requirements"
-version: "2.4.0"
+version: "2.5.0"
 type: "sdlc/requirement"
 status: "approved"
 owner: "requirements-author"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "REQ-0006"
 layer: "requirements"
+scope:
+  subject: "pages"
+  layer: "product"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Editorial Notebook Product Requirements
 
-## Overview
+## 문서 개요
 
-### Problem and Outcome
+### 목적과 독자
+
+This package states what the public blog must do for the people listed under
+[Stakeholders](#stakeholders). Designers, implementers and reviewers of a site change
+read it.
+
+### 책임과 적용 범위
+
+- **In scope**: bilingual (`ko` / `en`) editorial blog, 6 topic portals,
+  3-plane 2.5D parallax landing hero, URL-synced `/[locale]/archive/` facets,
+  `TOPIC_PROFILE_POLICY` (DRP) reader layouts, locale-partitioned static search
+  (`CommandPaletteModal` `⌘K`), first-class profile routes (`about`,
+  `about/experiences`, `projects`, `skills`, `privacy`), static SEO/AEO
+  metadata & feeds, CLS-safe optional AdSense, accessibility, and static-export
+  verification.
+
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the reader needs below, `PRODUCT.md` and `DESIGN.md`.
+
+### 본문과 규칙
+
+#### Overview
+
+##### Problem and Outcome
 
 Buenhyden (`https://buenhyden.github.io/`) is an authored bilingual (`ko` / `en`)
 personal editorial publication, not a KPI dashboard, archive dump, or
@@ -43,7 +73,7 @@ It is measured by the site checks in the Acceptance column of the Requirements
 tables (`validate:config-contracts`, `test:contracts`, `test:unit`,
 `test:workflows`, `verify:export`, and `test:e2e`).
 
-### Stakeholders
+##### Stakeholders
 
 - **Technical reader**: reaches a `tech`, `learning`, or `making` note and
   follows its TOC, Shiki dual-theme code blocks, series context, and backlinks.
@@ -67,19 +97,7 @@ Requirement responsibilities:
   Spec's criteria in that Spec's Task and separately approves any public
   deployment.
 
-## Scope
-
-### In Scope
-
-- **In scope**: bilingual (`ko` / `en`) editorial blog, 6 topic portals,
-  3-plane 2.5D parallax landing hero, URL-synced `/[locale]/archive/` facets,
-  `TOPIC_PROFILE_POLICY` (DRP) reader layouts, locale-partitioned static search
-  (`CommandPaletteModal` `⌘K`), first-class profile routes (`about`,
-  `about/experiences`, `projects`, `skills`, `privacy`), static SEO/AEO
-  metadata & feeds, CLS-safe optional AdSense, accessibility, and static-export
-  verification.
-
-### Constraints and Exclusions
+#### Constraints and Exclusions
 
 - **Out of scope**: business site (`hy-business.web`), Cloudflare Worker
   engagement API (`api/`), authentication, dashboards, conversion funnels,
@@ -88,9 +106,9 @@ Requirement responsibilities:
 - **Human gate**: public deployment, content publication, and `draft: false`
   transitions require explicit approval.
 
-## Requirements
+#### Requirements
 
-### Functional Requirements
+##### Functional Requirements
 
 | Requirement ID   | Statement                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Rationale                                                                                                                 | Acceptance                                                                                                                                                                                                                                                  | Priority |
 | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------- |
@@ -110,7 +128,7 @@ Requirement responsibilities:
 | REQ-0006-IF-0003 | `<EditorialAdSlot />` MUST lazy-load Google AdSense via `IntersectionObserver` (`rootMargin: '250px'`) inside reserved `min-height` containers only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is configured and the visitor has consented in the footer privacy dialog, where consent can be withdrawn, falling back cleanly to editorial series recommendations when unset, not consented or blocked.                                                                    | Prevents CLS layout shifts and keeps every page complete without ads.                                                     | `tests/unit/{editorial-ad-slot,ad-consent}.unit.test.tsx` pass.                                                                                                                                                                                             | Must     |
 | REQ-0006-IF-0004 | All raster/modern images served by the site MUST live as lightweight locally-converted `.avif`/`.webp` outputs under `public/images/{parallax,thumbnails,content,external,og}/` indexed by `src/generated/image-manifest.json`, with zero raw master assets or broken `<img>` references.                                                                                                                                                                            | Eliminates Git LFS bloat and guarantees fast LCP delivery with verified asset existence.                                  | `scripts/media/build-content-media.mjs`, `scripts/audit/verify-static-export.mjs`, and `tests/e2e/{static-export,functional-and-a11y}.spec.ts` pass.                                                                                                        | Must     |
 
-### Quality Requirements
+##### Quality Requirements
 
 | Requirement ID    | Statement                                                                                                                                                                                                                                                                                     | Rationale                                                                 | Acceptance                                                                                                                 | Priority |
 | :---------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------- | :------- |
@@ -118,9 +136,9 @@ Requirement responsibilities:
 | REQ-0006-NFR-0002 | Product, design, architecture, configuration schemas, implementation, and rendered static export behavior MUST not contradict one another.                                                                                                                                                    | Prevents drift across governed docs, specs, and live code.                | `npm run validate:docs`, `validate-cross-links.mjs`, `npm run typecheck`, `npm run lint`, and `npm run quality:gate` pass. | Must     |
 | REQ-0006-NFR-0003 | CI/CD builds MUST use zero repository secrets. The run's own read-only `github.token` installs the design system from GitHub Packages (`packages: read`), verifying `./out` before deployment.                                                                                                | Keeps GitHub Pages delivery reproducible, auditable, and least-privilege. | `npm run test:workflows` passes (`.github/scripts/validate-pages-workflow.test.mjs` and `validate-pages-workflow.mjs`).    | Must     |
 
-## Traceability
+#### Traceability
 
-### Sources
+##### Sources
 
 - [Product contract](../../PRODUCT.md)
 - [Design contract](../../DESIGN.md)
@@ -132,7 +150,7 @@ Requirement responsibilities:
 - [Deploy runbook](../05.operations/03.runbooks/0003-deploy.md) (`RUN-0003`)
 - [Repository router](../../README.md)
 
-### Verification Links
+##### Verification Links
 
 Acceptance rules:
 
@@ -153,3 +171,25 @@ Verification method:
 | Content, taxonomy, and config schemas       | `config/{site,taxonomy,schemas}/`; `scripts/validate/validate-config-contracts.mjs`; `POL-0001`                                                                          | Schema validation, DRP policy, tag registry, draft guard, public boundary                            |
 | Loader, search, sanitize, and static export | `src/lib/{content-loader,client-search,seo,safe-json-ld}.ts`; `scripts/content/generate-static-seo-and-search.mjs`; `scripts/audit/verify-static-export.mjs`; `GDE-0002` | Unit tests, contract tests, `./out` export audit, Playwright E2E                                     |
 | Self-contained GitHub Pages delivery        | `.github/workflows/pages-build-deploy.yml`; `docs/05.operations/03.runbooks/0003-deploy.md`                                                                              | `npm run test:workflows` and hosted Pages smoke checks                                               |
+
+## 적용과 확인
+
+### 적용 방법
+
+A Spec that changes the site names the requirement IDs it implements; it does not
+restate them.
+
+### 확인 기준
+
+Each requirement passes the check in its Acceptance column.
+
+## 관계와 출처
+
+### 관련 문서
+
+The upstream and implementing documents are linked under [Sources](#sources) and
+[Verification Links](#verification-links).
+
+### 외부 근거
+
+No external source sets a requirement here.

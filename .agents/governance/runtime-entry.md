@@ -1,23 +1,42 @@
 ---
 title: "Runtime Entry Shim Contract"
-version: "2.8.3"
+version: "2.9.0"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-PROVIDER-AGENTS-MD"
+scope:
+  subject: "workspace"
+  layer: "provider"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Runtime Entry Shim Contract
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 AGENTS.md is the provider-neutral common entry: it routes to the common
 router, states the core scope, evidence and approval rules, and names each
 provider binding. CLAUDE.md is the Claude shim that imports it. Neither entry
 duplicates policy bodies.
 
-## Supported Shims
+### 책임과 적용 범위
+
+It covers the root and folder entry files and their loading order. The bodies of the
+rules they load stay with their owners.
+
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the entry files and the working roots listed below.
+
+### 본문과 규칙
+
+#### Supported Shims
 
 | Runtime     | Root entry                         | Adapter                                                             |
 | :---------- | :--------------------------------- | :------------------------------------------------------------------ |
@@ -25,7 +44,7 @@ duplicates policy bodies.
 | Claude      | `CLAUDE.md`, importing `AGENTS.md` | `.claude/**` and [Claude provider notes](../../.claude/provider.md) |
 | Antigravity | `.agents/` native discovery        | `.agents/hooks.json` and `.agents/agents/`, generated               |
 
-## Common Authority and Generated Projections
+#### Common Authority and Generated Projections
 
 The real .agents directory owns common source. Besides it, the only provider
 outputs under .agents are Antigravity's generated members, .agents/agents and
@@ -33,7 +52,7 @@ outputs under .agents are Antigravity's generated members, .agents/agents and
 lives there, and native execution stays in each provider root and the shared
 script core. Only .agents/skills has a documented native Codex discovery meaning.
 
-## Loading Contract
+#### Loading Contract
 
 Claude uses its native `@` imports, starting with `AGENTS.md`. `AGENTS.md`
 itself uses no `@` syntax: it instructs any runtime to read the router, the
@@ -41,7 +60,7 @@ canonical Skill index and its own provider binding, then the selected
 `SKILL.md`. Provider syntax and native discovery claims stay in the provider roots. A path mention is not automatic import or native discovery
 evidence. The exact Codex support boundary is owned by [Codex provider notes](../../.codex/provider.md).
 
-## Folder Entries
+#### Folder Entries
 
 `README.md` is written for people and `AGENTS.md` for AI agents. They never copy
 each other.
@@ -74,7 +93,7 @@ them: the common router, the Role contracts in `.agents/roles/`, the Skills in
 `.claude/agents/` and `.claude/skills/`, and the Codex projections in
 `.codex/agents/`.
 
-## Working-Root Loading
+#### Working-Root Loading
 
 Each listed working root also holds a `CLAUDE.md` whose whole content is
 `@AGENTS.md` and a newline. It is the only `CLAUDE.md` allowed outside the
@@ -100,7 +119,13 @@ a working-root `AGENTS.md` outside code; a Git-ignored `CLAUDE.md` is not
 inventoried. Every `AGENTS.md` and `CLAUDE.md` is Governance-primary in the scope
 map.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Use it when adding a working root or changing an entry file.
+
+### 확인 기준
 
 The provider validators require both native shims to route to
 `.agents/README.md` and require the real common root and reject any member outside its closed set.
@@ -109,9 +134,16 @@ the set of nested `CLAUDE.md` shims and the working-root list above to be equal,
 each shim to be exactly `@AGENTS.md` and a newline, and each nested `AGENTS.md`
 to contain no `@` import line.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [Agent Governance Hub](../README.md)
 - [Claude Provider Notes](../../.claude/provider.md)
 - [Codex Provider Notes](../../.codex/provider.md)
 - [Runtime Coverage Matrix](runtime-coverage.md)
+
+### 외부 근거
+
+No external source sets this contract; each provider note links the native loading
+documentation it relies on.

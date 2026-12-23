@@ -1,16 +1,22 @@
 ---
 title: "Change Review Contract"
-version: "1.6.2"
+version: "1.7.0"
 type: "governance/prompt-contract"
 status: "active"
 owner: "prompt-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-PROMPT-REVIEW-CHANGE"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Change Review Contract
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 Review a change against the criteria it claims to satisfy, and say what would go
 wrong rather than what could be nicer. A finding that cannot name a concrete
@@ -24,18 +30,14 @@ parent permissions. Claude review agents expose only Read, Glob and Grep;
 whole-process isolation remains a separate environment boundary. Verify the
 actual boundary before treating a native review as enforced read-only evidence.
 
-## Invocation
+### 책임과 적용 범위
 
-Read after a non-trivial implementation unit and before that unit's completion
-claim. Also read before integration, over the accumulated diff, when several
-units are being accepted together.
+This contract owns the one output described under
+[Output Contract](#output-contract). It approves nothing and starts no other work.
 
-This contract reviews site changes: code, configuration, tests, scripts,
-workflows and governance. A publication pull request is reviewed through the
-[publication pull request review Skill](../skills/publication-pull-request-review/SKILL.md)
-and its companion content-package and public-boundary checks instead.
+## 내용 계약
 
-## Inputs
+### 입력과 전제
 
 - The change scope as an explicit path list, not a description.
 - The acceptance criteria the change claims to satisfy, quoted from the owning
@@ -51,7 +53,36 @@ The controller prepares these once. The reviewer reads them and the source they
 name. It does not re-run checks whose results are given, unless it doubts one,
 and it does not repeat a passing result as a finding.
 
-## Output Contract
+### 본문과 규칙
+
+#### Invocation
+
+Read after a non-trivial implementation unit and before that unit's completion
+claim. Also read before integration, over the accumulated diff, when several
+units are being accepted together.
+
+This contract reviews site changes: code, configuration, tests, scripts,
+workflows and governance. A publication pull request is reviewed through the
+[publication pull request review Skill](../skills/publication-pull-request-review/SKILL.md)
+and its companion content-package and public-boundary checks instead.
+
+#### Retirement
+
+Retire this contract if severity, verdict and evidence become the output of an
+executable review tool that the composed gate invokes.
+
+#### Follow-up Review
+
+When a follow-up or carried review is valid, and that a high-risk operator
+review always reads the final revision, is owned by
+[Review Evidence Grades](../../docs/00.workspace/04.quality/0002-quality.md#review-evidence-grades).
+To apply it, list the paths changed between the reviewed and the candidate
+revision with `git diff --name-only <reviewed> <candidate>`. For every path it
+lists, read the diff from the reviewed revision and the guarantees the earlier
+findings touched, widening to the whole relevant scope when the fix changes a
+trust boundary or the reviewed base.
+
+#### Output Contract
 
 A finding list, then one verdict.
 
@@ -88,18 +119,14 @@ when it received the exact revision and criteria rather than the author's conclu
 source path/line and revision, statement, classification, current
 owner/evidence, counterexample, decision and unverified scope.
 
-## Follow-up Review
+## 적용과 확인
 
-When a follow-up or carried review is valid, and that a high-risk operator
-review always reads the final revision, is owned by
-[Review Evidence Grades](../../docs/00.workspace/04.quality/0002-quality.md#review-evidence-grades).
-To apply it, list the paths changed between the reviewed and the candidate
-revision with `git diff --name-only <reviewed> <candidate>`. For every path it
-lists, read the diff from the reviewed revision and the guarantees the earlier
-findings touched, widening to the whole relevant scope when the fix changes a
-trust boundary or the reviewed base.
+### 적용 방법
 
-## Validation
+Read it when [Invocation](#invocation) says so, and return only the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 - Every finding's path resolves at the reviewed commit.
 - Every finding states a failure, not a preference.
@@ -108,13 +135,14 @@ trust boundary or the reviewed base.
 - The review reports what it could not check, rather than treating an unread
   surface as clean.
 
-## Retirement
+## 관계와 출처
 
-Retire this contract if severity, verdict and evidence become the output of an
-executable review tool that the composed gate invokes.
-
-## Related Documents
+### 관련 문서
 
 - [`README.md`](README.md)
 - [`0002-quality.md`](../../docs/00.workspace/04.quality/0002-quality.md)
 - [`../governance/agent-operation.md`](../governance/agent-operation.md)
+
+### 외부 근거
+
+No external source applies.

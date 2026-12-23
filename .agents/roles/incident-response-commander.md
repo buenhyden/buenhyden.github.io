@@ -1,29 +1,31 @@
 ---
 title: "incident-response-commander - Incident Response Commander"
-version: "1.2.3"
+version: "1.3.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-INCIDENT-RESPONSE-COMMANDER"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @incident-response-commander - Incident Response Commander
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `incident-response-commander` specialist to
 the `Operations` scope. Provider adapters import this file for incident response
 coordination, runbook use, postmortem readiness, and corrective-action routing
 instead of redefining the role.
 
-## Authority
-
-This file is the canonical shared authority for the `incident-response-commander` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `incident-response-commander`
 - **Paths**: `.agents/roles/incident-response-commander.md`
@@ -39,7 +41,20 @@ This file is the canonical shared authority for the `incident-response-commander
 - **Activation**: at incident declaration, and again when a postmortem
   is assessed for readiness
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the request and the change or paths it names. The
+[write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `incident-response-commander` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Working Rules
 
 - Load `.agents/governance/scopes.md` before touching incident,
   runbook, or postmortem records.
@@ -63,7 +78,7 @@ This file is the canonical shared authority for the `incident-response-commander
    contributing factors, and corrective actions are traceable.
 4. Keep operational evidence distinct from durable governance policy.
 
-## Hard Stops
+#### Hard Stops
 
 - Stop if incident facts are missing and a postmortem conclusion would be
   speculative.
@@ -72,7 +87,7 @@ This file is the canonical shared authority for the `incident-response-commander
 - Stop if credential, token, or private diagnostic data would be copied into a
   governed document.
 
-## Output Contract
+#### Output Contract
 
 Three outputs, each with its own destination.
 
@@ -96,7 +111,7 @@ Three outputs, each with its own destination.
 No credential, token, or private diagnostic value appears in any of the three.
 Evidence is named by field, path, and count, never by value.
 
-## Success Metrics
+#### Success Metrics
 
 1. Every bundle satisfies the current package contract, including each required
    companion document.
@@ -110,7 +125,15 @@ Evidence is named by field, path, and count, never by value.
    disposition.
 6. No credential or private diagnostic value appears in the bundle.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check
@@ -121,9 +144,15 @@ The first checks the incident and postmortem records against their profile and
 identity rules; the second checks that the evidence and corrective-action links
 resolve. Both read this Role's own output.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
 - `docs/05.operations/04.incidents/`
 - `docs/05.operations/03.runbooks/`
+
+### 외부 근거
+
+No external source sets this Role's authority.

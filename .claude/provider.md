@@ -1,11 +1,15 @@
 ---
 title: "Claude Provider Notes"
-version: "1.18.12"
+version: "1.19.0"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-PROVIDER-CLAUDE"
+scope:
+  subject: "workspace"
+  layer: "provider"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Claude Provider Notes
@@ -13,7 +17,9 @@ artifact_id: "GOV-PROVIDER-CLAUDE"
 This file contains Claude Code-specific guidance only. The shared router is
 [.agents/README.md](../.agents/README.md).
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 The UserPromptSubmit adapter carries shared request-intake context.
 The [hook transport](hooks/README.md) preserves native turn identifiers when
@@ -25,17 +31,26 @@ supply one.
 This file defines Claude Code adapter behavior only. Workspace policies remain
 under `docs/00.workspace/`; common agent execution contracts remain under `.agents/`.
 
-## Authority
+### 책임과 적용 범위
+
+This adapter applies to root `CLAUDE.md`, `.claude/**`, and this provider note; it grants no authority to duplicate shared policy in those runtime surfaces.
+
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the common router, the hook registry and the native settings of this
+provider.
+
+### 본문과 규칙
+
+#### Authority
 
 This file owns Claude-specific binding guidance. The
 [documentation policy](../docs/00.workspace/03.process/0003-documentation.md) owns
 shared document placement; native adapters cannot override its owners.
 
-## Applies To
-
-This adapter applies to root `CLAUDE.md`, `.claude/**`, and this provider note; it grants no authority to duplicate shared policy in those runtime surfaces.
-
-## Skill Checkout Repair
+#### Skill Checkout Repair
 
 Project Skills remain relative directory symlinks to the canonical .agents/skills
 packages. A Git checkout with symlink materialization disabled can leave plain
@@ -51,7 +66,7 @@ Static link repair does not prove native discovery, invocation or Hook enforceme
 [Claude's Skill contract](https://code.claude.com/docs/en/skills) supports symlinked
 Skill folders. Fresh provider observations and required trust remain separate.
 
-## Loading Rule
+#### Loading Rule
 
 - Claude reads `CLAUDE.md` directly, so keep root `CLAUDE.md` as the provider entry shim.
 - Put the canonical Claude runtime baseline in `.claude/CLAUDE.md`.
@@ -59,7 +74,7 @@ Skill folders. Fresh provider observations and required trust remain separate.
 - Root CLAUDE.md imports .claude/CLAUDE.md before this provider note; all root imports resolve from that root file.
 - Load `.agents/README.md` before scope-specific work.
 
-## Working Rules
+#### Working Rules
 
 - Read-only Role projections allow only `Read`, `Glob` and `Grep`. A write-tool
   denylist alone leaves Bash and inherited MCP tools available. The tool
@@ -214,7 +229,7 @@ Skill folders. Fresh provider observations and required trust remain separate.
   neither and cannot lower either.
 - Use repo-relative links only.
 
-## Native Failure Observation
+#### Native Failure Observation
 
 The [official hook contract](https://code.claude.com/docs/en/hooks)
 distinguishes event outcomes: PreToolUse supports exit-2 blocking,
@@ -230,14 +245,28 @@ An explicitly requested model/effort override records its reason and available
 account evidence. Unsupported-model responses stop the requested lane pending
 an approved alternative; no automatic paid fallback or guessed entitlement.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Read it when changing or diagnosing the native binding, and follow the
+[Working Rules](#working-rules).
+
+### 확인 기준
 
 After changing Claude entry, Agent, Skill, or Hook wiring, run `node scripts/validation/validate-agent-imports.mjs`, `node scripts/validation/validate-document-profiles.mjs --check`, and the runtime or workspace audit named by the changed surface.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [.claude README](README.md)
 - [.claude agent mirrors](agents/README.md)
 - [.claude hook scripts](hooks/README.md)
 - [Skill Library](../.agents/skills/README.md)
 - Claude Code memory and CLAUDE.md guidance: <https://code.claude.com/docs/en/memory>
+
+### 외부 근거
+
+The provider documentation linked in this file describes native behavior; it grants no
+authority here.

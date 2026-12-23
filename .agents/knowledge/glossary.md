@@ -1,16 +1,22 @@
 ---
 title: "Repository Vocabulary"
-version: "3.3.3"
+version: "3.4.0"
 type: "governance/vocabulary"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-KNOWLEDGE-GLOSSARY"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Repository Vocabulary
 
-## Purpose
+## 문서 개요
+
+### 목적과 독자
 
 This page is the canonical definition of the shared governance terms of this
 repository. A definition here says what a term means and what it must not be
@@ -24,7 +30,7 @@ The page grants no approval or write permission, and a passing check does not
 make a term's use correct. Policy approval and acceptance stay with their
 owners.
 
-## Scope
+### 책임과 적용 범위
 
 The Core Terms table holds 43 core terms. They started from the
 common contract `repository-vocabulary` 3.0.1, whose Term IDs, terms and
@@ -48,7 +54,15 @@ cell carries the Korean form as `한국어:` and the term it is confused with as
 `Not:`. The two glossaries link to their policy owners; neither grants
 authority.
 
-## Normative Language
+## 내용 계약
+
+### 입력과 전제
+
+The owners linked below hold the facts; this page only points to them.
+
+### 본문과 규칙
+
+#### Normative Language
 
 The definitions use plain English and no requirement keywords. Where a policy
 uses the capitalised keywords MUST, MUST NOT, SHOULD or MAY, they carry the
@@ -59,7 +73,7 @@ does not create the authority to require anything. That authority comes from
 the operator and the owning policy, and rewording a rule in stronger words does
 not make an unenforced rule enforced.
 
-## Core Terms
+#### Core Terms
 
 | Term ID                      | Term                    | Korean                 | Definition                                                                                                                                                                                                                                                                                                                                        | Not to Confuse                                                | Policy Owner                                                                                                                                    | Contract Version |
 | :--------------------------- | :---------------------- | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------- | :--------------- |
@@ -107,7 +121,7 @@ not make an unenforced rule enforced.
 | TERM-READINESS               | Readiness               | 착수 준비              | The state in which the current inputs, environment, authority and scope meet the conditions to start that work.                                                                                                                                                                                                                                   | Approval, acceptance                                          | [`../../docs/00.workspace/03.process/0002-document-lifecycle.md`](../../docs/00.workspace/03.process/0002-document-lifecycle.md)                | 3.0.1            |
 | TERM-DESIGN-FIT              | Design Fitness          | 설계 적합성            | The result of comparing an existing implementation's meaning, interfaces and guarantees with the target design derived from the current requirement.                                                                                                                                                                                              | An earlier completion or the same structure                   | [`../../docs/00.workspace/04.quality/0002-quality.md`](../../docs/00.workspace/04.quality/0002-quality.md)                                      | 3.0.1            |
 
-## Local Extensions
+#### Local Extensions
 
 These shared execution terms extend the core table without redefining it.
 
@@ -150,7 +164,7 @@ These shared execution terms extend the core table without redefining it.
 | Independent Review       | Review in a separate context against the stated input and scope; distinct from user acceptance. 한국어: 독립 검토. Not: Acceptance or an automated check.                                                                 | [Owner](../../docs/00.workspace/04.quality/0002-quality.md)                                                                      |
 | Current Baseline         | The observed source and environment state used to assess a scoped change; not a new approval gate. 한국어: 현재 기준선. Not: a Baseline Namespace.                                                                        | [Owner](../../docs/00.workspace/04.quality/0002-quality.md)                                                                      |
 
-## Maintenance
+#### Maintenance
 
 A common term changes only with a new version of the common contract; its Term
 ID is never reused or renamed, and the Contract Version column names the version
@@ -158,18 +172,34 @@ this page carries. A local extension is added when a repository-only term
 starts appearing in more than one owner and its loose use would change
 behavior, and removed when its owner retires the term. When a definition and
 its policy owner disagree, both are corrected in the same change.
-`node scripts/validation/validate-document-profiles.mjs --check` checks the
-page's form, and `node scripts/validation/validate-agent-imports.mjs` checks
-that the repository entry links it.
 
 Adoption and verification evidence belongs to its owning Task, reached through
 the [Spec stage](../../docs/03.specs/README.md). Policies own current application.
 
-## References
+## 적용과 확인
+
+### 적용 방법
+
+Look a term up before its meaning decides an action, then read its Policy Owner for
+the procedure.
+
+### 확인 기준
+
+`node scripts/validation/validate-document-profiles.mjs --check` checks the
+page's form, and `node scripts/validation/validate-agent-imports.mjs` checks
+that the repository entry links it.
+
+## 관계와 출처
+
+### 관련 문서
 
 - [`README.md`](README.md)
 - [`project-map.md`](project-map.md)
 - [`../../docs/00.workspace/03.process/0001-sdlc.md`](../../docs/00.workspace/03.process/0001-sdlc.md)
 - [`../governance/agent-operation.md`](../governance/agent-operation.md)
+
+### 외부 근거
+
 - Common contract `repository-vocabulary` 3.0.1, the form the core table started from (not a repository file)
 - [arc42 glossary section](https://docs.arc42.org/section-12/), as a structural precedent only
+- [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174), for the requirement keywords only

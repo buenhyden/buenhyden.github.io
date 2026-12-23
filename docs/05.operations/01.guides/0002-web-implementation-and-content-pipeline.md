@@ -1,25 +1,27 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.1.6"
+version: "1.2.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GDE-0002"
 layer: "operations"
+scope:
+  subject: "pages"
+  layer: "product"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # 웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드
 
-## Purpose
+## 문서 개요
 
-### Audience
+### 목적과 독자
 
 독자 목적: how-to
 
 공개 블로그(`https://buenhyden.github.io/`)의 Next.js App Router 정적 내보내기 애플리케이션(`src/`), 빌드 전 생성 파이프라인(`scripts/`), 타입화된 설정·분류 계약(`config/`), 게시 콘텐츠(`content/`)를 구현하거나 유지보수하는 `frontend-implementer`, `backend-implementer`, `qa-engineer`, `doc-writer` 및 저장소 운영자가 사용합니다.
-
-### Outcome
 
 이 가이드를 따르면 새 라우트, 컴포넌트, 콘텐츠 로더 규칙, 검색·피드·SEO 메타데이터 또는 프로필 화면을 추가·수정할 때 저장소의 정적 내보내기(`output: "export"`, `trailingSlash: true`) 계약과 엄격한 `ko` / `en` 로케일 격리를 깨지 않고 일관되게 구현·검증할 수 있습니다.
 
@@ -29,24 +31,27 @@ layer: "operations"
 - **공개 경계·보안·개인정보 규칙**: [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md)
 - **정적 빌드·GitHub Pages 배포·라이브 스모크 절차**: [RUN-0003](../03.runbooks/0003-deploy.md)
 
-## Prerequisites
+### 책임과 적용 범위
 
-### Environment
+정상 흐름과 문제 해결을 설명합니다. 규칙과 승인은 위에 연결한 원본이 소유합니다.
+
+## 내용 계약
+
+### 입력과 전제
 
 - 저장소 루트에서 Node.js 26(`.nvmrc`, `package.json` `engines.node >=26`)과 `npm ci`로 설치된 의존성이 준비되어 있어야 합니다.
 - `next.config.ts`는 `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }`로 고정되어 있으므로 런타임 서버 기능(동적 API 라우트, 서버 세션, 요청 시 SSR)을 전제로 구현하지 않습니다.
 - 로컬 개발 서버는 `npm run dev`(`next dev --turbopack --hostname 127.0.0.1`)로 실행하고, 프로덕션 정적 내보내기는 `npm run build`(`prebuild` 1회 자동 실행 후 `next build --webpack`)로 `./out`을 생성합니다.
 - 정적 내보내기 브라우저 회귀 검증(`npm run test:e2e`)을 실행하려면 Playwright Chromium이 설치되어 있어야 합니다.
-
-### Authority
-
 - `src/`, `config/`, `scripts/`, `tests/` 변경은 실무 축약형 브랜치 전략(`WS-PRC-0004`)에 따라 `feature/*` 브랜치에서 작성해 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다.
 - `content/` 게시본 추가·수정과 `draft: false` 발행 전환, `main` 병합 및 공개 배포는 [승인 정책](../../00.workspace/04.quality/0003-approval.md)의 운영자 명시적 승인이 필요합니다.
 - 이 가이드의 명령 목록은 실행 권한이나 배포 승인을 부여하지 않습니다.
 
-## Procedure
+### 본문과 규칙
 
-### Steps
+#### Procedure
+
+##### Steps
 
 | Step | Action                                                                                                          | Expected Result                                                                                                                                    | On Failure                                                                                                    |
 | ---- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -56,7 +61,7 @@ layer: "operations"
 | 4    | UI 뷰(`src/components/*.tsx`)를 디자인 시스템 프리미티브([GDE-0001](./0001-design-system-usage.md))와 연결한다. | 단일 `<main>`, URL 동기화 아카이브, `?from=` 문맥형 이전/다음 글, 지연 로드 `TravelMaps`·`BlogEditorialAdSlot`, 비수확 연락 채널이 유지된다.       | 뷰포트별 레이아웃·CLS 가드·접근성 이름(`aria-label`)을 점검하고 중복 `<main>`이나 인라인 스크립트를 제거한다. |
 | 5    | 변경 범위에 맞는 정적 검사·테스트·정적 내보내기 감사(`verify:export`, `test:e2e`)를 실행해 증적을 확인한다.     | `lint`, `typecheck`, `test:contracts`, `test:unit`, `verify:export`, `test:e2e`가 종료 코드 `0`을 반환한다.                                        | 실패한 테스트 케이스와 `verify:export` 보고 항목을 수정한 뒤 `prebuild`부터 다시 검증한다.                    |
 
-#### 1. Next.js App Router 정적 라우트 맵 (`src/app/`)
+###### 1. Next.js App Router 정적 라우트 맵 (`src/app/`)
 
 모든 공개 라우트는 빌드 시 `generateStaticParams`로 사전 생성되어 `./out/<route>/index.html` 형태로 내보내집니다.
 
@@ -78,7 +83,7 @@ layer: "operations"
 | `src/app/[locale]/privacy/page.tsx`                           | `/{ko,en}/privacy/`                            | 정적 블로그 `localStorage`·외부 서비스·분석과 광고 미사용 고지                                                                                         |
 | `src/app/not-found.tsx`                                       | `/404.html`                                    | 존재하지 않거나 은퇴한 구 경로 복구 화면 (`NotFoundView`)                                                                                              |
 
-#### 2. `prebuild` 3단계 빌드 전 파이프라인 (`scripts/`)
+###### 2. `prebuild` 3단계 빌드 전 파이프라인 (`scripts/`)
 
 `npm run prebuild`는 다음 3개 스크립트를 순서대로 실행하며, 생성 산출물은 수동 편집하지 않습니다.
 
@@ -92,7 +97,7 @@ layer: "operations"
    - `trailingSlash: true` 정적 내보내기와 충돌하는 동적 `route.ts` 대신 순수 정적 파일을 `public/`에 생성합니다.
    - 출력 목록: `public/search-index.ko.json`, `public/search-index.en.json`, `public/rss.ko.xml`, `public/rss.en.xml`, `public/feed.xml`, `public/sitemap.xml`, `public/robots.txt`, `public/.nojekyll`.
 
-#### 3. 핵심 라이브러리 책임 분리 (`src/lib/`, `src/i18n/`)
+###### 3. 핵심 라이브러리 책임 분리 (`src/lib/`, `src/i18n/`)
 
 | 모듈                                       | 실행 계층     | 책임 및 불변식                                                                                                                                                                                                                                                                                                            |
 | :----------------------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -104,14 +109,14 @@ layer: "operations"
 | `src/lib/streams.ts`                       | 공용 순수함수 | `?from=all` 또는 `?from=<topic>` 쿼리를 해석해 독자 하단의 문맥형 이전/다음 글 스트림을 계산.                                                                                                                                                                                                                             |
 | `src/i18n/{ko,en,get-dictionary,types}.ts` | 공용          | 라우트당 활성 로케일 사전 1개만 로드해 반대 언어 문자열 번들 혼입을 차단.                                                                                                                                                                                                                                                 |
 
-#### 4. 컴포넌트 경계 및 지연 로드 규칙 (`src/components/`)
+###### 4. 컴포넌트 경계 및 지연 로드 규칙 (`src/components/`)
 
 - `BlogShell.tsx`: `<CanonicalShell>` + `FloatingNav` 부품 + `<CommandPaletteModal>` + `<SiteFooter businessInfo={undefined} />`를 조합하며 `localStorage` 테마·로케일·최근 검색어 동기화를 소유합니다.
 - `EntryReaderView.tsx`: `TravelMaps.tsx`(SVG)는 `next/dynamic(..., { ssr: false })`로 `waypoints`가 존재하는 글에서만 지연 로드합니다.
 - `EditorialAdSlot.tsx`(`BlogEditorialAdSlot`): 고정 `min-height` 컨테이너 안에서 `IntersectionObserver`(`rootMargin: '250px'`)로 `NEXT_PUBLIC_ADSENSE_CLIENT_ID`가 설정되고 방문자가 동의했을 때만 광고를 지연 로드하며, 미설정·미동의·차단 시 시리즈 추천 폴백을 렌더링합니다. 동의와 철회는 `AdConsent.tsx`가 푸터 개인정보 안내 창에서 처리합니다.
 - `JsonLdScript.tsx`: 반드시 `serializeSafeJsonLd()` 출력만 `<script type="application/ld+json">`에 삽입합니다.
 
-#### 5. 로컬 개발 및 검증 실행 순서
+###### 5. 로컬 개발 및 검증 실행 순서
 
 `npm run build`가 끝나면 `postbuild`가 `out/en/` 문서의 `<html lang>`을 `en`으로 고치며, `verify:export`가 이를 확인합니다. `npm run build`는 npm 라이프사이클 훅으로 `prebuild`를 1회 자동 실행하므로 빌드 직전에 `npm run prebuild`를 중복 호출하지 않습니다(`prebuild`만 단독으로 산출물 갱신할 때만 별도 실행).
 
@@ -129,16 +134,9 @@ npm run verify:export
 npm run test:e2e
 ```
 
-### Expected Results
+#### Troubleshooting
 
-- `npm run prebuild`가 설정 스키마·태그·초안 검증을 통과하고 `src/generated/image-manifest.json` 및 `public/` 정적 SEO·검색 산출물을 오류 없이 갱신합니다.
-- `npm run lint`, `npm run typecheck`, `npm run test:contracts`, `npm run test:unit`, `npm run test:workflows`가 종료 코드 `0`으로 통과합니다.
-- `npm run build` 후 `npm run verify:export`가 `./out/`의 `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크 무결성, `ko`/`en` 검색 색인 격리, 안전한 JSON-LD, About 페이지 원시 `mailto:` 부재, 사업·개발 아티팩트 부재를 모두 통과합니다.
-- `npm run test:e2e`가 `375px`, `768px`, `1440px` 뷰포트에서 모든 핵심 라우트와 회귀 불변식을 통과합니다.
-
-## Troubleshooting
-
-### Symptoms
+##### Symptoms
 
 - **클라이언트 빌드에서 `Module not found: Can't resolve 'fs'` 오류가 발생함**: `'use client'` 컴포넌트가 `src/lib/content-loader.ts` 또는 `src/lib/site-data.ts`의 런타임 값을 import한 경우입니다.
 - **정적 내보내기(`next build`) 중 `Page is missing "generateStaticParams()"` 오류가 발생함**: 동적 세그먼트(`[locale]`, `[slug]`, `[legacySlug]`) 라우트에서 모든 정적 파라미터 조합을 반환하지 못했거나 `output: "export"`와 호환되지 않는 동적 기능을 사용한 경우입니다.
@@ -146,13 +144,28 @@ npm run test:e2e
 - **`npm run verify:export`가 깨진 내부 링크 또는 로케일 검색 누출을 보고함**: 링크 대상 경로가 없거나 `public/search-index.{ko,en}.json`이 최신 `content/`와 동기화되지 않은 경우입니다.
 - **검색(`⌘K`)이 최신 수정 글을 찾지 못함**: `content/` 수정 후 `npm run prebuild`(`generate:seo-search`)를 재실행하지 않은 경우입니다.
 
-### Next Action
+##### Next Action
 
 1. `src/lib/content-loader.ts`에서 `'use client'`로 넘길 때는 `import type`만 사용하고, 런타임 데이터는 Server Component(`page.tsx`)에서 직렬화된 plain object props로 전달합니다.
 2. `content/` 또는 `config/`를 변경했다면 정적 산출물만 빠르게 갱신할 때는 `npm run prebuild`를, 전체 내보내기 검증까지 수행할 때는 `npm run build`(자동 `prebuild` 포함)와 `npm run verify:export`를 실행해 `./out/`을 재검증합니다.
 3. 공개 경계 위반, 초안 혼입, 또는 보안 정제 실패가 확인되면 [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) 기준에 따라 원인을 제거하고, 배포 관련 실패는 [RUN-0003](../03.runbooks/0003-deploy.md)의 중단·복구 절차를 따릅니다.
 
-관련 문서:
+## 적용과 확인
+
+### 적용 방법
+
+전제를 확인한 뒤 [Steps](#steps)를 순서대로 따르고, 막히면 [Troubleshooting](#troubleshooting)을 봅니다.
+
+### 확인 기준
+
+- `npm run prebuild`가 설정 스키마·태그·초안 검증을 통과하고 `src/generated/image-manifest.json` 및 `public/` 정적 SEO·검색 산출물을 오류 없이 갱신합니다.
+- `npm run lint`, `npm run typecheck`, `npm run test:contracts`, `npm run test:unit`, `npm run test:workflows`가 종료 코드 `0`으로 통과합니다.
+- `npm run build` 후 `npm run verify:export`가 `./out/`의 `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크 무결성, `ko`/`en` 검색 색인 격리, 안전한 JSON-LD, About 페이지 원시 `mailto:` 부재, 사업·개발 아티팩트 부재를 모두 통과합니다.
+- `npm run test:e2e`가 `375px`, `768px`, `1440px` 뷰포트에서 모든 핵심 라우트와 회귀 불변식을 통과합니다.
+
+## 관계와 출처
+
+### 관련 문서
 
 - `defines`: [PRODUCT.md](../../../PRODUCT.md) — 제품 목적, 공개 라우트, SEO/AEO, AdSense 계약 원본
 - `defines`: [DESIGN.md](../../../DESIGN.md) — 시각 토큰, 타이포그래피, 패럴랙스, CLS 계약 원본
@@ -162,3 +175,7 @@ npm run test:e2e
 - `requires`: [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) — 공개 경계·보안·개인정보 운영 정책
 - `operates`: [RUN-0003](../03.runbooks/0003-deploy.md) — 자급자족 정적 빌드·감사·배포 및 라이브 스모크 절차
 - `verifies`: [검증 Runbook](../../00.workspace/04.quality/0001-validation.md) — 변경 표면별 로컬 검증 명령
+
+### 외부 근거
+
+외부 자료를 기준으로 삼지 않습니다.

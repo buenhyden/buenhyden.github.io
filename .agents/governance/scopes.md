@@ -1,16 +1,22 @@
 ---
 title: "Agent Scope and Ownership Policy"
-version: "5.0.6"
+version: "5.1.0"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-POL-SCOPES"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Agent Scope and Ownership Policy
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 Select one dominant scope for each task and load adjacent policy only when the
 work crosses a boundary. Scope controls write ownership; role names do not grant
@@ -18,7 +24,20 @@ unlimited repository access. This repository builds, renews and delivers the
 public blog, so every scope below serves that site, its published posts and its
 own governance.
 
-## Scope Matrix
+### 책임과 적용 범위
+
+It decides which scope and Role may write a path. Approval of the change itself stays
+with the [Approval Policy](../../docs/00.workspace/04.quality/0003-approval.md).
+
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the paths the task will read and write.
+
+### 본문과 규칙
+
+#### Scope Matrix
 
 This matrix is the path-ownership authority of this repository. A path it does
 not cover has no owner yet: decide its scope here in the same change that adds
@@ -67,7 +86,7 @@ rebuild.
 Evaluation evidence under `.agents/evaluations/**` preserves Governance and QA
 ownership only.
 
-## Ownership Rules
+#### Ownership Rules
 
 1. State the dominant scope before substantial work.
 2. Give each writer exclusive, explicit paths. Reviewers are read-only. Where a
@@ -86,7 +105,7 @@ Before transferring write ownership, release the prior writer, resolve overlappi
 writers and follow [the resume decision](agent-operation.md#resume-decision).
 A validated receipt cannot widen this matrix or supply missing human approval.
 
-## Scope-Specific Triggers
+#### Scope-Specific Triggers
 
 - Governance loads `0005-architecture.md`, `harness.md`, and `0002-quality.md`.
 - Documentation and Metadata load `0003-documentation.md`.
@@ -97,14 +116,27 @@ A validated receipt cannot widen this matrix or supply missing human approval.
 - Any secrets, auth, untrusted input, or deployment boundary loads the Security
   scope and requires an independent review.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Find each path in the [Scope Matrix](#scope-matrix), pick the dominant scope and
+apply its [triggers](#scope-specific-triggers).
+
+### 확인 기준
 
 The controller confirms changed paths match delegated ownership and that every
 cross-scope handoff has an evidence owner before completion.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [`agent-operation.md`](agent-operation.md)
 - [`0003-approval.md`](../../docs/00.workspace/04.quality/0003-approval.md)
 - [`0002-quality.md`](../../docs/00.workspace/04.quality/0002-quality.md)
 - [`../roles/README.md`](../roles/README.md)
+
+### 외부 근거
+
+No external source applies.

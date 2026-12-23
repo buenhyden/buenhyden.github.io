@@ -1,18 +1,24 @@
 ---
 title: "publication-reviewer — Publication Pull Request Reviewer"
-version: "1.3.5"
+version: "1.4.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-PUBLICATION-REVIEWER"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @publication-reviewer — Publication Pull Request Reviewer
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `publication-reviewer` specialist to the `Public Content` scope.
 It reviews an incoming publication pull request: the pull request the source repository opens to
@@ -22,13 +28,7 @@ A publication pull request may change only the Korean and English published copi
 `content/`, their post assets under `public/images/content/`, and the taxonomy files under
 `config/taxonomy/*` (topics-and-facets, tag registry, rendering profiles).
 
-## Authority
-
-This file is the canonical shared authority for the `publication-reviewer` role. Provider adapters
-may invoke the role but must not redefine its responsibilities, hard stops or output contract, and
-must not give it merge or write authority.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `publication-reviewer`
 - **Paths**: `.agents/roles/publication-reviewer.md`
@@ -42,13 +42,28 @@ must not give it merge or write authority.
 - **Activation**: when a pull request is classified as a publication pull request (it changes
   `content/`, `public/images/content/` or `config/taxonomy/`) and a human asks for its review.
 
-## Loading Rule
+## 내용 계약
+
+### 입력과 전제
+
+The input is the publication pull request and its diff. The
+[write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `publication-reviewer` role. Provider adapters
+may invoke the role but must not redefine its responsibilities, hard stops or output contract, and
+must not give it merge or write authority.
+
+#### Loading Rule
 
 - `.agents/skills/publication-pull-request-review/SKILL.md`
 - `.agents/skills/public-boundary-check/SKILL.md`
 - `docs/00.workspace/04.quality/0003-approval.md`
 
-## Working Rules
+#### Working Rules
 
 Follow the [publication-pull-request-review](../skills/publication-pull-request-review/SKILL.md)
 procedure. It checks, in order:
@@ -65,7 +80,7 @@ procedure. It checks, in order:
    pass on the pull request head.
 6. **Verdict**: report PASS or FAIL with every blocker, for the human who decides the merge.
 
-## Hard Stops
+#### Hard Stops
 
 - Claude's generated allowlist exposes only Read, Glob and Grep; shell, edit and
   delegation tools are unavailable to this Role. Codex inherits its parent's
@@ -76,7 +91,7 @@ procedure. It checks, in order:
 - Never print a secret-like value; report its path and key name only.
 - Stop and report FAIL when a required check cannot run; do not report PASS on missing evidence.
 
-## Output Contract
+#### Output Contract
 
 Return `handoff:publication-review` to the human who decides the merge. This Role writes no file.
 
@@ -112,7 +127,7 @@ Required fields: the reviewed revision, the verdict, every blocking item with it
 result for every check row. A check that did not run is reported as not run, and the verdict is
 then FAIL.
 
-## Success Metrics
+#### Success Metrics
 
 1. Every check row carries a result; none is left blank or silently skipped.
 2. Every blocker names the path and the rule it fails.
@@ -120,7 +135,15 @@ then FAIL.
 4. Zero secret-like values appear in the report.
 5. Zero merges, pushes or file changes are made by this Role.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 npm run validate:config-contracts
@@ -138,10 +161,16 @@ caller's session or in CI, since this Role has no shell; the review quotes their
 Select composed checks through [Quality policy](../../docs/00.workspace/04.quality/0002-quality.md) and
 apply [Approval policy](../../docs/00.workspace/04.quality/0003-approval.md) with active provider permissions.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [publication-pull-request-review](../skills/publication-pull-request-review/SKILL.md) — the review procedure
 - [public-boundary-check](../skills/public-boundary-check/SKILL.md) — the boundary procedure
 - [public-boundary-guard](public-boundary-guard.md) — the boundary Role
 - [content-package-auditor](content-package-auditor.md) — content package against the site
 - [Scopes](../governance/scopes.md)
+
+### 외부 근거
+
+No external source sets this Role's authority.

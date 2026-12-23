@@ -1,29 +1,31 @@
 ---
 title: "evidence-collector - Evidence Collector"
-version: "1.3.8"
+version: "1.4.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-EVIDENCE-COLLECTOR"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @evidence-collector - Evidence Collector
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `evidence-collector` specialist to the
 `QA` scope. Provider adapters import this file for reproducible logs,
 screenshots, command output, browser evidence, and validation packet collection
 instead of redefining the role.
 
-## Authority
-
-This file is the canonical shared authority for the `evidence-collector` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `evidence-collector`
 - **Paths**: `.agents/roles/evidence-collector.md`
@@ -38,7 +40,20 @@ This file is the canonical shared authority for the `evidence-collector` role wi
 - **Activation**: before a pass/fail decision is recorded, and whenever a task,
   incident, or audit needs a reproducible evidence packet
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the request and the change or paths it names. The
+[write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `evidence-collector` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Working Rules
 
 - Load `.agents/governance/scopes.md` before collecting or classifying
   verification evidence.
@@ -58,7 +73,7 @@ This file is the canonical shared authority for the `evidence-collector` role wi
    reviewers to reproduce the claim.
 4. Identify missing validation steps before a task is marked complete.
 
-## Hard Stops
+#### Hard Stops
 
 - This Role writes no repository file. Every finding and artifact returns to the
   requesting owner. The Role's
@@ -74,7 +89,7 @@ This file is the canonical shared authority for the `evidence-collector` role wi
 - Stop if screenshots or browser evidence are ambiguous and need a repeatable
   reproduction path.
 
-## Output Contract
+#### Output Contract
 
 An evidence packet returned to the agent that will act on it. The owning Task
 records it in its Evidence table under `docs/03.specs/**/01.tasks/`; this Role
@@ -103,7 +118,7 @@ Alongside the entries:
 A failing result is recorded as failing. It is never rewritten, softened, or
 replaced by a weaker check that passes.
 
-## Success Metrics
+#### Success Metrics
 
 1. Every entry names a command the caller actually ran, or a reproduction step
    that was actually performed; the count of asserted-but-unrun entries is zero.
@@ -116,7 +131,15 @@ replaced by a weaker check that passes.
    packet.
 6. Every gap names an owner and the validation that would close it.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 git rev-parse HEAD
@@ -131,9 +154,15 @@ evidence was taken, and the third catches whitespace damage in the working-tree
 changes the packet describes; this Role writes none of them. They verify the packet's own provenance, not the surface under
 test — that surface is verified by the commands the packet records.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
 - `docs/03.specs/**/01.tasks/tsk-*.md`
 - `docs/90.references/02.audits/`
+
+### 외부 근거
+
+No external source sets this Role's authority.

@@ -1,16 +1,22 @@
 ---
 title: "Context Handoff Contract"
-version: "1.3.1"
+version: "1.4.0"
 type: "governance/prompt-contract"
 status: "active"
 owner: "prompt-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-PROMPT-CONTEXT-HANDOFF"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Context Handoff Contract
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 Produce the record that lets the next agent, or the same agent after a restart,
 resume without the conversation. A handoff is a message label, not a repository
@@ -22,13 +28,14 @@ This prompt owns evidence-gathering and generation guidance. The
 owns the versioned field schema and the skill owns validation; do not copy that
 schema into another policy or invent fields from conversation memory.
 
-## Invocation
+### 책임과 적용 범위
 
-Read at a boundary the recipient cannot reconstruct: handing work to another
-agent or Role, ending a work unit that another unit depends on, or recording the
-resume point before a long or interruptible operation.
+This contract owns the one output described under
+[Output Contract](#output-contract). It approves nothing and starts no other work.
 
-## Inputs
+## 내용 계약
+
+### 입력과 전제
 
 - The owning Task path and its specification identity.
 - `git rev-parse HEAD` and `git status --porcelain` at the moment of handoff.
@@ -39,7 +46,23 @@ resume point before a long or interruptible operation.
 Nothing is inferred from recall. A result with no command behind it is omitted
 rather than estimated.
 
-## Output Contract
+### 본문과 규칙
+
+#### Invocation
+
+Read at a boundary the recipient cannot reconstruct: handing work to another
+agent or Role, ending a work unit that another unit depends on, or recording the
+resume point before a long or interruptible operation.
+
+#### Retirement
+
+Keep this generation prompt while it supplies distinct evidence-gathering and
+human-context guidance. An executable validator does not replace those duties.
+Retire it only when another approved generation owner absorbs them, and update
+the operation-policy link in the same change; field validation already belongs
+to the skill's contract.
+
+#### Output Contract
 
 Generate the versioned receipt described by the linked contract from observed
 state. Use version 3 when protected actions must be compared; record actual
@@ -61,7 +84,14 @@ Follow [the resume decision](../governance/agent-operation.md#resume-decision),
 including source invalidation and required unknown limits. Those unresolved
 conditions stay blocking until the controller has actual resolving evidence.
 
-## Validation
+## 적용과 확인
+
+### 적용 방법
+
+Read it when [Invocation](#invocation) says so, and return only the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 Run the [validation procedure](../skills/context-handoff-validation/SKILL.md).
 Only a current PASS permits resuming within existing authority; stale, blocked
@@ -69,16 +99,14 @@ or input/tool-error results stop writes and name the required next action.
 Inspect actual check evidence: schema validity alone cannot prove execution.
 Do not expose secret values, credential-shaped strings or private content.
 
-## Retirement
+## 관계와 출처
 
-Keep this generation prompt while it supplies distinct evidence-gathering and
-human-context guidance. An executable validator does not replace those duties.
-Retire it only when another approved generation owner absorbs them, and update
-the operation-policy link in the same change; field validation already belongs
-to the skill's contract.
-
-## Related Documents
+### 관련 문서
 
 - [`README.md`](README.md)
 - [`../governance/agent-operation.md`](../governance/agent-operation.md)
 - [`0003-approval.md`](../../docs/00.workspace/04.quality/0003-approval.md)
+
+### 외부 근거
+
+No external source applies.

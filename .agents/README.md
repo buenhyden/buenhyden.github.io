@@ -1,32 +1,44 @@
 ---
 title: "공통 에이전트 거버넌스"
-version: "3.1.2"
+version: "3.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
 updated: "2026-12-23"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # 공통 에이전트 거버넌스
 
-## Responsibility
+## 문서 개요
 
-### Purpose
+### 목적과 독자
 
 공개 블로그의 웹 페이지를 만들고 새로 디자인하고 배포하는 이 저장소에서 에이전트가 쓰는
 공통 정책과 절차의 첫 진입점입니다. 사업 사이트와 API는 비공개 `hy-business.web`
 저장소로 분리되어 이 저장소의 범위가 아닙니다. 작업의 단계와 주된 범위를 선택한 뒤 필요한 소유 문서만
 읽습니다. 이 README는 탐색을 맡고 규칙 본문을 복제하지 않습니다.
 
-### Excluded Responsibilities
+### 책임과 적용 범위
 
 이 경로의 문서와 직접 자식을 안내합니다. 권한과 실행 상태는 연결된 정책과 Task가 소유합니다.
 게시 글의 작성은 이 저장소의 일이 아닙니다. 글은 발행 PR로만 들어오며 그 검토와 병합 규칙은
 [승인 정책](../docs/00.workspace/04.quality/0003-approval.md#publication-pull-requests)이 소유합니다.
 
-## Current Contents
+## 내용 계약
 
-### Paths
+### 입력과 전제
+
+이 폴더의 현재 파일과 아래 Owners에 연결한 소유 문서가 기준입니다. 따로 준비할 것은 없습니다.
+
+### 본문과 규칙
+
+#### Current Contents
+
+##### Paths
 
 Authority:
 
@@ -70,7 +82,7 @@ Stage 99 Registry, 이 라우터와 교차 링크 검사 범위를 한 변경에
 승인하거나 승인 분류·범위 경계를 바꾸거나 유료 추론을 허가하지 못합니다. `knowledge`는 소유
 원본을 가리키는 안내 계층이며 자격 증명이나 요구·설계·결정 본문의 사본을 두지 않습니다.
 
-### Owners
+##### Owners
 
 문서 형식과 템플릿은 [Stage 99](../docs/99.templates/README.md)가 소유합니다.
 공급자별 로딩·신뢰 조건은 [.claude](../.claude/README.md)와
@@ -79,16 +91,16 @@ Stage 99 Registry, 이 라우터와 교차 링크 검사 범위를 한 변경에
 
 - [문서 템플릿](../docs/99.templates/README.md)
 
-## Usage
+## 적용과 확인
 
-### Entry Points
+### 적용 방법
 
 [공통 시작·정책·Stage 라우팅](governance/agent-operation.md#entry-routing)을 먼저 읽습니다. 실제 권한은 해당 정책의 현재 승인 범위를 따릅니다.
 
 - [문서 단계](../docs/README.md)
 - [공통 지식 안내](knowledge/README.md)
 
-### Checks
+### 확인 기준
 
 검증 선택과 증거의 수준은 [품질 정책](../docs/00.workspace/04.quality/0002-quality.md)이 소유합니다.
 공통 루트나 공급자 연결 변경은 관련 가져오기·문서·링크와 집중 런타임 검증을
@@ -99,3 +111,13 @@ Stage 99 Registry, 이 라우터와 교차 링크 검사 범위를 한 변경에
 node scripts/validation/validate-agent-imports.mjs
 node scripts/validation/validate-document-profiles.mjs --check
 ```
+
+## 관계와 출처
+
+### 관련 문서
+
+함께 읽을 문서는 위의 Owners와 적용 방법에서 연결합니다.
+
+### 외부 근거
+
+외부 자료를 따르지 않습니다. 규칙은 연결한 저장소 문서가 소유합니다.

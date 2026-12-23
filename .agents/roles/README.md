@@ -1,17 +1,21 @@
 ---
 title: "에이전트 역할 계약"
-version: "1.8.4"
+version: "1.9.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
 updated: "2026-12-23"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # 에이전트 역할 계약
 
-## Responsibility
+## 문서 개요
 
-### Purpose
+### 목적과 독자
 
 Claude, Codex, Antigravity가 사용하는 공급자 중립 Role 계약의 진입점입니다.
 현재 역할 구성원·분류·설명·모델 바인딩의 원본은
@@ -19,23 +23,31 @@ Claude, Codex, Antigravity가 사용하는 공급자 중립 Role 계약의 진�
 각 역할의 책임은 같은 폴더의 개별 Markdown 계약이 소유합니다. 생성된 공급자 파일과
 평가 결과의 수치·날짜는 구성원 원본을 대신하지 않습니다.
 
-### Excluded Responsibilities
+### 책임과 적용 범위
 
-In Scope:
+포함:
 
 - 공급자 중립 역할 계약과 역할별 단일 파일 구조
 - 역할 구성원 레지스트리와 공급자 생성물의 연결
 - 역할 권한 선언과 검증 소유자 안내
 
-Out of Scope:
+제외:
 
 - 공급자 네이티브 구문과 Hook 전송 구현
 - [Skill 라이브러리](../skills/README.md)가 소유하는 재사용 절차와 Lane
 - 평가용 고정 목록을 구성원 원본으로 사용하는 방식
 
-## Current Contents
+## 내용 계약
 
-### Paths
+### 입력과 전제
+
+이 폴더의 현재 파일과 아래 Owners에 연결한 소유 문서가 기준입니다. 따로 준비할 것은 없습니다.
+
+### 본문과 규칙
+
+#### Current Contents
+
+##### Paths
 
 | Path                                                       | Purpose                                   |
 | :--------------------------------------------------------- | :---------------------------------------- |
@@ -51,9 +63,9 @@ Out of Scope:
 [어댑터 생성기](../../scripts/setup/materialize-agent-provider-adapters.mjs)는 공급자별 출력을 만듭니다.
 [가져오기 검증기](../../scripts/validation/validate-agent-imports.mjs)는 원본과 투영의 일치를 검사합니다.
 
-### Owners
+##### Owners
 
-#### Classification
+###### Classification
 
 Declared Authority:
 
@@ -102,9 +114,9 @@ Shell writes:
 - [에이전트 운영](../governance/agent-operation.md)
 - [하네스 정책](../governance/harness.md)
 
-## Usage
+## 적용과 확인
 
-### Entry Points
+### 적용 방법
 
 새 역할은 [model-routing-registry.json](model-routing-registry.json)에 구성원으로 등록하고 같은 폴더에
 역할별 Markdown 계약 하나를 둡니다. 공급자 생성물은 원본을 대신하지 않으므로 원본 계약과
@@ -114,7 +126,7 @@ Shell writes:
 - [Skill 라이브러리](../skills/README.md)
 - [공통 정책](../governance/README.md)
 
-### Checks
+### 확인 기준
 
 [하네스 정책](../governance/harness.md)과 [품질 정책](../../docs/00.workspace/04.quality/0002-quality.md)에서
 변경 범위에 맞는 카탈로그·생성·가져오기 검증을 선택합니다. 원본을 먼저 수정하고
@@ -129,3 +141,13 @@ node scripts/validation/validate-agent-imports.mjs
 
 역할 계약은 Registry의 `governance/role` 프로필을 따르며 수명주기 상태는 draft, in-review,
 active, deprecated, superseded, retired입니다.
+
+## 관계와 출처
+
+### 관련 문서
+
+함께 읽을 문서는 위의 Owners와 적용 방법에서 연결합니다.
+
+### 외부 근거
+
+규범 표현은 위에 링크한 RFC 2119와 RFC 8174를 따릅니다. 그 밖의 규칙은 연결한 저장소 문서가 소유합니다.

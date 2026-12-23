@@ -1,11 +1,15 @@
 ---
 title: "Codex Provider Notes"
-version: "2.20.8"
+version: "2.21.0"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-PROVIDER-CODEX"
+scope:
+  subject: "workspace"
+  layer: "provider"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Codex Provider Notes
@@ -14,12 +18,28 @@ artifact_id: "GOV-PROVIDER-CODEX"
 > copied from the private writing repository. They describe provider behaviour
 > and are not evidence for this repository until observed here again.
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This native adapter binds Codex to the common .agents source. Read the shared
 router first; this file owns only Codex differences and loading limitations.
 
-## Authority
+### 책임과 적용 범위
+
+Root AGENTS.md, .codex native files, and common Skill discovery through
+.agents/skills. Do not add a Codex-only Skill copy or a redundant .codex/skills view.
+
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the common router, the hook registry and the native settings of this
+provider.
+
+### 본문과 규칙
+
+#### Authority
 
 Workspace policy lives under [docs/00.workspace](../docs/00.workspace/README.md);
 the [common router](../.agents/README.md) selects it alongside shared execution contracts. The
@@ -27,12 +47,7 @@ the [common router](../.agents/README.md) selects it alongside shared execution 
 responsibilities. [.codex/README.md](README.md) owns the native surface map;
 Agent and Hook detail stays in their existing READMEs.
 
-## Applies To
-
-Root AGENTS.md, .codex native files, and common Skill discovery through
-.agents/skills. Do not add a Codex-only Skill copy or a redundant .codex/skills view.
-
-## Working Rules
+#### Working Rules
 
 - AGENTS.md is the provider-neutral entry Codex reads natively. It instructs
   reading the router, selected policies, RTK.md, the common Skill index and this
@@ -93,7 +108,7 @@ Root AGENTS.md, .codex native files, and common Skill discovery through
   [Approval Policy](../docs/00.workspace/04.quality/0003-approval.md); this adapter restates
   neither and cannot lower either.
 
-## Skill Discovery and Runtime Evidence
+#### Skill Discovery and Runtime Evidence
 
 The documented project Skill path is .agents/skills/<name>/SKILL.md. The common
 index remains the sole membership list. Codex also reads a selected SKILL.md
@@ -122,7 +137,7 @@ generation and use in favour of the shared workspace store and sets the approval
 defaults below. It applies once the project is trusted and outranks the user
 config; CLI flags, profiles and managed requirements can still override it.
 
-## Approval and Sandbox Defaults
+#### Approval and Sandbox Defaults
 
 Reviewed 2026-10-13 against the
 [approval policy](../docs/00.workspace/04.quality/0003-approval.md) with Codex CLI 0.160.0 and the
@@ -184,7 +199,7 @@ obfuscated removals but cannot be complete: a .NET call such as
 The operator's approval prompt remains the control; a finding that another
 form passes is expected and is not by itself a regression.
 
-## Stop Hook Observation
+#### Stop Hook Observation
 
 The project binds Stop to the non-blocking `turn-capture` capability (Agent
 Operation Policy, Session Capture) and `UserPromptSubmit` to `prompt-capture`. A
@@ -193,7 +208,7 @@ system, managed or plugin hooks can bind the same event. A changed
 `hooks.json` changes the hook hashes, so Codex runs the new and changed project
 hooks only after the operator trusts them again in an interactive session.
 
-## Transport Failure and Budget
+#### Transport Failure and Budget
 
 On Windows, Codex starts a hook command through `%COMSPEC%` (`cmd.exe /C`)
 when it has no session shell, and through the session shell otherwise
@@ -264,14 +279,23 @@ If a response reports an unsupported model, stop and report the unavailable
 binding; only an approved alternative may be selected. Do not retry through an
 automatic paid API fallback. Keep subscription and API observations separate.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Read it when changing or diagnosing the native binding, and follow the
+[Working Rules](#working-rules).
+
+### 확인 기준
 
 Run node scripts/validation/validate-agent-imports.mjs after native changes,
 then the focused tests and document checks selected by common quality policy.
 Compare generated adapters with unchanged model bindings and record native
 results separately in the active Task.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [Root AGENTS.md](../AGENTS.md)
 - [Native map](README.md)
@@ -281,3 +305,8 @@ results separately in the active Task.
 - [Quality](../docs/00.workspace/04.quality/0002-quality.md)
 - [Official Skills](https://learn.chatgpt.com/docs/build-skills)
 - [Official Hooks](https://learn.chatgpt.com/docs/hooks)
+
+### 외부 근거
+
+The provider documentation linked in this file describes native behavior; it grants no
+authority here.

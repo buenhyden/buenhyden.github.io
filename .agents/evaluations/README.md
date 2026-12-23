@@ -1,31 +1,43 @@
 ---
 title: "에이전트 하네스 평가 증거"
-version: "2.0.2"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
 updated: "2026-12-23"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # 에이전트 하네스 평가 증거
 
-## Responsibility
+## 문서 개요
 
-### Purpose
+### 목적과 독자
 
 같은 작업을 Skill 없이 실행한 결과와 Skill을 호출한 결과를 비교하고 작업 정의·출력 원문·
 채점·집계 결과를 보관하는 곳입니다. 활성 하네스가 더 나은 결과를 내는지 확인하는 증거 영역이며
 런타임 동작과 Skill 구성원 계약의 원본은 각 소유 문서에서 확인합니다.
 
-### Excluded Responsibilities
+### 책임과 적용 범위
 
 대표 평가 증거, 작업·출력·점수의 관계와 갱신·검증 경로를 안내합니다.
 제품 요구사항, 발행 승인, 배포나 공급자·Hook·검증 동작을 정의하지 않습니다.
 원본 Skill 목록 전체를 대표 PASS 범위로 표현하거나 임시 출력을 지속 평가 증거로 대체하지 않습니다.
 
-## Current Contents
+## 내용 계약
 
-### Paths
+### 입력과 전제
+
+이 폴더의 현재 파일과 아래 Owners에 연결한 소유 문서가 기준입니다. 따로 준비할 것은 없습니다.
+
+### 본문과 규칙
+
+#### Current Contents
+
+##### Paths
 
 이 폴더에는 아직 평가가 없습니다. 이 저장소에서 실제로 관측한 평가 실행이 아직 없기 때문이며,
 다른 저장소에서 실행한 평가는 이 저장소의 증거가 아니므로 옮겨 오지 않습니다. 첫 평가를
@@ -37,7 +49,7 @@ updated: "2026-12-23"
 | `harnesses/<name>/` | 하네스별 `task.md`·`baseline.md`·`with-skill.md`·`score.md`(미생성) |
 | `templates/`        | 작업·점수 템플릿(미생성)                                            |
 
-### Owners
+##### Owners
 
 Local Constraints:
 
@@ -56,9 +68,9 @@ Local Constraints:
 
 평가 절차의 권한과 중단 조건은 [하네스 정책](../governance/harness.md)이 소유합니다.
 
-## Usage
+## 적용과 확인
 
-### Entry Points
+### 적용 방법
 
 평가를 추가하기 전에 하네스 정책과 Skill 색인에서 현재 소유자와 작업 경계를 확인합니다.
 발행 PR 하네스(`publication-pull-request-review`, `content-package-audit`,
@@ -67,7 +79,7 @@ Local Constraints:
 - [하네스 계약](../governance/harness.md)
 - [활성 Skill 구성원](../skills/README.md)
 
-### Checks
+### 확인 기준
 
 평가 문서를 추가하거나 고치면 문서 형식·링크와 에이전트 연결 검사를 선택합니다.
 여기에 나열된 명령은 실행 결과가 아닙니다.
@@ -77,3 +89,13 @@ node scripts/validation/validate-document-profiles.mjs --check
 node scripts/validation/validate-cross-links.mjs
 node scripts/validation/validate-agent-imports.mjs
 ```
+
+## 관계와 출처
+
+### 관련 문서
+
+함께 읽을 문서는 위의 Owners와 적용 방법에서 연결합니다.
+
+### 외부 근거
+
+외부 자료를 따르지 않습니다. 규칙은 연결한 저장소 문서가 소유합니다.

@@ -1,16 +1,39 @@
 ---
 title: "Trigger Tests: publication-pull-request-review"
-version: "0.3.2"
+version: "0.4.0"
 type: "governance/skill-reference"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 skill: "publication-pull-request-review"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Trigger Tests: publication-pull-request-review
 
-## When To Read This
+## 문서 개요
+
+### 목적과 독자
+
+For whoever changes the `description` of this Skill: which requests must select it and
+which must not.
+
+### 책임과 적용 범위
+
+It covers this Skill only; [SKILL.md](../SKILL.md) owns the procedure.
+
+## 내용 계약
+
+### 입력과 전제
+
+Read [SKILL.md](../SKILL.md) first.
+
+### 본문과 규칙
+
+#### When To Read This
 
 Read this when changing the `description`, or when the Skill is asked to merge, write a post or
 review a code pull request.
@@ -28,3 +51,23 @@ would take.
 | 이 발행 PR 검토 끝났으면 바로 머지해줘                      | Reviews only: the merge is a human action.                            |
 | `src/lib/seo.ts`를 바꾼 PR을 리뷰해줘                       | Does not fire: a code pull request goes to the code review procedure. |
 | 이 글의 영어본을 써줘                                       | Does not fire: posts are written in the source repository, not here.  |
+
+## 적용과 확인
+
+### 적용 방법
+
+Run each prompt in a fresh session after changing the `description`.
+
+### 확인 기준
+
+The observed selection matches the Expected column for every prompt.
+
+## 관계와 출처
+
+### 관련 문서
+
+- [SKILL.md](../SKILL.md)
+
+### 외부 근거
+
+No external source applies.

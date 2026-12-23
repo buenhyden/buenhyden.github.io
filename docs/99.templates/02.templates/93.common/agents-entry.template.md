@@ -17,7 +17,7 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: Tell an agent what applies in one working root. 실제 독자와 이 문서로 수행할 일을 설명한다. -->
+<!-- 작성 규칙: Tell an agent what applies in one working root. 실제 독자와 이 문서로 수행할 일을 설명한다. 사람은 같은 폴더의 `README.md`를 읽는다는 점, 저장소 `AGENTS.md`와 `.agents/README.md`가 먼저 적용된다는 점, 형제 `CLAUDE.md`에는 `@AGENTS.md`만 둔다는 점을 적는다. -->
 
 {{PURPOSE_AND_READERS}}
 
@@ -42,14 +42,7 @@ scope:
 <!-- 작성 규칙: Write every path below as a relative Markdown link resolved
      from the root folder, not from this template. -->
 
-Agent entry for this working root. People read `README.md` in the same folder.
-The repository `AGENTS.md` and the common router `.agents/README.md` apply
-first; this file adds what is specific to this root. The sibling `CLAUDE.md`
-holds exactly `@AGENTS.md`, so Claude loads this file for work in the root.
-
-#### Scope
-
-##### Instruction Precedence
+#### Instruction Precedence
 
 <!-- 작성 규칙: Name the work outside this root and the instructions that
      stay above this file, so an agent does not cross that boundary from here. -->
@@ -100,9 +93,7 @@ Skills:
 
 {{PROTECTED_ACTIONS}}
 
-#### Verification
-
-##### Reporting
+#### Reporting
 
 <!-- 작성 규칙: State where results are recorded and what a passing check
      does not prove. -->
