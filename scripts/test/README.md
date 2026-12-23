@@ -1,6 +1,6 @@
 ---
 title: "웹 내보내기 테스트 서버"
-version: "2.1.0"
+version: "2.1.1"
 type: "common/service-readme"
 status: "active"
 owner: "qa-engineer"
@@ -48,7 +48,7 @@ Playwright E2E 테스트(`npm run test:e2e`) 실행 전에 `npm run build`로 `o
 
 #### Failure Handling
 
-이 폴더의 소유자는 `qa-engineer`입니다(frontmatter 기준). 확인할 대상은 Checks의 명령 종료 코드와
+이 폴더의 소유자는 `qa-engineer`입니다(frontmatter 기준). 확인할 대상은 확인 기준에 적은 명령의 종료 코드와
 포트 바인딩·404 응답 상태 코드입니다. 바인딩·샌드박스 실패는 실제 명령·종료 코드와 입력을 보존하고
 원본 회귀와 실행 환경 제약을 구분합니다. 점검이 실패했는데 수정이 이 폴더의 범위를 벗어나야 하거나
 필요한 승인이 없으면 작업을 멈추고 운영자에게 확인합니다.

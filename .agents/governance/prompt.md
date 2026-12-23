@@ -1,6 +1,6 @@
 ---
 title: "Prompt Governance Policy"
-version: "2.1.0"
+version: "2.1.1"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -24,7 +24,8 @@ them, provenance, execution approval and review.
 
 ### 책임과 적용 범위
 
-It covers the contracts in `../prompts/`. Role and Skill bodies are outside it.
+It covers the contracts in `../prompts/` and the models of the Roles that run them.
+Role and Skill bodies are outside it.
 
 ## 내용 계약
 

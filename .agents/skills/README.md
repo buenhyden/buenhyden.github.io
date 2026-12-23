@@ -1,6 +1,6 @@
 ---
 title: "Skill 라이브러리"
-version: "2.7.0"
+version: "2.7.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -102,7 +102,7 @@ Codex는 이 실제 공통 루트를 사용하고 Claude는 공통 폴더를 가
 
 ### 적용 방법
 
-이 영역을 사용하거나 수정할 때 아래 이름·배치 규칙과 Checks의 검증을 따릅니다.
+이 영역을 사용하거나 수정할 때 아래 이름·배치 규칙과 확인 기준의 검증을 따릅니다.
 
 Naming and Layout:
 

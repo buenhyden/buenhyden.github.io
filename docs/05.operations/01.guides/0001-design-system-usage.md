@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.4.0"
+version: "1.4.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -169,4 +169,4 @@ npm run test:e2e
 
 ### 외부 근거
 
-외부 자료를 기준으로 삼지 않습니다. 본문의 외부 링크는 도구 사용법 안내입니다.
+외부 자료를 기준으로 삼지 않습니다.

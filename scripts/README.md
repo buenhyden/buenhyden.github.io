@@ -1,6 +1,6 @@
 ---
 title: "사이트 자동화"
-version: "3.1.0"
+version: "3.1.1"
 type: "common/service-readme"
 status: "active"
 owner: "backend-implementer"
@@ -57,7 +57,7 @@ Node.js 26 이상이 필요하며, 기준은 `package.json`의 `engines.node`(`>
 
 #### Failure Handling
 
-이 폴더의 소유자는 `backend-implementer`입니다(frontmatter 기준). 확인할 대상은 Checks 명령의 종료 코드와
+이 폴더의 소유자는 `backend-implementer`입니다(frontmatter 기준). 확인할 대상은 확인 기준에 적은 명령의 종료 코드와
 각 생성기·검증기의 실패 출력입니다. 검사 중에는 추적된 원본을 재생성하지 않으므로
 실패해도 원본은 바뀌지 않은 채 남습니다. 수정이 이 폴더의 범위를 벗어나야 하거나 필요한 승인이 없으면
 작업을 멈추고 운영자에게 확인합니다.

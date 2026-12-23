@@ -1,6 +1,6 @@
 ---
 title: "doc-governor — Document Governor (Metadata Steward)"
-version: "1.4.0"
+version: "1.4.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -49,8 +49,8 @@ This shared role contract binds the `doc-governor` specialist to the `Governance
 
 ### 입력과 전제
 
-The inputs are the approved request, the Task that owns it and the paths named
-above. The [write scopes](../governance/scopes.md) load with this contract.
+The inputs are the request and the change or paths it names. The
+[write scopes](../governance/scopes.md) load with this contract.
 
 ### 본문과 규칙
 
@@ -155,5 +155,4 @@ summarizes, not a generic gate borrowed from another owner.
 
 ### 외부 근거
 
-No external source sets this Role's authority. A source linked above explains a
-method only.
+No external source sets this Role's authority.

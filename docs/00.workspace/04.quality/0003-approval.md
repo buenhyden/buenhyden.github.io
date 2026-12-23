@@ -1,6 +1,6 @@
 ---
 title: "Approval and Protected Action Policy"
-version: "2.5.0"
+version: "2.5.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -108,6 +108,8 @@ never grant approval.
 
 #### 단계별 검증 매트릭스
 
+##### Protected Action Checklist
+
 Before execution confirm:
 
 - the approving operator is identified;
@@ -118,6 +120,8 @@ Before execution confirm:
 - the evidence owner is known.
 
 #### 실패 처리 및 예외 기준
+
+##### Working Rules
 
 1. Resolve the exact target and current state before requesting approval.
 2. State the action, target, impact, checks and rollback in the request.
@@ -136,7 +140,7 @@ Before execution confirm:
 
 Find the action's class in [Approval Classes](#approval-classes), obtain the
 approval it requires and run the
-[protected action checklist](#단계별-검증-매트릭스) before acting.
+[Protected Action Checklist](#protected-action-checklist) before acting.
 
 ### 확인 기준
 

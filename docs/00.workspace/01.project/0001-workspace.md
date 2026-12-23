@@ -1,6 +1,6 @@
 ---
 title: "Workspace Purpose and Boundary Policy"
-version: "3.2.0"
+version: "3.2.1"
 type: "governance/workspace-project"
 status: "active"
 owner: "doc-governor"
@@ -60,6 +60,8 @@ exclusively to `hy-business.web` and are blocked by the public boundary check.
 
 #### 지원 범위와 비대상
 
+##### Working Rules
+
 1. A publication pull request arrives from `blog-data`, the private repository
    where posts are written. It is the only connection between the two
    repositories. Nothing else is synchronized: there is no shared governance,
@@ -115,8 +117,8 @@ instead of letting one Role cross all of them.
 ### 적용 방법
 
 Find the lane of the change in [프로젝트 정체성과 목적](#프로젝트-정체성과-목적), read its
-owner in [Authority](#authority) and follow the rules in
-[지원 범위와 비대상](#지원-범위와-비대상).
+owner in [Authority](#authority) and follow the
+[Working Rules](#working-rules).
 
 ### 확인 기준
 

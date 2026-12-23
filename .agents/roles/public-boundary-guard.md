@@ -1,6 +1,6 @@
 ---
 title: "public-boundary-guard — Public Boundary Guard"
-version: "0.2.0"
+version: "0.2.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -44,8 +44,8 @@ terms that belong only to the source repository.
 
 ### 입력과 전제
 
-The inputs are the approved request, the Task that owns it and the paths named
-above. The [write scopes](../governance/scopes.md) load with this contract.
+The input is the change about to become public, such as a pull request diff. The
+[write scopes](../governance/scopes.md) load with this contract.
 
 ### 본문과 규칙
 
@@ -159,5 +159,4 @@ runs both; this Role quotes the exits and judges the hits.
 
 ### 외부 근거
 
-No external source sets this Role's authority. A source linked above explains a
-method only.
+No external source sets this Role's authority.

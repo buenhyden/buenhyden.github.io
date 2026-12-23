@@ -1,6 +1,6 @@
 ---
 title: "publication-reviewer — Publication Pull Request Reviewer"
-version: "1.4.0"
+version: "1.4.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -46,8 +46,8 @@ A publication pull request may change only the Korean and English published copi
 
 ### 입력과 전제
 
-The inputs are the approved request, the Task that owns it and the paths named
-above. The [write scopes](../governance/scopes.md) load with this contract.
+The input is the publication pull request and its diff. The
+[write scopes](../governance/scopes.md) load with this contract.
 
 ### 본문과 규칙
 
@@ -173,5 +173,4 @@ apply [Approval policy](../../docs/00.workspace/04.quality/0003-approval.md) wit
 
 ### 외부 근거
 
-No external source sets this Role's authority. A source linked above explains a
-method only.
+No external source sets this Role's authority.

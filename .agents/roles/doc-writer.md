@@ -1,6 +1,6 @@
 ---
 title: "doc-writer — Technical Writer"
-version: "1.2.0"
+version: "1.2.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -42,8 +42,8 @@ Write clear technical guides and reference pages, and assigned policy or runbook
 
 ### 입력과 전제
 
-The inputs are the approved request, the Task that owns it and the paths named
-above. The [write scopes](../governance/scopes.md) load with this contract.
+The inputs are the request and the change or paths it names. The
+[write scopes](../governance/scopes.md) load with this contract.
 
 ### 본문과 규칙
 
@@ -142,5 +142,4 @@ draft is accepted.
 
 ### 외부 근거
 
-No external source sets this Role's authority. A source linked above explains a
-method only.
+No external source sets this Role's authority.

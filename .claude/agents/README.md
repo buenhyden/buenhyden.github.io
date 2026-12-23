@@ -1,6 +1,6 @@
 ---
 title: "Claude 에이전트 미러"
-version: "1.4.0"
+version: "1.4.1"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -69,7 +69,7 @@ Claude와 다른 공급자는 각자의 네이티브 구문을 유지하며 역�
 
 ### 적용 방법
 
-이 영역을 사용하거나 수정할 때 아래 Checks의 정규 진입점을 따릅니다.
+이 영역을 사용하거나 수정할 때 아래 확인 기준의 정규 진입점을 따릅니다.
 
 역할 책임을 바꿀 때는 `.agents/roles/<agent-name>.md`를 고치고, 이 폴더에서는 `--provider claude` 재생성 결과만 반영합니다.
 

@@ -1,6 +1,6 @@
 ---
 title: "template-patcher — Template Tech Writer"
-version: "1.8.0"
+version: "1.8.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -46,8 +46,8 @@ Do not overwrite existing sections; only add what is missing.
 
 ### 입력과 전제
 
-The inputs are the approved request, the Task that owns it and the paths named
-above. The [write scopes](../governance/scopes.md) load with this contract.
+The inputs are the request and the change or paths it names. The
+[write scopes](../governance/scopes.md) load with this contract.
 
 ### 본문과 규칙
 
@@ -103,9 +103,9 @@ nor a skip entry is a missing field, not a silent pass.
 ##### Required Acceptance Criteria Content for the Spec Profile
 
 ````markdown
-## Acceptance Criteria
+#### Acceptance Criteria
 
-### Evidence Requirements
+##### Verification Strategy
 
 Frontend Boundary Contract Tests (Next.js / Static Site):
 
@@ -135,9 +135,9 @@ npm run verify:export
 ##### Required Behavior Contract Content for the Spec Profile
 
 ```markdown
-## Behavior Contract
+#### Behavior Contract
 
-### Normal Behavior
+##### Inputs and Outputs
 
 Frontend Data Contract (Next.js Static Site):
 
@@ -184,5 +184,4 @@ is reported, not fixed here.
 
 ### 외부 근거
 
-No external source sets this Role's authority. A source linked above explains a
-method only.
+No external source sets this Role's authority.

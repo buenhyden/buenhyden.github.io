@@ -4,6 +4,7 @@ import {
   envelopeSections,
   validateCommonDocument,
 } from "../../scripts/lib/docs/common-document-contract.mjs";
+import { validateDocumentAgainstProfile } from "../../scripts/lib/docs/document-body-contract.mjs";
 import { validateRoleCatalog } from "../../scripts/lib/runtime/agent-runtime-catalog.mjs";
 
 const registry = JSON.parse(
@@ -35,6 +36,25 @@ describe("Governance contracts", () => {
       );
     expect(codes("document")).toEqual(["DCP_COMMON_DOCUMENT"]);
     expect(codes("native")).toEqual([]);
+
+    const { profiles } = JSON.parse(
+      readFileSync("docs/99.templates/registry.json", "utf8"),
+    );
+    const profile = profiles.find(
+      ({ id }: { id: string }) => id === "common/agents-entry",
+    );
+    const text = readFileSync("scripts/AGENTS.md", "utf8");
+    const validate = (body: string) =>
+      validateDocumentAgainstProfile({
+        text: body,
+        bytes: Buffer.from(body),
+        sourcePath: "scripts/AGENTS.md",
+        profile,
+      }).map(({ code }: { code: string }) => code);
+    expect(validate(text)).toEqual([]);
+    expect(
+      validate("---\ntitle: x\n---\n\n# x\n\n## Workflow\n\nText.\n"),
+    ).toContain("DCP_COMMON_DOCUMENT");
   });
 
   it("drops role sections that a common section already covers", () => {

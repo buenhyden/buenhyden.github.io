@@ -1,6 +1,6 @@
 ---
 title: "Repository Project Map"
-version: "2.1.0"
+version: "2.1.1"
 type: "governance/knowledge"
 status: "active"
 owner: "doc-governor"
@@ -77,7 +77,7 @@ language on English pages), `npm run verify:export` (static export audit on `./o
 `test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`,
 `verify:export`, `test:e2e`).
 
-When an owner in the table above moves, its row is rewritten or removed in the
+When an owner in the table below moves, its row is rewritten or removed in the
 same change. This file never becomes the place a claim lives.
 
 ##### Provenance of Navigation Entries

@@ -1,6 +1,6 @@
 ---
 title: "Codex 런타임 어댑터"
-version: "1.3.0"
+version: "1.3.1"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -80,7 +80,7 @@ Skill은 실제 [공통 루트](../.agents/skills/README.md)에서 발견합니�
 
 공유 원본과 Role·Skill 본문은 `.agents/**`에서 고치고 이 폴더에서는 네이티브 투영과 전송 설정만 바꿉니다. 역할 매니페스트는 생성기의 `--provider codex`로 재생성합니다. Skill은 중복 `.codex/skills` 없이 공통 루트에서 발견합니다.
 
-이 영역을 사용하거나 수정할 때 아래 Checks의 검증을 따릅니다.
+이 영역을 사용하거나 수정할 때 아래 확인 기준의 검증을 따릅니다.
 
 ### 확인 기준
 

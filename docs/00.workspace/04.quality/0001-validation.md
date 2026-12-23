@@ -1,6 +1,6 @@
 ---
 title: "검증 Runbook"
-version: "2.5.0"
+version: "2.5.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
@@ -49,6 +49,8 @@ Environment:
 ### 본문과 규칙
 
 #### 품질 속성과 위험 등급
+
+##### Unverified Conditions
 
 로컬 PASS는 GitHub 호스트 CI의 결과, Pages 배포, 실제 사이트 상태를 증명하지 않는다. 공급자의 native
 Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰한 명령, 종료 코드, 실행하지 않은 이유를

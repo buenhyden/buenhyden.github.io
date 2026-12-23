@@ -163,7 +163,8 @@ export function projectRequirementRows(
 /**
  * The role sections a common-envelope document still writes. A childless role
  * section whose meaning a common H3 owns is dropped, and so is a parent whose
- * children are all dropped. Documents without the envelope keep the full list.
+ * children are all dropped. A parent that itself repeats a common H3 is dropped
+ * and its remaining children rise one level.
  */
 export function envelopeSections(sections) {
   const covered = commonDocumentContract.covered_role_sections;

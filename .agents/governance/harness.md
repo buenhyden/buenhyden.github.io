@@ -1,6 +1,6 @@
 ---
 title: "Agent Harness and Automation Policy"
-version: "2.2.0"
+version: "2.2.1"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -25,8 +25,8 @@ public blog.
 
 ### 책임과 적용 범위
 
-It covers the shared scripts, hooks and generated projections of the supported
-providers. Site code and its checks are outside it.
+It covers role and skill membership, the shared scripts and hooks, evaluation evidence
+and the generated projections of the supported providers. Site code and its checks are outside it.
 
 ## 내용 계약
 

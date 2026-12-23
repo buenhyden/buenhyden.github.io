@@ -113,7 +113,7 @@ function metadataRecords(profile, keys) {
         condition:
           binding.output === "native"
             ? "Common template definition only; never inserted into native output."
-            : "Common-envelope documents only; legacy authored documents retain their profile view.",
+            : "Every authored document of a profile whose output is a document.",
         writer: "Document author",
         consumers: ["scripts/lib/docs/common-document-contract.mjs"],
       });
@@ -294,7 +294,7 @@ function commonExtensions(profile, definition) {
     {
       condition: "The profile has a common_document binding.",
       owner: "docs/99.templates/registry.json",
-      delta: `The semantic role payload is projected from Registry profiles[id=${profile.id}].sections under 내용 계약 > 본문과 규칙. Original H2/H3 become H4/H5; a section the contract's covered_role_sections maps to a common H3 is left out. Existing TemplateDefinition tables retain their original semantic heading paths and columns; consumers resolve those paths against the extracted role payload. Native profiles use common_document.definition and preserve their native payload instead of adding document fields to the output.`,
+      delta: `The semantic role payload is projected from Registry profiles[id=${profile.id}].sections under 내용 계약 > 본문과 규칙. Original H2/H3 become H4/H5; a section the contract's covered_role_sections maps to a common H3 is left out, and the remaining children of such a parent rise one level. Existing TemplateDefinition tables retain their original semantic heading paths and columns; consumers resolve those paths against the extracted role payload. Native profiles use common_document.definition and preserve their native payload instead of adding document fields to the output.`,
       validation:
         "validate-document-profiles checks the common envelope and the extracted role payload; native materializers extract native-payload before rendering.",
       expiry_or_review:

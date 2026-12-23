@@ -1,6 +1,6 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.2.0"
+version: "1.2.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -134,4 +134,4 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ### 외부 근거
 
-외부 자료를 기준으로 삼지 않습니다. 본문의 외부 링크는 도구 사용법 안내입니다.
+외부 자료를 기준으로 삼지 않습니다.
