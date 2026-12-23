@@ -57,7 +57,7 @@ describe("PR Review Triage & CI Path Classifier", () => {
     [".github/scripts/validate-pages-workflow.mjs", ["app_code", "workflows"]],
     [".github/workflows/ci.yml", ["site", "workflows"]],
     [".github/workflows/pages-build-deploy.yml", ["site", "workflows"]],
-    [".github/labeler.yml", ["workflows"]],
+    [".github/labeler.yml", ["app_code", "workflows"]],
     // An unlisted path takes the site checks rather than none.
     ["some-new-file.txt", ["app_code", "site"]],
   ])("routes %s to %j", (file, expected) => {

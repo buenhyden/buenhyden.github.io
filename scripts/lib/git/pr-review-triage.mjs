@@ -187,7 +187,9 @@ export function classifyChangedFiles(files, { versionOnly = false } = {}) {
       flags.content_config = true;
     } else if (under(".github/")) {
       flags.workflows = true;
-      if (under(".github/scripts/")) flags.app_code = true;
+      // A unit test compares the labeler with the high-risk list above.
+      if (under(".github/scripts/") || file === ".github/labeler.yml")
+        flags.app_code = true;
       if (SITE_WORKFLOWS.has(file)) flags.site = true;
     } else {
       flags.app_code = true;

@@ -1,6 +1,6 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.1.0"
+version: "1.1.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -23,7 +23,7 @@ layer: "operations"
 
 이 가이드를 따르면 포맷팅·린트·타입·커밋/PR 제목·공개 경계 같은 기계적 검사는 로컬 Hook과 CI에 완전히 위임하고, 사람과 에이전트 리뷰는 설계 경계, 엣지케이스 로직, 보안·신뢰 경계, 성능/CLS 및 문서 정합성에만 집중해 중복 없는 일관된 품질로 PR을 병합할 수 있습니다.
 
-- **브랜치·보호 규칙·CI 라우팅 정책 원본**: [WS-PRC-0004](../../00.workspace/03.process/0004-git.md)
+- **브랜치·보호 규칙 정책 원본**: [WS-PRC-0004](../../00.workspace/03.process/0004-git.md)
 - **위험 등급별 리뷰 근거·QA 배치 정책 원본**: [WS-QUA-0002](../../00.workspace/04.quality/0002-quality.md)
 - **병합·배포·보호 설정 승인 경계**: [승인 정책](../../00.workspace/04.quality/0003-approval.md)
 - **공개 경계·개인정보 정책**: [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md)
@@ -51,7 +51,7 @@ layer: "operations"
 | ---- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
 | 1    | 하나의 명확한 목적으로 `feature/*`(기준 `dev`) 또는 `hotfix/*`(기준 `main`) 브랜치를 만들고 변경을 나눈다. | 비생성 diff가 권장 상한(`<= 500`줄, `XS~M`) 안에 머물고 관련 없는 파일이 섞이지 않는다.                                  | 서로 다른 관심사를 별도 커밋·PR로 분리한다.                                 |
 | 2    | 커밋 전 로컬 훅(`.husky/pre-commit`, `.husky/commit-msg`)과 변경 표면에 맞는 최소 검증을 실행한다.         | Prettier, staged ESLint, 문서 수명주기·리비전 감사, Commitlint(`<= 75`자)와 범위별 테스트가 종료 코드 `0`이다.           | 오류를 수정한 뒤 다시 커밋하며 `--no-verify`는 사용하지 않는다.             |
-| 3    | PR 제목을 Conventional Commits(`<= 75`자)로 작성하고 `.github/pull_request_template.md`의 항목을 채운다.   | PR 종류, `Risk Tier`(`Low`/`Medium`/`High`), 의미적 자가 리뷰 체크리스트와 실제 실행한 검증 결과가 기록된다.             | PR 제목 길이나 형식을 보정하고 누락된 검증·리스크 메모를 보완한다.          |
+| 3    | PR 제목을 Conventional Commits(`<= 75`자)로 작성하고 `.github/pull_request_template.md`의 항목을 채운다.   | 위험 등급, 리뷰어, 리뷰한 커밋, 남은 지적, 의미적 체크리스트와 실제 실행한 검증 결과가 기록된다.                         | PR 제목 길이나 형식을 보정하고 누락된 검증·리스크 메모를 보완한다.          |
 | 4    | CI의 `Classify changes and target tier` 요약과 자동 라벨(`labeler.yml`)을 확인한다.                        | Diff 크기(`XS~XL`), 최소 위험 등급, 권장 리뷰 초점, `publication/*` 경로 게이트와 필수 CI 체크(`ci`, `validate`)가 뜬다. | `publication/*` 허용 경로 위반이나 PR 제목 Commitlint 실패를 즉시 수정한다. |
 | 5    | 위험 등급에 맞춰 자동 검증 외의 의미적 리뷰(자가 점검 / 읽기 전용 에이전트 / 운영자 정밀 검토)를 수행한다. | `CRITICAL`·`HIGH` 결함이 모두 해소되고 모든 리뷰 스레드가 해결(`resolved`)된다.                                          | 수정 커밋을 추가하고 해당 diff만 재검토한 뒤 CI 녹색을 다시 확인한다.       |
 | 6    | 필수 상태 검사가 최신 HEAD SHA에서 모두 통과한 뒤 `--merge --match-head-commit <sha>`로 병합한다.          | 커밋 이력과 `<commit>:<path>` 증적이 보존되고(`dev -> main` 시 `--delete-branch` 미사용), 브랜치가 동기화된다.           | 실패·취소·구버전 SHA 체크가 있으면 병합을 중단하고 원인을 해소한다.         |
@@ -90,7 +90,7 @@ layer: "operations"
 
 ### Expected Results
 
-- 모든 PR의 Actions Summary에 **CI Tier Routing & PR Review Triage** 표(대상/헤드 브랜치, 비생성 Diff 크기 버킷, 최소 Risk Tier, 권장 리뷰 초점, 4분류 라우팅 플래그)가 출력됩니다.
+- 모든 PR의 Actions Summary에 **CI Tier Routing & PR Review Triage** 표(대상/헤드 브랜치, 비생성 Diff 크기 버킷, 최소 Risk Tier, 권장 리뷰 초점, 라우팅 플래그)가 출력됩니다.
 - `Commitlint & Public Boundary` 잡이 PR 제목과 커밋 범위를 검증하고, `publication/*` PR이 허용 경로(`content/**`, `public/images/content/**`, `config/taxonomy/**`) 밖 파일을 건드리면 `changes` 잡이 즉시 실패합니다.
 - `publication` 라벨은 `publication/*` 브랜치에만, `risk: high` 라벨은 고위험 경로나 브랜치에만 붙습니다.
 
@@ -112,7 +112,7 @@ layer: "operations"
 
 관련 문서:
 
-- `requires`: [WS-PRC-0004](../../00.workspace/03.process/0004-git.md) — 브랜치 전략, 보호 규칙, 커밋·PR 제목 계약 및 CI 라우팅 원본
+- `requires`: [WS-PRC-0004](../../00.workspace/03.process/0004-git.md) — 브랜치 전략, 보호 규칙 및 커밋·PR 제목 계약 원본
 - `requires`: [WS-QUA-0002](../../00.workspace/04.quality/0002-quality.md) — 위험 등급별 리뷰 근거(`Review Evidence Grades`) 및 단계별 QA 매트릭스
 - `requires`: [승인 정책](../../00.workspace/04.quality/0003-approval.md) — 병합·발행·배포·보호 설정 승인 경계
 - `operates`: [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) — 공개 경계, 발행 PR 경계 및 개인정보 정책
