@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.6.1"
+version: "2.7.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -40,12 +40,7 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 ##### Paths
 
-Completed Packages Awaiting Retirement:
-
-| Path                                                               | Purpose                                                                     |
-| :----------------------------------------------------------------- | :-------------------------------------------------------------------------- |
-| [0004-design-system-compliance/](./0004-design-system-compliance/) | SPEC-0004 — 직접 만든 UI를 디자인 시스템 부품과 토큰으로 교체               |
-| [0005-entry-static-html/](./0005-entry-static-html/)               | SPEC-0005 — 글 페이지의 제목과 본문을 정적 HTML에 넣고 내보내기 검사로 지킴 |
+진행 중이거나 퇴역을 기다리는 패키지는 없습니다.
 
 Retired Documents:
 
@@ -54,6 +49,8 @@ Retired Documents:
 | SPEC-0001  | Separation of the business site and `api/` Worker out of this repository into `hy-business.web`; completed and superseded by the standalone blog renewal on 2026-12-18                                                                   | `scripts/validation/validate-repository-boundary.mjs`, [WS-PRJ-0001](../00.workspace/01.project/0001-workspace.md), [PRODUCT.md](../../PRODUCT.md), and REQ-0006                                             |
 | SPEC-0002  | The document gate in pull request CI and the move of the site's product documents into this repository; completed and retired on 2026-12-16                                                                                              | `.github/workflows/ci.yml` job Document Governance Gate with the [quality policy](../00.workspace/04.quality/0002-quality.md); REQ-0006, PROD-AD-0006, PROD-ADR-0006, PROD-ADR-0067, PROD-ADR-0081, RUN-0003 |
 | SPEC-0003  | The standalone bilingual editorial blog: content and config contracts, Next.js static export with the shared design system, self-contained CI and Pages workflows, and governance aligned with them; completed and retired on 2026-12-21 | REQ-0006, PROD-AD-0006, PROD-ADR-0067, PROD-ADR-0081 and RUN-0003; [WS-PRJ-0001](../00.workspace/01.project/0001-workspace.md) and the [quality policy](../00.workspace/04.quality/0002-quality.md)          |
+| SPEC-0004  | The site's own interface parts replaced by design system components and tokens, with the package guard run by `npm run lint`; completed and retired on 2026-12-24                                                                        | [GDE-0001](../05.operations/01.guides/0001-design-system-usage.md) and [DESIGN.md](../../DESIGN.md)                                                                                                          |
+| SPEC-0005  | Entry pages that serve their title and body in the static HTML, and the export audit that keeps it so; completed and retired on 2026-12-24                                                                                               | [GDE-0002](../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md) and `scripts/audit/verify-static-export.mjs`                                                                          |
 
 ##### Owners
 
