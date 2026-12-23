@@ -152,6 +152,45 @@ describe("verify-static-export.mjs CLI", () => {
         `Forbidden artifact found in static export: ${file}`,
       );
   });
+
+  it("reports an entry whose title and body need JavaScript", () => {
+    const outDir = makeTempDir("entry-export-");
+    const text = `<h1>Title</h1><div class="ds-prose"><p>Body</p></div>`;
+    const pages = {
+      served: text,
+      "script-only": `<script>const page = '${text}';</script>`,
+      empty: `<h1><span> </span></h1><div class="ds-prose"><p></p></div>`,
+      parked: `<div hidden id="S:0">${text}</div>`,
+    };
+    for (const [slug, body] of Object.entries(pages)) {
+      const dir = path.join(outDir, "ko", "entries", slug);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(
+        path.join(dir, "index.html"),
+        `<!doctype html><html lang="ko"><body>${body}</body></html>`,
+      );
+    }
+
+    const audit = spawnSync(
+      process.execPath,
+      [
+        path.resolve("scripts/audit/verify-static-export.mjs"),
+        "--out-dir",
+        outDir,
+      ],
+      { encoding: "utf8" },
+    );
+    for (const slug of ["script-only", "empty", "parked"]) {
+      const file = `ko/entries/${slug}/index.html`;
+      expect(audit.stderr).toContain(
+        `Entry must serve one h1 in its static HTML, found 0: ${file}`,
+      );
+      expect(audit.stderr).toContain(
+        `Entry body is missing from its static HTML: ${file}`,
+      );
+    }
+    expect(audit.stderr).not.toContain("ko/entries/served/");
+  });
 });
 
 describe("install-husky.mjs CLI", () => {

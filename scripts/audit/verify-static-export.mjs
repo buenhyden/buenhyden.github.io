@@ -316,6 +316,26 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
       }
     }
 
+    // An entry must be readable before JavaScript runs. Scripts repeat the text as data,
+    // and React parks late content in a hidden block, so neither counts.
+    if (/^(?:ko|en)\/entries\/[^/]+\/index\.html$/.test(rel)) {
+      const served = html
+        .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+        .split(/<div hidden(?:="")? id="S:/)[0];
+      const titles = (served.match(/<h1\b[\s\S]*?<\/h1>/gi) ?? []).filter(
+        (h1) => h1.replace(/<[^>]*>/g, "").trim(),
+      );
+      if (titles.length !== 1) {
+        errors.push(
+          `Entry must serve one h1 in its static HTML, found ${titles.length}: ${rel}`,
+        );
+      }
+      const prose = served.split(/class="[^"]*\bds-prose\b[^"]*"[^>]*>/)[1];
+      if (!prose || !/<p\b[^>]*>(?:\s*<[^/][^>]*>)*\s*[^<\s]/i.test(prose)) {
+        errors.push(`Entry body is missing from its static HTML: ${rel}`);
+      }
+    }
+
     // Anti-harvesting check on About pages
     if (/^(?:ko|en)\/pages\/about\/index\.html$/.test(rel)) {
       if (/mailto:/i.test(html)) {

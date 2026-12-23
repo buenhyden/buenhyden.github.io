@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.5.2"
+version: "2.6.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -40,7 +40,11 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 ##### Paths
 
-진행 중인 패키지는 없습니다.
+Active Packages:
+
+| Path                                                 | Purpose                                                                     |
+| :--------------------------------------------------- | :-------------------------------------------------------------------------- |
+| [0005-entry-static-html/](./0005-entry-static-html/) | SPEC-0005 — 글 페이지의 제목과 본문을 정적 HTML에 넣고 내보내기 검사로 지킴 |
 
 Completed Packages Awaiting Retirement:
 
