@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.10.4](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.3...buenhyden.github.io-v0.10.4) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ci:** close the routing gaps found in review ([0cafd96](https://github.com/buenhyden/buenhyden.github.io/commit/0cafd962c55acd02552b2b55435145cbabf98b96))
+* **docs:** close the gaps found in review ([6c54711](https://github.com/buenhyden/buenhyden.github.io/commit/6c547110baa3f9ec33b2a48a3417b901167d0913))
+* **review:** close the gaps found in review ([4069ff9](https://github.com/buenhyden/buenhyden.github.io/commit/4069ff93a47863cfaffa85807b89c0fea06e2bf9))
+
 ## [0.10.3](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.2...buenhyden.github.io-v0.10.3) (2026-12-22)
 
 
