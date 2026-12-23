@@ -108,6 +108,27 @@ test.describe("Functional flows", () => {
     expect(jsonLdTypes).toContain("BreadcrumbList");
   });
 
+  test("an entry can be read without JavaScript", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/ko/entries/mcp-architecture-host-client-server/");
+    await expect(page.locator("article h1")).toBeVisible();
+    await expect(page.locator(".ds-prose p").first()).toBeVisible();
+    await context.close();
+  });
+
+  test("an entry follows the list the reader came from", async ({ page }) => {
+    const entry = "/ko/entries/mcp-architecture-host-client-server/";
+    const back = page.locator("article a").first();
+    await page.goto(entry);
+    await expect(back).toHaveAttribute("href", "/ko/archive/?topic=tech");
+    await page.goto(`${entry}?from=all`);
+    await expect(back).toHaveAttribute("href", "/ko/archive/");
+    await expect(page.locator('article a[href$="?from=all"]')).not.toHaveCount(
+      0,
+    );
+  });
+
   test("the reading toolbar changes the text size and keeps it after a reload", async ({
     page,
   }) => {

@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -111,15 +111,13 @@ export default async function EntryPage({
     <>
       <JsonLdScript data={blogPosting} />
       <JsonLdScript data={breadcrumb} />
-      <Suspense fallback={null}>
-        <EntryReaderView
-          locale={locale}
-          dict={dict}
-          manifest={manifest}
-          entry={entry}
-          streamEntries={streamEntries}
-        />
-      </Suspense>
+      <EntryReaderView
+        locale={locale}
+        dict={dict}
+        manifest={manifest}
+        entry={entry}
+        streamEntries={streamEntries}
+      />
     </>
   );
 }

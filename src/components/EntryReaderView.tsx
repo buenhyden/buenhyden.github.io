@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -59,6 +59,21 @@ export interface EntryReaderViewProps {
   streamEntries: StreamEntryStub[];
 }
 
+/**
+ * Reports the list the reader came from (`?from=`). A static export leaves out everything
+ * up to the nearest Suspense boundary around useSearchParams, so only this empty part is
+ * inside one and the entry itself stays in the HTML.
+ */
+function ReadFromParam({
+  onChange,
+}: {
+  onChange: (from: string | null) => void;
+}) {
+  const from = useSearchParams().get("from");
+  useEffect(() => onChange(from), [from, onChange]);
+  return null;
+}
+
 export function EntryReaderView({
   locale,
   dict,
@@ -66,9 +81,7 @@ export function EntryReaderView({
   entry,
   streamEntries,
 }: EntryReaderViewProps) {
-  const searchParams = useSearchParams();
-  const fromParam = searchParams.get("from");
-
+  const [fromParam, setFromParam] = useState<string | null>(null);
   const [fontSize, setFontSize] = useState<ReaderSize>("md");
   const [activeHeadingId, setActiveHeadingId] = useState<string>(
     entry.rendered.headings[0]?.id ?? "",
@@ -152,6 +165,9 @@ export function EntryReaderView({
       data-category={entry.topic}
       data-reader-profile={entry.profile}
     >
+      <Suspense fallback={null}>
+        <ReadFromParam onChange={setFromParam} />
+      </Suspense>
       <SubpageParallaxStage
         eyebrow={
           <div className="flex w-full flex-wrap items-center justify-between gap-3">

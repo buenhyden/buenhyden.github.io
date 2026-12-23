@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.5.2"
+version: "2.6.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -40,13 +40,12 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 ##### Paths
 
-진행 중인 패키지는 없습니다.
-
 Completed Packages Awaiting Retirement:
 
-| Path                                                               | Purpose                                                       |
-| :----------------------------------------------------------------- | :------------------------------------------------------------ |
-| [0004-design-system-compliance/](./0004-design-system-compliance/) | SPEC-0004 — 직접 만든 UI를 디자인 시스템 부품과 토큰으로 교체 |
+| Path                                                               | Purpose                                                                     |
+| :----------------------------------------------------------------- | :-------------------------------------------------------------------------- |
+| [0004-design-system-compliance/](./0004-design-system-compliance/) | SPEC-0004 — 직접 만든 UI를 디자인 시스템 부품과 토큰으로 교체               |
+| [0005-entry-static-html/](./0005-entry-static-html/)               | SPEC-0005 — 글 페이지의 제목과 본문을 정적 HTML에 넣고 내보내기 검사로 지킴 |
 
 Retired Documents:
 

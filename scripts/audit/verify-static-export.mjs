@@ -16,6 +16,7 @@
  *     `DevPreviewBar`, `sw.js`, `secrets.ts`) in `./out/` or `src/`.
  *  7. Zero symlinks inside `./out/`.
  *  8. `<html lang>` is `en` under `./out/en/` and `ko` everywhere else.
+ *  9. Every exported entry serves one non-empty `<h1>` and body text without JavaScript.
  */
 
 import fs from "node:fs";
@@ -313,6 +314,34 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
         JSON.parse(rawJson);
       } catch (err) {
         errors.push(`Invalid JSON-LD block in ${rel}: ${err.message}`);
+      }
+    }
+
+    // An entry must be readable before JavaScript runs. Scripts repeat the text as data,
+    // and React parks late content in a hidden block, so neither counts.
+    if (/^(?:ko|en)\/entries\/[^/]+\/index\.html$/.test(rel)) {
+      const served = html
+        .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+        .split(/<div hidden(?:="")? id="S:/)[0];
+      const titles = (served.match(/<h1\b[\s\S]*?<\/h1>/gi) ?? []).filter(
+        (h1) => h1.replace(/<[^>]*>/g, "").trim(),
+      );
+      if (titles.length !== 1) {
+        errors.push(
+          `Entry must serve one h1 in its static HTML, found ${titles.length}: ${rel}`,
+        );
+      }
+      // Only the prose element counts: the footer and related links after it have text too.
+      const afterProse =
+        served.split(/<div\b[^>]*class="[^"]*\bds-prose\b[^"]*"[^>]*>/)[1] ??
+        "";
+      let depth = 1;
+      const proseEnd = [...afterProse.matchAll(/<(\/?)div\b/gi)].find(
+        ([, close]) => (depth += close ? -1 : 1) === 0,
+      )?.index;
+      const body = afterProse.slice(0, proseEnd ?? 0);
+      if (!body.replace(/<[^>]*>/g, "").trim()) {
+        errors.push(`Entry body is missing from its static HTML: ${rel}`);
       }
     }
 
