@@ -1,10 +1,10 @@
 ---
 title: "디자인 시스템 구현 준수"
-version: "0.1.0"
+version: "0.2.0"
 type: "sdlc/spec"
 status: "draft"
 owner: "architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 artifact_id: "SPEC-0004"
 layer: "specs"
 scope:
@@ -55,25 +55,28 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 - 모든 마크다운 본문은 `ArticleProse`가 그립니다. 코드 블록에는 복사 버튼이, 그림에는 확대 기능이 붙습니다.
 - 프로필 하위 메뉴는 `SectionSubNav`, 버튼은 `ActionButton`, 광고 동의는 `CheckboxField`를 씁니다.
 - 페이지 기본값은 `site-base.css`에서 오고 `globals.css`는 import만 가집니다.
-- 작은 글자는 `ink` 계열 토큰을 쓰고, 강조색과 분류색은 아이콘, 테두리, 옅은 배경에만 씁니다.
+- 사이트가 꾸미는 작은 글자는 `ink` 계열 토큰을 쓰고, 여기서 강조색과 분류색은 아이콘, 테두리, 옅은 배경에만 씁니다. 본문 링크는 패키지 `prose.css`가 분류색으로 그립니다.
+- 프로필 하위 메뉴는 휴대폰에서도 줄을 바꿔 네 항목을 모두 보여 줍니다.
+- 광고 동의 안내문은 체크박스 라벨 밖에 있어, 안내문을 눌러도 동의가 켜지지 않습니다.
+- 링크 복사는 주소에서 `#절` 부분을 빼고 글의 주소를 복사합니다.
 - `<html>`에 `data-scroll-behavior="smooth"`가 있고 브라우저 테마 색은 토큰의 `canvas` 값입니다.
 
 ##### Failure Behavior
 
 - 직접 만든 컨트롤, 고정 색상, 임의 크기 값이 `src/`에 들어오면 `npm run lint`가 실패합니다.
 - 링크 복사가 거부되면 실패 문구를 보여 줍니다.
-- 본문 링크의 `learning` 색은 라이트 모드 명암비가 3.61입니다. 패키지 토큰이 원인이므로 여기서 덮어쓰지 않고, axe 검사는 그 링크만 제외합니다.
+- 본문 링크의 `learning`(3.21~3.62)과 `travel`(3.74~4.22) 색은 라이트 모드에서 명암비 4.5에 못 미칩니다. 패키지 토큰이 원인이므로 여기서 덮어쓰지 않고 `buenhyden/hy.design-system#98`에 전달했습니다. axe의 명암비 검사만 `learning` 본문 링크를 제외하고, `travel` 글은 아직 없어 검사 경로에도 없습니다.
 
 #### Acceptance Criteria
 
 ##### Criteria
 
-| Criterion         | Outcome                                                                         | Required |
-| ----------------- | ------------------------------------------------------------------------------- | -------- |
-| SPEC-0004-AC-0001 | `hy-ds-guard`가 위반 0건으로 통과하고 `npm run lint`가 이를 실행한다            | yes      |
-| SPEC-0004-AC-0002 | 글자 크기 선택, 광고 동의, 정적 내보내기와 기존 브라우저 흐름이 그대로 동작한다 | yes      |
-| SPEC-0004-AC-0003 | axe 검사 경로 9개에서 제외한 본문 링크 밖에 critical·serious 위반이 없다        | yes      |
-| SPEC-0004-AC-0004 | `DESIGN.md`와 GDE-0001이 바뀐 부품, 스타일 순서, 검사, 갱신 절차를 설명한다     | yes      |
+| Criterion         | Outcome                                                                                            | Required |
+| ----------------- | -------------------------------------------------------------------------------------------------- | -------- |
+| SPEC-0004-AC-0001 | `hy-ds-guard`가 위반 0건으로 통과하고 `npm run lint`가 이를 실행한다                               | yes      |
+| SPEC-0004-AC-0002 | 글자 크기 선택, 광고 동의, 정적 내보내기와 기존 브라우저 흐름이 그대로 동작한다                    | yes      |
+| SPEC-0004-AC-0003 | axe 검사 경로 9개에서, 명암비 검사가 제외한 `learning` 본문 링크 밖에 critical·serious 위반이 없다 | yes      |
+| SPEC-0004-AC-0004 | `DESIGN.md`와 GDE-0001이 바뀐 부품, 스타일 순서, 검사, 갱신 절차를 설명한다                        | yes      |
 
 ##### Verification Strategy
 

@@ -1,10 +1,10 @@
 ---
 title: "디자인 시스템 구현 준수 계획"
-version: "0.1.0"
+version: "0.2.0"
 type: "sdlc/plan"
 status: "draft"
 owner: "architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 artifact_id: "SPEC-0004-PLAN-0001"
 parent_ids: ["SPEC-0004"]
 layer: "specs"
@@ -52,10 +52,10 @@ push와 병합은 따로 승인받습니다.
 
 ##### Work Units
 
-| Work Unit                   | Outcome                                               | Depends On                  | Owner                                                               | Write Scope                                                                              | Acceptance                                              | Checks                                                     |
-| --------------------------- | ----------------------------------------------------- | --------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
-| SPEC-0004-PLAN-0001-WU-0001 | 직접 만든 UI와 스타일을 패키지 부품과 토큰으로 바꾼다 | none                        | [SPEC-0004-TSK-0001](01.tasks/tsk-0001-design-system-compliance.md) | `src/app/**`, `src/components/**`, `src/i18n/**`, `tests/unit/ad-consent.unit.test.tsx`  | SPEC-0004-AC-0001, SPEC-0004-AC-0002                    | SPEC-0004-PLAN-0001-CHK-0001, SPEC-0004-PLAN-0001-CHK-0002 |
-| SPEC-0004-PLAN-0001-WU-0002 | 린트와 E2E가 새 상태를 지키고 문서가 이를 설명한다    | SPEC-0004-PLAN-0001-WU-0001 | [SPEC-0004-TSK-0001](01.tasks/tsk-0001-design-system-compliance.md) | `package.json`, `tests/e2e/**`, `DESIGN.md`, `docs/03.specs/**`, `docs/05.operations/**` | SPEC-0004-AC-0001, SPEC-0004-AC-0003, SPEC-0004-AC-0004 | SPEC-0004-PLAN-0001-CHK-0003, SPEC-0004-PLAN-0001-CHK-0004 |
+| Work Unit                   | Outcome                                               | Depends On                  | Owner                                                               | Write Scope                                                                              | Acceptance                                                                 | Checks                                                     |
+| --------------------------- | ----------------------------------------------------- | --------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| SPEC-0004-PLAN-0001-WU-0001 | 직접 만든 UI와 스타일을 패키지 부품과 토큰으로 바꾼다 | none                        | [SPEC-0004-TSK-0001](01.tasks/tsk-0001-design-system-compliance.md) | `src/app/**`, `src/components/**`, `src/i18n/**`, `tests/unit/ad-consent.unit.test.tsx`  | SPEC-0004-AC-0001, SPEC-0004-AC-0002                                       | SPEC-0004-PLAN-0001-CHK-0001, SPEC-0004-PLAN-0001-CHK-0002 |
+| SPEC-0004-PLAN-0001-WU-0002 | 린트와 E2E가 새 상태를 지키고 문서가 이를 설명한다    | SPEC-0004-PLAN-0001-WU-0001 | [SPEC-0004-TSK-0001](01.tasks/tsk-0001-design-system-compliance.md) | `package.json`, `tests/e2e/**`, `DESIGN.md`, `docs/03.specs/**`, `docs/05.operations/**` | SPEC-0004-AC-0001, SPEC-0004-AC-0002, SPEC-0004-AC-0003, SPEC-0004-AC-0004 | SPEC-0004-PLAN-0001-CHK-0003, SPEC-0004-PLAN-0001-CHK-0004 |
 
 ##### Dependency Edges
 
