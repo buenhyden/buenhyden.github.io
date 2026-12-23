@@ -5,63 +5,129 @@ import {
   formatTriageSummary,
   inferReviewTriage,
   isGeneratedOrLockfile,
+  isPromotionPullRequest,
+  isVersionOnlyChange,
   parseGitNumstat,
   validatePublicationPaths,
 } from "../../scripts/lib/git/pr-review-triage.mjs";
 
 describe("PR Review Triage & CI Path Classifier", () => {
-  it("classifies docs, workflows, content/config, and dual-boundary files accurately", () => {
+  // Every flag a path raises, so a path that loses one of its checks fails here.
+  it.each([
+    ["docs/05.operations/README.md", ["docs_gov"]],
+    [".agents/roles/style-inspector.md", ["docs_gov"]],
+    ["src/README.md", ["docs_gov"]],
+    ["CHANGELOG.md", ["docs_gov"]],
+    // The same file names are published when they sit in content/ or public/.
+    ["content/entries/README.md", ["content_config"]],
+    ["public/images/README.md", ["content_config"]],
+    // Tests read the provider hook code and registries.
+    [".claude/hooks/runtime-adapter.mjs", ["app_code", "docs_gov"]],
+    [".agents/roles/model-routing-registry.json", ["app_code", "docs_gov"]],
+    // A content check runs on the real content when it changes.
+    [
+      "scripts/validate/content/validate-draft-guard.mjs",
+      ["app_code", "content_config", "site"],
+    ],
+    [
+      "scripts/lib/docs/yaml-frontmatter.mjs",
+      ["app_code", "content_config", "docs_gov"],
+    ],
+    // Validators and hook code are code as well as governance.
+    ["scripts/validation/validate-agent-imports.mjs", ["app_code", "docs_gov"]],
+    ["scripts/lib/docs/section-tree.mjs", ["app_code", "docs_gov"]],
+    ["scripts/lib/runtime/session-store.mjs", ["app_code", "docs_gov"]],
+    ["scripts/ops/admit-brief.mjs", ["app_code", "docs_gov"]],
+    ["scripts/lib/git/pr-review-triage.mjs", ["app_code"]],
+    [".husky/pre-commit", ["app_code"]],
+    ["tests/unit/streams.unit.test.ts", ["app_code"]],
+    ["tests/contracts/corpus.contract.test.ts", ["app_code", "content_config"]],
+    ["tests/e2e/static-export.spec.ts", ["app_code", "site"]],
+    ["src/components/Header.tsx", ["app_code", "site"]],
+    ["src/lib/content-loader.ts", ["app_code", "content_config", "site"]],
+    ["package.json", ["app_code", "content_config", "site"]],
+    ["package-lock.json", ["app_code", "content_config", "site"]],
+    ["content/entries/sample/index.md", ["content_config"]],
+    ["config/taxonomy/tag-registry.json", ["content_config"]],
+    // The public copy scan in the code job reads config/site.
+    ["config/site/site.config.json", ["app_code", "content_config", "site"]],
+    [".github/scripts/validate-pages-workflow.mjs", ["app_code", "workflows"]],
+    [".github/workflows/ci.yml", ["site", "workflows"]],
+    [".github/workflows/pages-build-deploy.yml", ["site", "workflows"]],
+    [".github/labeler.yml", ["workflows"]],
+    // An unlisted path takes the site checks rather than none.
+    ["some-new-file.txt", ["app_code", "site"]],
+  ])("routes %s to %j", (file, expected) => {
+    const flags = classifyChangedFiles([file]);
+    const raised = Object.entries(flags)
+      .filter(([, value]) => value)
+      .map(([name]) => name);
+    expect(raised.sort()).toEqual(expected);
+  });
+
+  it("recognizes a version-only change by content, not by branch name", () => {
+    const files = [
+      ".release-please-manifest.json",
+      "CHANGELOG.md",
+      "package-lock.json",
+      "package.json",
+    ];
+    const at =
+      (version: string, dependency = "1.0.0") =>
+      (file: string) => {
+        const dependencies = { next: dependency };
+        return file === "package.json"
+          ? JSON.stringify({ name: "blog", version, dependencies })
+          : JSON.stringify({
+              name: "blog",
+              version,
+              packages: { "": { version, dependencies } },
+            });
+      };
+
+    expect(isVersionOnlyChange(files, at("0.1.0"), at("0.2.0"))).toBe(true);
+    expect(isVersionOnlyChange(files, at("0.1.0"), at("0.2.0", "2.0.0"))).toBe(
+      false,
+    );
     expect(
-      classifyChangedFiles([
-        "docs/05.operations/01.guides/0003-code-review-and-pr-guide.md",
-        "docs/05.operations/README.md",
-        ".agents/roles/style-inspector.md",
-        "README.md",
-      ]),
-    ).toEqual({
+      isVersionOnlyChange(
+        [...files, "src/app/page.tsx"],
+        at("0.1.0"),
+        at("0.2.0"),
+      ),
+    ).toBe(false);
+    expect(
+      isVersionOnlyChange(files, at("0.1.0"), () => {
+        throw new Error("the file was deleted");
+      }),
+    ).toBe(false);
+    expect(isVersionOnlyChange([], at("0.1.0"), at("0.2.0"))).toBe(false);
+    expect(classifyChangedFiles(files, { versionOnly: true })).toEqual({
       app_code: false,
       content_config: false,
       docs_gov: true,
       workflows: false,
+      site: false,
     });
+  });
 
-    expect(
-      classifyChangedFiles([
-        "src/lib/content-loader.ts",
-        "tests/contracts/content-and-boundary.contract.test.ts",
-      ]),
-    ).toEqual({
-      app_code: true,
-      content_config: true,
-      docs_gov: false,
-      workflows: false,
-    });
-
-    expect(classifyChangedFiles([".github/workflows/ci.yml"])).toEqual({
-      app_code: false,
-      content_config: false,
-      docs_gov: false,
-      workflows: true,
-    });
-
-    expect(
-      classifyChangedFiles([
-        "content/entries/sample/index.md",
-        "config/taxonomy/tag-registry.json",
-      ]),
-    ).toEqual({
-      app_code: false,
-      content_config: true,
-      docs_gov: false,
-      workflows: false,
-    });
-
-    expect(classifyChangedFiles(["src/components/Header.tsx"])).toEqual({
-      app_code: true,
-      content_config: false,
-      docs_gov: false,
-      workflows: false,
-    });
+  it("treats only this repository's own dev branch as a promotion", () => {
+    const own = {
+      eventName: "pull_request",
+      targetBranch: "main",
+      headRef: "dev",
+      headRepo: "owner/blog",
+      baseRepo: "owner/blog",
+    };
+    expect(isPromotionPullRequest(own)).toBe(true);
+    expect(isPromotionPullRequest({ ...own, headRepo: "stranger/blog" })).toBe(
+      false,
+    );
+    expect(isPromotionPullRequest({ ...own, headRepo: "" })).toBe(false);
+    expect(isPromotionPullRequest({ ...own, headRepo: "", baseRepo: "" })).toBe(
+      false,
+    );
+    expect(isPromotionPullRequest({ ...own, headRef: "hotfix/x" })).toBe(false);
   });
 
   it("parses git numstat and computes PR size buckets while excluding generated/lockfile noise", () => {
@@ -214,6 +280,7 @@ describe("PR Review Triage & CI Path Classifier", () => {
         content_config: true,
         docs_gov: false,
         workflows: false,
+        site: false,
       },
       size: {
         bucket: "L",
@@ -240,6 +307,6 @@ describe("PR Review Triage & CI Path Classifier", () => {
     expect(summary).toContain("**L** (620 lines");
     expect(summary).toContain("0003-code-review-and-pr-guide.md");
     expect(summary).toContain("**FAILED**");
-    expect(summary).toContain("`src/app/layout.tsx`");
+    expect(summary).toContain('`"src/app/layout.tsx"`');
   });
 });
