@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 구현 준수 실행"
-version: "0.2.0"
+version: "0.2.1"
 type: "sdlc/task"
 status: "draft"
 owner: "frontend-implementer"
@@ -70,6 +70,8 @@ SPEC-0004의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0004-TSK-0001-EV-0009 | SPEC-0004-AC-0002                    | SPEC-0004-PLAN-0001-WU-0001 | automated | `e87b167fde`                                                          | Next.js 16.5.1 webpack, Node 26.13.1      | `npm run build`, `npm run verify:export` (HTML 94개)                                                               | 0    | PASS   | [verify-static-export.mjs](../../../../scripts/audit/verify-static-export.mjs)              | true     | none                       |
 | SPEC-0004-TSK-0001-EV-0010 | SPEC-0004-AC-0002, SPEC-0004-AC-0003 | SPEC-0004-PLAN-0001-WU-0002 | automated | `e87b167fde`                                                          | Playwright Chromium, axe                  | `npm run test:e2e` (37개 통과)                                                                                     | 0    | PASS   | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)            | true     | none                       |
 | SPEC-0004-TSK-0001-EV-0011 | SPEC-0004-AC-0004                    | SPEC-0004-PLAN-0001-WU-0002 | automated | `e87b167fde`                                                          | Stage 99 검사기, Node 26.13.1             | `npm run validate:docs`                                                                                            | 0    | PASS   | [0001-design-system-usage.md](../../../05.operations/01.guides/0001-design-system-usage.md) | true     | none                       |
+| SPEC-0004-TSK-0001-EV-0012 | SPEC-0004-AC-0002, SPEC-0004-AC-0003 | SPEC-0004-PLAN-0001-WU-0002 | automated | `f2ff501bf4`                                                          | Playwright Chromium, axe                  | `npm run build`, `npm run test:e2e` (37개 통과)                                                                    | 0    | PASS   | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)            | true     | none                       |
+| SPEC-0004-TSK-0001-EV-0013 | SPEC-0004-AC-0004                    | SPEC-0004-PLAN-0001-WU-0002 | automated | `f2ff501bf4`                                                          | Stage 99 검사기, Node 26.13.1             | `npm run validate:docs`, `validate-cross-links.mjs`                                                                | 0    | PASS   | [0001-design-system-usage.md](../../../05.operations/01.guides/0001-design-system-usage.md) | true     | none                       |
 
 ##### Resolution Links
 
@@ -82,9 +84,9 @@ SPEC-0004의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | Criterion         | Intent    | Acceptance | Evidence                                                                           | Decision | Accepted By | Current Owner      | Reassigned To |
 | ----------------- | --------- | ---------- | ---------------------------------------------------------------------------------- | -------- | ----------- | ------------------ | ------------- |
 | SPEC-0004-AC-0001 | undecided | pending    | SPEC-0004-TSK-0001-EV-0007                                                         | none     | none        | SPEC-0004-TSK-0001 | none          |
-| SPEC-0004-AC-0002 | undecided | pending    | SPEC-0004-TSK-0001-EV-0008, SPEC-0004-TSK-0001-EV-0009, SPEC-0004-TSK-0001-EV-0010 | none     | none        | SPEC-0004-TSK-0001 | none          |
-| SPEC-0004-AC-0003 | undecided | pending    | SPEC-0004-TSK-0001-EV-0010                                                         | none     | none        | SPEC-0004-TSK-0001 | none          |
-| SPEC-0004-AC-0004 | undecided | pending    | SPEC-0004-TSK-0001-EV-0011                                                         | none     | none        | SPEC-0004-TSK-0001 | none          |
+| SPEC-0004-AC-0002 | undecided | pending    | SPEC-0004-TSK-0001-EV-0008, SPEC-0004-TSK-0001-EV-0009, SPEC-0004-TSK-0001-EV-0012 | none     | none        | SPEC-0004-TSK-0001 | none          |
+| SPEC-0004-AC-0003 | undecided | pending    | SPEC-0004-TSK-0001-EV-0012                                                         | none     | none        | SPEC-0004-TSK-0001 | none          |
+| SPEC-0004-AC-0004 | undecided | pending    | SPEC-0004-TSK-0001-EV-0013                                                         | none     | none        | SPEC-0004-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
