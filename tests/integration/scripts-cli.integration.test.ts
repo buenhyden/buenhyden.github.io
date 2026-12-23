@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   compareExportTrees,
@@ -119,24 +119,29 @@ describe("validate-structure.mjs CLI", () => {
 });
 
 describe("verify-static-export.mjs CLI", () => {
-  it("detects missing required root artifacts and broken internal links on a synthetic export", () => {
+  it("reports broken links and Markdown sources in a synthetic export", () => {
     const badOut = makeTempDir("bad-export-");
     fs.writeFileSync(
       path.join(badOut, "index.html"),
       `<!doctype html><html><body><a href="/ko/missing-page/">Broken</a></body></html>`,
     );
 
-    expect(() =>
-      execFileSync(
-        process.execPath,
-        [
-          path.resolve("scripts/audit/verify-static-export.mjs"),
-          "--out-dir",
-          badOut,
-        ],
-        { encoding: "utf8", stdio: "pipe" },
-      ),
-    ).toThrow();
+    fs.writeFileSync(path.join(badOut, "note.md"), "# Note");
+
+    const audit = spawnSync(
+      process.execPath,
+      [
+        path.resolve("scripts/audit/verify-static-export.mjs"),
+        "--out-dir",
+        badOut,
+      ],
+      { encoding: "utf8" },
+    );
+    expect(audit.status).not.toBe(0);
+    expect(audit.stdout + audit.stderr).toContain(
+      "Markdown source found in static export: note.md",
+    );
+    expect(audit.stdout + audit.stderr).toContain("/ko/missing-page/");
   });
 });
 

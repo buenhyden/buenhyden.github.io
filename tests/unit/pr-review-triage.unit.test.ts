@@ -1,5 +1,8 @@
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  HIGH_RISK_EXACT_PATHS,
+  HIGH_RISK_PREFIXES,
   classifyChangedFiles,
   classifyPrSize,
   formatTriageSummary,
@@ -54,7 +57,7 @@ describe("PR Review Triage & CI Path Classifier", () => {
     [".github/scripts/validate-pages-workflow.mjs", ["app_code", "workflows"]],
     [".github/workflows/ci.yml", ["site", "workflows"]],
     [".github/workflows/pages-build-deploy.yml", ["site", "workflows"]],
-    [".github/labeler.yml", ["workflows"]],
+    [".github/labeler.yml", ["app_code", "workflows"]],
     // An unlisted path takes the site checks rather than none.
     ["some-new-file.txt", ["app_code", "site"]],
   ])("routes %s to %j", (file, expected) => {
@@ -211,6 +214,22 @@ describe("PR Review Triage & CI Path Classifier", () => {
     });
   });
 
+  it("labels the same high-risk paths as the triage", () => {
+    const rule = fs
+      .readFileSync(".github/labeler.yml", "utf8")
+      .split(/^"/mu)
+      .find((block) => block.startsWith('risk: high"'));
+    const labelled = [...(rule ?? "").matchAll(/^ {10}- "(.+)"$/gmu)].map(
+      ([, glob]) => glob,
+    );
+    expect(labelled.sort()).toEqual(
+      [
+        ...HIGH_RISK_EXACT_PATHS,
+        ...HIGH_RISK_PREFIXES.map((prefix) => `${prefix}**/*`),
+      ].sort(),
+    );
+  });
+
   it("infers risk tier and semantic focus areas accurately", () => {
     expect(
       inferReviewTriage({
@@ -252,6 +271,7 @@ describe("PR Review Triage & CI Path Classifier", () => {
       ".agents/roles/qa-engineer.md",
       ".claude/settings.json",
       ".codex/hooks.json",
+      "scripts/ops/agent-hook-runtime.mjs",
     ]) {
       const agentConfig = inferReviewTriage({
         files: [file],
