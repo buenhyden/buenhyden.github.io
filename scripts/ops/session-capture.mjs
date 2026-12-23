@@ -9,9 +9,10 @@ import { initializeWorkspace } from "../lib/runtime/workspace-init.mjs";
 const commands = {
   enable: (root) => initializeWorkspace(root),
   purge: (root) => {
+    const result = purgeSessions(root);
     // Pending events of sessions that never captured again expire too.
     ingestAllPending(root);
-    return purgeSessions(root);
+    return result;
   },
 };
 

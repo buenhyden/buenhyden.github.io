@@ -188,6 +188,13 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
     /\.business\.(?:tsx?|js)$/i,
   ];
 
+  // What the deployment refuses, so a pull request must refuse it too.
+  const undeployablePatterns = [
+    /^content\//,
+    /(?:^|\/)\.git(?:hub)?(?:\/|$)/,
+    /\.(?:pem|key)$/,
+  ];
+
   const htmlFiles = [];
   walkDir(outDir, (full, stat) => {
     const rel = path.relative(outDir, full).replace(/\\/g, "/");
@@ -195,7 +202,7 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
       errors.push(`Symlink forbidden in static export: ${rel}`);
       return;
     }
-    for (const pat of forbiddenOutPatterns) {
+    for (const pat of [...forbiddenOutPatterns, ...undeployablePatterns]) {
       if (pat.test(rel)) {
         errors.push(`Forbidden artifact found in static export: ${rel}`);
       }

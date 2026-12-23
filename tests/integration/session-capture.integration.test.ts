@@ -9,11 +9,15 @@ import {
   sessionStatus,
 } from "../../scripts/lib/runtime/session-capture.mjs";
 import {
+  SESSION_LIMITS,
+  purgeSessions,
   readSessionRecords,
   readSessionRuntime,
   runtimePath,
+  sessionStorageBytes,
 } from "../../scripts/lib/runtime/session-store.mjs";
 import { initializeWorkspace } from "../../scripts/lib/runtime/workspace-init.mjs";
+import { workspaceLayout } from "../../scripts/lib/runtime/workspace-layout.mjs";
 
 const DAY = 86_400_000;
 const NOW = Date.parse("2027-01-15T00:00:00.000Z");
@@ -51,6 +55,28 @@ function stored() {
   } finally {
     db.close();
   }
+}
+
+const pendingFiles = () =>
+  fs.readdirSync(path.join(root, ".workspace-memory/spool/capture/claude"));
+
+/** Capture one event while the store is closed, so it waits in the spool. */
+function leavePending(sessionId: string, at: number) {
+  const identity = path.join(root, ".workspace-memory/identity.json");
+  const active = fs.readFileSync(identity, "utf8");
+  fs.writeFileSync(identity, active.replace(/"active"/u, '"maintenance"'));
+  capture(sessionId, "pending", at);
+  fs.writeFileSync(identity, active);
+}
+
+/** Grow the analysis file, which shares the quota, until `free` bytes remain. */
+function fillStore(free: number) {
+  fs.writeFileSync(workspaceLayout(root).analysisDb, "");
+  const used = sessionStorageBytes(root);
+  fs.truncateSync(
+    workspaceLayout(root).analysisDb,
+    SESSION_LIMITS.bytes - used - free,
+  );
 }
 
 const run = (...args: string[]) =>
@@ -99,6 +125,71 @@ describe("session capture store", () => {
 
     capture("today", "fresh", NOW);
     expect(fs.readdirSync(spool)).toEqual([]);
+    // A later redelivery of the expired event is not stored as a new one.
+    capture("ended", "pending", NOW + 1000);
+    expect(stored()).toEqual([["today", "fresh", "fresh"]]);
+  });
+
+  it("expires a pending event of an ended session near the size limit even if the capture is refused", () => {
+    initializeWorkspace(root);
+    leavePending("ended", NOW - 100 * DAY);
+    fillStore(SESSION_LIMITS.content / 2);
+    expect(() => capture("today", "fresh", NOW)).toThrow(/quota/u);
+    expect(pendingFiles()).toEqual([]);
+  });
+
+  it("purges a full store and keeps the pending event it cannot take", () => {
+    const now = Date.now();
+    initializeWorkspace(root);
+    capture("old", "aged", now - 40 * DAY);
+    leavePending("ended", now - DAY);
+    // Its content is past 30 days, so it is dropped rather than kept waiting.
+    leavePending("ended-40", now - 40 * DAY);
+    fillStore(0);
+    const purge = run("purge");
+    expect([purge.status, purge.stderr]).toEqual([0, ""]);
+    expect(stored()).toEqual([["old", undefined, undefined]]);
+    expect(pendingFiles()).toHaveLength(1);
+  });
+
+  it("purges within the file's own pages, so a full file can still be purged", () => {
+    initializeWorkspace(root);
+    for (let i = 0; i < 150; i++) capture(`old-${i}`, "x", NOW - 100 * DAY + i);
+    const { sessionsDb } = workspaceLayout(root);
+    const before = fs.statSync(sessionsDb).size;
+    purgeSessions(root, { now: NOW });
+    expect(stored()).toEqual([]);
+    expect(fs.statSync(sessionsDb).size).toBe(before);
+  });
+
+  it("purges and expires the other sessions when one pending file fails", () => {
+    const now = Date.now();
+    initializeWorkspace(root);
+    capture("old", "aged", now - 40 * DAY);
+    leavePending("ended", now - 100 * DAY);
+    fs.mkdirSync(
+      path.join(root, ".workspace-memory/spool/capture/claude/broken.jsonl"),
+    );
+    expect(run("purge").status).toBe(1);
+    expect(stored()).toEqual([["old", undefined, undefined]]);
+    expect(pendingFiles().join()).not.toContain("ended");
+    const db = new DatabaseSync(workspaceLayout(root).sessionsDb, {
+      readOnly: true,
+    });
+    // The expired event leaves no ingest row behind; only "old" has one.
+    const { n } = db.prepare("SELECT count(*) AS n FROM ingest").get() as {
+      n: number;
+    };
+    db.close();
+    expect(n).toBe(1);
+  });
+
+  it("captures again in the space a purge freed in a full store", () => {
+    initializeWorkspace(root);
+    for (let i = 0; i < 20; i++)
+      capture(`old-${i}`, "word ".repeat(3000), NOW - 100 * DAY + i);
+    fillStore(0);
+    capture("today", "fresh", NOW);
     expect(stored()).toEqual([["today", "fresh", "fresh"]]);
   });
 
