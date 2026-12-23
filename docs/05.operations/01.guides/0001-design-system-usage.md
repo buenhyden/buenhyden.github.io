@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.4.2"
+version: "1.5.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -53,13 +53,13 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Steps
 
-| Step | Action                                                                                                                                             | Expected Result                                                                                                                                            | On Failure                                                                                            |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 1    | `src/app/globals.css`의 스타일시트 import 순서와 `@source` 선언을 확인한다.                                                                        | `typography-maruburi.css`, `tailwindcss`, `tailwind-theme.css`, `themes/blog.css`, `parallax-motion.css`, `prose.css`, `print-reader.css`가 모두 로드된다. | 누락된 스타일시트를 복구하고 수동 중복 `@theme inline`·prose·패럴랙스 CSS를 제거한다.                 |
-| 2    | `src/app/layout.tsx`의 `@buenhyden/design-system/core/{fonts,theme-bootstrap}` 기반 웹폰트·초기 스크립트와 `viewport.colorScheme` 선언을 확인한다. | `MaruBuri`·`Pretendard Variable`·`Newsreader`·`JetBrains Mono`가 로드되고 `<meta name="color-scheme">`가 단일 출력된다.                                    | 글꼴 상수·`createThemeBootstrapScript`와 `viewport` 설정을 맞춘다.                                    |
-| 3    | `src/components/BlogShell.tsx`의 `DesignSystemConfigProvider`·`WebThemeProvider`·쉘 랜드마크를 확인한다.                                           | `NextLinkAdapter`가 주입되고 `<CanonicalShell>` 내부 단일 `<main id="main-content">` 및 OS·탭·오프스크린 썸네일 동기화가 유지된다.                         | 중복 `<main>`을 `<div>`로 교체하고 `storageKey`/`followSystem`/`syncColorSchemeMeta` 옵션을 복구한다. |
-| 4    | `HomeLandingView`·`ArchiveHubView`·`EntryReaderView`·`ProfileViews`에서 디자인 시스템 프리미티브를 연결한다.                                       | 3-평면 반대방향 시차, 모바일 `<= 639px` 캐러셀 비-잘림, `DRP` 프로필, `businessInfo` 미노출이 유지된다.                                                    | 소비 앱 CSS 보정 규칙과 컴포넌트 props를 점검하고 중복 장식 요소를 제거한다.                          |
-| 5    | 디자인 시스템 버전 갱신 또는 소비 코드 변경 후 로컬·브라우저 회귀 검증을 실행한다.                                                                 | `lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `verify:export`, `test:e2e`가 종료 코드 `0`이다.                                     | 실패한 테스트와 뷰포트 캡처를 확인해 원인을 수정한 뒤 다시 실행한다.                                  |
+| Step | Action                                                                                                                                             | Expected Result                                                                                                                                                             | On Failure                                                                                            |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 1    | `src/app/globals.css`의 스타일시트 import 순서와 `@source` 선언을 확인한다.                                                                        | `typography-maruburi.css`, `tailwindcss`, `tailwind-theme.css`, `themes/blog.css`, `site-base.css`, `parallax-motion.css`, `prose.css`, `print-reader.css`가 모두 로드된다. | 누락된 스타일시트를 복구하고 수동 중복 `@theme inline`·prose·패럴랙스 CSS를 제거한다.                 |
+| 2    | `src/app/layout.tsx`의 `@buenhyden/design-system/core/{fonts,theme-bootstrap}` 기반 웹폰트·초기 스크립트와 `viewport.colorScheme` 선언을 확인한다. | `MaruBuri`·`Pretendard Variable`·`Newsreader`·`JetBrains Mono`가 로드되고 `<meta name="color-scheme">`가 단일 출력된다.                                                     | 글꼴 상수·`createThemeBootstrapScript`와 `viewport` 설정을 맞춘다.                                    |
+| 3    | `src/components/BlogShell.tsx`의 `DesignSystemConfigProvider`·`WebThemeProvider`·쉘 랜드마크를 확인한다.                                           | `NextLinkAdapter`가 주입되고 `<CanonicalShell>` 내부 단일 `<main id="main-content">` 및 OS·탭·오프스크린 썸네일 동기화가 유지된다.                                          | 중복 `<main>`을 `<div>`로 교체하고 `storageKey`/`followSystem`/`syncColorSchemeMeta` 옵션을 복구한다. |
+| 4    | `HomeLandingView`·`ArchiveHubView`·`EntryReaderView`·`ProfileViews`에서 디자인 시스템 프리미티브를 연결한다.                                       | 3-평면 반대방향 시차, 모바일 `<= 639px` 캐러셀 비-잘림, `DRP` 프로필, `businessInfo` 미노출이 유지된다.                                                                     | 소비 앱 CSS 보정 규칙과 컴포넌트 props를 점검하고 중복 장식 요소를 제거한다.                          |
+| 5    | 디자인 시스템 버전 갱신 또는 소비 코드 변경 후 로컬·브라우저 회귀 검증을 실행한다.                                                                 | `lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `verify:export`, `test:e2e`가 종료 코드 `0`이다.                                                      | 실패한 테스트와 뷰포트 캡처를 확인해 원인을 수정한 뒤 다시 실행한다.                                  |
 
 ###### 1. 스타일시트 마운트 순서 (`src/app/globals.css`)
 
@@ -72,6 +72,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 @import "katex/dist/katex.min.css";
 @import "@buenhyden/design-tokens/css/tailwind-theme.css";
 @import "@buenhyden/design-tokens/css/themes/blog.css";
+@import "@buenhyden/design-system/styles/site-base.css";
 @import "@buenhyden/design-system/styles/parallax-motion.css";
 @import "@buenhyden/design-system/styles/prose.css";
 @import "@buenhyden/design-system/styles/print-reader.css";
@@ -79,7 +80,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 @source "../../node_modules/@buenhyden/design-system/dist";
 ```
 
-- **역할 분리**: Tailwind v4 `@theme inline`·`@custom-variant dark`는 `tailwind-theme.css`가, 기본 3-평면 반대방향 포인터 시차(`.ds-plane`)·독서 진행률 헤어라인(`.nb-reading-progress`)·인라인 스크롤 그림자(`.nb-scroll-fade-right`)·네이티브 `<dialog>`/`popover` 전환·`prefers-reduced-motion` 가드는 `parallax-motion.css`가, 본문 산문·`[data-reader-size]`·Shiki 이중 테마 규칙은 `prose.css`가 소유합니다. `src/app/globals.css`에는 사이트 고유 예외(중복 마크다운 `h1` 숨김, 한국어 `word-break: keep-all`, 모바일 표 가로 스크롤 가드)만 둡니다.
+- **역할 분리**: Tailwind v4 `@theme inline`·`@custom-variant dark`는 `tailwind-theme.css`가, 기본 3-평면 반대방향 포인터 시차(`.ds-plane`)·독서 진행률 헤어라인(`.nb-reading-progress`)·인라인 스크롤 그림자(`.nb-scroll-fade-right`)·네이티브 `<dialog>`/`popover` 전환·`prefers-reduced-motion` 가드는 `parallax-motion.css`가, 페이지 기본값(배경·글자색, 글꼴, `:focus-visible`, `overflow-x: clip`, `scroll-padding-top`)은 `site-base.css`가, 본문 산문·`[data-reader-size]`·Shiki 이중 테마·한국어 줄바꿈·표 가로 스크롤 규칙은 `prose.css`가 소유합니다. `src/app/globals.css`에는 import만 두고 사이트 고유 규칙을 쓰지 않습니다.
 - **분리 스킨 금지**: `@buenhyden/design-tokens/css/themes/business.css`와 `service.css`는 이 공개 블로그 저장소에서 import하지 않습니다.
 
 ###### 2. 웹폰트 로딩 계약 (`src/app/layout.tsx`, `src/app/globals.css`)
@@ -98,19 +99,26 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ###### 4. 핵심 프리미티브 활용 규칙
 
-| 프리미티브                                    | 소비 위치                                           | 지켜야 할 계약                                                                                                                                        |
-| :-------------------------------------------- | :-------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CanonicalShell`                              | `src/components/BlogShell.tsx`                      | 내부에 `<main id="main-content" tabIndex={-1}>`를 이미 렌더링하므로 자식으로 `<main>`을 중첩하지 않고 `<div>`를 사용한다.                             |
-| `FloatingNav` + `CommandPaletteModal`         | `src/components/BlogShell.tsx`                      | 3-Zone 헤더(`기록 ▾`, `소개 ▾`, `🔍 ⌘K`, `KO/EN`, `☀️/🌙`), 독서 진행률 헤어라인, 검색 입력 `aria-label` 접근성 이름을 유지한다.                      |
-| `WindowParallaxHero`                          | `src/components/HomeLandingView.tsx`                | `planes.{horizon,midplane,foreground}`에 낮/밤 쌍(`01~06`)을 연결하고, 장식적 eyebrow·하단 메타 스트립·스크롤 큐는 생략한다.                          |
-| `PortalWindowCarousel`                        | `src/components/HomeLandingView.tsx`                | 6개 주제 낮/밤 쌍(`07~14`, `35~38`)을 연결하며, `<= 639px` 모바일에서는 좌우 화살표를 숨기고 카드 폭 `min(17.5rem, 86%)` 스냅 스크롤로 잘림을 막는다. |
-| `UnifiedArchiveCard` · `SubpageParallaxStage` | `ArchiveHubView`, `EntryReaderView`, `ProfileViews` | `src/generated/image-manifest.json`의 `.avif`/`.webp` 변형을 `toVariant()`로 전달하고 `DRP` 프로필과 `?from=` 컨텍스트를 유지한다.                    |
-| `SiteFooter`                                  | `src/components/BlogShell.tsx`                      | 개인 블로그 경계 유지를 위해 `businessInfo={undefined}`를 유지한다.                                                                                   |
+| 프리미티브                                         | 소비 위치                                           | 지켜야 할 계약                                                                                                                                        |
+| :------------------------------------------------- | :-------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CanonicalShell`                                   | `src/components/BlogShell.tsx`                      | 내부에 `<main id="main-content" tabIndex={-1}>`를 이미 렌더링하므로 자식으로 `<main>`을 중첩하지 않고 `<div>`를 사용한다.                             |
+| `FloatingNav` + `CommandPaletteModal`              | `src/components/BlogShell.tsx`                      | 3-Zone 헤더(`기록 ▾`, `소개 ▾`, `🔍 ⌘K`, `KO/EN`, `☀️/🌙`), 독서 진행률 헤어라인, 검색 입력 `aria-label` 접근성 이름을 유지한다.                      |
+| `WindowParallaxHero`                               | `src/components/HomeLandingView.tsx`                | `planes.{horizon,midplane,foreground}`에 낮/밤 쌍(`01~06`)을 연결하고, 장식적 eyebrow·하단 메타 스트립·스크롤 큐는 생략한다.                          |
+| `PortalWindowCarousel`                             | `src/components/HomeLandingView.tsx`                | 6개 주제 낮/밤 쌍(`07~14`, `35~38`)을 연결하며, `<= 639px` 모바일에서는 좌우 화살표를 숨기고 카드 폭 `min(17.5rem, 86%)` 스냅 스크롤로 잘림을 막는다. |
+| `UnifiedArchiveCard` · `SubpageParallaxStage`      | `ArchiveHubView`, `EntryReaderView`, `ProfileViews` | `src/generated/image-manifest.json`의 `.avif`/`.webp` 변형을 `toVariant()`로 전달하고 `DRP` 프로필과 `?from=` 컨텍스트를 유지한다.                    |
+| `ReadingToolbar` · `ArticleProse`                  | `EntryReaderView`, `ProfileViews`                   | 글자 크기·링크 복사 도구와 마크다운 본문을 맡는다. 정제한 HTML만 `html`로 넘기고, 화면 문구는 `src/i18n`의 `reader`·`prose`에서 넘긴다.               |
+| `SectionSubNav` · `ActionButton` · `CheckboxField` | `ProfileViews`, `TravelMaps`, `AdConsent`           | 직접 만든 `<button>`·`<input>`을 쓰지 않는다.                                                                                                         |
+| `SiteFooter`                                       | `src/components/BlogShell.tsx`                      | 개인 블로그 경계 유지를 위해 `businessInfo={undefined}`를 유지한다.                                                                                   |
 
-###### 5. 디자인 시스템 버전 갱신 절차
+###### 5. 구현 규칙 검사 (`hy-ds-guard`)
+
+`npm run lint`는 ESLint 다음에 `hy-ds-guard --platform web`을 실행합니다. 이 검사기는 직접 만든 컨트롤, 고정 색상, `w-[37px]` 같은 임의 크기 값, 다른 UI 키트를 거부합니다. 위반이 나오면 예외를 만들지 말고 패키지의 컴포넌트나 토큰 유틸리티(`max-w-reading`, `min-h-page`, `min-h-ad-slot` 등)로 바꿉니다. 검사기가 보지 않는 명암비는 E2E의 axe 검사가 확인합니다.
+
+###### 6. 디자인 시스템 버전 갱신 절차
 
 1. 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
-2. `npm ci` 후 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
+2. `npm ci`를 실행하고 `.next/cache/webpack` 폴더를 지웁니다. 이전 버전의 캐시가 남으면 `next build --webpack`이 `WasmHash` 오류로 멈출 수 있습니다.
+3. 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
 
 ```bash
 npm run lint
@@ -123,7 +131,7 @@ npm run verify:export
 npm run test:e2e
 ```
 
-3. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
+4. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
 
 #### Troubleshooting
 

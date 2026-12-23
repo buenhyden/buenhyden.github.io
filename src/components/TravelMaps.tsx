@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { MapPin, Navigation } from "lucide-react";
+import { ActionButton } from "@buenhyden/design-system";
 import type { LocaleCode, TravelWaypoint } from "@/lib/content-loader";
 
 export interface TravelMapsProps {
@@ -55,8 +56,8 @@ export default function TravelMaps({
       className="my-8 rounded-2xl border border-rim bg-canvas-subtle/50 p-5 sm:p-6"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-mono text-xs font-medium text-category">
-          <Navigation className="h-3.5 w-3.5" />
+        <div className="flex items-center gap-2 font-mono text-xs font-medium text-ink-secondary">
+          <Navigation className="h-3.5 w-3.5 text-category" />
           <span>
             {locale === "en"
               ? `Route Map · ${waypoints.length} Waypoints`
@@ -68,7 +69,7 @@ export default function TravelMaps({
             href={`https://www.openstreetmap.org/?mlat=${active.lat}&mlon=${active.lng}#map=14/${active.lat}/${active.lng}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-category underline underline-offset-4"
+            className="font-mono text-xs text-ink-secondary underline underline-offset-4"
           >
             {active.lat.toFixed(3)}, {active.lng.toFixed(3)} ↗
           </a>
@@ -100,11 +101,7 @@ export default function TravelMaps({
               >
                 <circle
                   r={isSelected ? 12 : 9}
-                  fill={
-                    isSelected
-                      ? "var(--nb-category-accent)"
-                      : "var(--nb-surface)"
-                  }
+                  fill={isSelected ? "var(--nb-ink)" : "var(--nb-surface)"}
                   stroke="var(--nb-category-accent)"
                   strokeWidth="2"
                 />
@@ -112,7 +109,7 @@ export default function TravelMaps({
                   textAnchor="middle"
                   dy="0.35em"
                   fontSize="10"
-                  fill={isSelected ? "#FFFFFF" : "var(--nb-ink)"}
+                  fill={isSelected ? "var(--nb-canvas)" : "var(--nb-ink)"}
                   fontFamily="var(--font-mono)"
                 >
                   {pt.order}
@@ -127,21 +124,16 @@ export default function TravelMaps({
         {projected.map((pt) => {
           const isSelected = pt.order === active?.order;
           return (
-            <button
+            <ActionButton
               key={pt.order}
-              type="button"
+              variant={isSelected ? "primary" : "secondary"}
+              size="sm"
+              aria-pressed={isSelected}
+              leadingIcon={<MapPin className="h-3 w-3" />}
               onClick={() => setSelectedOrder(pt.order)}
-              className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
-                isSelected
-                  ? "border-category bg-category-soft font-semibold text-ink"
-                  : "border-rim bg-surface text-ink-secondary hover:text-ink"
-              }`}
             >
-              <MapPin className="h-3 w-3 text-category" />
-              <span>
-                {String(pt.order).padStart(2, "0")}. {pt.name}
-              </span>
-            </button>
+              {String(pt.order).padStart(2, "0")}. {pt.name}
+            </ActionButton>
           );
         })}
       </div>

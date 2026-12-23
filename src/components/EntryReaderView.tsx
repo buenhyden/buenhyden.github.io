@@ -3,14 +3,18 @@
 import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check, Link2, Type } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import {
   AppLink as Link,
+  ArticleProse,
   MetadataSlipCard,
   OverlappingDeck,
   PrevNextBridge,
+  READER_SIZES,
+  ReadingToolbar,
   ScalableToc,
   SubpageParallaxStage,
+  type ReaderSize,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
 import type {
@@ -25,8 +29,6 @@ import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 import { GiscusComments } from "./GiscusComments";
 
 const LazyTravelMaps = dynamic(() => import("./TravelMaps"), { ssr: false });
-
-type ReaderFontSize = "sm" | "md" | "lg" | "xl";
 
 const FONT_SIZE_KEY = "buenhyden-reader-font-size";
 
@@ -67,29 +69,22 @@ export function EntryReaderView({
   const searchParams = useSearchParams();
   const fromParam = searchParams.get("from");
 
-  const [fontSize, setFontSize] = useState<ReaderFontSize>("md");
+  const [fontSize, setFontSize] = useState<ReaderSize>("md");
   const [activeHeadingId, setActiveHeadingId] = useState<string>(
     entry.rendered.headings[0]?.id ?? "",
   );
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(FONT_SIZE_KEY);
-      if (
-        saved === "sm" ||
-        saved === "md" ||
-        saved === "lg" ||
-        saved === "xl"
-      ) {
-        setFontSize(saved);
-      }
+      const size = READER_SIZES.find((id) => id === saved);
+      if (size) setFontSize(size);
     } catch {
       // ignore
     }
   }, []);
 
-  const handleSetFontSize = (next: ReaderFontSize) => {
+  const handleSetFontSize = (next: ReaderSize) => {
     setFontSize(next);
     try {
       window.localStorage.setItem(FONT_SIZE_KEY, next);
@@ -146,16 +141,6 @@ export function EntryReaderView({
     entry.profile !== "essay" &&
     entry.profile !== "critique";
 
-  const handleCopyPermalink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // ignore
-    }
-  };
-
   const hasBacklinks =
     entry.backlinks.projects.length > 0 ||
     entry.backlinks.skills.length > 0 ||
@@ -172,63 +157,26 @@ export function EntryReaderView({
           <div className="flex w-full flex-wrap items-center justify-between gap-3">
             <Link
               href={streamContext.archiveHref}
-              className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium text-category hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium text-ink-secondary hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>{backLabel}</span>
             </Link>
 
-            <div className="flex items-center gap-2" data-ds-no-print="true">
-              {/* Reader Font-Size Toggle */}
-              <div
-                role="group"
-                aria-label={dict.reader.fontSizeLabel}
-                className="inline-flex items-center gap-1 rounded-lg border border-rim bg-surface/85 px-2 py-1 backdrop-blur-md"
-              >
-                <Type
-                  className="h-3.5 w-3.5 text-category"
-                  aria-hidden="true"
-                />
-                {(["sm", "md", "lg", "xl"] as const).map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => handleSetFontSize(sz)}
-                    aria-pressed={fontSize === sz}
-                    className={`min-h-7 rounded px-2 font-mono text-xs uppercase transition-colors ${
-                      fontSize === sz
-                        ? "bg-category-soft font-semibold text-category"
-                        : "text-ink-muted hover:text-ink"
-                    }`}
-                  >
-                    {sz}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={handleCopyPermalink}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rim bg-surface/85 px-3 py-1 font-mono text-xs text-ink-secondary backdrop-blur-md transition-colors hover:border-category hover:text-ink"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-category" />
-                    <span>{dict.reader.copiedLink}</span>
-                  </>
-                ) : (
-                  <>
-                    <Link2 className="h-3.5 w-3.5 text-category" />
-                    <span>{dict.reader.copyLink}</span>
-                  </>
-                )}
-              </button>
-            </div>
+            <ReadingToolbar
+              size={fontSize}
+              onSizeChange={handleSetFontSize}
+              sizeGroupLabel={dict.reader.fontSizeLabel}
+              sizeLabels={dict.reader.fontSizes}
+              copyLabel={dict.reader.copyLink}
+              copiedLabel={dict.reader.copiedLink}
+              copyFailedLabel={dict.reader.copyFailed}
+            />
           </div>
         }
         metaLine={
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-secondary">
-            <span className="font-semibold text-category">{topicLabel}</span>
+            <span className="font-semibold text-ink">{topicLabel}</span>
             {entry.numberCode && (
               <>
                 <span aria-hidden="true">·</span>
@@ -265,9 +213,10 @@ export function EntryReaderView({
             )}
 
             {/* Sanitized HTML Prose */}
-            <div
-              className="reader-article-prose ds-prose max-w-[68ch]"
-              dangerouslySetInnerHTML={{ __html: entry.rendered.html }}
+            <ArticleProse
+              html={entry.rendered.html}
+              isTitleHidden
+              {...dict.prose}
             />
 
             {/* Tags */}
@@ -277,7 +226,7 @@ export function EntryReaderView({
                   <Link
                     key={tag}
                     href={`/${locale}/archive/?tag=${encodeURIComponent(tag)}`}
-                    className="inline-flex min-h-9 items-center rounded-lg border border-rim bg-canvas-subtle/60 px-3 py-1 font-mono text-xs text-ink-secondary transition-colors hover:border-category hover:text-category"
+                    className="inline-flex min-h-9 items-center rounded-lg border border-rim bg-canvas-subtle/60 px-3 py-1 font-mono text-xs text-ink-secondary transition-colors hover:border-category hover:text-ink"
                   >
                     #{tag}
                   </Link>
@@ -385,7 +334,7 @@ export function EntryReaderView({
             {/* Bidirectional Backlinks (`entries <-> projects <-> skills <-> experiences`) */}
             {hasBacklinks && (
               <div className="rounded-2xl border border-rim bg-canvas-subtle/50 p-5 text-xs space-y-4">
-                <p className="font-mono text-xs font-semibold text-category">
+                <p className="font-mono text-xs font-semibold text-ink">
                   {dict.reader.backlinksHeading}
                 </p>
 

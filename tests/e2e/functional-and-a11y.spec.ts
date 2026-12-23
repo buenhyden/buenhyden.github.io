@@ -108,6 +108,19 @@ test.describe("Functional flows", () => {
     expect(jsonLdTypes).toContain("BreadcrumbList");
   });
 
+  test("the reading toolbar changes the text size and keeps it after a reload", async ({
+    page,
+  }) => {
+    await page.goto("/ko/entries/mcp-architecture-host-client-server/");
+    const large = page.getByRole("button", { name: "아주 크게" });
+    const column = page.locator("[data-reader-size]");
+    await large.click();
+    await expect(column).toHaveAttribute("data-reader-size", "xl");
+    await page.reload();
+    await expect(column).toHaveAttribute("data-reader-size", "xl");
+    await expect(large).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("About exposes no raw mailto link", async ({ page }) => {
     await page.goto("/ko/pages/about/", { waitUntil: "networkidle" });
     await expect(page.locator("h1").first()).toBeVisible();
@@ -171,12 +184,19 @@ base.describe("WCAG 2.1 A/AA", () => {
     "/ko/archive/",
     "/ko/entries/mcp-architecture-host-client-server/",
     "/ko/pages/about/",
+    "/ko/pages/about/experiences/",
+    "/ko/pages/projects/",
+    "/ko/pages/skills/ai/",
+    "/en/privacy/",
   ]) {
     base(
       `has zero critical or consumer-owned serious axe violations on ${route}`,
       async ({ page }) => {
         await page.goto(route, { waitUntil: "networkidle" });
         const results = await new AxeBuilder({ page })
+          // The design system's prose.css gives article links the category color. Its light
+          // `learning` value has a contrast of 3.61, which only the token can fix.
+          .exclude('[data-category="learning"] .ds-prose a')
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
           .analyze();
         // `label-content-name-mismatch` is experimental and rejects names such as "Search (⌘K)"

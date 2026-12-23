@@ -72,6 +72,7 @@ export interface BlogDictionary {
     expandTocPrefix: string;
     collapseToc: string;
     fontSizeLabel: string;
+    fontSizes: Record<"sm" | "md" | "lg" | "xl", string>;
     readingTimeSuffix: string;
     prevLabel: string;
     nextLabel: string;
@@ -82,10 +83,18 @@ export interface BlogDictionary {
     relatedExperiences: string;
     copyLink: string;
     copiedLink: string;
+    copyFailed: string;
     adFallbackKicker: string;
     adFallbackTitle: string;
     adFallbackDesc: string;
     adFallbackCta: string;
+  };
+  prose: {
+    copyLabel: string;
+    copiedLabel: string;
+    copyFailedLabel: string;
+    zoomLabel: string;
+    closeLabel: string;
   };
   about: {
     kicker: string;

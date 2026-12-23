@@ -86,7 +86,7 @@ describe("AdSense consent", () => {
       .spyOn(window.location, "reload")
       .mockImplementation(() => {});
     const mode = await renderPage("ca-pub-test");
-    const checkbox = screen.getByRole("checkbox", { name: "동의합니다" });
+    const checkbox = screen.getByRole("checkbox", { name: /^동의합니다/ });
 
     fireEvent.click(checkbox);
     await waitFor(() => expect(adScript()).not.toBeNull());
@@ -145,7 +145,7 @@ describe("AdSense consent", () => {
       throw new Error("quota");
     });
 
-    fireEvent.click(screen.getByRole("checkbox", { name: "동의합니다" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /^동의합니다/ }));
     expect(window.localStorage.getItem(CONSENT_KEY)).toBeNull();
     expect(mode()).toBe("editorial-fallback");
   });

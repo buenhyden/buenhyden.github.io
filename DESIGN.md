@@ -22,17 +22,20 @@ floating navigation, command palette, and footer chrome are consumed from the
   - `@buenhyden/design-tokens/css/typography-maruburi.css` (`MaruBuri` 400/600 + optical Latin `Newsreader` headings)
   - `@buenhyden/design-tokens/css/tailwind-theme.css` (canonical Tailwind v4 `@custom-variant dark`, `@theme inline` `--nb-*` semantic/surface/ink/category/status token mapping, and `[data-density="compact"]`)
   - `@buenhyden/design-tokens/css/themes/blog.css` (35mm daylight paper & midnight film skin, `[data-skin="blog"]`)
+  - `@buenhyden/design-system/styles/site-base.css` (page defaults: canvas and ink colors, sans font, `overflow-x: clip`, focus ring, and the scroll offset under the floating navigation)
   - `@buenhyden/design-system/styles/parallax-motion.css` (3-plane opposing pointer parallax, reading hairline, scroll-driven inline fade, native `<dialog>`/`popover`, and reduced-motion guards)
   - `@buenhyden/design-system/styles/prose.css` (`.ds-prose`, `.reader-article-prose`, `[data-reader-size]` scale, and Shiki `--shiki-light`/`--shiki-dark` code blocks)
   - `@buenhyden/design-system/styles/print-reader.css` (clean article printing)
+- `src/app/globals.css` holds only these imports and no rules of its own. `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
+- Small text uses the ink tokens (`text-ink`, `text-ink-secondary`). Accent and category colors mark icons, borders, and soft backgrounds, because their light values do not all reach 4.5:1.
 
 ## 2. Typography & Reading Accessibility
 
 - **Headings**: `MaruBuri` (400 / 600) paired with optical Latin `Newsreader` via `typography-maruburi.css`, with host `<head>` font preconnects, inline `MARUBURI_FONT_FACE_CSS` WOFF2 `@font-face`, `PRETENDARD_CDN_STYLESHEET_URL`, and `LATIN_MONO_CDN_STYLESHEET_URL` imported from `@buenhyden/design-system/core/fonts` in `src/app/layout.tsx`.
-- **Prose & UI**: `Pretendard Variable` dynamic subset (`15px–18px` scalable via `[data-reader-size="sm|md|lg|xl"] .reader-article-prose` from `prose.css`, persisted in `localStorage`).
+- **Prose & UI**: `Pretendard Variable` dynamic subset (`15px–18px`, chosen in `ReadingToolbar`, applied by `[data-reader-size="sm|md|lg|xl"] .ds-prose` from `prose.css`, persisted in `localStorage`). `ArticleProse` renders every Markdown body at the `68ch` reading width, hides a duplicate top-level `h1`, and adds copy buttons to code blocks and enlargement to pictures.
 - **Companion Metadata Slips & Code**: `JetBrains Mono` at `>= 12px` meeting WCAG AA contrast in both daylight (`data-color-mode="light"`) and midnight (`data-color-mode="dark"`) themes.
 - **Dual-Theme Code Highlighting**: Build-time `shiki` (`github-light` / `github-dark`) rendered through `rehype-sanitize` with CSS custom properties (`--shiki-light`, `--shiki-dark`) styled by `@buenhyden/design-system/styles/prose.css`.
-- **Color Scheme & Focus**: Single `<meta name="color-scheme" content="light dark">` emitted via Next.js `viewport.colorScheme` in `src/app/layout.tsx`, synced post-hydration by `WebThemeProvider` (`syncColorSchemeMeta`, reverting to `"light dark"` when matching OS preference) and matched via `:has(> head > meta[name="color-scheme"])` + `[data-color-mode]` in `src/app/globals.css`; visible `2px solid var(--nb-accent)` `:focus-visible` outlines, single top-level `<main id="main-content">` landmark (`CanonicalShell`), and localized `aria-label` props (`inputAriaLabel`, `closeLabel`, `removeRecentLabel`) on `CommandPaletteModal` and carousel arrows.
+- **Color Scheme & Focus**: Single `<meta name="color-scheme" content="light dark">` emitted via Next.js `viewport.colorScheme` in `src/app/layout.tsx`, synced post-hydration by `WebThemeProvider` (`syncColorSchemeMeta`, reverting to `"light dark"` when matching OS preference) and matched via `[data-color-mode]` in `themes/blog.css`; browser `themeColor` from the `canvas` values of `THEME_SKIN_TOKENS.blog`; visible `2px solid var(--nb-accent)` `:focus-visible` outlines from `site-base.css`, single top-level `<main id="main-content">` landmark (`CanonicalShell`), and localized `aria-label` props (`inputAriaLabel`, `closeLabel`, `removeRecentLabel`) on `CommandPaletteModal` and carousel arrows.
 
 ## 3. 3-Plane 2.5D Parallax Hero & Responsive Focal Contract
 

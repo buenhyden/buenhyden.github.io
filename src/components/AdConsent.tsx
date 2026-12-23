@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useId, useSyncExternalStore } from "react";
+import React, { useSyncExternalStore } from "react";
+import { CheckboxField } from "@buenhyden/design-system";
 
 export const ADSENSE_CLIENT_ID =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || "";
@@ -74,28 +75,18 @@ export function AdConsentControl({
   hint: string;
 }) {
   const granted = useAdConsent();
-  const hintId = useId();
   if (!ADSENSE_CLIENT_ID) return null;
 
   return (
     <section className="rounded-xl border border-rim bg-canvas-subtle/50 p-4 sm:p-5">
       <h3 className="break-keep text-sm font-semibold text-ink">{title}</h3>
-      <label className="mt-1.5 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink">
-        <input
-          type="checkbox"
-          className="h-5 w-5 shrink-0 accent-accent"
-          aria-describedby={hintId}
-          checked={granted}
-          onChange={(event) => saveConsent(event.target.checked)}
-        />
-        {label}
-      </label>
-      <p
-        id={hintId}
-        className="mt-1.5 text-xs leading-relaxed text-ink-secondary"
-      >
-        {hint}
-      </p>
+      <CheckboxField
+        className="mt-3"
+        checked={granted}
+        onChange={saveConsent}
+        label={label}
+        hint={hint}
+      />
     </section>
   );
 }
