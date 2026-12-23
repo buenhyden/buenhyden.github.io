@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 구현 준수 계획"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "architect"
@@ -80,10 +80,10 @@ push와 병합은 따로 승인받습니다.
 
 ##### Durable Owners
 
-| Meaning                                       | Owner                                                                 | Verification                                       |
-| --------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------- |
-| 화면이 쓰는 부품, 스타일 시트, 작은 글자의 색 | [DESIGN.md](../../../DESIGN.md)                                       | `node scripts/validation/validate-cross-links.mjs` |
-| 부품 사용 규칙, 검사기 실행, 버전 갱신 절차   | [GDE-0001](../../05.operations/01.guides/0001-design-system-usage.md) | `npm run validate:docs`                            |
+| Meaning                                       | Owner                                                                 | Verification            |
+| --------------------------------------------- | --------------------------------------------------------------------- | ----------------------- |
+| 화면이 쓰는 부품, 스타일 시트, 작은 글자의 색 | [GDE-0001](../../05.operations/01.guides/0001-design-system-usage.md) | `npm run validate:docs` |
+| 부품 사용 규칙, 검사기 실행, 버전 갱신 절차   | [GDE-0001](../../05.operations/01.guides/0001-design-system-usage.md) | `npm run validate:docs` |
 
 ##### Consumer Updates
 

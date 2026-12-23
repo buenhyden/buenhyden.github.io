@@ -1,8 +1,8 @@
 ---
 title: "디자인 시스템 구현 준수 실행"
-version: "0.3.0"
+version: "1.0.0"
 type: "sdlc/task"
-status: "ready"
+status: "completed"
 owner: "frontend-implementer"
 updated: "2026-12-24"
 artifact_id: "SPEC-0004-TSK-0001"
@@ -52,6 +52,7 @@ SPEC-0004의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 - 첫 E2E에서 `/ko/pages/skills/ai/`의 본문 링크 두 개가 명암비 3.61로 실패했습니다. 색은 패키지 `prose.css`와 `learning` 토큰이 정합니다. 사이트에서 덮어쓰지 않고, axe 검사에서 `learning` 분류의 본문 링크만 제외했습니다. 처음에는 모든 규칙에서 제외했고, `e87b167fde`에서 명암비 검사로 좁혔습니다.
 - 절차 위반: SDLC는 승인된 계약 뒤에 구현하도록 정하지만, Spec과 Plan이 `draft`인 상태에서 구현을 먼저 끝냈습니다. 운영자가 2026-12-24에 "SPEC-0004의 Spec과 Plan을 승인"하라고 지시해 두 문서를 `approved`로 옮겼습니다. 이 승인은 구현 뒤에 받은 것입니다.
+- 승인 뒤 정정: Plan은 첫 번째 의미의 소유자를 `DESIGN.md`로 적었지만, 규칙상 소유자는 `docs/`나 `.agents/`의 문서여야 합니다. 소유자를 GDE-0001로 바꾸고 작은 글자 색 규칙을 가이드에 적었습니다. 범위와 기준은 그대로입니다.
 
 #### Verification Evidence
 
@@ -81,16 +82,17 @@ SPEC-0004의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                                                                           | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | ---------------------------------------------------------------------------------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0004-AC-0001 | undecided | pending    | SPEC-0004-TSK-0001-EV-0007                                                         | none     | none        | SPEC-0004-TSK-0001 | none          |
-| SPEC-0004-AC-0002 | undecided | pending    | SPEC-0004-TSK-0001-EV-0008, SPEC-0004-TSK-0001-EV-0009, SPEC-0004-TSK-0001-EV-0012 | none     | none        | SPEC-0004-TSK-0001 | none          |
-| SPEC-0004-AC-0003 | undecided | pending    | SPEC-0004-TSK-0001-EV-0012                                                         | none     | none        | SPEC-0004-TSK-0001 | none          |
-| SPEC-0004-AC-0004 | undecided | pending    | SPEC-0004-TSK-0001-EV-0013                                                         | none     | none        | SPEC-0004-TSK-0001 | none          |
+| Criterion         | Intent | Acceptance | Evidence                                                                           | Decision                                           | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | ------ | ---------- | ---------------------------------------------------------------------------------- | -------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0004-AC-0001 | accept | accepted   | SPEC-0004-TSK-0001-EV-0007                                                         | operator 2026-12-24: "기준 AC-0001~AC-0004를 수용" | operator    | SPEC-0004-TSK-0001 | none          |
+| SPEC-0004-AC-0002 | accept | accepted   | SPEC-0004-TSK-0001-EV-0008, SPEC-0004-TSK-0001-EV-0009, SPEC-0004-TSK-0001-EV-0012 | operator 2026-12-24: "기준 AC-0001~AC-0004를 수용" | operator    | SPEC-0004-TSK-0001 | none          |
+| SPEC-0004-AC-0003 | accept | accepted   | SPEC-0004-TSK-0001-EV-0012                                                         | operator 2026-12-24: "기준 AC-0001~AC-0004를 수용" | operator    | SPEC-0004-TSK-0001 | none          |
+| SPEC-0004-AC-0004 | accept | accepted   | SPEC-0004-TSK-0001-EV-0013                                                         | operator 2026-12-24: "기준 AC-0001~AC-0004를 수용" | operator    | SPEC-0004-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-- 운영자의 기준 수용과 PR #165 병합이 남아 있습니다.
+운영자가 2026-12-24에 SPEC-0004-AC-0001부터 SPEC-0004-AC-0004까지 수용했습니다. 이 행은 PR #165가 병합될 때 효력이 생깁니다. 기준 밖에 남은 일은 다음과 같습니다.
+
 - `learning`과 `travel` 링크 색의 명암비는 `hy.design-system`에서 고쳐야 합니다.
 - 여행 지도와 그림 확대는 이를 쓰는 글이 없어 실제 페이지에서 확인하지 못했습니다.
 
@@ -98,11 +100,14 @@ SPEC-0004의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Promotion Receipt
 
-아직 없습니다. `DESIGN.md`와 GDE-0001에 내용을 옮겨 적었고, 운영자가 기준을 수용하면 이 자리에 이전 표를 씁니다.
+| Meaning                                       | Owner                                                                    | Disposition | Target     | Consumer Update        | Verification            | Accepted By | Residual                                                                      |
+| --------------------------------------------- | ------------------------------------------------------------------------ | ----------- | ---------- | ---------------------- | ----------------------- | ----------- | ----------------------------------------------------------------------------- |
+| 화면이 쓰는 부품, 스타일 시트, 작은 글자의 색 | [GDE-0001](../../../05.operations/01.guides/0001-design-system-usage.md) | promoted    | `GDE-0001` | `src/`, `DESIGN.md`    | `npm run validate:docs` | operator    | `learning`과 `travel` 본문 링크 색은 `buenhyden/hy.design-system#98`에서 고침 |
+| 부품 사용 규칙, 검사기 실행, 버전 갱신 절차   | [GDE-0001](../../../05.operations/01.guides/0001-design-system-usage.md) | promoted    | `GDE-0001` | `src/`, `package.json` | `npm run validate:docs` | operator    | none                                                                          |
 
 ##### Next Owner
 
-운영자가 PR #165를 검토하고 Spec 승인과 기준 수용을 결정합니다.
+없습니다. 패키지는 퇴역을 기다립니다.
 
 ## 적용과 확인
 

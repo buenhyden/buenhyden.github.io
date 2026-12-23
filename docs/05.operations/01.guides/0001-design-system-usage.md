@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.5.1"
+version: "1.5.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -113,6 +113,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ###### 5. 구현 규칙 검사 (`hy-ds-guard`)
 
 `npm run lint`는 ESLint 다음에 `hy-ds-guard --platform web`을 실행합니다. 이 검사기는 직접 만든 컨트롤, 고정 색상, `w-[37px]` 같은 임의 크기 값, 다른 UI 키트를 거부합니다. 위반이 나오면 예외를 만들지 말고 패키지의 컴포넌트나 토큰 유틸리티(`max-w-reading`, `min-h-page`, `min-h-ad-slot` 등)로 바꿉니다. 검사기가 보지 않는 명암비는 E2E의 axe 검사가 정해진 경로에서 확인합니다.
+
+사이트가 직접 넣는 작은 글자는 `text-ink`, `text-ink-secondary`, `text-ink-muted`를 씁니다. 강조색과 분류색은 라이트 모드에서 4.5:1에 못 미치는 값이 있어 아이콘, 테두리, 옅은 배경에만 씁니다.
 
 본문 링크의 명암비는 예외입니다. `prose.css`가 분류색을 쓰는데 라이트 모드의 `learning`(3.21~3.62)과 `travel`(3.74~4.22)이 기준 4.5에 못 미칩니다. 사이트에서 덮어쓰지 않고 `buenhyden/hy.design-system#98`에서 고칩니다. 그때까지 axe의 명암비 검사만 `learning` 본문 링크를 건너뜁니다. 검사 경로에 `travel` 글은 없으므로, 그 전에 `travel` 글을 발행하면 본문 링크를 따로 확인합니다.
 
