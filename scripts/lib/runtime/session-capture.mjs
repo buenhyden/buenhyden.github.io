@@ -572,9 +572,12 @@ function captureRecord(
     origin < runtimeValue(db, "purge_before", 0) ||
     origin + 90 * 86400000 <= now.getTime()
   ) {
-    // Never stored, so its ingest row must not wait for the next purge.
-    if (!existing)
+    // Never stored, so its ingest row must not wait for the next purge; the
+    // marker a purge would leave keeps a redelivery from being revived.
+    if (!existing) {
       db.prepare("DELETE FROM ingest WHERE event_id = ?").run(record.event_id);
+      setRuntimeValue(db, `expired:${record.event_id}`, true);
+    }
     return {
       ...indexed,
       source_status: "content_expired",

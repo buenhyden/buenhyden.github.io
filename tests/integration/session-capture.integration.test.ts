@@ -125,6 +125,8 @@ describe("session capture store", () => {
 
     capture("today", "fresh", NOW);
     expect(fs.readdirSync(spool)).toEqual([]);
+    // A later redelivery of the expired event is not stored as a new one.
+    capture("ended", "pending", NOW + 1000);
     expect(stored()).toEqual([["today", "fresh", "fresh"]]);
   });
 
