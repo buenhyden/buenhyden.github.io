@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 구현 준수 계획"
-version: "0.2.0"
+version: "0.2.1"
 type: "sdlc/plan"
 status: "draft"
 owner: "architect"
@@ -74,7 +74,7 @@ push와 병합은 따로 승인받습니다.
 
 ##### Evidence Plan
 
-모든 검사를 커밋 전에 로컬에서 한 번 실행합니다. PR에서는 CI가 린트, 타입, 단위, 통합, 문서 검사를 맡습니다.
+모든 검사를 PR 전에 로컬에서 실행하고, 리뷰로 바뀐 부분은 다시 실행합니다. PR에서는 CI가 린트, 타입, 단위, 통합, 문서 검사를 맡습니다.
 
 #### Promotion Map
 

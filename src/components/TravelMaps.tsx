@@ -128,6 +128,7 @@ export default function TravelMaps({
               key={pt.order}
               variant={isSelected ? "primary" : "secondary"}
               size="sm"
+              // Long stop names wrap. The package button never shrinks or wraps by itself.
               className="shrink! whitespace-normal!"
               aria-pressed={isSelected}
               leadingIcon={<MapPin className="h-3 w-3" />}

@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 구현 준수"
-version: "0.2.0"
+version: "0.2.1"
 type: "sdlc/spec"
 status: "draft"
 owner: "architect"
@@ -58,7 +58,7 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 - 사이트가 꾸미는 작은 글자는 `ink` 계열 토큰을 쓰고, 여기서 강조색과 분류색은 아이콘, 테두리, 옅은 배경에만 씁니다. 본문 링크는 패키지 `prose.css`가 분류색으로 그립니다.
 - 프로필 하위 메뉴는 휴대폰에서도 줄을 바꿔 네 항목을 모두 보여 줍니다.
 - 광고 동의 안내문은 체크박스 라벨 밖에 있어, 안내문을 눌러도 동의가 켜지지 않습니다.
-- 링크 복사는 주소에서 `#절` 부분을 빼고 글의 주소를 복사합니다.
+- 링크 복사는 주소의 `#` 뒤(글 안의 위치)를 빼고 글 주소만 복사합니다.
 - `<html>`에 `data-scroll-behavior="smooth"`가 있고 브라우저 테마 색은 토큰의 `canvas` 값입니다.
 
 ##### Failure Behavior

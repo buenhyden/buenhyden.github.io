@@ -68,7 +68,7 @@ function ProfileSubNavBar({
       href: `/${locale}/pages/skills/`,
     },
   ];
-  // Wrap on phones too: the part scrolls sideways there and can hide the current page.
+  // Wrap on phones too: the package's row scrolls sideways there and can hide the current page.
   // Nothing scrolls then, so drop the edge fade, which would blur the last item.
   return (
     <SectionSubNav

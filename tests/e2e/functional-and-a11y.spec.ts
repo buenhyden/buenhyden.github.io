@@ -139,10 +139,10 @@ test.describe("Functional flows", () => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto("/ko/pages/skills/");
     const menu = page.getByRole("navigation", { name: "프로필과 작업" });
+    await expect(menu.getByRole("link")).toHaveCount(4);
     for (const link of await menu.getByRole("link").all()) {
       await expect(link).toBeInViewport({ ratio: 1 });
     }
-    await expect(menu.getByRole("link")).toHaveCount(4);
   });
 
   test("About exposes no raw mailto link", async ({ page }) => {
@@ -222,7 +222,7 @@ base.describe("WCAG 2.1 A/AA", () => {
           .disableRules(["color-contrast"])
           .analyze();
         // prose.css gives article links the category color, and the light `learning` value
-        // reaches only 3.61:1. The fix belongs in buenhyden/hy.design-system#98, so this
+        // reaches only 3.21 to 3.62:1. The fix belongs in buenhyden/hy.design-system#98, so this
         // contrast scan, and no other rule, skips those links.
         const contrast = await new AxeBuilder({ page })
           .withRules(["color-contrast"])
