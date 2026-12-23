@@ -58,6 +58,12 @@ describe("PR Review Triage & CI Path Classifier", () => {
     [".github/workflows/ci.yml", ["site", "workflows"]],
     [".github/workflows/pages-build-deploy.yml", ["site", "workflows"]],
     [".github/labeler.yml", ["app_code", "workflows"]],
+    ["vitest.config.ts", ["app_code", "content_config", "site"]],
+    ["docs/99.templates/registry.json", ["app_code", "docs_gov"]],
+    [
+      "docs/99.templates/01.contracts/common-document-contract.json",
+      ["app_code", "docs_gov"],
+    ],
     // An unlisted path takes the site checks rather than none.
     ["some-new-file.txt", ["app_code", "site"]],
   ])("routes %s to %j", (file, expected) => {
@@ -272,6 +278,13 @@ describe("PR Review Triage & CI Path Classifier", () => {
       ".claude/settings.json",
       ".codex/hooks.json",
       "scripts/ops/agent-hook-runtime.mjs",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "RTK.md",
+      "scripts/setup/materialize-agent-provider-adapters.mjs",
+      "scripts/validate/content/validate-draft-guard.mjs",
+      "scripts/validation/validate-repository-boundary.mjs",
+      "scripts/audit/verify-static-export.mjs",
     ]) {
       const agentConfig = inferReviewTriage({
         files: [file],

@@ -781,10 +781,10 @@ export async function runAnalysis(
   let highWatermark = null;
   const cancelled = () => fs.existsSync(cancelFile(root));
   try {
-    // Pending events of sessions that never captured again enter before the snapshot.
-    ingestAllPending(root, { now: new Date(now) });
     purgeSessions(root, { now });
     purgeAnalysis(root, { now });
+    // Pending events of sessions that never captured again enter before the snapshot.
+    ingestAllPending(root, { now: new Date(now) });
     const snapshot = sessionSnapshot(root),
       today = kstDay(now);
     let state = withAnalysisReader(root, readState);

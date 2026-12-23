@@ -1,6 +1,6 @@
 ---
 title: "Agent Operation Policy"
-version: "2.1.0"
+version: "2.1.2"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -323,8 +323,10 @@ them automatically.
   redacted summary expire after 30 days and the metadata after 90, as the
   contract sets. Both count from original occurrence; the marker of a refused
   pending event expires 90 days after the last refusal. Once a day a capture
-  removes what expired; with no new session nothing runs, so
-  use `node scripts/ops/session-capture.mjs purge`. Any process
+  removes what expired, even when a full store refuses the event; a pending event
+  that a full store cannot take stays in the spool until it fits or its content
+  expires. With no new session nothing runs, so use
+  `node scripts/ops/session-capture.mjs purge`. Any process
   running as the same user can read the files.
 - **Reliability.** A failed capture never blocks the prompt or the turn: the
   hook answers allow and reports the degradation. Sessions run without project

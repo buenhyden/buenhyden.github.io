@@ -27,6 +27,7 @@ const GOVERNANCE_CODE_PREFIXES = [
 // Code whose change can also break the content contracts.
 const CODE_AND_CONTENT_PATHS = new Set([
   "src/lib/content-loader.ts",
+  "vitest.config.ts",
   "package.json",
   "package-lock.json",
 ]);
@@ -38,8 +39,9 @@ const CONTENT_CHECK_PATHS = [
   "scripts/lib/docs/yaml-frontmatter.mjs",
 ];
 
-// Provider hook code and registries that unit and integration tests read.
-const PROVIDER_CODE = /^\.(?:agents|claude|codex)\/.+\.(?:mjs|json)$/u;
+// Provider hook code, registries and contracts that unit and integration tests read.
+const PROVIDER_CODE =
+  /^(?:\.(?:agents|claude|codex)\/.+\.(?:mjs|json)|docs\/99\.templates\/.+\.json)$/u;
 
 // Code that never reaches the exported site or its browser tests.
 const NON_SITE_CODE_PREFIXES = [
@@ -80,6 +82,9 @@ const PUBLICATION_ALLOWED_PREFIXES = [
 
 // The one list of high-risk paths; a unit test keeps `.github/labeler.yml` equal to it.
 export const HIGH_RISK_EXACT_PATHS = new Set([
+  "AGENTS.md",
+  "CLAUDE.md",
+  "RTK.md",
   "src/lib/content-loader.ts",
   "src/lib/safe-json-ld.ts",
   "src/lib/seo.ts",
@@ -87,6 +92,9 @@ export const HIGH_RISK_EXACT_PATHS = new Set([
   "package.json",
   "package-lock.json",
   ".npmrc",
+  "scripts/audit/verify-static-export.mjs",
+  "scripts/validate/content/validate-draft-guard.mjs",
+  "scripts/validation/validate-repository-boundary.mjs",
 ]);
 
 export const HIGH_RISK_PREFIXES = [
@@ -99,6 +107,7 @@ export const HIGH_RISK_PREFIXES = [
   "scripts/lib/git/",
   "scripts/lib/runtime/",
   "scripts/ops/",
+  "scripts/setup/",
 ];
 
 const MEDIUM_RISK_PREFIXES = [

@@ -1,6 +1,6 @@
 ---
 title: "AGENTS — tests"
-version: "1.1.0"
+version: "1.1.1"
 type: "common/agents-entry"
 status: "active"
 owner: "qa-engineer"
@@ -23,7 +23,7 @@ file adds what is specific to this root.
 
 ### 책임과 적용 범위
 
-The site's tests grouped by kind: `contracts` (content, taxonomy, schema, boundary), `unit` (loader, search, sanitize, components, scripts), `integration` (markdown pipeline, script CLIs), and `e2e` (Playwright checks on `./out`). A test protects a current behaviour; a test of removed behaviour is deleted with it.
+The site's tests grouped by kind: `contracts` (the real content and taxonomy), `unit` (loader, search, components, scripts), `integration` (markdown pipeline with sanitize, script CLIs, hook adapters), and `e2e` (Playwright checks on `./out`). A test protects a current behaviour; a test of removed behaviour is deleted with it.
 
 QA scope, as defined in [Scopes](../.agents/governance/scopes.md). Work outside it needs its own approval.
 

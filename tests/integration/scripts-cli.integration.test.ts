@@ -119,7 +119,7 @@ describe("validate-structure.mjs CLI", () => {
 });
 
 describe("verify-static-export.mjs CLI", () => {
-  it("reports broken links and Markdown sources in a synthetic export", () => {
+  it("reports broken links and files the deployment refuses", () => {
     const badOut = makeTempDir("bad-export-");
     fs.writeFileSync(
       path.join(badOut, "index.html"),
@@ -127,6 +127,11 @@ describe("verify-static-export.mjs CLI", () => {
     );
 
     fs.writeFileSync(path.join(badOut, "note.md"), "# Note");
+    fs.mkdirSync(path.join(badOut, "content"));
+    fs.writeFileSync(path.join(badOut, "content", "x.json"), "{}");
+    fs.writeFileSync(path.join(badOut, "site.key"), "");
+    fs.writeFileSync(path.join(badOut, "site.pem"), "");
+    fs.mkdirSync(path.join(badOut, ".github"));
 
     const audit = spawnSync(
       process.execPath,
@@ -142,6 +147,10 @@ describe("verify-static-export.mjs CLI", () => {
       "Markdown source found in static export: note.md",
     );
     expect(audit.stdout + audit.stderr).toContain("/ko/missing-page/");
+    for (const file of ["content/x.json", "site.key", "site.pem", ".github"])
+      expect(audit.stdout + audit.stderr).toContain(
+        `Forbidden artifact found in static export: ${file}`,
+      );
   });
 });
 

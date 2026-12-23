@@ -1,6 +1,6 @@
 ---
 title: "Approval and Protected Action Policy"
-version: "2.5.1"
+version: "2.5.2"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -41,16 +41,16 @@ state and any recorded operator decision.
 
 ##### Approval Classes
 
-| Class                  | Examples                                                                                   | Requirement                                                                                                 |
-| :--------------------- | :----------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- |
-| Read-only              | Search, inspect, diff, local diagnostics                                                   | Allowed within task scope                                                                                   |
-| Reversible local write | Approved edits to source, configuration or documents in owned paths                        | Allowed by an implementation request or an approved Plan                                                    |
-| Local Git              | Commit, branch or worktree creation and deletion                                           | Task authorization and passing evidence                                                                     |
-| Pull request           | Push a `feature/*` or `hotfix/*` branch, open, update or review a pull request             | Allowed within task scope; no merge                                                                         |
-| Merge to `dev`         | Merging a reviewed `feature/*` pull request into the `dev` integration branch              | Authorized task scope after the Fast Integration Tier (`ci`) passes                                         |
-| Merge to `main`        | Merging a `dev -> main` promotion PR, a `hotfix/*` PR, or a `publication/*` PR into `main` | The operator's explicit approval after the Release/Promotion Tier (`ci`) passes (triggers Pages deployment) |
-| Release and deployment | Merging the Release Please pull request or triggering a manual Pages deployment            | The operator's explicit approval for that release or deployment                                             |
-| Protected state        | Tokens and secrets, branch protection, repository settings, deletion                       | Exact scoped approval from the operator and least-privilege handling                                        |
+| Class                  | Examples                                                                                   | Requirement                                                                                                                |
+| :--------------------- | :----------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- |
+| Read-only              | Search, inspect, diff, local diagnostics                                                   | Allowed within task scope                                                                                                  |
+| Reversible local write | Approved edits to source, configuration or documents in owned paths                        | Allowed by an implementation request or an approved Plan                                                                   |
+| Local Git              | Commit, branch or worktree creation and deletion                                           | Task authorization and passing evidence                                                                                    |
+| Pull request           | Push a `feature/*` or `hotfix/*` branch, open, update or review a pull request             | Allowed within task scope; no merge                                                                                        |
+| Merge to `dev`         | Merging a reviewed `feature/*` pull request into the `dev` integration branch              | Authorized task scope after the Fast Integration Tier (`ci`) passes                                                        |
+| Merge to `main`        | Merging a `dev -> main` promotion PR, a `hotfix/*` PR, or a `publication/*` PR into `main` | The operator's explicit approval after the Release/Promotion Tier (`ci` and `validate`) passes (triggers Pages deployment) |
+| Release and deployment | Merging the Release Please pull request or triggering a manual Pages deployment            | The operator's explicit approval for that release or deployment                                                            |
+| Protected state        | Tokens and secrets, branch protection, repository settings, deletion                       | Exact scoped approval from the operator and least-privilege handling                                                       |
 
 Approval to investigate is not approval to implement; approval to implement is
 not approval to merge, release or deploy. A broad plan does not authorize a
