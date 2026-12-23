@@ -1,6 +1,6 @@
 ---
 title: "Git 작업 Runbook"
-version: "3.3.0"
+version: "3.3.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "devops-engineer"
@@ -94,7 +94,7 @@ git diff -- <paths>
 PR과 병합("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`"):
 
 1. 일반 개발은 최신 `dev`에서 `feature/<slug>` 브랜치를 생성해 작업하고, `gh pr create --base dev`로 통합 PR을 연다.
-2. `gh pr checks <n>`으로 필수 검사 `ci` 통과를 확인하고 `gh pr merge <n> --merge --match-head-commit <sha> --delete-branch`로 `dev`에 병합한다.
+2. PR 브랜치가 `dev`보다 뒤처졌으면 `gh pr update-branch <n>`으로 최신화한다. `gh pr checks <n>`으로 필수 검사 `ci` 통과를 확인하고 `gh pr merge <n> --merge --match-head-commit <sha> --delete-branch`로 `dev`에 병합한다.
 3. 배포할 준비가 되면 `gh pr create --base main --head dev`로 승격 PR을 열고 필수 검사 `ci`와 `validate` 통과를 확인한다.
 4. 긴급 운영 결함은 최신 `main`에서 `hotfix/<slug>` 브랜치를 분기해 `gh pr create --base main`으로 PR을 연다. `dev`를 거치지 않으므로 변경에 해당하는 검사가 모두 여기서 실행된다. `main` 병합 후 반드시 `dev`에도 역병합해 동기화한다.
 5. 승인 뒤 `gh pr merge <n> --merge --match-head-commit <sha>`로 병합하고, 로컬 완료 브랜치는 `git branch -d`로 정리하며 로컬 `main`과 `dev`를 `origin/main`·`origin/dev`와 동기화한다.
