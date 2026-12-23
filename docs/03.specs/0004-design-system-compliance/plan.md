@@ -1,8 +1,8 @@
 ---
 title: "디자인 시스템 구현 준수 계획"
-version: "0.2.1"
+version: "1.0.0"
 type: "sdlc/plan"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-24"
 artifact_id: "SPEC-0004-PLAN-0001"
@@ -11,7 +11,7 @@ layer: "specs"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Operator request on 2026-12-23: 디자인 시스템의 구현 내용을 준수"
+adoption: "Operator request on 2026-12-23: 디자인 시스템의 구현 내용을 준수; approved by the operator on 2026-12-24"
 ---
 
 # 디자인 시스템 구현 준수 계획

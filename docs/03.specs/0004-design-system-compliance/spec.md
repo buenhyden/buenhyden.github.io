@@ -1,8 +1,8 @@
 ---
 title: "디자인 시스템 구현 준수"
-version: "0.2.1"
+version: "1.0.0"
 type: "sdlc/spec"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-24"
 artifact_id: "SPEC-0004"
@@ -10,7 +10,7 @@ layer: "specs"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Operator request on 2026-12-23: 디자인 시스템의 구현 내용을 준수"
+adoption: "Operator request on 2026-12-23: 디자인 시스템의 구현 내용을 준수; approved by the operator on 2026-12-24"
 ---
 
 # 디자인 시스템 구현 준수
@@ -44,7 +44,7 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 ##### Goal
 
 디자인 시스템을 사이트 UI의 유일한 출처로 만들고, 그 상태를 린트가 지키게 합니다.
-시각 계약은 [DESIGN.md](../../../DESIGN.md)가, 제품 요구는
+시각 계약은 `DESIGN.md`가, 제품 요구는
 [REQ-0006](../../01.requirements/0006-full-blog-redesign-ia.md)이 소유합니다. 이 변경은 `DESIGN.md`의 1절과 2절을 고칩니다.
 
 #### Behavior Contract
@@ -101,7 +101,7 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 
 ### 관련 문서
 
-- `requires`: [DESIGN.md](../../../DESIGN.md) — 시각 계약
+- `defines`: [DESIGN.md](../../../DESIGN.md) — 시각 계약
 - `requires`: [REQ-0006](../../01.requirements/0006-full-blog-redesign-ia.md) — 제품 요구
 - `operates`: [GDE-0001](../../05.operations/01.guides/0001-design-system-usage.md) — 디자인 시스템 사용 절차
 

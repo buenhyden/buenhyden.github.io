@@ -1,14 +1,14 @@
 ---
 title: "디자인 시스템 구현 준수 실행"
-version: "0.2.1"
+version: "0.3.0"
 type: "sdlc/task"
-status: "draft"
+status: "ready"
 owner: "frontend-implementer"
 updated: "2026-12-24"
 artifact_id: "SPEC-0004-TSK-0001"
 parent_ids: ["SPEC-0004-PLAN-0001"]
 layer: "specs"
-lifecycle: "draft"
+lifecycle: "active"
 scope:
   subject: "blog"
   layer: "product"
@@ -51,7 +51,7 @@ SPEC-0004의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ##### Blockers and Decisions
 
 - 첫 E2E에서 `/ko/pages/skills/ai/`의 본문 링크 두 개가 명암비 3.61로 실패했습니다. 색은 패키지 `prose.css`와 `learning` 토큰이 정합니다. 사이트에서 덮어쓰지 않고, axe 검사에서 `learning` 분류의 본문 링크만 제외했습니다. 처음에는 모든 규칙에서 제외했고, `e87b167fde`에서 명암비 검사로 좁혔습니다.
-- 절차 위반: SDLC는 승인된 계약 뒤에 구현하도록 정하지만, Spec과 Plan이 `draft`인 상태에서 구현을 먼저 끝냈습니다. 승인 전에는 다음 상태로 옮길 근거가 없어 세 문서를 `draft`로 둡니다. 운영자가 승인 여부를 정합니다.
+- 절차 위반: SDLC는 승인된 계약 뒤에 구현하도록 정하지만, Spec과 Plan이 `draft`인 상태에서 구현을 먼저 끝냈습니다. 운영자가 2026-12-24에 "SPEC-0004의 Spec과 Plan을 승인"하라고 지시해 두 문서를 `approved`로 옮겼습니다. 이 승인은 구현 뒤에 받은 것입니다.
 
 #### Verification Evidence
 
@@ -90,7 +90,7 @@ SPEC-0004의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Remaining Conditions
 
-- 운영자의 Spec과 Plan 승인, 기준 수용, 최종 diff 검토가 남아 있습니다.
+- 운영자의 기준 수용과 PR #165 병합이 남아 있습니다.
 - `learning`과 `travel` 링크 색의 명암비는 `hy.design-system`에서 고쳐야 합니다.
 - 여행 지도와 그림 확대는 이를 쓰는 글이 없어 실제 페이지에서 확인하지 못했습니다.
 
