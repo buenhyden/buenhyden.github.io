@@ -6,7 +6,6 @@ import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   captureEvent,
-  ingestAllPending,
   sessionStatus,
 } from "../../scripts/lib/runtime/session-capture.mjs";
 import {
@@ -136,14 +135,27 @@ describe("session capture store", () => {
     expect(pendingFiles()).toEqual([]);
   });
 
-  it("keeps a pending event that a full store cannot take", () => {
+  it("purges a full store and keeps the pending event it cannot take", () => {
+    const now = Date.now();
     initializeWorkspace(root);
-    leavePending("ended", NOW - DAY);
+    capture("old", "aged", now - 40 * DAY);
+    leavePending("ended", now - DAY);
+    // Its content is past 30 days, so it is dropped rather than kept waiting.
+    leavePending("ended-40", now - 40 * DAY);
     fillStore(0);
-    expect(() => ingestAllPending(root, { now: new Date(NOW) })).toThrow(
-      /quota/u,
-    );
+    const purge = run("purge");
+    expect([purge.status, purge.stderr]).toEqual([0, ""]);
+    expect(stored()).toEqual([["old", undefined, undefined]]);
     expect(pendingFiles()).toHaveLength(1);
+  });
+
+  it("captures again in the space a purge freed in a full store", () => {
+    initializeWorkspace(root);
+    for (let i = 0; i < 20; i++)
+      capture(`old-${i}`, "word ".repeat(3000), NOW - 100 * DAY + i);
+    fillStore(0);
+    capture("today", "fresh", NOW);
+    expect(stored()).toEqual([["today", "fresh", "fresh"]]);
   });
 
   it("purges at most once a day", () => {

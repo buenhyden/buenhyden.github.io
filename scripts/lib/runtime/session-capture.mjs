@@ -322,12 +322,12 @@ export function captureEvent({
     failure = error;
   }
   // Retention runs once a day, after the event is stored or a full store refused
-  // it. A failure here is reported as degraded capture, and the next event tries
-  // again. Events left pending by sessions that ended are ingested first, so they
-  // expire too.
+  // it; a failure here is reported as degraded capture. The purge comes first, so
+  // no pending event can stop it; ingesting applies the same expiry to the events
+  // that sessions which ended left pending.
   if (purgeDue) {
-    ingestAllPending(root, { now });
     purgeSessions(root, { now });
+    ingestAllPending(root, { now });
   }
   if (failure) throw failure;
   return indexed;
@@ -402,6 +402,7 @@ function spoolPending(root, record, identityInput, code, identity) {
 /**
  * Pending envelopes of this session enter the store when their workspace and
  * generation are still current; others are refused, counted, never rewrapped.
+ * A file with an event that a full store cannot take is kept for a later try.
  * Returns the files to remove once the transaction commits.
  */
 function ingestPending(db, root, provider, sessionId, meta, now) {
@@ -427,15 +428,17 @@ function ingestPending(db, root, provider, sessionId, meta, now) {
     )
       claims.push(path.join(dir, name));
   let refused = 0;
+  const consumed = [];
   for (const claim of claims) {
     const input = readSpoolFile(claim);
-    refused += input.invalid_lines + Number(input.incomplete);
+    let bad = input.invalid_lines + Number(input.incomplete);
+    let full = false;
     for (const envelope of input) {
       if (
         envelope?.workspace_id !== meta.workspace_id ||
         envelope?.generation !== meta.generation
       ) {
-        refused += 1;
+        bad += 1;
         continue;
       }
       // One bad envelope is refused and counted; it never blocks the session.
@@ -451,11 +454,15 @@ function ingestPending(db, root, provider, sessionId, meta, now) {
         db.exec("RELEASE pending_event");
       } catch (error) {
         db.exec("ROLLBACK TO pending_event; RELEASE pending_event");
-        // A full store is not the envelope's fault: keep the file for later.
-        if (error?.code === "QUOTA_EXCEEDED") throw error;
-        refused += 1;
+        // A full store is not the envelope's fault. The events of a kept file
+        // that did fit are known by their identity on the next try.
+        if (error?.code === "QUOTA_EXCEEDED") full = true;
+        else bad += 1;
       }
     }
+    if (full) continue;
+    refused += bad;
+    consumed.push(claim);
   }
   if (refused) {
     const key = `pending-refused:${provider}/${sessionId}`;
@@ -464,7 +471,7 @@ function ingestPending(db, root, provider, sessionId, meta, now) {
       at: new Date(now).toISOString(),
     });
   }
-  return claims;
+  return consumed;
 }
 
 /**
@@ -486,13 +493,20 @@ export function ingestAllPending(root, { now = new Date() } = {}) {
           ]);
       }
   let ingested = 0;
+  const failures = [];
   for (const [provider, sessionId] of sessions.values()) {
-    const done = withSessionTransaction(root, (db) =>
-      ingestPending(db, root, provider, sessionId, storeMeta(db), now),
-    );
-    for (const consumed of done) fs.rmSync(consumed, { force: true });
-    ingested += done.length;
+    // One session that fails must not keep the others from expiring.
+    try {
+      const done = withSessionTransaction(root, (db) =>
+        ingestPending(db, root, provider, sessionId, storeMeta(db), now),
+      );
+      for (const consumed of done) fs.rmSync(consumed, { force: true });
+      ingested += done.length;
+    } catch (error) {
+      failures.push(error);
+    }
   }
+  if (failures.length) throw failures[0];
   return ingested;
 }
 
@@ -562,13 +576,20 @@ function captureRecord(
       completeness: { status: "gap", reason: "expired_or_purged" },
     };
   if (existing) return indexed;
+  // A purge frees pages inside the file without shrinking it; they are reusable.
+  const reusable =
+    db.prepare("PRAGMA freelist_count").get().freelist_count *
+    db.prepare("PRAGMA page_size").get().page_size;
   if (
-    sessionStorageBytes(root) + Buffer.byteLength(JSON.stringify(indexed)) >
+    sessionStorageBytes(root) -
+      reusable +
+      Buffer.byteLength(JSON.stringify(indexed)) >
     SESSION_LIMITS.bytes
   )
     throw Object.assign(
       new Error("Session body quota exceeded; capture gap, no raw spill."),
-      { code: "QUOTA_EXCEEDED" },
+      // Only an event whose content is still kept is worth waiting for.
+      indexed.source_status !== "content_expired" && { code: "QUOTA_EXCEEDED" },
     );
   storeEvent(db, indexed, { generation: meta.generation });
   if (indexed.summary) addTurnSummary(db, sessionKey, turn, indexed.summary);
