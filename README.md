@@ -1,15 +1,21 @@
 ---
 title: "buenhyden.github.io"
-version: "3.1.7"
+version: "3.2.0"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
 updated: "2026-12-23"
+scope:
+  subject: "pages"
+  layer: "product"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # buenhyden.github.io
 
-## Purpose
+## 문서 개요
+
+### 목적과 독자
 
 `https://buenhyden.github.io/`의 단독 이중언어(`ko` / `en`) 개인 에디토리얼 블로그 저장소입니다.
 Next.js 16 App Router 정적 내보내기(`output: "export"` -> `./out`, `trailingSlash: true`), React 19,
@@ -21,55 +27,27 @@ URL 동기화 아카이브, 로케일 분리 `⌘K` 가중치 검색, DRP 독자
 라우트를 정적 HTML로 제공합니다. 별도 사업 사이트 및 API는 비공개 `hy-business.web` 저장소로 분리되어
 있으며, 이 저장소의 공개 경계 검사가 사업 자산 반입을 차단합니다.
 
-### Audience
-
 사이트의 화면·콘텐츠·설정·테스트·빌드·배포·거버넌스를 유지보수하는 사람과 에이전트, 그리고 발행 PR과
 승격 PR을 검토하는 운영자가 읽습니다.
 
-### Outcome
+### 책임과 적용 범위
 
 - 공개 출력은 `content/`의 게시본(`draft: false`)에서만 만들어지며, 초안·비공개 경로·비밀값·사업 자산은 이 저장소에 들어오지 않습니다.
 - 발행 글은 `blog-data`가 여는 발행 PR(글, 본문 이미지, 분류 설정만 허용)로 들어오며, 운영자가 검토 후 `main`에 병합하고 `dev`와 동기화합니다.
 - 사이트 산출물에 영향이 있는 `main` 병합 시 Pages 배포 워크플로(`.github/`)가 자급자족 단일 `npm run build`(자동 `prebuild`) -> `verify:export` 후 GitHub Pages로 배포하고 라이브 스모크 검사를 수행합니다(문서·거버넌스·테스트 전용 푸시는 `paths-ignore`로 생략, 수동 실행은 항상 배포).
 
-## Getting Started
+## 내용 계약
 
-### Prerequisites
+### 입력과 전제
 
 Node.js 26 이상이 필요합니다. 기준은 `package.json`의 `engines.node`(`>=26`)와 `.nvmrc`(`26`)입니다.
 Playwright 정적 내보내기 E2E 검증에는 Chromium이 필요합니다. 비밀값·배포 토큰·자격증명은 문서·테스트·로그·생성 출력에 쓰지 않습니다.
 
-### First Use
+### 본문과 규칙
 
-저장소 루트에서 실행합니다. `npm ci` 시 `prepare` 스크립트가 Windows·macOS·Linux 공용으로 `.husky/` Git 훅을 자동 등록합니다.
+#### Repository Map
 
-```bash
-npm ci
-npm run prebuild
-npm run typecheck
-npm run test:unit
-npm run test:integration
-npm run dev
-```
-
-개발 서버는 `--hostname 127.0.0.1`로 묶입니다. 프로덕션 정적 내보내기 산출물은 `npm run build`(`prebuild` 1회 자동 실행)로 `out/`에 생성합니다.
-
-자주 쓰는 명령:
-
-| 목적                      | 명령                                                                                                                                                                                                                         |
-| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Git 훅 등록(크로스플랫폼) | `npm run prepare`                                                                                                                                                                                                            |
-| 빌드 전 생성·검증         | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                                                                                                       |
-| 개발·정적 빌드            | `npm run dev`, `npm run build`(자동 `prebuild` 포함), `npm run build:ci`                                                                                                                                                     |
-| 정적 코드 검사            | `npm run lint`, `npm run format:check`, `npm run typecheck`                                                                                                                                                                  |
-| 단위·통합·계약·워크플로   | `npm run test:unit`, `npm run test:integration`, `npm run test:contracts`, `npm run test:workflows`                                                                                                                          |
-| 공개 경계·초안·문구·구조  | `npm run validate:config-contracts`, `npm run validate:content-structure`, `npm run validate:public-copy`, `npm run validate:boundary`, `npm run validate:draft-guard:strict`, `npm run validate:docs`, `npm run audit:deps` |
-| 정적 내보내기 감사·E2E    | `npm run verify:export`, `npm run test:e2e`                                                                                                                                                                                  |
-| 종합 품질 관문            | `npm run quality:gate`                                                                                                                                                                                                       |
-
-## Repository Map
-
-### Current Paths
+##### Current Paths
 
 | Path                                                       | Purpose                                                                                                                          |
 | :--------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
@@ -104,7 +82,7 @@ npm run dev
 
 `out/`, `src/generated/image-manifest.json`, `public/{search-index.*.json,rss.*.xml,feed.xml,sitemap.xml,robots.txt,.nojekyll}`는 생성 산출물이며 직접 수정하지 않고 `npm run prebuild` 또는 `npm run build`로 재생성합니다.
 
-### Owners
+##### Owners
 
 | 영역                         | 소유자                 |
 | :--------------------------- | :--------------------- |
@@ -116,9 +94,9 @@ npm run dev
 | 문서·에이전트 거버넌스       | `doc-governor`         |
 | 게시본 병합·승격·배포 승인   | 운영자                 |
 
-## Support
+#### Support
 
-### Help
+##### Help
 
 배포 및 브랜치 흐름([문서 안내](./docs/README.md)):
 
@@ -130,7 +108,43 @@ npm run dev
 
 단계별로 어떤 검사가 실행되는지는 [품질 정책](./docs/00.workspace/04.quality/0002-quality.md#ci-gate-placement)이 소유합니다.
 
-### Related Documentation
+## 적용과 확인
+
+### 적용 방법
+
+저장소 루트에서 실행합니다. `npm ci` 시 `prepare` 스크립트가 Windows·macOS·Linux 공용으로 `.husky/` Git 훅을 자동 등록합니다.
+
+```bash
+npm ci
+npm run prebuild
+npm run typecheck
+npm run test:unit
+npm run test:integration
+npm run dev
+```
+
+개발 서버는 `--hostname 127.0.0.1`로 묶입니다. 프로덕션 정적 내보내기 산출물은 `npm run build`(`prebuild` 1회 자동 실행)로 `out/`에 생성합니다.
+
+자주 쓰는 명령:
+
+| 목적                      | 명령                                                                                                                                                                                                                         |
+| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Git 훅 등록(크로스플랫폼) | `npm run prepare`                                                                                                                                                                                                            |
+| 빌드 전 생성·검증         | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                                                                                                       |
+| 개발·정적 빌드            | `npm run dev`, `npm run build`(자동 `prebuild` 포함), `npm run build:ci`                                                                                                                                                     |
+| 정적 코드 검사            | `npm run lint`, `npm run format:check`, `npm run typecheck`                                                                                                                                                                  |
+| 단위·통합·계약·워크플로   | `npm run test:unit`, `npm run test:integration`, `npm run test:contracts`, `npm run test:workflows`                                                                                                                          |
+| 공개 경계·초안·문구·구조  | `npm run validate:config-contracts`, `npm run validate:content-structure`, `npm run validate:public-copy`, `npm run validate:boundary`, `npm run validate:draft-guard:strict`, `npm run validate:docs`, `npm run audit:deps` |
+| 정적 내보내기 감사·E2E    | `npm run verify:export`, `npm run test:e2e`                                                                                                                                                                                  |
+| 종합 품질 관문            | `npm run quality:gate`                                                                                                                                                                                                       |
+
+### 확인 기준
+
+로컬에서는 `npm run typecheck`와 `npm run test:unit`이 통과하면 개발을 시작할 수 있습니다. PR과 배포에서 실행되는 검사는 [품질 정책](./docs/00.workspace/04.quality/0002-quality.md#ci-gate-placement)이 정합니다.
+
+## 관계와 출처
+
+### 관련 문서
 
 - [제품 명세](./PRODUCT.md)
 - [디자인 명세](./DESIGN.md)
@@ -144,3 +158,7 @@ npm run dev
 npm run test:workflows
 npm run verify:export
 ```
+
+### 외부 근거
+
+외부 자료를 따르지 않습니다. 규칙은 연결한 저장소 문서가 소유합니다.

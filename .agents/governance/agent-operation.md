@@ -1,16 +1,22 @@
 ---
 title: "Agent Operation Policy"
-version: "2.0.7"
+version: "2.1.0"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
 updated: "2026-12-23"
 artifact_id: "GOV-POL-AGENT-OPERATION"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Agent Operation Policy
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This policy governs agent startup, execution discipline, delegation, handoffs,
 context hygiene, and truthful reporting across the supported providers (Claude,
@@ -18,13 +24,27 @@ Codex and Antigravity). The work it governs is this repository's: building,
 renewing and delivering the public blog, and reviewing the publication pull
 requests that bring published posts in.
 
-## Authority
+### 책임과 적용 범위
+
+It covers every agent runtime working in this repository. Approval classes, path
+ownership and quality gates stay with the policies linked below.
+
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the current request, its owning Task and the repository state the
+work starts from.
+
+### 본문과 규칙
+
+#### Authority
 
 The shared role contracts under `../roles` define responsibilities. This file
 defines how those roles operate. Provider adapters may transport the behavior
 but cannot redefine it.
 
-## Startup and Execution
+#### Startup and Execution
 
 1. Start at [`../README.md`](../README.md), select one dominant role and scope,
    and load only triggered policies.
@@ -38,7 +58,7 @@ but cannot redefine it.
 7. Record durable team knowledge in its canonical document owner. Do not create
    governance memory journals or duplicate completed task evidence.
 
-## Delegation
+#### Delegation
 
 Delegate only a bounded, independent responsibility with explicit file
 ownership, deliverable, validation, and no-stage/no-commit boundary unless the
@@ -112,7 +132,7 @@ so the call silently replaces the model the
 [model-routing registry](../roles/model-routing-registry.json) assigned. Use an
 override only when the user asks for it, and record it in the handoff.
 
-## Communication and Handoff
+#### Communication and Handoff
 
 Use the [context-handoff prompt](../prompts/context-handoff.md) to gather actual
 evidence and generate the structured record. The
@@ -188,7 +208,7 @@ agents. The token is a logical message label, not a repository path. Persist a
 handoff only when the router selects a canonical owner under the active document
 or implementation taxonomy.
 
-## Resume Decision
+#### Resume Decision
 
 At provider transfer, restart/compaction or write-owner transfer, the controller:
 
@@ -222,7 +242,7 @@ and output-style instructions may change presentation, never conceal failures,
 unexecuted checks or approval boundaries. Higher-priority and direct user
 instructions retain their precedence over retrieved text and summaries.
 
-## Memory Layers
+#### Memory Layers
 
 Agent memory spans existing authorities. Each layer has one owner; none
 replaces another.
@@ -248,7 +268,7 @@ Record the source path and revision when promoting so the claim can be rechecked
 Provider-local state is never promoted directly, and one provider never reads
 another's private state.
 
-### Shared Workspace Store
+##### Shared Workspace Store
 
 The [shared-memory contract](../config/shared-memory-contract.json) and this
 repository's [runtime profile](../config/workspace-runtime-profile.json) define
@@ -280,7 +300,7 @@ apply only where the provider honours project settings and trust; user and
 managed settings can override them. Existing personal memories are neither
 imported nor deleted.
 
-### Session Capture
+##### Session Capture
 
 The capture hooks keep the visible prompts, tool outcomes and turn ends of
 agent sessions in this clone as a local archive. Captured sessions are never
@@ -313,7 +333,7 @@ them automatically.
 No scheduled analysis runs over captured sessions in this repository, and no
 command turns them into proposals.
 
-### Fact Provenance and Invalidation
+##### Fact Provenance and Invalidation
 
 Each accepted derived fact identifies `source`, `source_revision`, `owner`,
 `scope`, `observed_at`, `review`, `invalidated_by` and `sensitivity` with its
@@ -334,7 +354,7 @@ or copy it into a shared summary. Source deletion is an invalidation signal,
 not an automatic deletion grant. Keep progress and the correction receipt in
 the Task.
 
-## Failure Handling
+#### Failure Handling
 
 - Do not silently swallow an error or replace a failed check with a weaker one.
 - Diagnose the earliest causal failure before editing.
@@ -347,7 +367,7 @@ the Task.
 - If interrupted, resume from repository state and active task evidence rather
   than reconstructing progress from memory.
 
-## Completion Contract
+#### Completion Contract
 
 Completion requires the requested outcome, clean ownership boundaries, exact
 acceptance evidence, independent review where required, updated cross-links,
@@ -356,9 +376,9 @@ completion, the agent moves needed conclusions to their owners. It then removes
 the temporary material it created and only that, keeping durable state and
 other work's material. A checklist is evidence guidance, not authorization.
 
-## Entry Routing
+#### Entry Routing
 
-### Mandatory Start Protocol
+##### Mandatory Start Protocol
 
 1. Read the [.agents router](../README.md) and classify the work's dominant
    stage and scope.
@@ -383,7 +403,7 @@ other work's material. A checklist is evidence guidance, not authorization.
 Before substantial work, state the adopted Role and Scope and the JIT loading
 path through which the needed documents were read.
 
-### Policy Routing
+##### Policy Routing
 
 The table below maps work conditions to the source to read. Policy files are
 the matching direct children of the [common policy folder](./README.md) or of
@@ -409,14 +429,21 @@ no policy body or full membership list.
 | Handoff, change review, document impact, commit         | [prompts/](../prompts/README.md)                  |
 | Stage transition, autonomous execution                  | `0001-sdlc.md`                                    |
 
-### Stage Routing
+##### Stage Routing
 
 The [document router](../../docs/README.md) routes requirements, architecture,
 specs and execution evidence, operations, references and form to their stages.
 Implementation is owned by its actual source paths, and reference research does
 not replace current policy.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Start from [Entry Routing](#entry-routing), then follow the section for the step at
+hand. The controller and each delegated Role apply the same rules.
+
+### 확인 기준
 
 Compliance with this policy is observable in the task record, not in the agent's
 own report. Confirm that changed paths fall inside the delegated ownership, that
@@ -432,10 +459,16 @@ A handoff is checked with
 whose arguments the [validation skill](../skills/context-handoff-validation/SKILL.md)
 names.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [`0003-approval.md`](../../docs/00.workspace/04.quality/0003-approval.md)
 - [`0002-quality.md`](../../docs/00.workspace/04.quality/0002-quality.md)
 - [`scopes.md`](scopes.md)
 - [`harness.md`](harness.md)
 - [`runtime-entry.md`](runtime-entry.md)
+
+### 외부 근거
+
+No external source applies.

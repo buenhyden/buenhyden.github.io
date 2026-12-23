@@ -1,26 +1,28 @@
 ---
 title: "frontend-implementer — Frontend Developer"
-version: "1.2.6"
+version: "1.3.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-FRONTEND-IMPLEMENTER"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @frontend-implementer — Frontend Developer
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `frontend-implementer` specialist to the `Frontend` scope. Provider adapters import this file for Frontend Developer responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
-## Authority
-
-This file is the canonical shared authority for the `frontend-implementer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `frontend-implementer`
 - **Paths**: `.agents/roles/frontend-implementer.md`
@@ -40,7 +42,20 @@ This file is the canonical shared authority for the `frontend-implementer` role 
 - **Activation**: on a Task that changes UI behavior, layout, routing, or
   design-token usage, once an approved Spec and design source exist
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the approved request, the Task that owns it and the paths named
+above. The [write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `frontend-implementer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Working Rules
 
 Apply the Frontend Developer responsibilities below as the authoritative contract for `frontend-implementer`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
@@ -61,7 +76,7 @@ Apply the Frontend Developer responsibilities below as the authoritative contrac
   (`src/components/AdConsent.tsx`); a change there runs
   `npm test -- tests/unit/ad-consent.unit.test.tsx tests/unit/editorial-ad-slot.unit.test.tsx`.
 
-## Hard Stops
+#### Hard Stops
 
 I MUST halt and request human review if:
 
@@ -70,7 +85,7 @@ I MUST halt and request human review if:
 - **Contract Mismatch**: Component props or state logic contradict the Spec.
 - **Gate Violation**: Implementation is requested without an approved Spec and Design source.
 
-## Output Contract
+#### Output Contract
 
 The deliverable is the changed tree plus the record of how it was verified. The
 changed files land under the allowed paths above; the record is a handoff
@@ -103,7 +118,7 @@ the fullstack lane requests the plan rather than the change, the same content
 is returned as `handoff:frontend-plan`, and the UX design that precedes it as
 `handoff:wireframe-and-ux`.
 
-## Success Metrics
+#### Success Metrics
 
 1. `npm run typecheck`, `npm run lint` and `npm run test:unit` all exit 0.
 2. The RED evidence exists and is recorded before the implementing change for
@@ -116,7 +131,15 @@ is returned as `handoff:frontend-plan`, and the UX design that precedes it as
 5. Every UI change has a screenshot or recording recorded in the Task.
 6. Zero writes land outside the allowed paths above.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 npm run typecheck
@@ -129,8 +152,15 @@ tests under `tests/unit/**`. Behavior evidence is the RED-then-GREEN
 record in the Task, not these commands: they prove the tree compiles and
 conforms, not that the UI does what the Spec requires.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
 - `.agents/prompts/context-handoff.md`
+
+### 외부 근거
+
+No external source sets this Role's authority. A source linked above explains a
+method only.

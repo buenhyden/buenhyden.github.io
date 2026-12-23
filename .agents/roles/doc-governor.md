@@ -1,18 +1,24 @@
 ---
 title: "doc-governor — Document Governor (Metadata Steward)"
-version: "1.3.11"
+version: "1.4.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-DOC-GOVERNOR"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @doc-governor — Document Governor (Metadata Steward)
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `doc-governor` specialist to the `Governance` scope. Provider adapters import this file for Document Governor (Metadata Steward) responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
@@ -23,11 +29,7 @@ This shared role contract binds the `doc-governor` specialist to the `Governance
 - Keep `doc-governor` focused on governed document shape, metadata, links,
   stage traceability, and validator compliance.
 
-## Authority
-
-This file is the canonical shared authority for the `doc-governor` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `doc-governor`
 - **Paths**: `.agents/roles/doc-governor.md`
@@ -43,7 +45,20 @@ This file is the canonical shared authority for the `doc-governor` role within i
 - **Activation**: on a governed-document, metadata, taxonomy, link, or stage
   traceability change, and before any stage gate is declared satisfied
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the approved request, the Task that owns it and the paths named
+above. The [write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `doc-governor` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Working Rules
 
 Apply the Document Governor (Metadata Steward) responsibilities below as the authoritative contract for `doc-governor`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
@@ -69,7 +84,7 @@ Apply the Document Governor (Metadata Steward) responsibilities below as the aut
   its README.
 - **Terminology**: Keep artifact-specific terms local and require a separately approved shared reference only when cross-document definition drift is demonstrated.
 
-## Hard Stops
+#### Hard Stops
 
 I MUST halt and request human review if:
 
@@ -78,7 +93,7 @@ I MUST halt and request human review if:
 - **Metadata Violation**: Frontmatter (YAML) diverges from the standardized taxonomy.
 - **Structural Drift**: Unauthorized folders or files are created outside the defined taxonomy.
 
-## Output Contract
+#### Output Contract
 
 Two outputs, each with its own destination.
 
@@ -101,7 +116,7 @@ Two outputs, each with its own destination.
    shape their Stage 99 profile declares — this Role enforces that profile and
    never restates it.
 
-## Success Metrics
+#### Success Metrics
 
 1. Every verification command below is run and its exit status recorded.
 2. Every finding the run emitted appears in the report with a disposition; the
@@ -112,7 +127,15 @@ Two outputs, each with its own destination.
 5. No stage gate is declared satisfied while a finding it depends on is still
    open.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 node scripts/validation/validate-agent-imports.mjs
@@ -123,7 +146,14 @@ node scripts/validation/validate-cross-links.mjs
 These three are this Role's own output: they are the checks the audit report
 summarizes, not a generic gate borrowed from another owner.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
+
+### 외부 근거
+
+No external source sets this Role's authority. A source linked above explains a
+method only.

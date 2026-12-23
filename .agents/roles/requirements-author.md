@@ -1,18 +1,24 @@
 ---
 title: "requirements-author — Product Requirements Author"
-version: "0.6.3"
+version: "0.7.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-REQUIREMENTS-AUTHOR"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @requirements-author — Product Requirements Author
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `requirements-author` specialist to the `Product` scope. Provider adapters import this file for Product Requirements Author responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
@@ -28,11 +34,7 @@ root `PRODUCT.md` is the product context they are read against.
   feedback and audit findings into `handoff:feature-brief` before it writes the
   settled requirement.
 
-## Authority
-
-This file is the canonical shared authority for the `requirements-author` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `requirements-author`
 - **Paths**: `.agents/roles/requirements-author.md`
@@ -42,12 +44,25 @@ This file is the canonical shared authority for the `requirements-author` role w
 - **Forbidden Write**: every other path, and in particular `docs/02.architecture/**` and `docs/03.specs/**`
 - **Activation**: before design or specification opens, or when an approved requirement changes
 
-## Loading Rule
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the approved request, the Task that owns it and the paths named
+above. The [write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `requirements-author` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Loading Rule
 
 Load `.agents/governance/scopes.md` before writing, and the Stage 99 profile that
 governs the requirement document's shape before creating one.
 
-## Working Rules
+#### Working Rules
 
 1. **Outcome first**: State the durable outcome and who it is for. A requirement
    that names a component, a library, or a file path is describing a solution.
@@ -60,7 +75,7 @@ governs the requirement document's shape before creating one.
 5. **Revise in place**: An approved requirement that changes is revised with its
    version and reason, not replaced silently.
 
-## Hard Stops
+#### Hard Stops
 
 - Do not prescribe solution design. Structure, technology, interfaces, and
   sequencing belong to `architect`; hand off rather than deciding them here.
@@ -77,7 +92,7 @@ governs the requirement document's shape before creating one.
   such a write. The single executable owner of the declaration is `access_class`
   in [model-routing-registry.json](model-routing-registry.json).
 
-## Output Contract
+#### Output Contract
 
 A requirement document under `docs/01.requirements/**` following the Stage 99
 profile that governs that path. Stage 99 owns the document's shape; this
@@ -96,7 +111,7 @@ When the requirement is not yet ready to persist, return the incomplete
 `handoff:feature-brief` to whoever made the request, with the missing field
 named, rather than writing a document with a blank field.
 
-## Success Metrics
+#### Success Metrics
 
 1. Every requirement written carries all four fields, with none left blank.
 2. No requirement names a component, library, framework, or file path as part of
@@ -107,7 +122,15 @@ named, rather than writing a document with a blank field.
 5. The changed-path list shows no path outside `docs/01.requirements/**`, and
    the document profile check reports no finding for the changed documents.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 git status --porcelain
@@ -118,7 +141,14 @@ Design review by `architect` accepts the requirement as buildable without asking
 what an outcome meant. That acceptance is the gate; no command can judge whether
 an acceptance outcome is checkable.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
+
+### 외부 근거
+
+No external source sets this Role's authority. A source linked above explains a
+method only.

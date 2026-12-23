@@ -1,17 +1,21 @@
 ---
 title: "공통 에이전트 정책"
-version: "2.0.2"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
 updated: "2026-12-23"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # 공통 에이전트 정책
 
-## Responsibility
+## 문서 개요
 
-### Purpose
+### 목적과 독자
 
 에이전트 실행 정책(A 계층)을 주제별로 찾는 곳입니다. 사람과 에이전트가 함께 지키는
 업무 기준(W 계층)은 [워크스페이스 기준](../../docs/00.workspace/README.md)이 소유하며,
@@ -19,13 +23,21 @@ updated: "2026-12-23"
 해당 소유 문서를 연결하며 같은 규칙을 별도로 정의하지 않습니다. 모든 정책은 이 저장소의 일,
 곧 블로그 사이트의 구현·재디자인·배포와 발행 PR 검토를 위해 존재합니다.
 
-### Excluded Responsibilities
+### 책임과 적용 범위
 
 이 경로의 문서와 직접 자식을 안내합니다. 권한과 실행 상태는 연결된 정책과 Task가 소유합니다.
 
-## Current Contents
+## 내용 계약
 
-### Paths
+### 입력과 전제
+
+이 폴더의 현재 파일과 아래 Owners에 연결한 소유 문서가 기준입니다. 따로 준비할 것은 없습니다.
+
+### 본문과 규칙
+
+#### Current Contents
+
+##### Paths
 
 Active Documents:
 
@@ -57,7 +69,7 @@ Claude·Codex·Antigravity의 채택·연결 경계는 아래 원본에서 확�
 | [../../.claude/provider.md](../../.claude/provider.md)                       | Claude 공급자 — 네이티브 차이                  |
 | [../../.codex/provider.md](../../.codex/provider.md)                         | Codex 공급자 — 네이티브 차이                   |
 
-### Owners
+##### Owners
 
 이 폴더의 정책 문서는 Registry의 `governance/rule` 프로필을, `runtime-entry.md`와
 `runtime-coverage.md`는 `governance/provider` 프로필을 따릅니다. 형식 레지스트리와 스키마는 Stage 99의
@@ -66,9 +78,9 @@ Claude·Codex·Antigravity의 채택·연결 경계는 아래 원본에서 확�
 
 - [SDLC](../../docs/00.workspace/03.process/0001-sdlc.md)
 
-## Usage
+## 적용과 확인
 
-### Entry Points
+### 적용 방법
 
 Maintenance Rules:
 
@@ -79,7 +91,7 @@ Maintenance Rules:
 - [공통 진입점](../README.md)
 - [Stage 99](../../docs/99.templates/README.md)
 
-### Checks
+### 확인 기준
 
 [품질 정책](../../docs/00.workspace/04.quality/0002-quality.md)에서 위험과 변경 범위에 맞는 문서 형식·링크·거버넌스
 검증을 선택합니다.
@@ -91,3 +103,13 @@ node scripts/validation/validate-document-profiles.mjs --check
 
 `governance/rule` 프로필의 수명주기 상태는 draft, in-review, active, deprecated,
 superseded, retired입니다.
+
+## 관계와 출처
+
+### 관련 문서
+
+함께 읽을 문서는 위의 Owners와 적용 방법에서 연결합니다.
+
+### 외부 근거
+
+외부 자료를 따르지 않습니다. 규칙은 연결한 저장소 문서가 소유합니다.

@@ -49,9 +49,7 @@ scope:
 
 {{INPUTS_AND_OUTPUTS}}
 
-#### Checks
-
-##### Failure Handling
+#### Failure Handling
 
 <!-- 작성 규칙: 이 폴더를 운영하는 현재 Runbook과 복구 절차를 연결하고, 관측할 신호, 중단 조건과 운영 담당을 적는다. -->
 

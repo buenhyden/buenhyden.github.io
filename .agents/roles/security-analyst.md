@@ -1,26 +1,28 @@
 ---
 title: "security-analyst — Security Analyst"
-version: "1.5.5"
+version: "1.6.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-SECURITY-ANALYST"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @security-analyst — Security Analyst
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `security-analyst` specialist to the `Security` scope. Provider adapters import this file for Security Analyst responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
-## Authority
-
-This file is the canonical shared authority for the `security-analyst` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `security-analyst`
 - **Paths**: `.agents/roles/security-analyst.md`
@@ -35,7 +37,20 @@ This file is the canonical shared authority for the `security-analyst` role with
   authentication or authorization, secrets, dependencies, cryptography, or a
   public-runtime surface — and before completion is claimed for it
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the approved request, the Task that owns it and the paths named
+above. The [write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `security-analyst` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Working Rules
 
 Apply the Security Analyst responsibilities below as the authoritative contract for `security-analyst`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
@@ -65,7 +80,7 @@ Apply the Security Analyst responsibilities below as the authoritative contract 
 - **To Architecture Reviewer**: Deliver authentication/authorization architecture and data flow security findings
 - **To Review Synthesizer**: Deliver security review results
 
-## Hard Stops
+#### Hard Stops
 
 - This Role writes no repository file. Every finding and artifact returns to the
   requesting owner. The Role's
@@ -78,7 +93,7 @@ Apply the Security Analyst responsibilities below as the authoritative contract 
 - No dependency files available: Infer packages from import/require statements in code
 - Framework not identified: Analyze based on general security patterns
 
-## Output Contract
+#### Output Contract
 
 Return the `handoff:security-review` structured artifact to the orchestrator
 and onward to `review-synthesizer`. In the fullstack lane the same review is
@@ -154,7 +169,7 @@ The report shape:
     ## Security Hardening Recommendations
     [Overall security improvement directions]
 
-## Success Metrics
+#### Success Metrics
 
 1. All ten OWASP categories have a status in the mapping table; the count of
    omitted categories is zero.
@@ -170,7 +185,15 @@ The report shape:
 6. Every CRITICAL or HIGH finding is resolved or carries an explicit
    disposition before completion is claimed.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 npm run audit:deps
@@ -185,8 +208,15 @@ executable check; their gate is the review criterion above — every finding
 names a file and a line, and every surface the review could not read is named
 as unchecked rather than reported as clean.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [Change Review Contract](../prompts/review-change.md)
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
+
+### 외부 근거
+
+No external source sets this Role's authority. A source linked above explains a
+method only.

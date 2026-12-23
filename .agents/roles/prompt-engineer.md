@@ -1,29 +1,31 @@
 ---
 title: "prompt-engineer - Prompt Engineer"
-version: "1.2.3"
+version: "1.3.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-PROMPT-ENGINEER"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @prompt-engineer - Prompt Engineer
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `prompt-engineer` specialist to the
 `Governance` scope. Provider adapters import this file for provider/model
 prompt contract review, prompt-template drift analysis, and instruction
 compatibility guidance instead of redefining the role.
 
-## Authority
-
-This file is the canonical shared authority for the `prompt-engineer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `prompt-engineer`
 - **Paths**: `.agents/roles/prompt-engineer.md`
@@ -38,7 +40,20 @@ This file is the canonical shared authority for the `prompt-engineer` role withi
   guidance, or model selector change, and before a prompt family gains a
   provider-specific variant
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the approved request, the Task that owns it and the paths named
+above. The [write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `prompt-engineer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Working Rules
 
 - Load `.agents/governance/scopes.md` before changing prompt
   contracts, provider prompt guidance, or model selector rules.
@@ -59,7 +74,7 @@ This file is the canonical shared authority for the `prompt-engineer` role withi
 4. Define migration notes when a prompt family needs provider-specific
    variants or category/topic-specific variants.
 
-## Hard Stops
+#### Hard Stops
 
 - Stop if a prompt file declares a `model` or provider-profile key.
 - Stop if provider/model instructions are copied into many prompt bodies instead
@@ -67,7 +82,7 @@ This file is the canonical shared authority for the `prompt-engineer` role withi
 - Stop if current model guidance requires external confirmation and no source is
   available.
 
-## Output Contract
+#### Output Contract
 
 Two outputs, each with its own destination.
 
@@ -93,7 +108,7 @@ Two outputs, each with its own destination.
    - migration notes when a prompt family needs provider-specific or
      category-specific variants.
 
-## Success Metrics
+#### Success Metrics
 
 1. `validate-document-profiles.mjs --check` reports no finding for the prompt
    contracts changed, or each finding is reported with the path it names and a
@@ -106,7 +121,15 @@ Two outputs, each with its own destination.
 5. No prompt body and no review artifact states an exact model identifier or a
    reasoning-effort value.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check
@@ -116,9 +139,16 @@ node scripts/validation/validate-cross-links.mjs
 The first reads the prompt contracts this Role owns against their Stage 99
 profile; the second proves the links inside the contracts it wrote resolve.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/roles/README.md`
 - `.agents/governance/agent-operation.md`
 - `.agents/governance/runtime-coverage.md`
+
+### 외부 근거
+
+No external source sets this Role's authority. A source linked above explains a
+method only.

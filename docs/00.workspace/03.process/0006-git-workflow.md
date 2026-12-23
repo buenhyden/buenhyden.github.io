@@ -1,6 +1,6 @@
 ---
 title: "Git 작업 Runbook"
-version: "3.2.1"
+version: "3.3.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "devops-engineer"
@@ -56,11 +56,11 @@ Environment:
 
 | Step | Action                                                                                                                                                                                       | Expected Result                                                              | On Failure                                        |
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------- |
-| 1    | 로컬 검토와 커밋: Git 시작 상태와 diff를 확인한다.                                                                                                                                           | 현재 변경과 사용자 변경이 구분된다.                                          | Stop Conditions에 따라 멈춘다.                    |
-| 2    | 로컬 검토와 커밋: 한 논리 변경의 파일·hunk만 stage한다.                                                                                                                                      | staged diff가 그 변경만 담는다.                                              | 다른 변경이 섞이면 해당 경로만 unstage한다.       |
-| 3    | 로컬 검토와 커밋: staged diff와 공백 오류를 확인한다.                                                                                                                                        | `git diff --cached --check`가 깨끗하다.                                      | 오류를 고친 뒤 다시 확인한다.                     |
-| 4    | 로컬 검토와 커밋: WS-QUA-0001의 해당 검사를 실행한다.                                                                                                                                        | 비밀, 생성 잡음, 임시 파일이 staged diff에 없다.                             | 검사가 실패하면 커밋하지 않는다.                  |
-| 5    | 로컬 검토와 커밋: Conventional Commit 제목으로 커밋한다.                                                                                                                                     | hook을 통과한 커밋이 만들어진다.                                             | hook이 실패하면 원인을 고친 뒤 다시 커밋한다.     |
+| 1    | Git 시작 상태와 diff를 확인한다.                                                                                                                                                             | 현재 변경과 사용자 변경이 구분된다.                                          | Stop Conditions에 따라 멈춘다.                    |
+| 2    | 한 논리 변경의 파일·hunk만 stage한다.                                                                                                                                                        | staged diff가 그 변경만 담는다.                                              | 다른 변경이 섞이면 해당 경로만 unstage한다.       |
+| 3    | staged diff와 공백 오류를 확인한다.                                                                                                                                                          | `git diff --cached --check`가 깨끗하다.                                      | 오류를 고친 뒤 다시 확인한다.                     |
+| 4    | WS-QUA-0001의 해당 검사를 실행한다.                                                                                                                                                          | 비밀, 생성 잡음, 임시 파일이 staged diff에 없다.                             | 검사가 실패하면 커밋하지 않는다.                  |
+| 5    | Conventional Commit 제목으로 커밋한다.                                                                                                                                                       | hook을 통과한 커밋이 만들어진다.                                             | hook이 실패하면 원인을 고친 뒤 다시 커밋한다.     |
 | 6    | PR(통합): `feature/*` 브랜치를 push하고 `dev` 대상 PR을 연다.                                                                                                                                | 필수 검사 `ci`가 실행된다.                                                   | 실패한 작업의 로그를 보고 고친다.                 |
 | 7    | PR(배포 승격): `dev -> main`(또는 `hotfix/* -> main`) PR을 열고 승인 뒤 merge commit으로 병합한다.                                                                                           | 필수 검사 `ci`와 `validate`가 모두 성공이다.                                 | 검사가 성공하지 않았으면 병합하지 않는다.         |
 | 8    | 발행 PR·역병합: `publication/*`는 `content/**`·`public/images/content/**`·`config/taxonomy/**`만 변경하며 `main` 병합 후 `dev`와 동기화한다. `hotfix/*`도 `main` 병합 뒤 `dev`에 역병합한다. | `dev`가 `main`보다 뒤처지지 않으며 사이트 코드와 발행 변경이 섞이지 않는다.  | 경로 위반 시 분리를 요청하고 중단한다.            |
@@ -70,33 +70,26 @@ Environment:
 
 #### 상태 전이 및 승인 절차
 
-로컬 검토와 커밋:
+로컬 검토와 커밋(표의 1~5단계)에서 쓰는 명령:
 
-1. Git 시작 상태와 diff를 확인한다.
+```bash
+# 1. 시작 상태
+git status --short
+git diff --check
+git diff --stat
+# 3. staged diff
+git diff --cached
+git diff --cached --check
+```
 
-   ```bash
-   git status --short
-   git diff --check
-   git diff --stat
-   ```
+4단계의 검사는 [WS-QUA-0001](../04.quality/0001-validation.md)에서 고른다. 5단계에서 hook의 포맷이나
+lint가 실패하면 우회하지 않고 해당 경로를 고친 뒤, diff를 검토하고 다시 stage한다.
 
-2. 한 논리 변경에 속한 파일·hunk만 stage한다.
-3. staged diff와 공백 오류를 확인한다.
-
-   ```bash
-   git diff --cached
-   git diff --cached --check
-   ```
-
-4. [WS-QUA-0001](../04.quality/0001-validation.md)의 해당 검사를 실행한다.
-5. Conventional Commit 제목으로 커밋하고 hook을 우회하지 않는다. 포맷이나 lint가 실패하면
-   해당 경로를 고치고 diff를 검토한 뒤 다시 stage한다.
-
-   ```bash
-   npx prettier --write <paths>
-   npm run lint:fix
-   git diff -- <paths>
-   ```
+```bash
+npx prettier --write <paths>
+npm run lint:fix
+git diff -- <paths>
+```
 
 PR과 병합("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`"):
 

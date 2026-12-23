@@ -1,16 +1,38 @@
 ---
 title: "Handoff Receipt and Controller Context"
-version: "0.5.1"
+version: "0.6.0"
 type: "governance/skill-reference"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 skill: "context-handoff-validation"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Handoff Receipt and Controller Context
 
-## When To Read This
+## 문서 개요
+
+### 목적과 독자
+
+For whoever writes or reads a handoff receipt: the fields of the comparison input.
+
+### 책임과 적용 범위
+
+It covers this Skill only; [SKILL.md](../SKILL.md) owns the procedure.
+
+## 내용 계약
+
+### 입력과 전제
+
+Read [SKILL.md](../SKILL.md) first.
+
+### 본문과 규칙
+
+#### When To Read This
 
 Read before generating or interpreting an input for
 [the comparison helper](../scripts/receipt-contract.mjs). This is the field
@@ -19,7 +41,7 @@ Versions 2 and 3 reject missing/unknown keys, invalid types and duplicate
 path/check identities. Both inputs must use the same version; version 1 is
 rejected. Identifiers and evidence references are nonempty strings.
 
-### Execution Brief
+##### Execution Brief
 
 The explicit entry is `validate-handoff.mjs --receipt <json> --context <json>
 --repo <directory> --brief <json> --request <json>`. The controller runs it
@@ -80,7 +102,7 @@ and the live Git snapshot. Native tools retain their actual sandbox and
 approval rules. This entry does not automate decisions based on provider
 transcripts, dispatch workers, or prove that every provider action invokes it.
 
-### Receipt
+##### Receipt
 
 | Key                           | Shape and meaning                                                                                                                                                                                                                                |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -101,7 +123,7 @@ hash. These are handoff declarations, not reconstruction of Git history. Every
 recorded path belongs to the declared read/write ownership; every write path
 must have a recorded hash or explicit absence and active path-level approval.
 
-### Independent Controller Context
+##### Independent Controller Context
 
 Context has exactly `schema_version`, `task_id`, `repo_id`, `worktree_id`,
 `approvals`, `ownership`, `required_checks`, `budget`, `allowed_classifications`.
@@ -140,7 +162,7 @@ source `deleted` and destination `added`; unsupported protected copies stop.
 Current staged bytes that differ from the reviewed worktree bytes stop. For
 unstaged/all comparison, the actual worktree observation remains the input.
 
-### Repository Snapshot and CLI
+##### Repository Snapshot and CLI
 
 [The snapshot helper](../scripts/repository-snapshot.mjs) reads Git itself.
 `repo_id` is SHA-256 of `repository:` plus the canonical Git common directory;
@@ -191,7 +213,7 @@ check indices rather than echoing untrusted labels. Private/unsafe path rejectio
 returns no checked paths. A comparison can report both blocked and stale reasons;
 BLOCKED takes precedence. Missing snapshot entries are errors, not absence.
 
-### Synthetic Cases
+##### Synthetic Cases
 
 The pure comparison test consumes these fixtures; their fabricated identities
 and hashes are not a current-worktree approval or execution record:
@@ -203,3 +225,24 @@ and hashes are not a current-worktree approval or execution record:
 Each contains `input` with receipt/context/current and `expected_status`.
 The CLI tests independently construct real temporary repositories and exercise
 arguments, redaction, size/time bounds, symlink refusal and command nonexecution.
+
+## 적용과 확인
+
+### 적용 방법
+
+Write the receipt and the controller context separately, then run the comparison
+helper with both.
+
+### 확인 기준
+
+The helper accepts both inputs and reports PASS; a missing or unknown key is rejected.
+
+## 관계와 출처
+
+### 관련 문서
+
+- [SKILL.md](../SKILL.md)
+
+### 외부 근거
+
+No external source applies.

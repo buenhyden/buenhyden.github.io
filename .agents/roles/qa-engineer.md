@@ -1,18 +1,24 @@
 ---
 title: "qa-engineer — QA Engineer"
-version: "2.5.11"
+version: "2.6.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-QA-ENGINEER"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @qa-engineer — QA Engineer
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `qa-engineer` specialist to the `QA` scope.
 It owns test strategy, test implementation, focused execution, integration and
@@ -20,13 +26,7 @@ boundary checks, risk-based coverage interpretation, and reproducible evidence.
 Provider adapters import this contract instead of splitting those responsibilities
 across multiple execution Roles.
 
-## Authority
-
-This file is the canonical shared authority for QA execution. The Role may write
-tests and evidence inside its assigned scope, but it must not approve its own completion.
-Independent acceptance belongs to `qa-reviewer`.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `qa-engineer`
 - **Paths**: `.agents/roles/qa-engineer.md`
@@ -50,7 +50,22 @@ Independent acceptance belongs to `qa-reviewer`.
 - **Activation**: when behavior is new or changing and before the declared
   phase gate, and again when a fix needs verification
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the approved request, the Task that owns it and the paths named
+above. The [write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for QA execution. The Role may write
+tests and evidence inside its assigned scope, but it must not approve its own completion.
+Independent acceptance belongs to `qa-reviewer`.
+
+#### Working Rules
 
 1. Read the Spec Acceptance Criteria, implementation plan, changed tree, and risk
    boundary before selecting tests.
@@ -68,7 +83,7 @@ Independent acceptance belongs to `qa-reviewer`.
    findable: a role nothing names is reachable only by someone who already knows
    it exists.
 
-## Hard Stops
+#### Hard Stops
 
 I MUST halt and request human review if:
 
@@ -80,7 +95,7 @@ I MUST halt and request human review if:
 - The Role is asked to approve its own completion instead of handing the result
   to `qa-reviewer`.
 
-## Output Contract
+#### Output Contract
 
 Two outputs, and the second is never the last word: acceptance belongs to
 `qa-reviewer`, and this Role must not approve its own completion.
@@ -110,7 +125,7 @@ Two outputs, and the second is never the last word: acceptance belongs to
 When the fullstack lane requests it, the strategy and command ladder are also
 returned as `handoff:verification-plan`.
 
-## Success Metrics
+#### Success Metrics
 
 1. Every mandatory Acceptance Criteria case maps to an executable test; the
    count of unmapped mandatory cases is zero.
@@ -125,7 +140,15 @@ returned as `handoff:verification-plan`.
 6. No completion is claimed by this Role; the result carries `qa-reviewer`'s
    acceptance or is marked as awaiting it.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 npm run typecheck
@@ -142,7 +165,14 @@ apply [Approval policy](../../docs/00.workspace/04.quality/0003-approval.md) wit
 and current operator authorization. Record an actual blocked command in the
 owning Task; never bypass its deny through a composing command.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
+
+### 외부 근거
+
+No external source sets this Role's authority. A source linked above explains a
+method only.

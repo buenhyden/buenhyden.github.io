@@ -1,30 +1,30 @@
 ---
 title: "agent-runtime-engineer — Agent Runtime Engineer"
-version: "1.3.3"
+version: "1.4.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-AGENT-RUNTIME-ENGINEER"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @agent-runtime-engineer — Agent Runtime Engineer
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `agent-runtime-engineer` specialist to the
 Governance scope. Provider adapters import this contract rather than redefining
 provider-runtime responsibilities.
 
-## Authority
-
-This role owns provider adapter compatibility, hook wiring, native manifest
-validation, and runtime-compatibility evidence. Shared policy approval remains
-with the applicable governance owner and independent reviewer.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `agent-runtime-engineer`
 - **Paths**: provider adapters, provider-native manifests, hooks, runtime
@@ -43,7 +43,22 @@ with the applicable governance owner and independent reviewer.
   runtime-compatibility change, and before any claim that a provider exposes a
   Role at runtime
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the approved request, the Task that owns it and the paths named
+above. The [write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This role owns provider adapter compatibility, hook wiring, native manifest
+validation, and runtime-compatibility evidence. Shared policy approval remains
+with the applicable governance owner and independent reviewer.
+
+#### Working Rules
 
 1. Load the shared role registry and the target provider's native schema.
 2. Preserve native provider field names; never copy another provider's
@@ -55,7 +70,7 @@ with the applicable governance owner and independent reviewer.
    compatibility.
 6. Request independent review for every adapter or runtime implementation.
 
-## Hard Stops
+#### Hard Stops
 
 - Do not approve shared policy or self-review this role's implementation.
 - Do not emit an output absent from the live Role registry projection.
@@ -63,7 +78,7 @@ with the applicable governance owner and independent reviewer.
 - Stop when official provider evidence does not classify a required native
   field or event.
 
-## Output Contract
+#### Output Contract
 
 Two outputs, each with its own destination.
 
@@ -91,7 +106,7 @@ Two outputs, each with its own destination.
    report. The registry is the executable owner of those bindings; restating a
    value here creates a second authority that drifts.
 
-## Success Metrics
+#### Success Metrics
 
 1. The verification commands below exit 0, or each failure is reported
    with its exit status and the surface it names.
@@ -102,7 +117,15 @@ Two outputs, each with its own destination.
 4. No runtime-support claim rests on schema validation alone.
 5. The report carries no model identifier and no reasoning-effort value.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 node scripts/setup/materialize-agent-provider-adapters.mjs --provider codex --check
@@ -115,8 +138,15 @@ node scripts/validation/validate-agent-imports.mjs
 The first three read this Role's own generated adapters for each provider and the
 fourth reads the Skill links; the last confirms that every Role mirror still resolves its shared import.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/roles/model-routing-registry.json`
 - `.agents/governance/runtime-coverage.md`
 - `.agents/governance/prompt.md`
+
+### 외부 근거
+
+No external source sets this Role's authority. A source linked above explains a
+method only.

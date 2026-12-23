@@ -1,16 +1,22 @@
 ---
 title: "Repository Project Map"
-version: "2.0.5"
+version: "2.1.0"
 type: "governance/knowledge"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-KNOWLEDGE-PROJECT-MAP"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Repository Project Map
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This repository exists to build, renew, and deliver the standalone public blog
 at `https://buenhyden.github.io/`. It holds the Next.js App Router site, the
@@ -28,7 +34,7 @@ This map answers "where does this subject live and who owns it". It answers
 nothing else: each row names the owner that holds the actual claim, and that
 owner is what a reader checks.
 
-## Scope
+### 책임과 적용 범위
 
 The four areas below are the top-level division a reader needs before choosing a
 scope. Exact write ownership is decided by
@@ -52,7 +58,48 @@ tracked; it holds no durable claim, and nothing is promoted from it directly.
 `.workspace-memory/` holds the local session archive once the operator enables
 capture; it is ignored by Git and absent by default.
 
-## Canonical Owners
+## 내용 계약
+
+### 입력과 전제
+
+The owners linked below hold the facts; this page only points to them.
+
+### 본문과 규칙
+
+#### Maintenance
+
+Commands are owned by `package.json`. The composed entry points are
+`npm run prebuild` (`build:media`, `validate:config-contracts`,
+`generate:seo-search`), `npm run build` (with its `postbuild` step, which sets the page
+language on English pages), `npm run verify:export` (static export audit on `./out`),
+`npm run test:e2e` (Playwright checks on `./out`), and `npm run quality:gate`
+(`lint`, `typecheck`, `validate:public-copy`, `validate:content-structure`,
+`test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`,
+`verify:export`, `test:e2e`).
+
+When an owner in the table above moves, its row is rewritten or removed in the
+same change. This file never becomes the place a claim lives.
+
+##### Provenance of Navigation Entries
+
+The following metadata applies separately to each subject row in `Canonical
+Owners`: `source` is that row's canonical-owner path, not this map; `owner` is
+that source's declared owner (routing maintenance here belongs to
+`doc-governor`).
+
+| Field           | Observation and reuse condition                                                                   |
+| :-------------- | :------------------------------------------------------------------------------------------------ |
+| source_revision | Standalone blog tree (2026-12-22); compare relevant source bytes before reuse                     |
+| scope           | Each subject's owner routing only; source prose and live provider behavior are not certified here |
+| observed_at     | 2026-12-22; owner paths verified against current tree                                             |
+| review          | Navigation-only; semantic review belongs to each source owner                                     |
+| invalidated_by  | Source/path/owner change, deletion or sensitivity change                                          |
+| sensitivity     | Public repository routing; no secret or unpublished content retained                              |
+
+Apply [fact invalidation](../governance/agent-operation.md#fact-provenance-and-invalidation)
+to affected rows and downstream summaries.
+
+#### Canonical Owners
 
 | Subject                                                 | Canonical owner                                                                                              | Rechecked by                              |
 | :------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------- | :---------------------------------------- |
@@ -76,43 +123,26 @@ capture; it is ignored by Git and absent by default.
 | Reusable prompt contracts                               | [`../prompts/README.md`](../prompts/README.md)                                                               | `validate-document-profiles.mjs --check`  |
 | Representative behavior evidence                        | [`../evaluations/README.md`](../evaluations/README.md)                                                       | Reading the eval index                    |
 
-## Maintenance
+## 적용과 확인
 
-Commands are owned by `package.json`. The composed entry points are
-`npm run prebuild` (`build:media`, `validate:config-contracts`,
-`generate:seo-search`), `npm run build` (with its `postbuild` step, which sets the page
-language on English pages), `npm run verify:export` (static export audit on `./out`),
-`npm run test:e2e` (Playwright checks on `./out`), and `npm run quality:gate`
-(`lint`, `typecheck`, `validate:public-copy`, `validate:content-structure`,
-`test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`,
-`verify:export`, `test:e2e`).
+### 적용 방법
 
-When an owner in the table above moves, its row is rewritten or removed in the
-same change. This file never becomes the place a claim lives.
+Find the subject under [Canonical Owners](#canonical-owners), then read its owner.
 
-### Provenance of Navigation Entries
+### 확인 기준
 
-The following metadata applies separately to each subject row in `Canonical
-Owners`: `source` is that row's canonical-owner path, not this map; `owner` is
-that source's declared owner (routing maintenance here belongs to
-`doc-governor`).
+Each row names how it is rechecked in its Rechecked by column.
 
-| Field           | Observation and reuse condition                                                                   |
-| :-------------- | :------------------------------------------------------------------------------------------------ |
-| source_revision | Standalone blog tree (2026-12-22); compare relevant source bytes before reuse                     |
-| scope           | Each subject's owner routing only; source prose and live provider behavior are not certified here |
-| observed_at     | 2026-12-22; owner paths verified against current tree                                             |
-| review          | Navigation-only; semantic review belongs to each source owner                                     |
-| invalidated_by  | Source/path/owner change, deletion or sensitivity change                                          |
-| sensitivity     | Public repository routing; no secret or unpublished content retained                              |
+## 관계와 출처
 
-Apply [fact invalidation](../governance/agent-operation.md#fact-provenance-and-invalidation)
-to affected rows and downstream summaries.
-
-## Related Documents
+### 관련 문서
 
 - [`README.md`](README.md)
 - [`glossary.md`](glossary.md)
 - [`../README.md`](../README.md)
 - [`../governance/scopes.md`](../governance/scopes.md)
 - [`0001-workspace.md`](../../docs/00.workspace/01.project/0001-workspace.md)
+
+### 외부 근거
+
+No external source applies.

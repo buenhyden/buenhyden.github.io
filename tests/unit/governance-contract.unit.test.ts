@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { envelopeSections } from "../../scripts/lib/docs/common-document-contract.mjs";
+import {
+  envelopeSections,
+  validateCommonDocument,
+} from "../../scripts/lib/docs/common-document-contract.mjs";
 import { validateRoleCatalog } from "../../scripts/lib/runtime/agent-runtime-catalog.mjs";
 
 const registry = JSON.parse(
@@ -19,6 +22,19 @@ describe("Governance contracts", () => {
     const drifted = structuredClone(registry);
     drifted.provider_bindings.antigravity.frontier.effort = "low";
     expect(await parityFindings(drifted)).toBe(true);
+  });
+
+  it("refuses a document that skips the common form", () => {
+    const parsed = {
+      frontmatter: {},
+      headings: [{ level: 2, text: "Overview", line: 1 }],
+    };
+    const codes = (output: string) =>
+      validateCommonDocument(parsed, { common_document: { output } }).map(
+        ({ code }: { code: string }) => code,
+      );
+    expect(codes("document")).toEqual(["DCP_COMMON_DOCUMENT"]);
+    expect(codes("native")).toEqual([]);
   });
 
   it("drops role sections that a common section already covers", () => {
@@ -41,9 +57,9 @@ describe("Governance contracts", () => {
         { title: "Responsibility", children: [{ title: "Purpose" }] },
       ],
     });
-    expect(tree.dropped).toEqual(["Purpose/Audience", "Responsibility"]);
+    expect(tree.dropped).toEqual(["Purpose", "Responsibility"]);
     expect(tree.sections.tree).toEqual([
-      { title: "Purpose", children: [{ title: "Trigger" }] },
+      { title: "Trigger", level: 2, parent_id: null, children: [] },
     ]);
 
     // "Parent/Child" covers the child under that parent only.
@@ -62,7 +78,27 @@ describe("Governance contracts", () => {
         },
       ],
     });
-    expect(scoped.dropped).toEqual(["Preflight", "Purpose/Boundaries"]);
-    expect(scoped.sections.required).toEqual(["Boundaries", "Purpose"]);
+    // A parent that repeats a common section leaves; its other children rise.
+    const raised = envelopeSections({
+      required: ["Checks", "Service"],
+      optional: [],
+      tree: [
+        {
+          title: "Checks",
+          children: [{ title: "Readiness" }, { title: "Failure Handling" }],
+        },
+        { title: "Service", children: [{ title: "Interfaces" }] },
+      ],
+    });
+    expect(raised.dropped).toEqual(["Checks"]);
+    expect(raised.sections.required).toEqual(["Failure Handling", "Service"]);
+    expect(raised.sections.tree?.[0]).toMatchObject({
+      title: "Failure Handling",
+      level: 2,
+      children: [],
+    });
+
+    expect(scoped.dropped).toEqual(["Preflight", "Purpose"]);
+    expect(scoped.sections.required).toEqual(["Boundaries", "Trigger"]);
   });
 });

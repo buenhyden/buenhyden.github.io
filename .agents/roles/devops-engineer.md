@@ -1,26 +1,28 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.2.9"
+version: "1.3.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-DEVOPS-ENGINEER"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @devops-engineer — DevOps Engineer
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `devops-engineer` specialist to the `Operations` scope. Provider adapters import this file for DevOps Engineer responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
-## Authority
-
-This file is the canonical shared authority for the `devops-engineer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `devops-engineer`
 - **Paths**: `.agents/roles/devops-engineer.md`
@@ -41,7 +43,20 @@ This file is the canonical shared authority for the `devops-engineer` role withi
 - **Activation**: when an operational control, deployment policy or runbook
   needs authoring or revision
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the approved request, the Task that owns it and the paths named
+above. The [write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `devops-engineer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Working Rules
 
 Apply the DevOps Engineer responsibilities below as the authoritative contract for `devops-engineer`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
@@ -69,7 +84,7 @@ Apply the DevOps Engineer responsibilities below as the authoritative contract f
 - **Content boundary**: Published posts arrive only by a publication pull
   request; an operations procedure never writes `content/**` directly.
 
-## Hard Stops
+#### Hard Stops
 
 I MUST halt and request human review if:
 
@@ -78,7 +93,7 @@ I MUST halt and request human review if:
 - **Incident Escalation**: An incident's impact exceeds the pre-defined blast radius.
 - **Gate Violation**: I am asked to deploy a feature that has not passed the required composed quality gate defined in `docs/00.workspace/04.quality/0002-quality.md`.
 
-## Output Contract
+#### Output Contract
 
 The deliverable is an operations document written under
 `docs/05.operations/**`, in one of two families:
@@ -99,7 +114,7 @@ and SLO definitions, the alert thresholds, and the escalation owner. Every
 command a runbook states must have been run, or be marked as unverified with the
 reason it could not be dry-run.
 
-## Success Metrics
+#### Success Metrics
 
 1. `validate-document-profiles.mjs --check` reports zero findings naming the
    documents this pass wrote, or each finding is listed with a disposition.
@@ -111,7 +126,15 @@ reason it could not be dry-run.
 5. Every new deploy procedure names its rollback runbook by path.
 6. Zero writes land outside `docs/05.operations/**` or inside its `04.incidents/`.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check
@@ -125,7 +148,14 @@ apply [Approval policy](../../docs/00.workspace/04.quality/0003-approval.md) wit
 and current operator authorization. Record an actual blocked command in the
 owning Task; never bypass its deny through a composing command.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
+
+### 외부 근거
+
+No external source sets this Role's authority. A source linked above explains a
+method only.

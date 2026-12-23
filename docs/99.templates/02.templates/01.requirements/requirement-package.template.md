@@ -52,9 +52,7 @@ scope:
 
 {{STAKEHOLDERS}}
 
-#### Scope
-
-##### Constraints and Exclusions
+#### Constraints and Exclusions
 
 {{CONSTRAINTS_AND_EXCLUSIONS}}
 

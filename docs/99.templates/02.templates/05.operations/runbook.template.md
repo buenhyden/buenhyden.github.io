@@ -66,9 +66,7 @@ scope:
 
 {{STOP_CONDITIONS}}
 
-#### Verification
-
-##### Unverified Conditions
+#### Unverified Conditions
 
 <!-- 작성 규칙: 실제 관측을 남길 위치와 판본, 실행하지 않았거나 관측하지 못한 조건을 적는다. -->
 

@@ -1,18 +1,24 @@
 ---
 title: "devops-implementer — DevOps & SRE"
-version: "1.3.6"
+version: "1.4.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-DEVOPS-IMPLEMENTER"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @devops-implementer — DevOps & SRE
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `devops-implementer` specialist to the `Infrastructure` scope. Provider adapters import this file for DevOps & SRE responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
@@ -20,11 +26,7 @@ Manage CI/CD pipelines, deployment workflows, and build configuration.
 Operate under `docs/05.operations/**` policies, guides, and runbooks; those
 documents are read here and owned by the Operations scope.
 
-## Authority
-
-This file is the canonical shared authority for the `devops-implementer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `devops-implementer`
 - **Paths**: `.agents/roles/devops-implementer.md`
@@ -41,12 +43,25 @@ This file is the canonical shared authority for the `devops-implementer` role wi
 - **Activation**: on a CI/CD workflow, GitHub Pages deployment, build
   configuration, dependency update, hook, or environment-governance change
 
-## Loading Rule
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the approved request, the Task that owns it and the paths named
+above. The [write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `devops-implementer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Loading Rule
 
 Load `.agents/governance/scopes.md` before any infrastructure task.
 Load `docs/00.workspace/03.process/0004-git.md` before any `.github/**` task.
 
-## Working Rules
+#### Working Rules
 
 Apply the DevOps & SRE responsibilities below as the authoritative contract for `devops-implementer`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
@@ -66,7 +81,7 @@ Apply the DevOps & SRE responsibilities below as the authoritative contract for 
   checks below.
 - **SRE principles**: SLO tracking, error budget, runbook-driven incident response.
 
-## Hard Stops
+#### Hard Stops
 
 - GitHub platform rules (permissions, token model, action trust, CODEOWNERS) are governed by
   `docs/00.workspace/03.process/0004-git.md`. Do not duplicate that policy here.
@@ -75,7 +90,7 @@ Apply the DevOps & SRE responsibilities below as the authoritative contract for 
   scope owner, so stop and hand off instead of writing it here.
 - Run `npm run build` locally to validate before pushing CI changes.
 
-## Output Contract
+#### Output Contract
 
 The deliverable is the changed pipeline and build surface plus the record of how
 it was verified. The changed files land under the allowed paths above; the
@@ -112,7 +127,7 @@ no external deployment happens under it without explicit approval.
 **Conditional inputs**: ADR (`docs/02.architecture/02.decisions/`), OPER (`docs/05.operations/02.policies/`), RUNBOOK (`docs/05.operations/03.runbooks/`).
 **Output alignment**: Deploy flow, secrets management, environment config, rollback procedure.
 
-## Success Metrics
+#### Success Metrics
 
 1. `npm run build` and `npm run verify:export` exit 0 locally before the CI
    change is pushed.
@@ -127,7 +142,15 @@ no external deployment happens under it without explicit approval.
    are referenced by name only.
 6. Zero writes land in `docs/05.operations/**` or `scripts/**`.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 npm run build
@@ -143,8 +166,15 @@ apply [Approval policy](../../docs/00.workspace/04.quality/0003-approval.md) wit
 and current operator authorization. Record an actual blocked command in the
 owning Task; never bypass its deny through a composing command.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
 - `.agents/prompts/context-handoff.md`
+
+### 외부 근거
+
+No external source sets this Role's authority. A source linked above explains a
+method only.

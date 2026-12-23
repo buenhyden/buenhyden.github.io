@@ -1,26 +1,28 @@
 ---
 title: "architect — Software Architect"
-version: "1.1.7"
+version: "1.2.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-ARCHITECT"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @architect — Software Architect
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `architect` specialist to the `Architecture` scope. Provider adapters import this file for Software Architect responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
-## Authority
-
-This file is the canonical shared authority for the `architect` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `architect`
 - **Paths**: `.agents/roles/architect.md`
@@ -39,7 +41,20 @@ This file is the canonical shared authority for the `architect` role within its 
   structural relationship, and whenever an interface contract or quality
   attribute must be settled
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the approved request, the Task that owns it and the paths named
+above. The [write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `architect` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Working Rules
 
 Apply the Software Architect responsibilities below as the authoritative contract for `architect`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
@@ -51,7 +66,7 @@ Apply the Software Architect responsibilities below as the authoritative contrac
 - **Contract-First**: Interfaces are finalized and committed before internal implementation logic.
 - **Observability**: Every component must include tracing/logging hooks defined in the spec.
 
-## Hard Stops
+#### Hard Stops
 
 I MUST halt and request human review if:
 
@@ -61,7 +76,7 @@ I MUST halt and request human review if:
 - **SDD Gate**: I do not allow implementation to start without an approved Spec
   whose Acceptance Criteria state the verifiable cases.
 
-## Output Contract
+#### Output Contract
 
 Governed documents, each at its stable path and each following the Stage 99
 profile that owns its shape. The profile is not restated here.
@@ -87,7 +102,7 @@ interface boundary, error model, or public-runtime constraint. A Spec links to
 a Stage 02 record only when the change has a durable architectural
 relationship; a change-local detail stays in the Spec.
 
-## Success Metrics
+#### Success Metrics
 
 1. Every design decision traces to a named requirement in an approved
    Requirement Package; the count of untraced decisions is zero.
@@ -101,7 +116,15 @@ relationship; a change-local detail stays in the Spec.
    findings naming the documents written, or each finding is listed with a
    disposition.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check
@@ -113,7 +136,14 @@ its Stage 99 profile and identity rules, the second checks that the traceability
 links between them resolve. The soundness of the design itself has no executable
 check; its gate is independent review before implementation is authorized.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
+
+### 외부 근거
+
+No external source sets this Role's authority. A source linked above explains a
+method only.

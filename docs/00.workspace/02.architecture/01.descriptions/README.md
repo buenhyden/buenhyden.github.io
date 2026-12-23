@@ -1,28 +1,40 @@
 ---
 title: "작업 시스템 아키텍처 설명 색인"
-version: "2.0.1"
+version: "2.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # 작업 시스템 아키텍처 설명 색인
 
-## Responsibility
+## 문서 개요
 
-### Purpose
+### 목적과 독자
 
 작업 시스템(개발, 검증, 문서 권위, 에이전트 작업환경)의 현재 구조를 설명하는 문서를 찾는 곳입니다.
 독자는 작업 시스템 구조를 확인하려는 사람과 `architect`, `architecture-reviewer`, `doc-governor` 역할입니다.
 
-### Excluded Responsibilities
+### 책임과 적용 범위
 
 이 경로의 문서와 직접 자식을 안내합니다. 사이트 구조는 [Stage 02](../../../02.architecture/README.md)가 소유합니다.
 
-## Current Contents
+## 내용 계약
 
-### Paths
+### 입력과 전제
+
+이 폴더의 현재 파일과 아래 Owners에 연결한 소유 문서가 기준입니다. 따로 준비할 것은 없습니다.
+
+### 본문과 규칙
+
+#### Current Contents
+
+##### Paths
 
 현재 이 폴더에는 설명 문서가 없습니다. 첫 문서는 `WS-AD-0001`로 시작합니다.
 
@@ -34,23 +46,33 @@ Review Documents:
 
 해당 문서가 없습니다.
 
-### Owners
+##### Owners
 
 설명은 Registry의 `governance/workspace-architecture-description` 프로필(`WS-AD-####`)을 따릅니다.
 제품의 목적과 화면은 [PRODUCT](../../../../PRODUCT.md)와 [DESIGN](../../../../DESIGN.md)이 소유합니다.
 
 - [문서 레지스트리](../../../99.templates/registry.json)
 
-## Usage
+## 적용과 확인
 
-### Entry Points
+### 적용 방법
 
 문서를 추가하거나 상태를 바꾸면 이 색인의 표와 관련 링크를 함께 갱신합니다.
 
 - [작업 시스템 구조](../README.md)
 
-### Checks
+### 확인 기준
 
 ```bash
 node scripts/validation/validate-document-index-parity.mjs --architecture-description-directory docs/00.workspace/02.architecture/01.descriptions
 ```
+
+## 관계와 출처
+
+### 관련 문서
+
+함께 읽을 문서는 위의 Owners와 적용 방법에서 연결합니다.
+
+### 외부 근거
+
+외부 자료를 따르지 않습니다. 규칙은 연결한 저장소 문서가 소유합니다.

@@ -201,7 +201,7 @@ function derivedMigration(profile) {
   if (profile.common_document) {
     return {
       meaning_map:
-        "The common document envelope wraps the role payload: its H2/H3 become H4/H5 under 내용 계약 > 본문과 규칙, without the sections the contract's covered_role_sections maps to a common H3; Registry sections and package table bindings retain their semantic identities. Authored documents outside the envelope keep the flat role form.",
+        "The common document envelope wraps the role payload: its H2/H3 become H4/H5 under 내용 계약 > 본문과 규칙, without the sections the contract's covered_role_sections maps to a common H3; Registry sections and package table bindings retain their semantic identities. Authored documents use the same form as their template.",
       retained_history:
         "Issued IDs, existing decisions and earlier adoption evidence remain unchanged. Native payload syntax is preserved.",
       rollback: "Revert the template and consumer changes together.",

@@ -1,28 +1,40 @@
 ---
 title: "업무 흐름 기준 안내"
-version: "1.0.2"
+version: "1.1.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
 updated: "2026-12-23"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # 업무 흐름 기준 안내
 
-## Responsibility
+## 문서 개요
 
-### Purpose
+### 목적과 독자
 
 사이트 변경의 단계(요구에서 인수까지), 문서 작성과 수명주기, Git과 릴리스, 구조 결정의 공통 규칙을 안내합니다.
 
-### Excluded Responsibilities
+### 책임과 적용 범위
 
 이 경로의 문서와 직접 자식을 안내합니다. 도구 호출 전 승인 출처 확인, 위임, 공급자별 권한 연결은
 [에이전트 정책](../../../.agents/governance/README.md)이 소유하고 이 규칙을 참조합니다.
 
-## Current Contents
+## 내용 계약
 
-### Paths
+### 입력과 전제
+
+이 폴더의 현재 파일과 아래 Owners에 연결한 소유 문서가 기준입니다. 따로 준비할 것은 없습니다.
+
+### 본문과 규칙
+
+#### Current Contents
+
+##### Paths
 
 Active Documents:
 
@@ -37,21 +49,31 @@ Active Documents:
 
 정책 문서는 규칙과 결정 권한을, `WS-PRC-0006`은 그 규칙 안에서 실행하는 절차를 소유합니다.
 
-### Owners
+##### Owners
 
 각 정책 문서의 frontmatter `owner`가 내용을 소유합니다.
 
 - [워크스페이스 기준 안내](../README.md)
 
-## Usage
+## 적용과 확인
 
-### Entry Points
+### 적용 방법
 
 변경을 시작할 때 [SDLC](./0001-sdlc.md)에서 변경 유형과 필요한 기록을 고릅니다. 발행 PR은 SDLC 변경이 아닙니다.
 
 - [SDLC](./0001-sdlc.md)
 
-### Checks
+### 확인 기준
 
 `node scripts/validation/validate-document-profiles.mjs --check`와
 `node scripts/validation/validate-cross-links.mjs`가 정책 형식과 링크를 확인합니다.
+
+## 관계와 출처
+
+### 관련 문서
+
+함께 읽을 문서는 위의 Owners와 적용 방법에서 연결합니다.
+
+### 외부 근거
+
+외부 자료를 따르지 않습니다. 규칙은 연결한 저장소 문서가 소유합니다.
