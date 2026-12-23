@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.10.5](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.4...buenhyden.github.io-v0.10.5) (2026-12-23)
+
+
+### Bug Fixes
+
+* close the findings of the leftover reviews ([ba52885](https://github.com/buenhyden/buenhyden.github.io/commit/ba52885a4c4be62fadcc32b799dfb17f69d0d2fd))
+* close the findings of the leftover reviews ([a38e1b8](https://github.com/buenhyden/buenhyden.github.io/commit/a38e1b8f5b1fc7c9c6e8b35aeceaf7e885ddb155))
+* **session:** keep retention running when the store is full ([8516a64](https://github.com/buenhyden/buenhyden.github.io/commit/8516a64df6adea325be50a45385a1469476b7604))
+* **session:** keep the marker of an event that expired pending ([1693169](https://github.com/buenhyden/buenhyden.github.io/commit/169316916aae6acc3dc49d09e6600d6db039be49))
+* **session:** let a purge finish in a full store ([fc5eb20](https://github.com/buenhyden/buenhyden.github.io/commit/fc5eb20fded3d2ac67d5e526624887d2663cf812))
+
 ## [0.10.4](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.3...buenhyden.github.io-v0.10.4) (2026-12-23)
 
 
