@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.10.6](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.5...buenhyden.github.io-v0.10.6) (2026-12-23)
+
+
+### Bug Fixes
+
+* **design-system:** address the review of the package parts ([e87b167](https://github.com/buenhyden/buenhyden.github.io/commit/e87b167fde6397e6036cfe6680cfd6e175507cec))
+* **design-system:** update the packages to 3.1.0 ([4098c43](https://github.com/buenhyden/buenhyden.github.io/commit/4098c4304c04fd389515b45139cfae8fe4153311))
+* **design-system:** update the packages to 3.1.0 ([1d317b0](https://github.com/buenhyden/buenhyden.github.io/commit/1d317b09fec12ea8c4f48358f1f708bcfa9dd5c6)), closes [#163](https://github.com/buenhyden/buenhyden.github.io/issues/163)
+
 ## [0.10.5](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.4...buenhyden.github.io-v0.10.5) (2026-12-23)
 
 
