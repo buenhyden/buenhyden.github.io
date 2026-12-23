@@ -1,17 +1,21 @@
 ---
 title: "사이트 자동화"
-version: "3.0.5"
+version: "3.1.1"
 type: "common/service-readme"
 status: "active"
 owner: "backend-implementer"
-updated: "2026-12-19"
+updated: "2026-12-23"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # 사이트 자동화
 
-## Service
+## 문서 개요
 
-### Purpose
+### 목적과 독자
 
 이 저장소의 정적 블로그를 준비하고 검증하는 자동화의 진입점입니다. 빌드 전 미디어 매니페스트 생성,
 설정 계약 검증, 정적 SEO·검색 색인 생성, 정적 내보내기 감사, 테스트 서버, 문서·에이전트 거버넌스
@@ -20,7 +24,23 @@ updated: "2026-12-19"
 공개 출력은 `content/`의 게시본에서만 만들어지며 초안이나 비공개 자료가 새면 안 됩니다.
 초안 작성 도구는 이 저장소에 두지 않습니다.
 
-### Interfaces
+### 책임과 적용 범위
+
+이 폴더의 직접 자식과 쓰는 법을 안내합니다. 규칙과 승인은 연결한 정책이 소유합니다.
+
+## 내용 계약
+
+### 입력과 전제
+
+Node.js 26 이상이 필요하며, 기준은 `package.json`의 `engines.node`(`>=26`)와 `.nvmrc`(`26`)입니다.
+의존성은 저장소 루트에서 `npm ci`로 설치하고, 명령은 저장소 루트에서 `npm run <name>`으로
+실행합니다. 브라우저 검증에는 Chromium이 필요합니다.
+
+### 본문과 규칙
+
+#### Service
+
+##### Interfaces
 
 | 직계 항목                    | 찾을 내용                                                                                                 |
 | :--------------------------- | :-------------------------------------------------------------------------------------------------------- |
@@ -35,21 +55,16 @@ updated: "2026-12-19"
 | [ops/](./ops/)               | 에이전트 Hook 런타임·작업 공간 기억·세션 기록 켜기와 만료 정리·전역 Git Hook 연결·크로스플랫폼 Husky 설치 |
 | [AGENTS.md](./AGENTS.md)     | 에이전트용 작업 루트 진입                                                                                 |
 
-Related Documents:
+#### Failure Handling
 
-- [패키지 명령](../package.json)
-- [테스트](../tests/README.md)
-- [설정](../config/README.md)
+이 폴더의 소유자는 `backend-implementer`입니다(frontmatter 기준). 확인할 대상은 확인 기준에 적은 명령의 종료 코드와
+각 생성기·검증기의 실패 출력입니다. 검사 중에는 추적된 원본을 재생성하지 않으므로
+실패해도 원본은 바뀌지 않은 채 남습니다. 수정이 이 폴더의 범위를 벗어나야 하거나 필요한 승인이 없으면
+작업을 멈추고 운영자에게 확인합니다.
 
-## Usage
+## 적용과 확인
 
-### Prerequisites
-
-Node.js 26 이상이 필요하며, 기준은 `package.json`의 `engines.node`(`>=26`)와 `.nvmrc`(`26`)입니다.
-의존성은 저장소 루트에서 `npm ci`로 설치하고, 명령은 저장소 루트에서 `npm run <name>`으로
-실행합니다. 브라우저 검증에는 Chromium이 필요합니다.
-
-### Selected Start
+### 적용 방법
 
 수정 전에 아래 Local Constraints에서 현재 소유자와 작업 경계를 확인합니다.
 
@@ -60,9 +75,7 @@ Local Constraints:
 3. 테스트는 임시 입력·출력 루트를 쓰고 추적된 원본을 재생성하지 않습니다.
 4. 비밀값·배포 토큰·자격증명은 문서·테스트·로그·생성 출력에 노출하지 않습니다.
 
-## Checks
-
-### Readiness
+### 확인 기준
 
 아래 명령은 관련 구현이 바뀔 때 작업 범위에 맞춰 선택하며, 여기에 나열된 명령은 실행 결과가 아닙니다.
 
@@ -78,9 +91,14 @@ npm run validate:draft-guard:strict
 npm run verify:export
 ```
 
-### Failure Handling
+## 관계와 출처
 
-이 폴더의 소유자는 `backend-implementer`입니다(frontmatter 기준). 확인할 대상은 Checks 명령의 종료 코드와
-각 생성기·검증기의 실패 출력입니다. 검사 중에는 추적된 원본을 재생성하지 않으므로
-실패해도 원본은 바뀌지 않은 채 남습니다. 수정이 이 폴더의 범위를 벗어나야 하거나 필요한 승인이 없으면
-작업을 멈추고 운영자에게 확인합니다.
+### 관련 문서
+
+- [패키지 명령](../package.json)
+- [테스트](../tests/README.md)
+- [설정](../config/README.md)
+
+### 외부 근거
+
+외부 자료를 따르지 않습니다. 규칙은 연결한 저장소 문서가 소유합니다.

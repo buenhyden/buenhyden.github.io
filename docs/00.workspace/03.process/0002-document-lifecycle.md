@@ -1,10 +1,10 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.0.1"
+version: "4.1.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-16"
+updated: "2026-12-23"
 artifact_id: "WS-PRC-0002"
 scope:
   subject: "workspace"
@@ -126,8 +126,6 @@ Git history to be understood. The first retirement in this repository was
 SPEC-0002, on 2026-12-16.
 
 #### 예외 처리 및 만료 규칙
-
-##### Archive
 
 This repository keeps no archive stage. A removed body survives only in Git
 history, which is provenance and best-effort recovery, never a rule source.

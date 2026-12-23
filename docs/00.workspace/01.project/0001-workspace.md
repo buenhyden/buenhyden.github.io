@@ -1,6 +1,6 @@
 ---
 title: "Workspace Purpose and Boundary Policy"
-version: "3.1.0"
+version: "3.2.1"
 type: "governance/workspace-project"
 status: "active"
 owner: "doc-governor"
@@ -44,8 +44,6 @@ commands and the owners linked below.
 ### 본문과 규칙
 
 #### 프로젝트 정체성과 목적
-
-##### Workspace Lanes
 
 The repository accepts two kinds of change. They are kept apart because they
 have different authors, reviewers and checks.
@@ -118,8 +116,9 @@ instead of letting one Role cross all of them.
 
 ### 적용 방법
 
-Find the lane of the change in [Workspace Lanes](#workspace-lanes), read its
-owner in [Authority](#authority) and follow the [Working Rules](#working-rules).
+Find the lane of the change in [프로젝트 정체성과 목적](#프로젝트-정체성과-목적), read its
+owner in [Authority](#authority) and follow the
+[Working Rules](#working-rules).
 
 ### 확인 기준
 

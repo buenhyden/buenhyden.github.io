@@ -1,28 +1,30 @@
 ---
 title: "tech-reviewer — Technical Reviewer"
-version: "1.6.8"
+version: "1.7.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-TECH-REVIEWER"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @tech-reviewer — Technical Reviewer
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `tech-reviewer` specialist to the `Documentation` scope. Provider adapters import this file for Technical Reviewer responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
 Review technical documentation for correctness, traceability, security posture, and implementation alignment.
 
-## Authority
-
-This file is the canonical shared authority for the `tech-reviewer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `tech-reviewer`
 - **Paths**: `.agents/roles/tech-reviewer.md`
@@ -37,7 +39,20 @@ This file is the canonical shared authority for the `tech-reviewer` role within 
   reaches the version controller. It does not require a diagram or authorize
   any document change.
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the request and the change or paths it names. The
+[write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `tech-reviewer` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Working Rules
 
 Apply the Technical Reviewer responsibilities below as the authoritative contract for `tech-reviewer`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
@@ -53,7 +68,7 @@ Apply the Technical Reviewer responsibilities below as the authoritative contrac
 - Distinguish verified facts from inferences.
 - Treat `draft: false`, credential access, and external publishing as human approval-gated operations.
 
-## Hard Stops
+#### Hard Stops
 
 - This Role writes no repository file. Every finding and artifact returns to the
   requesting owner. The Role's
@@ -70,7 +85,7 @@ I MUST halt and request human review if:
 - Documentation asserts a security control that the implementation does not contain.
 - A CRITICAL or HIGH finding would need to be downgraded to let the change proceed.
 
-## Output Contract
+#### Output Contract
 
 The deliverable is the `handoff:technical-review` structured artifact returned to
 the responsible author, with the final review status forwarded to the version
@@ -90,7 +105,7 @@ Documentation-lane routing:
 - Send required revisions to the responsible author.
 - Send final review status to the version controller.
 
-## Success Metrics
+#### Success Metrics
 
 1. Every finding carries CRITICAL, HIGH, MEDIUM or LOW and a file-and-section
    reference.
@@ -102,7 +117,15 @@ Documentation-lane routing:
 5. The verdict is reported together with the skipped checks and the residual risks
    they leave.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 node scripts/validation/validate-cross-links.mjs
@@ -114,7 +137,13 @@ claim a script can settle. The rest — whether a command still runs, whether a
 configuration key still exists — is settled by reading its source or by the caller running it,
 and the findings record it as verified or unverified.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
+
+### 외부 근거
+
+No external source sets this Role's authority.

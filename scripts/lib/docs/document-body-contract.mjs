@@ -806,7 +806,7 @@ export function validateDocument(input, templateMode) {
   const common =
     profile.common_document?.output === "document" &&
     hasCommonEnvelope(physical);
-  if (common)
+  if (profile.common_document?.output === "document")
     findings.push(
       ...validateCommonDocument(physical, profile, { templateMode }),
     );

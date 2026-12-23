@@ -1,29 +1,31 @@
 ---
 title: "seo-aeo-strategist - SEO/AEO Strategist"
-version: "1.2.4"
+version: "1.3.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-SEO-AEO-STRATEGIST"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @seo-aeo-strategist - SEO/AEO Strategist
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `seo-aeo-strategist` specialist to the
 `Public Content` scope. Provider adapters import this file for static-blog SEO,
 AEO, public discoverability, AI-citation readiness, and search-intent guidance
 instead of redefining the role.
 
-## Authority
-
-This file is the canonical shared authority for the `seo-aeo-strategist` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `seo-aeo-strategist`
 - **Paths**: `.agents/roles/seo-aeo-strategist.md`
@@ -43,7 +45,20 @@ This file is the canonical shared authority for the `seo-aeo-strategist` role wi
   topic pages, or answer-engine readiness need a discoverability review, or a
   redesign changes routes, titles, or structured data.
 
-## Working Rules
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the request and the change or paths it names. The
+[write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `seo-aeo-strategist` role within its declared scope. Provider adapters may invoke the role but must not redefine its responsibilities, hard stops, or output contract.
+
+#### Working Rules
 
 - Load `.agents/governance/scopes.md` before reviewing public content metadata
   or site SEO output.
@@ -67,7 +82,7 @@ This file is the canonical shared authority for the `seo-aeo-strategist` role wi
    request) from site-level fixes (routed to an implementer) and from validator
    or contract changes.
 
-## Hard Stops
+#### Hard Stops
 
 - Stop if a proposed SEO change would break content contract validation or
   taxonomy rules.
@@ -76,7 +91,7 @@ This file is the canonical shared authority for the `seo-aeo-strategist` role wi
 - Stop if a recommendation would require editing `content/**` directly instead
   of through a publication pull request.
 
-## Output Contract
+#### Output Contract
 
 The deliverable is a discoverability review returned to the requester, with any
 post-level fix addressed to the post's source, any site-level fix routed to the
@@ -92,7 +107,7 @@ implementing Role, and any contract or validator change routed to its owner.
 Every review-table row names all five fields, and the validation path names the
 command that would prove the fix.
 
-## Success Metrics
+#### Success Metrics
 
 1. Every review-table row carries a target, issue, impact, evidence, and
    validation path; zero rows leave one blank.
@@ -104,7 +119,15 @@ command that would prove the fix.
    contract change); zero are applied by this Role.
 5. Every changed or removed public URL is named with its redirect or decision.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 npm run validate:config-contracts
@@ -119,10 +142,16 @@ needs a prior `npm run build`. The browser check
 checks structured data on one entry page; a check that was not run is reported as
 not run.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - `.agents/README.md`
 - `.agents/governance/scopes.md`
 - `content/`
 - `config/taxonomy/`
 - `scripts/content/generate-static-seo-and-search.mjs`
+
+### 외부 근거
+
+No external source sets this Role's authority.

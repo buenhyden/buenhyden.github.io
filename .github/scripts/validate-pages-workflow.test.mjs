@@ -111,6 +111,14 @@ test("only push to main and a manual run may trigger it, and content/** is never
   );
 });
 
+test("a running deployment is not cancelled", () => {
+  assertRejects(
+    "  cancel-in-progress: false",
+    "  cancel-in-progress: true",
+    "must not be cancelled",
+  );
+});
+
 test("no repository secret may be used, and NODE_AUTH_TOKEN is only the run's own token", () => {
   assertRejects(
     "persist-credentials: false",
@@ -334,6 +342,7 @@ test("the contract workflow runs these tests and the checker on main PRs only", 
   );
   assert.match(contract, /^ {2}pull_request:\n {4}branches:\n {6}- main$/m);
   assert.match(contract, /^permissions:\n {2}contents: read$/m);
+  assert.doesNotMatch(contract, /^ {2}push:/m);
 });
 
 test("the CI workflow routes non-duplicated 4-way tiers across dev and main, reads no secret and pins its actions", () => {
@@ -342,6 +351,12 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   assert.doesNotMatch(ci, /pull_request_target/);
   assert.match(ci, /^permissions:\n {2}contents: read\n {2}packages: read$/m);
   assert.match(ci, /branches: \[main, dev\]/);
+  // Without `edited`, a pull request moved from dev to main keeps its dev result.
+  for (const workflow of [ci, read(contractPath)])
+    assert.match(
+      workflow,
+      /^ {4}types: \[opened, synchronize, reopened, edited\]$/m,
+    );
   for (const m of ci.matchAll(/uses:\s*([^\s#]+)/g))
     assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
   assert.match(ci, /node scripts\/lib\/git\/pr-review-triage\.mjs/);
@@ -358,7 +373,7 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   );
   assert.match(
     ci,
-    /if: \(needs\.changes\.outputs\.target_branch == 'dev' \|\| needs\.changes\.outputs\.is_promotion != 'true'\) && needs\.changes\.outputs\.content_config == 'true'/,
+    /if: needs\.changes\.outputs\.is_promotion != 'true' && needs\.changes\.outputs\.content_config == 'true'/,
   );
   assert.match(
     ci,
@@ -367,12 +382,23 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   assert.match(ci, /if: needs\.changes\.outputs\.docs_gov == 'true'/);
   assert.match(
     ci,
-    /if: needs\.changes\.outputs\.target_branch == 'main' && \(needs\.changes\.outputs\.app_code == 'true' \|\| needs\.changes\.outputs\.content_config == 'true' \|\| needs\.changes\.outputs\.workflows == 'true'\)/,
+    /if: needs\.changes\.outputs\.target_branch == 'main' && \(needs\.changes\.outputs\.site == 'true' \|\| needs\.changes\.outputs\.content_config == 'true'\)/,
+  );
+  assert.match(ci, /site: \$\{\{ steps\.classify\.outputs\.site \}\}/);
+  assert.match(
+    ci,
+    /HEAD_REPO: \$\{\{ github\.event\.pull_request\.head\.repo\.full_name \}\}/,
+    "a fork's dev branch must not pass as a promotion",
   );
   assert.match(ci, /npm run test:unit/);
   assert.match(ci, /npm run test:integration/);
   assert.match(ci, /npm run validate:public-copy/);
-  assert.match(ci, /npm run validate:content-structure/);
+  for (const check of ["draft-guard:strict", "content-structure"])
+    assert.equal(
+      ci.split(`npm run validate:${check}`).length - 1,
+      1,
+      `${check} must run once, in content_contracts`,
+    );
   assert.equal(
     (ci.match(/npm run test:contracts/g) ?? []).length,
     1,

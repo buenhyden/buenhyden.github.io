@@ -1,23 +1,42 @@
 ---
 title: "Runtime Coverage Matrix"
-version: "2.0.2"
+version: "2.1.0"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-PROVIDER-RUNTIME-COVERAGE-MATRIX"
+scope:
+  subject: "workspace"
+  layer: "provider"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Runtime Coverage Matrix
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This file is the stable per-capability summary of what the three supported
 native providers cover in this repository. It summarizes categories and owns
 none of them: events, routes, roles and model bindings stay with the executable
 registries named below.
 
-## Coverage
+### 책임과 적용 범위
+
+It summarizes coverage per provider. The registries own event, model and Role
+membership.
+
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the hook registry, the model registry and the provider settings.
+
+### 본문과 규칙
+
+#### Coverage
 
 | Capability                |               Claude                |                   Codex                   |                 Antigravity                  |
 | :------------------------ | :---------------------------------: | :---------------------------------------: | :------------------------------------------: |
@@ -50,7 +69,7 @@ active Task; unresolved required runtime evidence prevents completion. See
 invocation evidence boundaries, and the [Harness Policy](harness.md) for the
 known Antigravity gaps.
 
-## Automatic Capabilities
+#### Automatic Capabilities
 
 All three providers adopt the same shared capability set. Capability names,
 per-provider events, exact matchers, and blocking authority are owned by
@@ -77,13 +96,13 @@ conversion. These are local execution receipts, not proof of native invocation
 or trust or that a provider honored a denial. A shorter provider timeout can
 preempt a transport deadline.
 
-## Quality Boundaries
+#### Quality Boundaries
 
 The proportional quality boundaries are owned by
 [`0002-quality.md`](../../docs/00.workspace/04.quality/0002-quality.md). Provider Hook configuration does not own
 or automatically run the documentation, build, or governance suites.
 
-## Runtime Boundary
+#### Runtime Boundary
 
 Claude, Codex and Antigravity are the complete supported native-provider set.
 Their model bindings are owned by `model-routing-registry.json`; their hook
@@ -94,7 +113,13 @@ This file is a stable category summary, not an event, route, role, or model
 registry. Do not add copied membership tables here; use the executable
 registries and native manifests linked above.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Read [Coverage](#coverage) before claiming that a provider supports a capability.
+
+### 확인 기준
 
 Run the agent-import validator and the materializer check whenever this matrix
 or a provider binding changes.
@@ -106,7 +131,9 @@ node scripts/setup/materialize-agent-provider-adapters.mjs --provider codex --ch
 node scripts/setup/materialize-agent-provider-adapters.mjs --provider antigravity --check
 ```
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [Agent Governance Hub](../README.md)
 - [Hook Capability Registry](hook-capability-registry.json)
@@ -114,3 +141,7 @@ node scripts/setup/materialize-agent-provider-adapters.mjs --provider antigravit
 - [Quality Policy](../../docs/00.workspace/04.quality/0002-quality.md)
 - [Runtime Entry Shim Contract](runtime-entry.md)
 - [Harness Policy](harness.md)
+
+### 외부 근거
+
+No external source applies.

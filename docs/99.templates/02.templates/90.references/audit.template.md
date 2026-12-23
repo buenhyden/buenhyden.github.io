@@ -40,15 +40,13 @@ scope:
 
 <!-- 작성 규칙: 판정 대상과 기준 · 증거 수준·조사 범위 · 발견·유지·미관측 · 개선·검증·인수 경계. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
-#### Scope
-
-##### Subject
+#### Subject
 
 <!-- 작성 규칙: Name the audited input, scope and comparison baseline. -->
 
 {{SUBJECT}}
 
-##### Read Coverage
+#### Read Coverage
 
 <!-- 작성 규칙: State what was read and what was not, and the limits of the observation. -->
 

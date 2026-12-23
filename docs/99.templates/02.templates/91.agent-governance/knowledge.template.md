@@ -39,15 +39,15 @@ scope:
 
 <!-- 작성 규칙: 정본 지식 소유자 · 현재 분류와 탐색 · 범위별 읽기 순서 · 최신성 확인. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
+#### Maintenance
+
+{{MAINTENANCE}}
+
 #### Canonical Owners
 
 | Subject     | Canonical owner | Rechecked by |
 | :---------- | :-------------- | :----------- |
 | {{SUBJECT}} | {{OWNER_PATH}}  | {{RECHECK}}  |
-
-#### Maintenance
-
-{{MAINTENANCE}}
 
 ## 적용과 확인
 

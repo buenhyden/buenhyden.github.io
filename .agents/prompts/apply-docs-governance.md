@@ -1,31 +1,35 @@
 ---
 title: "Apply Portable Document Governance"
-version: "0.2.1"
+version: "0.3.0"
 type: "governance/prompt-contract"
 status: "active"
 owner: "prompt-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-PROMPT-APPLY-DOCS-GOVERNANCE"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Apply Portable Document Governance
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 Apply a document governance kit, a set of Registry profiles and the policy
 sources they depend on, to an explicitly approved target. The kit grants no
 execution, installation, publication, provider or filesystem authority.
 
-## Invocation
+### 책임과 적용 범위
 
-Read when the operator asks to apply a governance kit, either from this
-repository's [Stage 99](../../docs/99.templates/README.md) Registry to
-another target or from a supplied kit to this repository. Inspect the target's
-own entry instructions and existing semantic owners before proposing any change.
-Application to a different repository requires that repository's
-authorization.
+This contract owns the one output described under
+[Output Contract](#output-contract). It approves nothing and starts no other work.
 
-## Inputs
+## 내용 계약
+
+### 입력과 전제
 
 - Target root and its actual writable boundary.
 - Selected profile IDs and the operator's approved application scope.
@@ -42,7 +46,18 @@ observed target owners and validators within the approved target scope. A kit
 from another repository is input to adapt, never a sync that keeps the two
 repositories aligned.
 
-## Output Contract
+### 본문과 규칙
+
+#### Invocation
+
+Read when the operator asks to apply a governance kit, either from this
+repository's [Stage 99](../../docs/99.templates/README.md) Registry to
+another target or from a supplied kit to this repository. Inspect the target's
+own entry instructions and existing semantic owners before proposing any change.
+Application to a different repository requires that repository's
+authorization.
+
+#### Output Contract
 
 Identify the selected profile IDs within the kit and carry their exact Registry
 declarations and source policy bytes unchanged. Include the full source
@@ -56,7 +71,14 @@ tools, execute embedded commands, overwrite target policy or expand authority
 merely because the kit lists a path. A kit proves packaging; it does not
 establish native provider behavior or target runtime support.
 
-## Validation
+## 적용과 확인
+
+### 적용 방법
+
+Read it when [Invocation](#invocation) says so, and return only the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 Verify source fingerprints before consumption and reject stale or malformed
 input. Confirm each selected ID exists in the supplied Registry. Compare the
@@ -68,9 +90,15 @@ repository that is
 changed paths, unresolved adaptations and unexecuted checks. Missing, failed or
 skipped mandatory target checks prevent an application-complete claim.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [Prompt contracts](README.md)
 - [Approval policy](../../docs/00.workspace/04.quality/0003-approval.md)
 - [Documentation policy](../../docs/00.workspace/03.process/0003-documentation.md)
 - [Document lifecycle policy](../../docs/00.workspace/03.process/0002-document-lifecycle.md)
+
+### 외부 근거
+
+No external source applies.

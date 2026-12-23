@@ -1,36 +1,56 @@
 ---
 title: "Documentation Impact Contract"
-version: "1.2.1"
+version: "1.3.0"
 type: "governance/prompt-contract"
 status: "active"
 owner: "prompt-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-PROMPT-DOCUMENTATION-IMPACT"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Documentation Impact Contract
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 Decide which documents a change obliges, and which current owner holds each one,
 before anything is written. The common failure this prevents is creating a new
 document for meaning an existing owner already carries, which produces two
 sources that disagree later.
 
-## Invocation
+### 책임과 적용 범위
 
-Read before authoring or editing any governed document as part of a change, and
-again before a completion claim, to confirm nothing the change touched was left
-without an owner.
+This contract owns the one output described under
+[Output Contract](#output-contract). It approves nothing and starts no other work.
 
-## Inputs
+## 내용 계약
+
+### 입력과 전제
 
 - The change's path list.
 - `docs/99.templates/registry.json`, the sole machine authority for path
   matching and profile identity.
 - The stage indexes that route the affected areas.
 
-## Output Contract
+### 본문과 규칙
+
+#### Invocation
+
+Read before authoring or editing any governed document as part of a change, and
+again before a completion claim, to confirm nothing the change touched was left
+without an owner.
+
+#### Retirement
+
+Retire this contract if impact resolution becomes an executable audit that emits
+the same table from the registry.
+
+#### Output Contract
 
 One table. Each row names the affected document, its current canonical owner,
 the required action, and the reason.
@@ -51,7 +71,14 @@ obliges no document here: it arrives by a publication pull request, whose
 review the Approval Policy owns. Keep the impact receipt in the owning Task; do
 not introduce a second progress log.
 
-## Validation
+## 적용과 확인
+
+### 적용 방법
+
+Read it when [Invocation](#invocation) says so, and return only the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 Check form and links with
 `node scripts/validation/validate-document-profiles.mjs --check` and
@@ -66,13 +93,14 @@ Check form and links with
 - A row that changes a document's lifecycle state names the transition, since
   the transition graph admits one step at a time.
 
-## Retirement
+## 관계와 출처
 
-Retire this contract if impact resolution becomes an executable audit that emits
-the same table from the registry.
-
-## Related Documents
+### 관련 문서
 
 - [`README.md`](README.md)
 - [`0003-documentation.md`](../../docs/00.workspace/03.process/0003-documentation.md)
 - [`0002-document-lifecycle.md`](../../docs/00.workspace/03.process/0002-document-lifecycle.md)
+
+### 외부 근거
+
+No external source applies.

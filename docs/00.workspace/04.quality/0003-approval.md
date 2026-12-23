@@ -1,6 +1,6 @@
 ---
 title: "Approval and Protected Action Policy"
-version: "2.4.0"
+version: "2.5.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"

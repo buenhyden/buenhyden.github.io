@@ -163,7 +163,8 @@ export function projectRequirementRows(
 /**
  * The role sections a common-envelope document still writes. A childless role
  * section whose meaning a common H3 owns is dropped, and so is a parent whose
- * children are all dropped. Documents without the envelope keep the full list.
+ * children are all dropped. A parent that itself repeats a common H3 is dropped
+ * and its remaining children rise one level.
  */
 export function envelopeSections(sections) {
   const covered = commonDocumentContract.covered_role_sections;
@@ -172,6 +173,7 @@ export function envelopeSections(sections) {
     Object.hasOwn(covered, title) ||
     Object.hasOwn(covered, `${parent}/${title}`);
   const dropped = [];
+  const raised = new Map();
   let tree;
   if (sections.tree) {
     tree = [];
@@ -180,6 +182,24 @@ export function envelopeSections(sections) {
       const children = all.filter(({ title }) => !isCovered(title, node.title));
       if (all.length ? children.length === 0 : isCovered(node.title)) {
         dropped.push(node.title);
+        continue;
+      }
+      // The parent repeats a common H3, so its remaining children stand alone.
+      // Overview stays: package traceability reads the goal and limits under it.
+      if (node.title !== "Overview" && isCovered(node.title)) {
+        dropped.push(node.title);
+        raised.set(
+          node.title,
+          children.map(({ title }) => title),
+        );
+        tree.push(
+          ...children.map((child) => ({
+            ...child,
+            level: 2,
+            parent_id: null,
+            children: [],
+          })),
+        );
         continue;
       }
       for (const { title } of all)
@@ -195,7 +215,9 @@ export function envelopeSections(sections) {
     );
   }
   const keep = (titles) =>
-    titles?.filter((title) => !dropped.includes(title)) ?? titles;
+    titles?.flatMap(
+      (title) => raised.get(title) ?? (dropped.includes(title) ? [] : [title]),
+    ) ?? titles;
   return {
     dropped,
     sections: {
@@ -276,7 +298,17 @@ export function validateCommonDocument(
   profile,
   { templateMode = false } = {},
 ) {
-  if (!profile.common_document || !hasCommonEnvelope(parsed)) return [];
+  if (!profile.common_document) return [];
+  if (!hasCommonEnvelope(parsed))
+    return profile.common_document.output === "document"
+      ? [
+          {
+            code: "DCP_COMMON_DOCUMENT",
+            path: parsed.sourcePath ?? profile.template ?? "",
+            message: "Document does not use the common document form",
+          },
+        ]
+      : [];
   const findings = [];
   const report = (message) =>
     findings.push({

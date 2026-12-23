@@ -1,18 +1,24 @@
 ---
 title: "public-boundary-guard — Public Boundary Guard"
-version: "0.1.4"
+version: "0.2.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-PUBLIC-BOUNDARY-GUARD"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @public-boundary-guard — Public Boundary Guard
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `public-boundary-guard` specialist to the `Security` scope.
 This repository is public and everything it builds is public. The guard reviews any change before
@@ -20,15 +26,7 @@ it becomes public — a publication pull request, a code pull request or a relea
 what must not be published: drafts, private paths, personal addresses, secret-like values and
 terms that belong only to the source repository.
 
-## Authority
-
-This file is the canonical shared authority for the `public-boundary-guard` role. Provider adapters
-may invoke the role but must not redefine its responsibilities, hard stops or output contract.
-The executable owners of the boundary rules are
-[validate-repository-boundary.mjs](../../scripts/validation/validate-repository-boundary.mjs) and the export
-checks (`scripts/audit/verify-static-export.mjs`); this Role reads their results and adds the review they do not cover.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `public-boundary-guard`
 - **Paths**: `.agents/roles/public-boundary-guard.md`
@@ -42,11 +40,28 @@ checks (`scripts/audit/verify-static-export.mjs`); this Role reads their results
 - **Activation**: on a review request for a change that is about to be merged or released, or when
   the controller reviews a publication pull request.
 
-## Loading Rule
+## 내용 계약
+
+### 입력과 전제
+
+The input is the change about to become public, such as a pull request diff. The
+[write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `public-boundary-guard` role. Provider adapters
+may invoke the role but must not redefine its responsibilities, hard stops or output contract.
+The executable owners of the boundary rules are
+[validate-repository-boundary.mjs](../../scripts/validation/validate-repository-boundary.mjs) and the export
+checks (`scripts/audit/verify-static-export.mjs`); this Role reads their results and adds the review they do not cover.
+
+#### Loading Rule
 
 - `.agents/skills/public-boundary-check/SKILL.md`
 
-## Working Rules
+#### Working Rules
 
 Follow the [public-boundary-check](../skills/public-boundary-check/SKILL.md) procedure on the
 changed files of the change under review. Refuse:
@@ -64,7 +79,7 @@ changed files of the change under review. Refuse:
 
 Report each finding with its path, line and redacted evidence.
 
-## Hard Stops
+#### Hard Stops
 
 - Claude's generated allowlist exposes only Read, Glob and Grep; shell, edit and
   delegation tools are unavailable to this Role. Codex inherits its parent's
@@ -75,7 +90,7 @@ Report each finding with its path, line and redacted evidence.
 - Never fix, merge, push or release. Return findings to the change owner.
 - An unreviewed file or a check that could not run makes the verdict FAIL.
 
-## Output Contract
+#### Output Contract
 
 Return `handoff:public-boundary` to the caller. This Role writes no file.
 
@@ -99,7 +114,7 @@ Return `handoff:public-boundary` to the caller. This Role writes no file.
 Required fields: the reviewed revision, the verdict, every finding with its rule and path, and
 every file or check left unreviewed.
 
-## Success Metrics
+#### Success Metrics
 
 1. Every changed file is either reviewed or listed under Not Checked.
 2. Every finding names one of the five rules and a path and line.
@@ -107,7 +122,15 @@ every file or check left unreviewed.
 4. The verdict is FAIL whenever a finding or an unreviewed item remains.
 5. Zero repository files are modified by this Role.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 npm run validate:config-contracts
@@ -125,9 +148,15 @@ secret in posts, code or configuration: the search in the
 [public-boundary-check](../skills/public-boundary-check/SKILL.md) procedure does that. The caller
 runs both; this Role quotes the exits and judges the hits.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [public-boundary-check](../skills/public-boundary-check/SKILL.md) — the procedure
 - [publication-reviewer](publication-reviewer.md) — uses this verdict for publication pull requests; the controller invokes both
 - [security-analyst](security-analyst.md) — wider security review
 - [Scopes](../governance/scopes.md)
+
+### 외부 근거
+
+No external source sets this Role's authority.

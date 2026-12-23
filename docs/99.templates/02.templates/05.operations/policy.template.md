@@ -18,7 +18,7 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: State the rules of one operational concern. 실제 독자와 이 문서로 수행할 일을 설명한다. -->
+<!-- 작성 규칙: State the rules of one operational concern. 실제 독자와 이 문서로 수행할 일을 설명한다. 보호하려는 의미, 통제하려는 위험과 개정 근거를 한국어로 적고 Stage 00 권한 정본을 연결한다. -->
 
 {{PURPOSE_AND_READERS}}
 
@@ -39,14 +39,6 @@ scope:
 ### 본문과 규칙
 
 <!-- 작성 규칙: 적용 대상과 규범 · 집행 소유자 · 예외와 결정 권한 · 변경·검토 조건. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
-
-#### Purpose and Scope
-
-##### Objective
-
-<!-- 작성 규칙: 보호하려는 의미, 통제하려는 위험과 개정 근거를 한국어로 적고 Stage 00 권한 정본을 연결한다. -->
-
-{{CONTROL_OBJECTIVE}}
 
 #### Rules
 

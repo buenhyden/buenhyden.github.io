@@ -11,6 +11,8 @@ scope:
   layer: "{{SCOPE_LAYER}}"
 ---
 
+@.agents/governance/scopes.md
+
 # {{TITLE}}
 
 ## 문서 개요

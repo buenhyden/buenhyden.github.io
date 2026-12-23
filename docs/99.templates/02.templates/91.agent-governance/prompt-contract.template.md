@@ -43,16 +43,16 @@ scope:
 
 {{INVOCATION}}
 
-#### Output Contract
-
-{{OUTPUT_CONTRACT}}
-
 #### Retirement
 
 <!-- 작성 규칙: Optional. State the condition that retires this contract;
      delete the section when none applies. -->
 
 {{RETIREMENT}}
+
+#### Output Contract
+
+{{OUTPUT_CONTRACT}}
 
 ## 적용과 확인
 

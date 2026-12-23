@@ -42,9 +42,7 @@ scope:
 
 <!-- 작성 규칙: 요청·실행 범위 · 변경 및 유지 결과 · 검증 대상·실행·결과 · 사용자 인수·잔여 조건. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
 
-#### Scope
-
-##### Objective and Parent
+#### Objective and Parent
 
 <!-- 작성 규칙: Name the parent Plan, the work unit and the criteria this
      Task serves, and what it does. -->

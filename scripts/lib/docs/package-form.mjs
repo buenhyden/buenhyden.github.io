@@ -47,7 +47,10 @@ export function registryAt(registry, filePath) {
 /** The profile with the sections the file's form requires. */
 export function profileAt(registry, profile, filePath) {
   const sections = legacyFormAt(registry, filePath)?.profiles?.[profile?.id];
-  return sections ? { ...profile, sections } : profile;
+  // An earlier-form package predates the common document form.
+  return sections
+    ? { ...profile, sections, common_document: undefined }
+    : profile;
 }
 
 const BOOLEAN_CELL = { true: "yes", false: "no" };

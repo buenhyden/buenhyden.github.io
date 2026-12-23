@@ -1,10 +1,10 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.1.1"
+version: "3.2.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "WS-PRC-0003"
 scope:
   subject: "workspace"
@@ -52,11 +52,11 @@ A shared contract is adopted here only when its version is applied to this
 repository's producers and consumers and a check verifies them. A local
 difference is an exception only with its condition, owner, check and end.
 
-| Contract                       | Authored here                                                     | Adoption                                                                                    |
-| :----------------------------- | :---------------------------------------------------------------- | :------------------------------------------------------------------------------------------ |
-| repository-vocabulary          | [Repository Vocabulary](../../../.agents/knowledge/glossary.md)   | Adopted; domain terms in the [workspace glossary](../01.project/0002-workspace-glossary.md) |
-| workspace-document-role-design | Registry                                                          | Adopted for every profile in the Registry; checked by `validate-document-profiles.mjs`      |
-| QA-STAGES-1                    | [Quality policy](../04.quality/0002-quality.md#ci-gate-placement) | Adopted: every Git stage has a stated owner and evidence                                    |
+| Contract                       | Authored here                                                     | Adoption                                                                                                                                                                |
+| :----------------------------- | :---------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| repository-vocabulary          | [Repository Vocabulary](../../../.agents/knowledge/glossary.md)   | Adopted; domain terms in the [workspace glossary](../01.project/0002-workspace-glossary.md)                                                                             |
+| workspace-document-role-design | Registry                                                          | Adopted for every profile in the Registry; checked by `validate-document-profiles.mjs`, which refuses a document that skips the common form or repeats a common section |
+| QA-STAGES-1                    | [Quality policy](../04.quality/0002-quality.md#ci-gate-placement) | Adopted: every Git stage has a stated owner and evidence                                                                                                                |
 
 ##### Stage Ownership
 
@@ -151,8 +151,6 @@ it names no Spec, Task or decision ID as rationale.
 
 #### 상태 전이 및 승인 절차
 
-##### Authoring Workflow
-
 1. Find the existing owner and its unique Registry path match.
 2. Use the bound template and the profile's identity contract.
 3. Write the minimum document that answers the stage question.
@@ -175,7 +173,7 @@ reference is not a link and follows the consumer's contract.
 
 ### 적용 방법
 
-Follow the [Authoring Workflow](#authoring-workflow) with the
+Follow the [authoring workflow](#상태-전이-및-승인-절차) with the
 [Stage Ownership](#stage-ownership) and
 [Identity and Path Rules](#identity-and-path-rules).
 

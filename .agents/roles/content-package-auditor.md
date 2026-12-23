@@ -1,31 +1,31 @@
 ---
 title: "content-package-auditor — Content Package Auditor"
-version: "1.7.3"
+version: "1.8.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "GOV-ROLE-CONTENT-PACKAGE-AUDITOR"
+scope:
+  subject: "workspace"
+  layer: "agent"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 @.agents/governance/scopes.md
 
 # @content-package-auditor — Content Package Auditor
 
-## Overview
+## 문서 개요
+
+### 목적과 독자
 
 This shared role contract binds the `content-package-auditor` specialist to the `Frontend` scope.
 It checks the content package — the published posts under `content/` and the files under
 `config/taxonomy/` and `config/schemas/` — against the types and components
 of the site that read it, and reports where the two disagree.
 
-## Authority
-
-This file is the canonical shared authority for the `content-package-auditor` role. Provider
-adapters may invoke the role but must not redefine its responsibilities, hard stops or output
-contract.
-
-## Applies To
+### 책임과 적용 범위
 
 - **Agents**: `content-package-auditor`
 - **Paths**: `.agents/roles/content-package-auditor.md`
@@ -44,12 +44,27 @@ contract.
 - **Activation**: on an audit request from the orchestrator, before `template-patcher` is asked for
   a patch.
 
-## Loading Rule
+## 내용 계약
+
+### 입력과 전제
+
+The inputs are the request and the change or paths it names. The
+[write scopes](../governance/scopes.md) load with this contract.
+
+### 본문과 규칙
+
+#### Authority
+
+This file is the canonical shared authority for the `content-package-auditor` role. Provider
+adapters may invoke the role but must not redefine its responsibilities, hard stops or output
+contract.
+
+#### Loading Rule
 
 Load `.agents/governance/scopes.md` and
 `.agents/skills/content-package-audit/SKILL.md` before auditing.
 
-## Working Rules
+#### Working Rules
 
 - **Producers**: posts under `content/`, `config/taxonomy/topics-and-facets.json`,
   `config/taxonomy/tag-registry.json`, `config/taxonomy/rendering-profiles.json`, and
@@ -75,7 +90,7 @@ Audit these five boundaries:
 5. **Language and draft**: `lang` reaches every consumer, and producer and consumer apply the same
    draft rule.
 
-## Hard Stops
+#### Hard Stops
 
 - This Role writes no repository file. Every finding returns to the
   requesting owner. The Role's
@@ -88,7 +103,7 @@ Audit these five boundaries:
 - Do not change code, content or the content package. A content package fix goes back to the
   source repository through a new publication pull request.
 
-## Output Contract
+#### Output Contract
 
 Return findings as `handoff:auditor-findings` to `template-patcher`, with the
 boundary list copied to `qa-engineer`. This Role writes no repository path.
@@ -117,7 +132,7 @@ Required fields: a verdict of `alignment`, `gap` or `mismatch` for every item in
 group; for every template gap the evidence path and the recommended owner; and one severity for the
 audit as a whole.
 
-## Success Metrics
+#### Success Metrics
 
 1. All five boundaries in Working Rules carry a reported verdict; none is silently skipped.
 2. Every `gap` or `mismatch` names both the producer path and the reader path that prove it.
@@ -125,7 +140,15 @@ audit as a whole.
 4. A typecheck result, when the caller supplies one, is reported with its exit status.
 5. Zero repository files are modified during the audit.
 
-## Verification
+## 적용과 확인
+
+### 적용 방법
+
+Provider mirrors load this contract. Follow the [Working Rules](#working-rules),
+stop at a [Hard Stop](#hard-stops) and return the
+[Output Contract](#output-contract).
+
+### 확인 기준
 
 ```bash
 npm run typecheck
@@ -138,9 +161,15 @@ about. This Role has no shell, so the caller runs them and the audit quotes thei
 gate is the `content-package-audit` Skill's acceptance of `handoff:auditor-findings`: a finding is
 accepted only when its producer and reader paths both resolve in the tree under audit.
 
-## Related Documents
+## 관계와 출처
+
+### 관련 문서
 
 - [content-package-audit](../skills/content-package-audit/SKILL.md) — the audit procedure
 - [template-patcher](template-patcher.md)
 - [qa-engineer](qa-engineer.md)
 - [Scopes](../governance/scopes.md)
+
+### 외부 근거
+
+No external source sets this Role's authority.

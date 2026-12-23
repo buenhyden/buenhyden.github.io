@@ -1,32 +1,34 @@
 ---
 title: "Codex Hook 전송"
-version: "1.2.9"
+version: "1.3.0"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
 updated: "2026-12-23"
+scope:
+  subject: "workspace"
+  layer: "workspace"
+adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
 # Codex Hook 전송
 
-## Service
+## 문서 개요
 
-### Purpose
+### 목적과 독자
 
 Codex Hook 전송의 안내 폴더입니다. 실행 스크립트와 이벤트 설정은 부모 폴더에 있으며
 이 폴더가 별도로 보유하지 않습니다.
 
 이 폴더의 소유자는 frontmatter의 `owner`인 `agent-runtime-engineer`입니다.
 
-### Interfaces
+### 책임과 적용 범위
 
-네이티브 전송과 루트·신뢰 조건은 [공급자 계약](../provider.md), 공통 행동은
-[하네스 정책](../../.agents/governance/harness.md)이 소유합니다. 어댑터는 정책이나
-처분을 결정하지 않습니다.
+이 폴더의 직접 자식과 쓰는 법을 안내합니다. 규칙과 승인은 연결한 정책이 소유합니다.
 
-## Usage
+## 내용 계약
 
-### Prerequisites
+### 입력과 전제
 
 Windows는 Git·Node로 부모 폴더의 `hook-runner.mjs`를 실행합니다. 정적 시작 코드는
 부모 셸의 인용·변수 확장을 막도록 data URL로 등록하며, Git 환경 정리의 원본은
@@ -36,7 +38,34 @@ POSIX는 `hook-runner.sh`와 bash·GNU `timeout`·Node를 사용합니다. Node.
 
 전송기는 자신의 위치로 물리 Git 루트를 구하고 `CODEX_PROJECT_DIR`이 있으면 그 경로가 같은 루트인지 확인하며, 다르면 `CODEX_PROJECT_DIR_MISMATCH`로 종료합니다. 중첩 호출은 `CODEX_HOOK_REENTRY`로 거부하고 공유 코어 외의 정책이나 처분을 결정하지 않습니다. 이 폴더는 실행 파일을 보유하지 않습니다.
 
-### Selected Start
+### 본문과 규칙
+
+#### Service
+
+##### Interfaces
+
+네이티브 전송과 루트·신뢰 조건은 [공급자 계약](../provider.md), 공통 행동은
+[하네스 정책](../../.agents/governance/harness.md)이 소유합니다. 어댑터는 정책이나
+처분을 결정하지 않습니다.
+
+#### Failure Handling
+
+현재 이 폴더를 운영하는 Runbook입니다. 전체 색인은 [운영 실행 절차 색인](../../docs/05.operations/03.runbooks/README.md)입니다.
+
+- [WS-QUA-0001 검증 Runbook](../../docs/00.workspace/04.quality/0001-validation.md): 변경 표면에 맞는 검증 선택과 실행
+
+문서 형식과 수명주기는 Stage 99와 현재 거버넌스 원본을 따릅니다.
+
+두 전송기는 실패한 코어의 부분 stdout을 폐기하고 성공 출력도 같은 닫힌 계약으로
+검사합니다. 코어 제한은 10초이고 네이티브 Hook 제한은 15초입니다.
+권한 거절 메시지는 비밀값이 없는 오류 코드로 실패 위치를 구별합니다.
+실패한 `PreToolUse`는 종료 코드 2, `PermissionRequest`는 구조화된 거절과 종료 코드 0을
+반환합니다. 다른 이벤트의 실패는 비영 종료입니다. 네이티브 호출·신뢰·실제 거절은
+정적 검사와 별도로 관찰합니다. 운영 소유자는 `agent-runtime-engineer`입니다.
+
+## 적용과 확인
+
+### 적용 방법
 
 Adapter Map:
 
@@ -61,26 +90,19 @@ Capability Bindings:
 [Hook 레지스트리](../../.agents/governance/hook-capability-registry.json)가 소유합니다.
 `allow`와 검증 경계는 [품질 정책](../../docs/00.workspace/04.quality/0002-quality.md)에서 확인합니다.
 
-## Checks
-
-### Readiness
+### 확인 기준
 
 ```bash
 node scripts/validation/validate-agent-imports.mjs
 node scripts/validation/validate-cross-links.mjs
 ```
 
-### Failure Handling
+## 관계와 출처
 
-현재 이 폴더를 운영하는 Runbook입니다. 전체 색인은 [운영 실행 절차 색인](../../docs/05.operations/03.runbooks/README.md)입니다.
+### 관련 문서
 
-- [WS-QUA-0001 검증 Runbook](../../docs/00.workspace/04.quality/0001-validation.md): 변경 표면에 맞는 검증 선택과 실행
+함께 읽을 문서는 위의 Interfaces와 적용 방법에서 연결합니다.
 
-문서 형식과 수명주기는 Stage 99와 현재 거버넌스 원본을 따릅니다.
+### 외부 근거
 
-두 전송기는 실패한 코어의 부분 stdout을 폐기하고 성공 출력도 같은 닫힌 계약으로
-검사합니다. 코어 제한은 10초이고 네이티브 Hook 제한은 15초입니다.
-권한 거절 메시지는 비밀값이 없는 오류 코드로 실패 위치를 구별합니다.
-실패한 `PreToolUse`는 종료 코드 2, `PermissionRequest`는 구조화된 거절과 종료 코드 0을
-반환합니다. 다른 이벤트의 실패는 비영 종료입니다. 네이티브 호출·신뢰·실제 거절은
-정적 검사와 별도로 관찰합니다. 운영 소유자는 `agent-runtime-engineer`입니다.
+외부 자료를 따르지 않습니다. 규칙은 연결한 저장소 문서가 소유합니다.

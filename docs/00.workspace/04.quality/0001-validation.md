@@ -1,10 +1,10 @@
 ---
 title: "검증 Runbook"
-version: "2.4.3"
+version: "2.5.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "WS-QUA-0001"
 scope:
   subject: "workspace"
@@ -52,26 +52,13 @@ Environment:
 
 ##### Unverified Conditions
 
-Former Title: Evidence
-
 로컬 PASS는 GitHub 호스트 CI의 결과, Pages 배포, 실제 사이트 상태를 증명하지 않는다. 공급자의 native
 Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰한 명령, 종료 코드, 실행하지 않은 이유를
 소유 Task나 PR에 남기며, 확인하지 못한 항목은 제한으로 기록한다.
 
 #### 단계별 검증 매트릭스
 
-##### Steps
-
-| Step | Action                                                    | Expected Result                                     | On Failure                               |
-| ---- | --------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------- |
-| 1    | 시작 상태와 런타임을 확인한다.                            | 현재 변경 목록과 `.nvmrc`와 같은 Node 판본          | 판본이 다르면 환경 정책에 따라 맞춘다.   |
-| 2    | 변경한 관심사에 맞는 개별 검사를 실행한다.                | 선택한 검사의 종료 코드와 결과                      | 실패를 고치고 같은 검사를 다시 실행한다. |
-| 3    | 콘텐츠나 공개 표면이 바뀌면 공개 경계 검사를 실행한다.    | 콘텐츠 계약, 초안 방지, 공개 문구 검사 통과         | 병합을 멈추고 소유자에게 넘긴다.         |
-| 4    | 생성물이 바뀌면 writer를 한 번 실행하고 check로 확인한다. | writer diff와 check 모드의 고정점                   | 생성 결과를 손으로 고치지 않는다.        |
-| 5    | 위험이 요구하면 build check나 smoke를 실행한다.           | 빌드, export 비교, 브라우저 검사 결과               | 실패한 단계와 로그를 기록한다.           |
-| 6    | 포맷과 Git diff를 확인한다.                               | `prettier --check`와 `git diff --check`가 깨끗하다. | 고친 뒤 다시 확인한다.                   |
-
-1. 시작 상태와 런타임을 확인한다.
+1. 시작 상태와 런타임을 확인한다. Node 판본이 `.nvmrc`와 다르면 환경 정책에 따라 맞춘다.
 
    ```bash
    git status --short
@@ -79,7 +66,7 @@ Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰�
    cat .nvmrc
    ```
 
-2. 변경한 관심사에 맞는 검사만 실행한다.
+2. 변경한 관심사에 맞는 검사만 실행한다. 실패하면 고친 뒤 같은 검사를 다시 실행한다.
 
    | 관심사                    | 검사 명령                                                                                                                                                       |
    | :------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -99,8 +86,9 @@ Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰�
 
 3. 콘텐츠나 공개 표면이 바뀌면 `validate:config-contracts`, `validate:draft-guard:strict`,
    `validate:content-structure`, `validate:boundary`, `test:contracts`를 함께 실행한다. 발행 PR은 이 다섯 검사가 기본이다.
-4. 생성물(`src/generated/image-manifest.json`, `public/search-index.{ko,en}.json`, 정적 RSS·사이트맵)만 단독 갱신할 때는 `npm run prebuild`를 실행하고, 정적 빌드를 함께 수행할 때는 `npm run build`가 `prebuild`를 1회 자동 실행하므로 중복 호출 없이 `npm run build` → `npm run verify:export`로 고정점을 확인한다.
-5. 위험이 요구하면 composed 검사를 고른다.
+   실패하면 병합을 멈추고 소유자에게 넘긴다.
+4. 생성물(`src/generated/image-manifest.json`, `public/search-index.{ko,en}.json`, 정적 RSS·사이트맵)만 단독 갱신할 때는 `npm run prebuild`를 실행하고, 정적 빌드를 함께 수행할 때는 `npm run build`가 `prebuild`를 1회 자동 실행하므로 중복 호출 없이 `npm run build` → `npm run verify:export`로 고정점을 확인한다. 생성 결과를 손으로 고치지 않는다.
+5. 위험이 요구하면 composed 검사를 고른다. 실패한 단계와 로그를 기록한다.
 
    | 검사                    | 포함 내용                                                                                                                                                                            |
    | :---------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -144,7 +132,7 @@ PASS로 읽지 않는다.
 
 ### 적용 방법
 
-변경 표면을 [Steps](#steps)의 관심사 표와 맞추고, 필요한 최소 검사를 실행한 뒤 실제 명령과 결과를 기록한다.
+변경 표면을 [단계별 검증 매트릭스](#단계별-검증-매트릭스)의 관심사 표와 맞추고, 필요한 최소 검사를 실행한 뒤 실제 명령과 결과를 기록한다.
 
 ### 확인 기준
 
