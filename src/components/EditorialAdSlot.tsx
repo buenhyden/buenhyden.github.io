@@ -130,7 +130,7 @@ export function BlogEditorialAdSlot({
 
   const minHeightClass =
     variant === "article-sidebar" || variant === "sidebar-companion"
-      ? "min-h-62.5" // 250px, the sidebar reservation in DESIGN.md
+      ? "min-h-ad-slot-sidebar"
       : "min-h-ad-slot";
 
   const consented = useAdConsent();

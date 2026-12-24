@@ -59,10 +59,9 @@ function ProfileSubNavBar({
     },
   ];
   // Wrap on phones too: the package's row scrolls sideways there and can hide the current page.
-  // Nothing scrolls then, so drop the edge fade, which would blur the last item.
   return (
     <SectionSubNav
-      className="*:flex-wrap *:mask-none!"
+      className="*:flex-wrap"
       ariaLabel={dict.nav.aboutSectionHeading}
       items={items.map((item) => ({ ...item, active: item.id === active }))}
     />

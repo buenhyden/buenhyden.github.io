@@ -136,6 +136,12 @@ export const koDictionary: BlogDictionary = {
     copyFailedLabel: "복사하지 못했습니다",
     zoomLabel: "그림 크게 보기",
     closeLabel: "닫기",
+    codeLabels: {
+      sourceLabel: "원본 보기",
+      wrapLabel: "줄 바꿈",
+      showAllLabel: "전체 {count}줄 보기",
+      showLessLabel: "접기",
+    },
   },
   about: {
     kicker: "About & Practice",
