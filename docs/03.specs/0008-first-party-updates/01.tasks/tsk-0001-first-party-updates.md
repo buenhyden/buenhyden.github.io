@@ -1,6 +1,6 @@
 ---
 title: "자사 패키지 갱신 기준 실행"
-version: "0.3.0"
+version: "0.3.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "doc-governor"
@@ -32,7 +32,7 @@ SPEC-0008의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ### 입력과 전제
 
 - 기준 커밋: `7b705872fd` (`dev`)
-- 근거: 운영자의 2026-12-24 요청 "요청사항에서 미구현/미완료된 작업이 있는지 검토해서 이어서 계속 진행한다". 이 요청은 초안 작성의 근거입니다. 운영자는 이어서 "SPEC-0008 승인 기록하고 정책 문서 고쳐서 로컬 커밋"하라고 지시했습니다. 이 지시로 Spec과 Plan 1.0.0을 승인했습니다. 그 뒤 push와 `dev` 대상 PR #183, 네 분야 리뷰를 지시했고, 리뷰 지적과 이전 문제 2건을 고쳐 push하고 다시 리뷰하라고 지시했습니다. Spec과 Plan 1.1.0의 문구와 병합은 아직 승인받지 않았습니다.
+- 근거: 운영자의 2026-12-24 요청 "요청사항에서 미구현/미완료된 작업이 있는지 검토해서 이어서 계속 진행한다". 이 요청은 초안 작성의 근거입니다. 운영자는 이어서 "SPEC-0008 승인 기록하고 정책 문서 고쳐서 로컬 커밋"하라고 지시했습니다. 이 지시로 Spec과 Plan 1.0.0을 승인했습니다. 그 뒤 push와 `dev` 대상 PR #183, 네 분야 리뷰를 지시했고, 리뷰 지적과 이전 문제 2건을 고쳐 push하고 다시 리뷰하라고 지시했습니다. Spec과 Plan 1.1.1의 문구와 병합은 아직 승인받지 않았습니다.
 
 ### 본문과 규칙
 
@@ -48,12 +48,13 @@ SPEC-0008의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - `WU-0001`: 유지보수 정책에 자사 패키지는 기다리지 않는다는 줄과 이유, 실패했을 때의 처리를 더했습니다. SDLC의 변경 종류 표에 patch와 minor의 기록을, 그 아래에 Spec이 필요한 경우를 적었습니다. 품질 정책에 `test:e2e`와 운영 화면 비교를 더했습니다. 다른 패키지의 7일과 14일은 그대로입니다.
 - `WU-0002`: GDE-0001의 갱신 절차가 세 정책을 가리키게 했습니다.
 - 리뷰: PR #183의 `9f206b7c88`을 읽기 전용 에이전트 네 개가 리뷰했고 가독성이 수정을 요청했습니다. 해시와 리뷰가 탈취된 배포본을 막는다는 과장된 문장을 지우고 배포본 확인을 절차에 넣었습니다. 면제가 두 패키지에만 적용됨을 밝히고, 검사 목록은 품질 정책 한 곳에만 두고, 가이드에 운영 화면 비교와 PR 기록 단계를 더했습니다.
+- 재리뷰: 고친 `e4e26ddff5`를 같은 에이전트 네 개가 다시 보고 모두 승인했으며, 앞선 지적은 모두 해결됐습니다. 새 MEDIUM 3건과 LOW 5건에 따라 머리말의 승인 범위, 멈출 조건과 한계, 가이드의 확인받는 방법과 명령, major의 화면 비교를 고쳤습니다. 이 마지막 수정은 에이전트가 다시 보지 않았습니다.
 - 이전 문제: PR 기록에 갱신 전후의 JS와 CSS 크기를 더하고, 배포 Runbook이 다른 검사를 안내하던 문장을 고쳤습니다.
 
 ##### Blockers and Decisions
 
 - 승인: 정책을 바꾸는 일이라 초안에서 멈췄고, 운영자가 2026-12-24에 Spec과 Plan을 승인한 뒤 고쳤습니다.
-- 문구: 리뷰에서 나온 배포본 확인과 면제 범위는 승인받은 Spec 1.0.0에 없던 내용이라 Spec과 Plan을 1.1.0으로 올렸습니다. 기다리지 않는다는 기준과 수용 기준 세 개는 그대로입니다. 운영자의 확인을 기다립니다.
+- 문구: 리뷰에서 나온 배포본 확인과 면제 범위는 승인받은 Spec 1.0.0에 없던 내용이라 Spec과 Plan을 1.1.0으로 올렸고, 재리뷰 뒤 문구를 다듬어 1.1.1이 됐습니다. 기다리지 않는다는 기준과 수용 기준 세 개는 그대로입니다. 운영자의 확인을 기다립니다. 생애주기 정책은 이때 `in-review`로 돌리게 하지만, 그러면 이미 시작한 Task의 상태와 맞지 않아 `approved`로 두고 승인받은 버전을 머리말에 적었습니다. 확인 전에는 병합하지 않습니다.
 - 순서: 버전 PR #181이 뒤처지지 않도록 0.10.8 릴리스를 기다렸습니다. 릴리스가 끝나 `dev`의 `dd31ebf2b0`을 이 브랜치에 반영했습니다.
 
 #### Verification Evidence
@@ -68,6 +69,7 @@ SPEC-0008의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0008-TSK-0001-EV-0004 | SPEC-0008-AC-0003                                       | SPEC-0008-PLAN-0001-WU-0002 | automated   | `dd31ebf2b0`와 커밋 전 작업 트리의 `docs/`                        | Stage 99 검사기 | `npm run validate:docs`, `validate-cross-links.mjs`, `audit-metadata-revision.mjs --staged`    | 0    | PASS   | [0001-design-system-usage.md](../../../05.operations/01.guides/0001-design-system-usage.md) | true     | none                       |
 | SPEC-0008-TSK-0001-EV-0005 | SPEC-0008-AC-0003                                       | SPEC-0008-PLAN-0001-WU-0002 | observation | `9f206b7c88`의 `package-lock.json`과 디자인 시스템 릴리스 3.2.0   | gh, openssl     | `gh release download v3.2.0`, `openssl dgst -sha512` (첨부된 두 파일의 해시가 lockfile과 같음) | 0    | PASS   | [0001-design-system-usage.md](../../../05.operations/01.guides/0001-design-system-usage.md) | true     | none                       |
 | SPEC-0008-TSK-0001-EV-0006 | SPEC-0008-AC-0001, SPEC-0008-AC-0002, SPEC-0008-AC-0003 | SPEC-0008-PLAN-0001-WU-0001 | automated   | `9f206b7c88`과 리뷰 지적을 고친 작업 트리의 `docs/`               | Stage 99 검사기 | `npm run validate:docs`, `validate-cross-links.mjs`, `audit-metadata-revision.mjs --staged`    | 0    | PASS   | [0001-maintenance.md](../../../00.workspace/06.maintenance/0001-maintenance.md)             | true     | none                       |
+| SPEC-0008-TSK-0001-EV-0007 | SPEC-0008-AC-0001, SPEC-0008-AC-0002, SPEC-0008-AC-0003 | SPEC-0008-PLAN-0001-WU-0001 | automated   | `e4e26ddff5`와 재리뷰 지적을 고친 작업 트리의 `docs/`             | Stage 99 검사기 | `npm run validate:docs`, `validate-cross-links.mjs`, `audit-metadata-revision.mjs --staged`    | 0    | PASS   | [0001-maintenance.md](../../../00.workspace/06.maintenance/0001-maintenance.md)             | true     | none                       |
 
 ##### Resolution Links
 
@@ -77,15 +79,15 @@ SPEC-0008의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                                                                                                                                   | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0008-AC-0001 | undecided | pending    | SPEC-0008-TSK-0001-EV-0002, SPEC-0008-TSK-0001-EV-0003, SPEC-0008-TSK-0001-EV-0006                                                         | none     | none        | SPEC-0008-TSK-0001 | none          |
-| SPEC-0008-AC-0002 | undecided | pending    | SPEC-0008-TSK-0001-EV-0002, SPEC-0008-TSK-0001-EV-0003, SPEC-0008-TSK-0001-EV-0006                                                         | none     | none        | SPEC-0008-TSK-0001 | none          |
-| SPEC-0008-AC-0003 | undecided | pending    | SPEC-0008-TSK-0001-EV-0002, SPEC-0008-TSK-0001-EV-0003, SPEC-0008-TSK-0001-EV-0004, SPEC-0008-TSK-0001-EV-0005, SPEC-0008-TSK-0001-EV-0006 | none     | none        | SPEC-0008-TSK-0001 | none          |
+| Criterion         | Intent    | Acceptance | Evidence                                                                                                                                                               | Decision | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | --------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- | ------------------ | ------------- |
+| SPEC-0008-AC-0001 | undecided | pending    | SPEC-0008-TSK-0001-EV-0002, SPEC-0008-TSK-0001-EV-0003, SPEC-0008-TSK-0001-EV-0006, SPEC-0008-TSK-0001-EV-0007                                                         | none     | none        | SPEC-0008-TSK-0001 | none          |
+| SPEC-0008-AC-0002 | undecided | pending    | SPEC-0008-TSK-0001-EV-0002, SPEC-0008-TSK-0001-EV-0003, SPEC-0008-TSK-0001-EV-0006, SPEC-0008-TSK-0001-EV-0007                                                         | none     | none        | SPEC-0008-TSK-0001 | none          |
+| SPEC-0008-AC-0003 | undecided | pending    | SPEC-0008-TSK-0001-EV-0002, SPEC-0008-TSK-0001-EV-0003, SPEC-0008-TSK-0001-EV-0004, SPEC-0008-TSK-0001-EV-0005, SPEC-0008-TSK-0001-EV-0006, SPEC-0008-TSK-0001-EV-0007 | none     | none        | SPEC-0008-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-Spec과 Plan 1.1.0의 문구 확인, 운영자의 최종 diff 검토, 기준의 수용이 남아 있습니다.
+Spec과 Plan 1.1.1의 문구 확인, 운영자의 최종 diff 검토, 기준의 수용이 남아 있습니다.
 
 #### Handoff
 
@@ -95,7 +97,7 @@ Spec과 Plan 1.1.0의 문구 확인, 운영자의 최종 diff 검토, 기준의 
 
 ##### Next Owner
 
-운영자가 1.1.0의 문구와 기준의 수용, PR #183의 병합을 결정합니다.
+운영자가 1.1.1의 문구와 기준의 수용, PR #183의 병합을 결정합니다.
 
 ## 적용과 확인
 

@@ -1,6 +1,6 @@
 ---
 title: "Workspace Maintenance Policy"
-version: "2.2.1"
+version: "2.2.2"
 type: "governance/workspace-maintenance-guide"
 status: "active"
 owner: "doc-governor"
@@ -76,7 +76,9 @@ raises keeps its waiting period.
 The lockfile hash only records the file npm received, and a pull request diff
 does not show what is inside a package. So before the update is used, match the
 published files to the release in `buenhyden/hy.design-system` and read what
-changed. This does not detect a release made through the operator's own account.
+changed. Stop the update if the hashes differ or a change cannot be explained.
+Matching hashes do not reveal a release made through the operator's account or a
+compromised release workflow, and reading the changes can miss hidden code.
 The update is High tier, which includes the operator's final diff review.
 
 The [SDLC](../03.process/0001-sdlc.md) owns the record an update needs, the

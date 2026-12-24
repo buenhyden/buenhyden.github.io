@@ -1,6 +1,6 @@
 ---
 title: "자사 패키지 갱신 기준"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "architect"
@@ -10,7 +10,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
-adoption: "Operator request on 2026-12-24: 요청사항에서 미구현/미완료된 작업이 있는지 검토해서 이어서 계속 진행한다; approved by the operator on 2026-12-24"
+adoption: "Operator request on 2026-12-24: 요청사항에서 미구현/미완료된 작업이 있는지 검토해서 이어서 계속 진행한다; version 1.0.0 approved by the operator on 2026-12-24, 1.1.1 awaits confirmation"
 ---
 
 # 자사 패키지 갱신 기준
@@ -55,7 +55,7 @@ lockfile의 해시는 받은 파일의 값을 기록할 뿐이고 PR diff에는 
 
 다음은 범위 밖입니다.
 
-- 운영자의 계정이 탈취되어 릴리스까지 위조되는 경우는 다루지 않습니다. 이 기준으로는 알아낼 수 없습니다.
+- 운영자의 계정이나 디자인 시스템의 릴리스 workflow가 탈취되어 릴리스까지 위조되는 경우는 다루지 않습니다. 해시가 서로 같아 알아낼 수 없고, 달라진 내용을 읽어도 숨긴 코드는 놓칠 수 있습니다.
 - Dependabot 설정은 바꾸지 않습니다. 지금도 자사 패키지를 갱신하지 않습니다.
 - 디자인 시스템 저장소의 배포 절차는 다루지 않습니다.
 
@@ -66,7 +66,7 @@ lockfile의 해시는 받은 파일의 값을 기록할 뿐이고 PR diff에는 
 | 갱신            | 대기 | 기록                                                                                                        | 검사                                                           |
 | --------------- | ---- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | patch, minor    | 없음 | PR 본문: 바뀐 화면과 동작, 지운 우회 코드, 남긴 우회 코드와 그 이유, 배포본 확인 결과, 전후의 JS와 CSS 크기 | 의존성 갱신 검사와 `test:e2e`, 배포본 확인, 운영 화면과의 비교 |
-| major           | 없음 | Spec, Plan, Task. 패키지의 `MIGRATION_NOTES.json`을 먼저 읽음                                               | Spec이 고른 검사와 `test:e2e`, 배포본 확인                     |
+| major           | 없음 | Spec, Plan, Task. 패키지의 `MIGRATION_NOTES.json`을 먼저 읽음                                               | patch, minor의 검사와 Spec이 고른 검사                         |
 | 다른 npm 패키지 | 기존 | 기존                                                                                                        | 기존                                                           |
 
 - 대기 면제는 두 패키지에만 적용합니다. 갱신이 새로 들여오거나 올리는 다른 패키지에는 7일과 14일이 그대로 적용됩니다.

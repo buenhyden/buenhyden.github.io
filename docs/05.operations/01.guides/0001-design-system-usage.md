@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.11.0"
+version: "1.11.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -124,14 +124,14 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 갱신 시기는 [유지보수 정책](../../00.workspace/06.maintenance/0001-maintenance.md), 필요한 기록과 Spec이 필요한 경우는 [SDLC](../../00.workspace/03.process/0001-sdlc.md), 검사는 [품질 정책](../../00.workspace/04.quality/0002-quality.md)이 정합니다. 이 절은 그 기준을 실행하는 순서를 다룹니다.
 
-1. 나중에 비교할 수 있게 `npm run build`를 실행해 8번의 명령으로 JS와 CSS의 전체 크기를 적어 두고, `package-lock.json`과 `node_modules/@buenhyden` 폴더를 `.workspace/`에 복사합니다. 그다음 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact --ignore-scripts @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
+1. 실행 중인 개발 서버를 끕니다. 나중에 비교할 수 있게 `npm run build`를 실행해 8번의 명령으로 JS와 CSS의 전체 크기를 적어 두고, `package.json`과 `package-lock.json`을 `.workspace/`에, 두 패키지를 지금 버전(A.B.C) 이름의 새 폴더에 복사합니다: `cp -r node_modules/@buenhyden .workspace/ds-A.B.C`. 그다음 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact --ignore-scripts @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
 2. `git diff package-lock.json`을 확인합니다. 두 패키지만 바뀌었고 `node_modules/@buenhyden/design-system` 항목에 `peerDependenciesMeta`가 남아 있으면 3번으로 갑니다. GitHub Packages 레지스트리가 이 선택 의존성 표시를 돌려주지 않아, 1번이 React Native 등 쓰지 않는 패키지까지 넣을 수 있습니다(`buenhyden/hy.design-system#112`). 그때는 다음과 같이 다시 만듭니다.
    - 1번에서 npm이 쓴 두 패키지의 항목(`node_modules/@buenhyden/…`)을 따로 복사하고, `package-lock.json`을 1번에서 복사해 둔 것으로 되돌립니다.
    - 맨 위 `packages[""]`의 두 버전과 두 패키지의 항목을 복사해 둔 값으로 바꿉니다. 해시는 npm이 쓴 값을 옮기기만 하고 직접 고치지 않습니다.
    - `design-system` 항목에 설치된 `node_modules/@buenhyden/design-system/package.json`의 `peerDependenciesMeta`를 그대로 넣고 `npm install --package-lock-only`를 실행합니다.
    - 다시 확인합니다. 새 버전의 `dependencies`에 새로 생기거나 바뀐 패키지는 정상이지만, 유지보수 정책의 대기 기간이 그대로 적용됩니다. 그 기간이 지나지 않았으면 갱신을 미룹니다. 그 밖의 변경이나 `node_modules/react-native`가 남아 있으면 커밋하지 말고 원인을 찾습니다.
-3. 새 패키지의 코드를 실행하기 전에 배포본을 확인합니다. 하나라도 설명할 수 없으면 멈추고 `hy.design-system`의 릴리스를 확인합니다.
-   - `gh release view vX.Y.Z -R buenhyden/hy.design-system`에서 운영자가 아는 릴리스인지 봅니다.
+3. 새 패키지의 코드를 실행하기 전에 배포본을 확인합니다. 하나라도 설명할 수 없으면 멈추고 `hy.design-system`의 릴리스를 확인합니다. 이 단계나 2번에서 멈추거나 미룰 때는 `package.json`과 `package-lock.json`을 복사해 둔 것으로 되돌리고 `npm ci`를 실행해, 확인하지 않은 패키지가 남지 않게 합니다.
+   - `gh release view vX.Y.Z -R buenhyden/hy.design-system`의 버전, 작성자, 날짜를 운영자에게 보여 주고 직접 낸 릴리스가 맞는지 확인받습니다.
    - 릴리스에 첨부된 두 `.tgz`의 해시가 `package-lock.json`의 `integrity`와 같은지 비교합니다. 받은 파일은 비교에만 쓰고 설치하지 않습니다.
 
      ```bash
@@ -139,7 +139,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
      for f in .workspace/ds-release-X.Y.Z/*.tgz; do echo "$f sha512-$(openssl dgst -sha512 -binary "$f" | base64 -w0)"; done
      ```
 
-   - 1번에서 복사해 둔 두 패키지와 새 패키지를 비교합니다. `package.json`의 `scripts`, `dependencies`, `bin`과 `bin/` 폴더의 변경은 모두 읽고, `dist`에서는 릴리스 노트로 설명되지 않는 파일과 외부 주소로 보내는 요청을 찾습니다.
+   - `diff -r .workspace/ds-A.B.C node_modules/@buenhyden`으로 이전 버전과 비교합니다. `package.json`의 `scripts`, `dependencies`, `bin`과 `bin/` 폴더의 변경은 모두 읽고, `dist`에서는 릴리스 노트로 설명되지 않는 파일과 외부 주소로 보내는 요청을 찾습니다.
 4. `npm ci`를 실행하고 `.next/cache/webpack` 폴더를 지웁니다. 이전 버전의 캐시가 남으면 `next build --webpack`이 `WasmHash` 오류로 멈출 수 있습니다.
 5. 릴리스 노트를 읽고, 설치된 `dist`의 모든 `.d.ts` 파일에서 이름이 `Label`이나 `Labels`로 끝나는 prop의 목록을 1번에서 복사해 둔 것과 비교합니다. 파일 이름에 버전마다 바뀌는 해시가 있어 파일끼리 짝짓지 않고 전체 목록을 비교합니다. 사이트가 쓰는 부품에 새로 생긴 것은 `src/i18n`에서 넘깁니다(위 5절).
 6. 저장소에서 이전 버전 번호, 그리고 새 버전이 해결한 `buenhyden/hy.design-system` 이슈 번호와 예외 설명을 검색해 `DESIGN.md`, 실행 환경 정책, 이 가이드를 고칩니다. `CHANGELOG.md`와 `docs/03.specs`의 기록은 그대로 둡니다.
@@ -156,7 +156,7 @@ npm run verify:export
 npm run test:e2e
 ```
 
-8. 새 빌드를 운영 사이트와 비교합니다. 적어도 홈, 아카이브, 글 하나를 375px과 1440px에서 보고, 릴리스 노트가 바뀌었다고 한 화면도 봅니다. JS와 CSS의 전체 크기를 다시 재어 1번의 값과 비교합니다.
+8. `node scripts/test/serve-static-out.mjs`로 새 빌드(`out/`)를 `http://127.0.0.1:3000`에 띄워 운영 사이트와 비교합니다. 적어도 홈, 아카이브, 글 하나를 375px과 1440px에서 보고, 릴리스 노트가 바뀌었다고 한 화면도 봅니다. JS와 CSS의 전체 크기를 다시 재어 1번의 값과 비교합니다.
 
    ```bash
    find out/_next/static \( -name '*.js' -o -name '*.css' \) -exec cat {} + | wc -c
