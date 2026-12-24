@@ -3,11 +3,11 @@ name: "api-doc-standards"
 description: "Standards for documenting request and response contracts, auth, errors, and examples in technical docs. Use when writing or reviewing API reference or endpoint documentation."
 metadata:
   title: "API Documentation Standards"
-  version: "1.6.5"
+  version: "1.6.6"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2026-12-24"
   artifact_id: "GOV-SKILL-API-DOC-STANDARDS"
 ---
 
@@ -55,7 +55,7 @@ builds `public/search-index.ko.json` and `public/search-index.en.json`;
 static public artifacts, not authenticated server routes.
 
 - Request: `GET /search-index.ko.json` or `GET /search-index.en.json`, no request body or authentication header.
-- Response shape: JSON object with `version`, `locale`, `generatedAt`, `weights`, `documentCount` and a `documents` array.
+- Response shape: JSON object with `version`, `locale`, `weights`, `documentCount` and a `documents` array.
   `buildStaticSearchIndex` in `src/lib/content-loader.ts` produces it and `src/lib/client-search.ts` types it.
   Read the producer for exact fields; do not infer a schema from one item.
 - Missing artifact, non-success HTTP response or malformed JSON is a delivery

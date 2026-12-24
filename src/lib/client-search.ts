@@ -38,7 +38,6 @@ export interface ClientSearchDocument {
 export interface ClientStaticSearchIndex {
   version: string;
   locale: ClientLocaleCode;
-  generatedAt: string;
   weights: {
     title: number;
     tags: number;

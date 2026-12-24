@@ -125,6 +125,9 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       // The static page already holds the package's slot, not a stand-in.
       expect(container.querySelectorAll("aside")).toHaveLength(1);
       const served = container.querySelector("aside");
+      expect(container.firstElementChild?.getAttribute("data-ad-mode")).toBe(
+        "editorial-fallback",
+      );
 
       // Stored only now: the build that writes the static page cannot read it.
       window.localStorage.setItem("buenhyden-consent", "granted");
