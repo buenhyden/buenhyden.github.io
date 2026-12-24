@@ -472,6 +472,8 @@ test("a release is cut only for a version on main that has no tag", () => {
     release.indexOf("id: version") < release.indexOf("release-please-action@"),
     "the tag check must run before Release Please",
   );
+  // A failed lookup must stop the job, not leave the condition empty.
+  assert.doesNotMatch(release, /continue-on-error/);
   // The step spells out the tag that this configuration makes Release Please use.
   const config = JSON.parse(
     read(path.resolve(scriptDir, "../../release-please-config.json")),

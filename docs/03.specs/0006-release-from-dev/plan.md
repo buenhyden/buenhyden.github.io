@@ -1,6 +1,6 @@
 ---
 title: "dev에서 시작하는 릴리스 계획"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "architect"
@@ -53,19 +53,19 @@ adoption: "Operator request on 2026-12-24: A 방식의 SPEC-0006 초안(Spec, Pl
 
 ##### Work Units
 
-| Work Unit                   | Outcome                                                                              | Depends On                  | Owner                                                       | Write Scope                                                                                    | Acceptance                                              | Checks                       |
-| --------------------------- | ------------------------------------------------------------------------------------ | --------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------- |
-| SPEC-0006-PLAN-0001-WU-0001 | 계약 테스트를 먼저 바꾸고, 릴리스 workflow가 `main`에서 돌며 `dev`를 대상으로 삼는다 | none                        | [SPEC-0006-TSK-0001](01.tasks/tsk-0001-release-from-dev.md) | `.github/workflows/release.yml`, `.github/scripts/**`                                          | SPEC-0006-AC-0002, SPEC-0006-AC-0004                    | SPEC-0006-PLAN-0001-CHK-0001 |
-| SPEC-0006-PLAN-0001-WU-0002 | 정책, 절차, Runbook이 새 흐름과 예외를 설명한다                                      | SPEC-0006-PLAN-0001-WU-0001 | [SPEC-0006-TSK-0001](01.tasks/tsk-0001-release-from-dev.md) | `docs/00.workspace/**`, `docs/02.architecture/**`, `docs/03.specs/**`, `docs/05.operations/**` | SPEC-0006-AC-0005                                       | SPEC-0006-PLAN-0001-CHK-0004 |
-| SPEC-0006-PLAN-0001-WU-0003 | 승격 뒤 `main` 보호 규칙의 `strict`를 끄고 정책의 표와 맞는지 확인한다               | SPEC-0006-PLAN-0001-WU-0002 | [SPEC-0006-TSK-0001](01.tasks/tsk-0001-release-from-dev.md) | GitHub `main` 보호 규칙                                                                        | SPEC-0006-AC-0003                                       | SPEC-0006-PLAN-0001-CHK-0003 |
-| SPEC-0006-PLAN-0001-WU-0004 | 다음 실제 릴리스와 이어진 승격을 새 흐름으로 하고 결과를 기록한다                    | SPEC-0006-PLAN-0001-WU-0003 | [SPEC-0006-TSK-0001](01.tasks/tsk-0001-release-from-dev.md) | `docs/03.specs/**`                                                                             | SPEC-0006-AC-0001, SPEC-0006-AC-0002, SPEC-0006-AC-0003 | SPEC-0006-PLAN-0001-CHK-0002 |
+| Work Unit                   | Outcome                                                                                                | Depends On                  | Owner                                                       | Write Scope                                                                                    | Acceptance                                              | Checks                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------- |
+| SPEC-0006-PLAN-0001-WU-0001 | 계약 테스트를 먼저 바꾸고, 릴리스 workflow가 `main`에서 돌며 `dev`를 대상으로 삼는다                   | none                        | [SPEC-0006-TSK-0001](01.tasks/tsk-0001-release-from-dev.md) | `.github/workflows/release.yml`, `.github/scripts/**`                                          | SPEC-0006-AC-0002, SPEC-0006-AC-0004                    | SPEC-0006-PLAN-0001-CHK-0001 |
+| SPEC-0006-PLAN-0001-WU-0002 | 정책, 절차, Runbook이 새 흐름과 예외를 설명한다                                                        | SPEC-0006-PLAN-0001-WU-0001 | [SPEC-0006-TSK-0001](01.tasks/tsk-0001-release-from-dev.md) | `docs/00.workspace/**`, `docs/02.architecture/**`, `docs/03.specs/**`, `docs/05.operations/**` | SPEC-0006-AC-0005                                       | SPEC-0006-PLAN-0001-CHK-0004 |
+| SPEC-0006-PLAN-0001-WU-0003 | 승격 뒤 `main` 보호 규칙의 `strict`를 끄고, Git 정책의 임시 문장을 지우고, 정책의 표와 맞는지 확인한다 | SPEC-0006-PLAN-0001-WU-0002 | [SPEC-0006-TSK-0001](01.tasks/tsk-0001-release-from-dev.md) | GitHub `main` 보호 규칙, `docs/00.workspace/**`                                                | SPEC-0006-AC-0003                                       | SPEC-0006-PLAN-0001-CHK-0003 |
+| SPEC-0006-PLAN-0001-WU-0004 | 다음 실제 릴리스와 이어진 승격을 새 흐름으로 하고 결과를 기록한다                                      | SPEC-0006-PLAN-0001-WU-0003 | [SPEC-0006-TSK-0001](01.tasks/tsk-0001-release-from-dev.md) | `docs/03.specs/**`                                                                             | SPEC-0006-AC-0001, SPEC-0006-AC-0002, SPEC-0006-AC-0003 | SPEC-0006-PLAN-0001-CHK-0002 |
 
 ##### Dependency Edges
 
 - `WU-0001`과 `WU-0002`는 한 PR로 `dev`에 넣고 승격합니다. workflow는 `main`에 들어간 뒤에야 새 방식으로 돕니다. 그 승격 때 `main`의 0.10.7에는 이미 태그가 있어 릴리스가 생기지 않습니다.
 - `WU-0003`은 이 승격 뒤에 합니다. 먼저 끄면 옛 흐름의 동기화 누락을 막을 장치가 없습니다.
 - `WU-0004`는 버전을 올리는 변경(`feat`, `fix`)이 `dev`에 있을 때 시작합니다.
-- 되돌리기 전에, `dev`에 병합했지만 승격하지 않은 릴리스 PR이 있으면 먼저 승격해 태그를 만들거나 그 버전 변경도 함께 revert합니다. 옛 workflow는 `main`에 병합된 릴리스 PR만 찾으므로 그대로 두면 그 버전에 태그가 생기지 않습니다.
+- 되돌리기 전에, `dev`에 병합했지만 승격하지 않은 릴리스 PR이 있으면 먼저 승격해 태그를 만들거나 그 버전 변경도 함께 revert하고 그 PR의 `autorelease: pending` 라벨을 지웁니다. 옛 workflow는 `main`에 병합된 릴리스 PR만 찾으므로 그대로 두면 그 버전에 태그가 생기지 않습니다.
 - 되돌릴 때는 workflow와 문서 커밋을 revert해 승격하고, `strict`를 다시 켜고, `dev`에 열린 릴리스 PR을 닫고, `main`을 `dev`에 한 번 동기화합니다. 이미 만든 태그와 릴리스는 지우지 않습니다.
 
 #### Verification Plan
