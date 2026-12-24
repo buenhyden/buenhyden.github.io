@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.9.1"
+version: "2.10.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -46,12 +46,6 @@ Active Packages:
 | :------------------------------------------------- | :---------------------------------------------------------------------- |
 | [0006-release-from-dev/](./0006-release-from-dev/) | SPEC-0006 — 버전을 `dev`에서 올리고 승격 한 번으로 배포와 릴리스를 끝냄 |
 
-Completed Packages Awaiting Retirement:
-
-| Path                                               | Purpose                                                             |
-| :------------------------------------------------- | :------------------------------------------------------------------ |
-| [0007-localized-labels/](./0007-localized-labels/) | SPEC-0007 — 화면에 보이거나 낭독되는 라벨을 그 화면의 언어로 제공함 |
-
 Retired Documents:
 
 | Identifier | Established                                                                                                                                                                                                                              | Current owner                                                                                                                                                                                                |
@@ -61,6 +55,7 @@ Retired Documents:
 | SPEC-0003  | The standalone bilingual editorial blog: content and config contracts, Next.js static export with the shared design system, self-contained CI and Pages workflows, and governance aligned with them; completed and retired on 2026-12-21 | REQ-0006, PROD-AD-0006, PROD-ADR-0067, PROD-ADR-0081 and RUN-0003; [WS-PRJ-0001](../00.workspace/01.project/0001-workspace.md) and the [quality policy](../00.workspace/04.quality/0002-quality.md)          |
 | SPEC-0004  | The site's own interface parts replaced by design system components and tokens, with the package guard run by `npm run lint`; completed and retired on 2026-12-24                                                                        | [GDE-0001](../05.operations/01.guides/0001-design-system-usage.md) and [DESIGN.md](../../DESIGN.md)                                                                                                          |
 | SPEC-0005  | Entry pages that serve their title and body in the static HTML, and the export audit that keeps it so; completed and retired on 2026-12-24                                                                                               | [GDE-0002](../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md) and `scripts/audit/verify-static-export.mjs`                                                                          |
+| SPEC-0007  | Labels, control names and reading times in the language of the page, with browser and unit tests that keep them so; completed and retired on 2026-12-24                                                                                  | [GDE-0001](../05.operations/01.guides/0001-design-system-usage.md), `tests/e2e/functional-and-a11y.spec.ts` and `src/i18n`                                                                                   |
 
 ##### Owners
 
