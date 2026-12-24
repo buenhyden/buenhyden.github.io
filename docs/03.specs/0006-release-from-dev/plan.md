@@ -1,6 +1,6 @@
 ---
 title: "dev에서 시작하는 릴리스 계획"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "architect"
@@ -65,6 +65,7 @@ adoption: "Operator request on 2026-12-24: A 방식의 SPEC-0006 초안(Spec, Pl
 - `WU-0001`과 `WU-0002`는 한 PR로 `dev`에 넣고 승격합니다. workflow는 `main`에 들어간 뒤에야 새 방식으로 돕니다. 그 승격 때 `main`의 0.10.7에는 이미 태그가 있어 릴리스가 생기지 않습니다.
 - `WU-0003`은 이 승격 뒤에 합니다. 먼저 끄면 옛 흐름의 동기화 누락을 막을 장치가 없습니다.
 - `WU-0004`는 버전을 올리는 변경(`feat`, `fix`)이 `dev`에 있을 때 시작합니다.
+- 되돌리기 전에, `dev`에 병합했지만 승격하지 않은 릴리스 PR이 있으면 먼저 승격해 태그를 만들거나 그 버전 변경도 함께 revert합니다. 옛 workflow는 `main`에 병합된 릴리스 PR만 찾으므로 그대로 두면 그 버전에 태그가 생기지 않습니다.
 - 되돌릴 때는 workflow와 문서 커밋을 revert해 승격하고, `strict`를 다시 켜고, `dev`에 열린 릴리스 PR을 닫고, `main`을 `dev`에 한 번 동기화합니다. 이미 만든 태그와 릴리스는 지우지 않습니다.
 
 #### Verification Plan

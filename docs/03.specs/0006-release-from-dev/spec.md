@@ -1,6 +1,6 @@
 ---
 title: "dev에서 시작하는 릴리스"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "architect"
@@ -62,9 +62,9 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 ##### Failure Behavior
 
 - 릴리스 PR이 `dev`에는 있고 `main`에는 없을 때 다른 변경이 `main`에 들어오면 릴리스를 만들지 않습니다. 배포되지 않은 버전에는 태그가 생기지 않습니다.
-- 릴리스 생성이 실패하면 배포된 사이트는 그대로이고, workflow를 다시 실행해 만듭니다.
+- 릴리스 생성이 실패하면 배포된 사이트는 그대로이고, workflow를 다시 실행해 만듭니다. 태그가 생긴 뒤 버전 PR의 라벨 변경만 실패하면 다음 버전 PR이 열리지 않으므로, 작업 절차에 따라 라벨을 고치고 다시 실행합니다.
 - 릴리스 PR 없이 승격하면 사이트만 배포되고, 그 변경은 다음 릴리스 PR에 들어갑니다.
-- `strict`를 끄면 PR 검사 뒤 `main`이 바뀌어도 병합할 수 있습니다. 그래서 승격 직전에 `main`에만 있는 내용 커밋이 없는지 확인하고, 있으면 `dev`에 먼저 동기화합니다.
+- `strict`를 끄면 PR 검사 뒤 `main`이 바뀌어도 병합할 수 있습니다. 그래서 승격 직전에 `main`에만 있는 내용 커밋이 없는지 확인하고, 있으면 `dev`에 먼저 동기화합니다. `hotfix/*`와 `publication/*`은 병합 전에 `main`으로 최신화하고 검사를 다시 통과시킵니다.
 - `hotfix/*`와 `publication/*`은 `main`에 바로 들어가므로 지금처럼 `dev`에 동기화해야 합니다. 이 변경은 다음 릴리스 PR에서 버전에 들어갑니다.
 
 #### Acceptance Criteria

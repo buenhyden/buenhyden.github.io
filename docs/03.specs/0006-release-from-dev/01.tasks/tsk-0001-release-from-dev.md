@@ -1,6 +1,6 @@
 ---
 title: "dev에서 시작하는 릴리스 실행"
-version: "0.2.0"
+version: "0.3.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "devops-implementer"
@@ -32,7 +32,7 @@ SPEC-0006의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ### 입력과 전제
 
 - 기준 커밋: `3dcda97bc1` (`dev`)
-- 근거: 운영자의 2026-12-24 요청 "A 방식의 SPEC-0006 초안(Spec, Plan, Task)을 최신 dev에서 만든 새 feature/* 브랜치에 작성". 운영자는 이어서 "SPEC-0006의 Spec과 Plan을 승인한 것으로 기록하고, 1번과 2번(계약 테스트, 릴리스 workflow, 정책 문서)을 구현해 검증한 뒤 feature/release-from-dev 브랜치에 로컬 커밋"하라고 지시했습니다. push, PR, 보호 규칙 변경, 릴리스는 아직 승인받지 않았습니다.
+- 근거: 운영자의 2026-12-24 요청 "A 방식의 SPEC-0006 초안(Spec, Plan, Task)을 최신 dev에서 만든 새 feature/* 브랜치에 작성". 운영자는 이어서 "SPEC-0006의 Spec과 Plan을 승인한 것으로 기록하고, 1번과 2번(계약 테스트, 릴리스 workflow, 정책 문서)을 구현해 검증한 뒤 feature/release-from-dev 브랜치에 로컬 커밋"하라고 지시했습니다. 그 뒤 push와 `dev` 대상 PR #175, 리뷰, 지적 수정을 차례로 지시했습니다. 병합, 보호 규칙 변경, 릴리스는 아직 승인받지 않았습니다.
 
 ### 본문과 규칙
 
@@ -46,31 +46,36 @@ SPEC-0006의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 - `WU-0001`: 계약 테스트를 먼저 바꿔 실패를 확인한 뒤 `release.yml`을 고쳤습니다. 수동 실행을 더하고, `main`에서만 돌게 하고, 대상을 `dev`로 지정했습니다. `main`의 버전에 태그가 있으면 릴리스를 건너뛰는 단계를 넣었고, 테스트가 이 단계의 스크립트를 가짜 `gh`로 실행합니다. 조회가 실패하면 workflow가 멈춥니다.
 - `WU-0002`: Git, 품질, 승인 정책과 작업 절차, PROD-AD-0006, RUN-0003을 새 흐름으로 고쳤습니다. 옛 설명이 남아 있던 루트 `README.md`, `ci.yml`과 `pr-review-triage.mjs`의 주석도 고쳤습니다.
+- 리뷰: PR #175의 `bf881c03ce`를 읽기 전용 에이전트 네 개가 리뷰했고 아키텍처와 가독성이 수정을 요청했습니다. 라벨이 남아 릴리스가 멈추는 경우의 복구, 버전 PR과 긴급 수정·발행 PR의 최신화, 동기화 순서, 되돌리기를 문서에 더하고 옛 문장을 고쳤습니다. workflow는 concurrency를 ref별로 나누고 기본 토큰을 읽기 전용으로 줄였으며, 계약 테스트는 단계 순서, 조회 주소, 태그 이름 설정까지 확인합니다.
 - `WU-0003`, `WU-0004`: 시작하지 않았습니다.
 
 ##### Blockers and Decisions
 
 - 설계: 운영자에게 처음 설명한 A 방식은 토큰을 `dev`에도 열고 태그 단계를 따로 만드는 것이었습니다. Release Please의 코드를 읽어, `main`에서 돌리며 `target-branch`만 `dev`로 지정하면 둘 다 필요 없음을 확인하고 이 방식으로 바꿨습니다. 대신 승격 전 수동 실행이 한 번 필요합니다.
 - 미확인: 이 방식은 코드로만 확인했고 실제로 실행해 보지 않았습니다. `WU-0004`에서 확인합니다.
-- 승인 필요: `WU-0003`의 보호 규칙 변경은 Protected state라 따로 승인받습니다. 그때까지 Git 정책의 표(`strict: false`)와 실제 `main` 설정(`strict: true`)이 다릅니다.
+- 결정: 라벨 복구는 드문 실패라 자동화하지 않고 절차로 둡니다. Spec과 Plan은 1.0.1에서 실패 처리와 되돌리기 문구를 보완했고 수용 기준은 바꾸지 않았습니다. 이 문구는 운영자의 확인이 필요합니다.
+- 승인 필요: `WU-0003`의 보호 규칙 변경은 Protected state라 따로 승인받습니다. 그때까지 Git 정책의 표(`strict: false`)와 실제 `main` 설정(`strict: true`)이 다르며, 정책에도 이 차이를 적었습니다.
 - 범위: Plan은 SDLC와 용어집도 고친다고 적었지만, 두 문서의 문장은 새 흐름에서도 맞아 고치지 않았습니다.
 
 #### Verification Evidence
 
 ##### Results
 
-| Evidence ID                | Criteria                                                | Work Unit                   | Method      | Input                                            | Tool and Config                | Command                                                                                       | Exit | Result  | Location                                                                                         | Required | Resolves                   |
-| -------------------------- | ------------------------------------------------------- | --------------------------- | ----------- | ------------------------------------------------ | ------------------------------ | --------------------------------------------------------------------------------------------- | ---- | ------- | ------------------------------------------------------------------------------------------------ | -------- | -------------------------- |
-| SPEC-0006-TSK-0001-EV-0001 | SPEC-0006-AC-0002, SPEC-0006-AC-0004                    | SPEC-0006-PLAN-0001-WU-0001 | automated   | `3dcda97bc1`와 새 테스트만 더한 작업 트리        | node:test, Node 26.13.1        | `npm run test:workflows` (20개 중 2개 실패)                                                   | 1    | FAIL    | [validate-pages-workflow.test.mjs](../../../../.github/scripts/validate-pages-workflow.test.mjs) | true     | none                       |
-| SPEC-0006-TSK-0001-EV-0002 | SPEC-0006-AC-0002, SPEC-0006-AC-0004                    | SPEC-0006-PLAN-0001-WU-0001 | automated   | `3dcda97bc1`와 커밋 전 작업 트리                 | node:test, Node 26.13.1        | `npm run test:workflows` (20개 통과)                                                          | 0    | PASS    | [validate-pages-workflow.test.mjs](../../../../.github/scripts/validate-pages-workflow.test.mjs) | true     | SPEC-0006-TSK-0001-EV-0001 |
-| SPEC-0006-TSK-0001-EV-0003 | SPEC-0006-AC-0002                                       | SPEC-0006-PLAN-0001-WU-0001 | observation | `main`의 버전 0.10.7과 GitHub 태그, `3dcda97bc1` | GitHub REST API                | workflow의 `gh api` 조회 두 개를 읽기 전용으로 실행 (0.10.7은 태그 있음, 없는 버전은 빈 목록) | 0    | PASS    | [release.yml](../../../../.github/workflows/release.yml)                                         | true     | none                       |
-| SPEC-0006-TSK-0001-EV-0004 | SPEC-0006-AC-0005                                       | SPEC-0006-PLAN-0001-WU-0002 | automated   | `3dcda97bc1`와 커밋 전 작업 트리의 `docs/`       | Stage 99 검사기, Node 26.13.1  | `npm run validate:docs`, `validate-cross-links.mjs`                                           | 0    | PASS    | [0004-git.md](../../../00.workspace/03.process/0004-git.md)                                      | true     | none                       |
-| SPEC-0006-TSK-0001-EV-0005 | SPEC-0006-AC-0003                                       | SPEC-0006-PLAN-0001-WU-0003 | observation | 설정 변경 전                                     | GitHub API                     | `gh api` 보호 규칙 조회                                                                       | none | NOT_RUN | [0004-git.md](../../../00.workspace/03.process/0004-git.md)                                      | true     | none                       |
-| SPEC-0006-TSK-0001-EV-0006 | SPEC-0006-AC-0001, SPEC-0006-AC-0002, SPEC-0006-AC-0003 | SPEC-0006-PLAN-0001-WU-0004 | observation | 첫 릴리스 전                                     | GitHub Actions, Release Please | `gh run list`, `gh release view`, `git merge-base --is-ancestor`                              | none | NOT_RUN | [release.yml](../../../../.github/workflows/release.yml)                                         | true     | none                       |
+| Evidence ID                | Criteria                                                | Work Unit                   | Method      | Input                                               | Tool and Config                | Command                                                                                       | Exit | Result  | Location                                                                                         | Required | Resolves                   |
+| -------------------------- | ------------------------------------------------------- | --------------------------- | ----------- | --------------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------- | ---- | ------- | ------------------------------------------------------------------------------------------------ | -------- | -------------------------- |
+| SPEC-0006-TSK-0001-EV-0001 | SPEC-0006-AC-0002, SPEC-0006-AC-0004                    | SPEC-0006-PLAN-0001-WU-0001 | automated   | `3dcda97bc1`와 새 테스트만 더한 작업 트리           | node:test, Node 26.13.1        | `npm run test:workflows` (20개 중 2개 실패)                                                   | 1    | FAIL    | [validate-pages-workflow.test.mjs](../../../../.github/scripts/validate-pages-workflow.test.mjs) | true     | none                       |
+| SPEC-0006-TSK-0001-EV-0002 | SPEC-0006-AC-0002, SPEC-0006-AC-0004                    | SPEC-0006-PLAN-0001-WU-0001 | automated   | `3dcda97bc1`와 커밋 전 작업 트리                    | node:test, Node 26.13.1        | `npm run test:workflows` (20개 통과)                                                          | 0    | PASS    | [validate-pages-workflow.test.mjs](../../../../.github/scripts/validate-pages-workflow.test.mjs) | true     | SPEC-0006-TSK-0001-EV-0001 |
+| SPEC-0006-TSK-0001-EV-0003 | SPEC-0006-AC-0002                                       | SPEC-0006-PLAN-0001-WU-0001 | observation | `main`의 버전 0.10.7과 GitHub 태그, `3dcda97bc1`    | GitHub REST API                | workflow의 `gh api` 조회 두 개를 읽기 전용으로 실행 (0.10.7은 태그 있음, 없는 버전은 빈 목록) | 0    | PASS    | [release.yml](../../../../.github/workflows/release.yml)                                         | true     | none                       |
+| SPEC-0006-TSK-0001-EV-0004 | SPEC-0006-AC-0005                                       | SPEC-0006-PLAN-0001-WU-0002 | automated   | `3dcda97bc1`와 커밋 전 작업 트리의 `docs/`          | Stage 99 검사기, Node 26.13.1  | `npm run validate:docs`, `validate-cross-links.mjs`                                           | 0    | PASS    | [0004-git.md](../../../00.workspace/03.process/0004-git.md)                                      | true     | none                       |
+| SPEC-0006-TSK-0001-EV-0005 | SPEC-0006-AC-0003                                       | SPEC-0006-PLAN-0001-WU-0003 | observation | 설정 변경 전                                        | GitHub API                     | `gh api` 보호 규칙 조회                                                                       | none | NOT_RUN | [0004-git.md](../../../00.workspace/03.process/0004-git.md)                                      | true     | none                       |
+| SPEC-0006-TSK-0001-EV-0006 | SPEC-0006-AC-0001, SPEC-0006-AC-0002, SPEC-0006-AC-0003 | SPEC-0006-PLAN-0001-WU-0004 | observation | 첫 릴리스 전                                        | GitHub Actions, Release Please | `gh run list`, `gh release view`, `git merge-base --is-ancestor`                              | none | NOT_RUN | [release.yml](../../../../.github/workflows/release.yml)                                         | true     | none                       |
+| SPEC-0006-TSK-0001-EV-0007 | SPEC-0006-AC-0002, SPEC-0006-AC-0004                    | SPEC-0006-PLAN-0001-WU-0001 | automated   | `bf881c03ce`와 보강한 테스트만 더한 작업 트리       | node:test, Node 26.13.1        | `npm run test:workflows` (20개 중 1개 실패)                                                   | 1    | FAIL    | [validate-pages-workflow.test.mjs](../../../../.github/scripts/validate-pages-workflow.test.mjs) | true     | none                       |
+| SPEC-0006-TSK-0001-EV-0008 | SPEC-0006-AC-0002, SPEC-0006-AC-0004                    | SPEC-0006-PLAN-0001-WU-0001 | automated   | `bf881c03ce`와 리뷰 지적을 고친 작업 트리           | node:test, Node 26.13.1        | `npm run test:workflows` (20개 통과)                                                          | 0    | PASS    | [validate-pages-workflow.test.mjs](../../../../.github/scripts/validate-pages-workflow.test.mjs) | true     | SPEC-0006-TSK-0001-EV-0007 |
+| SPEC-0006-TSK-0001-EV-0009 | SPEC-0006-AC-0005                                       | SPEC-0006-PLAN-0001-WU-0002 | automated   | `bf881c03ce`와 리뷰 지적을 고친 작업 트리의 `docs/` | Stage 99 검사기, Node 26.13.1  | `npm run validate:docs`, `validate-cross-links.mjs`                                           | 0    | PASS    | [0006-git-workflow.md](../../../00.workspace/03.process/0006-git-workflow.md)                    | true     | none                       |
 
 ##### Resolution Links
 
-`EV-0002`는 `EV-0001`과 같은 테스트를 workflow를 고친 뒤 실행한 결과입니다. `EV-0005`와 `EV-0006`은 아직 실행하지 않았습니다.
+`EV-0002`는 `EV-0001`과 같은 테스트를 workflow를 고친 뒤 실행한 결과입니다. `EV-0008`은 리뷰 뒤 보강한 테스트의 실패(`EV-0007`)를 workflow를 고쳐 해결한 결과입니다. `EV-0005`와 `EV-0006`은 아직 실행하지 않았습니다.
 
 #### Acceptance Decision
 
@@ -79,10 +84,10 @@ SPEC-0006의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | Criterion         | Intent    | Acceptance | Evidence                                                                           | Decision | Accepted By | Current Owner      | Reassigned To |
 | ----------------- | --------- | ---------- | ---------------------------------------------------------------------------------- | -------- | ----------- | ------------------ | ------------- |
 | SPEC-0006-AC-0001 | undecided | pending    | SPEC-0006-TSK-0001-EV-0006                                                         | none     | none        | SPEC-0006-TSK-0001 | none          |
-| SPEC-0006-AC-0002 | undecided | pending    | SPEC-0006-TSK-0001-EV-0002, SPEC-0006-TSK-0001-EV-0003, SPEC-0006-TSK-0001-EV-0006 | none     | none        | SPEC-0006-TSK-0001 | none          |
+| SPEC-0006-AC-0002 | undecided | pending    | SPEC-0006-TSK-0001-EV-0003, SPEC-0006-TSK-0001-EV-0006, SPEC-0006-TSK-0001-EV-0008 | none     | none        | SPEC-0006-TSK-0001 | none          |
 | SPEC-0006-AC-0003 | undecided | pending    | SPEC-0006-TSK-0001-EV-0005, SPEC-0006-TSK-0001-EV-0006                             | none     | none        | SPEC-0006-TSK-0001 | none          |
-| SPEC-0006-AC-0004 | undecided | pending    | SPEC-0006-TSK-0001-EV-0002                                                         | none     | none        | SPEC-0006-TSK-0001 | none          |
-| SPEC-0006-AC-0005 | undecided | pending    | SPEC-0006-TSK-0001-EV-0004                                                         | none     | none        | SPEC-0006-TSK-0001 | none          |
+| SPEC-0006-AC-0004 | undecided | pending    | SPEC-0006-TSK-0001-EV-0008                                                         | none     | none        | SPEC-0006-TSK-0001 | none          |
+| SPEC-0006-AC-0005 | undecided | pending    | SPEC-0006-TSK-0001-EV-0009                                                         | none     | none        | SPEC-0006-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
@@ -96,7 +101,7 @@ SPEC-0006의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Next Owner
 
-운영자가 push와 PR, 승격, `main` 보호 규칙 변경을 차례로 정합니다.
+운영자가 PR #175의 최종 diff 검토와 병합, 승격, `main` 보호 규칙 변경을 차례로 정합니다.
 
 ## 적용과 확인
 

@@ -431,6 +431,10 @@ test("release and labeler workflows pin their actions and guard their tokens", (
     /^ {10}skip-github-release: \$\{\{ steps\.version\.outputs\.tagged \}\}$/m,
   );
   assert.match(release, /^permissions: \{\}$/m);
+  // Release Please writes with its own token; the default token only reads.
+  assert.match(release, /^ {4}permissions:\n {6}contents: read\n {4}steps:$/m);
+  // Per ref: a run from another branch must not replace a waiting release.
+  assert.match(release, /^ {2}group: release-please-\$\{\{ github\.ref \}\}$/m);
   assert.match(release, /^ {4}environment: production$/m);
   assert.deepEqual(
     [...release.matchAll(/secrets\.([A-Z_]+)/g)].map((m) => m[1]),
@@ -464,6 +468,23 @@ test("a release is cut only for a version on main that has no tag", () => {
     .match(/id: version\n[\s\S]*?run: \|\n((?: {10}.*\n|\n)+)/)?.[1]
     .replace(/^ {10}/gm, "");
   assert.ok(script, "release.yml needs the version step");
+  assert.ok(
+    release.indexOf("id: version") < release.indexOf("release-please-action@"),
+    "the tag check must run before Release Please",
+  );
+  // The step spells out the tag that this configuration makes Release Please use.
+  const config = JSON.parse(
+    read(path.resolve(scriptDir, "../../release-please-config.json")),
+  );
+  assert.equal(config.packages["."]["package-name"], "buenhyden.github.io");
+  for (const key of [
+    "component",
+    "include-component-in-tag",
+    "include-v-in-tag",
+    "tag-separator",
+  ])
+    for (const level of [config, config.packages["."]])
+      assert.ok(!(key in level), `${key} changes the tag name`);
   // Windows bash has no /dev/stdout, so the run prints what it would record.
   const toOutput = ' >> "${GITHUB_OUTPUT}"';
   assert.ok(script.includes(toOutput));
@@ -476,8 +497,8 @@ test("a release is cut only for a version on main that has no tag", () => {
         `set -eo pipefail
 gh() {
   case "$2" in
-    */contents/*) echo 1.2.3 ;;
-    */git/matching-refs/tags/buenhyden.github.io-v1.2.3)
+    "repos/o/r/contents/.release-please-manifest.json?ref=abc") echo 1.2.3 ;;
+    "repos/o/r/git/matching-refs/tags/buenhyden.github.io-v1.2.3")
       [ -z "${fail}" ] || return 1
       echo "${tagRef}" ;;
     *) return 2 ;;
