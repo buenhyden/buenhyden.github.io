@@ -1,6 +1,6 @@
 ---
 title: "Git 작업 Runbook"
-version: "3.4.2"
+version: "3.4.3"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "devops-engineer"
@@ -105,7 +105,8 @@ PR과 병합("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`"):
 2. `gh workflow run release.yml --ref main`으로 버전 PR을 `dev`에 열거나 갱신하고, `gh run list --workflow release.yml`로 실행 결과를 확인한다. 버전을 올릴 변경이 없거나, 이미 `dev`에 병합한 버전 PR을 아직 승격하지 않았으면 PR이 생기지 않는다. 둘 다 아니면 5번의 라벨을 확인한다.
 3. 버전과 `CHANGELOG.md`만 바뀌었는지 보고 `ci` 통과와 운영자 승인 뒤 `dev`에 병합한다. 그 전에 `dev`가 바뀌었으면 2번을 다시 실행하고, 그래도 PR이 뒤처져 있으면 `gh pr update-branch <n>`으로 최신화한다. 병합 직전에 1번 확인을 되풀이한다. 병합한 뒤 `dev`에 들어온 변경은 같은 승격으로 배포되지만 다음 버전에 기록된다.
 4. `dev -> main` 승격 PR을 병합하면 배포, 태그, GitHub Release가 이어진다. `gh run list --branch main`과 `gh release view`로 확인한다.
-5. 배포는 됐는데 태그가 없으면 2번 명령으로 다시 실행한다. `gh pr list --state merged --label "autorelease: pending"`에 나온 버전 PR의 태그 `buenhyden.github.io-v<version>`이 이미 있으면 라벨만 바뀌지 않은 것이며, 다음 버전 PR이 열리지 않는다. 그 버전의 태그가 없으면 라벨을 바꾸지 않는다. 태그가 있을 때만 `gh pr edit <n> --remove-label "autorelease: pending" --add-label "autorelease: tagged"`로 바꾼 뒤 다시 실행한다. 재실행도 실패하면 멈추고 운영자에게 알리며, `gh release`로 직접 만들지 않는다.
+5. 배포는 됐는데 태그가 없으면 2번 명령으로 다시 실행한다. `gh pr list --state merged --label "autorelease: pending"`에 나온 버전 PR의 태그 `buenhyden.github.io-v<version>`이 이미 있으면 라벨만 바뀌지 않은 것이며, 다음 버전 PR이 열리지 않는다. 그 버전의 태그가 없으면 6번의 경우 말고는 라벨을 바꾸지 않는다. 태그가 있을 때만 `gh pr edit <n> --remove-label "autorelease: pending" --add-label "autorelease: tagged"`로 바꾼 뒤 다시 실행한다. 재실행도 실패하면 멈추고 운영자에게 알리며, `gh release`로 직접 만들지 않는다.
+6. 버전 PR을 `dev`에 병합했지만 승격하지 않고 되돌릴 때는, 버전 변경을 revert한 PR을 먼저 `dev`에 병합한다. 그다음 `gh pr edit <n> --remove-label "autorelease: pending"`으로 원래 버전 PR의 라벨을 지운다. 라벨이 남으면 다음 버전 PR이 열리지 않고, revert 없이 라벨을 지우면 그 버전에 태그가 생기지 않는다.
 
 발행 PR 확인:
 
