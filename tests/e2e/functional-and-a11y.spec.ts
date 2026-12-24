@@ -201,9 +201,10 @@ test.describe("Functional flows", () => {
           search.locator("xpath=..").getByRole("button"),
         ).toBeVisible();
       }
+      // A code block is named after its language, such as "python".
       const english = await page
         .locator(
-          "body :is([aria-label], [alt], [placeholder], [title]):not(iframe)",
+          "body :is([aria-label], [alt], [placeholder], [title]):not(iframe, .ds-code-scroll)",
         )
         .evaluateAll((elements) => {
           // A post may have an English title, and its card picture repeats it.

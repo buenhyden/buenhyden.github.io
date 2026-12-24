@@ -837,7 +837,13 @@ const SANITIZE_SCHEMA: NonNullable<Parameters<typeof rehypeSanitize>[0]> = {
       "className",
     ],
     pre: ["className", "style", "tabIndex", "dataLanguage", "dataTheme"],
-    code: ["className", "style", "dataLanguage"],
+    // Shiki writes the language as `class`, not `className`.
+    code: [
+      "className",
+      ["class", /^language-[\w+#.-]+$/],
+      "style",
+      "dataLanguage",
+    ],
     span: ["className", "style", "ariaHidden"],
     div: ["className", "dataHarmonizedMedia"],
   },
@@ -1005,6 +1011,7 @@ export async function renderSanitizedMarkdown(
       },
       defaultColor: false,
       fallbackLanguage: "text",
+      addLanguageClass: true,
     })
     .use(rehypeKatex)
     .use(rehypeSanitize, SANITIZE_SCHEMA)

@@ -27,7 +27,7 @@ floating navigation, command palette, and footer chrome are consumed from the
   - `@buenhyden/design-system/styles/prose.css` (`.ds-prose`, `.reader-article-prose`, `[data-reader-size]` scale, and Shiki `--shiki-light`/`--shiki-dark` code blocks)
   - `@buenhyden/design-system/styles/print-reader.css` (clean article printing)
 - `src/app/globals.css` holds only these imports and no rules of its own. `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
-- Small text that the site styles uses the ink tokens (`text-ink`, `text-ink-secondary`, `text-ink-muted`). There, accent and category colors mark only icons, borders, and soft backgrounds, because their light values do not all reach 4.5:1. Links in article bodies are the exception: `prose.css` gives them the category color, and the light `learning` and `travel` values stay below 4.5:1 until the design system changes them.
+- Small text that the site styles uses the ink tokens (`text-ink`, `text-ink-secondary`, `text-ink-muted`). There, accent and category colors mark only icons, borders, and soft backgrounds, because their light values do not all reach 4.5:1. Links in article bodies follow the same rule: `prose.css` gives the text the ink color and only the underline the category color.
 
 ## 2. Typography & Reading Accessibility
 

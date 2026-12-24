@@ -28,6 +28,8 @@ describe("Sanitized Bilingual Markdown Pipeline Integration (Shiki + rehype-sani
     expect(rendered.html).toContain('href="https://example.com/docs"');
     expect(rendered.html).toContain('href="mailto:hello@example.com"');
     expect(rendered.html).toContain("shiki");
+    // The design system names the code block after this class.
+    expect(rendered.html).toMatch(/<code class="[^"]*\blanguage-ts\b/);
     expect(rendered.headings[0]?.id).toBe("security-check");
   });
 

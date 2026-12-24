@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.8.0"
+version: "1.9.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -123,10 +123,15 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ###### 6. 디자인 시스템 버전 갱신 절차
 
 1. 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
-2. `package-lock.json`의 `node_modules/@buenhyden/design-system` 항목에 `peerDependenciesMeta`가 있는지 확인합니다. GitHub Packages 레지스트리가 이 값을 돌려주지 않아, 1번 뒤에는 빠져 있고 React Native 등 쓰지 않는 패키지가 함께 설치됩니다. 설치된 `node_modules/@buenhyden/design-system/package.json`의 `peerDependenciesMeta`를 그 항목에 그대로 옮기고 `npm install`을 다시 실행하면 npm이 정리합니다. 해시는 고치지 않습니다. lockfile에 `node_modules/react-native`가 없어야 합니다.
+2. `git diff package-lock.json`에서 두 패키지만 바뀌었는지 확인합니다. 그렇다면 3번으로 갑니다. GitHub Packages 레지스트리가 선택 의존성 표시(`peerDependenciesMeta`)를 돌려주지 않아, 1번이 React Native 등 쓰지 않는 패키지까지 넣을 수 있습니다(`buenhyden/hy.design-system#112`). 다른 패키지가 바뀌었다면 다음과 같이 다시 만듭니다.
+   - 1번에서 npm이 쓴 두 패키지의 항목(`node_modules/@buenhyden/…`)을 따로 복사하고, `package-lock.json`을 갱신 전 커밋의 내용으로 되돌립니다.
+   - 맨 위 `packages[""]`의 두 버전과 두 패키지의 항목을 새 값으로 바꿉니다. 해시는 npm이 쓴 값을 그대로 옮깁니다.
+   - `design-system` 항목에 설치된 `node_modules/@buenhyden/design-system/package.json`의 `peerDependenciesMeta`를 그대로 넣고 `npm install --package-lock-only`를 실행합니다.
+   - 다시 확인해 두 패키지 밖의 변경이나 `node_modules/react-native`가 남아 있으면 커밋하지 말고 원인을 찾습니다.
 3. `npm ci`를 실행하고 `.next/cache/webpack` 폴더를 지웁니다. 이전 버전의 캐시가 남으면 `next build --webpack`이 `WasmHash` 오류로 멈출 수 있습니다.
-4. 새 버전이 부품에 더한 라벨 prop을 찾아 `src/i18n`에서 넘깁니다(위 5절).
-5. 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
+4. 릴리스 노트를 읽고, `node_modules/@buenhyden/design-system/dist/react-web/index.d.ts`에서 이름이 `Label`이나 `Labels`로 끝나는 prop을 갱신 전과 비교합니다. 사이트가 쓰는 부품에 새로 생긴 것은 `src/i18n`에서 넘깁니다(위 5절).
+5. 저장소에서 이전 버전 번호, 그리고 새 버전이 해결한 `buenhyden/hy.design-system` 이슈 번호와 예외 설명을 검색해 `DESIGN.md`, 실행 환경 정책, 이 가이드를 고칩니다. `CHANGELOG.md`와 `docs/03.specs`의 기록은 그대로 둡니다.
+6. 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
 
 ```bash
 npm run lint
@@ -139,11 +144,11 @@ npm run verify:export
 npm run test:e2e
 ```
 
-6. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
+7. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
 
 ###### 7. 로컬 설치 절차
 
-패키지는 GitHub Packages 레지스트리에서 `npm ci`로만 받습니다. 릴리스 파일을 직접 풀거나 `package-lock.json`의 해시를 손으로 고치지 않습니다. 1~2단계는 PC마다 한 번, 토큰이 만료되면 다시 합니다.
+패키지는 GitHub Packages 레지스트리에서 `npm ci`로만 받습니다. 릴리스 파일을 직접 풀거나 `package-lock.json`을 손으로 고치지 않습니다. 버전을 올릴 때 위 갱신 절차의 2단계만 예외이며, 그때도 해시 값은 고치지 않습니다. 1~2단계는 PC마다 한 번, 토큰이 만료되면 다시 합니다.
 
 1. GitHub의 Settings → Developer settings → Personal access tokens → Tokens (classic)에서 토큰을 만듭니다. 권한은 `read:packages` 하나만 고르고 만료일을 정합니다. GitHub Packages는 fine-grained 토큰을 받지 않습니다.
 2. 자신의 터미널에서 아래 명령을 실행하고, 사용자 이름에 GitHub 계정, 비밀번호에 토큰을 입력합니다. npm이 토큰을 사용자 폴더의 `.npmrc`에 저장합니다. 토큰을 명령줄, 채팅, 저장소의 `.npmrc`에 쓰지 않습니다.
