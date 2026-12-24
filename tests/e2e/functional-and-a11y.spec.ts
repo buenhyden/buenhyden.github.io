@@ -251,6 +251,9 @@ test.describe("Functional flows", () => {
       page,
     }) => {
       await page.goto(route, { waitUntil: "networkidle" });
+      await expect(
+        page.getByText("대표 프로젝트", { exact: true }),
+      ).toHaveCount(0);
       const levels = await page
         .locator("#main-content")
         .locator("h1, h2, h3, h4")
