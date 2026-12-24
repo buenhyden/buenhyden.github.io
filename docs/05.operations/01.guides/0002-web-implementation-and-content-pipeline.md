@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.3.4"
+version: "1.3.5"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -96,7 +96,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 3. **정적 SEO·피드·검색 색인 생성 (`npm run generate:seo-search` -> `scripts/content/generate-static-seo-and-search.mjs`)**:
    - `trailingSlash: true` 정적 내보내기와 충돌하는 동적 `route.ts` 대신 순수 정적 파일을 `public/`에 생성합니다.
    - 출력 목록: `public/search-index.ko.json`, `public/search-index.en.json`, `public/rss.ko.xml`, `public/rss.en.xml`, `public/feed.xml`, `public/sitemap.xml`, `public/robots.txt`, `public/.nojekyll`.
-   - 같은 콘텐츠면 어느 컴퓨터에서 만들어도 결과가 같습니다. 피드와 사이트맵은 시간대가 없는 날짜를 UTC로 읽고, 날짜가 없거나 `2026-10-21`, `2026-10-21 09:00:00`, `2026-10-21T09:00:00+09:00` 같은 형식이 아니면 날짜를 생략합니다.
+   - 같은 콘텐츠면 어느 컴퓨터에서 만들어도 결과가 같습니다. 피드와 사이트맵은 시간대가 없는 날짜를 UTC로 읽고, 날짜가 없거나 `2026-10-21`, `2026-10-21 09:00:00`, `2026-10-21T09:00:00+09:00` 같은 형식이 아니거나 달력에 없는 날이면 날짜를 생략합니다.
 
 ###### 3. 핵심 라이브러리 책임 분리 (`src/lib/`, `src/i18n/`)
 
