@@ -13,7 +13,7 @@ numberCode: TECH-05
 content_kind: reference
 content_subkind: concept-reference
 categories:
-  - networking-communication
+  - dev
 tags:
   - http-protocol
   - api
