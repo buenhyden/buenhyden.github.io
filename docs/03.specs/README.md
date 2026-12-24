@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.14.0"
+version: "2.14.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -39,6 +39,12 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 #### Current Contents
 
 ##### Paths
+
+Active Packages:
+
+| Path                                               | Purpose                                                                         |
+| :------------------------------------------------- | :------------------------------------------------------------------------------ |
+| [0010-story-and-series/](./0010-story-and-series/) | SPEC-0010 — 별도 이야기 페이지를 시험하고, 늘어나는 글의 목록과 시리즈를 정돈함 |
 
 Retired Documents:
 
