@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.12.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.11.0...buenhyden.github.io-v0.12.0) (2026-12-24)
+
+
+### Features
+
+* **blog:** add a trial story page and lists that can grow ([4f275c5](https://github.com/buenhyden/buenhyden.github.io/commit/4f275c58e39779332eed06e7bfc05c22d9e3e102))
+* **blog:** add the trial story page ([cecc8fb](https://github.com/buenhyden/buenhyden.github.io/commit/cecc8fb70cc6f474c7901ffe2a943e2f92c1fcb2))
+* **blog:** page the archive and link the parts of a series ([6a5c59a](https://github.com/buenhyden/buenhyden.github.io/commit/6a5c59aeb0e9ecadeece117dbc9886f5d91cf0d5))
+* **content:** publish sql-index-design bilingual entry ([78d0eb8](https://github.com/buenhyden/buenhyden.github.io/commit/78d0eb8beb9c79495d4e93d904309512afd34fec))
+* **content:** publish sql-index-design bilingual entry ([c026b17](https://github.com/buenhyden/buenhyden.github.io/commit/c026b174d9f2a57a6d6fdcad67b4d92bacd08508))
+* **content:** publish transaction-boundaries bilingual entry ([c96dfe0](https://github.com/buenhyden/buenhyden.github.io/commit/c96dfe06a88a5a6c6cf0a2e86d77e350f724eef4))
+* **content:** publish transaction-boundaries bilingual entry ([867c319](https://github.com/buenhyden/buenhyden.github.io/commit/867c31932571d3af847dfa289c29653369d7ee5a))
+
+
+### Bug Fixes
+
+* **blog:** keep the story copy clear of the window on tablets ([4b7f521](https://github.com/buenhyden/buenhyden.github.io/commit/4b7f5212bbe54b40dfcb537629754bb78e1ddfbc))
+* **content:** name PostgreSQL in transaction-boundaries ([f375dad](https://github.com/buenhyden/buenhyden.github.io/commit/f375dad92ffacfe78370515fbc8be585e5095aba))
+* **design-system:** update the packages to 3.3.1 ([fac457b](https://github.com/buenhyden/buenhyden.github.io/commit/fac457bafa7e6cb4384ab1d746c46a1bcba4c76b))
+* **design-system:** update the packages to 3.3.1 ([f58a8da](https://github.com/buenhyden/buenhyden.github.io/commit/f58a8dac5299c6d4a8f63de4fa75abe0408190f0))
+
 ## [0.11.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.8...buenhyden.github.io-v0.11.0) (2026-12-24)
 
 
