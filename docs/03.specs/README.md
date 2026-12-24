@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.10.0"
+version: "2.11.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -42,9 +42,10 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 Active Packages:
 
-| Path                                               | Purpose                                                                 |
-| :------------------------------------------------- | :---------------------------------------------------------------------- |
-| [0006-release-from-dev/](./0006-release-from-dev/) | SPEC-0006 — 버전을 `dev`에서 올리고 승격 한 번으로 배포와 릴리스를 끝냄 |
+| Path                                                     | Purpose                                                                 |
+| :------------------------------------------------------- | :---------------------------------------------------------------------- |
+| [0006-release-from-dev/](./0006-release-from-dev/)       | SPEC-0006 — 버전을 `dev`에서 올리고 승격 한 번으로 배포와 릴리스를 끝냄 |
+| [0008-first-party-updates/](./0008-first-party-updates/) | SPEC-0008 — 자사 패키지를 기다리지 않고 올리는 조건과 기록, 검사를 정함 |
 
 Retired Documents:
 
