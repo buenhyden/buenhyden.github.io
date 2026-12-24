@@ -1,14 +1,16 @@
 ---
 name: Release Please
 
-# After a push reaches main, Release Please opens or updates the release pull
-# request (version and CHANGELOG.md). Merging that pull request tags the release.
+# Release Please opens or updates the release pull request (version and
+# CHANGELOG.md) against dev. Run this workflow on main before a promotion to
+# refresh that pull request. The promotion's push to main then tags the release.
 # The pull request runs CI like any other because it is opened with the
 # release token, not the default token.
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions: {}
 
@@ -19,7 +21,8 @@ concurrency:
 jobs:
   release-please:
     # RELEASE_PLEASE_TOKEN is a secret of the production environment, which
-    # only main may use.
+    # only main may use, so the workflow runs on main and targets dev.
+    if: github.ref == 'refs/heads/main'
     environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -27,10 +30,27 @@ jobs:
       contents: write
       pull-requests: write
     steps:
+      # A release pull request merged into dev but not promoted yet must not be
+      # tagged when a hotfix or publication reaches main first.
+      - name: Check whether main's version is already tagged
+        id: version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(gh api "repos/${GITHUB_REPOSITORY}/contents/.release-please-manifest.json?ref=${GITHUB_SHA}" --jq '.content | @base64d | fromjson | ."." // error("no version")')"
+          tag="buenhyden.github.io-v${version}"
+          # matching-refs matches by prefix and answers an empty list for no match.
+          refs="$(gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/tags/${tag}" --jq '.[].ref')"
+          if grep -qxF "refs/tags/${tag}" <<< "${refs}"; then tagged=true; else tagged=false; fi
+          echo "tagged=${tagged}" >> "${GITHUB_OUTPUT}"
+
       - name: Run release-please
         # googleapis/release-please-action@v5.0.0
         uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a
         with:
           manifest-file: .release-please-manifest.json
           config-file: release-please-config.json
+          target-branch: dev
+          skip-github-release: ${{ steps.version.outputs.tagged }}
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}

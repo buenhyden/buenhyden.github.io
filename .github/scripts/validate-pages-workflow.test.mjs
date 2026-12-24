@@ -420,7 +420,16 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
 
 test("release and labeler workflows pin their actions and guard their tokens", () => {
   const release = read(path.resolve(scriptDir, "../workflows/release.yml"));
-  assert.match(release, /^on:\n {2}push:\n {4}branches: \[main\]$/m);
+  assert.match(
+    release,
+    /^on:\n {2}push:\n {4}branches: \[main\]\n {2}workflow_dispatch:\n\n/m,
+  );
+  assert.match(release, /^ {4}if: github\.ref == 'refs\/heads\/main'$/m);
+  assert.match(release, /^ {10}target-branch: dev$/m);
+  assert.match(
+    release,
+    /^ {10}skip-github-release: \$\{\{ steps\.version\.outputs\.tagged \}\}$/m,
+  );
   assert.match(release, /^permissions: \{\}$/m);
   assert.match(release, /^ {4}environment: production$/m);
   assert.deepEqual(
@@ -447,4 +456,49 @@ test("release and labeler workflows pin their actions and guard their tokens", (
   for (const text of [release, labeler])
     for (const m of text.matchAll(/uses:\s*([^\s#]+)/g))
       assert.match(m[1], /^[^@\s]+@[a-f0-9]{40}$/);
+});
+
+test("a release is cut only for a version on main that has no tag", () => {
+  const release = read(path.resolve(scriptDir, "../workflows/release.yml"));
+  const script = release
+    .match(/id: version\n[\s\S]*?run: \|\n((?: {10}.*\n|\n)+)/)?.[1]
+    .replace(/^ {10}/gm, "");
+  assert.ok(script, "release.yml needs the version step");
+  // Windows bash has no /dev/stdout, so the run prints what it would record.
+  const toOutput = ' >> "${GITHUB_OUTPUT}"';
+  assert.ok(script.includes(toOutput));
+  // The stub answers the version, then the tag lookup; FAIL breaks the lookup.
+  const run = (tagRef, fail = "") =>
+    spawnSync(
+      "bash",
+      [
+        "-c",
+        `set -eo pipefail
+gh() {
+  case "$2" in
+    */contents/*) echo 1.2.3 ;;
+    */git/matching-refs/tags/buenhyden.github.io-v1.2.3)
+      [ -z "${fail}" ] || return 1
+      echo "${tagRef}" ;;
+    *) return 2 ;;
+  esac
+}
+GITHUB_REPOSITORY=o/r GITHUB_SHA=abc
+${script.replace(toOutput, "")}`,
+      ],
+      { encoding: "utf8" },
+    );
+  assert.match(
+    run("refs/tags/buenhyden.github.io-v1.2.3").stdout,
+    /^tagged=true$/m,
+  );
+  assert.match(run("").stdout, /^tagged=false$/m);
+  // 1.2.30 shares the prefix but is another version.
+  assert.match(
+    run("refs/tags/buenhyden.github.io-v1.2.30").stdout,
+    /^tagged=false$/m,
+  );
+  const failed = run("", "yes");
+  assert.notEqual(failed.status, 0);
+  assert.doesNotMatch(failed.stdout, /tagged=/);
 });

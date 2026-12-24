@@ -1,10 +1,10 @@
 ---
 title: "Git 작업 Runbook"
-version: "3.3.2"
+version: "3.4.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 artifact_id: "WS-PRC-0006"
 scope:
   subject: "workspace"
@@ -95,9 +95,16 @@ PR과 병합("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`"):
 
 1. 일반 개발은 최신 `dev`에서 `feature/<slug>` 브랜치를 생성해 작업하고, `gh pr create --base dev`로 통합 PR을 연다.
 2. PR 브랜치가 `dev`보다 뒤처졌으면 `gh pr update-branch <n>`으로 최신화한다. `gh pr checks <n>`으로 필수 검사 `ci` 통과를 확인하고 `gh pr merge <n> --merge --match-head-commit <sha> --delete-branch`로 `dev`에 병합한다.
-3. 배포할 준비가 되면 `gh pr create --base main --head dev`로 승격 PR을 열고 필수 검사 `ci`와 `validate` 통과를 확인한다. 이전 승격의 병합 커밋이 `dev`에 없으면 승격 PR이 뒤처져 막힌다. 이때 `gh pr update-branch`는 `dev`를 직접 바꾸므로 쓰지 않고, `main`을 병합한 `chore/*` 브랜치의 PR로 먼저 `dev`를 동기화한다.
+3. 배포할 준비가 되면 `gh pr create --base main --head dev`로 승격 PR을 열고 필수 검사 `ci`와 `validate` 통과를 확인한다. 버전을 올릴 때는 승격 PR보다 먼저 아래 릴리스 절차를 따른다. 병합 직전에 `git fetch origin` 뒤 `git log --no-merges origin/dev..origin/main`이 비어 있는지 확인한다. 커밋이 나오면 승격을 멈추고, `main`을 병합한 `chore/*` 브랜치의 PR로 먼저 `dev`를 동기화한다. `gh pr update-branch`는 `dev`를 직접 바꾸므로 승격 PR에 쓰지 않는다.
 4. 긴급 운영 결함은 최신 `main`에서 `hotfix/<slug>` 브랜치를 분기해 `gh pr create --base main`으로 PR을 연다. `dev`를 거치지 않으므로 변경에 해당하는 검사가 모두 여기서 실행된다. `main` 병합 후 반드시 `dev`에도 역병합해 동기화한다.
 5. 승인 뒤 `gh pr merge <n> --merge --match-head-commit <sha>`로 병합하고, 로컬 완료 브랜치는 `git branch -d`로 정리하며 로컬 `main`과 `dev`를 `origin/main`·`origin/dev`와 동기화한다.
+
+릴리스:
+
+1. `gh workflow run release.yml --ref main`으로 버전 PR을 `dev`에 열거나 갱신한다. 버전을 올릴 변경이 없으면 PR이 생기지 않는다.
+2. 버전과 `CHANGELOG.md`만 바뀌었는지 보고 `ci` 통과와 운영자 승인 뒤 `dev`에 병합한다. 그 전에 `dev`가 바뀌었으면 1번을 다시 실행한다.
+3. `dev -> main` 승격 PR을 병합하면 배포, 태그, GitHub Release가 이어진다. `gh run list --branch main`과 `gh release view`로 확인한다.
+4. 릴리스 생성만 실패했으면 1번 명령으로 다시 실행한다. 태그가 없는 `main`의 버전만 릴리스된다.
 
 발행 PR 확인:
 

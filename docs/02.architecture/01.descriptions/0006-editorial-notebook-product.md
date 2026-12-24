@@ -1,10 +1,10 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.4.7"
+version: "2.4.8"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 artifact_id: "PROD-AD-0006"
 adoption: "updated to reflect the renewed standalone bilingual blog (SPEC-0003) after business-site and API separation into hy-business.web"
 layer: "architecture"
@@ -179,8 +179,8 @@ Normal flow ("develop on `feature/*`, integrate on `dev`, deploy from `main`"):
 3. A site-affecting merge to `main`, or an approved manual run, rebuilds that commit
    in `.github/workflows/pages-build-deploy.yml`, audits the artifact, deploys it to
    GitHub Pages and smoke-tests the live site.
-4. Release metadata is maintained via `.github/workflows/release.yml` on `main`,
-   and Dependabot opens weekly dependency PRs against `dev`.
+4. `.github/workflows/release.yml` runs on `main`, keeps the version pull request
+   against `dev` and tags the version a promotion brings; Dependabot opens weekly dependency PRs against `dev`.
 
 The [Quality Policy](../../00.workspace/04.quality/0002-quality.md#ci-gate-placement)
 owns which check runs at which stage.

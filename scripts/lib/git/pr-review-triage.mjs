@@ -211,8 +211,8 @@ export function classifyChangedFiles(files, { versionOnly = false } = {}) {
 }
 
 /**
- * True when a change only moves the release version: the Release Please pull
- * request and its sync back to `dev`. Decided from file content, so no branch
+ * True when a change only moves the release version, as the Release Please pull
+ * request does. Decided from file content, so no branch
  * name can claim it. An unreadable file is not a version-only change.
  * @param {string[]} files
  * @param {(file: string) => string} readBase
