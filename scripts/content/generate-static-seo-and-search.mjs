@@ -38,20 +38,19 @@ function escapeXml(raw) {
     .replace(/'/g, "&apos;");
 }
 
-function toRfc2822(dateStr) {
-  const parsed = dateStr ? new Date(dateStr) : new Date();
-  if (Number.isNaN(parsed.getTime())) {
-    return new Date("2026-01-01T00:00:00Z").toUTCString();
-  }
-  return parsed.toUTCString();
+// A time without a zone is UTC, so every computer writes the same files.
+function parseDate(dateStr = "") {
+  const zoneless = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)$/u;
+  const parsed = new Date(dateStr.replace(zoneless, "$1T$2Z"));
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
-function toIsoDate(dateStr) {
-  const parsed = dateStr ? new Date(dateStr) : null;
-  if (!parsed || Number.isNaN(parsed.getTime())) {
-    return new Date().toISOString().slice(0, 10);
-  }
-  return parsed.toISOString().slice(0, 10);
+export function toRfc2822(dateStr) {
+  return parseDate(dateStr)?.toUTCString() ?? "";
+}
+
+export function toIsoDate(dateStr) {
+  return parseDate(dateStr)?.toISOString().slice(0, 10) ?? "";
 }
 
 function buildRssXml(bundle, feedFilename) {
@@ -66,6 +65,11 @@ function buildRssXml(bundle, feedFilename) {
   const selfLink = `${SITE_ORIGIN}/${feedFilename}`;
   const languageTag = isEn ? "en-US" : "ko-KR";
 
+  const dateNode = (indent, tag, dateStr) => {
+    const date = toRfc2822(dateStr);
+    return date ? [`${indent}<${tag}>${date}</${tag}>`] : [];
+  };
+
   const itemsXml = bundle.entries
     .filter((entry) => entry.locale === bundle.locale)
     .map((entry) => {
@@ -79,7 +83,7 @@ function buildRssXml(bundle, feedFilename) {
         `      <title>${escapeXml(entry.title)}</title>`,
         `      <link>${escapeXml(link)}</link>`,
         `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
-        `      <pubDate>${escapeXml(toRfc2822(entry.date))}</pubDate>`,
+        ...dateNode("      ", "pubDate", entry.date),
         `      <description>${escapeXml(entry.description)}</description>`,
         categories,
         "    </item>",
@@ -100,7 +104,7 @@ function buildRssXml(bundle, feedFilename) {
     `    <atom:link href="${escapeXml(selfLink)}" rel="self" type="application/rss+xml" />`,
     `    <description>${escapeXml(channelDesc)}</description>`,
     `    <language>${languageTag}</language>`,
-    `    <lastBuildDate>${escapeXml(toRfc2822(latestDate))}</lastBuildDate>`,
+    ...dateNode("    ", "lastBuildDate", latestDate),
     itemsXml,
     "  </channel>",
     "</rss>",
