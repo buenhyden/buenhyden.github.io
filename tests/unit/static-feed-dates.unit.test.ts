@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  buildRssXml,
   toIsoDate,
   toRfc2822,
 } from "../../scripts/content/generate-static-seo-and-search.mjs";
@@ -21,6 +22,7 @@ describe("Feed and sitemap dates", () => {
         "2026-10-21",
         "2026-10-21 00:00:00",
         "2026-10-21T00:00:00",
+        "2026-10-21T00:00:00.000",
       ]) {
         expect(toRfc2822(date)).toBe("Wed, 21 Oct 2026 00:00:00 GMT");
         expect(toIsoDate(date)).toBe("2026-10-21");
@@ -31,10 +33,31 @@ describe("Feed and sitemap dates", () => {
     },
   );
 
-  it("gives no date instead of the current time when there is none to read", () => {
-    for (const date of [undefined, "", "2026-13-45"]) {
-      expect(toRfc2822(date)).toBe("");
-      expect(toIsoDate(date)).toBe("");
-    }
+  it.each([
+    undefined,
+    "",
+    "2026-13-45",
+    "2026-02-30",
+    "2026/10/21",
+    "2026-10-21 9:00",
+  ])("gives no date for %j instead of a guess", (date) => {
+    expect(toRfc2822(date)).toBe("");
+    expect(toIsoDate(date)).toBe("");
+  });
+
+  it("leaves the date elements out of the feed when there is no date", () => {
+    const entry = { locale: "en", url: "/en/entries/a/", title: "A", tags: [] };
+    const feed = (date: string) =>
+      buildRssXml(
+        {
+          locale: "en",
+          entries: [{ ...entry, date }],
+        } as unknown as Parameters<typeof buildRssXml>[0],
+        "rss.en.xml",
+      );
+
+    expect(feed("2026-10-21")).toMatch(/<lastBuildDate>[^]+<pubDate>/u);
+    expect(feed("")).toContain("<item>");
+    expect(feed("")).not.toMatch(/pubDate|lastBuildDate/u);
   });
 });

@@ -38,11 +38,17 @@ function escapeXml(raw) {
     .replace(/'/g, "&apos;");
 }
 
-// A time without a zone is UTC, so every computer writes the same files.
-function parseDate(dateStr = "") {
-  const zoneless = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)$/u;
-  const parsed = new Date(dateStr.replace(zoneless, "$1T$2Z"));
-  return Number.isNaN(parsed.getTime()) ? null : parsed;
+// A time without a zone is UTC, so every computer writes the same files. Any
+// other form gives no date: `new Date` would read it in the computer's zone.
+const DATE_FORM =
+  /^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(Z|[+-]\d{2}:\d{2})?)?$/u;
+
+function parseDate(dateStr) {
+  const [, day, time = "00:00", zone = "Z"] = DATE_FORM.exec(dateStr ?? "") ?? [];
+  const parsed = new Date(`${day}T${time}${zone}`);
+  if (Number.isNaN(parsed.getTime())) return null;
+  // `new Date` moves 30 February to March.
+  return new Date(`${day}T00:00Z`).toISOString().startsWith(day) ? parsed : null;
 }
 
 export function toRfc2822(dateStr) {
@@ -53,7 +59,7 @@ export function toIsoDate(dateStr) {
   return parseDate(dateStr)?.toISOString().slice(0, 10) ?? "";
 }
 
-function buildRssXml(bundle, feedFilename) {
+export function buildRssXml(bundle, feedFilename) {
   const isEn = bundle.locale === "en";
   const channelTitle = isEn
     ? "buenhyden · The Greatest Risk is Comfort"
