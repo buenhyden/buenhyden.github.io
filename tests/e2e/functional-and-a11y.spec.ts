@@ -166,6 +166,69 @@ test.describe("Functional flows", () => {
     }
   });
 
+  for (const route of [
+    "/ko/",
+    "/ko/archive/",
+    "/ko/pages/projects/",
+    "/ko/entries/mcp-architecture-host-client-server/",
+  ]) {
+    test(`${route} names its controls and pictures in Korean`, async ({
+      page,
+    }) => {
+      await page.goto(route);
+      await expect(page.locator("h1")).toBeVisible();
+      const names = await page
+        .locator(
+          "body :is([aria-label], [alt], [placeholder], [title]):not(iframe)",
+        )
+        .evaluateAll((elements) =>
+          elements.flatMap((el) =>
+            ["aria-label", "alt", "placeholder", "title"].map(
+              (name) => el.getAttribute(name) ?? "",
+            ),
+          ),
+        );
+      const english = names.filter(
+        (name) => /[A-Za-z]{3}/.test(name) && !/[가-힣]/.test(name),
+      );
+      // The package names the carousel itself: buenhyden/hy.design-system#108.
+      expect(new Set(english)).toEqual(
+        new Set(route === "/ko/" ? ["Portal carousel"] : []),
+      );
+      for (const label of ["Tags", "Project visibility"]) {
+        await expect(page.getByText(label, { exact: true })).toHaveCount(0);
+      }
+    });
+  }
+
+  test("cards and entries write the reading time the same way", async ({
+    page,
+  }) => {
+    for (const [locale, time] of [
+      ["ko", /^\d+분 읽기$/],
+      ["en", /^\d+ min read$/],
+    ] as const) {
+      for (const path of [
+        "",
+        "archive/",
+        "entries/mcp-architecture-host-client-server/",
+      ]) {
+        await page.goto(`/${locale}/${path}`);
+        await expect(
+          page.locator("#main-content").getByText(time).first(),
+        ).toBeVisible();
+      }
+    }
+  });
+
+  test("the English archive keeps English labels", async ({ page }) => {
+    await page.goto("/en/archive/");
+    for (const name of ["Sort order", "Layout view"]) {
+      await expect(page.locator(`[aria-label="${name}"]`)).toBeVisible();
+    }
+    await expect(page.getByText("Tags", { exact: true })).toBeVisible();
+  });
+
   test("About exposes no raw mailto link", async ({ page }) => {
     await page.goto("/ko/pages/about/", { waitUntil: "networkidle" });
     await expect(page.locator("h1").first()).toBeVisible();

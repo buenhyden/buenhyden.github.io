@@ -19,11 +19,11 @@ import {
 import type { BlogDictionary } from "@/i18n/types";
 import type {
   ImageManifest,
-  ImageManifestEntry,
   LoadedEntry,
   LocaleCode,
   TopicId,
 } from "@/lib/content-loader";
+import { toVariant } from "@/lib/image-variant";
 import { resolveContextualStream, type StreamEntryStub } from "@/lib/streams";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 import { GiscusComments } from "./GiscusComments";
@@ -40,16 +40,6 @@ const TOPIC_BANNER_IDS: Record<TopicId, { day: string; night: string }> = {
   making: { day: "35", night: "36" },
   culture: { day: "37", night: "38" },
 };
-
-function toVariant(entry?: ImageManifestEntry) {
-  if (!entry) return undefined;
-  return {
-    src: entry.src,
-    webpSrcSet: entry.webpSrcSet || undefined,
-    avifSrcSet: entry.avifSrcSet || undefined,
-    blurDataURL: entry.blurDataURL,
-  };
-}
 
 export interface EntryReaderViewProps {
   locale: LocaleCode;
@@ -203,7 +193,8 @@ export function EntryReaderView({
             <time dateTime={entry.date}>{entry.date.slice(0, 10)}</time>
             <span aria-hidden="true">·</span>
             <span>
-              {entry.rendered.readingMinutes} {dict.reader.readingTimeSuffix}
+              {entry.rendered.readingMinutes}
+              {dict.reader.readingTimeSuffix}
             </span>
           </div>
         }
@@ -253,6 +244,7 @@ export function EntryReaderView({
             {/* Contextual Prev / Next Bridge (`?from=all` vs `?from=<topic>`) */}
             <div className="mt-10">
               <PrevNextBridge
+                ariaLabel={dict.reader.prevNextLabel}
                 prev={
                   streamContext.prev
                     ? {
@@ -284,6 +276,8 @@ export function EntryReaderView({
             <div className="mt-10">
               <BlogEditorialAdSlot
                 variant="article-footer"
+                label={dict.reader.adLabel}
+                reservedLabel={dict.reader.adReservedLabel}
                 fallbackKicker={dict.reader.adFallbackKicker}
                 fallbackTitle={dict.reader.adFallbackTitle}
                 fallbackDescription={dict.reader.adFallbackDesc}

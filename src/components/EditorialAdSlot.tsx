@@ -14,6 +14,10 @@ import {
 export interface BlogAdSlotProps {
   variant?: EditorialAdSlotVariant;
   adSlotId?: string;
+  /** Accessible name of the slot. */
+  label: string;
+  /** Shown until the ad script fills the slot. */
+  reservedLabel: string;
   fallbackKicker: string;
   fallbackTitle: string;
   fallbackDescription: string;
@@ -26,11 +30,13 @@ function AdSenseLazyMount({
   activated,
   clientId,
   adSlotId,
+  reservedLabel,
   onError,
 }: {
   activated: boolean;
   clientId: string;
   adSlotId?: string;
+  reservedLabel: string;
   onError: () => void;
 }) {
   const pushedSlotKeyRef = useRef<string | null>(null);
@@ -72,7 +78,7 @@ function AdSenseLazyMount({
   if (!activated) {
     return (
       <div className="flex h-full min-h-30 items-center justify-center font-mono text-xs text-ink-muted">
-        Sponsored slot reserved
+        {reservedLabel}
       </div>
     );
   }
@@ -100,6 +106,8 @@ function AdSenseLazyMount({
 export function BlogEditorialAdSlot({
   variant = "article-footer",
   adSlotId,
+  label,
+  reservedLabel,
   fallbackKicker,
   fallbackTitle,
   fallbackDescription,
@@ -137,6 +145,7 @@ export function BlogEditorialAdSlot({
         <DesignSystemEditorialAdSlot
           variant={variant}
           minHeightClass={minHeightClass}
+          ariaLabel={label}
           kicker={fallbackKicker}
           title={fallbackTitle}
           description={fallbackDescription}
@@ -150,6 +159,7 @@ export function BlogEditorialAdSlot({
                     activated={activated}
                     clientId={ADSENSE_CLIENT_ID}
                     adSlotId={adSlotId}
+                    reservedLabel={reservedLabel}
                     onError={handleAdError}
                   />
                 )
@@ -159,7 +169,7 @@ export function BlogEditorialAdSlot({
       ) : (
         <aside
           data-ds-block="editorial-ad"
-          aria-label="Featured Promotion Slot"
+          aria-label={label}
           className={`flex ${minHeightClass} w-full flex-col justify-between gap-3 rounded-2xl border border-rim bg-canvas-subtle/50 p-5 shadow-none`}
         >
           <div

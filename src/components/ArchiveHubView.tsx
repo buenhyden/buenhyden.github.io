@@ -14,22 +14,12 @@ import {
 import type { BlogDictionary } from "@/i18n/types";
 import type {
   ImageManifest,
-  ImageManifestEntry,
   LoadedEntry,
   LocaleCode,
   TopicId,
 } from "@/lib/content-loader";
+import { toVariant } from "@/lib/image-variant";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
-
-function toVariant(entry?: ImageManifestEntry) {
-  if (!entry) return undefined;
-  return {
-    src: entry.src,
-    webpSrcSet: entry.webpSrcSet || undefined,
-    avifSrcSet: entry.avifSrcSet || undefined,
-    blurDataURL: entry.blurDataURL,
-  };
-}
 
 const TOPIC_IDS: readonly TopicId[] = [
   "daily",
@@ -174,7 +164,7 @@ export function ArchiveHubView({
 
             <div className="flex flex-wrap items-center gap-2">
               <SegmentedControl
-                ariaLabel="Sort order"
+                ariaLabel={dict.archive.sortLabel}
                 value={state.sort}
                 onChange={(val) => updateFacets({ sort: val })}
                 options={[
@@ -183,7 +173,7 @@ export function ArchiveHubView({
                 ]}
               />
               <SegmentedControl
-                ariaLabel="Layout view"
+                ariaLabel={dict.archive.viewLabel}
                 value={state.view}
                 onChange={(val) => updateFacets({ view: val }, false)}
                 options={[
@@ -197,7 +187,7 @@ export function ArchiveHubView({
           {/* Tag Filter Chips */}
           {availableTags.length > 0 && (
             <FilterChipBar
-              label="Tags"
+              label={dict.archive.tagsLabel}
               allLabel={`#${dict.archive.allTopics}`}
               selectedIds={state.tag === "all" ? [] : [state.tag]}
               onClearAll={() => updateFacets({ tag: "all" })}
@@ -264,6 +254,8 @@ export function ArchiveHubView({
         <div className="mt-12">
           <BlogEditorialAdSlot
             variant="archive-feed"
+            label={dict.reader.adLabel}
+            reservedLabel={dict.reader.adReservedLabel}
             fallbackKicker={dict.reader.adFallbackKicker}
             fallbackTitle={dict.reader.adFallbackTitle}
             fallbackDescription={dict.reader.adFallbackDesc}

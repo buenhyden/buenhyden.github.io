@@ -19,23 +19,13 @@ import {
 import type { BlogDictionary } from "@/i18n/types";
 import type {
   ImageManifest,
-  ImageManifestEntry,
   LoadedExperience,
   LoadedProject,
   LoadedSkill,
   LoadedStaticPage,
   LocaleCode,
 } from "@/lib/content-loader";
-
-function toVariant(entry?: ImageManifestEntry) {
-  if (!entry) return undefined;
-  return {
-    src: entry.src,
-    webpSrcSet: entry.webpSrcSet || undefined,
-    avifSrcSet: entry.avifSrcSet || undefined,
-    blurDataURL: entry.blurDataURL,
-  };
-}
+import { toVariant } from "@/lib/image-variant";
 
 function ProfileSubNavBar({
   locale,
@@ -414,7 +404,7 @@ export function ProjectsHubView({
             }))}
           />
           <FilterChipBar
-            label="Project visibility"
+            label={dict.about.visibilityLabel}
             allLabel={dict.about.allVisibility}
             selectedIds={state.visibility === "all" ? [] : [state.visibility]}
             onClearAll={() => updateFacets({ visibility: "all" }, false)}

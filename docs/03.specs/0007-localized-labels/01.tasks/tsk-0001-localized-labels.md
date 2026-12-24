@@ -1,0 +1,115 @@
+---
+title: "화면 언어에 맞는 라벨 실행"
+version: "0.2.0"
+type: "sdlc/task"
+status: "ready"
+owner: "frontend-implementer"
+updated: "2026-12-24"
+artifact_id: "SPEC-0007-TSK-0001"
+parent_ids: ["SPEC-0007-PLAN-0001"]
+layer: "specs"
+lifecycle: "active"
+scope:
+  subject: "blog"
+  layer: "product"
+adoption: "Operator request on 2026-12-24: 요청사항에서 남아 있는 작업이 있는지 검토해서 이어서 계속 진행한다"
+---
+
+# 화면 언어에 맞는 라벨 실행
+
+## 문서 개요
+
+### 목적과 독자
+
+SPEC-0007의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운영자가 읽습니다.
+
+### 책임과 적용 범위
+
+두 작업 단위의 유일한 실행 기록입니다. 병합과 배포는 포함하지 않습니다.
+
+## 내용 계약
+
+### 입력과 전제
+
+- 기준 커밋: `0d04cb1322` (`dev`)
+- 근거: 운영자의 2026-12-24 요청 "요청사항에서 남아 있는 작업이 있는지 검토해서 이어서 계속 진행한다". 운영자는 이어서 "SPEC-0007의 Spec과 Plan을 승인한 것으로 기록하고, feature/localized-labels 브랜치에서 위 세 가지를 구현해 전체 검증을 한 뒤 로컬 커밋"하라고 지시했습니다. push와 PR은 아직 승인받지 않았습니다.
+
+### 본문과 규칙
+
+#### Objective and Parent
+
+[Plan](../plan.md)의 `SPEC-0007-PLAN-0001-WU-0001`과 `SPEC-0007-PLAN-0001-WU-0002`를 수행해 SPEC-0007의 기준 세 개를 확인합니다.
+
+#### Execution Log
+
+##### Work Performed
+
+- 조사: 구현 전에 소스와 이전에 만든 `out/`에서 한국어 화면의 영어 라벨과 붙은 읽기 시간, 중복 함수를 확인했습니다.
+- `WU-0001`: 브라우저 테스트를 먼저 더해 고치기 전 빌드에서 실패를 확인했습니다. 라벨 열한 개를 두 언어의 사전에 넣고 컴포넌트가 쓰게 했습니다. 읽기 시간은 영어 단위가 앞의 공백을 갖게 해 카드와 글 화면을 맞췄습니다. `toVariant()`는 `src/lib/image-variant.ts` 한 곳에 모았습니다. 광고 자리의 라벨은 필수 prop이라 단위 테스트 두 파일에도 값을 넣었습니다.
+- `WU-0002`: GDE-0001에 번역한 라벨을 넘기는 규칙을 더했습니다.
+
+##### Blockers and Decisions
+
+- 테스트: 한국어 네 화면에서 한글이 없는 이름을 모두 실패로 봅니다. 정해진 문구만 찾으면 패키지가 새 영어 기본값을 더할 때 놓치기 때문입니다. 홈의 `Portal carousel`만 예외이며 `buenhyden/hy.design-system#108`에서 고칩니다.
+- 부하: 통합 테스트를 계약 테스트와 함께 돌렸을 때 하나가 20초 시간 초과로 실패했습니다. 단독으로 다시 돌려 23개가 모두 통과했습니다.
+
+#### Verification Evidence
+
+##### Results
+
+| Evidence ID                | Criteria                                                | Work Unit                   | Method    | Input                                      | Tool and Config                  | Command                                                                                                                            | Exit | Result | Location                                                                                    | Required | Resolves                   |
+| -------------------------- | ------------------------------------------------------- | --------------------------- | --------- | ------------------------------------------ | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---- | ------ | ------------------------------------------------------------------------------------------- | -------- | -------------------------- |
+| SPEC-0007-TSK-0001-EV-0001 | SPEC-0007-AC-0001, SPEC-0007-AC-0002                    | SPEC-0007-PLAN-0001-WU-0001 | automated | `0d04cb1322`의 이전 빌드와 새 테스트       | Playwright, Chromium             | `npx playwright test -g "in Korean\|reading time\|English archive"` (6개 중 5개 실패)                                              | 1    | FAIL   | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)            | true     | none                       |
+| SPEC-0007-TSK-0001-EV-0002 | SPEC-0007-AC-0001, SPEC-0007-AC-0002, SPEC-0007-AC-0003 | SPEC-0007-PLAN-0001-WU-0001 | automated | `0d04cb1322`와 커밋 전 작업 트리의 빌드    | Playwright, Chromium             | `npm run test:e2e` (45개 통과)                                                                                                     | 0    | PASS   | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)            | true     | SPEC-0007-TSK-0001-EV-0001 |
+| SPEC-0007-TSK-0001-EV-0003 | SPEC-0007-AC-0003                                       | SPEC-0007-PLAN-0001-WU-0001 | automated | `0d04cb1322`와 커밋 전 작업 트리           | ESLint, hy-ds-guard, tsc, Vitest | `npm run lint`, `npm run typecheck`, `npm run test:unit` (73개), `npm run test:integration` (23개), `npm run test:contracts` (3개) | 0    | PASS   | [image-variant.ts](../../../../src/lib/image-variant.ts)                                    | true     | none                       |
+| SPEC-0007-TSK-0001-EV-0004 | SPEC-0007-AC-0003                                       | SPEC-0007-PLAN-0001-WU-0001 | automated | `0d04cb1322`와 커밋 전 작업 트리           | Next.js, 내보내기 검사           | `npm run build`, `npm run verify:export`                                                                                           | 0    | PASS   | [verify-static-export.mjs](../../../../scripts/audit/verify-static-export.mjs)              | true     | none                       |
+| SPEC-0007-TSK-0001-EV-0005 | SPEC-0007-AC-0001                                       | SPEC-0007-PLAN-0001-WU-0002 | automated | `0d04cb1322`와 커밋 전 작업 트리의 `docs/` | Stage 99 검사기                  | `npm run validate:docs`, `validate-cross-links.mjs`                                                                                | 0    | PASS   | [0001-design-system-usage.md](../../../05.operations/01.guides/0001-design-system-usage.md) | true     | none                       |
+
+##### Resolution Links
+
+`EV-0002`는 `EV-0001`과 같은 테스트를 포함한 전체 브라우저 테스트를 고친 빌드에서 실행한 결과입니다.
+
+#### Acceptance Decision
+
+##### Criterion Decisions
+
+| Criterion         | Intent    | Acceptance | Evidence                                                                           | Decision | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | --------- | ---------- | ---------------------------------------------------------------------------------- | -------- | ----------- | ------------------ | ------------- |
+| SPEC-0007-AC-0001 | undecided | pending    | SPEC-0007-TSK-0001-EV-0002, SPEC-0007-TSK-0001-EV-0005                             | none     | none        | SPEC-0007-TSK-0001 | none          |
+| SPEC-0007-AC-0002 | undecided | pending    | SPEC-0007-TSK-0001-EV-0002                                                         | none     | none        | SPEC-0007-TSK-0001 | none          |
+| SPEC-0007-AC-0003 | undecided | pending    | SPEC-0007-TSK-0001-EV-0002, SPEC-0007-TSK-0001-EV-0003, SPEC-0007-TSK-0001-EV-0004 | none     | none        | SPEC-0007-TSK-0001 | none          |
+
+##### Remaining Conditions
+
+- 기준 세 개 모두 통과 증거가 있으며 운영자의 수용을 기다립니다.
+
+#### Handoff
+
+##### Promotion Receipt
+
+아직 없습니다. 운영자가 기준을 수용하면 이 자리에 이전 표를 씁니다.
+
+##### Next Owner
+
+운영자가 push와 PR, 그리고 기준 세 개의 수용을 정합니다.
+
+## 적용과 확인
+
+### 적용 방법
+
+실행한 명령과 종료 코드를 `Results`에 남기고, 실패는 지우지 않고 뒤의 `PASS` 행이 가리킵니다.
+
+### 확인 기준
+
+필수 기준마다 `PASS` 증거가 있고 `audit-package-coherence.mjs --check`가 통과해야 합니다.
+
+## 관계와 출처
+
+### 관련 문서
+
+- `implements`: [SPEC-0007-PLAN-0001](../plan.md) — 상위 계획
+- `verifies`: [SPEC-0007](../spec.md) — 상위 명세
+
+### 외부 근거
+
+외부 자료를 따르지 않습니다.

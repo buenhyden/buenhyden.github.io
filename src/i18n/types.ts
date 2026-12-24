@@ -24,7 +24,9 @@ export interface BlogDictionary {
     searchPlaceholder: string;
     searchShortcut: string;
     themeToggleLabel: string;
+    primaryLabel: string;
     localeSectionLabel: string;
+    localeSelectLabel: string;
     openMenuLabel: string;
     closeMenuLabel: string;
   };
@@ -38,7 +40,9 @@ export interface BlogDictionary {
     heroDescription: string;
     heroPrimaryCta: string;
     heroSecondaryCta: string;
+    heroDayAlt: string;
     scrollCue: string;
+    heroNightAlt: string;
     scrollCueSub: string;
     latestKicker: string;
     latestHeading: string;
@@ -57,10 +61,13 @@ export interface BlogDictionary {
     title: string;
     description: string;
     allTopics: string;
+    tagsLabel: string;
     searchPlaceholder: string;
     sortLatest: string;
+    sortLabel: string;
     sortOldest: string;
     gridView: string;
+    viewLabel: string;
     listView: string;
     resetFilters: string;
     emptyTitle: string;
@@ -75,8 +82,10 @@ export interface BlogDictionary {
     collapseToc: string;
     fontSizeLabel: string;
     fontSizes: Record<ReaderSize, string>;
+    /** Follows the number directly, so it carries its own space. */
     readingTimeSuffix: string;
     prevLabel: string;
+    prevNextLabel: string;
     nextLabel: string;
     seriesHeading: string;
     backlinksHeading: string;
@@ -86,10 +95,12 @@ export interface BlogDictionary {
     copyLink: string;
     copiedLink: string;
     copyFailed: string;
+    adReservedLabel: string;
     adFallbackKicker: string;
     adFallbackTitle: string;
     adFallbackDesc: string;
     adFallbackCta: string;
+    adLabel: string;
   };
   /** Spread into `ArticleProse`, so the keys are its prop names. */
   prose: {
@@ -122,6 +133,7 @@ export interface BlogDictionary {
     featuredBadge: string;
     allDomains: string;
     allVisibility: string;
+    visibilityLabel: string;
     publicOnly: string;
     enterpriseOnly: string;
     privateNotice: string;

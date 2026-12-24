@@ -375,10 +375,11 @@ function BlogShellInner({
     ],
     activeLocale: locale,
     onSelectLocale: handleSelectLocale,
+    ariaLabel: dict.nav.localeSelectLabel,
   };
 
   const headerNode = (
-    <FloatingNavRoot>
+    <FloatingNavRoot label={dict.nav.primaryLabel}>
       <FloatingNavBrand
         href={`/${locale}/`}
         active={pathname === "/" || pathname === `/${locale}/`}

@@ -36,6 +36,8 @@ async function renderPage(clientId: string) {
   const { container } = render(
     <>
       <BlogEditorialAdSlot
+        label="추천 콘텐츠"
+        reservedLabel="광고 자리"
         fallbackKicker="추천 시리즈"
         fallbackTitle="폴백 제목"
         fallbackDescription="폴백 설명"
