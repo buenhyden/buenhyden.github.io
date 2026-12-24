@@ -166,17 +166,19 @@ test.describe("Functional flows", () => {
     }
   });
 
-  for (const { route, colorScheme } of [
-    { route: "/ko/", colorScheme: "light" },
+  // Each visible label is checked only on its own page, so a post may use the word.
+  for (const { route, colorScheme = "light", label } of [
+    { route: "/ko/", label: /^\d+ parts$/ },
     { route: "/ko/", colorScheme: "dark" },
-    { route: "/ko/archive/", colorScheme: "light" },
-    { route: "/ko/pages/projects/", colorScheme: "light" },
-    { route: "/ko/pages/projects/hy-home-docker/", colorScheme: "light" },
-    {
-      route: "/ko/entries/mcp-architecture-host-client-server/",
-      colorScheme: "light",
-    },
-  ] as const) {
+    { route: "/ko/archive/", label: "Tags" },
+    { route: "/ko/pages/projects/", label: "Project visibility" },
+    { route: "/ko/pages/projects/hy-home-docker/", label: "Stack" },
+    { route: "/ko/entries/mcp-architecture-host-client-server/" },
+  ] as {
+    route: string;
+    colorScheme?: "light" | "dark";
+    label?: string | RegExp;
+  }[]) {
     test(`${route} has Korean names and labels in ${colorScheme} mode`, async ({
       page,
     }) => {
@@ -211,28 +213,23 @@ test.describe("Functional flows", () => {
             ),
           );
           return elements
-            .flatMap((el) =>
-              ["aria-label", "alt", "placeholder", "title"].map(
+            .flatMap((el) => [
+              ...["aria-label", "placeholder", "title"].map(
                 (name) => el.getAttribute(name) ?? "",
               ),
-            )
+              ...[el.getAttribute("alt") ?? ""].filter(
+                (alt) => !headings.has(alt),
+              ),
+            ])
             .filter(
-              (name) =>
-                /[A-Za-z]{3}/.test(name) &&
-                !/[가-힣]/.test(name) &&
-                !headings.has(name),
+              (name) => /[A-Za-z]{3}/.test(name) && !/[가-힣]/.test(name),
             );
         });
       // The package names the carousel itself: buenhyden/hy.design-system#108.
       expect(new Set(english)).toEqual(
         new Set(route === "/ko/" ? ["Portal carousel"] : []),
       );
-      for (const label of [
-        "Tags",
-        "Project visibility",
-        "Stack",
-        /^\d+ parts$/,
-      ]) {
+      if (label) {
         await expect(page.getByText(label, { exact: true })).toHaveCount(0);
       }
     });
@@ -310,7 +307,9 @@ test.describe("Functional flows", () => {
       ["ko", "이메일 주소 보기", "이메일"],
       ["en", "Reveal Email Address", "Email"],
     ]) {
-      await page.goto(`/${locale}/pages/about/`);
+      await page.goto(`/${locale}/pages/about/`, {
+        waitUntil: "networkidle",
+      });
       await page.getByRole("button", { name: reveal }).click();
       await expect(page.getByText(label, { exact: true })).toBeVisible();
     }
