@@ -1,6 +1,6 @@
 ---
 title: "dev에서 시작하는 릴리스 실행"
-version: "0.4.0"
+version: "0.4.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "devops-implementer"
@@ -48,9 +48,9 @@ SPEC-0006의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - `WU-0002`: Git, 품질, 승인 정책과 작업 절차, PROD-AD-0006, RUN-0003을 새 흐름으로 고쳤습니다. 옛 설명이 남아 있던 루트 `README.md`, `ci.yml`과 `pr-review-triage.mjs`의 주석도 고쳤습니다.
 - 리뷰: PR #175의 `bf881c03ce`를 읽기 전용 에이전트 네 개가 리뷰했고 아키텍처와 가독성이 수정을 요청했습니다. 라벨이 남아 릴리스가 멈추는 경우의 복구, 버전 PR과 긴급 수정·발행 PR의 최신화, 동기화 순서, 되돌리기를 문서에 더하고 옛 문장을 고쳤습니다. workflow는 concurrency를 ref별로 나누고 기본 토큰을 읽기 전용으로 줄였으며, 계약 테스트는 단계 순서, 조회 주소, 태그 이름 설정까지 확인합니다.
 - 재리뷰: 고친 `865f5cbc3c`를 같은 에이전트 네 개가 다시 보고 모두 승인했습니다. 남은 작은 지적으로 라벨을 고칠 버전의 확인 방법, 동기화 확인 시점, 되돌릴 때의 라벨, 임시 문장을 지울 작업 단위를 문서에 적고, 실패를 무시하는 설정을 막는 테스트를 더했습니다. 이 마지막 수정은 에이전트가 다시 보지 않았습니다.
-- 승격: PR #176을 `main`에 병합했습니다(`79b2c87430`). 바뀐 workflow의 첫 실행이 성공했고, `dev`를 읽었으며, 0.10.7에 태그가 있어 새 태그와 버전 PR은 생기지 않았습니다. 바뀐 파일이 모두 배포 제외 대상이라 사이트는 다시 배포되지 않았습니다.
+- 승격: PR #176을 `main`에 병합했습니다(`79b2c87430`). 바뀐 workflow의 첫 실행이 성공했고, `dev`를 읽었으며, 0.10.7에 태그가 있어 릴리스 생성을 건너뛰었고, 버전을 올릴 커밋이 없어 버전 PR도 생기지 않았습니다. 바뀐 파일이 모두 배포 제외 대상이라 사이트는 다시 배포되지 않았습니다.
 - `WU-0003`: `main`의 `strict`만 `false`로 바꿨습니다. 전후를 비교해 `main`의 다른 규칙과 `dev`의 규칙이 그대로인 것을 확인하고, Git 정책의 임시 문장을 지웠습니다.
-- `WU-0004`: 버전을 올리는 변경(`fix`, `feat`)이 `dev`에 아직 없어 시작하지 않았습니다.
+- `WU-0004`: 태그가 있는 버전을 건너뛰는 것만 첫 실행에서 확인했습니다(`EV-0013`). 버전을 올리는 변경(`fix`, `feat`)이 `dev`에 아직 없어 첫 릴리스는 시작하지 않았습니다.
 
 ##### Blockers and Decisions
 
@@ -79,6 +79,7 @@ SPEC-0006의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0006-TSK-0001-EV-0011 | SPEC-0006-AC-0005                                       | SPEC-0006-PLAN-0001-WU-0002 | automated   | `865f5cbc3c`와 재리뷰 지적을 고친 작업 트리의 `docs/`             | Stage 99 검사기, Node 26.13.1         | `npm run validate:docs`, `validate-cross-links.mjs`                                           | 0    | PASS    | [0006-git-workflow.md](../../../00.workspace/03.process/0006-git-workflow.md)                    | true     | none                       |
 | SPEC-0006-TSK-0001-EV-0012 | SPEC-0006-AC-0003                                       | SPEC-0006-PLAN-0001-WU-0003 | observation | `7f56211630`을 승격한 뒤 `main`과 `dev`의 보호 규칙, 변경 전과 후 | GitHub REST API                       | `gh api` 보호 규칙 조회와 전후 비교 (`main`의 `strict`만 `false`로 바뀜)                      | 0    | PASS    | [0004-git.md](../../../00.workspace/03.process/0004-git.md)                                      | true     | SPEC-0006-TSK-0001-EV-0005 |
 | SPEC-0006-TSK-0001-EV-0013 | SPEC-0006-AC-0002                                       | SPEC-0006-PLAN-0001-WU-0004 | observation | `7f56211630`을 승격한 `main`의 `79b2c87430`, 버전 0.10.7          | GitHub Actions, Release Please 17.6.1 | `gh run view 51475032349`, `gh release list` (실행 성공, 새 태그와 버전 PR 없음)              | 0    | PASS    | [release.yml](../../../../.github/workflows/release.yml)                                         | true     | none                       |
+| SPEC-0006-TSK-0001-EV-0014 | SPEC-0006-AC-0005                                       | SPEC-0006-PLAN-0001-WU-0002 | automated   | `4059d7c18a`의 `docs/`                                            | Stage 99 검사기, Node 26.13.1         | `npm run validate:docs`, `validate-cross-links.mjs`                                           | 0    | PASS    | [0004-git.md](../../../00.workspace/03.process/0004-git.md)                                      | true     | none                       |
 
 ##### Resolution Links
 
@@ -94,11 +95,11 @@ SPEC-0006의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0006-AC-0002 | undecided | pending    | SPEC-0006-TSK-0001-EV-0003, SPEC-0006-TSK-0001-EV-0006, SPEC-0006-TSK-0001-EV-0010, SPEC-0006-TSK-0001-EV-0013 | none     | none        | SPEC-0006-TSK-0001 | none          |
 | SPEC-0006-AC-0003 | undecided | pending    | SPEC-0006-TSK-0001-EV-0006, SPEC-0006-TSK-0001-EV-0012                                                         | none     | none        | SPEC-0006-TSK-0001 | none          |
 | SPEC-0006-AC-0004 | undecided | pending    | SPEC-0006-TSK-0001-EV-0010                                                                                     | none     | none        | SPEC-0006-TSK-0001 | none          |
-| SPEC-0006-AC-0005 | undecided | pending    | SPEC-0006-TSK-0001-EV-0011                                                                                     | none     | none        | SPEC-0006-TSK-0001 | none          |
+| SPEC-0006-AC-0005 | undecided | pending    | SPEC-0006-TSK-0001-EV-0011, SPEC-0006-TSK-0001-EV-0014                                                         | none     | none        | SPEC-0006-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-- `WU-0004`를 마쳐야 `AC-0001`, `AC-0002`, `AC-0003`을 확인할 수 있습니다.
+- `WU-0004`를 마쳐야 `AC-0001`, `AC-0002`, `AC-0003`을 확인할 수 있습니다. `AC-0004`와 `AC-0005`는 증거가 있으며 운영자의 수용을 기다립니다.
 
 #### Handoff
 
