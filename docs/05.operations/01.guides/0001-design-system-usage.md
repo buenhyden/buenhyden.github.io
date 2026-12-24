@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.13.0"
+version: "1.13.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -116,7 +116,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 - 문구는 `src/i18n`의 `story`, 장면의 순서와 초점은 `src/components/StoryView.tsx`에서 고칩니다.
 - 이미지는 비공개 저장소 `hy.design-system`에서 변환한 `.avif`/`.webp`만 `public/images/parallax/story/`에 복사하고, 함께 나온 목록의 주소를 `/images/parallax/story/`로 바꿔 `src/generated/story-manifest.json`에 둡니다. 무손실 원본과 생성 프롬프트는 이 저장소에 넣지 않습니다. 폴더와 목록이 다르면 `story-media.unit.test.ts`가 실패합니다.
-- 글자의 대비는 `?p=`로 장면을 고정해 잽니다. `tests/e2e/story-and-series.spec.ts`가 여섯 장면을 두 언어, 낮과 밤, 네 화면 크기에서 확인합니다.
+- 글자의 대비는 `?p=`로 장면을 고정해 잽니다. `tests/e2e/story-and-series.spec.ts`가 여섯 장면을 두 언어, 낮과 밤, 여섯 화면 크기에서 확인합니다.
 - `src/app/globals.css` 끝의 `.ds-story-text` 규칙은 세로 태블릿에서 글을 왼쪽 위에 두는 임시 규칙입니다. 디자인 시스템이 이를 맡는 버전으로 올릴 때 지웁니다.
 
 ###### 5. 구현 규칙 검사 (`hy-ds-guard`)

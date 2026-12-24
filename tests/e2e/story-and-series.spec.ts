@@ -15,6 +15,8 @@ const SCENES = `${STORY} [data-ds-story-scene]`;
 const TIMELINE = createStoryTimeline(6);
 const SIZES = [
   { width: 375, height: 812 },
+  { width: 744, height: 1133 },
+  { width: 768, height: 954 },
   { width: 768, height: 1024 },
   { width: 1024, height: 1366 },
   { width: 1440, height: 900 },
@@ -130,7 +132,7 @@ test.describe("Trial story page", () => {
       ["ko", "en"].map((lang) => [size, mode, lang] as const),
     ),
   )) {
-    test(`every scene of /${locale}/story/ can be read at ${viewport.width}px in ${colorScheme} mode`, async ({
+    test(`every scene of /${locale}/story/ can be read at ${viewport.width}x${viewport.height} in ${colorScheme} mode`, async ({
       page,
     }) => {
       test.slow();
