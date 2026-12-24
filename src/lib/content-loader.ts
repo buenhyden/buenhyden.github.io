@@ -836,15 +836,22 @@ const SANITIZE_SCHEMA: NonNullable<Parameters<typeof rehypeSanitize>[0]> = {
       "referrerPolicy",
       "className",
     ],
-    pre: ["className", "style", "tabIndex", "dataLanguage", "dataTheme"],
-    // Shiki writes the language as `class`, not `className`.
+    // Shiki writes its classes as `class`, not `className`.
+    pre: [
+      "className",
+      ["class", /^shiki( [\w-]+)*$/],
+      "style",
+      "tabIndex",
+      "dataLanguage",
+      "dataTheme",
+    ],
     code: [
       "className",
       ["class", /^language-[\w+#.-]+$/],
       "style",
       "dataLanguage",
     ],
-    span: ["className", "style", "ariaHidden"],
+    span: ["className", ["class", "line"], "style", "ariaHidden"],
     div: ["className", "dataHarmonizedMedia"],
   },
 };
