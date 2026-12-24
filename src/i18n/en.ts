@@ -85,6 +85,39 @@ export const enDictionary: BlogDictionary = {
     carouselLabel: "carousel",
     readArticle: "Read article",
   },
+  story: {
+    title: "A house of notes",
+    description: "Six scenes about what I learn, make and visit.",
+    label: "A story in six scenes",
+    scenes: {
+      house: {
+        title: "A house of notes",
+        body: "What I learn, make and visit is kept here.",
+        action: "Read the notes",
+      },
+      desk: {
+        title: "It starts at a desk",
+        body: "I write what I read again in my own words.",
+        action: "Learning notes",
+      },
+      workshop: {
+        title: "Then I try it by hand",
+        body: "I build it and correct what was wrong.",
+        action: "Projects",
+      },
+      sea: {
+        title: "Sometimes I go far",
+        body: "Walking and looking make room to think.",
+        action: "Travel notes",
+      },
+      room: {
+        title: "I keep what I hear and read",
+        body: "Writing down why I liked it makes it last.",
+        action: "Culture notes",
+      },
+      terrace: { title: "See you in the next note", action: "Read the notes" },
+    },
+  },
   archive: {
     kicker: "Archive Discovery",
     title: "Archive",

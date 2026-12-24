@@ -82,6 +82,39 @@ export const koDictionary: BlogDictionary = {
     carouselLabel: "캐러셀",
     readArticle: "글 읽기",
   },
+  story: {
+    title: "기록의 집",
+    description: "배우고 만들고 다녀온 것을 여섯 장면으로 소개합니다.",
+    label: "여섯 장면의 이야기",
+    scenes: {
+      house: {
+        title: "기록의 집",
+        body: "배우고 만들고 다녀온 것을 이곳에 둡니다.",
+        action: "글 보기",
+      },
+      desk: {
+        title: "책상에서 시작합니다",
+        body: "읽은 것을 제 말로 다시 적습니다.",
+        action: "배움의 글",
+      },
+      workshop: {
+        title: "손으로 확인합니다",
+        body: "만들어 보고, 틀린 곳을 고칩니다.",
+        action: "프로젝트",
+      },
+      sea: {
+        title: "잠시 멀리 갑니다",
+        body: "걷고 보면 생각의 자리가 넓어집니다.",
+        action: "여행의 글",
+      },
+      room: {
+        title: "듣고 읽은 것도 남깁니다",
+        body: "좋았던 까닭을 적어 두면 오래갑니다.",
+        action: "문화의 글",
+      },
+      terrace: { title: "다음 글에서 만나요", action: "글 보기" },
+    },
+  },
   archive: {
     kicker: "Archive Discovery",
     title: "기록 아카이브",

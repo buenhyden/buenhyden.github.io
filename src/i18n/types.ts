@@ -60,6 +60,15 @@ export interface BlogDictionary {
     carouselLabel: string;
     readArticle: string;
   };
+  story: {
+    title: string;
+    description: string;
+    label: string;
+    scenes: Record<
+      "house" | "desk" | "workshop" | "sea" | "room" | "terrace",
+      { title: string; body?: string; action: string }
+    >;
+  };
   archive: {
     kicker: string;
     title: string;
