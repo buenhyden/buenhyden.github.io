@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.10.8](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.7...buenhyden.github.io-v0.10.8) (2026-12-24)
+
+
+### Bug Fixes
+
+* **content:** keep the highlighter classes of code blocks ([048b1d1](https://github.com/buenhyden/buenhyden.github.io/commit/048b1d1bbd7faf532069d5a862ce0f564ab09100))
+* **design-system:** correct what the 3.2.0 review found ([3a8b5e8](https://github.com/buenhyden/buenhyden.github.io/commit/3a8b5e8e40d69a1e01354d868f91f67a37436a5b))
+* **design-system:** update the packages to 3.2.0 ([7b70587](https://github.com/buenhyden/buenhyden.github.io/commit/7b705872fdc718ff43d70d03585def20a506bbca))
+* **design-system:** update the packages to 3.2.0 ([f97808b](https://github.com/buenhyden/buenhyden.github.io/commit/f97808bab89b46fb5eaf122b0a11e51fa18ab3e9)), closes [#179](https://github.com/buenhyden/buenhyden.github.io/issues/179)
+* **i18n:** name controls in the page language ([b961128](https://github.com/buenhyden/buenhyden.github.io/commit/b9611283e61d220b1d3024869e2f1d3ec018a230))
+* **i18n:** name controls in the page language ([825084a](https://github.com/buenhyden/buenhyden.github.io/commit/825084abd47c10ed3d08e73f9189fe6363005455))
+* **i18n:** translate the labels the review found ([aa3ad7c](https://github.com/buenhyden/buenhyden.github.io/commit/aa3ad7ccc5ea30c8cf67f6a1d69f44f574fa0129))
+
 ## [0.10.7](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.6...buenhyden.github.io-v0.10.7) (2026-12-23)
 
 
