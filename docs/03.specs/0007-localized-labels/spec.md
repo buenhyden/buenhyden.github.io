@@ -1,6 +1,6 @@
 ---
 title: "화면 언어에 맞는 라벨"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/spec"
 status: "approved"
 owner: "architect"
@@ -10,7 +10,7 @@ layer: "specs"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Operator request on 2026-12-24: 요청사항에서 남아 있는 작업이 있는지 검토해서 이어서 계속 진행한다; version 1.0.0 approved by the operator on 2026-12-24; the labels and failure rules added in 1.0.1 await the operator's approval"
+adoption: "Operator request on 2026-12-24: 요청사항에서 남아 있는 작업이 있는지 검토해서 이어서 계속 진행한다; version 1.0.0 and the changes made in 1.0.1 approved by the operator on 2026-12-24"
 ---
 
 # 화면 언어에 맞는 라벨

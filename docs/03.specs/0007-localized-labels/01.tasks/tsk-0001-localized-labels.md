@@ -1,8 +1,8 @@
 ---
 title: "화면 언어에 맞는 라벨 실행"
-version: "0.4.0"
+version: "1.0.0"
 type: "sdlc/task"
-status: "ready"
+status: "completed"
 owner: "frontend-implementer"
 updated: "2026-12-24"
 artifact_id: "SPEC-0007-TSK-0001"
@@ -32,7 +32,7 @@ SPEC-0007의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ### 입력과 전제
 
 - 기준 커밋: `0d04cb1322` (`dev`)
-- 근거: 운영자의 2026-12-24 요청 "요청사항에서 남아 있는 작업이 있는지 검토해서 이어서 계속 진행한다". 운영자는 이어서 "SPEC-0007의 Spec과 Plan을 승인한 것으로 기록하고, feature/localized-labels 브랜치에서 위 세 가지를 구현해 전체 검증을 한 뒤 로컬 커밋"하라고 지시했습니다. 이어서 push와 `dev` 대상 PR #178, 리뷰를 지시했고, "PR #178의 지적을 feature/localized-labels 브랜치에서 고쳐 전체 검증을 한 뒤 커밋·push하고, 추가된 diff를 읽기 전용 에이전트로 다시 리뷰해 PR #178 본문을 갱신"하라고 지시했습니다. 병합은 아직 승인받지 않았습니다.
+- 근거: 운영자의 2026-12-24 요청 "요청사항에서 남아 있는 작업이 있는지 검토해서 이어서 계속 진행한다". 운영자는 이어서 "SPEC-0007의 Spec과 Plan을 승인한 것으로 기록하고, feature/localized-labels 브랜치에서 위 세 가지를 구현해 전체 검증을 한 뒤 로컬 커밋"하라고 지시했습니다. 이어서 push와 `dev` 대상 PR #178, 리뷰를 지시했고, "PR #178의 지적을 feature/localized-labels 브랜치에서 고쳐 전체 검증을 한 뒤 커밋·push하고, 추가된 diff를 읽기 전용 에이전트로 다시 리뷰해 PR #178 본문을 갱신"하라고 지시했습니다. 마지막으로 "Spec 1.0.1의 변경을 승인하고 SPEC-0007의 기준 AC-0001~AC-0003을 수용한 것으로 문서에 기록해 feature/localized-labels에 push한 뒤, CI가 통과하면 PR #178을 dev에 병합"하라고 지시했습니다.
 
 ### 본문과 규칙
 
@@ -48,7 +48,7 @@ SPEC-0007의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - `WU-0001`: 브라우저 테스트를 먼저 더해 고치기 전 빌드에서 실패를 확인했습니다. 라벨 열한 개를 두 언어의 사전에 넣고 컴포넌트가 쓰게 했습니다. 읽기 시간은 영어 단위가 앞의 공백을 갖게 해 카드와 글 화면을 맞췄습니다. `toVariant()`는 `src/lib/image-variant.ts` 한 곳에 모았습니다. 광고 자리의 라벨은 필수 prop이라 단위 테스트 두 파일에도 값을 넣었습니다.
 - `WU-0002`: GDE-0001에 번역한 라벨을 넘기는 규칙을 더했습니다.
 - 리뷰: 읽기 전용 에이전트가 PR #178의 `825084abd4`를 보고 `approve with notes` 의견을 냈습니다. 지적에 따라 테스트를 먼저 보강해 실패를 확인하고, 검색 지우기 버튼, 태그 펼치기, 시리즈 편수, 기술 스택, 이메일의 영어를 사전으로 옮겼습니다. 홈 그림의 이름은 실제 그림에 맞게 산 능선으로, 광고 자리의 이름은 광고가 나올 때도 맞게 고쳤습니다.
-- 재리뷰: 같은 에이전트가 `aa3ad7ccc5`에서 추가된 diff를 보고 `request changes` 의견을 냈습니다. 막는 지적은 Spec의 넓어진 범위가 승인되지 않은 것이고, 나머지는 LOW입니다. 보이는 라벨은 해당 화면에서만 검사하고, 영문 제목의 예외는 그림의 `alt`로 좁히고, 이메일 테스트는 화면이 준비된 뒤 누르게 했습니다.
+- 재리뷰: 같은 에이전트가 `aa3ad7ccc5`에서 추가된 diff를 보고 `request changes` 의견을 냈습니다. 막는 지적은 Spec의 넓어진 범위가 승인되지 않은 것이고, 나머지는 LOW입니다. 보이는 라벨은 해당 화면에서만 검사하고, 영문 제목의 예외는 그림의 `alt`로 좁히고, 이메일 테스트는 화면이 준비된 뒤 누르게 했습니다. 이 수정(`70540633ed`)에는 `approve with notes` 의견을 냈고, 새 지적은 기록을 보완하라는 LOW 2건이라 승인을 기록하며 고쳤습니다.
 
 ##### Blockers and Decisions
 
@@ -56,7 +56,7 @@ SPEC-0007의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 부하: 통합 테스트를 계약 테스트와 함께 돌렸을 때 하나가 20초 시간 초과로 실패했습니다. 단독으로 다시 돌려 23개가 모두 통과했습니다.
 - 증거의 한계: `EV-0002`를 만든 테스트는 밤 그림, 검색어를 넣은 상태, 광고 대기 문구를 보지 않아 `AC-0001`을 모두 증명하지 못했습니다. 보강한 테스트의 `EV-0007`과 `EV-0008`이 대신합니다.
 - 범위: 한국어 페이지 전체의 영어 문구와 패키지 기본 라벨을 스크립트로 훑었습니다. 남은 영어는 원고의 값, 고유 명사, 두 언어에 같이 쓰는 머리말, `Portal carousel`, 하단의 `Sitemap` 링크, 댓글 위젯이 스스로 붙이는 `Comments` 제목입니다. 뒤의 둘은 이번에 바꾸지 않았습니다.
-- 승인: Spec 1.0.1은 `AC-0001`이 가리키는 목록에 `Clear search`, `Show all`, `Show less`, `N parts`, `Stack`, `Email`을 더했습니다. `AC-0001`의 문장은 그대로지만 범위가 넓어졌으므로 새 승인이 필요합니다. 문서 생애주기 정책은 이때 Spec을 `in-review`로 돌리게 하지만, 그러면 Task가 `ready`일 수 없고 Task에는 `ready`에서 되돌아가는 전이가 없습니다. 그래서 상태는 그대로 두고, 승인이 필요하다는 사실을 여기와 Spec의 `adoption`에 적습니다. 승인 전에는 PR #178을 병합하지 않습니다.
+- 승인: Spec 1.0.1은 `AC-0001`이 가리키는 목록에 `Clear search`, `Show all`, `Show less`, `N parts`, `Stack`, `Email`을 더했습니다. 실패 규칙도 더해, 광고 대기 문구는 단위 테스트가 보고 `Show all`과 `Show less`는 테스트하지 않으며 제목이 영문뿐인 글은 실패로 보지 않습니다. 원고의 값은 바꾸지 않는다는 제외 범위와 `Portal carousel`을 남기는 이유도 고쳤습니다. `AC-0001`의 문장은 그대로지만 범위가 넓어졌으므로 새 승인이 필요했습니다. 문서 생애주기 정책은 이때 Spec을 `in-review`로 돌리게 하지만, 그러면 Task가 `ready`일 수 없고 Task에는 `ready`에서 되돌아가는 전이가 없습니다. 그래서 상태는 그대로 두고 승인을 기다렸고, 운영자가 2026-12-24에 이 변경을 승인했습니다.
 
 #### Verification Evidence
 
@@ -75,6 +75,7 @@ SPEC-0007의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0007-TSK-0001-EV-0009 | SPEC-0007-AC-0003                                       | SPEC-0007-PLAN-0001-WU-0001 | automated | `825084abd4`와 리뷰 지적을 고친 작업 트리           | Next.js, 내보내기 검사            | `npm run build`, `npm run verify:export`                                                                                           | 0    | PASS   | [verify-static-export.mjs](../../../../scripts/audit/verify-static-export.mjs)              | true     | none                       |
 | SPEC-0007-TSK-0001-EV-0010 | SPEC-0007-AC-0001                                       | SPEC-0007-PLAN-0001-WU-0002 | automated | `825084abd4`와 리뷰 지적을 고친 작업 트리의 `docs/` | Stage 99 검사기                   | `npm run validate:docs`, `validate-cross-links.mjs`                                                                                | 0    | PASS   | [0001-design-system-usage.md](../../../05.operations/01.guides/0001-design-system-usage.md) | true     | none                       |
 | SPEC-0007-TSK-0001-EV-0011 | SPEC-0007-AC-0001, SPEC-0007-AC-0002, SPEC-0007-AC-0003 | SPEC-0007-PLAN-0001-WU-0001 | automated | `aa3ad7ccc5`와 재리뷰 지적을 고친 작업 트리         | Playwright, Chromium, ESLint, tsc | `npm run test:e2e` (53개 통과), `npm run lint`, `npm run typecheck`                                                                | 0    | PASS   | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)            | true     | none                       |
+| SPEC-0007-TSK-0001-EV-0012 | SPEC-0007-AC-0001                                       | SPEC-0007-PLAN-0001-WU-0002 | automated | `70540633ed`의 `docs/`                              | Stage 99 검사기                   | `npm run validate:docs`, `validate-cross-links.mjs`, `audit-package-coherence.mjs --check`                                         | 0    | PASS   | [0001-design-system-usage.md](../../../05.operations/01.guides/0001-design-system-usage.md) | true     | none                       |
 
 ##### Resolution Links
 
@@ -84,26 +85,30 @@ SPEC-0007의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                                                                           | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | ---------------------------------------------------------------------------------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0007-AC-0001 | undecided | pending    | SPEC-0007-TSK-0001-EV-0008, SPEC-0007-TSK-0001-EV-0010, SPEC-0007-TSK-0001-EV-0011 | none     | none        | SPEC-0007-TSK-0001 | none          |
-| SPEC-0007-AC-0002 | undecided | pending    | SPEC-0007-TSK-0001-EV-0007                                                         | none     | none        | SPEC-0007-TSK-0001 | none          |
-| SPEC-0007-AC-0003 | undecided | pending    | SPEC-0007-TSK-0001-EV-0007, SPEC-0007-TSK-0001-EV-0008, SPEC-0007-TSK-0001-EV-0009 | none     | none        | SPEC-0007-TSK-0001 | none          |
+| Criterion         | Intent | Acceptance | Evidence                                                                           | Decision                                           | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | ------ | ---------- | ---------------------------------------------------------------------------------- | -------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0007-AC-0001 | accept | accepted   | SPEC-0007-TSK-0001-EV-0008, SPEC-0007-TSK-0001-EV-0011, SPEC-0007-TSK-0001-EV-0012 | operator 2026-12-24: "기준 AC-0001~AC-0003을 수용" | operator    | SPEC-0007-TSK-0001 | none          |
+| SPEC-0007-AC-0002 | accept | accepted   | SPEC-0007-TSK-0001-EV-0011                                                         | operator 2026-12-24: "기준 AC-0001~AC-0003을 수용" | operator    | SPEC-0007-TSK-0001 | none          |
+| SPEC-0007-AC-0003 | accept | accepted   | SPEC-0007-TSK-0001-EV-0008, SPEC-0007-TSK-0001-EV-0009, SPEC-0007-TSK-0001-EV-0011 | operator 2026-12-24: "기준 AC-0001~AC-0003을 수용" | operator    | SPEC-0007-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-- Spec 1.0.1이 넓힌 범위를 운영자가 승인해야 합니다.
-- 기준 세 개가 운영자의 수용을 기다립니다. `AC-0001`의 `Show all`과 `Show less`는 태그가 적어 화면에 나오지 않으므로 테스트 증거가 없고 코드로만 확인했습니다.
+운영자가 2026-12-24에 SPEC-0007-AC-0001부터 SPEC-0007-AC-0003까지 수용했습니다. 이 행은 PR #178이 병합될 때 효력이 생깁니다. 남은 일은 다음과 같습니다.
+
+- `AC-0001`의 `Show all`과 `Show less`는 태그가 적어 화면에 나오지 않으므로 테스트 증거가 없고 코드로만 확인했습니다. 이 사실은 수용 전에 운영자에게 보고했습니다.
+- `Portal carousel`은 `buenhyden/hy.design-system#108`이 고쳐지면 테스트의 예외와 함께 정리합니다.
 
 #### Handoff
 
 ##### Promotion Receipt
 
-아직 없습니다. 운영자가 기준을 수용하면 이 자리에 이전 표를 씁니다.
+| Meaning                                                       | Owner                                                                    | Disposition | Target     | Consumer Update                                 | Verification            | Accepted By | Residual |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------- | ---------- | ----------------------------------------------- | ----------------------- | ----------- | -------- |
+| 패키지 부품의 영어 기본 라벨 대신 사전의 번역한 라벨을 넘긴다 | [GDE-0001](../../../05.operations/01.guides/0001-design-system-usage.md) | promoted    | `GDE-0001` | `src/`, `tests/e2e/functional-and-a11y.spec.ts` | `npm run validate:docs` | operator    | none     |
 
 ##### Next Owner
 
-운영자가 Spec 1.0.1이 넓힌 범위의 승인, 기준 세 개의 수용과 PR #178의 병합을 정합니다.
+없습니다. 패키지는 퇴역을 기다립니다.
 
 ## 적용과 확인
 
