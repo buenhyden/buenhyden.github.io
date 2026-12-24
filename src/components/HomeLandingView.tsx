@@ -21,6 +21,7 @@ import type {
   TopicId,
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
+import { publishedParts } from "@/lib/series";
 
 // Keeps the timber window jamb in frame on portrait phones.
 const HERO_FOCAL = "object-[70%_56%] md:object-[60%_center] lg:object-center";
@@ -62,6 +63,9 @@ export function HomeLandingView({
   featuredProjects,
   topicCounts,
 }: HomeLandingViewProps) {
+  const seriesWithParts = series
+    .map((item) => ({ ...item, parts: publishedParts(item, entries) }))
+    .filter((item) => item.parts.length > 0);
   const portalItems: PortalWindowCardItem[] = TOPIC_IDS.map((topicId) => {
     const pair = TOPIC_BANNER_IDS[topicId];
     return {
@@ -156,6 +160,7 @@ export function HomeLandingView({
             {entries.slice(0, 4).map((entry) => (
               <UnifiedArchiveCard
                 key={entry.slug}
+                transitionId={entry.slug}
                 href={`/${locale}/entries/${entry.slug}/?from=all`}
                 title={entry.title}
                 excerpt={entry.description}
@@ -180,7 +185,7 @@ export function HomeLandingView({
         </section>
 
         {/* 2. Curated Series */}
-        {series.length > 0 && (
+        {seriesWithParts.length > 0 && (
           <section aria-labelledby="home-series-heading" className="mb-14">
             <h2
               id="home-series-heading"
@@ -189,7 +194,7 @@ export function HomeLandingView({
               {dict.home.seriesHeading}
             </h2>
             <div className="grid grid-cols-1 gap-5">
-              {series.map((s) => (
+              {seriesWithParts.map(({ parts, ...s }) => (
                 <div
                   key={s.slug}
                   data-category={s.topic}
@@ -200,7 +205,7 @@ export function HomeLandingView({
                     <span>{dict.topics[s.topic].label}</span>
                     <span aria-hidden="true">·</span>
                     <span>
-                      {s.totalParts}
+                      {parts.length}
                       {dict.home.seriesPartsSuffix}
                     </span>
                   </div>
@@ -211,22 +216,18 @@ export function HomeLandingView({
                     {s.description}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {s.entries.map((entrySlug, idx) => {
-                      const matched = entries.find((e) => e.slug === entrySlug);
-                      if (!matched) return null;
-                      return (
-                        <Link
-                          key={entrySlug}
-                          href={`/${locale}/entries/${entrySlug}/?from=${s.topic}`}
-                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rim bg-surface px-3 py-1.5 text-xs text-ink transition-colors hover:border-category"
-                        >
-                          <span className="font-mono text-ink-secondary">
-                            {String(idx + 1).padStart(2, "0")}.
-                          </span>
-                          <span className="line-clamp-1">{matched.title}</span>
-                        </Link>
-                      );
-                    })}
+                    {parts.map((part, idx) => (
+                      <Link
+                        key={part.slug}
+                        href={`/${locale}/entries/${part.slug}/?from=${s.topic}`}
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rim bg-surface px-3 py-1.5 text-xs text-ink transition-colors hover:border-category"
+                      >
+                        <span className="font-mono text-ink-secondary tabular-nums">
+                          {idx + 1}/{parts.length}
+                        </span>
+                        <span className="line-clamp-1">{part.title}</span>
+                      </Link>
+                    ))}
                   </div>
                 </div>
               ))}

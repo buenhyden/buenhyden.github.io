@@ -1,8 +1,8 @@
 ---
 title: "시험 이야기 페이지와 늘어나는 글 구현 계획"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/plan"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-24"
 artifact_id: "SPEC-0010-PLAN-0001"
@@ -11,7 +11,7 @@ layer: "specs"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Operator request on 2026-12-24: 남아 있는 1.2.3.4.5.6 진행 (item 3, the 4K story in the blog and the business site)"
+adoption: "Approved by the operator on 2026-12-24: 블로그 SPEC-0010의 Spec과 Plan을 승인해 feature/story-and-series에서 구현을 시작"
 ---
 
 # 시험 이야기 페이지와 늘어나는 글 구현 계획

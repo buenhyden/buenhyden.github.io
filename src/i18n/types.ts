@@ -80,6 +80,9 @@ export interface BlogDictionary {
     emptyTitle: string;
     emptyDesc: string;
     countLabel: string;
+    prevPage: string;
+    nextPage: string;
+    pagesLabel: string;
   };
   reader: {
     backToAll: string;
@@ -95,6 +98,7 @@ export interface BlogDictionary {
     prevNextLabel: string;
     nextLabel: string;
     seriesHeading: string;
+    seriesCurrent: string;
     backlinksHeading: string;
     relatedProjects: string;
     relatedSkills: string;

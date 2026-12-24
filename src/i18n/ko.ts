@@ -102,6 +102,9 @@ export const koDictionary: BlogDictionary = {
     emptyTitle: "조건에 맞는 기록이 없습니다",
     emptyDesc: "선택한 주제나 키워드 조건을 넓혀 다시 확인해 보세요.",
     countLabel: "편의 기록",
+    prevPage: "이전",
+    nextPage: "다음",
+    pagesLabel: "글 목록 쪽",
   },
   reader: {
     backToAll: "전체 기록으로",
@@ -116,6 +119,7 @@ export const koDictionary: BlogDictionary = {
     prevNextLabel: "이전 글과 다음 글",
     nextLabel: "다음 글",
     seriesHeading: "이 글이 속한 시리즈",
+    seriesCurrent: "지금 글",
     backlinksHeading: "연결된 작업과 역량",
     relatedProjects: "관련 프로젝트",
     relatedSkills: "관련 기술 도메인",
