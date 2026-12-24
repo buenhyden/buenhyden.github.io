@@ -1,6 +1,6 @@
 ---
 title: "Quality and Verification Policy"
-version: "3.3.2"
+version: "3.4.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -107,18 +107,19 @@ call a composing command to avoid that.
 
 ##### Risk-Based Gate Selection
 
-| Change                       | Minimum evidence                                                                                                                |
-| :--------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
-| Documentation only           | Document profiles, cross-links, document index, Prettier                                                                        |
-| Agent or provider governance | Agent imports, document profiles, focused runtime tests                                                                         |
-| Script or validator          | A failing test first, focused `test:unit` or `test:integration`                                                                 |
-| Site code or redesign        | Lint, typecheck, `validate:public-copy`, `test:unit`, `test:integration`, `build`, `verify:export`; `test:e2e` for UI           |
-| Site configuration           | `validate:config-contracts`, `validate:content-structure`, `test:contracts`, `build`, `verify:export`                           |
-| Publication pull request     | `validate:config-contracts`, `validate:draft-guard:strict`, `validate:content-structure`, `validate:boundary`, `test:contracts` |
-| Workflow or CI change        | `test:workflows`, least-privilege review and the secret boundary                                                                |
-| Security-sensitive           | Dependency audit, threat-boundary review, independent security review                                                           |
-| Dependency update            | Lint, typecheck, `test:contracts`, `test:unit`, `build`, `verify:export`                                                        |
-| Emergency fix                | Reproduction, the narrowest failing check now passing, and the deferred full gate with owner and date                           |
+| Change                                      | Minimum evidence                                                                                                                |
+| :------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------ |
+| Documentation only                          | Document profiles, cross-links, document index, Prettier                                                                        |
+| Agent or provider governance                | Agent imports, document profiles, focused runtime tests                                                                         |
+| Script or validator                         | A failing test first, focused `test:unit` or `test:integration`                                                                 |
+| Site code or redesign                       | Lint, typecheck, `validate:public-copy`, `test:unit`, `test:integration`, `build`, `verify:export`; `test:e2e` for UI           |
+| Site configuration                          | `validate:config-contracts`, `validate:content-structure`, `test:contracts`, `build`, `verify:export`                           |
+| Publication pull request                    | `validate:config-contracts`, `validate:draft-guard:strict`, `validate:content-structure`, `validate:boundary`, `test:contracts` |
+| Workflow or CI change                       | `test:workflows`, least-privilege review and the secret boundary                                                                |
+| Security-sensitive                          | Dependency audit, threat-boundary review, independent security review                                                           |
+| Dependency update                           | Lint, typecheck, `test:contracts`, `test:unit`, `build`, `verify:export`                                                        |
+| First-party package update (`@buenhyden/*`) | The dependency update checks, `test:e2e`, and a comparison of the changed pages with the live site                              |
+| Emergency fix                               | Reproduction, the narrowest failing check now passing, and the deferred full gate with owner and date                           |
 
 `quality:gate` composes `lint`, `typecheck`, `validate:public-copy`,
 `validate:content-structure`, `test:unit`, `test:integration`, `test:contracts`,

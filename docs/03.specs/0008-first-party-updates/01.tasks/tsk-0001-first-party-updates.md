@@ -1,8 +1,8 @@
 ---
 title: "자사 패키지 갱신 기준 실행"
-version: "0.1.0"
+version: "0.2.0"
 type: "sdlc/task"
-status: "draft"
+status: "ready"
 owner: "doc-governor"
 updated: "2026-12-24"
 artifact_id: "SPEC-0008-TSK-0001"
@@ -32,7 +32,7 @@ SPEC-0008의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ### 입력과 전제
 
 - 기준 커밋: `7b705872fd` (`dev`)
-- 근거: 운영자의 2026-12-24 요청 "요청사항에서 미구현/미완료된 작업이 있는지 검토해서 이어서 계속 진행한다". 이 요청은 초안 작성의 근거이며, Spec과 Plan의 승인은 아직 받지 않았습니다.
+- 근거: 운영자의 2026-12-24 요청 "요청사항에서 미구현/미완료된 작업이 있는지 검토해서 이어서 계속 진행한다". 이 요청은 초안 작성의 근거입니다. 운영자는 이어서 "SPEC-0008 승인 기록하고 정책 문서 고쳐서 로컬 커밋"하라고 지시했습니다. 이 지시로 Spec과 Plan을 승인했고, push와 병합은 아직 승인받지 않았습니다.
 
 ### 본문과 규칙
 
@@ -44,38 +44,43 @@ SPEC-0008의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Work Performed
 
-- 조사: 유지보수 정책, SDLC, 품질 정책, GDE-0001에서 의존성 갱신의 기준을 찾고, 3.1.0과 3.2.0을 올린 기록과 비교했습니다. 정책은 아직 고치지 않았습니다.
+- 조사: 유지보수 정책, SDLC, 품질 정책, GDE-0001에서 의존성 갱신의 기준을 찾고, 3.1.0과 3.2.0을 올린 기록과 비교했습니다. 이때는 정책을 고치지 않았습니다.
+- `WU-0001`: 유지보수 정책에 자사 패키지는 기다리지 않는다는 줄과 이유, 실패했을 때의 처리를 더했습니다. SDLC의 변경 종류 표에 patch와 minor의 기록을, 그 아래에 Spec이 필요한 경우를 적었습니다. 품질 정책에 `test:e2e`와 운영 화면 비교를 더했습니다. 다른 패키지의 7일과 14일은 그대로입니다.
+- `WU-0002`: GDE-0001의 갱신 절차가 세 정책을 가리키게 했습니다.
 
 ##### Blockers and Decisions
 
-- 승인: 정책을 바꾸는 일이라 Spec과 Plan의 승인을 받은 뒤 시작합니다.
-- 순서: 버전 PR #181이 뒤처지지 않도록 0.10.8 릴리스 뒤에 `dev`에 넣습니다.
+- 승인: 정책을 바꾸는 일이라 초안에서 멈췄고, 운영자가 2026-12-24에 Spec과 Plan을 승인한 뒤 고쳤습니다.
+- 순서: 버전 PR #181이 뒤처지지 않도록 0.10.8 릴리스를 기다렸습니다. 릴리스가 끝나 `dev`의 `dd31ebf2b0`을 이 브랜치에 반영했습니다.
 
 #### Verification Evidence
 
 ##### Results
 
-| Evidence ID                | Criteria                                                | Work Unit                   | Method    | Input                                         | Tool and Config | Command                                                   | Exit | Result | Location                                                                        | Required | Resolves |
-| -------------------------- | ------------------------------------------------------- | --------------------------- | --------- | --------------------------------------------- | --------------- | --------------------------------------------------------- | ---- | ------ | ------------------------------------------------------------------------------- | -------- | -------- |
-| SPEC-0008-TSK-0001-EV-0001 | SPEC-0008-AC-0001, SPEC-0008-AC-0002, SPEC-0008-AC-0003 | SPEC-0008-PLAN-0001-WU-0001 | automated | `7b705872fd`의 유지보수 정책, SDLC, 품질 정책 | grep            | `grep -c '@buenhyden'` (세 파일 모두 0건, 고치기 전 상태) | 1    | FAIL   | [0001-maintenance.md](../../../00.workspace/06.maintenance/0001-maintenance.md) | true     | none     |
+| Evidence ID                | Criteria                                                | Work Unit                   | Method    | Input                                                             | Tool and Config | Command                                                                                     | Exit | Result | Location                                                                                    | Required | Resolves                   |
+| -------------------------- | ------------------------------------------------------- | --------------------------- | --------- | ----------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------- | ---- | ------ | ------------------------------------------------------------------------------------------- | -------- | -------------------------- |
+| SPEC-0008-TSK-0001-EV-0001 | SPEC-0008-AC-0001, SPEC-0008-AC-0002, SPEC-0008-AC-0003 | SPEC-0008-PLAN-0001-WU-0001 | automated | `7b705872fd`의 유지보수 정책, SDLC, 품질 정책                     | grep            | `grep -c '@buenhyden'` (세 파일 모두 0건, 고치기 전 상태)                                   | 1    | FAIL   | [0001-maintenance.md](../../../00.workspace/06.maintenance/0001-maintenance.md)             | true     | none                       |
+| SPEC-0008-TSK-0001-EV-0002 | SPEC-0008-AC-0001, SPEC-0008-AC-0002, SPEC-0008-AC-0003 | SPEC-0008-PLAN-0001-WU-0001 | automated | `dd31ebf2b0`와 커밋 전 작업 트리의 유지보수 정책, SDLC, 품질 정책 | grep            | `grep -c '@buenhyden'` (세 파일 모두 1건 이상)                                              | 0    | PASS   | [0001-maintenance.md](../../../00.workspace/06.maintenance/0001-maintenance.md)             | true     | SPEC-0008-TSK-0001-EV-0001 |
+| SPEC-0008-TSK-0001-EV-0003 | SPEC-0008-AC-0001, SPEC-0008-AC-0002, SPEC-0008-AC-0003 | SPEC-0008-PLAN-0001-WU-0001 | automated | `dd31ebf2b0`와 커밋 전 작업 트리의 `docs/`                        | Stage 99 검사기 | `npm run validate:docs`, `validate-cross-links.mjs`, `audit-metadata-revision.mjs --staged` | 0    | PASS   | [0001-sdlc.md](../../../00.workspace/03.process/0001-sdlc.md)                               | true     | none                       |
+| SPEC-0008-TSK-0001-EV-0004 | SPEC-0008-AC-0003                                       | SPEC-0008-PLAN-0001-WU-0002 | automated | `dd31ebf2b0`와 커밋 전 작업 트리의 `docs/`                        | Stage 99 검사기 | `npm run validate:docs`, `validate-cross-links.mjs`, `audit-metadata-revision.mjs --staged` | 0    | PASS   | [0001-design-system-usage.md](../../../05.operations/01.guides/0001-design-system-usage.md) | true     | none                       |
 
 ##### Resolution Links
 
-`EV-0001`은 고치기 전에 자사 패키지의 기준이 없음을 확인한 결과이며, 아직 해결하지 않았습니다.
+`EV-0001`은 고치기 전에 자사 패키지의 기준이 없음을 확인한 결과이고, `EV-0002`는 정책을 고친 뒤 같은 명령을 실행한 결과입니다. 이 명령은 기준이 있는지만 보므로 문장이 서로 맞는지는 리뷰에서 확인합니다.
 
 #### Acceptance Decision
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | -------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0008-AC-0001 | undecided | pending    | none     | none     | none        | SPEC-0008-TSK-0001 | none          |
-| SPEC-0008-AC-0002 | undecided | pending    | none     | none     | none        | SPEC-0008-TSK-0001 | none          |
-| SPEC-0008-AC-0003 | undecided | pending    | none     | none     | none        | SPEC-0008-TSK-0001 | none          |
+| Criterion         | Intent    | Acceptance | Evidence                                                                           | Decision | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | --------- | ---------- | ---------------------------------------------------------------------------------- | -------- | ----------- | ------------------ | ------------- |
+| SPEC-0008-AC-0001 | undecided | pending    | SPEC-0008-TSK-0001-EV-0002, SPEC-0008-TSK-0001-EV-0003                             | none     | none        | SPEC-0008-TSK-0001 | none          |
+| SPEC-0008-AC-0002 | undecided | pending    | SPEC-0008-TSK-0001-EV-0002, SPEC-0008-TSK-0001-EV-0003                             | none     | none        | SPEC-0008-TSK-0001 | none          |
+| SPEC-0008-AC-0003 | undecided | pending    | SPEC-0008-TSK-0001-EV-0002, SPEC-0008-TSK-0001-EV-0003, SPEC-0008-TSK-0001-EV-0004 | none     | none        | SPEC-0008-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-Spec과 Plan의 승인, 두 작업 단위의 실행, 기준의 수용이 남아 있습니다.
+네 분야 리뷰(`CHK-0002`)와 운영자의 최종 diff 검토, 기준의 수용이 남아 있습니다.
 
 #### Handoff
 
@@ -85,7 +90,7 @@ Spec과 Plan의 승인, 두 작업 단위의 실행, 기준의 수용이 남아 
 
 ##### Next Owner
 
-운영자가 Spec과 Plan을 승인하면 `doc-governor`가 `WU-0001`을 시작합니다.
+운영자가 PR과 리뷰를 결정합니다.
 
 ## 적용과 확인
 

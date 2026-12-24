@@ -1,8 +1,8 @@
 ---
 title: "자사 패키지 갱신 기준"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/spec"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-24"
 artifact_id: "SPEC-0008"
@@ -10,7 +10,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
-adoption: "Operator request on 2026-12-24: 요청사항에서 미구현/미완료된 작업이 있는지 검토해서 이어서 계속 진행한다"
+adoption: "Operator request on 2026-12-24: 요청사항에서 미구현/미완료된 작업이 있는지 검토해서 이어서 계속 진행한다; approved by the operator on 2026-12-24"
 ---
 
 # 자사 패키지 갱신 기준
