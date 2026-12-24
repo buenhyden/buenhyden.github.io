@@ -193,6 +193,11 @@ test.describe("Trial story page", () => {
       await page.evaluate(() =>
         window.scrollTo({ top: 0, behavior: "instant" }),
       );
+      // The menu fades out at the top; its text is not part of the story.
+      await expect(page.locator("[data-ds-floating-nav]")).toHaveCSS(
+        "opacity",
+        "0",
+      );
       expect(textProblems(await measureTextContrast(page))).toEqual([]);
     });
   }
