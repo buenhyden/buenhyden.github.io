@@ -1,6 +1,6 @@
 ---
 title: "재승인을 기다리는 Task의 상태 계획"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/plan"
 status: "in-review"
 owner: "architect"
@@ -11,7 +11,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
-adoption: "Version 1.0.0 approved by the operator on 2026-12-24; 1.1.0 awaits approval"
+adoption: "Version 1.0.0 approved by the operator on 2026-12-24; 1.1.1 awaits approval"
 ---
 
 # 재승인을 기다리는 Task의 상태 계획
@@ -53,10 +53,10 @@ Registry의 Task 전이는 모든 Stage 03 패키지가 씁니다. 전이를 더
 
 ##### Work Units
 
-| Work Unit                   | Outcome                                                                         | Depends On                  | Owner                                                         | Write Scope                                                                                   | Acceptance                           | Checks                                                     |
-| --------------------------- | ------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------- |
-| SPEC-0009-PLAN-0001-WU-0001 | 단위 테스트가 Spec의 상태 표를 확인하고, 검사기와 Registry가 그 표대로 동작한다 | none                        | [SPEC-0009-TSK-0001](01.tasks/tsk-0001-reapproval-blocked.md) | `docs/03.specs/**`, `docs/99.templates/registry.json`, `scripts/lib/docs/**`, `tests/unit/**` | SPEC-0009-AC-0001, SPEC-0009-AC-0002 | SPEC-0009-PLAN-0001-CHK-0001, SPEC-0009-PLAN-0001-CHK-0002 |
-| SPEC-0009-PLAN-0001-WU-0002 | 생애주기 정책과 Stage 03 진입 문서가 재승인 동안의 상태와 순서를 설명한다       | SPEC-0009-PLAN-0001-WU-0001 | [SPEC-0009-TSK-0001](01.tasks/tsk-0001-reapproval-blocked.md) | `docs/00.workspace/03.process/**`, `docs/03.specs/**`                                         | SPEC-0009-AC-0003                    | SPEC-0009-PLAN-0001-CHK-0002                               |
+| Work Unit                   | Outcome                                                                                                                | Depends On                  | Owner                                                         | Write Scope                                                                                   | Acceptance                           | Checks                                                     |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------- |
+| SPEC-0009-PLAN-0001-WU-0001 | 단위 테스트가 Spec의 상태 표를 확인하고, 검사기와 Registry가 그 표대로 동작한다                                        | none                        | [SPEC-0009-TSK-0001](01.tasks/tsk-0001-reapproval-blocked.md) | `docs/03.specs/**`, `docs/99.templates/registry.json`, `scripts/lib/docs/**`, `tests/unit/**` | SPEC-0009-AC-0001, SPEC-0009-AC-0002 | SPEC-0009-PLAN-0001-CHK-0001, SPEC-0009-PLAN-0001-CHK-0002 |
+| SPEC-0009-PLAN-0001-WU-0002 | 생애주기 정책과 Stage 03 진입 문서가 재승인 동안의 상태와 순서, 승인이 거절됐을 때, 바뀐 기준의 증거와 수용을 설명한다 | SPEC-0009-PLAN-0001-WU-0001 | [SPEC-0009-TSK-0001](01.tasks/tsk-0001-reapproval-blocked.md) | `docs/00.workspace/03.process/**`, `docs/03.specs/**`                                         | SPEC-0009-AC-0003                    | SPEC-0009-PLAN-0001-CHK-0002                               |
 
 ##### Dependency Edges
 
@@ -76,8 +76,8 @@ Registry의 Task 전이는 모든 Stage 03 패키지가 씁니다. 전이를 더
 
 ##### Evidence Plan
 
-사이트 코드는 바뀌지 않으므로 빌드와 브라우저 테스트는 실행하지 않습니다. 재승인 절차가 실제로 쓰이는지는 다음에
-승인된 Spec을 고칠 때 봅니다.
+사이트 코드는 바뀌지 않으므로 빌드와 브라우저 테스트는 실행하지 않습니다. 재승인 절차는
+이 패키지의 1.1.1 재승인에서 처음 쓰며 그 과정을 Task에 기록합니다.
 
 #### Promotion Map
 

@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.3.0"
+version: "4.3.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -72,20 +72,23 @@ and the affected stage README in the same change.
 
 An approved Spec or Plan returns to `in-review` in this order:
 
-1. The change that revises it sets each `ready` or `in-progress` Task or
-   execution item of the package to `blocked`, and records the awaited approval
-   and the earlier state under `Blockers and Decisions`. Work stops.
+1. The change that revises it sets the document to `in-review` and each `ready`
+   or `in-progress` Task or execution item of the package to `blocked`, and
+   records the awaited approval and the earlier state under
+   `Blockers and Decisions`. Work stops.
 2. After the approval, set the document to `approved` and each stopped Task or
    item back to its earlier state.
-3. If the approval is refused, restore the approved wording and set the states
-   the same way, or cancel the Task. Cancelling moves its required criteria to
-   another Task of the package, so a package's only Task needs a new one first.
+3. If the approval is refused, restore the approved wording and set the document
+   to `approved`. Then set each stopped Task or item back to its earlier state,
+   or cancel the Task. Cancelling moves its required criteria to another Task of
+   the package, so a package's only Task needs a new one first.
 
 A criterion whose meaning changed needs new evidence and a new acceptance. An
-open Task sets its decision back to `pending`; the decision of a `completed`
-Task stays as recorded and a later Task takes the criterion over. A package
-whose final Task is `completed` is not reopened: a changed meaning starts a new
-Spec.
+open Task sets the criterion's `Acceptance` back to `pending`; the row of a
+`completed` Task stays as recorded and a later Task takes the criterion over. A
+Task that receives a criterion, here or by a cancellation, needs a Plan work unit
+that assigns the criterion to it. A package whose final Task is `completed` is
+not reopened: a changed meaning starts a new Spec.
 
 An active guide, runbook or operations policy unchanged for more than 180 days
 is listed by `audit-metadata-revision.mjs` in report mode; its owner confirms
@@ -120,10 +123,11 @@ under a `draft` Spec or Plan cannot be `ready`, `in-progress`, `blocked` or
 approved one that is back in `in-review` it cannot be `ready` or `in-progress`;
 `blocked` marks stopped work, and `completed` only work finished before that
 review, never the final Task. The checks read one revision, so they do not see
-work completed during a review or whether an approval came first; the review of
-the change does. A `completed` Task records finished execution,
-not acceptance; acceptance is its Criterion Acceptance row. Package progress is
-a view derived from Tasks and is never written into the Spec or Plan.
+work completed during a review, whether an approval came first, or an acceptance
+older than a changed criterion; the review of the change does. A `completed`
+Task records finished execution, not acceptance; acceptance is its Criterion
+Acceptance row. Package progress is a view derived from Tasks and is never
+written into the Spec or Plan.
 
 ##### Incident time
 
