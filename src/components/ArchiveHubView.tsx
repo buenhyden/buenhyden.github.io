@@ -159,6 +159,7 @@ export function ArchiveHubView({
                 onChange={(val) => updateFacets({ q: val })}
                 placeholder={dict.archive.searchPlaceholder}
                 ariaLabel={dict.archive.searchPlaceholder}
+                clearLabel={dict.archive.clearSearchLabel}
               />
             </div>
 
@@ -188,6 +189,8 @@ export function ArchiveHubView({
           {availableTags.length > 0 && (
             <FilterChipBar
               label={dict.archive.tagsLabel}
+              expandLabel={(total) => `${dict.archive.expandTags} (${total})`}
+              collapseLabel={dict.archive.collapseTags}
               allLabel={`#${dict.archive.allTopics}`}
               selectedIds={state.tag === "all" ? [] : [state.tag]}
               onClearAll={() => updateFacets({ tag: "all" })}

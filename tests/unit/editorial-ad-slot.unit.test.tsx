@@ -34,7 +34,7 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       const { container } = render(
         <BlogEditorialAdSlot
           variant="article-footer"
-          label="추천 콘텐츠"
+          label="추천 및 광고"
           reservedLabel="광고 자리"
           fallbackKicker="추천 시리즈"
           fallbackTitle="AI 에이전트 엔지니어링 시리즈"
@@ -71,7 +71,7 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       const { container } = render(
         <BlogEditorialAdSlot
           variant="article-footer"
-          label="추천 콘텐츠"
+          label="추천 및 광고"
           reservedLabel="광고 자리"
           fallbackKicker="추천 시리즈"
           fallbackTitle="오프스크린 안전 폴백"
@@ -131,7 +131,7 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
         <FreshAdSlot
           variant="article-footer"
           adSlotId="slot-01"
-          label="추천 콘텐츠"
+          label="추천 및 광고"
           reservedLabel="광고 자리"
           fallbackKicker="추천 시리즈"
           fallbackTitle="폴백 제목"
@@ -145,7 +145,7 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
         <FreshAdSlot
           variant="article-footer"
           adSlotId="slot-01"
-          label="추천 콘텐츠"
+          label="추천 및 광고"
           reservedLabel="광고 자리"
           fallbackKicker="추천 시리즈 (재렌더)"
           fallbackTitle="폴백 제목"

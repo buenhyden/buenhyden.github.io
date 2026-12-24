@@ -36,7 +36,7 @@ async function renderPage(clientId: string) {
   const { container } = render(
     <>
       <BlogEditorialAdSlot
-        label="추천 콘텐츠"
+        label="추천 및 광고"
         reservedLabel="광고 자리"
         fallbackKicker="추천 시리즈"
         fallbackTitle="폴백 제목"
@@ -183,5 +183,22 @@ describe("AdSense consent", () => {
     expect(screen.queryByRole("checkbox")).toBeNull();
     expect(mode()).toBe("editorial-fallback");
     expect(adScript()).toBeNull();
+  });
+
+  it("names the waiting slot in the page language", async () => {
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class extends ImmediateIntersectionObserver {
+        observe() {}
+      },
+    );
+    window.localStorage.setItem(CONSENT_KEY, "granted");
+    await renderPage("ca-pub-test-123456");
+    expect(screen.getByText("광고 자리")).toBeTruthy();
+    expect(
+      screen.getByRole("complementary", { name: "추천 및 광고" }),
+    ).toBeTruthy();
+    const { koDictionary } = await import("@/i18n/ko");
+    expect(koDictionary.reader.adReservedLabel).toMatch(/[가-힣]/);
   });
 });

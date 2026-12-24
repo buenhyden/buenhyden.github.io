@@ -199,7 +199,10 @@ export function HomeLandingView({
                     <Layers className="h-3.5 w-3.5 text-category" />
                     <span>{dict.topics[s.topic].label}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{s.totalParts} parts</span>
+                    <span>
+                      {s.totalParts}
+                      {dict.home.seriesPartsSuffix}
+                    </span>
                   </div>
                   <h3 className="mt-2 font-serif text-lg font-semibold text-ink">
                     {s.title}

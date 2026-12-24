@@ -49,6 +49,8 @@ export interface BlogDictionary {
     viewAllArchive: string;
     seriesKicker: string;
     seriesHeading: string;
+    /** Follows the number directly, so it carries its own space. */
+    seriesPartsSuffix: string;
     featuredProjectsKicker: string;
     featuredProjectsHeading: string;
     viewAllProjects: string;
@@ -62,7 +64,10 @@ export interface BlogDictionary {
     description: string;
     allTopics: string;
     tagsLabel: string;
+    expandTags: string;
+    collapseTags: string;
     searchPlaceholder: string;
+    clearSearchLabel: string;
     sortLatest: string;
     sortLabel: string;
     sortOldest: string;
@@ -118,6 +123,7 @@ export interface BlogDictionary {
     contactHeading: string;
     contactDesc: string;
     revealEmailLabel: string;
+    emailLabel: string;
     copyLabel: string;
     copiedLabel: string;
     experiencesKicker: string;
@@ -131,6 +137,7 @@ export interface BlogDictionary {
     projectsTitle: string;
     projectsDesc: string;
     featuredBadge: string;
+    stackLabel: string;
     allDomains: string;
     allVisibility: string;
     visibilityLabel: string;

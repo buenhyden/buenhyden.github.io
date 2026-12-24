@@ -106,7 +106,7 @@ export function AboutView({
           {
             id: "email",
             icon: "email" as const,
-            label: "Email",
+            label: dict.about.emailLabel,
             displayValue: assembledEmail,
             href: `mailto:${assembledEmail}`,
             copyValue: assembledEmail,
@@ -529,7 +529,7 @@ export function ProjectDetailView({
             <div className="rounded-2xl border border-rim bg-canvas-subtle/50 p-5 text-xs space-y-4">
               <div>
                 <p className="font-mono text-xs font-semibold text-ink">
-                  Stack
+                  {dict.about.stackLabel}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (

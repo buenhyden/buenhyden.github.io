@@ -1,6 +1,6 @@
 ---
 title: "화면 언어에 맞는 라벨"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "architect"
@@ -31,7 +31,7 @@ adoption: "Operator request on 2026-12-24: 요청사항에서 남아 있는 작�
 
 ### 입력과 전제
 
-- 한국어 화면에 영어 라벨이 남아 있습니다. 아카이브의 `Sort order`, `Layout view`, `Tags`, 프로젝트의 `Project visibility`, 홈의 `Daylight horizon`과 `Midnight horizon`, 광고 자리의 `Featured Promotion Slot`과 `Sponsored slot reserved`, 상단 메뉴의 `Primary`, 언어 선택의 `Select language`, 글의 `Previous and Next Navigation`입니다. 대부분 화면 낭독기가 읽는 이름입니다.
+- 한국어 화면에 영어 라벨이 남아 있습니다. 아카이브의 `Sort order`, `Layout view`, `Tags`, 프로젝트의 `Project visibility`, 홈의 `Daylight horizon`과 `Midnight horizon`, 광고 자리의 `Featured Promotion Slot`과 `Sponsored slot reserved`, 상단 메뉴의 `Primary`, 언어 선택의 `Select language`, 글의 `Previous and Next Navigation`입니다. 검색어를 넣으면 나오는 `Clear search`, 태그가 많으면 나오는 `Show all`과 `Show less`, 홈 시리즈의 `N parts`, 프로젝트 상세의 `Stack`, 소개의 `Email`도 있습니다. 대부분 화면 낭독기가 읽는 이름입니다.
 - 영문 홈과 아카이브의 카드는 읽기 시간을 `5min read`처럼 붙여 씁니다. 글 화면은 `5 min read`로 띄어 씁니다.
 - `toVariant()`가 컴포넌트 다섯 개에 똑같이 있습니다.
 
@@ -49,7 +49,8 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 다음은 범위 밖입니다.
 
 - 디자인 의도로 두 언어에 같은 영어를 쓰는 짧은 머리말(kicker)은 바꾸지 않습니다.
-- 홈 주제 캐러셀의 `Portal carousel`은 바꾸지 않습니다. 패키지가 보이는 제목을 함께 그려야만 이름을 바꿀 수 있어 디자인 시스템에서 고쳐야 합니다.
+- 홈 주제 캐러셀의 `Portal carousel`은 바꾸지 않습니다. 패키지가 그리는 제목으로 바꾸면 이름도 바뀌지만 제목 크기가 달라져, 디자인 시스템이 이름만 받게 되기를 기다립니다.
+- 원고의 값은 바꾸지 않습니다. 프로젝트 기간의 `Present`, 분야와 기술 이름이 여기에 듭니다.
 - 기술 상세와 아카이브에서 제목이 `h1`에서 `h3`로 건너뛰는 것은 바꾸지 않습니다. 원인이 원고와 패키지의 카드에 있습니다.
 
 #### Behavior Contract
@@ -63,7 +64,8 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 ##### Failure Behavior
 
 - 사전에 라벨이 빠지면 타입 검사가 실패합니다.
-- 한국어 화면에 위의 영어 라벨이 다시 나오면 브라우저 테스트가 실패합니다.
+- 한국어 화면에 위의 영어 라벨이 다시 나오면 브라우저 테스트나 단위 테스트가 실패합니다. 광고 대기 문구는 광고 ID와 동의가 있어야 나오므로 단위 테스트가 봅니다. 태그가 지금은 적어 나오지 않는 `Show all`과 `Show less`는 테스트하지 않습니다.
+- 제목이 영문뿐인 글은 실패로 보지 않습니다.
 
 #### Acceptance Criteria
 

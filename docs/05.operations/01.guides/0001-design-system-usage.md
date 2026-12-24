@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.7.0"
+version: "1.7.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -118,7 +118,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 본문 링크의 명암비는 예외입니다. `prose.css`가 분류색을 쓰는데 라이트 모드의 `learning`(3.21~3.62)과 `travel`(3.74~4.22)이 기준 4.5에 못 미칩니다. 사이트에서 덮어쓰지 않고 `buenhyden/hy.design-system#98`에서 고칩니다. 그때까지 axe의 명암비 검사만 `learning` 본문 링크를 건너뜁니다. 검사 경로에 `travel` 글은 없으므로, 그 전에 `travel` 글을 발행하면 본문 링크를 따로 확인합니다.
 
-패키지 부품의 라벨 prop(`label`, `ariaLabel` 등)은 넘기지 않으면 영어 기본값이 나옵니다. 타입 검사와 `hy-ds-guard`는 이를 알려 주지 않으므로, 부품을 쓸 때 라벨 prop을 확인하고 `src/i18n`의 번역한 값을 넘깁니다. E2E는 한국어 홈, 아카이브, 프로젝트, 글 화면에서 한글이 없는 이름을 찾으면 실패합니다. 캐러셀의 `Portal carousel`만 예외이며 `buenhyden/hy.design-system#108`에서 고칩니다.
+패키지 부품의 라벨 prop(`label`, `ariaLabel` 등)은 넘기지 않으면 영어 기본값이 나옵니다. 타입 검사와 `hy-ds-guard`는 이를 알려 주지 않으므로, 부품을 쓸 때 라벨 prop을 확인하고 `src/i18n`의 번역한 값을 넘깁니다. 입력하거나 펼쳐야 나오는 상태의 라벨도 확인합니다. E2E는 한국어 홈(낮과 밤), 아카이브(검색어를 넣은 상태), 프로젝트 목록과 상세 하나, 글 하나에서 한글이 없는 이름을 찾으면 실패합니다. 제목과 같은 이름은 영문이어도 허용합니다. 다른 화면과 본문 글자는 정해 둔 라벨만 보므로 직접 확인합니다. 캐러셀의 `Portal carousel`만 예외이며 `buenhyden/hy.design-system#108`에서 고칩니다.
 
 ###### 6. 디자인 시스템 버전 갱신 절차
 

@@ -166,36 +166,73 @@ test.describe("Functional flows", () => {
     }
   });
 
-  for (const route of [
-    "/ko/",
-    "/ko/archive/",
-    "/ko/pages/projects/",
-    "/ko/entries/mcp-architecture-host-client-server/",
-  ]) {
-    test(`${route} names its controls and pictures in Korean`, async ({
+  for (const { route, colorScheme } of [
+    { route: "/ko/", colorScheme: "light" },
+    { route: "/ko/", colorScheme: "dark" },
+    { route: "/ko/archive/", colorScheme: "light" },
+    { route: "/ko/pages/projects/", colorScheme: "light" },
+    { route: "/ko/pages/projects/hy-home-docker/", colorScheme: "light" },
+    {
+      route: "/ko/entries/mcp-architecture-host-client-server/",
+      colorScheme: "light",
+    },
+  ] as const) {
+    test(`${route} has Korean names and labels in ${colorScheme} mode`, async ({
       page,
     }) => {
-      await page.goto(route);
-      await expect(page.locator("h1")).toBeVisible();
-      const names = await page
+      await page.emulateMedia({ colorScheme });
+      await page.goto(route, { waitUntil: "networkidle" });
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-color-mode",
+        colorScheme,
+      );
+      if (route.includes("/archive/") || route.includes("/entries/")) {
+        // The slot swaps its static markup for the package part, then fills when near.
+        const slot = page.locator('[data-ds-block="editorial-ad"]').first();
+        await slot.scrollIntoViewIfNeeded();
+        await expect(slot.getByRole("link")).toBeVisible();
+      }
+      if (route.includes("/archive/")) {
+        const search = page.locator("#main-content").getByRole("searchbox");
+        await search.fill("mcp");
+        await expect(
+          search.locator("xpath=..").getByRole("button"),
+        ).toBeVisible();
+      }
+      const english = await page
         .locator(
           "body :is([aria-label], [alt], [placeholder], [title]):not(iframe)",
         )
-        .evaluateAll((elements) =>
-          elements.flatMap((el) =>
-            ["aria-label", "alt", "placeholder", "title"].map(
-              (name) => el.getAttribute(name) ?? "",
+        .evaluateAll((elements) => {
+          // A post may have an English title, and its card picture repeats it.
+          const headings = new Set(
+            [...document.querySelectorAll("h1, h2, h3")].map((heading) =>
+              heading.textContent?.trim(),
             ),
-          ),
-        );
-      const english = names.filter(
-        (name) => /[A-Za-z]{3}/.test(name) && !/[가-힣]/.test(name),
-      );
+          );
+          return elements
+            .flatMap((el) =>
+              ["aria-label", "alt", "placeholder", "title"].map(
+                (name) => el.getAttribute(name) ?? "",
+              ),
+            )
+            .filter(
+              (name) =>
+                /[A-Za-z]{3}/.test(name) &&
+                !/[가-힣]/.test(name) &&
+                !headings.has(name),
+            );
+        });
       // The package names the carousel itself: buenhyden/hy.design-system#108.
       expect(new Set(english)).toEqual(
         new Set(route === "/ko/" ? ["Portal carousel"] : []),
       );
-      for (const label of ["Tags", "Project visibility"]) {
+      for (const label of [
+        "Tags",
+        "Project visibility",
+        "Stack",
+        /^\d+ parts$/,
+      ]) {
         await expect(page.getByText(label, { exact: true })).toHaveCount(0);
       }
     });
@@ -221,12 +258,62 @@ test.describe("Functional flows", () => {
     }
   });
 
-  test("the English archive keeps English labels", async ({ page }) => {
-    await page.goto("/en/archive/");
-    for (const name of ["Sort order", "Layout view"]) {
-      await expect(page.locator(`[aria-label="${name}"]`)).toBeVisible();
+  for (const { path, names = [], texts = [], dark = false } of [
+    { path: "?dark", names: ["Midnight horizon"], dark: true },
+    {
+      path: "",
+      names: ["Primary", "Select language", "Daylight horizon"],
+      texts: [/^\d+ parts$/],
+    },
+    {
+      path: "archive/?q=mcp",
+      names: [
+        "Sort order",
+        "Layout view",
+        "Clear search",
+        "Featured Promotion Slot",
+      ],
+      texts: ["Tags"],
+    },
+    { path: "pages/projects/", texts: ["Project visibility"] },
+    { path: "pages/projects/hy-home-docker/", texts: ["Stack"] },
+    {
+      path: "entries/mcp-architecture-host-client-server/",
+      names: ["Previous and Next Navigation"],
+    },
+  ] as {
+    path: string;
+    names?: string[];
+    texts?: (string | RegExp)[];
+    dark?: boolean;
+  }[]) {
+    test(`/en/${path} keeps its English labels`, async ({ page }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      await page.goto(`/en/${path}`);
+      for (const name of names) {
+        await expect(
+          page.locator(`[aria-label="${name}"], [alt="${name}"]`).first(),
+        ).toBeAttached();
+      }
+      for (const text of texts) {
+        await expect(
+          page.getByText(text, { exact: true }).first(),
+        ).toBeVisible();
+      }
+    });
+  }
+
+  test("About names the revealed email in the page language", async ({
+    page,
+  }) => {
+    for (const [locale, reveal, label] of [
+      ["ko", "이메일 주소 보기", "이메일"],
+      ["en", "Reveal Email Address", "Email"],
+    ]) {
+      await page.goto(`/${locale}/pages/about/`);
+      await page.getByRole("button", { name: reveal }).click();
+      await expect(page.getByText(label, { exact: true })).toBeVisible();
     }
-    await expect(page.getByText("Tags", { exact: true })).toBeVisible();
   });
 
   test("About exposes no raw mailto link", async ({ page }) => {
