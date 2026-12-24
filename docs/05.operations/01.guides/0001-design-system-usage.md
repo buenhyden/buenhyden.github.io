@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.11.3"
+version: "1.11.4"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -95,7 +95,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 - `src/app/layout.tsx`는 `export const viewport: Viewport`에 `colorScheme: "light dark"`를 선언하고 수동 `<meta name="color-scheme">` 태그를 중복 작성하지 않습니다.
 - 초기 페인트 전 FOUC 방지 인라인 스크립트는 `createThemeBootstrapScript({ storageKey: "buenhyden-spatial-theme", skin: "blog" })`로 생성하여 `data-color-mode`, `data-skin`, `documentElement.style.colorScheme`만 선반영합니다(하이드레이션 전 `<meta name="color-scheme">`를 변형하지 않아 React 19 `#418` 오류를 방지합니다).
-- `BlogShell.tsx`는 루트에 `@buenhyden/design-system/adapters/next`의 `<NextDesignSystemAdapter>`를 감싸 Next.js `Link` 프리페칭을 주입(정적 파일 `.xml`/`.json` 등은 네이티브 `<a>` 자동 폴백)하고, `<WebThemeProvider defaultTheme="light" skin="blog" storageKey="buenhyden-spatial-theme" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`에 OS `matchMedia`·크로스탭 `storage`·단일 `<meta name="color-scheme">`·오프스크린 반대 테마 워밍을 일괄 위임합니다.
+- `BlogShell.tsx`는 루트에 `@buenhyden/design-system/adapters/next`의 `<NextDesignSystemAdapter>`를 감싸 내부 링크를 Next.js `Link`로 연결해 페이지를 다시 불러오지 않고 이동하게 하고(프리페칭은 `prefetch`를 넘긴 링크만 하며, 정적 파일 `.xml`/`.json` 등은 네이티브 `<a>` 자동 폴백), `<WebThemeProvider defaultTheme="light" skin="blog" storageKey="buenhyden-spatial-theme" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`에 OS `matchMedia`·크로스탭 `storage`·단일 `<meta name="color-scheme">`·오프스크린 반대 테마 워밍을 일괄 위임합니다.
 
 ###### 4. 핵심 프리미티브 활용 규칙
 

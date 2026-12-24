@@ -102,7 +102,6 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       },
     );
     vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT_ID", "ca-pub-test-123456");
-    window.localStorage.setItem("buenhyden-consent", "granted");
     const onRecoverableError = vi.fn();
 
     try {
@@ -126,6 +125,9 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       // The static page already holds the package's slot, not a stand-in.
       expect(container.querySelectorAll("aside")).toHaveLength(1);
       const served = container.querySelector("aside");
+
+      // Stored only now: the build that writes the static page cannot read it.
+      window.localStorage.setItem("buenhyden-consent", "granted");
 
       render(slot, { container, hydrate: true, onRecoverableError });
 
