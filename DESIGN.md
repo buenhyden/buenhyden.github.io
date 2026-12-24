@@ -51,7 +51,7 @@ floating navigation, command palette, and footer chrome are consumed from the
 ## 4. Navigation, Chrome & Theme Continuity
 
 - **3-Zone Floating Navigation (`FloatingNav`)**:
-  - Brand anchor (`buenhyden`) -> `/[locale]/` (routed through Next.js `<Link>` via `<DesignSystemConfigProvider linkComponent={NextLinkAdapter}>`)
+  - Brand anchor (`buenhyden`) -> `/[locale]/` (routed through Next.js `<Link>` via `<NextDesignSystemAdapter>`)
   - Umbrella groups: `기록 ▾` (All Archive + 6 topic portals) and `소개 ▾` (About, Experiences, Projects, Skills)
   - Right controls: `🔍 ⌘K` (`CommandPaletteModal`), `🌐 KO/EN` locale switcher, fixed-width `☀️/🌙` theme toggle, reading progress hairline on `/[locale]/entries/[slug]/`, and skip-to-content link.
 - **Before-Paint Theme Hydration & Cross-Tab Sync**: `createThemeBootstrapScript({ storageKey: "buenhyden-spatial-theme", skin: "blog" })` from `@buenhyden/design-system/core/theme-bootstrap` sets `data-color-mode`, `data-skin`, and `documentElement.style.colorScheme` before first paint without mutating `<meta name="color-scheme">`; `BlogShell.tsx` delegates OS `matchMedia`, cross-tab `storage`, `<meta name="color-scheme">` syncing, and opposite-theme image warming to `<WebThemeProvider storageKey="buenhyden-spatial-theme" skin="blog" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`.
