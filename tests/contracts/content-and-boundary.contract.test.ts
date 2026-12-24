@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import {
   buildStaticSearchIndex,
   loadAllContent,
@@ -46,6 +46,19 @@ describe("Content Corpus, Search Partition Contracts", () => {
           ).toBe(true);
         }
       }
+    }
+  });
+
+  it("writes the same search index for the same content at any time", () => {
+    vi.useFakeTimers();
+    try {
+      const [first, second] = ["2026-01-01", "2027-06-30"].map((day) => {
+        vi.setSystemTime(new Date(day));
+        return JSON.stringify(buildStaticSearchIndex(corpus.ko));
+      });
+      expect(second).toBe(first);
+    } finally {
+      vi.useRealTimers();
     }
   });
 

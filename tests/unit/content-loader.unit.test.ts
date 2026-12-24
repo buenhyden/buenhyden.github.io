@@ -25,7 +25,6 @@ describe("Weighted Bilingual Search & Korean Particle Stripping", () => {
     const syntheticIndex: StaticLocaleSearchIndex = {
       version: "3.0.0",
       locale: "ko",
-      generatedAt: "2026-12-18T00:00:00Z",
       weights: SEARCH_FIELD_WEIGHTS,
       documentCount: 4,
       documents: [
@@ -131,7 +130,6 @@ describe("Weighted Bilingual Search & Korean Particle Stripping", () => {
     const index: StaticLocaleSearchIndex = {
       version: "3.0.0",
       locale: "en",
-      generatedAt: "2026-12-18T00:00:00Z",
       weights: SEARCH_FIELD_WEIGHTS,
       documentCount: 2,
       documents: [

@@ -385,7 +385,6 @@ export interface StaticSearchDocument {
 export interface StaticLocaleSearchIndex {
   version: "3.0.0";
   locale: LocaleCode;
-  generatedAt: string;
   weights: typeof SEARCH_FIELD_WEIGHTS;
   documentCount: number;
   documents: StaticSearchDocument[];
@@ -2081,7 +2080,6 @@ export function buildStaticSearchIndex(
   return {
     version: "3.0.0",
     locale,
-    generatedAt: new Date().toISOString(),
     weights: SEARCH_FIELD_WEIGHTS,
     documentCount: documents.length,
     documents,
