@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.8.0"
+version: "2.9.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -46,7 +46,11 @@ Active Packages:
 | :------------------------------------------------- | :---------------------------------------------------------------------- |
 | [0006-release-from-dev/](./0006-release-from-dev/) | SPEC-0006 — 버전을 `dev`에서 올리고 승격 한 번으로 배포와 릴리스를 끝냄 |
 
-퇴역을 기다리는 패키지는 없습니다.
+Completed Packages Awaiting Retirement:
+
+| Path                                               | Purpose                                                             |
+| :------------------------------------------------- | :------------------------------------------------------------------ |
+| [0007-localized-labels/](./0007-localized-labels/) | SPEC-0007 — 화면에 보이거나 낭독되는 라벨을 그 화면의 언어로 제공함 |
 
 Retired Documents:
 

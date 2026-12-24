@@ -14,26 +14,16 @@ import {
 import type { BlogDictionary } from "@/i18n/types";
 import type {
   ImageManifest,
-  ImageManifestEntry,
   LoadedEntry,
   LoadedProject,
   LoadedSeries,
   LocaleCode,
   TopicId,
 } from "@/lib/content-loader";
+import { toVariant } from "@/lib/image-variant";
 
 // Keeps the timber window jamb in frame on portrait phones.
 const HERO_FOCAL = "object-[70%_56%] md:object-[60%_center] lg:object-center";
-
-function toVariant(entry?: ImageManifestEntry) {
-  if (!entry) return undefined;
-  return {
-    src: entry.src,
-    webpSrcSet: entry.webpSrcSet || undefined,
-    avifSrcSet: entry.avifSrcSet || undefined,
-    blurDataURL: entry.blurDataURL,
-  };
-}
 
 export interface HomeLandingViewProps {
   locale: LocaleCode;
@@ -98,8 +88,8 @@ export function HomeLandingView({
             focalClassName: HERO_FOCAL,
             dayVariant: toVariant(manifest["01"]),
             nightVariant: toVariant(manifest["02"]),
-            dayAlt: "Daylight horizon",
-            nightAlt: "Midnight horizon",
+            dayAlt: dict.home.heroDayAlt,
+            nightAlt: dict.home.heroNightAlt,
           },
           midplane: {
             focalClassName: HERO_FOCAL,
@@ -209,7 +199,10 @@ export function HomeLandingView({
                     <Layers className="h-3.5 w-3.5 text-category" />
                     <span>{dict.topics[s.topic].label}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{s.totalParts} parts</span>
+                    <span>
+                      {s.totalParts}
+                      {dict.home.seriesPartsSuffix}
+                    </span>
                   </div>
                   <h3 className="mt-2 font-serif text-lg font-semibold text-ink">
                     {s.title}

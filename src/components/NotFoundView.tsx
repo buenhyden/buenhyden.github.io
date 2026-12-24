@@ -7,21 +7,8 @@ import {
   SubpageParallaxStage,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
-import type {
-  ImageManifest,
-  ImageManifestEntry,
-  LocaleCode,
-} from "@/lib/content-loader";
-
-function toVariant(entry?: ImageManifestEntry) {
-  if (!entry) return undefined;
-  return {
-    src: entry.src,
-    webpSrcSet: entry.webpSrcSet || undefined,
-    avifSrcSet: entry.avifSrcSet || undefined,
-    blurDataURL: entry.blurDataURL,
-  };
-}
+import type { ImageManifest, LocaleCode } from "@/lib/content-loader";
+import { toVariant } from "@/lib/image-variant";
 
 export function NotFoundView({
   locale,
