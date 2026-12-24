@@ -56,6 +56,8 @@ export interface BlogDictionary {
     viewAllProjects: string;
     portalsKicker: string;
     portalsHeading: string;
+    /** What a screen reader calls this kind of region. */
+    carouselLabel: string;
     readArticle: string;
   };
   archive: {

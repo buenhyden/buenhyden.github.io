@@ -66,9 +66,9 @@ test.describe("Functional flows", () => {
       "data-color-mode",
       toggledTheme,
     );
-    const carouselPictures = page.locator(
-      '[aria-roledescription="carousel"] a[data-category="daily"] picture',
-    );
+    const carouselPictures = page
+      .getByRole("region", { name: "여섯 가지 주제의 서재" })
+      .locator('a[data-category="daily"] picture');
     await expect(carouselPictures).toHaveCount(2);
     const expectedActiveIdx = toggledTheme === "dark" ? 1 : 0;
     await expect(carouselPictures.nth(expectedActiveIdx)).toHaveClass(
@@ -156,14 +156,17 @@ test.describe("Functional flows", () => {
     ).toBeVisible();
   });
 
-  test("the profile menu shows every page on a phone", async ({ page }) => {
+  test("the profile menu shows the current page on a phone", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto("/ko/pages/skills/");
     const menu = page.getByRole("navigation", { name: "프로필과 작업" });
     await expect(menu.getByRole("link")).toHaveCount(4);
-    for (const link of await menu.getByRole("link").all()) {
-      await expect(link).toBeInViewport({ ratio: 1 });
-    }
+    // The last page of the row, so the row must have scrolled to it.
+    await expect(menu.locator('[aria-current="page"]')).toBeInViewport({
+      ratio: 1,
+    });
   });
 
   // Each visible label is checked only on its own page, so a post may use the word.
@@ -215,9 +218,12 @@ test.describe("Functional flows", () => {
           );
           return elements
             .flatMap((el) => [
-              ...["aria-label", "placeholder", "title"].map(
-                (name) => el.getAttribute(name) ?? "",
-              ),
+              ...[
+                "aria-label",
+                "aria-roledescription",
+                "placeholder",
+                "title",
+              ].map((name) => el.getAttribute(name) ?? ""),
               ...[el.getAttribute("alt") ?? ""].filter(
                 (alt) => !headings.has(alt),
               ),
@@ -226,15 +232,23 @@ test.describe("Functional flows", () => {
               (name) => /[A-Za-z]{3}/.test(name) && !/[가-힣]/.test(name),
             );
         });
-      // The package names the carousel itself: buenhyden/hy.design-system#108.
-      expect(new Set(english)).toEqual(
-        new Set(route === "/ko/" ? ["Portal carousel"] : []),
-      );
+      expect(english).toEqual([]);
       if (label) {
         await expect(page.getByText(label, { exact: true })).toHaveCount(0);
       }
     });
   }
+
+  test("the archive goes from its title to its cards without a heading gap", async ({
+    page,
+  }) => {
+    await page.goto("/ko/archive/");
+    const levels = await page
+      .locator("#main-content")
+      .locator("h1, h2, h3, h4")
+      .evaluateAll((els) => els.map((el) => Number(el.tagName[1])));
+    expect(levels.slice(0, 2)).toEqual([1, 2]);
+  });
 
   test("cards and entries write the reading time the same way", async ({
     page,

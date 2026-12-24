@@ -283,14 +283,13 @@ export function HomeLandingView({
         </section>
 
         {/* 4. Six Topic Portals */}
-        <section aria-labelledby="home-portals-heading">
-          <h2
-            id="home-portals-heading"
-            className="mb-5 font-serif text-2xl font-semibold text-ink"
-          >
+        <div>
+          <h2 className="mb-5 font-serif text-2xl font-semibold text-ink">
             {dict.home.portalsHeading}
           </h2>
           <PortalWindowCarousel
+            ariaLabel={dict.home.portalsHeading}
+            carouselLabel={dict.home.carouselLabel}
             items={portalItems}
             prevAriaLabel={
               locale === "ko" ? "이전 주제로 이동" : "Scroll topics left"
@@ -299,7 +298,7 @@ export function HomeLandingView({
               locale === "ko" ? "다음 주제로 이동" : "Scroll topics right"
             }
           />
-        </section>
+        </div>
       </OverlappingDeck>
     </div>
   );

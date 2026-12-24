@@ -58,10 +58,8 @@ function ProfileSubNavBar({
       href: `/${locale}/pages/skills/`,
     },
   ];
-  // Wrap on phones too: the package's row scrolls sideways there and can hide the current page.
   return (
     <SectionSubNav
-      className="*:flex-wrap"
       ariaLabel={dict.nav.aboutSectionHeading}
       items={items.map((item) => ({ ...item, active: item.id === active }))}
     />
