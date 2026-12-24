@@ -1,8 +1,8 @@
 ---
 title: "시험 이야기 페이지와 늘어나는 글 실행"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/task"
-status: "draft"
+status: "ready"
 owner: "frontend-implementer"
 updated: "2026-12-24"
 artifact_id: "SPEC-0010-TSK-0001"
