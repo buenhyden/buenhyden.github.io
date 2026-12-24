@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.13.1"
+version: "2.14.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -40,12 +40,6 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 ##### Paths
 
-Completed Packages Awaiting Retirement:
-
-| Path                                                   | Purpose                                                                |
-| :----------------------------------------------------- | :--------------------------------------------------------------------- |
-| [0009-reapproval-blocked/](./0009-reapproval-blocked/) | SPEC-0009 — 승인된 Spec이나 Plan을 고치는 동안 Task를 `blocked`로 멈춤 |
-
 Retired Documents:
 
 | Identifier | Established                                                                                                                                                                                                                              | Current owner                                                                                                                                                                                                                                                      |
@@ -58,6 +52,7 @@ Retired Documents:
 | SPEC-0006  | Releases that start on `dev`: the version pull request opens there and one promotion deploys, tags and releases; completed and retired on 2026-12-24                                                                                     | [WS-PRC-0004](../00.workspace/03.process/0004-git.md), [WS-PRC-0006](../00.workspace/03.process/0006-git-workflow.md), [WS-QUA-0003](../00.workspace/04.quality/0003-approval.md) and `.github/workflows/release.yml`                                              |
 | SPEC-0007  | Labels, control names and reading times in the language of the page, with browser and unit tests that keep them so; completed and retired on 2026-12-24                                                                                  | [GDE-0001](../05.operations/01.guides/0001-design-system-usage.md), `tests/e2e/functional-and-a11y.spec.ts` and `src/i18n`                                                                                                                                         |
 | SPEC-0008  | Updates of the operator's own packages without a waiting period, with a check of the published files before use; completed and retired on 2026-12-24                                                                                     | [WS-MNT-0001](../00.workspace/06.maintenance/0001-maintenance.md), [WS-PRC-0001](../00.workspace/03.process/0001-sdlc.md), the [quality policy](../00.workspace/04.quality/0002-quality.md) and [GDE-0001](../05.operations/01.guides/0001-design-system-usage.md) |
+| SPEC-0009  | Tasks that stop at `blocked` while an approved Spec or Plan waits for a new approval, and return to their earlier state; completed and retired on 2026-12-24                                                                             | [WS-PRC-0002](../00.workspace/03.process/0002-document-lifecycle.md), the [Registry](../99.templates/registry.json), `scripts/lib/docs/task-execution-state.mjs` and `tests/unit/package-coherence.unit.test.ts`                                                   |
 
 ##### Owners
 
