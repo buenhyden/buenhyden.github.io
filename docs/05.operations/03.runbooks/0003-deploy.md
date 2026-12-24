@@ -1,6 +1,6 @@
 ---
 title: "배포 Runbook"
-version: "2.4.3"
+version: "2.4.4"
 type: "operation/runbook"
 status: "active"
 owner: "devops-engineer"
@@ -105,7 +105,7 @@ branch protection 변경, artifact 삭제, 교정 배포는 각각 별도 보호
 1. 승인이나 workflow 검증이 불확실하면 병합과 수동 실행을 멈춘다.
 2. 실패 시 비밀 없는 실행 식별자와 오류 요약을 보존한다. 권한을 넓히거나 secret을 추가해 우회하지 않는다.
 3. 배포를 되돌릴 때는 원인 커밋을 되돌리는 PR을 `main`에 병합해 다시 빌드·배포한다.
-4. 디자인 시스템 갱신이 필요한 경우 [GDE-0001](../01.guides/0001-design-system-usage.md) 절차에 따라 버전을 올리고 `npm run quality:gate`로 재검증한다.
+4. 디자인 시스템 갱신이 필요한 경우 [GDE-0001](../01.guides/0001-design-system-usage.md)의 갱신 절차에 따라 버전을 올리고 그 절차의 검사를 실행한다.
 
 ## 적용과 확인
 
