@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.12.3"
+version: "1.13.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -108,7 +108,16 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | `UnifiedArchiveCard` · `SubpageParallaxStage`      | `ArchiveHubView`, `EntryReaderView`, `ProfileViews`                         | `src/generated/image-manifest.json`의 `.avif`/`.webp` 변형을 `toVariant()`로 전달하고 `DRP` 프로필과 `?from=` 컨텍스트를 유지한다.                    |
 | `ReadingToolbar` · `ArticleProse`                  | `ReadingToolbar`는 `EntryReaderView`, `ArticleProse`는 `ProfileViews`에서도 | 글자 크기·링크 복사 도구와 마크다운 본문을 맡는다. 정제한 HTML만 `html`로 넘기고, 화면 문구는 `src/i18n`의 `reader`·`prose`에서 넘긴다.               |
 | `SectionSubNav` · `ActionButton` · `CheckboxField` | `ProfileViews`, `TravelMaps`, `AdConsent`                                   | 직접 만든 `<button>`·`<input>`을 쓰지 않는다.                                                                                                         |
+| `ParallaxStory`                                    | `StoryView`                                                                 | 장면의 이미지, 초점과 문구만 넘긴다. 움직임과 정지 화면은 컴포넌트가 맡는다.                                                                          |
+| `PaginationNav` · `SeriesDigestBox`                | `ArchiveHubView`, `EntryReaderView`                                         | 쪽 번호는 주소의 `page`에 두고 `pageOf()`로 범위를 맞춘다. 시리즈는 발행된 글만 `1/4`로 센다.                                                         |
 | `SiteFooter`                                       | `src/components/BlogShell.tsx`                                              | 개인 블로그 경계 유지를 위해 `businessInfo={undefined}`를 유지한다.                                                                                   |
+
+이야기 페이지(`/[locale]/story/`)를 고칠 때는 다음을 따릅니다.
+
+- 문구는 `src/i18n`의 `story`, 장면의 순서와 초점은 `src/components/StoryView.tsx`에서 고칩니다.
+- 이미지는 비공개 저장소 `hy.design-system`에서 변환한 `.avif`/`.webp`만 `public/images/parallax/story/`에 복사하고, 함께 나온 목록의 주소를 `/images/parallax/story/`로 바꿔 `src/generated/story-manifest.json`에 둡니다. 무손실 원본과 생성 프롬프트는 이 저장소에 넣지 않습니다. 폴더와 목록이 다르면 `story-media.unit.test.ts`가 실패합니다.
+- 글자의 대비는 `?p=`로 장면을 고정해 잽니다. `tests/e2e/story-and-series.spec.ts`가 여섯 장면을 두 언어, 낮과 밤, 네 화면 크기에서 확인합니다.
+- `src/app/globals.css` 끝의 `.ds-story-text` 규칙은 세로 태블릿에서 글을 왼쪽 위에 두는 임시 규칙입니다. 디자인 시스템이 이를 맡는 버전으로 올릴 때 지웁니다.
 
 ###### 5. 구현 규칙 검사 (`hy-ds-guard`)
 

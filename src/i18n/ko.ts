@@ -137,7 +137,7 @@ export const koDictionary: BlogDictionary = {
     countLabel: "편의 기록",
     prevPage: "이전",
     nextPage: "다음",
-    pagesLabel: "글 목록 쪽",
+    pagesLabel: "글 목록 페이지",
   },
   reader: {
     backToAll: "전체 기록으로",
@@ -152,7 +152,7 @@ export const koDictionary: BlogDictionary = {
     prevNextLabel: "이전 글과 다음 글",
     nextLabel: "다음 글",
     seriesHeading: "이 글이 속한 시리즈",
-    seriesCurrent: "지금 글",
+    seriesCurrent: "지금 읽는 글",
     backlinksHeading: "연결된 작업과 역량",
     relatedProjects: "관련 프로젝트",
     relatedSkills: "관련 기술 도메인",

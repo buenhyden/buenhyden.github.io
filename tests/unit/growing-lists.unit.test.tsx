@@ -54,11 +54,13 @@ describe("the archive with 30 posts", () => {
   };
   const cards = () =>
     screen.getAllByRole("heading", { level: 2 }).map((el) => el.textContent);
-  const pages = () => screen.queryByRole("navigation", { name: "글 목록 쪽" });
+  const pages = () =>
+    screen.queryByRole("navigation", { name: "글 목록 페이지" });
 
   it("shows 12 posts, counts all of them and keeps the page in the address", () => {
     open("");
     expect(cards()).toHaveLength(12);
+    expect(pages()).toBeTruthy();
     expect(screen.getByText("30 편의 기록")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(window.location.search).toBe("?page=2");
