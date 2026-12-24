@@ -4,6 +4,7 @@ import {
   DESIGN_SYSTEM_FONT_PRECONNECTS,
   LATIN_MONO_CDN_STYLESHEET_URL,
   MARUBURI_FONT_FACE_CSS,
+  PRETENDARD_CDN_STYLESHEET_INTEGRITY,
   PRETENDARD_CDN_STYLESHEET_URL,
 } from "@buenhyden/design-system/core/fonts";
 import { createThemeBootstrapScript } from "@buenhyden/design-system/core/theme-bootstrap";
@@ -88,7 +89,12 @@ export default function RootLayout({
           />
         ))}
         <style dangerouslySetInnerHTML={{ __html: MARUBURI_FONT_FACE_CSS }} />
-        <link rel="stylesheet" href={PRETENDARD_CDN_STYLESHEET_URL} />
+        <link
+          rel="stylesheet"
+          href={PRETENDARD_CDN_STYLESHEET_URL}
+          integrity={PRETENDARD_CDN_STYLESHEET_INTEGRITY}
+          crossOrigin="anonymous"
+        />
         <link rel="stylesheet" href={LATIN_MONO_CDN_STYLESHEET_URL} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

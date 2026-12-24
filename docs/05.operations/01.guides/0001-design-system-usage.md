@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.9.2"
+version: "1.12.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -39,7 +39,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ### 입력과 전제
 
 - 저장소 루트에서 Node.js 26(`.nvmrc` 기준)과 설치된 의존성(`npm ci`)이 준비되어 있어야 합니다.
-- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.2.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
+- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.3.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
 - 설치 토큰: 로컬에서는 `read:packages` 권한만 가진 개인 토큰(classic)이 필요합니다. 등록과 설치는 아래 [로컬 설치 절차](#7-로컬-설치-절차)를 따릅니다. 저장소에는 넣지 않습니다. CI는 실행마다 발급되는 `github.token`을 쓰므로 secret 등록이 필요 없습니다. 두 패키지의 설정(Manage Actions access)에 이 저장소의 읽기 권한이 있어야 합니다.
 - 외부 포크의 PR은 비공개 패키지를 설치할 수 없어 CI가 실패합니다. 운영자가 내용을 검토한 뒤 저장소 안의 브랜치로 옮겨 실행합니다.
 - 스타일 진입점: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/BlogShell.tsx`가 현재 소비 경계입니다.
@@ -57,7 +57,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | 1    | `src/app/globals.css`의 스타일시트 import 순서와 `@source` 선언을 확인한다.                                                                        | `typography-maruburi.css`, `tailwindcss`, `tailwind-theme.css`, `themes/blog.css`, `site-base.css`, `parallax-motion.css`, `prose.css`, `print-reader.css`가 모두 로드된다. | 누락된 스타일시트를 복구하고 수동 중복 `@theme inline`·prose·패럴랙스 CSS를 제거한다.                 |
 | 2    | `src/app/layout.tsx`의 `@buenhyden/design-system/core/{fonts,theme-bootstrap}` 기반 웹폰트·초기 스크립트와 `viewport.colorScheme` 선언을 확인한다. | `MaruBuri`·`Pretendard Variable`·`Newsreader`·`JetBrains Mono`가 로드되고 `<meta name="color-scheme">`가 단일 출력된다.                                                     | 글꼴 상수·`createThemeBootstrapScript`와 `viewport` 설정을 맞춘다.                                    |
-| 3    | `src/components/BlogShell.tsx`의 `DesignSystemConfigProvider`·`WebThemeProvider`·쉘 랜드마크를 확인한다.                                           | `NextLinkAdapter`가 주입되고 `<CanonicalShell>` 내부 단일 `<main id="main-content">` 및 OS·탭·오프스크린 썸네일 동기화가 유지된다.                                          | 중복 `<main>`을 `<div>`로 교체하고 `storageKey`/`followSystem`/`syncColorSchemeMeta` 옵션을 복구한다. |
+| 3    | `src/components/BlogShell.tsx`의 `NextDesignSystemAdapter`·`WebThemeProvider`·쉘 랜드마크를 확인한다.                                              | 패키지의 `NextDesignSystemAdapter`가 링크를 연결하고 `<CanonicalShell>` 내부 단일 `<main id="main-content">` 및 OS·탭·오프스크린 썸네일 동기화가 유지된다.                  | 중복 `<main>`을 `<div>`로 교체하고 `storageKey`/`followSystem`/`syncColorSchemeMeta` 옵션을 복구한다. |
 | 4    | `HomeLandingView`·`ArchiveHubView`·`EntryReaderView`·`ProfileViews`에서 디자인 시스템 프리미티브를 연결한다.                                       | 3-평면 반대방향 시차, 모바일 `<= 639px` 캐러셀 비-잘림, `DRP` 프로필, `businessInfo` 미노출이 유지된다.                                                                     | 컴포넌트 props와 스타일시트 import 순서를 점검하고 중복 장식 요소를 제거한다.                         |
 | 5    | 디자인 시스템 버전 갱신 또는 소비 코드 변경 후 로컬·브라우저 회귀 검증을 실행한다.                                                                 | `lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `verify:export`, `test:e2e`가 종료 코드 `0`이다.                                                      | 실패한 테스트와 뷰포트 캡처를 확인해 원인을 수정한 뒤 다시 실행한다.                                  |
 
@@ -88,14 +88,14 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 `typography-maruburi.css`는 CSS `@import` 네트워크 폭포수를 피하기 위해 폰트 파일을 직접 내려받지 않으므로, `src/app/layout.tsx`가 서버 안전 모듈 `@buenhyden/design-system/core/fonts`에서 검증된 프리커넥트·스타일시트 상수를 가져와 `<head>`에 선언합니다.
 
 - `MARUBURI_FONT_FACE_CSS`: Naver WOFF2 `@font-face` (`font-weight: 400 / 600`, `font-display: swap` → `MaruBuri-{Regular,SemiBold}.woff2`, `preconnect` 포함)
-- `PRETENDARD_CDN_STYLESHEET_URL`: `Pretendard Variable` dynamic subset 본문·UI(`--font-sans`)
+- `PRETENDARD_CDN_STYLESHEET_URL`: `Pretendard Variable` dynamic subset 본문·UI(`--font-sans`). `integrity={PRETENDARD_CDN_STYLESHEET_INTEGRITY}`와 `crossOrigin="anonymous"`를 함께 넣어, 파일이 바뀌면 브라우저가 거부하게 합니다. 해시를 사이트에 직접 적지 않습니다.
 - `LATIN_MONO_CDN_STYLESHEET_URL`: `Newsreader` · `JetBrains Mono` 라틴 광학 세리프 및 코드/고정폭 메타(`--font-mono`)
 
 ###### 3. 테마 · 라우터 어댑터 · `color-scheme` 동기화 (`src/app/layout.tsx`, `src/components/BlogShell.tsx`)
 
 - `src/app/layout.tsx`는 `export const viewport: Viewport`에 `colorScheme: "light dark"`를 선언하고 수동 `<meta name="color-scheme">` 태그를 중복 작성하지 않습니다.
 - 초기 페인트 전 FOUC 방지 인라인 스크립트는 `createThemeBootstrapScript({ storageKey: "buenhyden-spatial-theme", skin: "blog" })`로 생성하여 `data-color-mode`, `data-skin`, `documentElement.style.colorScheme`만 선반영합니다(하이드레이션 전 `<meta name="color-scheme">`를 변형하지 않아 React 19 `#418` 오류를 방지합니다).
-- `BlogShell.tsx`는 루트에 `<DesignSystemConfigProvider linkComponent={NextLinkAdapter}>`를 감싸 Next.js `Link` 프리페칭을 주입(정적 파일 `.xml`/`.json` 등은 네이티브 `<a>` 자동 폴백)하고, `<WebThemeProvider defaultTheme="light" skin="blog" storageKey="buenhyden-spatial-theme" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`에 OS `matchMedia`·크로스탭 `storage`·단일 `<meta name="color-scheme">`·오프스크린 반대 테마 워밍을 일괄 위임합니다.
+- `BlogShell.tsx`는 루트에 `@buenhyden/design-system/adapters/next`의 `<NextDesignSystemAdapter>`를 감싸 내부 링크를 Next.js `Link`로 연결해 페이지를 다시 불러오지 않고 이동하게 하고(프리페칭은 `prefetch`를 넘긴 링크만 하며, 정적 파일 `.xml`/`.json` 등은 네이티브 `<a>` 자동 폴백), `<WebThemeProvider defaultTheme="light" skin="blog" storageKey="buenhyden-spatial-theme" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`에 OS `matchMedia`·크로스탭 `storage`·단일 `<meta name="color-scheme">`·오프스크린 반대 테마 워밍을 일괄 위임합니다.
 
 ###### 4. 핵심 프리미티브 활용 규칙
 
@@ -118,20 +118,28 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 본문 링크는 3.2.0부터 `prose.css`가 글자에 본문색을, 밑줄에만 분류색을 씁니다. 그래서 axe의 명암비 검사에 본문 링크의 예외가 없습니다.
 
-패키지 부품의 라벨 prop(`label`, `ariaLabel` 등)은 넘기지 않으면 영어 기본값이 나옵니다. 타입 검사와 `hy-ds-guard`는 이를 알려 주지 않으므로, 부품을 쓸 때 라벨 prop을 확인하고 `src/i18n`의 번역한 값을 넘깁니다. 입력하거나 펼쳐야 나오는 상태의 라벨도 확인합니다. E2E는 한국어 홈(낮과 밤), 아카이브(검색어를 넣은 상태), 프로젝트 목록과 상세 하나, 글 하나에서 한글이 없는 이름을 찾으면 실패합니다. 그림의 `alt`가 화면의 제목과 같으면 영문이어도 허용합니다. 다른 화면과 본문 글자는 정해 둔 라벨만 보므로 직접 확인합니다. 예외는 두 가지입니다. 코드 블록의 이름은 `python` 같은 언어 이름이라 검사하지 않습니다. 캐러셀의 `Portal carousel`은 `buenhyden/hy.design-system#108`에서 고칠 때까지 허용합니다.
+패키지 부품의 라벨 prop(`label`, `ariaLabel` 등)은 넘기지 않으면 영어 기본값이 나옵니다. 타입 검사와 `hy-ds-guard`는 이를 알려 주지 않으므로, 부품을 쓸 때 라벨 prop을 확인하고 `src/i18n`의 번역한 값을 넘깁니다. 입력하거나 펼쳐야 나오는 상태의 라벨도 확인합니다. E2E는 한국어 홈(낮과 밤), 아카이브(검색어를 넣은 상태), 프로젝트 목록과 상세 하나, 글 하나에서 한글이 없는 이름을 찾으면 실패합니다. 그림의 `alt`가 화면의 제목과 같으면 영문이어도 허용합니다. 다른 화면과 본문 글자는 정해 둔 라벨만 보므로 직접 확인합니다. 예외는 하나입니다. 코드 블록의 이름은 `python` 같은 언어 이름이라 검사하지 않습니다.
 
 ###### 6. 디자인 시스템 버전 갱신 절차
 
-1. 나중에 비교할 수 있게 `package-lock.json`과 `node_modules/@buenhyden/design-system/dist`를 `.workspace/`에 복사한 뒤, 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
-2. `git diff package-lock.json`을 확인합니다. 두 패키지만 바뀌었고 `node_modules/@buenhyden/design-system` 항목에 `peerDependenciesMeta`가 남아 있으면 3번으로 갑니다. GitHub Packages 레지스트리가 이 선택 의존성 표시를 돌려주지 않아, 1번이 React Native 등 쓰지 않는 패키지까지 넣을 수 있습니다(`buenhyden/hy.design-system#112`). 그때는 다음과 같이 다시 만듭니다.
-   - 1번에서 npm이 쓴 두 패키지의 항목(`node_modules/@buenhyden/…`)을 따로 복사하고, `package-lock.json`을 1번에서 복사해 둔 것으로 되돌립니다.
-   - 맨 위 `packages[""]`의 두 버전과 두 패키지의 항목을 복사해 둔 값으로 바꿉니다. 해시는 npm이 쓴 값을 옮기기만 하고 직접 고치지 않습니다.
-   - `design-system` 항목에 설치된 `node_modules/@buenhyden/design-system/package.json`의 `peerDependenciesMeta`를 그대로 넣고 `npm install --package-lock-only`를 실행합니다.
-   - 다시 확인합니다. 새 버전의 `dependencies`에 새로 생기거나 바뀐 패키지는 정상입니다. 그 밖의 변경이나 `node_modules/react-native`가 남아 있으면 커밋하지 말고 원인을 찾습니다.
-3. `npm ci`를 실행하고 `.next/cache/webpack` 폴더를 지웁니다. 이전 버전의 캐시가 남으면 `next build --webpack`이 `WasmHash` 오류로 멈출 수 있습니다.
-4. 릴리스 노트를 읽고, 설치된 `dist`의 모든 `.d.ts` 파일에서 이름이 `Label`이나 `Labels`로 끝나는 prop의 목록을 1번에서 복사해 둔 것과 비교합니다. 파일 이름에 버전마다 바뀌는 해시가 있어 파일끼리 짝짓지 않고 전체 목록을 비교합니다. 사이트가 쓰는 부품에 새로 생긴 것은 `src/i18n`에서 넘깁니다(위 5절).
-5. 저장소에서 이전 버전 번호, 그리고 새 버전이 해결한 `buenhyden/hy.design-system` 이슈 번호와 예외 설명을 검색해 `DESIGN.md`, 실행 환경 정책, 이 가이드를 고칩니다. `CHANGELOG.md`와 `docs/03.specs`의 기록은 그대로 둡니다.
-6. 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
+갱신 시기는 [유지보수 정책](../../00.workspace/06.maintenance/0001-maintenance.md), 필요한 기록과 Spec이 필요한 경우는 [SDLC](../../00.workspace/03.process/0001-sdlc.md), 검사는 [품질 정책](../../00.workspace/04.quality/0002-quality.md)이 정합니다. 이 절은 그 기준을 실행하는 순서를 다룹니다.
+
+1. 실행 중인 개발 서버를 끕니다. 나중에 비교할 수 있게 `npm run build`를 실행해 8번의 명령으로 JS와 CSS의 전체 크기를 적어 두고, `package.json`과 `package-lock.json`을 `.workspace/`에, 두 패키지를 지금 버전(A.B.C) 이름의 새 폴더에 복사합니다: `cp -r node_modules/@buenhyden .workspace/ds-A.B.C`. 그다음 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact --ignore-scripts @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
+2. `git diff package-lock.json`을 확인합니다. 직접 올리는 것은 두 패키지뿐이어야 합니다. 두 패키지의 `peerDependencies`가 바뀌면 다른 항목의 `dev`, `optional`, `peer` 같은 표시도 바뀔 수 있으며, 이는 정상입니다. 새 버전의 `dependencies`에 새로 생기거나 바뀐 패키지도 정상이지만, 유지보수 정책의 대기 기간이 그대로 적용됩니다. 그 기간이 지나지 않았으면 갱신을 미룹니다. 그 밖의 변경이 있으면 커밋하지 말고 원인을 찾습니다.
+3. 새 패키지의 코드를 실행하기 전에 배포본을 확인합니다. 하나라도 설명할 수 없으면 멈추고 `hy.design-system`의 릴리스를 확인합니다. 이 단계나 2번에서 멈추거나 미룰 때는 `package.json`과 `package-lock.json`을 복사해 둔 것으로 되돌리고 `npm ci`를 실행해, 확인하지 않은 패키지가 남지 않게 합니다.
+   - `gh release view vX.Y.Z -R buenhyden/hy.design-system`의 버전, 작성자, 날짜를 운영자에게 보여 주고 직접 낸 릴리스가 맞는지 확인받습니다.
+   - 릴리스에 첨부된 두 `.tgz`의 해시가 `package-lock.json`의 `integrity`와 같은지 비교합니다. 받은 파일은 비교에만 쓰고 설치하지 않습니다.
+
+     ```bash
+     gh release download vX.Y.Z -R buenhyden/hy.design-system -p '*.tgz' -D .workspace/ds-release-X.Y.Z
+     for f in .workspace/ds-release-X.Y.Z/*.tgz; do echo "$f sha512-$(openssl dgst -sha512 -binary "$f" | base64 -w0)"; done
+     ```
+
+   - `diff -r .workspace/ds-A.B.C node_modules/@buenhyden`으로 이전 버전과 비교합니다. `package.json`의 `scripts`, `dependencies`, `bin`과 `bin/` 폴더의 변경은 모두 읽고, `dist`에서는 릴리스 노트로 설명되지 않는 파일과 외부 주소로 보내는 요청을 찾습니다.
+4. `npm ci`를 실행하고 `.next/cache/webpack` 폴더를 지웁니다. 이전 버전의 캐시가 남으면 `next build --webpack`이 `WasmHash` 오류로 멈출 수 있습니다.
+5. 릴리스 노트를 읽고, 설치된 `dist`의 모든 `.d.ts` 파일에서 이름이 `Label`이나 `Labels`로 끝나는 prop의 목록을 1번에서 복사해 둔 것과 비교합니다. 파일 이름에 버전마다 바뀌는 해시가 있어 파일끼리 짝짓지 않고 전체 목록을 비교합니다. 사이트가 쓰는 부품에 새로 생긴 것은 `src/i18n`에서 넘깁니다(위 5절).
+6. 저장소에서 이전 버전 번호, 그리고 새 버전이 해결한 `buenhyden/hy.design-system` 이슈 번호와 예외 설명을 검색해 `DESIGN.md`, 실행 환경 정책, 이 가이드를 고칩니다. `CHANGELOG.md`와 `docs/03.specs`의 기록은 그대로 둡니다.
+7. 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
 
 ```bash
 npm run lint
@@ -144,11 +152,17 @@ npm run verify:export
 npm run test:e2e
 ```
 
-7. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
+8. `node scripts/test/serve-static-out.mjs`로 새 빌드(`out/`)를 `http://127.0.0.1:3000`에 띄워 운영 사이트와 비교합니다. 적어도 홈, 아카이브, 글 하나를 375px과 1440px에서 보고, 릴리스 노트가 바뀌었다고 한 화면도 봅니다. JS와 CSS의 전체 크기를 다시 재어 1번의 값과 비교합니다.
+
+   ```bash
+   find out/_next/static \( -name '*.js' -o -name '*.css' \) -exec cat {} + | wc -c
+   ```
+
+9. PR 본문에 바뀐 화면과 동작, 지운 우회 코드, 남긴 우회 코드와 이유, 배포본 확인 결과, 갱신 전후의 크기를 적습니다. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
 
 ###### 7. 로컬 설치 절차
 
-패키지는 GitHub Packages 레지스트리에서 `npm ci`로만 받습니다. 릴리스 파일을 직접 풀거나 `package-lock.json`을 손으로 고치지 않습니다. 버전을 올릴 때 위 갱신 절차의 2단계만 예외입니다. 이 절의 1~2단계는 PC마다 한 번, 토큰이 만료되면 다시 합니다.
+패키지는 GitHub Packages 레지스트리에서 `npm ci`로만 받습니다. 릴리스 파일을 직접 풀거나 `package-lock.json`을 손으로 고치지 않습니다. 이 절의 1~2단계는 PC마다 한 번, 토큰이 만료되면 다시 합니다.
 
 1. GitHub의 Settings → Developer settings → Personal access tokens → Tokens (classic)에서 토큰을 만듭니다. 권한은 `read:packages` 하나만 고르고 만료일을 정합니다. GitHub Packages는 fine-grained 토큰을 받지 않습니다.
 2. 자신의 터미널에서 아래 명령을 실행하고, 사용자 이름에 GitHub 계정, 비밀번호에 토큰을 입력합니다. npm이 토큰을 사용자 폴더의 `.npmrc`에 저장합니다. 토큰을 명령줄, 채팅, 저장소의 `.npmrc`에 쓰지 않습니다.
@@ -160,8 +174,8 @@ npm run test:e2e
 3. 두 패키지를 읽을 수 있는지 확인합니다. 버전과 해시가 나와야 합니다.
 
    ```bash
-   npm view @buenhyden/design-tokens@3.2.0 version dist.integrity
-   npm view @buenhyden/design-system@3.2.0 version dist.integrity
+   npm view @buenhyden/design-tokens@3.3.0 version dist.integrity
+   npm view @buenhyden/design-system@3.3.0 version dist.integrity
    ```
 
 4. 실행 중인 개발 서버를 끄고 lockfile대로 설치합니다. `npm ci`는 `node_modules`를 지우고 다시 만들며, 받은 파일의 해시가 lockfile과 다르면 멈춥니다.
@@ -184,7 +198,7 @@ npm run test:e2e
 - **`npm ci`가 `E403`이나 `E404`로 실패함**: 토큰에 `read:packages` 권한이 없거나 계정에 패키지 읽기 권한이 없습니다. 버전 번호가 실제로 있는지도 확인합니다.
 - **`npm ci`가 `EPERM`으로 실패함(Windows)**: 이 저장소의 개발 서버 같은 프로그램이 `node_modules`의 파일을 쓰고 있습니다. 이때 `node_modules`는 일부만 지워진 상태로 남습니다. 그 프로그램을 끄고 `npm ci`를 처음부터 다시 실행합니다.
 - **`npm ci`가 `EINTEGRITY`로 실패함**: 받은 파일이 lockfile의 해시와 다릅니다. 해시를 손으로 고치지 말고 멈춘 뒤 `hy.design-system`의 릴리스를 확인합니다.
-- **한글 제목·본문이 시스템 폰트로 폴백됨**: `src/app/layout.tsx` `<head>`의 `MaruBuri` WOFF2 `@font-face`(`hangeul_static/webfont/MaruBuri/`) 또는 `pretendardvariable-dynamic-subset.min.css` `<link rel="stylesheet">`가 빠지거나 404 URL을 참조할 때 발생합니다.
+- **한글 제목·본문이 시스템 폰트로 폴백됨**: `src/app/layout.tsx` `<head>`의 `MaruBuri` WOFF2 `@font-face`(`hangeul_static/webfont/MaruBuri/`) 또는 `pretendardvariable-dynamic-subset.css` `<link rel="stylesheet">`가 빠지거나, 404 URL을 참조하거나, `integrity`가 파일과 맞지 않을 때 발생합니다.
 - **패럴랙스가 평면적으로 보이거나 모든 레이어가 같은 방향으로 움직임**: `src/app/globals.css`에서 `@buenhyden/design-system/styles/parallax-motion.css` import가 누락되었거나 수동 `.ds-plane` 규칙이 `parallax-motion.css`를 덮어쓴 경우입니다.
 - **모바일 `375–390px`에서 주제 카드 텍스트가 좌우로 잘림**: `PortalWindowCarousel` 양옆 `<`/`>` 버튼이 모바일 트랙 폭을 좁혀 고정 폭 카드가 클리핑되는 경우입니다.
 - **접근성 감사에서 중첩 `<main>` 또는 중복 `<meta name="color-scheme">`가 감지됨**: `BlogShell.tsx`에 `<main>`을 중복 선언했거나 `layout.tsx` `<head>`에 수동 `<meta name="color-scheme">`를 추가로 작성한 경우입니다.
@@ -207,7 +221,7 @@ npm run test:e2e
 - `npm run test:e2e`가 `375px`, `768px`, `1440px` 세 뷰포트에서 아래 불변식을 모두 통과합니다:
   - 단일 `<main>` 랜드마크 (`document.querySelectorAll("main").length === 1`)
   - 단일 `<meta name="color-scheme">` (`length === 1`, 초기 `"light dark"`)
-  - `MaruBuri` `@font-face` 등록·로드 및 `Pretendard Variable` 스타일시트 `<link>` 존재
+  - `MaruBuri` `@font-face` 등록·로드 및 `integrity`가 있는 `Pretendard Variable` 스타일시트의 적용
   - `.ds-plane[data-depth]` 3-평면 패럴랙스 존재 및 스크롤 중 첫 화면 고정(`[data-ds-stage]` `top` `0`)
   - 모바일 `375px` 캐러셀 카드 폭 `<=` 트랙 폭(좌우 텍스트 비-잘림), 가로 오버플로우 `0`, 깨진 이미지 `0`
 - `npm run verify:export`가 `./out/`의 링크·이미지·언어 격리·공개 경계를 종료 코드 `0`으로 통과합니다.

@@ -82,6 +82,7 @@ export const enDictionary: BlogDictionary = {
     viewAllProjects: "Browse All 14 Projects",
     portalsKicker: "Six Topics",
     portalsHeading: "Explore by Topic",
+    carouselLabel: "carousel",
     readArticle: "Read article",
   },
   archive: {

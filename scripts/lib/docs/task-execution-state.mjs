@@ -91,6 +91,18 @@ export function taskOwnedPackage(pkg, registry) {
   return registry.package_contract?.execution_owner === "task";
 }
 
+/** Whether a Task or item state is refused under a Spec or Plan that is not approved.
+ * A document back in review keeps stopped and earlier finished work; starting or
+ * continuing waits for the new approval.
+ * ponytail: one revision cannot show a Task finished during the review; the
+ * closeout check still refuses the final Task. Compare revisions if that matters. */
+export function needsParentApproval(state, parentStatus) {
+  return (
+    ["ready", "in-progress"].includes(state) ||
+    (["blocked", "completed"].includes(state) && parentStatus !== "in-review")
+  );
+}
+
 /** Derive the read-only package view; Spec and Plan files author approval only. */
 export function derivePackageExecutionSummary(
   pkg,
@@ -153,12 +165,16 @@ export function derivePackageExecutionSummary(
   const planApproved = registry.profiles.find(
     (profile) => profile.id === "sdlc/plan",
   ).lifecycle.semantics.approved;
-  const executable = states.some((state) =>
-    ["ready", "in-progress", "blocked", "completed"].includes(state),
-  );
-  const authorized =
-    approved.includes(pkg.spec.status) && planApproved.includes(plan.status);
-  if (executable && !authorized)
+  const unapproved = [
+    ...(approved.includes(pkg.spec.status) ? [] : [pkg.spec.status]),
+    ...(planApproved.includes(plan.status) ? [] : [plan.status]),
+  ];
+  const authorized = !unapproved.length;
+  if (
+    unapproved.some((parentStatus) =>
+      states.some((state) => needsParentApproval(state, parentStatus)),
+    )
+  )
     add(pkg.spec, "Task execution requires existing Spec and Plan approval");
   let state;
   if (!authorized) state = pkg.spec.status;

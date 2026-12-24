@@ -17,7 +17,7 @@ All shared visual tokens, layout primitives, editorial cards, parallax stages,
 floating navigation, command palette, and footer chrome are consumed from the
 `@buenhyden/design-system` package from GitHub Packages:
 
-- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.2.0` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
+- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.3.0` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
 - Active stylesheets mounted in `src/app/globals.css` (with `@source "../../node_modules/@buenhyden/design-system/dist"`):
   - `@buenhyden/design-tokens/css/typography-maruburi.css` (`MaruBuri` 400/600 + optical Latin `Newsreader` headings)
   - `@buenhyden/design-tokens/css/tailwind-theme.css` (canonical Tailwind v4 `@custom-variant dark`, `@theme inline` `--nb-*` semantic/surface/ink/category/status token mapping, and `[data-density="compact"]`)
@@ -31,7 +31,7 @@ floating navigation, command palette, and footer chrome are consumed from the
 
 ## 2. Typography & Reading Accessibility
 
-- **Headings**: `MaruBuri` (400 / 600) paired with optical Latin `Newsreader` via `typography-maruburi.css`, with host `<head>` font preconnects, inline `MARUBURI_FONT_FACE_CSS` WOFF2 `@font-face`, `PRETENDARD_CDN_STYLESHEET_URL`, and `LATIN_MONO_CDN_STYLESHEET_URL` imported from `@buenhyden/design-system/core/fonts` in `src/app/layout.tsx`.
+- **Headings**: `MaruBuri` (400 / 600) paired with optical Latin `Newsreader` via `typography-maruburi.css`, with host `<head>` font preconnects, inline `MARUBURI_FONT_FACE_CSS` WOFF2 `@font-face`, `PRETENDARD_CDN_STYLESHEET_URL` with its `PRETENDARD_CDN_STYLESHEET_INTEGRITY`, and `LATIN_MONO_CDN_STYLESHEET_URL` imported from `@buenhyden/design-system/core/fonts` in `src/app/layout.tsx`.
 - **Prose & UI**: `Pretendard Variable` dynamic subset (`15px–18px`, chosen in `ReadingToolbar`, applied by `[data-reader-size="sm|md|lg|xl"] .ds-prose` from `prose.css`, persisted in `localStorage`). `ArticleProse` renders every Markdown body at the `68ch` reading width, and adds copy buttons to code blocks and enlargement to pictures.
 - **Companion Metadata Slips & Code**: `JetBrains Mono` at `>= 12px` meeting WCAG AA contrast in both daylight (`data-color-mode="light"`) and midnight (`data-color-mode="dark"`) themes.
 - **Dual-Theme Code Highlighting**: Build-time `shiki` (`github-light` / `github-dark`) rendered through `rehype-sanitize` with CSS custom properties (`--shiki-light`, `--shiki-dark`) styled by `@buenhyden/design-system/styles/prose.css`.
@@ -51,7 +51,7 @@ floating navigation, command palette, and footer chrome are consumed from the
 ## 4. Navigation, Chrome & Theme Continuity
 
 - **3-Zone Floating Navigation (`FloatingNav`)**:
-  - Brand anchor (`buenhyden`) -> `/[locale]/` (routed through Next.js `<Link>` via `<DesignSystemConfigProvider linkComponent={NextLinkAdapter}>`)
+  - Brand anchor (`buenhyden`) -> `/[locale]/` (routed through Next.js `<Link>` via `<NextDesignSystemAdapter>`)
   - Umbrella groups: `기록 ▾` (All Archive + 6 topic portals) and `소개 ▾` (About, Experiences, Projects, Skills)
   - Right controls: `🔍 ⌘K` (`CommandPaletteModal`), `🌐 KO/EN` locale switcher, fixed-width `☀️/🌙` theme toggle, reading progress hairline on `/[locale]/entries/[slug]/`, and skip-to-content link.
 - **Before-Paint Theme Hydration & Cross-Tab Sync**: `createThemeBootstrapScript({ storageKey: "buenhyden-spatial-theme", skin: "blog" })` from `@buenhyden/design-system/core/theme-bootstrap` sets `data-color-mode`, `data-skin`, and `documentElement.style.colorScheme` before first paint without mutating `<meta name="color-scheme">`; `BlogShell.tsx` delegates OS `matchMedia`, cross-tab `storage`, `<meta name="color-scheme">` syncing, and opposite-theme image warming to `<WebThemeProvider storageKey="buenhyden-spatial-theme" skin="blog" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`.

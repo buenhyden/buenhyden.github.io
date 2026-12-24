@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.11.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.8...buenhyden.github.io-v0.11.0) (2026-12-24)
+
+
+### Features
+
+* **content:** publish http-idempotency-and-retries bilingual entry ([a7b7e26](https://github.com/buenhyden/buenhyden.github.io/commit/a7b7e262b07de0da0125d633ebc25786678de16e))
+* **content:** publish http-idempotency-and-retries bilingual entry ([4e56aa0](https://github.com/buenhyden/buenhyden.github.io/commit/4e56aa0b78cf5f42314a52560d8ad65c40e9bc75))
+
+
+### Bug Fixes
+
+* **content:** use a registered category for http-idempotency-and-retries ([6e22db9](https://github.com/buenhyden/buenhyden.github.io/commit/6e22db984ced1f3843e5a1212531e2a97e2a02a1))
+* **design-system:** close the review findings of the 3.3.0 update ([0618265](https://github.com/buenhyden/buenhyden.github.io/commit/0618265afe2e5b2a5fc4b8079839fbdf81d3ba4d))
+* **design-system:** update the packages to 3.3.0 ([792187e](https://github.com/buenhyden/buenhyden.github.io/commit/792187e60246877873c596792bb5ff3f1d3ef905))
+* **design-system:** update the packages to 3.3.0 ([23238ce](https://github.com/buenhyden/buenhyden.github.io/commit/23238ce07c78362282609678b206fe4f2da78b75)), closes [#190](https://github.com/buenhyden/buenhyden.github.io/issues/190)
+
 ## [0.10.8](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.10.7...buenhyden.github.io-v0.10.8) (2026-12-24)
 
 
