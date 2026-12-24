@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.6.0"
+version: "1.9.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -39,7 +39,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ### 입력과 전제
 
 - 저장소 루트에서 Node.js 26(`.nvmrc` 기준)과 설치된 의존성(`npm ci`)이 준비되어 있어야 합니다.
-- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.1.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
+- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.2.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
 - 설치 토큰: 로컬에서는 `read:packages` 권한만 가진 개인 토큰(classic)이 필요합니다. 등록과 설치는 아래 [로컬 설치 절차](#7-로컬-설치-절차)를 따릅니다. 저장소에는 넣지 않습니다. CI는 실행마다 발급되는 `github.token`을 쓰므로 secret 등록이 필요 없습니다. 두 패키지의 설정(Manage Actions access)에 이 저장소의 읽기 권한이 있어야 합니다.
 - 외부 포크의 PR은 비공개 패키지를 설치할 수 없어 CI가 실패합니다. 운영자가 내용을 검토한 뒤 저장소 안의 브랜치로 옮겨 실행합니다.
 - 스타일 진입점: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/BlogShell.tsx`가 현재 소비 경계입니다.
@@ -116,13 +116,22 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 사이트가 직접 넣는 작은 글자는 `text-ink`, `text-ink-secondary`, `text-ink-muted`를 씁니다. 강조색과 분류색은 라이트 모드에서 4.5:1에 못 미치는 값이 있어 아이콘, 테두리, 옅은 배경에만 씁니다.
 
-본문 링크의 명암비는 예외입니다. `prose.css`가 분류색을 쓰는데 라이트 모드의 `learning`(3.21~3.62)과 `travel`(3.74~4.22)이 기준 4.5에 못 미칩니다. 사이트에서 덮어쓰지 않고 `buenhyden/hy.design-system#98`에서 고칩니다. 그때까지 axe의 명암비 검사만 `learning` 본문 링크를 건너뜁니다. 검사 경로에 `travel` 글은 없으므로, 그 전에 `travel` 글을 발행하면 본문 링크를 따로 확인합니다.
+본문 링크는 3.2.0부터 `prose.css`가 글자에 본문색을, 밑줄에만 분류색을 씁니다. 그래서 axe의 명암비 검사에 본문 링크의 예외가 없습니다.
+
+패키지 부품의 라벨 prop(`label`, `ariaLabel` 등)은 넘기지 않으면 영어 기본값이 나옵니다. 타입 검사와 `hy-ds-guard`는 이를 알려 주지 않으므로, 부품을 쓸 때 라벨 prop을 확인하고 `src/i18n`의 번역한 값을 넘깁니다. 입력하거나 펼쳐야 나오는 상태의 라벨도 확인합니다. E2E는 한국어 홈(낮과 밤), 아카이브(검색어를 넣은 상태), 프로젝트 목록과 상세 하나, 글 하나에서 한글이 없는 이름을 찾으면 실패합니다. 그림의 `alt`가 화면의 제목과 같으면 영문이어도 허용합니다. 다른 화면과 본문 글자는 정해 둔 라벨만 보므로 직접 확인합니다. 예외는 두 가지입니다. 코드 블록의 이름은 `python` 같은 언어 이름이라 검사하지 않습니다. 캐러셀의 `Portal carousel`은 `buenhyden/hy.design-system#108`에서 고칠 때까지 허용합니다.
 
 ###### 6. 디자인 시스템 버전 갱신 절차
 
-1. 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
-2. `npm ci`를 실행하고 `.next/cache/webpack` 폴더를 지웁니다. 이전 버전의 캐시가 남으면 `next build --webpack`이 `WasmHash` 오류로 멈출 수 있습니다.
-3. 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
+1. 나중에 비교할 수 있게 `package-lock.json`과 `node_modules/@buenhyden/design-system/dist`를 `.workspace/`에 복사한 뒤, 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
+2. `git diff package-lock.json`을 확인합니다. 두 패키지만 바뀌었고 `node_modules/@buenhyden/design-system` 항목에 `peerDependenciesMeta`가 남아 있으면 3번으로 갑니다. GitHub Packages 레지스트리가 이 선택 의존성 표시를 돌려주지 않아, 1번이 React Native 등 쓰지 않는 패키지까지 넣을 수 있습니다(`buenhyden/hy.design-system#112`). 그때는 다음과 같이 다시 만듭니다.
+   - 1번에서 npm이 쓴 두 패키지의 항목(`node_modules/@buenhyden/…`)을 따로 복사하고, `package-lock.json`을 1번에서 복사해 둔 것으로 되돌립니다.
+   - 맨 위 `packages[""]`의 두 버전과 두 패키지의 항목을 복사해 둔 값으로 바꿉니다. 해시는 npm이 쓴 값을 옮기기만 하고 직접 고치지 않습니다.
+   - `design-system` 항목에 설치된 `node_modules/@buenhyden/design-system/package.json`의 `peerDependenciesMeta`를 그대로 넣고 `npm install --package-lock-only`를 실행합니다.
+   - 다시 확인합니다. 새 버전의 `dependencies`에 새로 생기거나 바뀐 패키지는 정상입니다. 그 밖의 변경이나 `node_modules/react-native`가 남아 있으면 커밋하지 말고 원인을 찾습니다.
+3. `npm ci`를 실행하고 `.next/cache/webpack` 폴더를 지웁니다. 이전 버전의 캐시가 남으면 `next build --webpack`이 `WasmHash` 오류로 멈출 수 있습니다.
+4. 릴리스 노트를 읽고, 설치된 `dist`의 모든 `.d.ts` 파일에서 이름이 `Label`이나 `Labels`로 끝나는 prop의 목록을 1번에서 복사해 둔 것과 비교합니다. 파일 이름에 버전마다 바뀌는 해시가 있어 파일끼리 짝짓지 않고 전체 목록을 비교합니다. 사이트가 쓰는 부품에 새로 생긴 것은 `src/i18n`에서 넘깁니다(위 5절).
+5. 저장소에서 이전 버전 번호, 그리고 새 버전이 해결한 `buenhyden/hy.design-system` 이슈 번호와 예외 설명을 검색해 `DESIGN.md`, 실행 환경 정책, 이 가이드를 고칩니다. `CHANGELOG.md`와 `docs/03.specs`의 기록은 그대로 둡니다.
+6. 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
 
 ```bash
 npm run lint
@@ -135,11 +144,11 @@ npm run verify:export
 npm run test:e2e
 ```
 
-4. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
+7. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
 
 ###### 7. 로컬 설치 절차
 
-패키지는 GitHub Packages 레지스트리에서 `npm ci`로만 받습니다. 릴리스 파일을 직접 풀거나 `package-lock.json`의 해시를 손으로 고치지 않습니다. 1~2단계는 PC마다 한 번, 토큰이 만료되면 다시 합니다.
+패키지는 GitHub Packages 레지스트리에서 `npm ci`로만 받습니다. 릴리스 파일을 직접 풀거나 `package-lock.json`을 손으로 고치지 않습니다. 버전을 올릴 때 위 갱신 절차의 2단계만 예외입니다. 이 절의 1~2단계는 PC마다 한 번, 토큰이 만료되면 다시 합니다.
 
 1. GitHub의 Settings → Developer settings → Personal access tokens → Tokens (classic)에서 토큰을 만듭니다. 권한은 `read:packages` 하나만 고르고 만료일을 정합니다. GitHub Packages는 fine-grained 토큰을 받지 않습니다.
 2. 자신의 터미널에서 아래 명령을 실행하고, 사용자 이름에 GitHub 계정, 비밀번호에 토큰을 입력합니다. npm이 토큰을 사용자 폴더의 `.npmrc`에 저장합니다. 토큰을 명령줄, 채팅, 저장소의 `.npmrc`에 쓰지 않습니다.
@@ -151,8 +160,8 @@ npm run test:e2e
 3. 두 패키지를 읽을 수 있는지 확인합니다. 버전과 해시가 나와야 합니다.
 
    ```bash
-   npm view @buenhyden/design-tokens@3.1.0 version dist.integrity
-   npm view @buenhyden/design-system@3.1.0 version dist.integrity
+   npm view @buenhyden/design-tokens@3.2.0 version dist.integrity
+   npm view @buenhyden/design-system@3.2.0 version dist.integrity
    ```
 
 4. 실행 중인 개발 서버를 끄고 lockfile대로 설치합니다. `npm ci`는 `node_modules`를 지우고 다시 만들며, 받은 파일의 해시가 lockfile과 다르면 멈춥니다.

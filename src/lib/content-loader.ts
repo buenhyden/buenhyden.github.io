@@ -836,9 +836,22 @@ const SANITIZE_SCHEMA: NonNullable<Parameters<typeof rehypeSanitize>[0]> = {
       "referrerPolicy",
       "className",
     ],
-    pre: ["className", "style", "tabIndex", "dataLanguage", "dataTheme"],
-    code: ["className", "style", "dataLanguage"],
-    span: ["className", "style", "ariaHidden"],
+    // Shiki writes its classes as `class`, not `className`.
+    pre: [
+      "className",
+      ["class", /^shiki( [\w-]+)*$/],
+      "style",
+      "tabIndex",
+      "dataLanguage",
+      "dataTheme",
+    ],
+    code: [
+      "className",
+      ["class", /^language-[\w+#.-]+$/],
+      "style",
+      "dataLanguage",
+    ],
+    span: ["className", ["class", "line"], "style", "ariaHidden"],
     div: ["className", "dataHarmonizedMedia"],
   },
 };
@@ -1005,6 +1018,7 @@ export async function renderSanitizedMarkdown(
       },
       defaultColor: false,
       fallbackLanguage: "text",
+      addLanguageClass: true,
     })
     .use(rehypeKatex)
     .use(rehypeSanitize, SANITIZE_SCHEMA)

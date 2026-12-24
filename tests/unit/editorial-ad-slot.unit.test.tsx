@@ -34,6 +34,8 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       const { container } = render(
         <BlogEditorialAdSlot
           variant="article-footer"
+          label="추천 및 광고"
+          reservedLabel="광고 자리"
           fallbackKicker="추천 시리즈"
           fallbackTitle="AI 에이전트 엔지니어링 시리즈"
           fallbackDescription="MCP, 메모리 경계, 평가 하네스 실전 노트"
@@ -69,6 +71,8 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       const { container } = render(
         <BlogEditorialAdSlot
           variant="article-footer"
+          label="추천 및 광고"
+          reservedLabel="광고 자리"
           fallbackKicker="추천 시리즈"
           fallbackTitle="오프스크린 안전 폴백"
           fallbackDescription="뷰포트 미진입 시에도 레이아웃 유지"
@@ -127,6 +131,8 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
         <FreshAdSlot
           variant="article-footer"
           adSlotId="slot-01"
+          label="추천 및 광고"
+          reservedLabel="광고 자리"
           fallbackKicker="추천 시리즈"
           fallbackTitle="폴백 제목"
           fallbackDescription="폴백 설명"
@@ -139,6 +145,8 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
         <FreshAdSlot
           variant="article-footer"
           adSlotId="slot-01"
+          label="추천 및 광고"
+          reservedLabel="광고 자리"
           fallbackKicker="추천 시리즈 (재렌더)"
           fallbackTitle="폴백 제목"
           fallbackDescription="폴백 설명"
