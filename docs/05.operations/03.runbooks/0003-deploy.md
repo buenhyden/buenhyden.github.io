@@ -1,6 +1,6 @@
 ---
 title: "배포 Runbook"
-version: "2.4.1"
+version: "2.4.3"
 type: "operation/runbook"
 status: "active"
 owner: "devops-engineer"
@@ -78,7 +78,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
   `prebuild`는 `scripts/media/build-content-media.mjs`, `scripts/validate/validate-config-contracts.mjs`, `scripts/content/generate-static-seo-and-search.mjs`를 순서대로 실행해 `public/{search-index.{ko,en}.json,rss.{ko,en}.xml,feed.xml,sitemap.xml,robots.txt,.nojekyll}`을 생성한다. `verify:export`는 `scripts/audit/verify-static-export.mjs`로 `./out/`의 `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크, 글마다 정적 HTML의 `h1` 하나와 본문 글자, 언어 격리, JSON-LD 안전성, 비즈니스/개발 잔재 부재를 검증한다.
 
-- 4단계: `dev -> main` 승격 PR(또는 `hotfix/* -> main` PR)에서 Release/Promotion Tier(`build`[자동 `prebuild`], `verify:export`, `test:e2e`)가 통과한 뒤 `main`에 병합하거나 승인된 수동 실행을 한다. `pages-build-deploy.yml`은 문서·거버넌스·테스트 전용 푸시를 `paths-ignore`로 건너뛰며(수동 `workflow_dispatch`는 항상 실행), 중복 린트·단위·E2E·이중 `prebuild`를 반복하지 않고 `main`의 정확한 커밋에서 npm 캐시 없이 `npm ci` -> `npm run build` -> `npm run verify:export`를 수행한 뒤 `./out` 경계(`out/content/*` 및 `*.md` 차단, 공개 `out/images/content/*` 허용)와 `actions/upload-pages-artifact@v5`가 패키징하는 비-숨김 공개 파일(`! -path '*/.*'`) 매니페스트의 `diff`·SHA-256 양방향 아카이브 무결성을 검증하고 `actions/deploy-pages`로 배포한다. `hotfix/*` 또는 `publication/*`를 `main`에 병합한 뒤에는 `dev`에 역병합해 동기화한다.
+- 4단계: `dev -> main` 승격 PR(또는 `hotfix/* -> main` PR)에서 Release/Promotion Tier(`build`[자동 `prebuild`], `verify:export`, `test:e2e`)가 통과한 뒤 `main`에 병합하거나 승인된 수동 실행을 한다. `pages-build-deploy.yml`은 문서·거버넌스·테스트 전용 푸시를 `paths-ignore`로 건너뛰며(수동 `workflow_dispatch`는 항상 실행), 중복 린트·단위·E2E·이중 `prebuild`를 반복하지 않고 `main`의 정확한 커밋에서 npm 캐시 없이 `npm ci` -> `npm run build` -> `npm run verify:export`를 수행한 뒤 `./out` 경계(`out/content/*` 및 `*.md` 차단, 공개 `out/images/content/*` 허용)와 `actions/upload-pages-artifact@v5`가 패키징하는 비-숨김 공개 파일(`! -path '*/.*'`) 매니페스트의 `diff`·SHA-256 양방향 아카이브 무결성을 검증하고 `actions/deploy-pages`로 배포한다. `hotfix/*` 또는 `publication/*`를 `main`에 병합한 뒤에는 `dev`에 역병합해 동기화한다. 버전을 올리는 승격은 [릴리스 절차](../../00.workspace/03.process/0006-git-workflow.md)대로 버전 PR을 먼저 `dev`에 병합하며, 태그와 GitHub Release는 승격 PR이 `main`에 병합될 때 생긴다.
 - 5단계: 배포 완료 후 `smoke_post_deploy`가 `/`, `/ko/`, `/en/`, `/ko/archive/`, `/en/archive/`, `/ko/pages/about/`, `/en/pages/about/`, `/ko/pages/projects/`, `/ko/pages/skills/`, `/ko/privacy/`, 정적 피드/사이트맵 및 `404` 응답의 `data-site-signature`와 `data-source-sha`를 검증한다.
 
 ##### Stop Conditions

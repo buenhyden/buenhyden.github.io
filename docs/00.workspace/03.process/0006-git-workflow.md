@@ -1,10 +1,10 @@
 ---
 title: "Git 작업 Runbook"
-version: "3.3.2"
+version: "3.4.2"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 artifact_id: "WS-PRC-0006"
 scope:
   subject: "workspace"
@@ -54,19 +54,19 @@ Environment:
 
 #### 규범 규칙 표
 
-| Step | Action                                                                                                                                                                                       | Expected Result                                                              | On Failure                                        |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------- |
-| 1    | Git 시작 상태와 diff를 확인한다.                                                                                                                                                             | 현재 변경과 사용자 변경이 구분된다.                                          | Stop Conditions에 따라 멈춘다.                    |
-| 2    | 한 논리 변경의 파일·hunk만 stage한다.                                                                                                                                                        | staged diff가 그 변경만 담는다.                                              | 다른 변경이 섞이면 해당 경로만 unstage한다.       |
-| 3    | staged diff와 공백 오류를 확인한다.                                                                                                                                                          | `git diff --cached --check`가 깨끗하다.                                      | 오류를 고친 뒤 다시 확인한다.                     |
-| 4    | WS-QUA-0001의 해당 검사를 실행한다.                                                                                                                                                          | 비밀, 생성 잡음, 임시 파일이 staged diff에 없다.                             | 검사가 실패하면 커밋하지 않는다.                  |
-| 5    | Conventional Commit 제목으로 커밋한다.                                                                                                                                                       | hook을 통과한 커밋이 만들어진다.                                             | hook이 실패하면 원인을 고친 뒤 다시 커밋한다.     |
-| 6    | PR(통합): `feature/*` 브랜치를 push하고 `dev` 대상 PR을 연다.                                                                                                                                | 필수 검사 `ci`가 실행된다.                                                   | 실패한 작업의 로그를 보고 고친다.                 |
-| 7    | PR(배포 승격): `dev -> main`(또는 `hotfix/* -> main`) PR을 열고 승인 뒤 merge commit으로 병합한다.                                                                                           | 필수 검사 `ci`와 `validate`가 모두 성공이다.                                 | 검사가 성공하지 않았으면 병합하지 않는다.         |
-| 8    | 발행 PR·역병합: `publication/*`는 `content/**`·`public/images/content/**`·`config/taxonomy/**`만 변경하며 `main` 병합 후 `dev`와 동기화한다. `hotfix/*`도 `main` 병합 뒤 `dev`에 역병합한다. | `dev`가 `main`보다 뒤처지지 않으며 사이트 코드와 발행 변경이 섞이지 않는다.  | 경로 위반 시 분리를 요청하고 중단한다.            |
-| 9    | 브랜치 보호 규칙 확인: `gh api`로 `dev`와 `main`의 Classic Branch Protection 상태를 조회한다.                                                                                                | 원격 설정이 [Git 정책](0004-git.md#branch-protection-rules)의 표와 일치한다. | 불일치 시 임의 변경하지 않고 운영자에게 보고한다. |
-| 10   | Secret 설정: 운영자가 대화형 터미널에서 `gh secret set`을 실행한다.                                                                                                                          | 값이 명령 인자·파일·기록에 남지 않는다.                                      | 설정을 멈추고 운영자에게 넘긴다.                  |
-| 11   | Secret 설정: `gh secret list`로 이름과 갱신 시각만 확인한다.                                                                                                                                 | 값은 다시 읽거나 출력하지 않는다.                                            | 값이 노출되면 즉시 교체하고 사고로 기록한다.      |
+| Step | Action                                                                                                                                                                                       | Expected Result                                                                   | On Failure                                        |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
+| 1    | Git 시작 상태와 diff를 확인한다.                                                                                                                                                             | 현재 변경과 사용자 변경이 구분된다.                                               | Stop Conditions에 따라 멈춘다.                    |
+| 2    | 한 논리 변경의 파일·hunk만 stage한다.                                                                                                                                                        | staged diff가 그 변경만 담는다.                                                   | 다른 변경이 섞이면 해당 경로만 unstage한다.       |
+| 3    | staged diff와 공백 오류를 확인한다.                                                                                                                                                          | `git diff --cached --check`가 깨끗하다.                                           | 오류를 고친 뒤 다시 확인한다.                     |
+| 4    | WS-QUA-0001의 해당 검사를 실행한다.                                                                                                                                                          | 비밀, 생성 잡음, 임시 파일이 staged diff에 없다.                                  | 검사가 실패하면 커밋하지 않는다.                  |
+| 5    | Conventional Commit 제목으로 커밋한다.                                                                                                                                                       | hook을 통과한 커밋이 만들어진다.                                                  | hook이 실패하면 원인을 고친 뒤 다시 커밋한다.     |
+| 6    | PR(통합): `feature/*` 브랜치를 push하고 `dev` 대상 PR을 연다.                                                                                                                                | 필수 검사 `ci`가 실행된다.                                                        | 실패한 작업의 로그를 보고 고친다.                 |
+| 7    | PR(배포 승격): `dev -> main`(또는 `hotfix/* -> main`) PR을 열고 승인 뒤 merge commit으로 병합한다.                                                                                           | 필수 검사 `ci`와 `validate`가 모두 성공이다.                                      | 검사가 성공하지 않았으면 병합하지 않는다.         |
+| 8    | 발행 PR·역병합: `publication/*`는 `content/**`·`public/images/content/**`·`config/taxonomy/**`만 변경하며 `main` 병합 후 `dev`와 동기화한다. `hotfix/*`도 `main` 병합 뒤 `dev`에 역병합한다. | `main`의 내용 커밋이 `dev`에 모두 있으며 사이트 코드와 발행 변경이 섞이지 않는다. | 경로 위반 시 분리를 요청하고 중단한다.            |
+| 9    | 브랜치 보호 규칙 확인: `gh api`로 `dev`와 `main`의 Classic Branch Protection 상태를 조회한다.                                                                                                | 원격 설정이 [Git 정책](0004-git.md#branch-protection-rules)의 표와 일치한다.      | 불일치 시 임의 변경하지 않고 운영자에게 보고한다. |
+| 10   | Secret 설정: 운영자가 대화형 터미널에서 `gh secret set`을 실행한다.                                                                                                                          | 값이 명령 인자·파일·기록에 남지 않는다.                                           | 설정을 멈추고 운영자에게 넘긴다.                  |
+| 11   | Secret 설정: `gh secret list`로 이름과 갱신 시각만 확인한다.                                                                                                                                 | 값은 다시 읽거나 출력하지 않는다.                                                 | 값이 노출되면 즉시 교체하고 사고로 기록한다.      |
 
 #### 상태 전이 및 승인 절차
 
@@ -95,15 +95,23 @@ PR과 병합("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`"):
 
 1. 일반 개발은 최신 `dev`에서 `feature/<slug>` 브랜치를 생성해 작업하고, `gh pr create --base dev`로 통합 PR을 연다.
 2. PR 브랜치가 `dev`보다 뒤처졌으면 `gh pr update-branch <n>`으로 최신화한다. `gh pr checks <n>`으로 필수 검사 `ci` 통과를 확인하고 `gh pr merge <n> --merge --match-head-commit <sha> --delete-branch`로 `dev`에 병합한다.
-3. 배포할 준비가 되면 `gh pr create --base main --head dev`로 승격 PR을 열고 필수 검사 `ci`와 `validate` 통과를 확인한다. 이전 승격의 병합 커밋이 `dev`에 없으면 승격 PR이 뒤처져 막힌다. 이때 `gh pr update-branch`는 `dev`를 직접 바꾸므로 쓰지 않고, `main`을 병합한 `chore/*` 브랜치의 PR로 먼저 `dev`를 동기화한다.
-4. 긴급 운영 결함은 최신 `main`에서 `hotfix/<slug>` 브랜치를 분기해 `gh pr create --base main`으로 PR을 연다. `dev`를 거치지 않으므로 변경에 해당하는 검사가 모두 여기서 실행된다. `main` 병합 후 반드시 `dev`에도 역병합해 동기화한다.
+3. 배포할 준비가 되면 `gh pr create --base main --head dev`로 승격 PR을 열고 필수 검사 `ci`와 `validate` 통과를 확인한다. 버전을 올릴 때는 승격 PR보다 먼저 아래 릴리스 절차를 따른다. 병합 직전에 `git fetch origin` 뒤 `git log --no-merges origin/dev..origin/main`이 비어 있는지 확인한다. 커밋이 나오면 승격을 멈추고, `main`을 병합한 `chore/*` 브랜치의 PR로 먼저 `dev`를 동기화한다. `gh pr update-branch`는 `dev`를 직접 바꾸므로 승격 PR에 쓰지 않는다.
+4. 긴급 운영 결함은 최신 `main`에서 `hotfix/<slug>` 브랜치를 분기해 `gh pr create --base main`으로 PR을 연다. `dev`를 거치지 않으므로 변경에 해당하는 검사가 모두 여기서 실행된다. 병합 전에 `main`이 바뀌었으면 `gh pr update-branch <n>`으로 최신화하고 검사를 다시 통과시킨다. `main` 병합 후 반드시 `dev`에도 역병합해 동기화한다.
 5. 승인 뒤 `gh pr merge <n> --merge --match-head-commit <sha>`로 병합하고, 로컬 완료 브랜치는 `git branch -d`로 정리하며 로컬 `main`과 `dev`를 `origin/main`·`origin/dev`와 동기화한다.
+
+릴리스:
+
+1. `git fetch origin` 뒤 `git log --no-merges origin/dev..origin/main`이 비어 있는지 확인한다. 커밋이 나오면 위 PR 절차 3번의 `chore/*` PR로 먼저 `dev`에 동기화한다. 버전 PR을 병합한 뒤에 동기화하면 그 긴급 수정이 변경 기록에서 빠질 수 있다.
+2. `gh workflow run release.yml --ref main`으로 버전 PR을 `dev`에 열거나 갱신하고, `gh run list --workflow release.yml`로 실행 결과를 확인한다. 버전을 올릴 변경이 없거나, 이미 `dev`에 병합한 버전 PR을 아직 승격하지 않았으면 PR이 생기지 않는다. 둘 다 아니면 5번의 라벨을 확인한다.
+3. 버전과 `CHANGELOG.md`만 바뀌었는지 보고 `ci` 통과와 운영자 승인 뒤 `dev`에 병합한다. 그 전에 `dev`가 바뀌었으면 2번을 다시 실행하고, 그래도 PR이 뒤처져 있으면 `gh pr update-branch <n>`으로 최신화한다. 병합 직전에 1번 확인을 되풀이한다. 병합한 뒤 `dev`에 들어온 변경은 같은 승격으로 배포되지만 다음 버전에 기록된다.
+4. `dev -> main` 승격 PR을 병합하면 배포, 태그, GitHub Release가 이어진다. `gh run list --branch main`과 `gh release view`로 확인한다.
+5. 배포는 됐는데 태그가 없으면 2번 명령으로 다시 실행한다. `gh pr list --state merged --label "autorelease: pending"`에 나온 버전 PR의 태그 `buenhyden.github.io-v<version>`이 이미 있으면 라벨만 바뀌지 않은 것이며, 다음 버전 PR이 열리지 않는다. 그 버전의 태그가 없으면 라벨을 바꾸지 않는다. 태그가 있을 때만 `gh pr edit <n> --remove-label "autorelease: pending" --add-label "autorelease: tagged"`로 바꾼 뒤 다시 실행한다. 재실행도 실패하면 멈추고 운영자에게 알리며, `gh release`로 직접 만들지 않는다.
 
 발행 PR 확인:
 
 1. `gh pr diff <n> --name-only`로 변경 경로가 `content/**`, `public/images/content/**`, `config/taxonomy/**`뿐인지 확인한다.
 2. CI의 콘텐츠·정적 내보내기·공개 경계 검사 결과를 확인하고, 발행 검토 역할의 결과를 PR에 남긴다.
-3. 병합은 [승인 정책](../04.quality/0003-approval.md)이 정한 승인 뒤에만 하며, `main` 병합 뒤 `dev`를 최신 `main`과 동기화한다.
+3. 병합 전에 `main`이 바뀌었으면 `gh pr update-branch <n>`으로 최신화하고 검사를 다시 통과시킨다. 병합은 [승인 정책](../04.quality/0003-approval.md)이 정한 승인 뒤에만 하며, `main` 병합 뒤 `dev`를 최신 `main`과 동기화한다.
 
 브랜치 보호 규칙 확인:
 
