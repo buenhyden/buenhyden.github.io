@@ -1,6 +1,6 @@
 ---
 title: "시험 이야기 페이지와 늘어나는 글 실행"
-version: "0.2.0"
+version: "0.3.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "frontend-implementer"
@@ -48,25 +48,36 @@ SPEC-0010의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 목록: 아카이브가 한 쪽에 12편을 보여 주고 쪽 번호를 주소의 `page`에 남깁니다. 범위를 넘는 값은 가장 가까운 쪽으로 바꿉니다.
 - 시리즈: 글 아래에 `SeriesDigestBox`를 두고, 홈과 글의 순서를 `1/4`로 적습니다. 발행된 글만 셉니다.
 - 화면 전환: 목록 카드의 사진과 제목이 글의 머리로 이어집니다.
+- 이야기 페이지: `/ko/story/`와 `/en/story/`에 여섯 장면을 만들었습니다. 변환한 이미지 280개(17MB)를 `public/images/parallax/story/`에 두고, 다른 페이지가 무거워지지 않게 목록을 `story-manifest.json`으로 나눴습니다. 이미지에 EXIF, XMP, IPTC 정보가 없는 것을 확인했습니다.
+- 세로 태블릿: 디자인 시스템 3.3.1에서는 글이 창틀과 언덕 위에 놓입니다. `globals.css`에 글을 왼쪽 위로 옮기는 임시 규칙을 두고, 다섯 번째 장면의 초점을 옮겼습니다. 디자인 시스템이 고치면 지웁니다.
+- 문서: `DESIGN.md`, `PRODUCT.md`, GDE-0001과 GDE-0002에 새 화면과 규칙을 적었습니다.
 
 ##### Blockers and Decisions
 
-막힌 일은 없습니다.
+- 배움, 여행, 문화의 버튼은 아직 글이 없는 목록을 엽니다. 시험 페이지에서는 그대로 두고, 홈으로 넓힐지 정할 때 함께 정합니다.
+- REQ-0006-IF-0004의 문장과 두 번째 장면의 영어 문구는 운영자가 2026-12-24에 승인해 고쳤습니다. 승인한 말: "블로그의 REQ-0006-IF-0004 문장과 두 번째 장면의 영어 문구를 권장안대로 고치고, feature/story-and-series를 푸시해 dev로 PR을 만들어 검사를 통과하면 병합".
 
 #### Verification Evidence
 
 ##### Results
 
-| Evidence ID                | Criteria                                                                                      | Work Unit                   | Method      | Input                    | Tool and Config                  | Command                                                               | Exit | Result  | Location | Required | Resolves |
-| -------------------------- | --------------------------------------------------------------------------------------------- | --------------------------- | ----------- | ------------------------ | -------------------------------- | --------------------------------------------------------------------- | ---- | ------- | -------- | -------- | -------- |
-| SPEC-0010-TSK-0001-EV-0001 | SPEC-0010-AC-0001, SPEC-0010-AC-0002, SPEC-0010-AC-0003, SPEC-0010-AC-0004, SPEC-0010-AC-0007 | SPEC-0010-PLAN-0001-WU-0002 | automated   | 빌드한 `out/`            | Playwright, Chromium             | `npm run test:e2e`                                                    | none | NOT_RUN | none     | true     | none     |
-| SPEC-0010-TSK-0001-EV-0002 | SPEC-0010-AC-0005, SPEC-0010-AC-0006, SPEC-0010-AC-0007                                       | SPEC-0010-PLAN-0001-WU-0001 | automated   | `src/`, `tests/unit/`    | ESLint, hy-ds-guard, tsc, Vitest | `npm run lint`, `npm run typecheck`, `npm run test:unit`              | none | NOT_RUN | none     | true     | none     |
-| SPEC-0010-TSK-0001-EV-0003 | SPEC-0010-AC-0002, SPEC-0010-AC-0004, SPEC-0010-AC-0007                                       | SPEC-0010-PLAN-0001-WU-0002 | automated   | `public/images/`, `out/` | Next.js, 내보내기 검사           | `npm run build`, `npm run verify:export`, `npm run validate:boundary` | none | NOT_RUN | none     | true     | none     |
-| SPEC-0010-TSK-0001-EV-0004 | SPEC-0010-AC-0008                                                                             | SPEC-0010-PLAN-0001-WU-0003 | observation | 낮과 밤의 화면           | 운영자                           | none                                                                  | none | NOT_RUN | none     | true     | none     |
+| Evidence ID                | Criteria                                                                                      | Work Unit                   | Method      | Input                                                | Tool and Config                   | Command                                                                                            | Exit | Result  | Location                                                                          | Required | Resolves                   |
+| -------------------------- | --------------------------------------------------------------------------------------------- | --------------------------- | ----------- | ---------------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------- | ---- | ------- | --------------------------------------------------------------------------------- | -------- | -------------------------- |
+| SPEC-0010-TSK-0001-EV-0001 | SPEC-0010-AC-0001, SPEC-0010-AC-0002, SPEC-0010-AC-0003, SPEC-0010-AC-0004, SPEC-0010-AC-0007 | SPEC-0010-PLAN-0001-WU-0002 | automated   | 빌드한 `out/`                                        | Playwright, Chromium              | `npm run test:e2e`                                                                                 | none | NOT_RUN | none                                                                              | true     | none                       |
+| SPEC-0010-TSK-0001-EV-0002 | SPEC-0010-AC-0005, SPEC-0010-AC-0006, SPEC-0010-AC-0007                                       | SPEC-0010-PLAN-0001-WU-0001 | automated   | `src/`, `tests/unit/`                                | ESLint, hy-ds-guard, tsc, Vitest  | `npm run lint`, `npm run typecheck`, `npm run test:unit`                                           | none | NOT_RUN | none                                                                              | true     | none                       |
+| SPEC-0010-TSK-0001-EV-0003 | SPEC-0010-AC-0002, SPEC-0010-AC-0004, SPEC-0010-AC-0007                                       | SPEC-0010-PLAN-0001-WU-0002 | automated   | `public/images/`, `out/`                             | Next.js, 내보내기 검사            | `npm run build`, `npm run verify:export`, `npm run validate:boundary`                              | none | NOT_RUN | none                                                                              | true     | none                       |
+| SPEC-0010-TSK-0001-EV-0004 | SPEC-0010-AC-0008                                                                             | SPEC-0010-PLAN-0001-WU-0003 | observation | 낮과 밤의 화면                                       | 운영자                            | none                                                                                               | none | NOT_RUN | none                                                                              | true     | none                       |
+| SPEC-0010-TSK-0001-EV-0005 | SPEC-0010-AC-0001, SPEC-0010-AC-0002, SPEC-0010-AC-0003, SPEC-0010-AC-0004, SPEC-0010-AC-0007 | SPEC-0010-PLAN-0001-WU-0002 | review      | 커밋 `6a5c59aeb0`와 `cecc8fb70c`의 변경 (변경 요청)  | 읽기 전용 리뷰 에이전트           | none                                                                                               | none | FAIL    | [story-and-series.spec.ts](../../../../tests/e2e/story-and-series.spec.ts)        | true     | none                       |
+| SPEC-0010-TSK-0001-EV-0006 | SPEC-0010-AC-0001, SPEC-0010-AC-0002, SPEC-0010-AC-0003, SPEC-0010-AC-0004, SPEC-0010-AC-0007 | SPEC-0010-PLAN-0001-WU-0002 | automated   | 커밋 `4b7f5212bb`를 빌드한 `out/`                    | Playwright, Chromium              | `npm run test:e2e`와 같은 파일을 둘로 나눠 실행 (89개 통과, 새 34개)                               | 0    | PASS    | [story-and-series.spec.ts](../../../../tests/e2e/story-and-series.spec.ts)        | true     | SPEC-0010-TSK-0001-EV-0001 |
+| SPEC-0010-TSK-0001-EV-0007 | SPEC-0010-AC-0005, SPEC-0010-AC-0006, SPEC-0010-AC-0007                                       | SPEC-0010-PLAN-0001-WU-0001 | automated   | 커밋 `4b7f5212bb`의 `src/`, `tests/`                 | ESLint, hy-ds-guard, tsc, Vitest  | `npm run lint`, `npm run typecheck`, `npx vitest run` (135개 통과)                                 | 0    | PASS    | [growing-lists.unit.test.tsx](../../../../tests/unit/growing-lists.unit.test.tsx) | true     | SPEC-0010-TSK-0001-EV-0002 |
+| SPEC-0010-TSK-0001-EV-0008 | SPEC-0010-AC-0002, SPEC-0010-AC-0004, SPEC-0010-AC-0007                                       | SPEC-0010-PLAN-0001-WU-0002 | automated   | 커밋 `4b7f5212bb`의 `public/images/`와 빌드한 `out/` | Next.js, 내보내기 검사, 경계 검사 | `npm run build`, `npm run verify:export` (HTML 100개, 이미지 1,178개), `npm run validate:boundary` | 0    | PASS    | [story-manifest.json](../../../../src/generated/story-manifest.json)              | true     | SPEC-0010-TSK-0001-EV-0003 |
+| SPEC-0010-TSK-0001-EV-0009 | SPEC-0010-AC-0001, SPEC-0010-AC-0002, SPEC-0010-AC-0003, SPEC-0010-AC-0004, SPEC-0010-AC-0007 | SPEC-0010-PLAN-0001-WU-0002 | review      | 커밋 `4b7f5212bb`의 변경 (승인)                      | 읽기 전용 리뷰 에이전트           | none                                                                                               | none | PASS    | [story-and-series.spec.ts](../../../../tests/e2e/story-and-series.spec.ts)        | true     | SPEC-0010-TSK-0001-EV-0005 |
 
 ##### Resolution Links
 
-없습니다. 아직 실행한 검사가 없습니다.
+`EV-0006`부터 `EV-0008`은 초안의 `NOT_RUN` 행을 실제로 실행한 결과입니다. `EV-0005`의 첫 리뷰는 영어 이야기와 화면 전환의 검사가 없고 이 기록이 비어 있다고 지적했습니다. 영어 검사를 더하자 세로 태블릿에서 글이 창틀을 가로지르는 결함이 나왔고, 함께 고쳤습니다. 같은 리뷰어가 두 번 더 보고 `EV-0009`에서 승인했습니다.
+
+리뷰와 브라우저 검사는 PR #201의 커밋에서 했습니다. 그 PR은 Task의 상태 단계를 건너뛰고 커밋한 증거 행의 형식을 고쳐 CI의 이력 검사를 통과하지 못했습니다. 그래서 같은 내용을 단계에 맞게 새 브랜치에 다시 커밋했습니다. `4b7f5212bb`의 `src/`, `tests/`, `public/`은 PR #201의 마지막 커밋 `51c48c4cde`와 같습니다.
 
 #### Acceptance Decision
 
@@ -74,18 +85,18 @@ SPEC-0010의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 | Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner      | Reassigned To |
 | ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0010-AC-0001 | undecided | pending    | SPEC-0010-TSK-0001-EV-0001 | none     | none        | SPEC-0010-TSK-0001 | none          |
-| SPEC-0010-AC-0002 | undecided | pending    | SPEC-0010-TSK-0001-EV-0001 | none     | none        | SPEC-0010-TSK-0001 | none          |
-| SPEC-0010-AC-0003 | undecided | pending    | SPEC-0010-TSK-0001-EV-0001 | none     | none        | SPEC-0010-TSK-0001 | none          |
-| SPEC-0010-AC-0004 | undecided | pending    | SPEC-0010-TSK-0001-EV-0003 | none     | none        | SPEC-0010-TSK-0001 | none          |
-| SPEC-0010-AC-0005 | undecided | pending    | SPEC-0010-TSK-0001-EV-0002 | none     | none        | SPEC-0010-TSK-0001 | none          |
-| SPEC-0010-AC-0006 | undecided | pending    | SPEC-0010-TSK-0001-EV-0002 | none     | none        | SPEC-0010-TSK-0001 | none          |
-| SPEC-0010-AC-0007 | undecided | pending    | SPEC-0010-TSK-0001-EV-0001 | none     | none        | SPEC-0010-TSK-0001 | none          |
+| SPEC-0010-AC-0001 | undecided | pending    | SPEC-0010-TSK-0001-EV-0006 | none     | none        | SPEC-0010-TSK-0001 | none          |
+| SPEC-0010-AC-0002 | undecided | pending    | SPEC-0010-TSK-0001-EV-0006 | none     | none        | SPEC-0010-TSK-0001 | none          |
+| SPEC-0010-AC-0003 | undecided | pending    | SPEC-0010-TSK-0001-EV-0006 | none     | none        | SPEC-0010-TSK-0001 | none          |
+| SPEC-0010-AC-0004 | undecided | pending    | SPEC-0010-TSK-0001-EV-0008 | none     | none        | SPEC-0010-TSK-0001 | none          |
+| SPEC-0010-AC-0005 | undecided | pending    | SPEC-0010-TSK-0001-EV-0007 | none     | none        | SPEC-0010-TSK-0001 | none          |
+| SPEC-0010-AC-0006 | undecided | pending    | SPEC-0010-TSK-0001-EV-0007 | none     | none        | SPEC-0010-TSK-0001 | none          |
+| SPEC-0010-AC-0007 | undecided | pending    | SPEC-0010-TSK-0001-EV-0006 | none     | none        | SPEC-0010-TSK-0001 | none          |
 | SPEC-0010-AC-0008 | undecided | pending    | SPEC-0010-TSK-0001-EV-0004 | none     | none        | SPEC-0010-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-모든 기준이 남아 있습니다.
+운영자가 이야기 페이지를 보고 홈으로 넓힐지 정하는 일(AC-0008)과 기준의 수용이 남아 있습니다. Safari, Firefox, 실제 휴대폰과 화면 읽기 기능은 확인하지 않았습니다.
 
 #### Handoff
 
@@ -95,7 +106,7 @@ SPEC-0010의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Next Owner
 
-`frontend-implementer`가 `SPEC-0010-PLAN-0001-WU-0002`를 이어서 합니다.
+운영자가 화면을 보고 AC-0008을 정합니다.
 
 ## 적용과 확인
 
