@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.12.0"
+version: "1.12.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -125,7 +125,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 갱신 시기는 [유지보수 정책](../../00.workspace/06.maintenance/0001-maintenance.md), 필요한 기록과 Spec이 필요한 경우는 [SDLC](../../00.workspace/03.process/0001-sdlc.md), 검사는 [품질 정책](../../00.workspace/04.quality/0002-quality.md)이 정합니다. 이 절은 그 기준을 실행하는 순서를 다룹니다.
 
 1. 실행 중인 개발 서버를 끕니다. 나중에 비교할 수 있게 `npm run build`를 실행해 8번의 명령으로 JS와 CSS의 전체 크기를 적어 두고, `package.json`과 `package-lock.json`을 `.workspace/`에, 두 패키지를 지금 버전(A.B.C) 이름의 새 폴더에 복사합니다: `cp -r node_modules/@buenhyden .workspace/ds-A.B.C`. 그다음 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact --ignore-scripts @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
-2. `git diff package-lock.json`을 확인합니다. 두 패키지만 바뀌어야 합니다. 3.3.0부터 패키지가 선택 의존성을 선언하지 않아 React Native 등 쓰지 않는 패키지가 따라오지 않습니다. 새 버전의 `dependencies`에 새로 생기거나 바뀐 패키지는 정상이지만, 유지보수 정책의 대기 기간이 그대로 적용됩니다. 그 기간이 지나지 않았으면 갱신을 미룹니다. 그 밖의 변경이 있으면 커밋하지 말고 원인을 찾습니다.
+2. `git diff package-lock.json`을 확인합니다. 버전이 바뀌는 것은 두 패키지여야 합니다. 두 패키지의 `peerDependencies`가 바뀌면 다른 항목의 `dev`, `optional`, `peer` 같은 표시도 바뀔 수 있으며, 이는 정상입니다. 새 버전의 `dependencies`에 새로 생기거나 바뀐 패키지도 정상이지만, 유지보수 정책의 대기 기간이 그대로 적용됩니다. 그 기간이 지나지 않았으면 갱신을 미룹니다. 그 밖의 변경이 있으면 커밋하지 말고 원인을 찾습니다.
 3. 새 패키지의 코드를 실행하기 전에 배포본을 확인합니다. 하나라도 설명할 수 없으면 멈추고 `hy.design-system`의 릴리스를 확인합니다. 이 단계나 2번에서 멈추거나 미룰 때는 `package.json`과 `package-lock.json`을 복사해 둔 것으로 되돌리고 `npm ci`를 실행해, 확인하지 않은 패키지가 남지 않게 합니다.
    - `gh release view vX.Y.Z -R buenhyden/hy.design-system`의 버전, 작성자, 날짜를 운영자에게 보여 주고 직접 낸 릴리스가 맞는지 확인받습니다.
    - 릴리스에 첨부된 두 `.tgz`의 해시가 `package-lock.json`의 `integrity`와 같은지 비교합니다. 받은 파일은 비교에만 쓰고 설치하지 않습니다.
@@ -221,7 +221,7 @@ npm run test:e2e
 - `npm run test:e2e`가 `375px`, `768px`, `1440px` 세 뷰포트에서 아래 불변식을 모두 통과합니다:
   - 단일 `<main>` 랜드마크 (`document.querySelectorAll("main").length === 1`)
   - 단일 `<meta name="color-scheme">` (`length === 1`, 초기 `"light dark"`)
-  - `MaruBuri` `@font-face` 등록·로드 및 `Pretendard Variable` 스타일시트 `<link>` 존재
+  - `MaruBuri` `@font-face` 등록·로드 및 `integrity`가 있는 `Pretendard Variable` 스타일시트의 적용
   - `.ds-plane[data-depth]` 3-평면 패럴랙스 존재 및 스크롤 중 첫 화면 고정(`[data-ds-stage]` `top` `0`)
   - 모바일 `375px` 캐러셀 카드 폭 `<=` 트랙 폭(좌우 텍스트 비-잘림), 가로 오버플로우 `0`, 깨진 이미지 `0`
 - `npm run verify:export`가 `./out/`의 링크·이미지·언어 격리·공개 경계를 종료 코드 `0`으로 통과합니다.

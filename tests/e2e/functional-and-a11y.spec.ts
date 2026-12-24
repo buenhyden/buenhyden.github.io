@@ -163,7 +163,10 @@ test.describe("Functional flows", () => {
     await page.goto("/ko/pages/skills/");
     const menu = page.getByRole("navigation", { name: "프로필과 작업" });
     await expect(menu.getByRole("link")).toHaveCount(4);
-    // The last page of the row, so the row must have scrolled to it.
+    // The row is wider than the phone, so it must have scrolled to its last page.
+    await expect(menu.getByRole("link").first()).not.toBeInViewport({
+      ratio: 1,
+    });
     await expect(menu.locator('[aria-current="page"]')).toBeInViewport({
       ratio: 1,
     });
@@ -207,7 +210,7 @@ test.describe("Functional flows", () => {
       // A code block is named after its language, such as "python".
       const english = await page
         .locator(
-          "body :is([aria-label], [alt], [placeholder], [title]):not(iframe, .ds-code-scroll)",
+          "body :is([aria-label], [aria-roledescription], [alt], [placeholder], [title]):not(iframe, .ds-code-scroll)",
         )
         .evaluateAll((elements) => {
           // A post may have an English title, and its card picture repeats it.
@@ -239,16 +242,22 @@ test.describe("Functional flows", () => {
     });
   }
 
-  test("the archive goes from its title to its cards without a heading gap", async ({
-    page,
-  }) => {
-    await page.goto("/ko/archive/");
-    const levels = await page
-      .locator("#main-content")
-      .locator("h1, h2, h3, h4")
-      .evaluateAll((els) => els.map((el) => Number(el.tagName[1])));
-    expect(levels.slice(0, 2)).toEqual([1, 2]);
-  });
+  // A filter hides the featured projects, so the list follows the title there.
+  for (const route of [
+    "/ko/archive/",
+    "/ko/pages/projects/?visibility=public",
+  ]) {
+    test(`${route} goes from its title to its cards without a heading gap`, async ({
+      page,
+    }) => {
+      await page.goto(route, { waitUntil: "networkidle" });
+      const levels = await page
+        .locator("#main-content")
+        .locator("h1, h2, h3, h4")
+        .evaluateAll((els) => els.map((el) => Number(el.tagName[1])));
+      expect(levels.slice(0, 2)).toEqual([1, 2]);
+    });
+  }
 
   test("cards and entries write the reading time the same way", async ({
     page,

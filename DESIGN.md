@@ -31,7 +31,7 @@ floating navigation, command palette, and footer chrome are consumed from the
 
 ## 2. Typography & Reading Accessibility
 
-- **Headings**: `MaruBuri` (400 / 600) paired with optical Latin `Newsreader` via `typography-maruburi.css`, with host `<head>` font preconnects, inline `MARUBURI_FONT_FACE_CSS` WOFF2 `@font-face`, `PRETENDARD_CDN_STYLESHEET_URL`, and `LATIN_MONO_CDN_STYLESHEET_URL` imported from `@buenhyden/design-system/core/fonts` in `src/app/layout.tsx`.
+- **Headings**: `MaruBuri` (400 / 600) paired with optical Latin `Newsreader` via `typography-maruburi.css`, with host `<head>` font preconnects, inline `MARUBURI_FONT_FACE_CSS` WOFF2 `@font-face`, `PRETENDARD_CDN_STYLESHEET_URL` with its `PRETENDARD_CDN_STYLESHEET_INTEGRITY`, and `LATIN_MONO_CDN_STYLESHEET_URL` imported from `@buenhyden/design-system/core/fonts` in `src/app/layout.tsx`.
 - **Prose & UI**: `Pretendard Variable` dynamic subset (`15px–18px`, chosen in `ReadingToolbar`, applied by `[data-reader-size="sm|md|lg|xl"] .ds-prose` from `prose.css`, persisted in `localStorage`). `ArticleProse` renders every Markdown body at the `68ch` reading width, and adds copy buttons to code blocks and enlargement to pictures.
 - **Companion Metadata Slips & Code**: `JetBrains Mono` at `>= 12px` meeting WCAG AA contrast in both daylight (`data-color-mode="light"`) and midnight (`data-color-mode="dark"`) themes.
 - **Dual-Theme Code Highlighting**: Build-time `shiki` (`github-light` / `github-dark`) rendered through `rehype-sanitize` with CSS custom properties (`--shiki-light`, `--shiki-dark`) styled by `@buenhyden/design-system/styles/prose.css`.

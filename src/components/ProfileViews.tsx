@@ -430,9 +430,9 @@ export function ProjectsHubView({
                   <span className="text-ink">{proj.domain}</span>
                   <span>{proj.period}</span>
                 </div>
-                <h3 className="mt-2 font-serif text-base font-semibold text-ink underline-offset-4 group-hover:underline">
+                <h2 className="mt-2 font-serif text-base font-semibold text-ink underline-offset-4 group-hover:underline">
                   {proj.title}
-                </h3>
+                </h2>
                 <p className="mt-1.5 text-sm text-ink-secondary">
                   {proj.description}
                 </p>
