@@ -141,6 +141,12 @@ export const enDictionary: BlogDictionary = {
     copyFailedLabel: "Could not copy",
     zoomLabel: "Enlarge picture",
     closeLabel: "Close",
+    codeLabels: {
+      sourceLabel: "View source",
+      wrapLabel: "Wrap lines",
+      showAllLabel: "Show all {count} lines",
+      showLessLabel: "Show less",
+    },
   },
   about: {
     kicker: "About & Practice",

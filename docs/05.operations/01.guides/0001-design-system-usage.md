@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.7.2"
+version: "1.8.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -39,7 +39,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ### 입력과 전제
 
 - 저장소 루트에서 Node.js 26(`.nvmrc` 기준)과 설치된 의존성(`npm ci`)이 준비되어 있어야 합니다.
-- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.1.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
+- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.2.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
 - 설치 토큰: 로컬에서는 `read:packages` 권한만 가진 개인 토큰(classic)이 필요합니다. 등록과 설치는 아래 [로컬 설치 절차](#7-로컬-설치-절차)를 따릅니다. 저장소에는 넣지 않습니다. CI는 실행마다 발급되는 `github.token`을 쓰므로 secret 등록이 필요 없습니다. 두 패키지의 설정(Manage Actions access)에 이 저장소의 읽기 권한이 있어야 합니다.
 - 외부 포크의 PR은 비공개 패키지를 설치할 수 없어 CI가 실패합니다. 운영자가 내용을 검토한 뒤 저장소 안의 브랜치로 옮겨 실행합니다.
 - 스타일 진입점: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/BlogShell.tsx`가 현재 소비 경계입니다.
@@ -116,15 +116,17 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 사이트가 직접 넣는 작은 글자는 `text-ink`, `text-ink-secondary`, `text-ink-muted`를 씁니다. 강조색과 분류색은 라이트 모드에서 4.5:1에 못 미치는 값이 있어 아이콘, 테두리, 옅은 배경에만 씁니다.
 
-본문 링크의 명암비는 예외입니다. `prose.css`가 분류색을 쓰는데 라이트 모드의 `learning`(3.21~3.62)과 `travel`(3.74~4.22)이 기준 4.5에 못 미칩니다. 사이트에서 덮어쓰지 않고 `buenhyden/hy.design-system#98`에서 고칩니다. 그때까지 axe의 명암비 검사만 `learning` 본문 링크를 건너뜁니다. 검사 경로에 `travel` 글은 없으므로, 그 전에 `travel` 글을 발행하면 본문 링크를 따로 확인합니다.
+본문 링크는 3.2.0부터 `prose.css`가 글자에 본문색을, 밑줄에만 분류색을 씁니다. 그래서 axe의 명암비 검사에 본문 링크의 예외가 없습니다.
 
 패키지 부품의 라벨 prop(`label`, `ariaLabel` 등)은 넘기지 않으면 영어 기본값이 나옵니다. 타입 검사와 `hy-ds-guard`는 이를 알려 주지 않으므로, 부품을 쓸 때 라벨 prop을 확인하고 `src/i18n`의 번역한 값을 넘깁니다. 입력하거나 펼쳐야 나오는 상태의 라벨도 확인합니다. E2E는 한국어 홈(낮과 밤), 아카이브(검색어를 넣은 상태), 프로젝트 목록과 상세 하나, 글 하나에서 한글이 없는 이름을 찾으면 실패합니다. 그림의 `alt`가 화면의 제목과 같으면 영문이어도 허용합니다. 다른 화면과 본문 글자는 정해 둔 라벨만 보므로 직접 확인합니다. 캐러셀의 `Portal carousel`만 예외이며 `buenhyden/hy.design-system#108`에서 고칩니다.
 
 ###### 6. 디자인 시스템 버전 갱신 절차
 
 1. 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
-2. `npm ci`를 실행하고 `.next/cache/webpack` 폴더를 지웁니다. 이전 버전의 캐시가 남으면 `next build --webpack`이 `WasmHash` 오류로 멈출 수 있습니다.
-3. 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
+2. `package-lock.json`의 `node_modules/@buenhyden/design-system` 항목에 `peerDependenciesMeta`가 있는지 확인합니다. GitHub Packages 레지스트리가 이 값을 돌려주지 않아, 1번 뒤에는 빠져 있고 React Native 등 쓰지 않는 패키지가 함께 설치됩니다. 설치된 `node_modules/@buenhyden/design-system/package.json`의 `peerDependenciesMeta`를 그 항목에 그대로 옮기고 `npm install`을 다시 실행하면 npm이 정리합니다. 해시는 고치지 않습니다. lockfile에 `node_modules/react-native`가 없어야 합니다.
+3. `npm ci`를 실행하고 `.next/cache/webpack` 폴더를 지웁니다. 이전 버전의 캐시가 남으면 `next build --webpack`이 `WasmHash` 오류로 멈출 수 있습니다.
+4. 새 버전이 부품에 더한 라벨 prop을 찾아 `src/i18n`에서 넘깁니다(위 5절).
+5. 아래 검증 명령을 실행해 스타일·타입·정적 export·브라우저 회귀가 없는지 확인합니다(`npm run build`가 `prebuild`를 1회 자동 실행합니다).
 
 ```bash
 npm run lint
@@ -137,7 +139,7 @@ npm run verify:export
 npm run test:e2e
 ```
 
-4. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
+6. 변경은 `feature/*` 브랜치에서 `dev` 통합 PR → `main` 승격 PR 순서로 반영합니다(배포 확인은 [RUN-0003](../03.runbooks/0003-deploy.md) 참조).
 
 ###### 7. 로컬 설치 절차
 
@@ -153,8 +155,8 @@ npm run test:e2e
 3. 두 패키지를 읽을 수 있는지 확인합니다. 버전과 해시가 나와야 합니다.
 
    ```bash
-   npm view @buenhyden/design-tokens@3.1.0 version dist.integrity
-   npm view @buenhyden/design-system@3.1.0 version dist.integrity
+   npm view @buenhyden/design-tokens@3.2.0 version dist.integrity
+   npm view @buenhyden/design-system@3.2.0 version dist.integrity
    ```
 
 4. 실행 중인 개발 서버를 끄고 lockfile대로 설치합니다. `npm ci`는 `node_modules`를 지우고 다시 만들며, 받은 파일의 해시가 lockfile과 다르면 멈춥니다.

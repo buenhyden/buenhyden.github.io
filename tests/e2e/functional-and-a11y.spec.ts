@@ -389,19 +389,11 @@ base.describe("WCAG 2.1 A/AA", () => {
         await page.goto(route, { waitUntil: "networkidle" });
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-          .disableRules(["color-contrast"])
-          .analyze();
-        // prose.css gives article links the category color, and the light `learning` value
-        // reaches only 3.21 to 3.62:1. The fix belongs in buenhyden/hy.design-system#98, so this
-        // contrast scan, and no other rule, skips those links.
-        const contrast = await new AxeBuilder({ page })
-          .withRules(["color-contrast"])
-          .exclude('[data-category="learning"] .ds-prose a')
           .analyze();
         // `label-content-name-mismatch` is experimental and rejects names such as "Search (⌘K)"
         // for a visible "⌘K". Every other critical or serious WCAG 2.1 A/AA violation fails.
         const upstreamTrackedSerious = new Set(["label-content-name-mismatch"]);
-        const blocking = [...results.violations, ...contrast.violations].filter(
+        const blocking = results.violations.filter(
           (v) =>
             v.impact === "critical" ||
             (v.impact === "serious" && !upstreamTrackedSerious.has(v.id)),

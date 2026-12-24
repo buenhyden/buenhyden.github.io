@@ -114,6 +114,13 @@ export interface BlogDictionary {
     copyFailedLabel: string;
     zoomLabel: string;
     closeLabel: string;
+    /** The package replaces `{count}` with the number of lines. */
+    codeLabels: {
+      sourceLabel: string;
+      wrapLabel: string;
+      showAllLabel: string;
+      showLessLabel: string;
+    };
   };
   about: {
     kicker: string;
