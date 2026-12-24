@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — docs/03.specs"
-version: "1.4.0"
+version: "1.5.1"
 type: "common/agents-entry"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 scope:
   subject: "workspace"
   layer: "agent"
@@ -76,7 +76,7 @@ Skills:
 
 - A new package uses the current form: a Task's Evidence table sits under `Verification Evidence` › `Results` with the columns `Evidence ID | Criteria | Work Unit | Method | Input | Tool and Config | Command | Exit | Result | Location | Required | Resolves`, and criterion decisions go in its Criterion Acceptance table (`Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To`) under `Acceptance Decision` › `Criterion Decisions`.
 - Write `accepted` in a Criterion Acceptance row only on the operator's explicit instruction, and name that instruction in the Decision (Basis in the earlier form). The row is a proposal until the operator merges the pull request that carries it.
-- Task status moves `draft` → `ready` → `in-progress` → `completed`, or `ready` → `completed` when the work finishes in one change; `in-progress` and `blocked` may alternate and `blocked` may end in `completed`, and `cancelled` needs the Task's recorded cancellation row under `Execution Log` › `Blockers and Decisions`. A multi-item Task keeps its Execution Items table under `Execution Log` › `Work Performed` and no frontmatter status. Record actual commands and results, including failures and checks not run.
+- Task status moves `draft` → `ready` → `in-progress` → `completed`, or `ready` → `completed` when the work finishes in one change; `ready` or `in-progress` may stop at `blocked` and return, and `blocked` may end in `completed`. While an approved Spec or Plan is back in `in-review`, its `ready` and `in-progress` Tasks and items are `blocked`, as the [lifecycle policy](../00.workspace/03.process/0002-document-lifecycle.md#maintenance) sets. `cancelled` needs the Task's recorded cancellation row under `Execution Log` › `Blockers and Decisions`. A multi-item Task keeps its Execution Items table under `Execution Log` › `Work Performed` and no frontmatter status. Record actual commands and results, including failures and checks not run.
 - The final Task carries the promotion table (`Meaning | Owner | Disposition | Target | Consumer Update | Verification | Accepted By | Residual`) under `Handoff` › `Promotion Receipt`, closing each meaning the Plan's promotion table names: where it now lives, the ID or commit that carries it, the consumers updated, the check, the acceptance it rests on and what remains.
 - Once a package is completed, superseded or cancelled and no current work depends on it, record it in the retired list of this stage README and delete its body; cite it afterwards by its ID and current owner, never as a link.
 

@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.12.0"
+version: "2.13.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -40,7 +40,11 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 ##### Paths
 
-진행 중이거나 퇴역을 기다리는 패키지는 없습니다.
+Completed Packages Awaiting Retirement:
+
+| Path                                                   | Purpose                                                                |
+| :----------------------------------------------------- | :--------------------------------------------------------------------- |
+| [0009-reapproval-blocked/](./0009-reapproval-blocked/) | SPEC-0009 — 승인된 Spec이나 Plan을 고치는 동안 Task를 `blocked`로 멈춤 |
 
 Retired Documents:
 
