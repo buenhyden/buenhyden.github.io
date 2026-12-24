@@ -1,8 +1,8 @@
 ---
 title: "재승인을 기다리는 Task의 상태 계획"
-version: "1.1.1"
+version: "1.1.2"
 type: "sdlc/plan"
-status: "in-review"
+status: "approved"
 owner: "architect"
 updated: "2026-12-24"
 artifact_id: "SPEC-0009-PLAN-0001"
@@ -11,7 +11,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
-adoption: "Version 1.0.0 approved by the operator on 2026-12-24; 1.1.1 awaits approval"
+adoption: "Versions 1.0.0 and 1.1.1 approved by the operator on 2026-12-24; 1.1.2 only records that approval"
 ---
 
 # 재승인을 기다리는 Task의 상태 계획

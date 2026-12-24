@@ -1,8 +1,8 @@
 ---
 title: "재승인을 기다리는 Task의 상태 실행"
-version: "0.3.1"
+version: "1.0.0"
 type: "sdlc/task"
-status: "blocked"
+status: "completed"
 owner: "doc-governor"
 updated: "2026-12-24"
 artifact_id: "SPEC-0009-TSK-0001"
@@ -54,7 +54,7 @@ SPEC-0009의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ##### Blockers and Decisions
 
 - 승인: 정책과 검사기를 바꾸는 일이라 Spec과 Plan의 승인을 받은 뒤 시작했습니다.
-- 재승인 대기: 리뷰 지적을 고치면서 Spec과 Plan의 의미가 바뀌어 둘을 `in-review`로, 이 Task를 `in-progress`에서 `blocked`로 바꿨습니다. 운영자의 1.1.1 승인을 기다립니다.
+- 재승인: 리뷰 지적을 고치면서 Spec과 Plan의 의미가 바뀌어 둘을 `in-review`로, 이 Task를 `in-progress`에서 `blocked`로 바꿨습니다. 운영자가 2026-12-24에 "SPEC-0009의 Spec과 Plan 1.1.1을 승인"해 둘을 `approved`로 되돌렸습니다. 남은 작업이 없어 Task는 `in-progress`를 거치지 않고 `completed`가 됩니다.
 - 순서의 예외: 새 규칙은 이때 작업을 멈추게 하지만, 운영자가 2026-12-24에 "blocked에서 ready로 가는 전이를 포함해 PR #185의 지적을 feature/reapproval-blocked 브랜치에서 고쳐 검증한 뒤 커밋·push"하도록 지시해 문구와 구현을 함께 고쳤습니다. 이 지시를 바뀐 문구의 승인으로 보지 않습니다.
 - 한계: 검사기는 한 시점의 상태만 봅니다. 재승인을 기다리는 동안 마지막이 아닌 Task나, 마지막 Task의 일부 실행 항목을 `completed`로 바꿔도 잡지 못합니다. 승인받은 적 없는 `in-review` 문서 아래의 `blocked`도 잡지 못하며, 두 경우가 이어질 수도 있습니다. 기준이 바뀐 뒤 뒤의 Task가 넘겨받지 않으면, 먼저 끝난 Task의 옛 수용이 그대로 인정되는 것도 잡지 못합니다. 정책으로 금지하고 리뷰에서 봅니다. 마지막 Task의 종료는 검사기가 막습니다.
 - 한계: 시작 전에 멈췄던 Task도 나중에 취소하면 실행한 적이 있는 것으로 집계됩니다. 취소의 근거나 기준에는 영향이 없습니다.
@@ -85,25 +85,29 @@ SPEC-0009의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | -------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0009-AC-0001 | undecided | pending    | none     | none     | none        | SPEC-0009-TSK-0001 | none          |
-| SPEC-0009-AC-0002 | undecided | pending    | none     | none     | none        | SPEC-0009-TSK-0001 | none          |
-| SPEC-0009-AC-0003 | undecided | pending    | none     | none     | none        | SPEC-0009-TSK-0001 | none          |
+| Criterion         | Intent | Acceptance | Evidence                   | Decision                                                                                    | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | ------ | ---------- | -------------------------- | ------------------------------------------------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0009-AC-0001 | accept | accepted   | SPEC-0009-TSK-0001-EV-0007 | operator 2026-12-24: "SPEC-0009의 Spec과 Plan 1.1.1을 승인하고 기준 AC-0001~AC-0003을 수용" | operator    | SPEC-0009-TSK-0001 | none          |
+| SPEC-0009-AC-0002 | accept | accepted   | SPEC-0009-TSK-0001-EV-0007 | operator 2026-12-24: "SPEC-0009의 Spec과 Plan 1.1.1을 승인하고 기준 AC-0001~AC-0003을 수용" | operator    | SPEC-0009-TSK-0001 | none          |
+| SPEC-0009-AC-0003 | accept | accepted   | SPEC-0009-TSK-0001-EV-0009 | operator 2026-12-24: "SPEC-0009의 Spec과 Plan 1.1.1을 승인하고 기준 AC-0001~AC-0003을 수용" | operator    | SPEC-0009-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-운영자의 Spec과 Plan 1.1.1 승인, 최종 diff 검토, 기준의 수용이 남아 있습니다.
+운영자가 2026-12-24에 세 기준을 수용했습니다. 이 행은 PR #185가 병합될 때 효력이 생깁니다.
 
 #### Handoff
 
 ##### Promotion Receipt
 
-아직 없습니다. 운영자가 기준을 수용하면 이 자리에 이전 표를 씁니다.
+| Meaning                                                 | Owner                                                                      | Disposition | Target                            | Consumer Update           | Verification            | Accepted By | Residual                                  |
+| ------------------------------------------------------- | -------------------------------------------------------------------------- | ----------- | --------------------------------- | ------------------------- | ----------------------- | ----------- | ----------------------------------------- |
+| 재승인을 기다리는 동안 시작한 Task는 `blocked`로 멈춘다 | [WS-PRC-0002](../../../00.workspace/03.process/0002-document-lifecycle.md) | promoted    | `WS-PRC-0002`                     | `docs/03.specs/AGENTS.md` | `npm run validate:docs` | operator    | 검사기가 잡지 못하는 경우는 리뷰에서 확인 |
+| 의미가 바뀐 기준은 증거와 수용을 새로 받는다            | [WS-PRC-0002](../../../00.workspace/03.process/0002-document-lifecycle.md) | promoted    | `WS-PRC-0002`                     | none                      | `npm run validate:docs` | operator    | 옛 수용이 남은 경우는 리뷰에서 확인       |
+| Task는 `ready`와 `blocked` 사이를 오갈 수 있다          | [Registry](../../../99.templates/registry.json)                            | promoted    | `docs/99.templates/registry.json` | `docs/03.specs/AGENTS.md` | `npm run test:unit`     | operator    | none                                      |
 
 ##### Next Owner
 
-운영자가 1.1.1의 승인과 기준의 수용을 정합니다. 승인되면 이 Task를 `in-progress`로 되돌립니다.
+없습니다. 패키지는 퇴역을 기다립니다.
 
 ## 적용과 확인
 
