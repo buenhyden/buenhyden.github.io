@@ -1,12 +1,10 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   CanonicalShell,
   CommandPaletteModal,
-  DesignSystemConfigProvider,
   DualModeFilmFilterDefs,
   FloatingNavBrand,
   FloatingNavClosesPanel,
@@ -31,8 +29,8 @@ import {
   useDesignSystemTheme,
   type CommandPaletteGroup,
   type CommandPaletteItem,
-  type DesignSystemLinkProps,
 } from "@buenhyden/design-system";
+import { NextDesignSystemAdapter } from "@buenhyden/design-system/adapters/next";
 import type { BlogDictionary } from "@/i18n/types";
 import type { LocaleCode, TopicId } from "@/lib/content-loader";
 import {
@@ -83,26 +81,6 @@ function renderNavItem(item: NavItem) {
     >
       {item.label}
     </FloatingNavMenuItem>
-  );
-}
-
-function NextLinkAdapter({
-  href,
-  prefetch,
-  replace,
-  scroll,
-  shallow,
-  ...rest
-}: DesignSystemLinkProps) {
-  void shallow;
-  return (
-    <NextLink
-      href={href}
-      prefetch={prefetch}
-      replace={replace}
-      scroll={scroll}
-      {...rest}
-    />
   );
 }
 
@@ -643,7 +621,7 @@ function BlogShellInner({
 
 export function BlogShell(props: BlogShellProps) {
   return (
-    <DesignSystemConfigProvider linkComponent={NextLinkAdapter}>
+    <NextDesignSystemAdapter>
       <WebThemeProvider
         defaultTheme="light"
         skin="blog"
@@ -654,6 +632,6 @@ export function BlogShell(props: BlogShellProps) {
       >
         <BlogShellInner {...props} />
       </WebThemeProvider>
-    </DesignSystemConfigProvider>
+    </NextDesignSystemAdapter>
   );
 }

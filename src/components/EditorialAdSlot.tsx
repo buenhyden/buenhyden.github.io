@@ -115,14 +115,7 @@ export function BlogEditorialAdSlot({
   fallbackCtaHref,
   className = "",
 }: BlogAdSlotProps) {
-  // Render the ad slot only after hydration. v1.2.0 needed this to avoid a hydration
-  // mismatch; v2 starts inactive on both sides, so the gate can be removed later.
-  const [hydrated, setHydrated] = useState(false);
   const [adFailed, setAdFailed] = useState(!ADSENSE_CLIENT_ID);
-
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
 
   const handleAdError = useCallback(() => {
     setAdFailed(true);
@@ -141,47 +134,30 @@ export function BlogEditorialAdSlot({
       className={`${minHeightClass} ${className}`}
       data-ad-mode={useAdSense ? "adsense-lazy" : "editorial-fallback"}
     >
-      {hydrated ? (
-        <DesignSystemEditorialAdSlot
-          variant={variant}
-          minHeightClass={minHeightClass}
-          ariaLabel={label}
-          kicker={fallbackKicker}
-          title={fallbackTitle}
-          description={fallbackDescription}
-          ctaLabel={fallbackCtaLabel}
-          ctaHref={fallbackCtaHref}
-          tone="house"
-          adRenderSlot={
-            useAdSense
-              ? (activated) => (
-                  <AdSenseLazyMount
-                    activated={activated}
-                    clientId={ADSENSE_CLIENT_ID}
-                    adSlotId={adSlotId}
-                    reservedLabel={reservedLabel}
-                    onError={handleAdError}
-                  />
-                )
-              : undefined
-          }
-        />
-      ) : (
-        <aside
-          data-ds-block="editorial-ad"
-          aria-label={label}
-          className={`flex ${minHeightClass} w-full flex-col justify-between gap-3 rounded-2xl border border-rim bg-canvas-subtle/50 p-5 shadow-none`}
-        >
-          <div
-            aria-hidden="true"
-            className="flex h-full w-full items-center justify-between"
-          >
-            <span className="font-mono text-xs text-ink-muted">
-              {fallbackKicker}
-            </span>
-          </div>
-        </aside>
-      )}
+      <DesignSystemEditorialAdSlot
+        variant={variant}
+        minHeightClass={minHeightClass}
+        ariaLabel={label}
+        kicker={fallbackKicker}
+        title={fallbackTitle}
+        description={fallbackDescription}
+        ctaLabel={fallbackCtaLabel}
+        ctaHref={fallbackCtaHref}
+        tone="house"
+        adRenderSlot={
+          useAdSense
+            ? (activated) => (
+                <AdSenseLazyMount
+                  activated={activated}
+                  clientId={ADSENSE_CLIENT_ID}
+                  adSlotId={adSlotId}
+                  reservedLabel={reservedLabel}
+                  onError={handleAdError}
+                />
+              )
+            : undefined
+        }
+      />
     </div>
   );
 }

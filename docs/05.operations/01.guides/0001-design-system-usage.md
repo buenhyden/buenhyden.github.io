@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.11.2"
+version: "1.11.3"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -57,7 +57,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | 1    | `src/app/globals.css`의 스타일시트 import 순서와 `@source` 선언을 확인한다.                                                                        | `typography-maruburi.css`, `tailwindcss`, `tailwind-theme.css`, `themes/blog.css`, `site-base.css`, `parallax-motion.css`, `prose.css`, `print-reader.css`가 모두 로드된다. | 누락된 스타일시트를 복구하고 수동 중복 `@theme inline`·prose·패럴랙스 CSS를 제거한다.                 |
 | 2    | `src/app/layout.tsx`의 `@buenhyden/design-system/core/{fonts,theme-bootstrap}` 기반 웹폰트·초기 스크립트와 `viewport.colorScheme` 선언을 확인한다. | `MaruBuri`·`Pretendard Variable`·`Newsreader`·`JetBrains Mono`가 로드되고 `<meta name="color-scheme">`가 단일 출력된다.                                                     | 글꼴 상수·`createThemeBootstrapScript`와 `viewport` 설정을 맞춘다.                                    |
-| 3    | `src/components/BlogShell.tsx`의 `DesignSystemConfigProvider`·`WebThemeProvider`·쉘 랜드마크를 확인한다.                                           | `NextLinkAdapter`가 주입되고 `<CanonicalShell>` 내부 단일 `<main id="main-content">` 및 OS·탭·오프스크린 썸네일 동기화가 유지된다.                                          | 중복 `<main>`을 `<div>`로 교체하고 `storageKey`/`followSystem`/`syncColorSchemeMeta` 옵션을 복구한다. |
+| 3    | `src/components/BlogShell.tsx`의 `NextDesignSystemAdapter`·`WebThemeProvider`·쉘 랜드마크를 확인한다.                                              | 패키지의 `NextDesignSystemAdapter`가 링크를 연결하고 `<CanonicalShell>` 내부 단일 `<main id="main-content">` 및 OS·탭·오프스크린 썸네일 동기화가 유지된다.                  | 중복 `<main>`을 `<div>`로 교체하고 `storageKey`/`followSystem`/`syncColorSchemeMeta` 옵션을 복구한다. |
 | 4    | `HomeLandingView`·`ArchiveHubView`·`EntryReaderView`·`ProfileViews`에서 디자인 시스템 프리미티브를 연결한다.                                       | 3-평면 반대방향 시차, 모바일 `<= 639px` 캐러셀 비-잘림, `DRP` 프로필, `businessInfo` 미노출이 유지된다.                                                                     | 컴포넌트 props와 스타일시트 import 순서를 점검하고 중복 장식 요소를 제거한다.                         |
 | 5    | 디자인 시스템 버전 갱신 또는 소비 코드 변경 후 로컬·브라우저 회귀 검증을 실행한다.                                                                 | `lint`, `typecheck`, `test:contracts`, `test:unit`, `test:workflows`, `verify:export`, `test:e2e`가 종료 코드 `0`이다.                                                      | 실패한 테스트와 뷰포트 캡처를 확인해 원인을 수정한 뒤 다시 실행한다.                                  |
 
@@ -95,7 +95,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 - `src/app/layout.tsx`는 `export const viewport: Viewport`에 `colorScheme: "light dark"`를 선언하고 수동 `<meta name="color-scheme">` 태그를 중복 작성하지 않습니다.
 - 초기 페인트 전 FOUC 방지 인라인 스크립트는 `createThemeBootstrapScript({ storageKey: "buenhyden-spatial-theme", skin: "blog" })`로 생성하여 `data-color-mode`, `data-skin`, `documentElement.style.colorScheme`만 선반영합니다(하이드레이션 전 `<meta name="color-scheme">`를 변형하지 않아 React 19 `#418` 오류를 방지합니다).
-- `BlogShell.tsx`는 루트에 `<DesignSystemConfigProvider linkComponent={NextLinkAdapter}>`를 감싸 Next.js `Link` 프리페칭을 주입(정적 파일 `.xml`/`.json` 등은 네이티브 `<a>` 자동 폴백)하고, `<WebThemeProvider defaultTheme="light" skin="blog" storageKey="buenhyden-spatial-theme" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`에 OS `matchMedia`·크로스탭 `storage`·단일 `<meta name="color-scheme">`·오프스크린 반대 테마 워밍을 일괄 위임합니다.
+- `BlogShell.tsx`는 루트에 `@buenhyden/design-system/adapters/next`의 `<NextDesignSystemAdapter>`를 감싸 Next.js `Link` 프리페칭을 주입(정적 파일 `.xml`/`.json` 등은 네이티브 `<a>` 자동 폴백)하고, `<WebThemeProvider defaultTheme="light" skin="blog" storageKey="buenhyden-spatial-theme" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`에 OS `matchMedia`·크로스탭 `storage`·단일 `<meta name="color-scheme">`·오프스크린 반대 테마 워밍을 일괄 위임합니다.
 
 ###### 4. 핵심 프리미티브 활용 규칙
 

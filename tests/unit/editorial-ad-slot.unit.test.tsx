@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import React from "react";
 import { cleanup, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BlogEditorialAdSlot } from "@/components/EditorialAdSlot";
 
@@ -89,6 +90,54 @@ describe("CLS-Safe BlogEditorialAdSlot Fallback", () => {
       expect(screen.queryByText("오프스크린 안전 폴백")).toBeNull();
     } finally {
       vi.stubGlobal("IntersectionObserver", OriginalIO);
+    }
+  });
+
+  it("hydrates without a mismatch for a visitor who already consented", async () => {
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT_ID", "ca-pub-test-123456");
+    window.localStorage.setItem("buenhyden-consent", "granted");
+    const onRecoverableError = vi.fn();
+
+    try {
+      vi.resetModules();
+      const { BlogEditorialAdSlot: FreshAdSlot } =
+        await import("@/components/EditorialAdSlot");
+      const slot = (
+        <FreshAdSlot
+          label="추천 및 광고"
+          reservedLabel="광고 자리"
+          fallbackKicker="추천 시리즈"
+          fallbackTitle="폴백 제목"
+          fallbackDescription="폴백 설명"
+          fallbackCtaLabel="더 보기"
+          fallbackCtaHref="/ko/archive/"
+        />
+      );
+      const container = document.createElement("div");
+      container.innerHTML = renderToString(slot);
+      document.body.appendChild(container);
+      // The static page already holds the package's slot, not a stand-in.
+      expect(container.querySelectorAll("aside")).toHaveLength(1);
+      const served = container.querySelector("aside");
+
+      render(slot, { container, hydrate: true, onRecoverableError });
+
+      expect(onRecoverableError).not.toHaveBeenCalled();
+      expect(container.querySelector("aside")).toBe(served);
+      expect(container.firstElementChild?.getAttribute("data-ad-mode")).toBe(
+        "adsense-lazy",
+      );
+    } finally {
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+      window.localStorage.clear();
     }
   });
 
