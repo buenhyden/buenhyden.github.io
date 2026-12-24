@@ -1,10 +1,10 @@
 ---
 title: "buenhyden.github.io"
-version: "3.2.0"
+version: "3.2.1"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 scope:
   subject: "pages"
   layer: "product"
@@ -102,9 +102,9 @@ Playwright 정적 내보내기 E2E 검증에는 Chromium이 필요합니다. 비
 
 - 브랜치 전략은 실무 축약형("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`", 긴급 수정 `hotfix/*` -> `main` 후 `dev` 역병합, Dependabot은 `dev` 대상)을 따르며, 로컬 Git 훅(`.husky/`)은 `npm ci` 시 크로스플랫폼 `npm run prepare`로 자동 등록됩니다.
 
-1. `feature/* -> dev` PR은 바뀐 영역에 필요한 빠른 검사만 실행합니다.
-2. `main` 대상 PR은 사이트나 콘텐츠가 바뀌면 정적 빌드, 내보내기 감사, 브라우저 E2E를 실행합니다. 버전만 바꾸는 릴리스 PR은 이 검사를 반복하지 않습니다.
-3. 사이트에 영향이 있는 `main` 병합은 그 커밋을 다시 빌드해 GitHub Pages에 배포하고 라이브 사이트를 확인합니다.
+1. `feature/* -> dev` PR은 바뀐 영역에 필요한 빠른 검사만 실행합니다. 버전만 바꾸는 릴리스 PR도 `dev`로 들어오며 코드 검사를 반복하지 않습니다.
+2. `main` 대상 PR은 사이트나 콘텐츠가 바뀌면 정적 빌드, 내보내기 감사, 브라우저 E2E를 실행합니다.
+3. 사이트에 영향이 있는 `main` 병합은 그 커밋을 다시 빌드해 GitHub Pages에 배포하고 라이브 사이트를 확인합니다. 새 버전이 들어 있으면 태그와 GitHub Release도 만듭니다.
 
 단계별로 어떤 검사가 실행되는지는 [품질 정책](./docs/00.workspace/04.quality/0002-quality.md#ci-gate-placement)이 소유합니다.
 

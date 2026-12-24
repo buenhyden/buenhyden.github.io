@@ -1,10 +1,10 @@
 ---
 title: "Approval and Protected Action Policy"
-version: "2.5.2"
+version: "2.5.3"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-24"
 artifact_id: "WS-QUA-0003"
 scope:
   subject: "workspace"
@@ -49,7 +49,7 @@ state and any recorded operator decision.
 | Pull request           | Push a `feature/*` or `hotfix/*` branch, open, update or review a pull request             | Allowed within task scope; no merge                                                                                        |
 | Merge to `dev`         | Merging a reviewed `feature/*` pull request into the `dev` integration branch              | Authorized task scope after the Fast Integration Tier (`ci`) passes                                                        |
 | Merge to `main`        | Merging a `dev -> main` promotion PR, a `hotfix/*` PR, or a `publication/*` PR into `main` | The operator's explicit approval after the Release/Promotion Tier (`ci` and `validate`) passes (triggers Pages deployment) |
-| Release and deployment | Merging the Release Please pull request or triggering a manual Pages deployment            | The operator's explicit approval for that release or deployment                                                            |
+| Release and deployment | Merging the Release Please pull request into `dev` or triggering a manual Pages deployment | The operator's explicit approval for that release or deployment                                                            |
 | Protected state        | Tokens and secrets, branch protection, repository settings, deletion                       | Exact scoped approval from the operator and least-privilege handling                                                       |
 
 Approval to investigate is not approval to implement; approval to implement is
@@ -90,7 +90,9 @@ is high risk under the [review grades](0002-quality.md#review-evidence-grades).
 
 ###### Releases and tokens
 
-A release is approved when the operator merges the Release Please pull request.
+A release is approved when the operator merges the Release Please pull request
+into `dev`. The promotion that carries it publishes the release and keeps its own
+approval as a merge to `main`.
 A token or secret is created, rotated or revoked only by the operator, in a
 GitHub Environment or an untracked local file, with its scope, owner, expiry
 and revocation path recorded. An agent never reads or prints a secret value.
