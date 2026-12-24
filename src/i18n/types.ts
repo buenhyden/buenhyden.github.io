@@ -60,6 +60,15 @@ export interface BlogDictionary {
     carouselLabel: string;
     readArticle: string;
   };
+  story: {
+    title: string;
+    description: string;
+    label: string;
+    scenes: Record<
+      "house" | "desk" | "workshop" | "sea" | "room" | "terrace",
+      { title: string; body?: string; action: string }
+    >;
+  };
   archive: {
     kicker: string;
     title: string;
@@ -80,6 +89,9 @@ export interface BlogDictionary {
     emptyTitle: string;
     emptyDesc: string;
     countLabel: string;
+    prevPage: string;
+    nextPage: string;
+    pagesLabel: string;
   };
   reader: {
     backToAll: string;
@@ -95,6 +107,7 @@ export interface BlogDictionary {
     prevNextLabel: string;
     nextLabel: string;
     seriesHeading: string;
+    seriesCurrent: string;
     backlinksHeading: string;
     relatedProjects: string;
     relatedSkills: string;

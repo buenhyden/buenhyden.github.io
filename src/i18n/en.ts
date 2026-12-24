@@ -85,6 +85,39 @@ export const enDictionary: BlogDictionary = {
     carouselLabel: "carousel",
     readArticle: "Read article",
   },
+  story: {
+    title: "A house of notes",
+    description: "Six scenes about what I learn, make and visit.",
+    label: "A story in six scenes",
+    scenes: {
+      house: {
+        title: "A house of notes",
+        body: "What I learn, make and visit is kept here.",
+        action: "Read the notes",
+      },
+      desk: {
+        title: "It starts at a desk",
+        body: "I rewrite what I read in my own words.",
+        action: "Learning notes",
+      },
+      workshop: {
+        title: "Then I try it by hand",
+        body: "I build it and correct what was wrong.",
+        action: "Projects",
+      },
+      sea: {
+        title: "Sometimes I go far",
+        body: "Walking and looking make room to think.",
+        action: "Travel notes",
+      },
+      room: {
+        title: "I keep what I hear and read",
+        body: "Writing down why I liked it makes it last.",
+        action: "Culture notes",
+      },
+      terrace: { title: "See you in the next note", action: "Read the notes" },
+    },
+  },
   archive: {
     kicker: "Archive Discovery",
     title: "Archive",
@@ -107,6 +140,9 @@ export const enDictionary: BlogDictionary = {
     emptyDesc:
       "Try broadening your topic selection or clearing the filter query.",
     countLabel: "entries",
+    prevPage: "Previous",
+    nextPage: "Next",
+    pagesLabel: "Archive pages",
   },
   reader: {
     backToAll: "Back to All Entries",
@@ -121,6 +157,7 @@ export const enDictionary: BlogDictionary = {
     prevNextLabel: "Previous and Next Navigation",
     nextLabel: "Next",
     seriesHeading: "Series Reading Path",
+    seriesCurrent: "This entry",
     backlinksHeading: "Connected Work & Capabilities",
     relatedProjects: "Related Projects",
     relatedSkills: "Related Skill Domains",

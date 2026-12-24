@@ -357,7 +357,11 @@ function BlogShellInner({
   };
 
   const headerNode = (
-    <FloatingNavRoot label={dict.nav.primaryLabel}>
+    <FloatingNavRoot
+      label={dict.nav.primaryLabel}
+      // The opening frame of the story has no menu over it.
+      hideAtTop={/^\/(?:ko|en)\/story\/?$/.test(pathname)}
+    >
       <FloatingNavBrand
         href={`/${locale}/`}
         active={pathname === "/" || pathname === `/${locale}/`}
@@ -621,7 +625,7 @@ function BlogShellInner({
 
 export function BlogShell(props: BlogShellProps) {
   return (
-    <NextDesignSystemAdapter>
+    <NextDesignSystemAdapter hasPageTransitions>
       <WebThemeProvider
         defaultTheme="light"
         skin="blog"
