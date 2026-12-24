@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.11.0"
+version: "2.11.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -40,7 +40,7 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 ##### Paths
 
-Active Packages:
+Completed Packages Awaiting Retirement:
 
 | Path                                                     | Purpose                                                                 |
 | :------------------------------------------------------- | :---------------------------------------------------------------------- |

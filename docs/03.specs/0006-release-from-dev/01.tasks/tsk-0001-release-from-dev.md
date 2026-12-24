@@ -1,8 +1,8 @@
 ---
 title: "dev에서 시작하는 릴리스 실행"
-version: "0.5.1"
+version: "1.0.0"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "devops-implementer"
 updated: "2026-12-24"
 artifact_id: "SPEC-0006-TSK-0001"
@@ -32,7 +32,7 @@ SPEC-0006의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ### 입력과 전제
 
 - 기준 커밋: `3dcda97bc1` (`dev`)
-- 근거: 운영자의 2026-12-24 요청 "A 방식의 SPEC-0006 초안(Spec, Plan, Task)을 최신 dev에서 만든 새 feature/* 브랜치에 작성". 운영자는 이어서 "SPEC-0006의 Spec과 Plan을 승인한 것으로 기록하고, 1번과 2번(계약 테스트, 릴리스 workflow, 정책 문서)을 구현해 검증한 뒤 feature/release-from-dev 브랜치에 로컬 커밋"하라고 지시했습니다. 그 뒤 push와 `dev` 대상 PR #175, 리뷰, 지적 수정을 차례로 지시했습니다. 이어서 "최종 diff 검토를 마치셨다면, Spec 1.0.1과 Plan 1.0.2의 문구를 확인하신 것으로 Task에 기록해 feature/release-from-dev에 push한 뒤, CI가 통과하면 PR #175를 dev에 병합"하라고 지시했습니다. 그 뒤 `main` 승격 PR #176의 병합과 첫 실행 확인을 지시했고, "main 브랜치 보호 규칙의 strict를 false로 바꿔 결과를 확인하고, 새 feature/* 브랜치에서 Git 정책의 임시 문장 삭제와 Task 기록을 로컬 커밋"하라고 지시했습니다. 이어서 버전 PR #181의 병합과 승격 PR을 지시했고, "CI가 통과하면 PR #182를 main에 병합해 배포하고 실제 페이지를 확인해 보고"하라고 지시했습니다.
+- 근거: 운영자의 2026-12-24 요청 "A 방식의 SPEC-0006 초안(Spec, Plan, Task)을 최신 dev에서 만든 새 feature/* 브랜치에 작성". 운영자는 이어서 "SPEC-0006의 Spec과 Plan을 승인한 것으로 기록하고, 1번과 2번(계약 테스트, 릴리스 workflow, 정책 문서)을 구현해 검증한 뒤 feature/release-from-dev 브랜치에 로컬 커밋"하라고 지시했습니다. 그 뒤 push와 `dev` 대상 PR #175, 리뷰, 지적 수정을 차례로 지시했습니다. 이어서 "최종 diff 검토를 마치셨다면, Spec 1.0.1과 Plan 1.0.2의 문구를 확인하신 것으로 Task에 기록해 feature/release-from-dev에 push한 뒤, CI가 통과하면 PR #175를 dev에 병합"하라고 지시했습니다. 그 뒤 `main` 승격 PR #176의 병합과 첫 실행 확인을 지시했고, "main 브랜치 보호 규칙의 strict를 false로 바꿔 결과를 확인하고, 새 feature/* 브랜치에서 Git 정책의 임시 문장 삭제와 Task 기록을 로컬 커밋"하라고 지시했습니다. 이어서 버전 PR #181의 병합과 승격 PR을 지시했고, "CI가 통과하면 PR #182를 main에 병합해 배포하고 실제 페이지를 확인해 보고"하라고 지시했습니다. 마지막으로 "SPEC-0008의 Spec과 Plan 1.1.1을 승인하고 SPEC-0008의 기준 AC-0001~AC-0003과 SPEC-0006의 기준 AC-0001~AC-0005를 수용한 것으로 문서에 기록해 feature/first-party-updates에 push한 뒤, CI가 통과하면 PR #183을 dev에 병합"하라고 지시했습니다.
 
 ### 본문과 규칙
 
@@ -91,27 +91,31 @@ SPEC-0006의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                                                                                                                                   | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0006-AC-0001 | undecided | pending    | SPEC-0006-TSK-0001-EV-0015, SPEC-0006-TSK-0001-EV-0016                                                                                     | none     | none        | SPEC-0006-TSK-0001 | none          |
-| SPEC-0006-AC-0002 | undecided | pending    | SPEC-0006-TSK-0001-EV-0003, SPEC-0006-TSK-0001-EV-0015, SPEC-0006-TSK-0001-EV-0016, SPEC-0006-TSK-0001-EV-0010, SPEC-0006-TSK-0001-EV-0013 | none     | none        | SPEC-0006-TSK-0001 | none          |
-| SPEC-0006-AC-0003 | undecided | pending    | SPEC-0006-TSK-0001-EV-0015, SPEC-0006-TSK-0001-EV-0016, SPEC-0006-TSK-0001-EV-0012                                                         | none     | none        | SPEC-0006-TSK-0001 | none          |
-| SPEC-0006-AC-0004 | undecided | pending    | SPEC-0006-TSK-0001-EV-0010                                                                                                                 | none     | none        | SPEC-0006-TSK-0001 | none          |
-| SPEC-0006-AC-0005 | undecided | pending    | SPEC-0006-TSK-0001-EV-0011, SPEC-0006-TSK-0001-EV-0014                                                                                     | none     | none        | SPEC-0006-TSK-0001 | none          |
+| Criterion         | Intent | Acceptance | Evidence                                                                                                                                   | Decision                                                                                          | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | ------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0006-AC-0001 | accept | accepted   | SPEC-0006-TSK-0001-EV-0015, SPEC-0006-TSK-0001-EV-0016                                                                                     | operator 2026-12-24: "SPEC-0008의 기준 AC-0001~AC-0003과 SPEC-0006의 기준 AC-0001~AC-0005를 수용" | operator    | SPEC-0006-TSK-0001 | none          |
+| SPEC-0006-AC-0002 | accept | accepted   | SPEC-0006-TSK-0001-EV-0003, SPEC-0006-TSK-0001-EV-0015, SPEC-0006-TSK-0001-EV-0016, SPEC-0006-TSK-0001-EV-0010, SPEC-0006-TSK-0001-EV-0013 | operator 2026-12-24: "SPEC-0008의 기준 AC-0001~AC-0003과 SPEC-0006의 기준 AC-0001~AC-0005를 수용" | operator    | SPEC-0006-TSK-0001 | none          |
+| SPEC-0006-AC-0003 | accept | accepted   | SPEC-0006-TSK-0001-EV-0015, SPEC-0006-TSK-0001-EV-0016, SPEC-0006-TSK-0001-EV-0012                                                         | operator 2026-12-24: "SPEC-0008의 기준 AC-0001~AC-0003과 SPEC-0006의 기준 AC-0001~AC-0005를 수용" | operator    | SPEC-0006-TSK-0001 | none          |
+| SPEC-0006-AC-0004 | accept | accepted   | SPEC-0006-TSK-0001-EV-0010                                                                                                                 | operator 2026-12-24: "SPEC-0008의 기준 AC-0001~AC-0003과 SPEC-0006의 기준 AC-0001~AC-0005를 수용" | operator    | SPEC-0006-TSK-0001 | none          |
+| SPEC-0006-AC-0005 | accept | accepted   | SPEC-0006-TSK-0001-EV-0011, SPEC-0006-TSK-0001-EV-0014                                                                                     | operator 2026-12-24: "SPEC-0008의 기준 AC-0001~AC-0003과 SPEC-0006의 기준 AC-0001~AC-0005를 수용" | operator    | SPEC-0006-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-- 기준 다섯 개 모두 증거가 있으며 운영자의 수용을 기다립니다. `AC-0003`의 두 승격 중 #176은 `strict`를 끄기 전, #182는 끈 뒤에 병합했습니다.
+- 운영자가 2026-12-24에 SPEC-0006-AC-0001부터 SPEC-0006-AC-0005까지 수용했습니다. 이 행은 PR #183이 병합될 때 효력이 생깁니다. `AC-0003`의 두 승격 중 #176은 `strict`를 끄기 전, #182는 끈 뒤에 병합했으며, 이 사실은 수용 전에 운영자에게 보고했습니다.
 
 #### Handoff
 
 ##### Promotion Receipt
 
-아직 없습니다. 운영자가 기준을 수용하면 이 자리에 이전 표를 씁니다.
+| Meaning                                                                                            | Owner                                                                | Disposition | Target        | Consumer Update                                                            | Verification            | Accepted By | Residual |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------- | ------------- | -------------------------------------------------------------------------- | ----------------------- | ----------- | -------- |
+| 버전은 `dev`에서 올리고 승격이 릴리스를 만들며, 동기화는 `hotfix/*`와 `publication/*`에만 필요하다 | [WS-PRC-0004](../../../00.workspace/03.process/0004-git.md)          | promoted    | `WS-PRC-0004` | 품질 정책의 CI 표, PROD-AD-0006, RUN-0003, `release.yml`과 `ci.yml`의 주석 | `npm run validate:docs` | operator    | none     |
+| 릴리스와 승격의 승인 시점                                                                          | [WS-QUA-0003](../../../00.workspace/04.quality/0003-approval.md)     | promoted    | `WS-QUA-0003` | WS-PRC-0006                                                                | `npm run validate:docs` | operator    | none     |
+| 승격 전 릴리스 PR 갱신과 `main` 확인 절차                                                          | [WS-PRC-0006](../../../00.workspace/03.process/0006-git-workflow.md) | promoted    | `WS-PRC-0006` | RUN-0003                                                                   | `npm run validate:docs` | operator    | none     |
 
 ##### Next Owner
 
-운영자가 SPEC-0006의 기준 다섯 개의 수용을 결정합니다.
+없습니다. 패키지는 퇴역을 기다립니다.
 
 ## 적용과 확인
 

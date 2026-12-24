@@ -1,6 +1,6 @@
 ---
 title: "자사 패키지 갱신 기준"
-version: "1.1.1"
+version: "1.1.2"
 type: "sdlc/spec"
 status: "approved"
 owner: "architect"
@@ -10,7 +10,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
-adoption: "Operator request on 2026-12-24: 요청사항에서 미구현/미완료된 작업이 있는지 검토해서 이어서 계속 진행한다; version 1.0.0 approved by the operator on 2026-12-24, 1.1.1 awaits confirmation"
+adoption: "Operator request on 2026-12-24: 요청사항에서 미구현/미완료된 작업이 있는지 검토해서 이어서 계속 진행한다; versions 1.0.0 and 1.1.1 approved by the operator on 2026-12-24; 1.1.2 only records that approval"
 ---
 
 # 자사 패키지 갱신 기준
