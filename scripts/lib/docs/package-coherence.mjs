@@ -2,6 +2,7 @@
 import { profileAtPath, retentionRegistry } from "./document-retention.mjs";
 import {
   effectiveTaskExecutionState,
+  needsParentApproval,
   packageCloseoutRequested,
   taskOwnedPackage,
   withDerivedTaskStatus,
@@ -124,20 +125,16 @@ export function auditPackageCoherence(
       const states = profileAtPath(registry, member.path).lifecycle.semantics;
       const execution = effectiveTaskExecutionState(member, registry);
       const status = execution.state;
-      const implementing =
-        states.implementing.includes(status) ||
-        (taskOwned &&
-          /\/01\.tasks\/tsk-[0-9]{4}-/u.test(member.path) &&
-          (status === "ready" ||
-            execution.items.some(
-              (item) =>
-                item.status === "ready" ||
-                states.implementing.includes(item.status),
-            )));
+      const refusedUnder = (parent) =>
+        taskOwned && /\/01\.tasks\/tsk-[0-9]{4}-/u.test(member.path)
+          ? [status, ...execution.items.map((item) => item.status)].some(
+              (state) => needsParentApproval(state, parent.status),
+            )
+          : states.implementing.includes(status);
       if (
         !specStates.approved.includes(spec.status) &&
         !specStates.terminal.includes(spec.status) &&
-        implementing
+        refusedUnder(spec)
       ) {
         add(
           member.path,
@@ -192,7 +189,7 @@ export function auditPackageCoherence(
         !specStates.terminal.includes(spec.status) &&
         plan &&
         member !== plan &&
-        implementing
+        refusedUnder(plan)
       ) {
         const planStates = profileAtPath(registry, plan.path).lifecycle
           .semantics;

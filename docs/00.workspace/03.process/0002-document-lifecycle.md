@@ -1,10 +1,10 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.1.0"
+version: "4.2.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-24"
 artifact_id: "WS-PRC-0002"
 scope:
   subject: "workspace"
@@ -70,6 +70,13 @@ Guide, Runbook or Policy, returns it to `in-review` and needs a new approval.
 Wording and format fixes keep the current state. Update `version`, `updated`
 and the affected stage README in the same change.
 
+When an approved Spec or Plan returns to `in-review`, the same change sets each
+`ready` or `in-progress` Task of the package to `blocked` and names the awaited
+approval under `Blockers and Decisions`. Work stops until then. The approval
+sets the document to `approved` and the Task to `in-progress`; without it,
+restore the approved wording or cancel the Task. A package whose final Task is
+`completed` is not reopened: a changed meaning starts a new Spec.
+
 An active guide, runbook or operations policy unchanged for more than 180 days
 is listed by `audit-metadata-revision.mjs` in report mode; its owner confirms
 it with an edit or retires it.
@@ -97,11 +104,13 @@ recorded decision row and must not leave a required criterion uncovered.
 ##### Task execution source
 
 A single-work Task authors its frontmatter status; a multi-item Task authors
-the rows of its Execution Items table and no frontmatter status. A Task under a
-Spec or Plan that is not approved cannot be `ready`, `in-progress`, `blocked`
-or `completed`. A `completed` Task records finished execution, not acceptance;
-acceptance is its Criterion Acceptance row. Package progress is a view derived
-from Tasks and is never written into the Spec or Plan.
+the rows of its Execution Items table and no frontmatter status. A Task or item
+under a `draft` Spec or Plan cannot be `ready`, `in-progress`, `blocked` or
+`completed`. Under one in `in-review` it cannot be `ready` or `in-progress`;
+`blocked` marks stopped work, and `completed` only work finished before the
+review, never the final Task. A `completed` Task records finished execution,
+not acceptance; acceptance is its Criterion Acceptance row. Package progress is
+a view derived from Tasks and is never written into the Spec or Plan.
 
 ##### Incident time
 
