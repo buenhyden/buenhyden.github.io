@@ -79,6 +79,7 @@ export const koDictionary: BlogDictionary = {
     viewAllProjects: "14개 프로젝트 전체 보기",
     portalsKicker: "Six Topics",
     portalsHeading: "여섯 가지 주제의 서재",
+    carouselLabel: "캐러셀",
     readArticle: "글 읽기",
   },
   archive: {

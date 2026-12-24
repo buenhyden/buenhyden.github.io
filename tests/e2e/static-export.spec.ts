@@ -39,8 +39,11 @@ for (const vp of VIEWPORTS) {
         const hasMaruBuri = Array.from(document.fonts).some((f) =>
           f.family.replace(/["']/g, "").includes("MaruBuri"),
         );
+        // The browser drops the sheet when the file does not fit its hash.
         const hasPretendard = Boolean(
-          document.querySelector('link[href*="pretendard"]'),
+          document.querySelector<HTMLLinkElement>(
+            'link[rel="stylesheet"][href*="pretendard"][integrity]',
+          )?.sheet,
         );
         const colorSchemeMetas = document.querySelectorAll(
           'meta[name="color-scheme"]',
@@ -58,10 +61,10 @@ for (const vp of VIEWPORTS) {
           'a[href^="/ko/archive/?topic="] img',
         ).length;
         const portalTrack = document.querySelector<HTMLElement>(
-          '[aria-roledescription="carousel"] .nb-no-scrollbar',
+          '[aria-roledescription="캐러셀"] .nb-no-scrollbar',
         );
         const firstPortalCard = document.querySelector<HTMLElement>(
-          '[aria-roledescription="carousel"] a[data-category]',
+          '[aria-roledescription="캐러셀"] a[data-category]',
         );
         const portalCardFitsTrack =
           portalTrack && firstPortalCard

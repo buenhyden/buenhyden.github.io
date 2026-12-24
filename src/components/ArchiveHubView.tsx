@@ -232,6 +232,7 @@ export function ArchiveHubView({
                 key={entry.slug}
                 href={`/${locale}/entries/${entry.slug}/?from=${streamParam}`}
                 title={entry.title}
+                titleAs="h2"
                 excerpt={entry.description}
                 layout={state.view === "list" ? "list" : "grid"}
                 categoryTone={entry.topic}
