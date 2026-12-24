@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.11.1"
+version: "1.11.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -122,7 +122,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ###### 6. 디자인 시스템 버전 갱신 절차
 
-갱신 시기는 [유지보수 정책](../../00.workspace/06.maintenance/0001-maintenance.md), 필요한 기록과 Spec이 필요한 경우는 [SDLC](../../00.workspace/03.process/0001-sdlc.md), 검사는 [품질 정책](../../00.workspace/04.quality/0002-quality.md)이 정합니다. 이 절은 그 기준을 실행하는 순서를 다룹니다.
+갱신 시기는 [유지보수 정책](../../00.workspace/06.maintenance/0001-maintenance.md), 필요한 기록과 Spec이 필요한 경우는 [SDLC](../../00.workspace/03.process/0001-sdlc.md), 검사는 [품질 정책](../../00.workspace/04.quality/0002-quality.md)이 정합니다. 이 절은 그 기준을 실행하는 순서를 다룹니다. 이 순서 전체는 2026-12-24에 정한 뒤 아직 실행해 보지 않았습니다. 처음 실행하는 사람은 맞지 않는 단계를 고치고 이 두 문장을 지웁니다.
 
 1. 실행 중인 개발 서버를 끕니다. 나중에 비교할 수 있게 `npm run build`를 실행해 8번의 명령으로 JS와 CSS의 전체 크기를 적어 두고, `package.json`과 `package-lock.json`을 `.workspace/`에, 두 패키지를 지금 버전(A.B.C) 이름의 새 폴더에 복사합니다: `cp -r node_modules/@buenhyden .workspace/ds-A.B.C`. 그다음 두 패키지를 같은 버전으로 올립니다: `npm install --save-exact --ignore-scripts @buenhyden/design-tokens@X.Y.Z @buenhyden/design-system@X.Y.Z`. 주 버전이 바뀌면 `node_modules/@buenhyden/design-system/dist/ai-context/MIGRATION_NOTES.json`을 먼저 확인합니다. Dependabot은 이 비공개 패키지를 갱신하지 않습니다. 새 버전이 나오면 `design-system-release.yml`이 업데이트 이슈를 엽니다.
 2. `git diff package-lock.json`을 확인합니다. 두 패키지만 바뀌었고 `node_modules/@buenhyden/design-system` 항목에 `peerDependenciesMeta`가 남아 있으면 3번으로 갑니다. GitHub Packages 레지스트리가 이 선택 의존성 표시를 돌려주지 않아, 1번이 React Native 등 쓰지 않는 패키지까지 넣을 수 있습니다(`buenhyden/hy.design-system#112`). 그때는 다음과 같이 다시 만듭니다.
