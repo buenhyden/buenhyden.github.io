@@ -5,6 +5,7 @@ import {
   EmptyStatePanel,
   FilterChipBar,
   OverlappingDeck,
+  PaginationNav,
   SearchFilterInput,
   SegmentedControl,
   SubpageParallaxStage,
@@ -19,6 +20,7 @@ import type {
   TopicId,
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
+import { pageOf } from "@/lib/paging";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 
 const TOPIC_IDS: readonly TopicId[] = [
@@ -38,6 +40,9 @@ const TOPIC_STAGE_ASSETS: Record<TopicId, { day: string; night: string }> = {
   making: { day: "35", night: "36" },
   culture: { day: "37", night: "38" },
 };
+
+const PAGE_SIZE = 12;
+const RESULTS_ID = "archive-results";
 
 export interface ArchiveHubViewProps {
   locale: LocaleCode;
@@ -98,6 +103,12 @@ export function ArchiveHubView({
     }
     return matched;
   }, [entries, activeTopic, state.tag, state.q, state.sort]);
+
+  const { page, totalPages, items } = pageOf(
+    filteredEntries,
+    state.page,
+    PAGE_SIZE,
+  );
 
   const stagePair =
     activeTopic === "all"
@@ -207,7 +218,10 @@ export function ArchiveHubView({
         </div>
 
         {/* Result Count */}
-        <p className="mb-5 font-mono text-xs text-ink-muted tabular-nums">
+        <p
+          id={RESULTS_ID}
+          className="mb-5 font-mono text-xs text-ink-muted tabular-nums"
+        >
           {filteredEntries.length} {dict.archive.countLabel}
         </p>
 
@@ -227,9 +241,10 @@ export function ArchiveHubView({
                 : "grid grid-cols-1 gap-6 md:grid-cols-2"
             }
           >
-            {filteredEntries.map((entry) => (
+            {items.map((entry) => (
               <UnifiedArchiveCard
                 key={entry.slug}
+                transitionId={entry.slug}
                 href={`/${locale}/entries/${entry.slug}/?from=${streamParam}`}
                 title={entry.title}
                 titleAs="h2"
@@ -253,6 +268,19 @@ export function ArchiveHubView({
             ))}
           </div>
         )}
+
+        <PaginationNav
+          currentPage={page}
+          totalPages={totalPages}
+          totalItems={filteredEntries.length}
+          pageSize={PAGE_SIZE}
+          onPageChange={(next) => updateFacets({ page: next })}
+          scrollTargetId={RESULTS_ID}
+          prevLabel={dict.archive.prevPage}
+          nextLabel={dict.archive.nextPage}
+          ariaLabel={dict.archive.pagesLabel}
+          className="mt-10"
+        />
 
         {/* CLS-Safe Archive Feed Ad / Editorial Series Slot */}
         <div className="mt-12">

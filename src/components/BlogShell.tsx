@@ -621,7 +621,7 @@ function BlogShellInner({
 
 export function BlogShell(props: BlogShellProps) {
   return (
-    <NextDesignSystemAdapter>
+    <NextDesignSystemAdapter hasPageTransitions>
       <WebThemeProvider
         defaultTheme="light"
         skin="blog"

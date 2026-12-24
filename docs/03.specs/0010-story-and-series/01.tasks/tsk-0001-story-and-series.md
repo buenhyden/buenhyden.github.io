@@ -1,18 +1,18 @@
 ---
 title: "시험 이야기 페이지와 늘어나는 글 실행"
-version: "0.1.1"
+version: "0.2.0"
 type: "sdlc/task"
-status: "ready"
+status: "in-progress"
 owner: "frontend-implementer"
 updated: "2026-12-24"
 artifact_id: "SPEC-0010-TSK-0001"
 parent_ids: ["SPEC-0010-PLAN-0001"]
 layer: "specs"
-lifecycle: "draft"
+lifecycle: "active"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Operator request on 2026-12-24: 남아 있는 1.2.3.4.5.6 진행 (item 3, the 4K story in the blog and the business site)"
+adoption: "Approved by the operator on 2026-12-24: 블로그 SPEC-0010의 Spec과 Plan을 승인해 feature/story-and-series에서 구현을 시작"
 ---
 
 # 시험 이야기 페이지와 늘어나는 글 실행
@@ -32,7 +32,7 @@ SPEC-0010의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ### 입력과 전제
 
 - 기준 커밋: `3558aae1ad` (`dev`)
-- 근거: 운영자의 2026-12-24 요청 "남아 있는 1.2.3.4.5.6 진행". Spec과 Plan은 아직 승인되지 않았으므로 구현을 시작하지 않습니다.
+- 승인: 운영자의 2026-12-24 지시 "블로그 SPEC-0010의 Spec과 Plan을 승인해 feature/story-and-series에서 구현을 시작"
 
 ### 본문과 규칙
 
@@ -44,11 +44,14 @@ SPEC-0010의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Work Performed
 
-- 조사: 현재 화면, 설치된 디자인 시스템 3.3.1의 컴포넌트, 이미지 검사와 이야기 이미지의 크기를 확인하고 초안을 썼습니다. 구현은 하지 않았습니다.
+- 조사: 현재 화면, 설치된 디자인 시스템 3.3.1의 컴포넌트, 이미지 검사와 이야기 이미지의 크기를 확인하고 초안을 썼습니다.
+- 목록: 아카이브가 한 쪽에 12편을 보여 주고 쪽 번호를 주소의 `page`에 남깁니다. 범위를 넘는 값은 가장 가까운 쪽으로 바꿉니다.
+- 시리즈: 글 아래에 `SeriesDigestBox`를 두고, 홈과 글의 순서를 `1/4`로 적습니다. 발행된 글만 셉니다.
+- 화면 전환: 목록 카드의 사진과 제목이 글의 머리로 이어집니다.
 
 ##### Blockers and Decisions
 
-Spec과 Plan의 승인을 기다립니다.
+막힌 일은 없습니다.
 
 #### Verification Evidence
 
@@ -92,7 +95,7 @@ Spec과 Plan의 승인을 기다립니다.
 
 ##### Next Owner
 
-운영자가 Spec과 Plan을 승인하면 `frontend-implementer`가 `SPEC-0010-PLAN-0001-WU-0001`부터 시작합니다.
+`frontend-implementer`가 `SPEC-0010-PLAN-0001-WU-0002`를 이어서 합니다.
 
 ## 적용과 확인
 

@@ -107,6 +107,9 @@ export const enDictionary: BlogDictionary = {
     emptyDesc:
       "Try broadening your topic selection or clearing the filter query.",
     countLabel: "entries",
+    prevPage: "Previous",
+    nextPage: "Next",
+    pagesLabel: "Archive pages",
   },
   reader: {
     backToAll: "Back to All Entries",
@@ -121,6 +124,7 @@ export const enDictionary: BlogDictionary = {
     prevNextLabel: "Previous and Next Navigation",
     nextLabel: "Next",
     seriesHeading: "Series Reading Path",
+    seriesCurrent: "This note",
     backlinksHeading: "Connected Work & Capabilities",
     relatedProjects: "Related Projects",
     relatedSkills: "Related Skill Domains",
