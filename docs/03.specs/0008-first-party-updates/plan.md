@@ -1,6 +1,6 @@
 ---
 title: "자사 패키지 갱신 기준 계획"
-version: "1.0.0"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "architect"
@@ -41,7 +41,7 @@ adoption: "Operator request on 2026-12-24: 요청사항에서 미구현/미완�
 
 - 문서만 바꿉니다. 새 검사기, 설정, 의존성은 추가하지 않습니다.
 - 버전 PR #181이 `dev`에 병합되고 승격되기 전에는 `dev`에 넣지 않습니다. 먼저 넣으면 버전 PR이 뒤처집니다.
-- `docs/00.workspace/`를 바꾸므로 High 등급입니다. 네 분야 리뷰와 운영자의 최종 diff 검토를 거칩니다.
+- `docs/00.workspace/`를 바꾸므로 High 등급입니다. GDE-0003이 정한 읽기 전용 에이전트의 네 분야 리뷰를 먼저 하고, 운영자가 최종 diff를 검토합니다.
 
 #### Dependencies
 
@@ -80,15 +80,15 @@ adoption: "Operator request on 2026-12-24: 요청사항에서 미구현/미완�
 
 ##### Durable Owners
 
-| Meaning                                              | Owner                                                                | Verification            |
-| ---------------------------------------------------- | -------------------------------------------------------------------- | ----------------------- |
-| 자사 패키지는 기다리지 않고 올린다                   | [WS-MNT-0001](../../00.workspace/06.maintenance/0001-maintenance.md) | `npm run validate:docs` |
-| 자사 패키지의 patch와 minor는 PR 기록으로 충분하다   | [WS-PRC-0001](../../00.workspace/03.process/0001-sdlc.md)            | `npm run validate:docs` |
-| 자사 패키지 갱신은 브라우저 테스트까지 통과해야 한다 | [품질 정책](../../00.workspace/04.quality/0002-quality.md)           | `npm run validate:docs` |
+| Meaning                                                            | Owner                                                                | Verification            |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------- | ----------------------- |
+| 자사 패키지 둘만 기다리지 않고 올리고, 쓰기 전에 배포본을 확인한다 | [WS-MNT-0001](../../00.workspace/06.maintenance/0001-maintenance.md) | `npm run validate:docs` |
+| 자사 패키지의 patch와 minor는 PR 기록으로 충분하다                 | [WS-PRC-0001](../../00.workspace/03.process/0001-sdlc.md)            | `npm run validate:docs` |
+| 자사 패키지 갱신은 브라우저 테스트까지 통과해야 한다               | [품질 정책](../../00.workspace/04.quality/0002-quality.md)           | `npm run validate:docs` |
 
 ##### Consumer Updates
 
-GDE-0001의 갱신 절차만 고칩니다. 옮긴 결과는 Task의 Promotion Receipt에 기록합니다.
+GDE-0001의 갱신 절차와, 다른 검사를 안내하던 배포 Runbook의 한 문장을 고칩니다. 옮긴 결과는 Task의 Promotion Receipt에 기록합니다.
 
 ## 적용과 확인
 
