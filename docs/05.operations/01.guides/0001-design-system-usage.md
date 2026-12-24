@@ -1,10 +1,10 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.13.0"
+version: "1.14.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-24"
+updated: "2026-12-25"
 artifact_id: "GDE-0001"
 layer: "operations"
 scope:
@@ -39,7 +39,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ### 입력과 전제
 
 - 저장소 루트에서 Node.js 26(`.nvmrc` 기준)과 설치된 의존성(`npm ci`)이 준비되어 있어야 합니다.
-- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.3.1`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
+- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.4.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
 - 설치 토큰: 로컬에서는 `read:packages` 권한만 가진 개인 토큰(classic)이 필요합니다. 등록과 설치는 아래 [로컬 설치 절차](#7-로컬-설치-절차)를 따릅니다. 저장소에는 넣지 않습니다. CI는 실행마다 발급되는 `github.token`을 쓰므로 secret 등록이 필요 없습니다. 두 패키지의 설정(Manage Actions access)에 이 저장소의 읽기 권한이 있어야 합니다.
 - 외부 포크의 PR은 비공개 패키지를 설치할 수 없어 CI가 실패합니다. 운영자가 내용을 검토한 뒤 저장소 안의 브랜치로 옮겨 실행합니다.
 - 스타일 진입점: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/BlogShell.tsx`가 현재 소비 경계입니다.
@@ -116,8 +116,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 - 문구는 `src/i18n`의 `story`, 장면의 순서와 초점은 `src/components/StoryView.tsx`에서 고칩니다.
 - 이미지는 비공개 저장소 `hy.design-system`에서 변환한 `.avif`/`.webp`만 `public/images/parallax/story/`에 복사하고, 함께 나온 목록의 주소를 `/images/parallax/story/`로 바꿔 `src/generated/story-manifest.json`에 둡니다. 무손실 원본과 생성 프롬프트는 이 저장소에 넣지 않습니다. 폴더와 목록이 다르면 `story-media.unit.test.ts`가 실패합니다.
-- 글자의 대비는 `?p=`로 장면을 고정해 잽니다. `tests/e2e/story-and-series.spec.ts`가 여섯 장면을 두 언어, 낮과 밤, 여섯 화면 크기에서 확인합니다.
-- `src/app/globals.css` 끝의 `.ds-story-text` 규칙은 세로 태블릿에서 글을 왼쪽 위에 두는 임시 규칙입니다. 디자인 시스템이 이를 맡는 버전으로 올릴 때 지웁니다.
+- 글자의 대비는 `?p=`로 장면을 고정해 잽니다. `tests/e2e/story-and-series.spec.ts`가 여섯 장면을 두 언어, 낮과 밤, 여섯 화면 크기에서 확인하고, 모션 감소 화면은 세로 태블릿에서 확인합니다.
+- 글의 자리는 `ParallaxStory`가 정합니다. 세로 화면에서는 휴대폰과 태블릿 모두 왼쪽 위입니다. 글이 그림의 물체에 걸리면 `StoryView`에서 그 장면의 초점을 옮기고, 모션 감소 화면도 함께 확인합니다.
 
 ###### 5. 구현 규칙 검사 (`hy-ds-guard`)
 
@@ -183,8 +183,8 @@ npm run test:e2e
 3. 두 패키지를 읽을 수 있는지 확인합니다. 버전과 해시가 나와야 합니다.
 
    ```bash
-   npm view @buenhyden/design-tokens@3.3.1 version dist.integrity
-   npm view @buenhyden/design-system@3.3.1 version dist.integrity
+   npm view @buenhyden/design-tokens@3.4.0 version dist.integrity
+   npm view @buenhyden/design-system@3.4.0 version dist.integrity
    ```
 
 4. 실행 중인 개발 서버를 끄고 lockfile대로 설치합니다. `npm ci`는 `node_modules`를 지우고 다시 만들며, 받은 파일의 해시가 lockfile과 다르면 멈춥니다.
