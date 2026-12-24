@@ -44,7 +44,7 @@ The rule in this example is: "When a reservation is confirmed, the stock must al
 
 Even if you group the two changes, reservations that arrive at the same time can read the same stock. In Read Committed, PostgreSQL's default isolation level, computing the new stock from the value you read and saving it can lose one of the deductions. In this example, one option is to put the check and the deduction in a single statement, such as `UPDATE ... SET stock = stock - :qty WHERE id = :id AND stock >= :qty`, and to create no reservation if no row was updated. Locks and constraints are also tools for this problem.
 
-You can also raise the isolation level. Repeatable Read raises an error when you try to update a row that another transaction changed and committed after yours began. Serializable additionally raises an error in situations that would produce a result that running the transactions one at a time could not. After such a serialization failure (SQLSTATE 40001), run the whole transaction again, including its reads. Only then can it decide again from values that include the change committed first.
+You can also raise the isolation level. In PostgreSQL, Repeatable Read raises an error when you try to update a row that another transaction changed and committed after yours began. Serializable additionally raises an error in situations that would produce a result that running the transactions one at a time could not. After such a serialization failure (SQLSTATE 40001), run the whole transaction again, including its reads. Only then can it decide again from values that include the change committed first.
 
 ## Conditions and Limits
 
