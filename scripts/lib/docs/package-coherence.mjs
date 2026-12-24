@@ -125,20 +125,28 @@ export function auditPackageCoherence(
       const states = profileAtPath(registry, member.path).lifecycle.semantics;
       const execution = effectiveTaskExecutionState(member, registry);
       const status = execution.state;
-      const refusedUnder = (parent) =>
-        taskOwned && /\/01\.tasks\/tsk-[0-9]{4}-/u.test(member.path)
-          ? [status, ...execution.items.map((item) => item.status)].some(
-              (state) => needsParentApproval(state, parent.status),
-            )
-          : states.implementing.includes(status);
-      if (
+      // The first Task or item state that an unapproved parent refuses, in words.
+      const workRefusedBy = (unapprovedParent) => {
+        const isTask =
+          taskOwned && /\/01\.tasks\/tsk-[0-9]{4}-/u.test(member.path);
+        const work = execution.items.length ? execution.items : [{ status }];
+        const refused = work.find((item) =>
+          isTask
+            ? needsParentApproval(item.status, unapprovedParent.status)
+            : states.implementing.includes(item.status),
+        );
+        if (!refused) return null;
+        const item = refused.id ? ` ${refused.id}` : "";
+        return `${name(member.path)}${item} is ${refused.status}`;
+      };
+      const refusedBySpec =
         !specStates.approved.includes(spec.status) &&
         !specStates.terminal.includes(spec.status) &&
-        refusedUnder(spec)
-      ) {
+        workRefusedBy(spec);
+      if (refusedBySpec) {
         add(
           member.path,
-          `${name(member.path)} is ${member.status} while ${name(spec.path)} is still ${spec.status}`,
+          `${refusedBySpec} while ${name(spec.path)} is still ${spec.status}`,
         );
         continue;
       }
@@ -188,21 +196,20 @@ export function auditPackageCoherence(
       if (
         !specStates.terminal.includes(spec.status) &&
         plan &&
-        member !== plan &&
-        refusedUnder(plan)
+        member !== plan
       ) {
         const planStates = profileAtPath(registry, plan.path).lifecycle
           .semantics;
-        if (
+        const refusedByPlan =
           !(taskOwned ? planStates.approved : planStates.implementing).includes(
             plan.status,
-          )
-        )
+          ) && workRefusedBy(plan);
+        if (refusedByPlan)
           add(
             member.path,
             taskOwned
-              ? `${name(member.path)} is ${status} while Plan plan.md is not approved (${plan.status})`
-              : `${name(member.path)} is ${member.status} while plan.md is not activated (${plan.status})`,
+              ? `${refusedByPlan} while Plan plan.md is not approved (${plan.status})`
+              : `${refusedByPlan} while plan.md is not activated (${plan.status})`,
           );
       }
     }

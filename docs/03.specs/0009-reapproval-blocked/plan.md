@@ -1,8 +1,8 @@
 ---
 title: "재승인을 기다리는 Task의 상태 계획"
-version: "1.0.0"
+version: "1.1.0"
 type: "sdlc/plan"
-status: "approved"
+status: "in-review"
 owner: "architect"
 updated: "2026-12-24"
 artifact_id: "SPEC-0009-PLAN-0001"
@@ -11,7 +11,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
-adoption: "Version 1.0.0 approved by the operator on 2026-12-24"
+adoption: "Version 1.0.0 approved by the operator on 2026-12-24; 1.1.0 awaits approval"
 ---
 
 # 재승인을 기다리는 Task의 상태 계획
@@ -86,7 +86,8 @@ Registry의 Task 전이는 모든 Stage 03 패키지가 씁니다. 전이를 더
 | Meaning                                                 | Owner                                                                   | Verification            |
 | ------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------- |
 | 재승인을 기다리는 동안 시작한 Task는 `blocked`로 멈춘다 | [WS-PRC-0002](../../00.workspace/03.process/0002-document-lifecycle.md) | `npm run validate:docs` |
-| Task는 `ready`에서 `blocked`로 갈 수 있다               | [Registry](../../99.templates/registry.json)                            | `npm run test:unit`     |
+| 의미가 바뀐 기준은 증거와 수용을 새로 받는다            | [WS-PRC-0002](../../00.workspace/03.process/0002-document-lifecycle.md) | `npm run validate:docs` |
+| Task는 `ready`와 `blocked` 사이를 오갈 수 있다          | [Registry](../../99.templates/registry.json)                            | `npm run test:unit`     |
 
 ##### Consumer Updates
 

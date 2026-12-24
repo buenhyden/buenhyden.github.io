@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.2.0"
+version: "4.3.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -70,12 +70,22 @@ Guide, Runbook or Policy, returns it to `in-review` and needs a new approval.
 Wording and format fixes keep the current state. Update `version`, `updated`
 and the affected stage README in the same change.
 
-When an approved Spec or Plan returns to `in-review`, the same change sets each
-`ready` or `in-progress` Task of the package to `blocked` and names the awaited
-approval under `Blockers and Decisions`. Work stops until then. The approval
-sets the document to `approved` and the Task to `in-progress`; without it,
-restore the approved wording or cancel the Task. A package whose final Task is
-`completed` is not reopened: a changed meaning starts a new Spec.
+An approved Spec or Plan returns to `in-review` in this order:
+
+1. The change that revises it sets each `ready` or `in-progress` Task or
+   execution item of the package to `blocked`, and records the awaited approval
+   and the earlier state under `Blockers and Decisions`. Work stops.
+2. After the approval, set the document to `approved` and each stopped Task or
+   item back to its earlier state.
+3. If the approval is refused, restore the approved wording and set the states
+   the same way, or cancel the Task. Cancelling moves its required criteria to
+   another Task of the package, so a package's only Task needs a new one first.
+
+A criterion whose meaning changed needs new evidence and a new acceptance. An
+open Task sets its decision back to `pending`; the decision of a `completed`
+Task stays as recorded and a later Task takes the criterion over. A package
+whose final Task is `completed` is not reopened: a changed meaning starts a new
+Spec.
 
 An active guide, runbook or operations policy unchanged for more than 180 days
 is listed by `audit-metadata-revision.mjs` in report mode; its owner confirms
@@ -106,9 +116,12 @@ recorded decision row and must not leave a required criterion uncovered.
 A single-work Task authors its frontmatter status; a multi-item Task authors
 the rows of its Execution Items table and no frontmatter status. A Task or item
 under a `draft` Spec or Plan cannot be `ready`, `in-progress`, `blocked` or
-`completed`. Under one in `in-review` it cannot be `ready` or `in-progress`;
-`blocked` marks stopped work, and `completed` only work finished before the
-review, never the final Task. A `completed` Task records finished execution,
+`completed`. The same holds under a first review, before any approval. Under an
+approved one that is back in `in-review` it cannot be `ready` or `in-progress`;
+`blocked` marks stopped work, and `completed` only work finished before that
+review, never the final Task. The checks read one revision, so they do not see
+work completed during a review or whether an approval came first; the review of
+the change does. A `completed` Task records finished execution,
 not acceptance; acceptance is its Criterion Acceptance row. Package progress is
 a view derived from Tasks and is never written into the Spec or Plan.
 
