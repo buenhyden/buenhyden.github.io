@@ -13,6 +13,7 @@ import {
   READER_SIZES,
   ReadingToolbar,
   ScalableToc,
+  SeriesDigestBox,
   SubpageParallaxStage,
   type ReaderSize,
 } from "@buenhyden/design-system";
@@ -24,6 +25,7 @@ import type {
   TopicId,
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
+import type { SeriesPart } from "@/lib/series";
 import { resolveContextualStream, type StreamEntryStub } from "@/lib/streams";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 import { GiscusComments } from "./GiscusComments";
@@ -47,6 +49,8 @@ export interface EntryReaderViewProps {
   manifest: ImageManifest;
   entry: LoadedEntry;
   streamEntries: StreamEntryStub[];
+  /** The series of this entry, when it has other published parts. */
+  series: { title: string; parts: SeriesPart[] } | null;
 }
 
 /**
@@ -70,6 +74,7 @@ export function EntryReaderView({
   manifest,
   entry,
   streamEntries,
+  series,
 }: EntryReaderViewProps) {
   const [fromParam, setFromParam] = useState<string | null>(null);
   const [fontSize, setFontSize] = useState<ReaderSize>("md");
@@ -199,6 +204,7 @@ export function EntryReaderView({
           </div>
         }
         title={entry.title}
+        transitionId={entry.slug}
         description={entry.description}
         dayVariant={toVariant(manifest[bannerIds.day])}
         nightVariant={toVariant(manifest[bannerIds.night])}
@@ -239,6 +245,23 @@ export function EntryReaderView({
                   </Link>
                 ))}
               </div>
+            )}
+
+            {series && (
+              <SeriesDigestBox
+                kicker={dict.reader.seriesHeading}
+                seriesTitle={series.title}
+                countFormat="plain"
+                currentBadgeLabel={dict.reader.seriesCurrent}
+                defaultOpen
+                className="mt-10"
+                entries={series.parts.map((part) => ({
+                  id: part.slug,
+                  title: part.title,
+                  href: `/${locale}/entries/${part.slug}/?from=${streamContext.streamMode}`,
+                  current: part.slug === entry.slug,
+                }))}
+              />
             )}
 
             {/* Contextual Prev / Next Bridge (`?from=all` vs `?from=<topic>`) */}
@@ -320,8 +343,8 @@ export function EntryReaderView({
                 {
                   id: "series",
                   label: locale === "en" ? "Series" : "시리즈",
-                  value: entry.series
-                    ? `${entry.series} (#${entry.seriesPart ?? 1})`
+                  value: series
+                    ? `${series.title} (${series.parts.findIndex((part) => part.slug === entry.slug) + 1}/${series.parts.length})`
                     : undefined,
                 },
               ]}

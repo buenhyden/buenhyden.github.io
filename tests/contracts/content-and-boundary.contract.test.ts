@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import {
   buildStaticSearchIndex,
   loadAllContent,
@@ -46,6 +46,33 @@ describe("Content Corpus, Search Partition Contracts", () => {
           ).toBe(true);
         }
       }
+    }
+  });
+
+  it("lists every published series post in its series, at its own place", () => {
+    for (const { series, entries } of [corpus.ko, corpus.en]) {
+      const fromPosts = entries
+        .filter((post) => post.series)
+        .map((post) => `${post.series} ${post.seriesPart} ${post.slug}`);
+      const fromSeries = series.flatMap(({ slug, entries: slugs }) =>
+        slugs.map((post, i) => `${slug} ${i + 1} ${post}`),
+      );
+      expect(fromPosts.length).toBeGreaterThan(0);
+      // A listed post may still be a draft; a published one that is not listed would lose its series box.
+      expect(fromSeries).toEqual(expect.arrayContaining(fromPosts));
+    }
+  });
+
+  it("writes the same search index for the same content at any time", () => {
+    vi.useFakeTimers();
+    try {
+      const [first, second] = ["2026-01-01", "2027-06-30"].map((day) => {
+        vi.setSystemTime(new Date(day));
+        return JSON.stringify(buildStaticSearchIndex(corpus.ko));
+      });
+      expect(second).toBe(first);
+    } finally {
+      vi.useRealTimers();
     }
   });
 

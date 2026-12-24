@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.3.2"
+version: "1.4.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -71,7 +71,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | `src/app/page.tsx`                                            | `/`                                            | 기본 한국어(`ko`) Active-Theme LCP 랜딩 (`HomeLandingView`)                                                                                            |
 | `src/app/[locale]/layout.tsx`                                 | `/{ko,en}/*` 공통 레이아웃                     | 활성 로케일 사전만 로드(`getDictionary(locale)`), `BlogShell` 마운트                                                                                   |
 | `src/app/[locale]/page.tsx`                                   | `/{ko,en}/`                                    | 3-평면 패럴랙스 히어로, 6개 주제 포털, 최신 글, 시리즈, 4개 대표 프로젝트 (`HomeLandingView`)                                                          |
-| `src/app/[locale]/archive/page.tsx`                           | `/{ko,en}/archive/`                            | URL 동기화 패싯 필터(`topic`, `tag`, `sort`, `view`, `q` via `history.replaceState`, `ArchiveHubView`)                                                 |
+| `src/app/[locale]/archive/page.tsx`                           | `/{ko,en}/archive/`                            | URL 동기화 패싯 필터(`topic`, `tag`, `sort`, `view`, `q`, `page` via `history.replaceState`, `ArchiveHubView`)                                         |
 | `src/app/[locale]/entries/[slug]/page.tsx`                    | `/{ko,en}/entries/[slug]/`                     | DRP 독서 뷰, 폰트 크기 전환, 목차, `?from=` 이전/다음 스트림, 조건부 `TravelMaps`, 백링크, `BlogEditorialAdSlot`, `GiscusComments` (`EntryReaderView`) |
 | `src/app/[locale]/pages/about/page.tsx`                       | `/{ko,en}/pages/about/`                        | 저자 소개 및 비수확 연락 채널 카드(`ProfileViews`, `config/site/author.config.json`)                                                                   |
 | `src/app/[locale]/pages/about/experiences/page.tsx`           | `/{ko,en}/pages/about/experiences/`            | `career \| personal \| study` 트랙 필터 타임라인 (`ProfileViews`)                                                                                      |
@@ -80,6 +80,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | `src/app/[locale]/pages/about-projects/[legacySlug]/page.tsx` | `/{ko,en}/pages/about-projects/project-1..14/` | 구 `project-1..14` 슬러그에서 의미 슬러그로의 정적 리다이렉트(`noindex, follow`)                                                                       |
 | `src/app/[locale]/pages/skills/page.tsx`                      | `/{ko,en}/pages/skills/`                       | 6개 기술 도메인 및 3단계 스택(`production`, `personal`, `learning`)                                                                                    |
 | `src/app/[locale]/pages/skills/[slug]/page.tsx`               | `/{ko,en}/pages/skills/[slug]/`                | 도메인 상세 및 연관 프로젝트·게시글 백링크                                                                                                             |
+| `src/app/[locale]/story/page.tsx`                             | `/{ko,en}/story/`                              | 여섯 장면의 시험 이야기 (`StoryView`, `noindex, follow`, 메뉴·사이트맵·검색 제외)                                                                      |
 | `src/app/[locale]/privacy/page.tsx`                           | `/{ko,en}/privacy/`                            | 정적 블로그 `localStorage`·외부 서비스·분석과 광고 미사용 고지                                                                                         |
 | `src/app/not-found.tsx`                                       | `/404.html`                                    | 존재하지 않거나 은퇴한 구 경로 복구 화면 (`NotFoundView`)                                                                                              |
 
@@ -96,6 +97,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 3. **정적 SEO·피드·검색 색인 생성 (`npm run generate:seo-search` -> `scripts/content/generate-static-seo-and-search.mjs`)**:
    - `trailingSlash: true` 정적 내보내기와 충돌하는 동적 `route.ts` 대신 순수 정적 파일을 `public/`에 생성합니다.
    - 출력 목록: `public/search-index.ko.json`, `public/search-index.en.json`, `public/rss.ko.xml`, `public/rss.en.xml`, `public/feed.xml`, `public/sitemap.xml`, `public/robots.txt`, `public/.nojekyll`.
+   - 같은 콘텐츠면 어느 컴퓨터에서 만들어도 결과가 같습니다. 피드와 사이트맵은 시간대가 없는 날짜를 UTC로 읽고, 날짜가 없거나 `2026-10-21`, `2026-10-21 09:00:00`, `2026-10-21T09:00:00+09:00` 같은 형식이 아니거나 달력에 없는 날이면 날짜를 생략합니다.
 
 ###### 3. 핵심 라이브러리 책임 분리 (`src/lib/`, `src/i18n/`)
 

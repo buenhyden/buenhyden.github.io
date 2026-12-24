@@ -15,6 +15,7 @@ import {
   getCachedLocaleBundle,
   isValidLocale,
 } from "@/lib/site-data";
+import { seriesOfEntry } from "@/lib/series";
 import type { StreamEntryStub } from "@/lib/streams";
 
 export async function generateStaticParams() {
@@ -117,6 +118,7 @@ export default async function EntryPage({
         manifest={manifest}
         entry={entry}
         streamEntries={streamEntries}
+        series={seriesOfEntry(entry.slug, bundle.series, bundle.entries)}
       />
     </>
   );

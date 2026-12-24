@@ -17,7 +17,7 @@ All shared visual tokens, layout primitives, editorial cards, parallax stages,
 floating navigation, command palette, and footer chrome are consumed from the
 `@buenhyden/design-system` package from GitHub Packages:
 
-- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.3.0` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
+- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.3.1` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
 - Active stylesheets mounted in `src/app/globals.css` (with `@source "../../node_modules/@buenhyden/design-system/dist"`):
   - `@buenhyden/design-tokens/css/typography-maruburi.css` (`MaruBuri` 400/600 + optical Latin `Newsreader` headings)
   - `@buenhyden/design-tokens/css/tailwind-theme.css` (canonical Tailwind v4 `@custom-variant dark`, `@theme inline` `--nb-*` semantic/surface/ink/category/status token mapping, and `[data-density="compact"]`)
@@ -26,7 +26,7 @@ floating navigation, command palette, and footer chrome are consumed from the
   - `@buenhyden/design-system/styles/parallax-motion.css` (3-plane opposing pointer parallax, reading hairline, scroll-driven inline fade, native `<dialog>`/`popover`, and reduced-motion guards)
   - `@buenhyden/design-system/styles/prose.css` (`.ds-prose`, `.reader-article-prose`, `[data-reader-size]` scale, and Shiki `--shiki-light`/`--shiki-dark` code blocks)
   - `@buenhyden/design-system/styles/print-reader.css` (clean article printing)
-- `src/app/globals.css` holds only these imports and no rules of its own. `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
+- `src/app/globals.css` holds only these imports and one temporary rule for the story copy on portrait tablets (GDE-0001). `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
 - Small text that the site styles uses the ink tokens (`text-ink`, `text-ink-secondary`, `text-ink-muted`). There, accent and category colors mark only icons, borders, and soft backgrounds, because their light values do not all reach 4.5:1. Links in article bodies follow the same rule: `prose.css` gives the text the ink color and only the underline the category color.
 
 ## 2. Typography & Reading Accessibility
@@ -48,18 +48,24 @@ floating navigation, command palette, and footer chrome are consumed from the
   - On mobile touch viewports (`< 640px`), `PortalWindowCarousel` natively hides side arrow buttons (`hidden sm:inline-flex`) so cards (`w-[min(17.5rem,86%)] sm:w-[18.25rem]`) snap-scroll cleanly without clipping copy while hinting the adjacent slide.
   - Below-the-fold sections use `.nb-cv-auto` (`content-visibility: auto; contain-intrinsic-size`) to reduce initial main-thread rendering cost without CLS.
 
+- **Trial Story (`src/components/StoryView.tsx`, `/[locale]/story/`)**:
+  - Six scenes of three planes in the order house, desk, workshop, sea, room, terrace. The blog supplies pictures, focal points and copy; `ParallaxStory` owns every movement. The camera moves forward only: through a window, past a pillar or through a pair of doors.
+  - Copy stands on a calm part of the picture (sky or wall) without a shadow or a box behind it, and passes 4.5:1 by day and night at 375px, 768px and 1440px. On portrait screens it moves to the top left, into the sky or onto the wall.
+  - The menu is hidden over the opening frame and returns with the scroll. With reduced motion, without JavaScript and in print the scenes are stacked as stills.
+
 ## 4. Navigation, Chrome & Theme Continuity
 
 - **3-Zone Floating Navigation (`FloatingNav`)**:
   - Brand anchor (`buenhyden`) -> `/[locale]/` (routed through Next.js `<Link>` via `<NextDesignSystemAdapter>`)
   - Umbrella groups: `기록 ▾` (All Archive + 6 topic portals) and `소개 ▾` (About, Experiences, Projects, Skills)
   - Right controls: `🔍 ⌘K` (`CommandPaletteModal`), `🌐 KO/EN` locale switcher, fixed-width `☀️/🌙` theme toggle, reading progress hairline on `/[locale]/entries/[slug]/`, and skip-to-content link.
+- **Card to Page**: `<NextDesignSystemAdapter hasPageTransitions>` carries the picture and title of a card into the header of the entry it opens (`transitionId` is the slug, once per page). With reduced motion or without browser support the page changes at once.
 - **Before-Paint Theme Hydration & Cross-Tab Sync**: `createThemeBootstrapScript({ storageKey: "buenhyden-spatial-theme", skin: "blog" })` from `@buenhyden/design-system/core/theme-bootstrap` sets `data-color-mode`, `data-skin`, and `documentElement.style.colorScheme` before first paint without mutating `<meta name="color-scheme">`; `BlogShell.tsx` delegates OS `matchMedia`, cross-tab `storage`, `<meta name="color-scheme">` syncing, and opposite-theme image warming to `<WebThemeProvider storageKey="buenhyden-spatial-theme" skin="blog" followSystem syncColorSchemeMeta warmOppositeLayersOnToggle>`.
 - **Footer (`SiteFooter`)**: Personal colophon links with `businessInfo` strictly omitted.
 
 ## 5. Visual Media & 35mm Film Aesthetic
 
-- Only lightweight locally converted `.avif` / `.webp` derivatives live under `public/images/{parallax,thumbnails,content,external,og}/`, indexed into `src/generated/image-manifest.json` by `scripts/media/build-content-media.mjs`.
+- Only lightweight locally converted `.avif` / `.webp` derivatives live under `public/images/{parallax,thumbnails,content,external,og}/`, indexed into `src/generated/image-manifest.json` by `scripts/media/build-content-media.mjs`. The story pictures (`public/images/parallax/story/`) have their own `src/generated/story-manifest.json`, so that other pages do not carry it.
 - Legacy technical diagrams that clashed with the 35mm film aesthetic are excluded; technical entries automatically resolve to `#29/#30` (`tech-dial-light`/`dark`) thumbnails.
 - Zero raw master files, zero Git LFS dependencies, and zero broken `<img>` tags in static output.
 

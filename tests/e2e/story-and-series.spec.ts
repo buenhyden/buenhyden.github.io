@@ -1,0 +1,274 @@
+import AxeBuilder from "@axe-core/playwright";
+import {
+  createStoryTimeline,
+  storySceneAnchor,
+} from "@buenhyden/design-system/core/story-math";
+import {
+  findStoryBoundaryProblems,
+  measureTextContrast,
+  textProblems,
+} from "@buenhyden/design-system/testing/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const STORY = "[data-ds-story]";
+const SCENES = `${STORY} [data-ds-story-scene]`;
+const TIMELINE = createStoryTimeline(6);
+const SIZES = [
+  { width: 375, height: 812 },
+  { width: 744, height: 1133 },
+  { width: 768, height: 954 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 1366 },
+  { width: 1440, height: 900 },
+];
+
+/** Opens the story and waits until its script has measured the stage. */
+async function openStory(page: Page, locale = "ko") {
+  await page.goto(`/${locale}/story/`);
+  await page.waitForFunction(() =>
+    document
+      .querySelector<HTMLElement>("[data-ds-stage]")
+      ?.style.getPropertyValue("--ds-range-start"),
+  );
+}
+
+async function decodePictures(page: Page, index: number) {
+  const scene = page.locator(SCENES).nth(index);
+  await expect(scene).toHaveAttribute("data-ds-current", "true");
+  await scene.evaluate((el) =>
+    Promise.all(
+      [...el.querySelectorAll("img")].map((img) =>
+        img.decode().catch(() => undefined),
+      ),
+    ),
+  );
+}
+
+/** Scrolls to the moment in which a scene stands still, with its pictures decoded. */
+async function showScene(page: Page, index: number) {
+  await page.locator(STORY).evaluate(
+    (track, p) => {
+      const stage = track.firstElementChild as HTMLElement;
+      window.scrollTo({
+        top: p * (track.clientHeight - stage.clientHeight),
+        behavior: "instant",
+      });
+    },
+    storySceneAnchor(TIMELINE, index),
+  );
+  await decodePictures(page, index);
+}
+
+/** Opens a scene with `?p=`, which pins it: the contrast is read from a picture of the whole page. */
+async function openStill(page: Page, locale: string, index: number) {
+  await page.goto(`/${locale}/story/?p=${storySceneAnchor(TIMELINE, index)}`);
+  await page.waitForFunction(
+    () =>
+      document.querySelector<HTMLElement>("[data-ds-stage]")?.dataset
+        .qaLockedProgress !== undefined,
+  );
+  await decodePictures(page, index);
+}
+
+test.describe("Trial story page", () => {
+  for (const locale of ["ko", "en"]) {
+    test(`/${locale}/story/ has six scenes and stays out of search, sitemap and menu`, async ({
+      page,
+      request,
+    }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (err) => errors.push(err.message));
+      page.on("console", (msg) => {
+        if (msg.type() === "error") errors.push(msg.text());
+      });
+      await openStory(page, locale);
+      await expect(page.locator(SCENES)).toHaveCount(6);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        "noindex, follow",
+      );
+      expect(await (await request.get("/sitemap.xml")).text()).not.toContain(
+        "/story/",
+      );
+      const index = await request.get(`/search-index.${locale}.json`);
+      expect(index.ok()).toBe(true);
+      expect(await index.text()).not.toContain(`/${locale}/story/`);
+      await page.goto(`/${locale}/`);
+      await expect(page.locator('a[href*="/story/"]')).toHaveCount(0);
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test("the menu is away on the opening frame and comes with the scroll", async ({
+    page,
+  }) => {
+    await openStory(page);
+    const header = page.locator("[data-ds-floating-nav]");
+    await expect(header).toHaveAttribute("inert", "");
+    await showScene(page, 1);
+    await expect(header).not.toHaveAttribute("inert", "");
+    await page.goto("/ko/");
+    await expect(header).not.toHaveAttribute("inert", "");
+  });
+
+  test("the first load asks for the pictures of the opening scene only", async ({
+    page,
+  }) => {
+    const pictures: string[] = [];
+    page.on("request", (req) => {
+      if (req.url().includes("/parallax/story/")) {
+        pictures.push(new URL(req.url()).pathname);
+      }
+    });
+    await openStory(page);
+    await page.waitForLoadState("networkidle");
+    expect(pictures).toHaveLength(3);
+    expect(pictures.every((path) => /\/s1-/.test(path))).toBe(true);
+  });
+
+  for (const [viewport, colorScheme, locale] of SIZES.flatMap((size) =>
+    (["light", "dark"] as const).flatMap((mode) =>
+      ["ko", "en"].map((lang) => [size, mode, lang] as const),
+    ),
+  )) {
+    test(`every scene of /${locale}/story/ can be read at ${viewport.width}x${viewport.height} in ${colorScheme} mode`, async ({
+      page,
+    }) => {
+      test.slow();
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ colorScheme });
+      for (let index = 0; index < 6; index += 1) {
+        await openStill(page, locale, index);
+        expect(
+          textProblems(await measureTextContrast(page)),
+          `scene ${index + 1}`,
+        ).toEqual([]);
+      }
+      await openStory(page, locale);
+      expect(await findStoryBoundaryProblems(page)).toEqual([]);
+      await showScene(page, 0);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map(({ id, nodes }) => [id, nodes[0].html])).toEqual(
+        [],
+      );
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        ),
+      ).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test("reduced motion stacks the scenes with all their text and links", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/ko/story/");
+    await expectStacked(page);
+  });
+
+  test("the scenes are stacked without JavaScript", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/ko/story/");
+    await expectStacked(page);
+    await context.close();
+  });
+});
+
+async function expectStacked(page: Page) {
+  const scenes = await page.locator(SCENES).all();
+  expect(scenes).toHaveLength(6);
+  let bottom = -1;
+  for (const scene of scenes) {
+    const box = (await scene.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(bottom - 1);
+    bottom = box.y + box.height;
+    await expect(scene.getByRole("heading")).toHaveCSS("opacity", "1");
+    await expect(scene.getByRole("link")).toBeVisible();
+  }
+}
+
+test.describe("From a card to its page", () => {
+  /** Names of the picture and title pairs that the browser moved while the entry opened. */
+  async function openEntry(page: Page) {
+    await page.addInitScript(() => {
+      const names = new Set<string>();
+      Object.assign(window, { movedPairs: names });
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = (options) => {
+        const transition = start(options as ViewTransitionUpdateCallback);
+        transition.ready
+          .then(() => {
+            for (const animation of document.getAnimations()) {
+              const name = (
+                animation.effect as KeyframeEffect
+              ).pseudoElement?.match(
+                /group\((ds-(?:image|title)-[^)]+)\)/,
+              )?.[1];
+              if (name) names.add(name);
+            }
+          })
+          .catch(() => undefined);
+        return transition;
+      };
+    });
+    await page.goto("/ko/archive/", { waitUntil: "networkidle" });
+    await page
+      .locator('a[href^="/ko/entries/agent-memory-retrieval/"]')
+      .first()
+      .click();
+    await expect(page.locator("article h1")).toBeVisible();
+    return () =>
+      page.evaluate(() =>
+        [
+          ...(window as unknown as { movedPairs: Set<string> }).movedPairs,
+        ].sort(),
+      );
+  }
+
+  test("the picture and the title of the card move into the header", async ({
+    page,
+  }) => {
+    const moved = await openEntry(page);
+    await expect
+      .poll(moved)
+      .toEqual([
+        "ds-image-agent-memory-retrieval",
+        "ds-title-agent-memory-retrieval",
+      ]);
+  });
+
+  test("the page changes at once with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const moved = await openEntry(page);
+    await page.waitForTimeout(500);
+    expect(await moved()).toEqual([]);
+  });
+});
+
+test.describe("Series", () => {
+  test("a post leads to the other parts of its series", async ({ page }) => {
+    await page.goto("/ko/entries/agent-memory-retrieval/?from=all");
+    const box = page.locator("details", { hasText: "이 글이 속한 시리즈" });
+    await expect(box).toContainText("2/4");
+    const parts = box.getByRole("link");
+    await expect(parts).toHaveCount(4);
+    await expect(parts.nth(1)).toHaveAttribute("aria-current", "page");
+    await parts.nth(2).click();
+    await expect(page).toHaveURL(
+      /\/ko\/entries\/llm-evaluation-graders-regression\/\?from=all$/,
+    );
+    await expect(box).toContainText("3/4");
+  });
+
+  test("the home page counts the parts as 1/4", async ({ page }) => {
+    await page.goto("/ko/");
+    const series = page.getByRole("region", { name: "연재 시리즈" });
+    await expect(series.getByText("1/4", { exact: true })).toBeVisible();
+    await expect(series.getByText("01.", { exact: true })).toHaveCount(0);
+  });
+});
