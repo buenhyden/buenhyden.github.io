@@ -1,6 +1,6 @@
 ---
 title: "시험 이야기 페이지와 늘어나는 글"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "architect"
@@ -67,7 +67,7 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 | 장면                | 한국어 제목             | 한국어 본문                              | 영어 제목                   | 영어 본문                                  | 버튼      |
 | ------------------- | ----------------------- | ---------------------------------------- | --------------------------- | ------------------------------------------ | --------- |
 | 언덕 위의 집        | 기록의 집               | 배우고 만들고 다녀온 것을 이곳에 둡니다. | A house of notes            | What I learn, make and visit is kept here. | 글 보기   |
-| 서재                | 책상에서 시작합니다     | 읽은 것을 제 말로 다시 적습니다.         | It starts at a desk         | I write what I read again in my own words. | 배움의 글 |
+| 서재                | 책상에서 시작합니다     | 읽은 것을 제 말로 다시 적습니다.         | It starts at a desk         | I rewrite what I read in my own words.     | 배움의 글 |
 | 작업실              | 손으로 확인합니다       | 만들어 보고, 틀린 곳을 고칩니다.         | Then I try it by hand       | I build it and correct what was wrong.     | 프로젝트  |
 | 바다                | 잠시 멀리 갑니다        | 걷고 보면 생각의 자리가 넓어집니다.      | Sometimes I go far          | Walking and looking make room to think.    | 여행의 글 |
 | 음악과 책이 있는 방 | 듣고 읽은 것도 남깁니다 | 좋았던 까닭을 적어 두면 오래갑니다.      | I keep what I hear and read | Writing down why I liked it makes it last. | 문화의 글 |

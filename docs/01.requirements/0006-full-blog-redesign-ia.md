@@ -1,16 +1,16 @@
 ---
 title: "Editorial Notebook Product Requirements"
-version: "2.5.1"
+version: "2.5.2"
 type: "sdlc/requirement"
 status: "approved"
 owner: "requirements-author"
-updated: "2026-12-23"
+updated: "2026-12-24"
 artifact_id: "REQ-0006"
 layer: "requirements"
 scope:
   subject: "pages"
   layer: "product"
-adoption: "Operator request to follow the common document contract (2026-12-23)"
+adoption: "Operator request to follow the common document contract (2026-12-23); the story manifest in REQ-0006-IF-0004 approved by the operator (2026-12-24)"
 ---
 
 # Editorial Notebook Product Requirements
@@ -126,7 +126,7 @@ Requirement responsibilities:
 | REQ-0006-IF-0001 | Static export (`output: "export"`, `trailingSlash: true` -> `./out`) MUST remain the delivery model. All SEO artifacts (`robots.txt`, `sitemap.xml`, `rss.ko.xml`, `rss.en.xml`, `feed.xml`) and search indexes (`search-index.{ko,en}.json`) MUST be emitted as pure static files at `prebuild` rather than dynamic `route.ts` handlers.                                                                                                                            | Guarantees zero-server portability on GitHub Pages and avoids `trailingSlash` route collisions.                           | `npm run prebuild`, `npm run build`, `npm run verify:export`, and `tests/e2e/{static-export,functional-and-a11y}.spec.ts` pass.                                                                                                                             | Must     |
 | REQ-0006-IF-0002 | Retired legacy routes (`/coding-test/`, `/archives/`, `/highlights/`, `/posts/`, `/blog/`, `/til/`) MUST emit no route and resolve through the static `404.html` surface (`src/app/not-found.tsx`) without unverified redirects.                                                                                                                                                                                                                                     | Keeps the renewed URL architecture clean without legacy route sprawl.                                                     | `scripts/audit/verify-static-export.mjs` and `tests/e2e/{static-export,functional-and-a11y}.spec.ts` confirm `404` status on unknown paths.                                                                                                                 | Must     |
 | REQ-0006-IF-0003 | `<EditorialAdSlot />` MUST lazy-load Google AdSense via `IntersectionObserver` (`rootMargin: '250px'`) inside reserved `min-height` containers only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is configured and the visitor has consented in the footer privacy dialog, where consent can be withdrawn, falling back cleanly to editorial series recommendations when unset, not consented or blocked.                                                                    | Prevents CLS layout shifts and keeps every page complete without ads.                                                     | `tests/unit/{editorial-ad-slot,ad-consent}.unit.test.tsx` pass.                                                                                                                                                                                             | Must     |
-| REQ-0006-IF-0004 | All raster/modern images served by the site MUST live as lightweight locally-converted `.avif`/`.webp` outputs under `public/images/{parallax,thumbnails,content,external,og}/` indexed by `src/generated/image-manifest.json`, with zero raw master assets or broken `<img>` references.                                                                                                                                                                            | Eliminates Git LFS bloat and guarantees fast LCP delivery with verified asset existence.                                  | `scripts/media/build-content-media.mjs`, `scripts/audit/verify-static-export.mjs`, and `tests/e2e/{static-export,functional-and-a11y}.spec.ts` pass.                                                                                                        | Must     |
+| REQ-0006-IF-0004 | All raster/modern images served by the site MUST live as lightweight locally-converted `.avif`/`.webp` outputs under `public/images/{parallax,thumbnails,content,external,og}/` indexed by `src/generated/image-manifest.json`, or, for the pictures of the story page under `public/images/parallax/story/`, by `src/generated/story-manifest.json`, with zero raw master assets or broken `<img>` references.                                                      | Eliminates Git LFS bloat and guarantees fast LCP delivery with verified asset existence.                                  | `scripts/media/build-content-media.mjs`, `scripts/audit/verify-static-export.mjs`, and `tests/e2e/{static-export,functional-and-a11y}.spec.ts` pass.                                                                                                        | Must     |
 
 ##### Quality Requirements
 

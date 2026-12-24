@@ -56,7 +56,7 @@ const SCENES: readonly Scene[] = [
     id: "workshop",
     href: "pages/projects/",
     copy: "right",
-    far: picture("s3-scene", 72),
+    far: picture("s3-scene", 78),
     mid: picture("s3-mid", 20),
     near: { ...picture("s3-near", 22), edge: "left" },
     next: DOORS,
@@ -74,7 +74,7 @@ const SCENES: readonly Scene[] = [
     id: "room",
     href: "archive/?topic=culture",
     copy: "right",
-    far: picture("s5-scene", 21),
+    far: picture("s5-scene", 22),
     mid: picture("s5-mid", 22),
     near: { ...picture("s5-near", 20), edge: "left" },
     // Through the window of the room.

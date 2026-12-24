@@ -97,7 +97,7 @@ export const enDictionary: BlogDictionary = {
       },
       desk: {
         title: "It starts at a desk",
-        body: "I write what I read again in my own words.",
+        body: "I rewrite what I read in my own words.",
         action: "Learning notes",
       },
       workshop: {
@@ -157,7 +157,7 @@ export const enDictionary: BlogDictionary = {
     prevNextLabel: "Previous and Next Navigation",
     nextLabel: "Next",
     seriesHeading: "Series Reading Path",
-    seriesCurrent: "This note",
+    seriesCurrent: "This entry",
     backlinksHeading: "Connected Work & Capabilities",
     relatedProjects: "Related Projects",
     relatedSkills: "Related Skill Domains",

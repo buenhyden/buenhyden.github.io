@@ -65,7 +65,7 @@ export function HomeLandingView({
 }: HomeLandingViewProps) {
   const seriesWithParts = series
     .map((item) => ({ ...item, parts: publishedParts(item, entries) }))
-    .filter((item) => item.parts.length > 0);
+    .filter((item) => item.parts.length > 1);
   const portalItems: PortalWindowCardItem[] = TOPIC_IDS.map((topicId) => {
     const pair = TOPIC_BANNER_IDS[topicId];
     return {

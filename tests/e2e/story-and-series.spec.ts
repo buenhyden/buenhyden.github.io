@@ -15,7 +15,10 @@ const SCENES = `${STORY} [data-ds-story-scene]`;
 const TIMELINE = createStoryTimeline(6);
 const SIZES = [
   { width: 375, height: 812 },
+  { width: 744, height: 1133 },
+  { width: 768, height: 954 },
   { width: 768, height: 1024 },
+  { width: 1024, height: 1366 },
   { width: 1440, height: 900 },
 ];
 
@@ -57,8 +60,8 @@ async function showScene(page: Page, index: number) {
 }
 
 /** Opens a scene with `?p=`, which pins it: the contrast is read from a picture of the whole page. */
-async function openStill(page: Page, index: number) {
-  await page.goto(`/ko/story/?p=${storySceneAnchor(TIMELINE, index)}`);
+async function openStill(page: Page, locale: string, index: number) {
+  await page.goto(`/${locale}/story/?p=${storySceneAnchor(TIMELINE, index)}`);
   await page.waitForFunction(
     () =>
       document.querySelector<HTMLElement>("[data-ds-stage]")?.dataset
@@ -124,37 +127,39 @@ test.describe("Trial story page", () => {
     expect(pictures.every((path) => /\/s1-/.test(path))).toBe(true);
   });
 
-  for (const viewport of SIZES) {
-    for (const colorScheme of ["light", "dark"] as const) {
-      test(`every scene can be read at ${viewport.width}px in ${colorScheme} mode`, async ({
-        page,
-      }) => {
-        test.slow();
-        await page.setViewportSize(viewport);
-        await page.emulateMedia({ colorScheme });
-        for (let index = 0; index < 6; index += 1) {
-          await openStill(page, index);
-          expect(
-            textProblems(await measureTextContrast(page)),
-            `scene ${index + 1}`,
-          ).toEqual([]);
-        }
-        await openStory(page);
-        expect(await findStoryBoundaryProblems(page)).toEqual([]);
-        await showScene(page, 0);
-        const { violations } = await new AxeBuilder({ page }).analyze();
-        expect(violations.map(({ id, nodes }) => [id, nodes[0].html])).toEqual(
-          [],
-        );
+  for (const [viewport, colorScheme, locale] of SIZES.flatMap((size) =>
+    (["light", "dark"] as const).flatMap((mode) =>
+      ["ko", "en"].map((lang) => [size, mode, lang] as const),
+    ),
+  )) {
+    test(`every scene of /${locale}/story/ can be read at ${viewport.width}x${viewport.height} in ${colorScheme} mode`, async ({
+      page,
+    }) => {
+      test.slow();
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ colorScheme });
+      for (let index = 0; index < 6; index += 1) {
+        await openStill(page, locale, index);
         expect(
-          await page.evaluate(
-            () =>
-              document.documentElement.scrollWidth -
-              document.documentElement.clientWidth,
-          ),
-        ).toBeLessThanOrEqual(0);
-      });
-    }
+          textProblems(await measureTextContrast(page)),
+          `scene ${index + 1}`,
+        ).toEqual([]);
+      }
+      await openStory(page, locale);
+      expect(await findStoryBoundaryProblems(page)).toEqual([]);
+      await showScene(page, 0);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map(({ id, nodes }) => [id, nodes[0].html])).toEqual(
+        [],
+      );
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        ),
+      ).toBeLessThanOrEqual(0);
+    });
   }
 
   test("reduced motion stacks the scenes with all their text and links", async ({
@@ -186,6 +191,64 @@ async function expectStacked(page: Page) {
     await expect(scene.getByRole("link")).toBeVisible();
   }
 }
+
+test.describe("From a card to its page", () => {
+  /** Names of the picture and title pairs that the browser moved while the entry opened. */
+  async function openEntry(page: Page) {
+    await page.addInitScript(() => {
+      const names = new Set<string>();
+      Object.assign(window, { movedPairs: names });
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = (options) => {
+        const transition = start(options as ViewTransitionUpdateCallback);
+        transition.ready
+          .then(() => {
+            for (const animation of document.getAnimations()) {
+              const name = (
+                animation.effect as KeyframeEffect
+              ).pseudoElement?.match(
+                /group\((ds-(?:image|title)-[^)]+)\)/,
+              )?.[1];
+              if (name) names.add(name);
+            }
+          })
+          .catch(() => undefined);
+        return transition;
+      };
+    });
+    await page.goto("/ko/archive/", { waitUntil: "networkidle" });
+    await page
+      .locator('a[href^="/ko/entries/agent-memory-retrieval/"]')
+      .first()
+      .click();
+    await expect(page.locator("article h1")).toBeVisible();
+    return () =>
+      page.evaluate(() =>
+        [
+          ...(window as unknown as { movedPairs: Set<string> }).movedPairs,
+        ].sort(),
+      );
+  }
+
+  test("the picture and the title of the card move into the header", async ({
+    page,
+  }) => {
+    const moved = await openEntry(page);
+    await expect
+      .poll(moved)
+      .toEqual([
+        "ds-image-agent-memory-retrieval",
+        "ds-title-agent-memory-retrieval",
+      ]);
+  });
+
+  test("the page changes at once with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const moved = await openEntry(page);
+    await page.waitForTimeout(500);
+    expect(await moved()).toEqual([]);
+  });
+});
 
 test.describe("Series", () => {
   test("a post leads to the other parts of its series", async ({ page }) => {

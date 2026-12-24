@@ -49,6 +49,20 @@ describe("Content Corpus, Search Partition Contracts", () => {
     }
   });
 
+  it("lists every published series post in its series, at its own place", () => {
+    for (const { series, entries } of [corpus.ko, corpus.en]) {
+      const fromPosts = entries
+        .filter((post) => post.series)
+        .map((post) => `${post.series} ${post.seriesPart} ${post.slug}`);
+      const fromSeries = series.flatMap(({ slug, entries: slugs }) =>
+        slugs.map((post, i) => `${slug} ${i + 1} ${post}`),
+      );
+      expect(fromPosts.length).toBeGreaterThan(0);
+      // A listed post may still be a draft; a published one that is not listed would lose its series box.
+      expect(fromSeries).toEqual(expect.arrayContaining(fromPosts));
+    }
+  });
+
   it("writes the same search index for the same content at any time", () => {
     vi.useFakeTimers();
     try {
