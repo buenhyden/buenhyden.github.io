@@ -97,7 +97,7 @@ export const enDictionary: BlogDictionary = {
       },
       desk: {
         title: "It starts at a desk",
-        body: "I write what I read again in my own words.",
+        body: "I rewrite what I read in my own words.",
         action: "Learning notes",
       },
       workshop: {
