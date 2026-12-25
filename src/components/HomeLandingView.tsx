@@ -215,6 +215,7 @@ export function HomeLandingView({
                   series={item}
                   entries={entries}
                   shown={HOME_PARTS}
+                  contentsHref={`/${locale}/archive/?tab=series`}
                 />
               ))}
             </div>

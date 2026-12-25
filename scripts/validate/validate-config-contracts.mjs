@@ -74,6 +74,16 @@ function formatAjvErrors(errors = []) {
   return errors.map((e) => `${e.instancePath || "/"} ${e.message}`).join("; ");
 }
 
+/** What is wrong with the `facet` of an entry, or null. Travel has no list: its regions are written in the entries. */
+export function facetProblem({ topic, facet }, { topics, facets }) {
+  if (facet === undefined) return null;
+  const list = topics.find(({ id }) => id === topic)?.facet;
+  if (list === "techDomains") return "a tech entry uses techDomain, not facet";
+  return list && !facets[list].some(({ id }) => id === facet)
+    ? `facet "${facet}" is not in ${list} of the topic "${topic}"`
+    : null;
+}
+
 export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
   const errors = [];
   const configDir = path.join(repoRoot, "config");
@@ -132,6 +142,13 @@ export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
   const { default: matter } = await import("gray-matter");
   const mdFiles = walkFiles(contentDir, (f) => f.endsWith(".md"));
 
+  const taxonomy = JSON.parse(
+    fs.readFileSync(
+      path.join(configDir, "taxonomy", "topics-and-facets.json"),
+      "utf8",
+    ),
+  );
+
   const projectFeaturedRanksByLocale = { ko: new Map(), en: new Map() };
   const legacySlugsByLocale = { ko: new Set(), en: new Set() };
 
@@ -160,6 +177,8 @@ export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
           `${rel}: legacy technical figure or raw <img> tag must be stripped`,
         );
       }
+      const wrongFacet = facetProblem(data, taxonomy);
+      if (wrongFacet) errors.push(`${rel}: ${wrongFacet}`);
       for (const forbiddenImgKey of [
         "image",
         "thumbnail",

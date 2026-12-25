@@ -537,6 +537,51 @@ test.describe("Functional flows", () => {
     });
   }
 
+  test("the archive filters a topic, opens a tag and goes back to all entries", async ({
+    page,
+  }) => {
+    const count = page.locator("#archive-results");
+    await page.goto("/ko/archive/", { waitUntil: "networkidle" });
+    const all = await count.textContent();
+    await page.getByRole("button", { name: /^기술/ }).click();
+    await page.getByRole("button", { name: /^MCP/ }).click();
+    await expect(page).toHaveURL(/\?topic=tech&facet=mcp$/);
+    await expect(count).not.toHaveText(all!);
+    await page.reload();
+    await expect(count).not.toHaveText(all!);
+    await page.getByRole("link", { name: "전체 기록으로" }).click();
+    await expect(page.locator("h1")).toHaveText("기록 아카이브");
+    await expect(count).toHaveText(all!);
+    // The menu and the footer link to a topic of the page that is already open.
+    await page.locator('footer a[href="/ko/archive/?topic=tech"]').click();
+    await expect(page.locator("h1")).toHaveText("기술");
+    await page.goBack();
+    await expect(page.locator("h1")).toHaveText("기록 아카이브");
+
+    await page.getByRole("radio", { name: "태그" }).click();
+    await page
+      .locator('#main-content a[href="/ko/archive/?tag=mcp"]')
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\?tag=mcp$/);
+    await expect(count).toHaveText(/편의 기록$/);
+    await page.getByRole("button", { name: /^#mcp/ }).click();
+    await expect(count).toHaveText(all!);
+  });
+
+  test("the series card of the home page opens the list of all parts", async ({
+    page,
+  }) => {
+    await page.goto("/ko/", { waitUntil: "networkidle" });
+    await page.getByRole("link", { name: "전체 목차" }).click();
+    await expect(page.locator("#archive-results")).toHaveText(/개의 연재$/);
+    await expect(
+      page.locator(
+        '#main-content a[href^="/ko/entries/mcp-architecture-host-client-server/"]',
+      ),
+    ).toBeVisible();
+  });
+
   test("About names the revealed email in the page language", async ({
     page,
   }) => {
@@ -613,6 +658,9 @@ base.describe("WCAG 2.1 A/AA", () => {
     "/",
     "/en/",
     "/ko/archive/",
+    "/ko/archive/?topic=tech",
+    "/ko/archive/?tab=series",
+    "/ko/archive/?tab=tags",
     "/ko/entries/mcp-architecture-host-client-server/",
     "/ko/pages/about/",
     "/ko/pages/about/experiences/",

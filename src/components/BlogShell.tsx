@@ -1,7 +1,13 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import React, {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   CanonicalShell,
   CommandPaletteModal,
@@ -95,6 +101,18 @@ function swapLocaleInPathname(
     return pathname.replace(/^\/(?:ko|en)(?=\/|$)/, `/${targetLocale}`);
   }
   return `/${targetLocale}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
+}
+
+/**
+ * A link of Next to the open page changes the address without a `popstate`, the only news `useUrlSyncedFacetState`
+ * waits for, so the lists would keep the old filters. Remove this once the adapter of the design system tells it.
+ */
+function AddressNews() {
+  const search = useSearchParams();
+  useEffect(() => {
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  }, [search]);
+  return null;
 }
 
 function BlogShellInner({
@@ -630,6 +648,9 @@ export function BlogShell(props: BlogShellProps) {
         warmOppositeLayersOnToggle
       >
         <BlogShellInner {...props} />
+        <Suspense fallback={null}>
+          <AddressNews />
+        </Suspense>
       </WebThemeProvider>
     </NextDesignSystemAdapter>
   );

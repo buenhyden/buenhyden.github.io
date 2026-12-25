@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useMemo } from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import {
   EmptyStatePanel,
   FilterChipBar,
@@ -9,6 +11,7 @@ import {
   SearchFilterInput,
   SegmentedControl,
   SubpageParallaxStage,
+  TagIndex,
   useUrlSyncedFacetState,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
@@ -19,11 +22,18 @@ import type {
   LocaleCode,
   TopicId,
 } from "@/lib/content-loader";
+import {
+  tagCounts,
+  topicFacetOf,
+  topicFilterOptions,
+  type TopicFilterValue,
+} from "@/lib/archive";
 import { toVariant } from "@/lib/image-variant";
 import { pageOf } from "@/lib/paging";
-import { partLabel } from "@/lib/series";
+import { partLabel, readableSeries } from "@/lib/series";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 import { EntryCard } from "./EntryCard";
+import { SeriesIntro } from "./SeriesIntro";
 
 const TOPIC_IDS: readonly TopicId[] = [
   "daily",
@@ -43,7 +53,7 @@ const TOPIC_STAGE_ASSETS: Record<TopicId, { day: string; night: string }> = {
   culture: { day: "37", night: "38" },
 };
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 9;
 const RESULTS_ID = "archive-results";
 
 export interface ArchiveHubViewProps {
@@ -52,6 +62,8 @@ export interface ArchiveHubViewProps {
   manifest: ImageManifest;
   entries: LoadedEntry[];
   series: LoadedSeries[];
+  /** The names of the values that filter a topic. */
+  topicFilters: Partial<Record<TopicId, TopicFilterValue[]>>;
 }
 
 export function ArchiveHubView({
@@ -60,9 +72,12 @@ export function ArchiveHubView({
   manifest,
   entries,
   series,
+  topicFilters,
 }: ArchiveHubViewProps) {
   const { state, updateFacets, resetAllFacets } = useUrlSyncedFacetState({
+    tab: "entries",
     topic: "all",
+    facet: "all",
     tag: "all",
     sort: "latest",
     view: "grid",
@@ -76,23 +91,36 @@ export function ArchiveHubView({
     ? (state.topic as TopicId)
     : "all";
 
-  const availableTags = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const e of entries) {
-      if (activeTopic !== "all" && e.topic !== activeTopic) continue;
-      for (const tag of e.tags) {
-        counts.set(tag, (counts.get(tag) ?? 0) + 1);
-      }
-    }
-    return Array.from(counts.entries()).sort(
-      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
-    );
-  }, [entries, activeTopic]);
+  const tab =
+    state.tab === "series" || state.tab === "tags" ? state.tab : "entries";
+
+  const topicEntries = useMemo(
+    () =>
+      activeTopic === "all"
+        ? entries
+        : entries.filter((entry) => entry.topic === activeTopic),
+    [entries, activeTopic],
+  );
+  const facetOptions =
+    activeTopic === "all"
+      ? []
+      : topicFilterOptions(
+          activeTopic,
+          topicEntries,
+          topicFilters[activeTopic],
+        );
+  const facet = facetOptions.some(({ id }) => id === state.facet)
+    ? state.facet
+    : "all";
+  const shownSeries = readableSeries(series, entries).filter(
+    (item) => activeTopic === "all" || item.topic === activeTopic,
+  );
+  const tags = tagCounts(topicEntries);
 
   const filteredEntries = useMemo(() => {
     const q = state.q.trim().toLowerCase();
-    const matched = entries.filter((entry) => {
-      if (activeTopic !== "all" && entry.topic !== activeTopic) return false;
+    const matched = topicEntries.filter((entry) => {
+      if (facet !== "all" && topicFacetOf(entry) !== facet) return false;
       if (state.tag !== "all" && !entry.tags.includes(state.tag)) return false;
       if (q) {
         const hay =
@@ -106,7 +134,7 @@ export function ArchiveHubView({
       return [...matched].reverse();
     }
     return matched;
-  }, [entries, activeTopic, state.tag, state.q, state.sort]);
+  }, [topicEntries, facet, state.tag, state.q, state.sort]);
 
   const { page, totalPages, items } = pageOf(
     filteredEntries,
@@ -119,6 +147,15 @@ export function ArchiveHubView({
       ? { day: "01", night: "02" }
       : TOPIC_STAGE_ASSETS[activeTopic];
 
+  const total = {
+    entries: `${filteredEntries.length} ${dict.archive.countLabel}`,
+    series: `${shownSeries.length} ${dict.archive.seriesCountLabel}`,
+    tags: `${tags.length} ${dict.archive.tagsCountLabel}`,
+  }[tab];
+
+  // The control that was pressed leaves with its row, so the focus moves to the count.
+  const focusResults = () => document.getElementById(RESULTS_ID)?.focus();
+
   const streamParam = activeTopic === "all" ? "all" : activeTopic;
 
   return (
@@ -127,7 +164,20 @@ export function ArchiveHubView({
       data-category={activeTopic === "all" ? undefined : activeTopic}
     >
       <SubpageParallaxStage
-        kicker={dict.archive.kicker}
+        kicker={activeTopic === "all" ? dict.archive.kicker : undefined}
+        eyebrow={
+          activeTopic === "all" ? undefined : (
+            <Link
+              href={`/${locale}/archive/${tab === "entries" ? "" : `?tab=${tab}`}`}
+              // It leads to this page, and Next leaves the request for its own page open.
+              prefetch={false}
+              className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{dict.reader.backToAll}</span>
+            </Link>
+          )
+        }
         title={
           activeTopic === "all"
             ? dict.archive.title
@@ -145,133 +195,203 @@ export function ArchiveHubView({
       />
 
       <OverlappingDeck>
-        {/* Topic Filter Chips */}
         <div className="mb-6 space-y-4">
-          <FilterChipBar
-            label={dict.archive.title}
-            allLabel={dict.archive.allTopics}
-            selectedIds={activeTopic === "all" ? [] : [activeTopic]}
-            onClearAll={() => updateFacets({ topic: "all", tag: "all" })}
-            onToggle={(nextTopic) =>
-              updateFacets({
-                topic: activeTopic === nextTopic ? "all" : nextTopic,
-                tag: "all",
-              })
-            }
-            options={TOPIC_IDS.map((id) => ({
-              id,
-              label: dict.topics[id].label,
-              count: entries.filter((e) => e.topic === id).length,
-              categoryTone: id,
-            }))}
+          <SegmentedControl
+            ariaLabel={dict.archive.tabsLabel}
+            value={tab}
+            onChange={(val) => updateFacets({ tab: val })}
+            options={[
+              { value: "entries", label: dict.archive.entriesTab },
+              { value: "series", label: dict.archive.seriesTab },
+              { value: "tags", label: dict.archive.tagsLabel },
+            ]}
           />
 
-          {/* Search + Sort + Grid/List Controls */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="w-full sm:max-w-sm">
-              <SearchFilterInput
-                value={state.q}
-                onChange={(val) => updateFacets({ q: val })}
-                placeholder={dict.archive.searchPlaceholder}
-                ariaLabel={dict.archive.searchPlaceholder}
-                clearLabel={dict.archive.clearSearchLabel}
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <SegmentedControl
-                ariaLabel={dict.archive.sortLabel}
-                value={state.sort}
-                onChange={(val) => updateFacets({ sort: val })}
-                options={[
-                  { value: "latest", label: dict.archive.sortLatest },
-                  { value: "oldest", label: dict.archive.sortOldest },
-                ]}
-              />
-              <SegmentedControl
-                ariaLabel={dict.archive.viewLabel}
-                value={state.view}
-                onChange={(val) => updateFacets({ view: val }, false)}
-                options={[
-                  { value: "grid", label: dict.archive.gridView },
-                  { value: "list", label: dict.archive.listView },
-                ]}
-              />
-            </div>
-          </div>
-
-          {/* Tag Filter Chips */}
-          {availableTags.length > 0 && (
+          {activeTopic === "all" ? (
             <FilterChipBar
-              label={dict.archive.tagsLabel}
-              expandLabel={(total) => `${dict.archive.expandTags} (${total})`}
-              collapseLabel={dict.archive.collapseTags}
-              allLabel={`#${dict.archive.allTopics}`}
-              selectedIds={state.tag === "all" ? [] : [state.tag]}
-              onClearAll={() => updateFacets({ tag: "all" })}
-              onToggle={(nextTag) =>
-                updateFacets({ tag: state.tag === nextTag ? "all" : nextTag })
-              }
-              options={availableTags.map(([tag, count]) => ({
-                id: tag,
-                label: `#${tag}`,
-                count,
+              label={dict.archive.title}
+              allLabel={dict.archive.allTopics}
+              selectedIds={[]}
+              onClearAll={() => updateFacets({ topic: "all" })}
+              onToggle={(topic) => {
+                updateFacets({ topic, facet: "all", tag: "all" });
+                focusResults();
+              }}
+              options={TOPIC_IDS.map((id) => ({
+                id,
+                label: dict.topics[id].label,
+                count: entries.filter((e) => e.topic === id).length,
+                categoryTone: id,
               }))}
             />
+          ) : (
+            tab === "entries" &&
+            facetOptions.length > 0 && (
+              <FilterChipBar
+                label={dict.archive.facetLabels[activeTopic]}
+                allLabel={dict.archive.allTopics}
+                selectedIds={facet === "all" ? [] : [facet]}
+                onClearAll={() => updateFacets({ facet: "all" })}
+                onToggle={(next) =>
+                  updateFacets({ facet: facet === next ? "all" : next })
+                }
+                options={facetOptions}
+              />
+            )
+          )}
+
+          {tab === "entries" && (
+            <>
+              {/* Search + Sort + Grid/List Controls */}
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="w-full sm:max-w-sm">
+                  <SearchFilterInput
+                    value={state.q}
+                    onChange={(val) => updateFacets({ q: val })}
+                    placeholder={dict.archive.searchPlaceholder}
+                    ariaLabel={dict.archive.searchPlaceholder}
+                    clearLabel={dict.archive.clearSearchLabel}
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <SegmentedControl
+                    ariaLabel={dict.archive.sortLabel}
+                    value={state.sort}
+                    onChange={(val) => updateFacets({ sort: val })}
+                    options={[
+                      { value: "latest", label: dict.archive.sortLatest },
+                      { value: "oldest", label: dict.archive.sortOldest },
+                    ]}
+                  />
+                  <SegmentedControl
+                    ariaLabel={dict.archive.viewLabel}
+                    value={state.view}
+                    onChange={(val) => updateFacets({ view: val }, false)}
+                    options={[
+                      { value: "grid", label: dict.archive.gridView },
+                      { value: "list", label: dict.archive.listView },
+                    ]}
+                  />
+                </div>
+              </div>
+
+              {state.tag !== "all" && (
+                <FilterChipBar
+                  label={dict.archive.tagsLabel}
+                  allLabel={dict.archive.allTopics}
+                  selectedIds={[state.tag]}
+                  onClearAll={() => {
+                    updateFacets({ tag: "all" });
+                    focusResults();
+                  }}
+                  onToggle={() => {
+                    updateFacets({ tag: "all" });
+                    focusResults();
+                  }}
+                  options={[{ id: state.tag, label: `#${state.tag}` }]}
+                />
+              )}
+            </>
           )}
         </div>
 
-        {/* Result Count */}
         <p
           id={RESULTS_ID}
+          role="status"
+          tabIndex={-1}
           className="mb-5 font-mono text-xs text-ink-muted tabular-nums"
         >
-          {filteredEntries.length} {dict.archive.countLabel}
+          {total}
         </p>
 
-        {/* Entries List / Grid */}
-        {filteredEntries.length === 0 ? (
-          <EmptyStatePanel
-            title={dict.archive.emptyTitle}
-            description={dict.archive.emptyDesc}
-            resetLabel={dict.archive.resetFilters}
-            onReset={resetAllFacets}
-          />
-        ) : (
-          <div
-            className={
-              state.view === "list"
-                ? "flex flex-col gap-4"
-                : "grid grid-cols-1 gap-6 md:grid-cols-2"
-            }
-          >
-            {items.map((entry) => (
-              <EntryCard
-                key={entry.slug}
+        {tab === "series" && (
+          <div className="grid grid-cols-1 gap-6">
+            {shownSeries.map((item) => (
+              <SeriesIntro
+                key={item.slug}
                 locale={locale}
                 dict={dict}
-                entry={entry}
-                from={streamParam}
-                part={partLabel(entry.slug, series, entries)}
-                titleAs="h2"
-                layout={state.view === "list" ? "list" : "grid"}
+                series={item}
+                entries={entries}
+                shown={item.parts.length}
+                as="h2"
               />
             ))}
           </div>
         )}
 
-        <PaginationNav
-          currentPage={page}
-          totalPages={totalPages}
-          totalItems={filteredEntries.length}
-          pageSize={PAGE_SIZE}
-          onPageChange={(next) => updateFacets({ page: next })}
-          scrollTargetId={RESULTS_ID}
-          prevLabel={dict.archive.prevPage}
-          nextLabel={dict.archive.nextPage}
-          ariaLabel={dict.archive.pagesLabel}
-          className="mt-10"
-        />
+        {tab === "tags" && (
+          <TagIndex
+            title={dict.archive.tagsLabel}
+            locale={locale}
+            popularLabel={dict.archive.popularTags}
+            otherLabel={dict.archive.otherTags}
+            tags={tags.map(([tag, count]) => ({
+              id: tag,
+              label: tag,
+              count,
+              href: `/${locale}/archive/?${activeTopic === "all" ? "" : `topic=${activeTopic}&`}tag=${encodeURIComponent(tag)}`,
+            }))}
+          />
+        )}
+
+        {/* Entries List / Grid */}
+        {(tab === "entries"
+          ? filteredEntries
+          : tab === "series"
+            ? shownSeries
+            : tags
+        ).length === 0 && (
+          <EmptyStatePanel
+            title={dict.archive.emptyTitle}
+            titleAs="h2"
+            description={dict.archive.emptyDesc}
+            resetLabel={dict.archive.resetFilters}
+            onReset={() => {
+              resetAllFacets();
+              focusResults();
+            }}
+          />
+        )}
+
+        {tab === "entries" && (
+          <>
+            <div
+              className={
+                state.view === "list"
+                  ? "flex flex-col gap-4"
+                  : "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+              }
+            >
+              {items.map((entry) => (
+                <EntryCard
+                  key={entry.slug}
+                  locale={locale}
+                  dict={dict}
+                  entry={entry}
+                  from={streamParam}
+                  part={partLabel(entry.slug, series, entries)}
+                  titleAs="h2"
+                  layout={state.view === "list" ? "list" : "grid"}
+                />
+              ))}
+            </div>
+
+            <PaginationNav
+              currentPage={page}
+              totalPages={totalPages}
+              totalItems={filteredEntries.length}
+              pageSize={PAGE_SIZE}
+              onPageChange={(next) => updateFacets({ page: next })}
+              scrollTargetId={RESULTS_ID}
+              prevLabel={dict.archive.prevPage}
+              nextLabel={dict.archive.nextPage}
+              ariaLabel={dict.archive.pagesLabel}
+              className="mt-10"
+            />
+          </>
+        )}
 
         {/* CLS-Safe Archive Feed Ad / Editorial Series Slot */}
         <div className="mt-12">
