@@ -573,26 +573,35 @@ test.describe("Functional flows", () => {
     await expect(count).toHaveText(all!);
   });
 
-  test("a career result opens its year when a filter hides it", async ({
-    page,
-  }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/ko/pages/about/experiences/?track=personal", {
-      waitUntil: "networkidle",
+  // The first filter hides the year. The second shows it, and the years above it come back.
+  for (const [track, shown] of [
+    ["personal", 0],
+    ["study", 1],
+  ] as const) {
+    test(`a career result opens its year from the filter "${track}"`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`/ko/pages/about/experiences/?track=${track}`, {
+        waitUntil: "networkidle",
+      });
+      const year = page.getByRole("heading", { level: 2, name: "2017" });
+      await expect(year).toHaveCount(shown);
+      await page.keyboard.press("Control+k");
+      const dialog = page.getByRole("dialog");
+      await dialog.getByRole("combobox").fill("공공 보건 연구기관");
+      await dialog
+        .locator('a[href$="#year-2017"], [role="option"]')
+        .filter({ hasText: "공공 보건 연구기관" })
+        .first()
+        .click();
+      await expect(page).toHaveURL(/experiences\/#year-2017$/);
+      await expect(page.locator("#year-2024")).toHaveCount(1);
+      await expect
+        .poll(async () => Math.abs((await year.boundingBox())!.y))
+        .toBeLessThan(200);
     });
-    const year = page.getByRole("heading", { level: 2, name: "2017" });
-    await expect(year).toHaveCount(0);
-    await page.keyboard.press("Control+k");
-    const dialog = page.getByRole("dialog");
-    await dialog.getByRole("combobox").fill("공공 보건 연구기관");
-    await dialog
-      .locator('a[href$="#year-2017"], [role="option"]')
-      .filter({ hasText: "공공 보건 연구기관" })
-      .first()
-      .click();
-    await expect(page).toHaveURL(/experiences\/#year-2017$/);
-    await expect(year).toBeInViewport();
-  });
+  }
 
   test("the series card of the home page opens the list of all parts", async ({
     page,
