@@ -360,6 +360,9 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
     );
   for (const m of ci.matchAll(/uses:\s*([^\s#]+)/g))
     assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
+  // A run that skips this job blocks the merge, even after `ci` passed before.
+  assert.match(ci, /\n {4}name: ci\n[\s\S]*\n {4}if: always\(\)\n/);
+  assert.doesNotMatch(ci, /github\.event\.(?:action|changes)/);
   assert.match(ci, /node scripts\/lib\/git\/pr-review-triage\.mjs/);
   assert.match(ci, /PR_TITLE: \$\{\{ github\.event\.pull_request\.title \}\}/);
   assert.equal(
