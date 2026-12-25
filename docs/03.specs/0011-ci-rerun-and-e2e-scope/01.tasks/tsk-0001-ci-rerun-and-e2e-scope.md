@@ -1,18 +1,18 @@
 ---
 title: "CI 재실행과 브라우저 검사의 범위 실행"
-version: "0.1.1"
+version: "0.2.0"
 type: "sdlc/task"
-status: "ready"
+status: "in-progress"
 owner: "devops-implementer"
 updated: "2026-12-25"
 artifact_id: "SPEC-0011-TSK-0001"
 parent_ids: ["SPEC-0011-PLAN-0001"]
 layer: "specs"
-lifecycle: "draft"
+lifecycle: "active"
 scope:
   subject: "workspace"
   layer: "workspace"
-adoption: "Operator request on 2026-12-25: Git, 리뷰, QA, CI/CD 전략의 분석과 최적화 계획"
+adoption: "Approved by the operator on 2026-12-25: 위 계획대로 파일을 수정·생성하고, 커밋과 푸시를 거쳐 dev 대상 PR을 연 뒤, 그 PR의 본문 편집과 CI 수동 실행으로 시험까지 진행"
 ---
 
 # CI 재실행과 브라우저 검사의 범위 실행
@@ -45,6 +45,11 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ##### Work Performed
 
 - 조사: workflow, 분류기, 테스트, 문서와 최근 CI 기록을 읽고 초안을 썼습니다.
+- 재실행: 본문만 고친 PR 이벤트는 모든 job을 건너뛰고, 별도의 동시 실행 묶음을 써서 진행 중인 검사를 취소하지 않습니다. 이때 집계 job의 이름은 `ci (description edit)`입니다.
+- 브라우저 검사: 이야기 페이지의 화면 검사 24개에 `@story-matrix`를 달고 `publication/*` PR에서만 뺍니다. 91개 중 67개가 남습니다.
+- Dependabot: 사이트에 영향을 주면 `dev` 대상이어도 빌드, 내보내기 검사, 브라우저 검사를 고릅니다.
+- 배포 제외: 파일 세 개를 더하고, 배포를 일으키는 추적 파일이 모두 배포 전 검증을 고르는지 보는 계약 테스트를 더했습니다. 이 테스트는 고치기 전에 그 세 파일을 정확히 짚으며 실패했습니다.
+- 정리: 쓰는 곳이 없던 job 출력 `pr_size`와 `risk_tier`를 지웠습니다. PR 요약 표시는 그대로입니다.
 
 ##### Blockers and Decisions
 
@@ -89,7 +94,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Next Owner
 
-`devops-implementer`가 `SPEC-0011-PLAN-0001-WU-0001`부터 시작합니다.
+`devops-implementer`가 `SPEC-0011-PLAN-0001-WU-0002`를 이어서 합니다.
 
 ## 적용과 확인
 

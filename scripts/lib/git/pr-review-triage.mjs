@@ -621,8 +621,6 @@ function runCli() {
     `site=${flags.site}`,
     `target_branch=${targetBranch}`,
     `is_promotion=${isPromotion}`,
-    `pr_size=${size.bucket}`,
-    `risk_tier=${triage.riskTier.toLowerCase()}`,
   ];
 
   if (githubOutput) {

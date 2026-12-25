@@ -5,6 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { classifyChangedFiles } from "../../scripts/lib/git/pr-review-triage.mjs";
 import {
   extractJobBlocks,
   validateWorkflowText,
@@ -360,11 +361,6 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   for (const m of ci.matchAll(/uses:\s*([^\s#]+)/g))
     assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
   assert.match(ci, /node scripts\/lib\/git\/pr-review-triage\.mjs/);
-  assert.match(ci, /pr_size: \$\{\{ steps\.classify\.outputs\.pr_size \}\}/);
-  assert.match(
-    ci,
-    /risk_tier: \$\{\{ steps\.classify\.outputs\.risk_tier \}\}/,
-  );
   assert.match(ci, /PR_TITLE: \$\{\{ github\.event\.pull_request\.title \}\}/);
   assert.equal(
     (ci.match(/github\.event\.pull_request\.title/g) ?? []).length,
@@ -380,9 +376,10 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
     /if: \(needs\.changes\.outputs\.app_code == 'true' \|\| needs\.changes\.outputs\.workflows == 'true'\) && needs\.changes\.outputs\.is_promotion != 'true'/,
   );
   assert.match(ci, /if: needs\.changes\.outputs\.docs_gov == 'true'/);
+  // A Dependabot pull request has no author who builds it locally.
   assert.match(
     ci,
-    /if: needs\.changes\.outputs\.target_branch == 'main' && \(needs\.changes\.outputs\.site == 'true' \|\| needs\.changes\.outputs\.content_config == 'true'\)/,
+    /if: \(needs\.changes\.outputs\.target_branch == 'main' \|\| github\.event\.pull_request\.user\.login == 'dependabot\[bot\]'\) && \(needs\.changes\.outputs\.site == 'true' \|\| needs\.changes\.outputs\.content_config == 'true'\)/,
   );
   assert.match(ci, /site: \$\{\{ steps\.classify\.outputs\.site \}\}/);
   assert.match(
@@ -416,6 +413,85 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
     /^\s*npm run prebuild\s*$/m,
     "ci.yml must not invoke npm run prebuild explicitly before npm run build",
   );
+});
+
+test("a description edit runs no CI job and leaves the required check alone", () => {
+  const ci = read(path.resolve(scriptDir, "../workflows/ci.yml"));
+  const descriptionEdit =
+    "github.event.action == 'edited' && !github.event.changes.title && !github.event.changes.base";
+  const jobs = Object.fromEntries(extractJobBlocks(ci));
+  // Its own group: it must not cancel the checks that are still running.
+  assert.ok(
+    ci.includes(
+      `\n  group: ci-\${{ github.event.pull_request.number || github.ref }}\${{ ${descriptionEdit} && '-description' || '' }}\n`,
+    ),
+  );
+  assert.ok(jobs.changes.includes(`\n    if: \${{ !(${descriptionEdit}) }}\n`));
+  assert.ok(
+    jobs.ci.includes(`\n    if: \${{ always() && !(${descriptionEdit}) }}\n`),
+  );
+  // GitHub reports a skipped job as a success, so it must not be named `ci`.
+  assert.ok(
+    jobs.ci.includes(
+      `\n    name: \${{ ${descriptionEdit} && 'ci (description edit)' || 'ci' }}\n`,
+    ),
+  );
+  // Every other job is skipped with `changes`, unless it ignores a skipped need.
+  for (const [id, block] of Object.entries(jobs)) {
+    if (id === "changes" || id === "ci") continue;
+    assert.match(block, /\n {4}needs: changes\n/, id);
+    assert.doesNotMatch(block, /always\(\)|cancelled\(\)|failure\(\)/, id);
+  }
+});
+
+test("only a publication pull request leaves out the story matrix", () => {
+  const ci = read(path.resolve(scriptDir, "../workflows/ci.yml"));
+  assert.match(
+    ci,
+    /PUBLICATION: \$\{\{ startsWith\(github\.head_ref, 'publication\/'\) \}\}/,
+  );
+  assert.match(
+    ci,
+    /if \[\[ "\$\{PUBLICATION\}" == "true" \]\]; then\n +npm run test:e2e -- --grep-invert @story-matrix\n +else\n +npm run test:e2e\n +fi/,
+  );
+  const spec = read(
+    path.resolve(scriptDir, "../../tests/e2e/story-and-series.spec.ts"),
+  );
+  assert.equal(spec.split("@story-matrix").length - 1, 1);
+});
+
+test("every tracked file that deploys is verified before it reaches main", () => {
+  const ignored = [
+    ...workflow
+      .match(/ {4}paths-ignore:\n((?: {6}- .*\n)+)/)[1]
+      .matchAll(/- "(.+)"/g),
+  ].map((m) => m[1]);
+  for (const pattern of ignored)
+    assert.match(
+      pattern,
+      /^[^*]+(?:\/\*\*)?$/,
+      "only exact paths or folder/**",
+    );
+  const isIgnored = (file) =>
+    ignored.some((pattern) =>
+      pattern.endsWith("/**")
+        ? file.startsWith(pattern.slice(0, -2))
+        : file === pattern,
+    );
+  const git = spawnSync("git", ["ls-files", "-z"], {
+    cwd: path.resolve(scriptDir, "../.."),
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  assert.equal(git.status, 0, git.stderr);
+  const files = git.stdout.split("\0").filter(Boolean);
+  assert.ok(files.includes("package.json"));
+  const unverified = files.filter((file) => {
+    if (isIgnored(file)) return false;
+    const { site, content_config } = classifyChangedFiles([file]);
+    return !site && !content_config;
+  });
+  assert.deepEqual(unverified, []);
 });
 
 test("release and labeler workflows pin their actions and guard their tokens", () => {

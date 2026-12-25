@@ -132,9 +132,9 @@ test.describe("Trial story page", () => {
       ["ko", "en"].map((lang) => [size, mode, lang] as const),
     ),
   )) {
-    test(`every scene of /${locale}/story/ can be read at ${viewport.width}x${viewport.height} in ${colorScheme} mode`, async ({
-      page,
-    }) => {
+    const title = `every scene of /${locale}/story/ can be read at ${viewport.width}x${viewport.height} in ${colorScheme} mode`;
+    // CI leaves this tag out of publication pull requests: no post reaches the page.
+    test(title, { tag: "@story-matrix" }, async ({ page }) => {
       test.slow();
       await page.setViewportSize(viewport);
       await page.emulateMedia({ colorScheme });

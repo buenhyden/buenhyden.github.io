@@ -8,7 +8,9 @@ name: CI
 # - PR -> main from dev: no check already passed on dev; release_verification (build, export
 #   audit, browser E2E) when the site or its content changed.
 # - PR -> main from hotfix/* or publication/*: every affected job.
+# - Dependabot PR -> dev: release_verification too, when the site is affected.
 # - A version-only change (the release pull request): no code or site job.
+# - An edit of the description alone: no job.
 # Runs on GitHub-hosted runners with no repository secret, so fork PRs are safe.
 on:
   pull_request:
@@ -22,12 +24,15 @@ permissions:
   packages: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  # A description edit has its own group, so it never cancels running checks.
+  group: ci-${{ github.event.pull_request.number || github.ref }}${{ github.event.action == 'edited' && !github.event.changes.title && !github.event.changes.base && '-description' || '' }}
   cancel-in-progress: true
 
 jobs:
   changes:
     name: Classify changes and target tier
+    # The description decides no check. Every other job is skipped with this one.
+    if: ${{ !(github.event.action == 'edited' && !github.event.changes.title && !github.event.changes.base) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -38,8 +43,6 @@ jobs:
       site: ${{ steps.classify.outputs.site }}
       target_branch: ${{ steps.classify.outputs.target_branch }}
       is_promotion: ${{ steps.classify.outputs.is_promotion }}
-      pr_size: ${{ steps.classify.outputs.pr_size }}
-      risk_tier: ${{ steps.classify.outputs.risk_tier }}
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -296,7 +299,8 @@ jobs:
   release_verification:
     name: Release Static Export & Browser E2E
     needs: changes
-    if: needs.changes.outputs.target_branch == 'main' && (needs.changes.outputs.site == 'true' || needs.changes.outputs.content_config == 'true')
+    # Dependabot targets dev and has no author who builds the update locally.
+    if: (needs.changes.outputs.target_branch == 'main' || github.event.pull_request.user.login == 'dependabot[bot]') && (needs.changes.outputs.site == 'true' || needs.changes.outputs.content_config == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -345,10 +349,22 @@ jobs:
 
       - name: Run Playwright E2E against ./out
         shell: bash
-        run: npm run test:e2e
+        env:
+          PUBLICATION: ${{ startsWith(github.head_ref, 'publication/') }}
+        run: |
+          set -euo pipefail
+          # The path gate keeps a publication to posts, their images and the taxonomy.
+          # The story page reads none of them, so its scene matrix cannot change.
+          if [[ "${PUBLICATION}" == "true" ]]; then
+            npm run test:e2e -- --grep-invert @story-matrix
+          else
+            npm run test:e2e
+          fi
 
   ci:
-    name: ci
+    # GitHub reports a skipped job as a success. Under another name, a description
+    # edit cannot replace the result of the required check `ci`.
+    name: ${{ github.event.action == 'edited' && !github.event.changes.title && !github.event.changes.base && 'ci (description edit)' || 'ci' }}
     needs:
       [
         changes,
@@ -358,7 +374,7 @@ jobs:
         documents,
         release_verification,
       ]
-    if: always()
+    if: ${{ always() && !(github.event.action == 'edited' && !github.event.changes.title && !github.event.changes.base) }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
