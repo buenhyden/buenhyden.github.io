@@ -14,18 +14,14 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   const { story } = await getDictionary(locale);
-  return {
-    ...buildLocalizedMetadata({
-      locale,
-      title: story.title,
-      description: story.description,
-      canonicalPath: `/${locale}/story/`,
-      staticAlternates: { koPath: "/ko/story/", enPath: "/en/story/" },
-      ogImage: "/images/parallax/story/s1-scene-day-1600w.webp",
-    }),
-    // A trial page (SPEC-0010): also absent from the menu, the sitemap and the search index.
-    robots: { index: false, follow: true },
-  };
+  return buildLocalizedMetadata({
+    locale,
+    title: story.title,
+    description: story.description,
+    canonicalPath: `/${locale}/story/`,
+    staticAlternates: { koPath: "/ko/story/", enPath: "/en/story/" },
+    ogImage: "/images/parallax/story/s1-scene-day-1600w.webp",
+  });
 }
 
 export default async function StoryPage({

@@ -70,9 +70,9 @@ async function openStill(page: Page, locale: string, index: number) {
   await decodePictures(page, index);
 }
 
-test.describe("Trial story page", () => {
+test.describe("Story page", () => {
   for (const locale of ["ko", "en"]) {
-    test(`/${locale}/story/ has six scenes and stays out of search, sitemap and menu`, async ({
+    test(`/${locale}/story/ has six scenes, is in the sitemap and is linked from the home page`, async ({
       page,
       request,
     }) => {
@@ -84,18 +84,28 @@ test.describe("Trial story page", () => {
       await openStory(page, locale);
       await expect(page.locator(SCENES)).toHaveCount(6);
       await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-        "content",
-        "noindex, follow",
-      );
-      expect(await (await request.get("/sitemap.xml")).text()).not.toContain(
-        "/story/",
+      await expect(
+        page.locator('meta[name="robots"][content*="noindex"]'),
+      ).toHaveCount(0);
+      expect(await (await request.get("/sitemap.xml")).text()).toContain(
+        `/${locale}/story/</loc>`,
       );
       const index = await request.get(`/search-index.${locale}.json`);
       expect(index.ok()).toBe(true);
       expect(await index.text()).not.toContain(`/${locale}/story/`);
+      const pictures: string[] = [];
+      page.on("request", (req) => {
+        if (req.url().includes("/parallax/story/")) pictures.push(req.url());
+      });
       await page.goto(`/${locale}/`);
-      await expect(page.locator('a[href*="/story/"]')).toHaveCount(0);
+      // One link below the cover, none in the menu; the home page loads no picture of the story.
+      const link = page.locator('a[href*="/story/"]');
+      await expect(link).toHaveCount(1);
+      await page.waitForLoadState("networkidle");
+      expect(pictures).toEqual([]);
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(40);
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/story/$`));
       expect(errors).toEqual([]);
     });
   }

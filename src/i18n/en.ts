@@ -61,6 +61,7 @@ export const enDictionary: BlogDictionary = {
     },
   },
   home: {
+    storyLink: "A story in six scenes",
     heroKicker: "Personal Editorial Archive · 35mm Daylight & Midnight",
     heroTitle: "The Greatest Risk is Comfort",
     heroDescription:

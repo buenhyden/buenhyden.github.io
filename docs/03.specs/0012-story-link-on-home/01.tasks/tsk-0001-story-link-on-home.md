@@ -1,18 +1,18 @@
 ---
 title: "홈의 이야기 링크 실행"
-version: "0.1.1"
+version: "0.2.0"
 type: "sdlc/task"
-status: "ready"
+status: "in-progress"
 owner: "frontend-implementer"
 updated: "2026-12-25"
 artifact_id: "SPEC-0012-TSK-0001"
 parent_ids: ["SPEC-0012-PLAN-0001"]
 layer: "specs"
-lifecycle: "draft"
+lifecycle: "active"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Operator request on 2026-12-25: 블로그와 사업 사이트에는 위 두 권장안으로 이야기 링크의 Spec과 Plan 초안을 로컬에 작성"
+adoption: "Approved by the operator on 2026-12-25: 이야기 링크의 Spec과 Plan은 앞서 여쭌 대로 승인"
 ---
 
 # 홈의 이야기 링크 실행
@@ -32,7 +32,7 @@ SPEC-0012의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ### 입력과 전제
 
 - 기준 커밋: `4713977314` (`dev`)
-- 근거: 운영자의 2026-12-25 요청 "블로그와 사업 사이트에는 위 두 권장안으로 이야기 링크의 Spec과 Plan 초안을 로컬에 작성". Spec과 Plan은 아직 승인되지 않았으므로 구현을 시작하지 않습니다.
+- 승인: 운영자의 2026-12-25 지시 "이야기 링크의 Spec과 Plan은 앞서 여쭌 대로 승인". 바로 앞의 질문은 두 Spec과 Plan을 표에 적은 문구와 함께 승인하고 로컬 브랜치에서 구현을 시작할지를 물었습니다.
 
 ### 본문과 규칙
 
@@ -44,11 +44,15 @@ SPEC-0012의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Work Performed
 
-- 조사: 홈의 표지와 링크, 이야기 페이지의 검색 설정, 사이트맵 생성기와 시험 기간의 테스트를 읽고 초안을 썼습니다. 구현은 하지 않았습니다.
+- 조사: 홈의 표지와 링크, 이야기 페이지의 검색 설정, 사이트맵 생성기와 시험 기간의 테스트를 읽고 초안을 썼습니다.
+- 링크: 홈의 표지 아래, 최근 글 앞에 이야기로 가는 글자 링크를 두었습니다.
+- 검색: 이야기 페이지의 `noindex`를 빼고 사이트맵에 두 언어의 주소를 넣었습니다.
+- 테스트: 시험 기간의 계약을 확인하던 테스트를 새 계약에 맞게 고쳤습니다.
+- 문서: `DESIGN.md`와 `PRODUCT.md`가 새 상태를 설명합니다.
 
 ##### Blockers and Decisions
 
-Spec과 Plan의 승인을 기다립니다.
+막힌 일은 없습니다.
 
 #### Verification Evidence
 
@@ -85,7 +89,7 @@ Spec과 Plan의 승인을 기다립니다.
 
 ##### Next Owner
 
-운영자가 Spec과 Plan을 승인하면 `frontend-implementer`가 `SPEC-0012-PLAN-0001-WU-0001`을 시작합니다.
+운영자가 화면을 보고 병합과 수용을 정합니다.
 
 ## 적용과 확인
 
