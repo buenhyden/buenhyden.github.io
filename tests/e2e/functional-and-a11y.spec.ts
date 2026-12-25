@@ -80,6 +80,33 @@ test.describe("Functional flows", () => {
     await expect(modal.getByRole("option").first()).toBeVisible();
   });
 
+  test("Enter opens the best result, also when it is not an entry", async ({
+    page,
+  }) => {
+    await page.route("**/search-index.ko.json", async (route) => {
+      const index = await (await route.fetch()).json();
+      const entry = index.documents.find(
+        (d: { kind: string }) => d.kind === "entry",
+      );
+      const project = index.documents.find(
+        (d: { kind: string }) => d.kind === "project",
+      );
+      entry.body = "본문의 갈매기";
+      project.title = "갈매기";
+      await route.fulfill({ json: { ...index, documents: [entry, project] } });
+    });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.keyboard.press("Control+k");
+    const modal = page.getByRole("dialog");
+    const options = modal.getByRole("option");
+    await expect(options).toHaveCount(2);
+    await modal.getByRole("combobox").fill("갈매기");
+    await expect(options.first()).toContainText("갈매기");
+    await expect(options.first()).toHaveAttribute("aria-selected", "true");
+    await modal.getByRole("combobox").press("Enter");
+    await expect(page).toHaveURL(/\/ko\/pages\/projects\/[^/]+\/$/);
+  });
+
   for (const { path, query, note, found, tab, width, scheme } of [
     {
       path: "/",

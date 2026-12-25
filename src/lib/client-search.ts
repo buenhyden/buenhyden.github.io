@@ -89,6 +89,8 @@ export function searchSite(search: SiteSearch, query: string) {
   });
   return {
     matches,
+    /** The kinds by their best result, so that the best result of all can stand first. Empty without a query. */
+    kinds: query.trim() ? [...new Set(matches.map((m) => m.item.kind))] : [],
     similar:
       matches[0]?.matchType === "similar"
         ? [...new Set(matches.flatMap((match) => match.matchedTokens))]
