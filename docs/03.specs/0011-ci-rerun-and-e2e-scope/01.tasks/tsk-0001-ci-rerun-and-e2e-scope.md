@@ -1,6 +1,6 @@
 ---
 title: "CI 재실행과 브라우저 검사의 범위 실행"
-version: "0.9.0"
+version: "0.10.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "devops-implementer"
@@ -103,20 +103,20 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0011-AC-0001 | undecided | pending    | SPEC-0011-TSK-0001-EV-0020 | none     | none        | SPEC-0011-TSK-0001 | none          |
-| SPEC-0011-AC-0002 | undecided | pending    | SPEC-0011-TSK-0001-EV-0013 | none     | none        | SPEC-0011-TSK-0001 | none          |
-| SPEC-0011-AC-0003 | undecided | pending    | SPEC-0011-TSK-0001-EV-0013 | none     | none        | SPEC-0011-TSK-0001 | none          |
-| SPEC-0011-AC-0004 | undecided | pending    | SPEC-0011-TSK-0001-EV-0013 | none     | none        | SPEC-0011-TSK-0001 | none          |
-| SPEC-0011-AC-0005 | undecided | pending    | SPEC-0011-TSK-0001-EV-0018 | none     | none        | SPEC-0011-TSK-0001 | none          |
+| Criterion         | Intent    | Acceptance | Evidence                   | Decision                                                                                                      | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | --------- | ---------- | -------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0011-AC-0001 | accept    | accepted   | SPEC-0011-TSK-0001-EV-0020 | operator 2026-12-25: "SPEC-0011의 기준 1, 3, 5번을 3번의 버전 변경 예외까지 포함해 수용한 것으로 Task에 기록" | operator    | SPEC-0011-TSK-0001 | none          |
+| SPEC-0011-AC-0002 | undecided | pending    | SPEC-0011-TSK-0001-EV-0013 | none                                                                                                          | none        | SPEC-0011-TSK-0001 | none          |
+| SPEC-0011-AC-0003 | accept    | accepted   | SPEC-0011-TSK-0001-EV-0013 | operator 2026-12-25: "SPEC-0011의 기준 1, 3, 5번을 3번의 버전 변경 예외까지 포함해 수용한 것으로 Task에 기록" | operator    | SPEC-0011-TSK-0001 | none          |
+| SPEC-0011-AC-0004 | undecided | pending    | SPEC-0011-TSK-0001-EV-0013 | none                                                                                                          | none        | SPEC-0011-TSK-0001 | none          |
+| SPEC-0011-AC-0005 | accept    | accepted   | SPEC-0011-TSK-0001-EV-0018 | operator 2026-12-25: "SPEC-0011의 기준 1, 3, 5번을 3번의 버전 변경 예외까지 포함해 수용한 것으로 Task에 기록" | operator    | SPEC-0011-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-- PR #212는 운영자의 승인으로 `dev`에 병합했습니다(`b82e402191`). 기준의 수용은 운영자가 정합니다.
-- PR #213을 대신하는 PR은 병합 정책을 바꾸는 High 등급이므로 운영자가 최종 diff와 반례를 보고 병합을 정합니다.
-- AC-0003에서는 버전만 바꾸는 변경이 예외입니다. 이 예외를 받아들일지 수용할 때 정합니다.
-- 줄인 발행 PR 검사와 Dependabot의 빌드는 계약 테스트로만 확인했습니다. 다음 발행 PR과 의존성 PR에서 실제 실행을 봅니다.
+- 운영자가 2026-12-25에 AC-0001, AC-0003, AC-0005를 수용했습니다. 이 세 행은 이 기록을 담은 PR을 운영자가 병합할 때 효력이 생깁니다.
+- AC-0003은 예외 하나를 포함해 수용했습니다. 버전만 바꾸는 변경(릴리스 PR)은 배포를 일으키지만 배포 전 빌드와 브라우저 검사를 거치지 않습니다.
+- AC-0002와 AC-0004는 대기 중입니다. 줄인 발행 PR 검사와 Dependabot의 빌드는 계약 테스트로만 확인했으므로, 다음 발행 PR과 사이트에 영향을 주는 Dependabot PR의 실제 실행을 본 뒤 운영자가 정합니다.
+- PR #212(`b82e402191`)와 PR #213을 대신한 PR #214(`96c61bf14b`)는 운영자의 승인으로 `dev`에 병합했습니다. `main` 승격과 배포는 하지 않았습니다.
 
 #### Handoff
 
@@ -126,7 +126,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Next Owner
 
-운영자가 PR #213을 대신하는 PR을 보고 병합과 기준의 수용을 정합니다.
+`devops-implementer`가 다음 발행 PR과 Dependabot PR의 CI 실행을 증거로 더하고, 운영자가 AC-0002와 AC-0004의 수용을 정합니다.
 
 ## 적용과 확인
 
