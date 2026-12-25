@@ -142,6 +142,8 @@ export interface RenderedMarkdownResult {
   firstSectionEnd: number;
   headings: TocHeading[];
   plainText: string;
+  /** The text for the search index: with the code, without comments. */
+  searchText: string;
   media: HarmonizedMediaProps[];
   readingMinutes: number;
 }
@@ -831,6 +833,30 @@ export function normalizeInternalHref(
 const isSection = (node: Root["children"][number]) =>
   node.type === "element" && node.tagName === "h2";
 
+function stripMarkdown(prose: string): string {
+  return prose
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/[*_~>|#-]+/g, " ");
+}
+
+/** Keeps code as written, because readers search for names in it. A comment is not on the page, so it is not in the index. */
+export function toSearchText(markdownBody: string): string {
+  return markdownBody
+    .split(/(<!--[\s\S]*?-->|```[\s\S]*?```|`[^`]+`)/)
+    .map((part, i) => {
+      if (i % 2 === 0) return stripMarkdown(part);
+      if (part.startsWith("<!--")) return " ";
+      return part.startsWith("```")
+        ? part.replace(/^```.*|```$/g, " ")
+        : part.slice(1, -1);
+    })
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export async function renderSanitizedMarkdown(
   markdownBody: string,
   options: {
@@ -979,13 +1005,9 @@ export async function renderSanitizedMarkdown(
         children: tree.children.slice(0, tree.children.indexOf(secondSection)),
       }).length
     : html.length;
-  const plainText = markdownBody
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`[^`]+`/g, " ")
-    .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/^#{1,6}\s+/gm, "")
-    .replace(/[*_~>|#-]+/g, " ")
+  const plainText = stripMarkdown(
+    markdownBody.replace(/```[\s\S]*?```/g, " ").replace(/`[^`]+`/g, " "),
+  )
     .replace(/\s+/g, " ")
     .trim();
 
@@ -997,6 +1019,7 @@ export async function renderSanitizedMarkdown(
     firstSectionEnd,
     headings,
     plainText,
+    searchText: toSearchText(markdownBody),
     media,
     readingMinutes,
   };
@@ -1792,7 +1815,7 @@ export function buildStaticSearchIndex(
       date: entry.date,
       tags: entry.tags,
       headings: entry.rendered.headings.map((h) => h.heading),
-      body: entry.rendered.plainText,
+      body: entry.rendered.searchText,
     });
   }
 
@@ -1809,7 +1832,7 @@ export function buildStaticSearchIndex(
       date: proj.date,
       tags: [...proj.stack, proj.domain, proj.legacySlug].filter(Boolean),
       headings: proj.rendered.headings.map((h) => h.heading),
-      body: proj.rendered.plainText,
+      body: proj.rendered.searchText,
     });
   }
 
@@ -1830,7 +1853,7 @@ export function buildStaticSearchIndex(
         ...skill.tiers.learning,
       ],
       headings: skill.rendered.headings.map((h) => h.heading),
-      body: skill.rendered.plainText,
+      body: skill.rendered.searchText,
     });
   }
 
@@ -1865,7 +1888,7 @@ export function buildStaticSearchIndex(
       date: page.date,
       tags: [page.slug],
       headings: page.rendered.headings.map((h) => h.heading),
-      body: page.rendered.plainText,
+      body: page.rendered.searchText,
     });
   }
 

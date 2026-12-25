@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   openSearchIndex,
   SEARCH_INDEX_VERSION,
+  SEARCH_SYNONYMS,
   searchSite,
   type StaticSearchDocument,
 } from "@/lib/client-search";
+import { toSearchText } from "@/lib/content-loader";
 import { resolveContextualStream, type StreamEntryStub } from "@/lib/streams";
 
 const doc = (
@@ -69,6 +71,35 @@ describe("the search of the site", () => {
     expect(find("없는낱말")).toEqual({ slugs: [], similar: [] });
   });
 
+  it("names the words of every similar document, not only of the first", () => {
+    const site = openSearchIndex(
+      indexOf([
+        doc("index", { title: "인덱스 순서" }),
+        doc("edition", { body: "새 에디션 안내" }),
+      ]),
+      "ko",
+    )!;
+    expect(searchSite(site, "ㅇㄷㅅ").similar).toEqual(["인덱스", "에디션"]);
+  });
+
+  it.each(SEARCH_SYNONYMS.map((words) => [words]))(
+    "finds a document with one of %j by each of the others",
+    (words) => {
+      for (const written of words) {
+        const site = openSearchIndex(
+          indexOf([doc("found", { title: written }), doc("other", {})]),
+          "ko",
+        )!;
+        for (const word of words) {
+          expect(
+            searchSite(site, word).matches.map(({ item }) => item.slug),
+            `${word} for ${written}`,
+          ).toEqual(["found"]);
+        }
+      }
+    },
+  );
+
   it("lists every document for an empty query", () => {
     expect(find("").slugs).toHaveLength(7);
   });
@@ -92,6 +123,19 @@ describe("the search of the site", () => {
     expect(openSearchIndex(null, "ko")).toBeNull();
   });
 });
+
+describe("the text of a post in the index", () => {
+  it("keeps the code as written and leaves comments out", () => {
+    expect(
+      toSearchText(
+        "## 확인\n\n실제 행은 `EXPLAIN ANALYZE`로 봅니다. [문서](https://example.com)\n\n<!-- 메모 `비밀` -->\n\n```ts\nconst max_tokens = 1;\n```\n",
+      ),
+    ).toBe(
+      "확인 실제 행은 EXPLAIN ANALYZE로 봅니다. 문서 const max_tokens = 1;",
+    );
+  });
+});
+
 describe("Contextual Prev/Next Stream Resolution (?from=all vs ?from=<topic>)", () => {
   const entries: StreamEntryStub[] = [
     { slug: "e1", title: "Tech 1", topic: "tech", date: "2026-10-04" },

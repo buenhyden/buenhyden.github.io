@@ -135,12 +135,12 @@ test.describe("Functional flows", () => {
         await modal.evaluate((el) => el.scrollWidth - el.clientWidth),
       ).toBeLessThanOrEqual(0);
 
-      await modal
-        .getByRole("button", { name: tab, exact: false })
-        .first()
-        .click();
-      expect(await options.count()).toBeGreaterThan(0);
-      expect(await options.count()).toBeLessThanOrEqual(count);
+      const scope = modal.getByRole("button", { name: tab }).first();
+      const inScope = Number((await scope.innerText()).match(/\d+$/)?.[0]);
+      expect(inScope).toBeGreaterThan(0);
+      expect(inScope).toBeLessThan(count);
+      await scope.click();
+      await expect(options).toHaveCount(inScope);
       await modal.getByRole("combobox").press("Enter");
       await expect(page).toHaveURL(new RegExp(`/${locale}/(entries|pages)/`));
     });

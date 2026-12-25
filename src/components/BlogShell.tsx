@@ -598,7 +598,7 @@ function BlogShellInner({
         resultsLabel={(count) => `${dict.search.resultsPrefix} ${count}`}
         resultsNote={
           similar.length > 0
-            ? `${dict.search.similarPrefix} ${similar.join(", ")}`
+            ? `${dict.search.similarPrefix} ${similar.slice(0, 3).join(", ")}${similar.length > 3 ? " …" : ""}`
             : undefined
         }
         footerLeftHint={dict.search.footerHint}

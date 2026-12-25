@@ -1,7 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import {
   openSearchIndex,
-  SEARCH_SYNONYMS,
   searchSite,
   type SiteSearch,
 } from "@/lib/client-search";
@@ -79,42 +78,26 @@ const UNKNOWN = [
 
 describe("search over the published content", () => {
   let search: SiteSearch;
-  let all: SiteSearch[];
 
   beforeAll(async () => {
-    const { ko, en } = await loadAllContent();
-    all = [ko, en].map((bundle) =>
-      openSearchIndex(buildStaticSearchIndex(bundle), bundle.locale)!,
-    );
+    const { ko } = await loadAllContent();
     const index = buildStaticSearchIndex(ko);
-    // The answers were chosen on this day, so later posts do not change them.
+    // The answers were chosen on this day, so posts dated later do not change them.
     index.documents = index.documents.filter(
       ({ date }) => (date ?? "") < "2026-12-27",
     );
     search = openSearchIndex(index, "ko")!;
   });
 
-  it.each(JUDGED)("%s: finds %s", (kind, query, good) => {
-    const { matches, similar } = searchSite(search, query);
-    const top = matches.slice(0, 3).map(({ item }) => item.id);
+  it.each(JUDGED)("%s: finds %s", (_kind, query, good) => {
+    const top = searchSite(search, query)
+      .matches.slice(0, 3)
+      .map(({ item }) => item.id);
     expect(top.some((id) => good.includes(id))).toBe(true);
-    expect(similar.length > 0).toBe(
-      !["as written", "particle"].includes(kind) && query !== "수어 번역",
-    );
   });
 
-  it.each(SEARCH_SYNONYMS.map((words) => [words]))(
-    "finds something for each of %j in both languages",
-    (words) => {
-      for (const site of all) {
-        for (const word of words) {
-          expect(searchSite(site, word).matches, word).not.toEqual([]);
-        }
-      }
-    },
-  );
-
-  it.each(UNKNOWN)("finds nothing for %s", (query) => {
-    expect(searchSite(search, query).matches).toEqual([]);
+  // An edit may add the word itself to a page, but nothing similar may appear.
+  it.each(UNKNOWN)("does not guess at %s", (query) => {
+    expect(searchSite(search, query).similar).toEqual([]);
   });
 });

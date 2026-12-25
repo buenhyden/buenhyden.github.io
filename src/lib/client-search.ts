@@ -82,7 +82,7 @@ export function openSearchIndex(
   );
 }
 
-/** All results, best first. `similar` holds the words found instead when no document has every word of the query. */
+/** All results, best first. `similar` holds the words found instead in any of them when no document has every word of the query. */
 export function searchSite(search: SiteSearch, query: string) {
   const matches = queryWeightedLocaleSearchIndex(search, query, {
     synonyms: SEARCH_SYNONYMS,
@@ -90,6 +90,8 @@ export function searchSite(search: SiteSearch, query: string) {
   return {
     matches,
     similar:
-      matches[0]?.matchType === "similar" ? matches[0].matchedTokens : [],
+      matches[0]?.matchType === "similar"
+        ? [...new Set(matches.flatMap((match) => match.matchedTokens))]
+        : [],
   };
 }
