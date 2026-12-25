@@ -1,18 +1,18 @@
 ---
 title: "사이트 검색의 교체 실행"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/task"
-status: "draft"
+status: "ready"
 owner: "frontend-implementer"
 updated: "2026-12-26"
 artifact_id: "SPEC-0014-TSK-0001"
 parent_ids: ["SPEC-0014-PLAN-0001"]
 layer: "specs"
-lifecycle: "draft"
+lifecycle: "active"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Draft on the operator's request of 2026-12-26; not approved"
+adoption: "Approved by the operator on 2026-12-26: Spec과 Plan(SPEC-0014)을 승인된 것으로 기록"
 ---
 
 # 사이트 검색의 교체 실행
@@ -31,8 +31,8 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ### 입력과 전제
 
-- 기준 커밋: `2036722e7d` (`dev`)
-- 근거: 운영자의 2026-12-26 지시 "검색 교체의 Spec 초안을 로컬에 쓴다". Spec과 Plan은 아직 승인되지 않았으므로 구현을 시작하지 않습니다.
+- 기준 커밋: `fd80bd3a22` (`dev`)
+- 승인: 운영자의 2026-12-26 지시 "검색 교체의 Spec과 Plan(SPEC-0014)을 승인된 것으로 기록한 뒤, 검색 교체를 로컬 브랜치에서 구현". 푸시와 PR은 포함하지 않습니다.
 
 ### 본문과 규칙
 
@@ -48,7 +48,7 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Blockers and Decisions
 
-- Spec과 Plan의 승인을 기다립니다.
+- Spec과 Plan이 승인되어 구현을 시작합니다.
 
 #### Verification Evidence
 
@@ -88,7 +88,7 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Next Owner
 
-운영자가 Spec과 Plan을 승인하면 `frontend-implementer`가 `SPEC-0014-PLAN-0001-WU-0001`을 시작합니다.
+`frontend-implementer`가 `SPEC-0014-PLAN-0001-WU-0001`을 진행합니다.
 
 ## 적용과 확인
 

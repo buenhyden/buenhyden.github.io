@@ -1,8 +1,8 @@
 ---
 title: "사이트 검색의 교체"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/spec"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-26"
 artifact_id: "SPEC-0014"
@@ -10,7 +10,7 @@ layer: "specs"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Draft on the operator's request of 2026-12-26; not approved"
+adoption: "Approved by the operator on 2026-12-26: Spec과 Plan(SPEC-0014)을 승인된 것으로 기록"
 ---
 
 # 사이트 검색의 교체
@@ -63,7 +63,7 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 
 방문자가 띄어쓰기, 오타, 초성, 덜 쓴 말로도 글을 찾게 하고, 이 저장소가 따로 가진 검색 코드를 없앱니다.
 
-이 변경은 [REQ-0006](../../01.requirements/0006-full-blog-redesign-ia.md)의 한 요구를 고칩니다. 이 Spec의 승인은 아래 문구의 승인을 포함합니다.
+이 변경은 [REQ-0006](../../01.requirements/0006-full-blog-redesign-ia.md)의 한 요구를 고칩니다. 운영자가 이 Spec과 함께 아래 문구를 승인했습니다.
 
 | 요구             | 지금                                                                                              | 바꾼 뒤                                                                                                                                                                                   |
 | ---------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

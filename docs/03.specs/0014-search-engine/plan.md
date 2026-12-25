@@ -1,8 +1,8 @@
 ---
 title: "사이트 검색의 교체 구현 계획"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/plan"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-26"
 artifact_id: "SPEC-0014-PLAN-0001"
@@ -11,7 +11,7 @@ layer: "specs"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Draft on the operator's request of 2026-12-26; not approved"
+adoption: "Approved by the operator on 2026-12-26: Spec과 Plan(SPEC-0014)을 승인된 것으로 기록"
 ---
 
 # 사이트 검색의 교체 구현 계획
