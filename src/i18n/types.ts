@@ -208,6 +208,7 @@ export interface BlogDictionary {
     errorTitle: string;
     retryLabel: string;
     resultsPrefix: string;
+    similarPrefix: string;
     footerHint: string;
   };
   footer: {

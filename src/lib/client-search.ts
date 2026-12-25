@@ -1,168 +1,97 @@
 /**
- * Client-safe Weighted Multi-Token AND Search with Korean Particle Stripping (`src/lib/client-search.ts`).
- * Zero Node.js built-ins so browser CommandPaletteModal runs directly over
- * static `/search-index.ko.json` or `/search-index.en.json`, reusing
- * `@buenhyden/design-system/core/search` for normalization and core particle stripping.
+ * Search of the site in the browser (`src/lib/client-search.ts`).
+ * The engine is `@buenhyden/design-system/core/search`; this module owns the
+ * shape of `/search-index.{ko,en}.json` and the synonyms. No Node.js built-ins.
  */
 
 import {
-  normalizeLocaleSearchText,
-  stripKoreanParticles,
+  createWeightedLocaleSearchIndex,
+  queryWeightedLocaleSearchIndex,
+  type WeightedLocaleSearchIndex,
 } from "@buenhyden/design-system/core/search";
+import type { ExperienceTrack, LocaleCode, TopicId } from "./content-loader";
 
-export type ClientLocaleCode = "ko" | "en";
+/** Raise it when the shape changes: the browser may still hold the file of the last deployment. */
+export const SEARCH_INDEX_VERSION = "4.0.0";
 
-export interface ClientSearchDocument {
+export interface StaticSearchDocument {
   id: string;
   kind: "entry" | "project" | "skill" | "experience" | "page";
-  locale: ClientLocaleCode;
+  locale: LocaleCode;
   slug: string;
   url: string;
   title: string;
   summary: string;
-  topic?: string;
+  topic?: TopicId;
   domain?: string;
-  track?: string;
+  track?: ExperienceTrack;
   date?: string;
   tags: string[];
   headings: string[];
-  tokens: {
-    title: string[];
-    tags: string[];
-    headings: string[];
-    summary: string[];
-    body: string[];
-  };
+  body: string;
 }
 
-export interface ClientStaticSearchIndex {
-  version: string;
-  locale: ClientLocaleCode;
-  weights: {
-    title: number;
-    tags: number;
-    headings: number;
-    summary: number;
-    body: number;
-  };
+export interface StaticSearchIndex {
+  version: typeof SEARCH_INDEX_VERSION;
+  locale: LocaleCode;
   documentCount: number;
-  documents: ClientSearchDocument[];
+  documents: StaticSearchDocument[];
 }
 
-export interface ClientSearchResult {
-  document: ClientSearchDocument;
-  score: number;
-}
+type SiteSearchItem = StaticSearchDocument & {
+  group: StaticSearchDocument["kind"];
+  subtitle: string;
+};
+export type SiteSearch = WeightedLocaleSearchIndex<SiteSearchItem>;
 
-/**
- * Extended compound Korean particles beyond the core 22-suffix list shipped in
- * `@buenhyden/design-system/core/search`.
- */
-const EXTENDED_KOREAN_PARTICLES = [
-  "에서는",
-  "으로는",
-  "에게는",
-  "한테는",
-  "부터는",
-  "까지는",
-  "에서도",
-  "으로도",
-  "에게도",
-  "입니다",
-  "합니다",
-  "같이",
-  "마다",
-  "밖에",
-  "조차",
-  "마저",
-  "이나",
-  "이랑",
-  "이며",
-  "이라",
-  "랑",
-  "나",
+/** Names in the content that readers also write in the other script. */
+export const SEARCH_SYNONYMS: readonly (readonly string[])[] = [
+  ["kubernetes", "k8s", "쿠버네티스"],
+  ["docker", "도커"],
+  ["python", "파이썬"],
+  ["linux", "리눅스"],
+  ["prometheus", "프로메테우스"],
+  ["grafana", "그라파나"],
+  ["kafka", "카프카"],
+  ["redis", "레디스"],
+  ["django", "장고"],
+  ["react", "리액트"],
+  ["typescript", "타입스크립트"],
 ];
 
-const HANGUL_RE = /^[\uAC00-\uD7A3]+$/;
-const SPLIT_RE = /[\s·•,./:;()[\]{}<>!?'"`~@#$%^&*+=|\\—–-]+/u;
-
-export function stripKoreanParticlesClient(raw: string): string {
-  const norm = normalizeLocaleSearchText(raw);
-  if (!norm || !HANGUL_RE.test(norm)) return norm;
-  for (const p of EXTENDED_KOREAN_PARTICLES) {
-    if (norm.endsWith(p) && norm.length - p.length >= 2) {
-      return norm.slice(0, norm.length - p.length);
-    }
+/** Prepares a loaded index, or returns null when it is not the one of this version and language. */
+export function openSearchIndex(
+  data: unknown,
+  locale: LocaleCode,
+): SiteSearch | null {
+  const index = data as Partial<StaticSearchIndex> | null;
+  if (
+    index?.version !== SEARCH_INDEX_VERSION ||
+    index.locale !== locale ||
+    !Array.isArray(index.documents)
+  ) {
+    return null;
   }
-  return stripKoreanParticles(norm);
-}
-
-function tokenizeQuery(raw: string, locale: ClientLocaleCode): string[] {
-  const norm = normalizeLocaleSearchText(raw);
-  if (!norm) return [];
-  const out = new Set<string>();
-  for (const part of norm.split(SPLIT_RE)) {
-    const clean = part.trim();
-    if (!clean) continue;
-    out.add(locale === "ko" ? stripKoreanParticlesClient(clean) : clean);
-  }
-  return Array.from(out);
-}
-
-function matchField(token: string, fieldTokens: readonly string[]): number {
-  for (const cand of fieldTokens) {
-    if (cand === token) return 1.0;
-  }
-  for (const cand of fieldTokens) {
-    if (cand.startsWith(token) || cand.includes(token)) return 0.85;
-  }
-  return 0;
-}
-
-export function queryClientStaticIndex(
-  index: ClientStaticSearchIndex,
-  rawQuery: string,
-  limit = 20,
-): ClientSearchResult[] {
-  const tokens = tokenizeQuery(rawQuery, index.locale);
-  if (tokens.length === 0) {
-    return index.documents
-      .slice(0, limit)
-      .map((document) => ({ document, score: 0 }));
-  }
-
-  const w = index.weights;
-  const ranked: ClientSearchResult[] = [];
-
-  for (const doc of index.documents) {
-    if (doc.locale !== index.locale) continue;
-    let score = 0;
-    let allMatched = true;
-
-    for (const tok of tokens) {
-      const s =
-        w.title * matchField(tok, doc.tokens.title) +
-        w.tags * matchField(tok, doc.tokens.tags) +
-        w.headings * matchField(tok, doc.tokens.headings) +
-        w.summary * matchField(tok, doc.tokens.summary) +
-        w.body * matchField(tok, doc.tokens.body);
-      if (s === 0) {
-        allMatched = false;
-        break;
-      }
-      score += s;
-    }
-
-    if (allMatched) {
-      ranked.push({ document: doc, score });
-    }
-  }
-
-  ranked.sort(
-    (a, b) =>
-      b.score - a.score ||
-      (b.document.date ?? "").localeCompare(a.document.date ?? "") ||
-      a.document.slug.localeCompare(b.document.slug, "en"),
+  return createWeightedLocaleSearchIndex(
+    index.documents.map((doc) => ({
+      ...doc,
+      group: doc.kind,
+      subtitle: doc.summary,
+    })),
+    locale,
   );
-  return ranked.slice(0, limit);
+}
+
+/** All results, best first. `similar` holds the words found instead in any of them when no document has every word of the query. */
+export function searchSite(search: SiteSearch, query: string) {
+  const matches = queryWeightedLocaleSearchIndex(search, query, {
+    synonyms: SEARCH_SYNONYMS,
+  });
+  return {
+    matches,
+    similar:
+      matches[0]?.matchType === "similar"
+        ? [...new Set(matches.flatMap((match) => match.matchedTokens))]
+        : [],
+  };
 }

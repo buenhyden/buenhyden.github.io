@@ -1,10 +1,10 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.4.8"
+version: "2.4.9"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-24"
+updated: "2026-12-26"
 artifact_id: "PROD-AD-0006"
 adoption: "updated to reflect the renewed standalone bilingual blog (SPEC-0003) after business-site and API separation into hy-business.web"
 layer: "architecture"
@@ -82,7 +82,7 @@ identity is owned by [DESIGN.md](../../../DESIGN.md) and
 - Search runs entirely in the browser via `CommandPaletteModal` (`⌘K`) over
   prebuild-generated `public/search-index.ko.json` and
   `public/search-index.en.json` (`scripts/content/generate-static-seo-and-search.mjs`,
-  `src/lib/client-search.ts`).
+  `src/lib/client-search.ts`), with the engine of `@buenhyden/design-system/core/search`.
 - This repository builds and deploys the production artifact from `main`
   (`.github/workflows/pages-build-deploy.yml`) with zero repository secrets.
 - Comments optionally use GitHub Discussions via Giscus, and optional AdSense

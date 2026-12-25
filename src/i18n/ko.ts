@@ -260,6 +260,7 @@ export const koDictionary: BlogDictionary = {
     errorTitle: "검색을 불러오지 못했습니다",
     retryLabel: "다시 시도",
     resultsPrefix: "검색 결과:",
+    similarPrefix: "꼭 맞는 결과가 없어 비슷한 결과를 보여 드립니다:",
     footerHint: "↑↓ 이동 · Enter 열기 · Esc 닫기",
   },
   footer: {
