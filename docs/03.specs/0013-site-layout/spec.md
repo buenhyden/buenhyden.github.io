@@ -1,8 +1,8 @@
 ---
 title: "블로그 화면의 배치"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/spec"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-25"
 artifact_id: "SPEC-0013"
@@ -10,7 +10,7 @@ layer: "specs"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Draft from the operator's layout choices of 2026-12-25, relayed by the design system session; not approved"
+adoption: "Approved by the operator on 2026-12-25: 이 Spec과 Plan을 승인"
 ---
 
 # 블로그 화면의 배치
@@ -50,7 +50,7 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 
 [REQ-0006](../../01.requirements/0006-full-blog-redesign-ia.md)의 화면 요구를 지키면서, 방문자가 대표 글, 연재, 지난 기록과 경력을 더 쉽게 찾게 합니다.
 
-이 변경은 REQ-0006의 두 요구를 아래처럼 고칩니다. 이 Spec의 승인이 두 문구의 승인입니다.
+이 변경은 REQ-0006의 두 요구를 아래처럼 고칩니다. 운영자가 이 Spec과 함께 두 문구를 승인했습니다.
 
 | 요구             | 지금                                              | 바꾼 뒤                                                                                                             |
 | ---------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |

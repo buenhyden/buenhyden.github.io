@@ -1,17 +1,17 @@
 ---
 title: "블로그 화면의 배치 실행"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/task"
 owner: "frontend-implementer"
 updated: "2026-12-25"
 artifact_id: "SPEC-0013-TSK-0001"
 parent_ids: ["SPEC-0013-PLAN-0001"]
 layer: "specs"
-lifecycle: "draft"
+lifecycle: "active"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Draft from the operator's layout choices of 2026-12-25, relayed by the design system session; not approved"
+adoption: "Approved by the operator on 2026-12-25: 이 Spec과 Plan을 승인"
 ---
 
 # 블로그 화면의 배치 실행
@@ -31,7 +31,7 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ### 입력과 전제
 
 - 기준 커밋: `1dd8a98ac7` (`dev`)
-- 근거: 운영자가 2026-12-25에 고른 배치 스무 가지. 디자인 시스템 작업 세션이 전했습니다. Spec과 Plan은 아직 승인되지 않았으므로 구현을 시작하지 않습니다.
+- 승인: 운영자의 2026-12-25 지시 "이 Spec과 Plan을 승인하시고, 문서를 커밋하고, 부품 세 가지를 요청하는 이슈를 hy.design-system 저장소에 올린 뒤, 로컬 브랜치에서 첫 화면 구현을 시작". 푸시, PR, 병합과 배포는 따로 승인받습니다.
 
 ### 본문과 규칙
 
@@ -47,16 +47,16 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 | Item   | Work Unit                   | Owner                | Status | Blocker |
 | ------ | --------------------------- | -------------------- | ------ | ------- |
-| ITEM-1 | SPEC-0013-PLAN-0001-WU-0001 | frontend-implementer | draft  | none    |
-| ITEM-2 | SPEC-0013-PLAN-0001-WU-0002 | frontend-implementer | draft  | none    |
-| ITEM-3 | SPEC-0013-PLAN-0001-WU-0003 | frontend-implementer | draft  | none    |
-| ITEM-4 | SPEC-0013-PLAN-0001-WU-0004 | frontend-implementer | draft  | none    |
-| ITEM-5 | SPEC-0013-PLAN-0001-WU-0005 | frontend-implementer | draft  | none    |
+| ITEM-1 | SPEC-0013-PLAN-0001-WU-0001 | frontend-implementer | ready  | none    |
+| ITEM-2 | SPEC-0013-PLAN-0001-WU-0002 | frontend-implementer | ready  | none    |
+| ITEM-3 | SPEC-0013-PLAN-0001-WU-0003 | frontend-implementer | ready  | none    |
+| ITEM-4 | SPEC-0013-PLAN-0001-WU-0004 | frontend-implementer | ready  | none    |
+| ITEM-5 | SPEC-0013-PLAN-0001-WU-0005 | frontend-implementer | ready  | none    |
 
 ##### Blockers and Decisions
 
-- Spec과 Plan의 승인을 기다립니다.
-- 디자인 시스템 3.7.0에 모자란 부품 세 가지는 Plan의 Shared Resources에 있습니다. 아직 이슈로 알리지 않았습니다.
+- Spec과 Plan이 승인되어 `ITEM-1`부터 시작합니다.
+- 디자인 시스템 3.7.0에 모자란 부품 세 가지는 Plan의 Shared Resources에 있습니다. `hy.design-system` 이슈 151번으로 알렸습니다.
 
 #### Verification Evidence
 
@@ -104,7 +104,7 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Next Owner
 
-운영자가 Spec과 Plan을 승인하면 `frontend-implementer`가 `SPEC-0013-PLAN-0001-WU-0001`을 시작합니다.
+`frontend-implementer`가 `SPEC-0013-PLAN-0001-WU-0001`을 진행합니다.
 
 ## 적용과 확인
 

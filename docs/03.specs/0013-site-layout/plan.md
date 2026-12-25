@@ -1,8 +1,8 @@
 ---
 title: "블로그 화면의 배치 구현 계획"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/plan"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-25"
 artifact_id: "SPEC-0013-PLAN-0001"
@@ -11,7 +11,7 @@ layer: "specs"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Draft from the operator's layout choices of 2026-12-25, relayed by the design system session; not approved"
+adoption: "Approved by the operator on 2026-12-25: 이 Spec과 Plan을 승인"
 ---
 
 # 블로그 화면의 배치 구현 계획
@@ -49,7 +49,7 @@ adoption: "Draft from the operator's layout choices of 2026-12-25, relayed by th
 
 - 글 카드는 첫 화면, 기록 목록, 글 화면이 함께 씁니다. `WU-0001`이 만들고 뒤의 단위가 씁니다.
 - `src/i18n`의 사전은 모든 단위가 고칩니다. 차례로 작업해 충돌을 피합니다.
-- 디자인 시스템 3.7.0에 모자란 부품은 아래와 같습니다. 구현 전에 이슈로 알리고, 새 버전이 나오면 받습니다.
+- 디자인 시스템 3.7.0에 모자란 부품은 아래와 같습니다. `hy.design-system` 이슈 151번으로 알렸고, 새 버전이 나오면 받습니다.
 
 | 부품             | 쓰는 곳              | 3.7.0에서 모자란 점                                                                        |
 | ---------------- | -------------------- | ------------------------------------------------------------------------------------------ |
