@@ -1,5 +1,48 @@
 # Changelog
 
+## [0.14.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.13.0...buenhyden.github.io-v0.14.0) (2026-12-25)
+
+
+### Features
+
+* **blog:** describe and test the profile pages ([697cbac](https://github.com/buenhyden/buenhyden.github.io/commit/697cbac28819dfa6a28cd731ad8f926adade66bf))
+* **blog:** group the career by year ([dc8b4dd](https://github.com/buenhyden/buenhyden.github.io/commit/dc8b4dd6233c5f2383033b991c94f279e23c324f))
+* **blog:** group the career by year ([6f755c8](https://github.com/buenhyden/buenhyden.github.io/commit/6f755c8bf8238e310a55adfa1316b9c28a77e5ff))
+* **blog:** introduce a series with its first parts ([207fdd6](https://github.com/buenhyden/buenhyden.github.io/commit/207fdd6ae78bc31b356c7f44624d100345c482a2))
+* **blog:** introduce a series with its first parts on the home page ([5d2b5d5](https://github.com/buenhyden/buenhyden.github.io/commit/5d2b5d5cfc7282492a40ea8ae895d0fbf350f805))
+* **blog:** lay out the project, skill and about pages anew ([fd80bd3](https://github.com/buenhyden/buenhyden.github.io/commit/fd80bd3a22e3aed8ba6d8e83ffde53956aee7d01))
+* **blog:** lay out the project, skill and about pages anew ([d7b6b80](https://github.com/buenhyden/buenhyden.github.io/commit/d7b6b80d7fba9af2568ce62b18ed3e489813c888))
+* **blog:** lead the home page with a featured entry and picked entries ([b9efa6e](https://github.com/buenhyden/buenhyden.github.io/commit/b9efa6e22b017a76284fb40d88a9b231fd857d1f))
+* **blog:** lead the home page with a featured entry and picked entries ([8b062af](https://github.com/buenhyden/buenhyden.github.io/commit/8b062afa69bd6b7eae3c87d6ba336f1b7b7736cb))
+* **blog:** search with the design system engine ([8c618ee](https://github.com/buenhyden/buenhyden.github.io/commit/8c618ee891d3b4c5517136b7ea42982e639a0fdc))
+* **blog:** search with the design system engine ([0a78e25](https://github.com/buenhyden/buenhyden.github.io/commit/0a78e25c0ff2ff087c88800abdf4b9dc34f72dce))
+* **blog:** show key points, a topic block and related entries on an entry ([2036722](https://github.com/buenhyden/buenhyden.github.io/commit/2036722e7d603cd12966be810f2494a65d8fcca7))
+* **blog:** show key points, a topic block and related entries on an entry ([96559f1](https://github.com/buenhyden/buenhyden.github.io/commit/96559f1eade2313d82e236a4fe78844171248a7a))
+* **blog:** show the archive as entries, series and tags ([d5624b9](https://github.com/buenhyden/buenhyden.github.io/commit/d5624b9d465007ea96331f622c70eaf7da9f64e8))
+* **blog:** show the archive as entries, series and tags ([f6adf26](https://github.com/buenhyden/buenhyden.github.io/commit/f6adf264827b32e909ec85b189325b0886f7dc1b))
+* **blog:** update the design system to 3.8.0 ([4468c36](https://github.com/buenhyden/buenhyden.github.io/commit/4468c36cf87a657e28c0a0daa89bf7ed68769bea))
+* **blog:** update the design system to 3.8.0 ([47a0c05](https://github.com/buenhyden/buenhyden.github.io/commit/47a0c05425365f0a14d47bead32fe76e68e847c8))
+
+
+### Bug Fixes
+
+* **blog:** bring a career result back into view when its list grows ([96bafab](https://github.com/buenhyden/buenhyden.github.io/commit/96bafab9b4a3d0b65459bc00627b8252c86a9366))
+* **blog:** close the findings of the release review ([f508a03](https://github.com/buenhyden/buenhyden.github.io/commit/f508a035ac85409b8a2deb10ddf505fa32516d63))
+* **blog:** close the review findings of the entry page ([857925c](https://github.com/buenhyden/buenhyden.github.io/commit/857925c6781dedc47c9b303e129a63039f672afe))
+* **blog:** close the review findings of the home page ([f8c09a1](https://github.com/buenhyden/buenhyden.github.io/commit/f8c09a16fb15f725fe18575bbefbc0800e5d3fc9))
+* **blog:** close the review findings of the profile pages ([8c3ecd0](https://github.com/buenhyden/buenhyden.github.io/commit/8c3ecd02b22a226db5ac2e9ff4ed14b4ea6cdf57))
+* **blog:** count the whole career and check its periods ([bdffba7](https://github.com/buenhyden/buenhyden.github.io/commit/bdffba771ee39dad712fd625b8785b03ec5735c2))
+* **blog:** keep the place of the reader when Back opens an entry ([1777dd8](https://github.com/buenhyden/buenhyden.github.io/commit/1777dd862a44ebc5b5538508a9facea0399f37b3))
+* **blog:** leave a reader who scrolled before the scripts arrive ([c39be37](https://github.com/buenhyden/buenhyden.github.io/commit/c39be37d59e10af1a438dfa386a3b3a2175401d1))
+* **blog:** name each route map after its series ([2d5a925](https://github.com/buenhyden/buenhyden.github.io/commit/2d5a925cbcb99f1090cfbb0780da746247602578))
+* **blog:** name every similar word and keep code in the search index ([955e5fb](https://github.com/buenhyden/buenhyden.github.io/commit/955e5fb6534291f57e3f448f1214c5aa6bc3cafd))
+* **blog:** open a new address at its target in WebKit ([36b8b33](https://github.com/buenhyden/buenhyden.github.io/commit/36b8b33723493e1eb265b42a0ce1b185f1ce680f))
+* **blog:** open a new address at its target in WebKit ([3eca17a](https://github.com/buenhyden/buenhyden.github.io/commit/3eca17af2abd0c60a528554a71c5c494475d6bc3))
+* **blog:** raise the night contrast of the story ([1bf725d](https://github.com/buenhyden/buenhyden.github.io/commit/1bf725dd43df34777da30f38cd0641eae85001f6))
+* **blog:** raise the night contrast of the story ([5329e02](https://github.com/buenhyden/buenhyden.github.io/commit/5329e0219cbae8f9648ded7abb66cd879bf52af2))
+* **blog:** read the search text with the parser of the page ([a16efde](https://github.com/buenhyden/buenhyden.github.io/commit/a16efde4caae739b76a568eb32611f22c6c73386))
+* **blog:** stay at a linked phrase and after a scroll without events ([be12fb1](https://github.com/buenhyden/buenhyden.github.io/commit/be12fb160f795df246660a740e80ce3231491cb4))
+
 ## [0.13.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.12.1...buenhyden.github.io-v0.13.0) (2026-12-25)
 
 
