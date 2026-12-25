@@ -52,6 +52,8 @@ export interface BlogDictionary {
     seriesHeading: string;
     /** Follows the number directly, so it carries its own space. */
     seriesPartsSuffix: string;
+    seriesStart: string;
+    seriesRoute: string;
     featuredProjectsKicker: string;
     featuredProjectsHeading: string;
     viewAllProjects: string;

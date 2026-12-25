@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, ArrowUpRight, Layers } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   ActionButton,
   AppLink as Link,
@@ -21,14 +21,18 @@ import type {
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
 import { homeEntries } from "@/lib/home";
-import { partLabel, publishedParts } from "@/lib/series";
+import { partLabel, readableSeries } from "@/lib/series";
 import { EntryCard, FeaturedEntryCard } from "./EntryCard";
+import { SeriesIntro } from "./SeriesIntro";
 
 // Keeps the timber window jamb in frame on portrait phones.
 const HERO_FOCAL = "object-[70%_56%] md:object-[60%_center] lg:object-center";
 
 /** Fewer topics than this are no choice, so the section stays away. */
 const MIN_TOPICS = 3;
+
+/** The parts of a series that its card shows. */
+const HOME_PARTS = 3;
 
 export interface HomeLandingViewProps {
   locale: LocaleCode;
@@ -67,9 +71,7 @@ export function HomeLandingView({
   featuredProjects,
   topicCounts,
 }: HomeLandingViewProps) {
-  const seriesWithParts = series
-    .map((item) => ({ ...item, parts: publishedParts(item, entries) }))
-    .filter((item) => item.parts.length > 1);
+  const seriesWithParts = readableSeries(series, entries);
   const { featured, picked } = homeEntries(entries);
   const cardOf = (entry: LoadedEntry) => ({
     locale,
@@ -202,43 +204,18 @@ export function HomeLandingView({
             >
               {dict.home.seriesHeading}
             </h2>
-            <div className="grid grid-cols-1 gap-5">
-              {seriesWithParts.map(({ parts, ...s }) => (
-                <div
-                  key={s.slug}
-                  data-category={s.topic}
-                  className="rounded-2xl border border-rim bg-canvas-subtle/50 p-6 sm:p-7"
-                >
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-secondary">
-                    <Layers className="h-3.5 w-3.5 text-category" />
-                    <span>{dict.topics[s.topic].label}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>
-                      {parts.length}
-                      {dict.home.seriesPartsSuffix}
-                    </span>
-                  </div>
-                  <h3 className="mt-2 font-serif text-lg font-semibold text-ink">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-secondary">
-                    {s.description}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {parts.map((part, idx) => (
-                      <Link
-                        key={part.slug}
-                        href={`/${locale}/entries/${part.slug}/?from=${s.topic}`}
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rim bg-surface px-3 py-1.5 text-xs text-ink transition-colors hover:border-category"
-                      >
-                        <span className="font-mono text-ink-secondary tabular-nums">
-                          {idx + 1}/{parts.length}
-                        </span>
-                        <span className="line-clamp-1">{part.title}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
+            <div
+              className={`grid grid-cols-1 gap-5 ${seriesWithParts.length > 1 ? "lg:grid-cols-2" : ""}`}
+            >
+              {seriesWithParts.map((item) => (
+                <SeriesIntro
+                  key={item.slug}
+                  locale={locale}
+                  dict={dict}
+                  series={item}
+                  entries={entries}
+                  shown={HOME_PARTS}
+                />
               ))}
             </div>
           </section>

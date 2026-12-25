@@ -78,6 +78,8 @@ export const enDictionary: BlogDictionary = {
     seriesKicker: "Curated Series",
     seriesHeading: "Reading Series",
     seriesPartsSuffix: " parts",
+    seriesStart: "Start with part 1",
+    seriesRoute: "Route of the journey",
     featuredProjectsKicker: "Selected Engineering Work",
     featuredProjectsHeading: "Featured Projects",
     viewAllProjects: "Browse All 14 Projects",

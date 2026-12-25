@@ -75,6 +75,8 @@ export const koDictionary: BlogDictionary = {
     seriesKicker: "Curated Series",
     seriesHeading: "연재 시리즈",
     seriesPartsSuffix: "편",
+    seriesStart: "1편부터 읽기",
+    seriesRoute: "여정의 경로",
     featuredProjectsKicker: "Selected Engineering Work",
     featuredProjectsHeading: "대표 프로젝트 4선",
     viewAllProjects: "14개 프로젝트 전체 보기",
