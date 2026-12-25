@@ -1,8 +1,8 @@
 ---
 title: "CI 재실행과 브라우저 검사의 범위 실행"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/task"
-status: "draft"
+status: "ready"
 owner: "devops-implementer"
 updated: "2026-12-25"
 artifact_id: "SPEC-0011-TSK-0001"

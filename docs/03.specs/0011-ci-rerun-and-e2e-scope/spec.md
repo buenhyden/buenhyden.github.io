@@ -1,8 +1,8 @@
 ---
 title: "CI 재실행과 브라우저 검사의 범위"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/spec"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-25"
 artifact_id: "SPEC-0011"
@@ -10,7 +10,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
-adoption: "Operator request on 2026-12-25: Git, 리뷰, QA, CI/CD 전략의 분석과 최적화 계획"
+adoption: "Approved by the operator on 2026-12-25: 위 계획대로 파일을 수정·생성하고, 커밋과 푸시를 거쳐 dev 대상 PR을 연 뒤, 그 PR의 본문 편집과 CI 수동 실행으로 시험까지 진행"
 ---
 
 # CI 재실행과 브라우저 검사의 범위
