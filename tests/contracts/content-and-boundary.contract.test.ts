@@ -93,4 +93,19 @@ describe("Content Corpus, Search Partition Contracts", () => {
       ),
     ).toBe(true);
   });
+
+  it("takes a picture only from an address that every page can load", () => {
+    const { properties } = JSON.parse(
+      fs.readFileSync(
+        path.join(REPO_ROOT, "config/schemas/content-entry.schema.json"),
+        "utf8",
+      ),
+    ) as { properties: { cover: { pattern: string } } };
+    const cover = new RegExp(properties.cover.pattern);
+    expect("/images/content/a.webp").toMatch(cover);
+    expect("https://example.com/a.webp").toMatch(cover);
+    for (const wrong of ["images/a.webp", "./a.webp", "//example.com/a.webp"]) {
+      expect(wrong).not.toMatch(cover);
+    }
+  });
 });
