@@ -112,10 +112,16 @@ function AddressNews() {
   useEffect(() => {
     const hashTarget = () =>
       document.getElementById(window.location.hash.slice(1));
-    const wasMissing = window.location.hash && !hashTarget();
+    const place = () => {
+      const target = hashTarget();
+      return target && target.getBoundingClientRect().top + window.scrollY;
+    };
+    const before = place();
     window.dispatchEvent(new PopStateEvent("popstate"));
-    // Next looks for the target of the link before the list has it, and does not look again.
-    if (wasMissing) requestAnimationFrame(() => hashTarget()?.scrollIntoView());
+    // Next looks for the target of the link before the list changes, and does not look again when it appears or moves.
+    requestAnimationFrame(() => {
+      if (place() !== before) hashTarget()?.scrollIntoView();
+    });
   }, [search]);
   return null;
 }
