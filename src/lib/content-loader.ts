@@ -28,6 +28,7 @@ import type {
   TopicBlockData,
 } from "@buenhyden/design-system";
 import type { StaticSearchDocument, StaticSearchIndex } from "./client-search";
+import { yearSectionId } from "./period.ts";
 
 // ============================================================================
 // Core Types
@@ -300,6 +301,8 @@ export interface LoadedExperience {
   company: string;
   designation: string;
   workingPeriod: string;
+  /** Written by the owner of the site; never made up. */
+  summary?: string;
   year: string;
   responsibilities: string[];
   relatedProjects: string[];
@@ -1333,6 +1336,7 @@ export async function loadLocaleContent(
     const id = String(item.id ?? "");
     const track = String(item.track ?? "career") as ExperienceTrack;
     if (!id) continue;
+    const workingPeriod = String(item.working_period ?? "");
     experiences.push({
       kind: "experience",
       locale,
@@ -1340,12 +1344,13 @@ export async function loadLocaleContent(
       track,
       company: String(item.company ?? ""),
       designation: String(item.designation ?? ""),
-      workingPeriod: String(item.working_period ?? ""),
+      workingPeriod,
+      summary: item.summary ? String(item.summary) : undefined,
       year: String(item.year ?? ""),
       responsibilities: asStringArray(item.responsibilities),
       relatedProjects: asStringArray(item.relatedProjects),
       relatedSkills: asStringArray(item.relatedSkills),
-      href: `${expBaseHref}#${id}`,
+      href: `${expBaseHref}#${yearSectionId(workingPeriod)}`,
       backlinks: emptyBacklinks(),
     });
   }

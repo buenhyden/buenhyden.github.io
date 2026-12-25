@@ -199,7 +199,6 @@ export const koDictionary: BlogDictionary = {
     emailLabel: "이메일",
     copyLabel: "복사",
     copiedLabel: "복사됨",
-    experiencesKicker: "Chronicle & Tracks",
     experiencesTitle: "경력 및 연대기",
     experiencesDesc:
       "실무·연구 경력, 개인 홈 인프라·학습 작업, 학력을 구분해 정리했습니다.",
@@ -207,6 +206,11 @@ export const koDictionary: BlogDictionary = {
     trackCareer: "실무·연구 경력",
     trackPersonal: "개인 프로젝트",
     trackStudy: "학력·교육",
+    careerYears: "연도별 이동",
+    careerCounts: "구분별 건수",
+    careerProjects: "연관 프로젝트",
+    careerSkills: "연관 역량",
+    careerCountSuffix: "건",
     projectsKicker: "Engineering Case Studies",
     projectsTitle: "프로젝트",
     projectsDesc:

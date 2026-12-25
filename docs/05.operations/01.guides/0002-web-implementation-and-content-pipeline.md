@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.8.1"
+version: "1.9.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -117,6 +117,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 - `BlogShell.tsx`: `<CanonicalShell>` + `FloatingNav` 부품 + `<CommandPaletteModal>` + `<SiteFooter businessInfo={undefined} />`를 조합하며 `localStorage` 테마·로케일·최근 검색어 동기화를 소유합니다.
 - **글은 정적 HTML만으로 읽을 수 있어야 합니다.** 정적 내보내기는 `useSearchParams()`를 부르는 컴포넌트부터 가장 가까운 `<Suspense>`까지를 비워 둡니다. 그래서 글 화면에서는 주소의 쿼리를 아무것도 그리지 않는 작은 컴포넌트(`EntryReaderView.tsx`의 `ReadFromParam`)에서만 읽고, 그 컴포넌트만 `<Suspense>`로 감쌉니다. `useSearchParams()`를 부르는 화면 전체를 `<Suspense fallback={null}>`로 감싸면 그 화면이 정적 HTML에서 통째로 빠집니다. 이 훅을 부르지 않는 화면의 `<Suspense>`는 해당하지 않습니다. `verify:export`가 글마다 내용이 있는 `h1` 하나와 본문 영역의 글자를 확인합니다.
 - 핵심 요약과 주제별 상자는 글 머리말의 선택 항목 `keyPoints`(한 줄에서 세 줄)와 `topicBlock`입니다. `topicBlock`은 디자인 시스템 `TopicBlock`의 종류(`quote`, `field-note`, `concept`, `decision`, `before-after`, `work`)를 따르고, 모양은 `config/schemas/content-entry.schema.json`이 정합니다. 맞지 않으면 `npm run validate:config-contracts`가 실패합니다. 상자의 자리는 `renderSanitizedMarkdown()`이 돌려주는 `firstSectionEnd`로 정합니다. 절은 본문의 `##`이므로, 상자를 쓰는 글은 `#` 제목을 맨 앞에 하나만 두고 `##`로 절을 나눕니다. `concept`, `decision`, `before-after`의 제목은 `h3`이라 `##`이 없는 글에는 쓰지 않습니다.
+- 경력의 요약은 `content/pages/about/experiences.md`와 `experiences.en.md`의 이력마다 두는 선택 항목 `summary`입니다. 운영자가 쓴 문장만 넣으며, 없으면 자리를 두지 않습니다. 이력은 끝난 해로 묶고, 검색과 관련 링크는 그 묶음(`#year-2024`)으로 갑니다.
+- 주소의 상태를 읽는 `useUrlSyncedFacetState`에는 `Suspense`가 필요 없습니다. 감싸면 큰 화면의 내용이 숨은 상자로 나가 JavaScript 없이는 보이지 않습니다.
 - `EntryReaderView.tsx`: `TravelMaps.tsx`(SVG)는 `next/dynamic(..., { ssr: false })`로 `waypoints`가 존재하는 글에서만 지연 로드합니다.
 - `EditorialAdSlot.tsx`(`BlogEditorialAdSlot`): 고정 `min-height` 컨테이너 안에서 `IntersectionObserver`(`rootMargin: '250px'`)로 `NEXT_PUBLIC_ADSENSE_CLIENT_ID`가 설정되고 방문자가 동의했을 때만 광고를 지연 로드하며, 미설정·미동의·차단 시 시리즈 추천 폴백을 렌더링합니다. 동의와 철회는 `AdConsent.tsx`가 푸터 개인정보 안내 창에서 처리합니다.
 - `JsonLdScript.tsx`: 반드시 `serializeSafeJsonLd()` 출력만 `<script type="application/ld+json">`에 삽입합니다.

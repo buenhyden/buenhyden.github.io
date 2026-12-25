@@ -153,13 +153,17 @@ export interface BlogDictionary {
     emailLabel: string;
     copyLabel: string;
     copiedLabel: string;
-    experiencesKicker: string;
     experiencesTitle: string;
     experiencesDesc: string;
     trackAll: string;
     trackCareer: string;
     trackPersonal: string;
     trackStudy: string;
+    careerYears: string;
+    careerCounts: string;
+    careerProjects: string;
+    careerSkills: string;
+    careerCountSuffix: string;
     projectsKicker: string;
     projectsTitle: string;
     projectsDesc: string;

@@ -10,11 +10,12 @@ import {
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   AboutView,
+  ExperiencesView,
   ProjectsHubView,
   SkillsHubView,
 } from "@/components/ProfileViews";
 import { koDictionary } from "@/i18n/ko";
-import { byLatestEnd, endYear } from "@/lib/period";
+import { byLatestEnd, endYear, groupByEndYear } from "@/lib/period";
 
 const { about, archive } = koDictionary;
 const common = { locale: "ko", dict: koDictionary, manifest: {} } as const;
@@ -46,6 +47,105 @@ describe("endYear", () => {
       "2014.01–2017.03",
       "2015.03–2017.02",
     ]);
+  });
+});
+
+describe("the career", () => {
+  const job = (
+    id: string,
+    track: string,
+    workingPeriod: string,
+    more = {},
+  ) => ({
+    id,
+    track,
+    workingPeriod,
+    company: `기관 ${id}`,
+    designation: `직책 ${id}`,
+    responsibilities: [`한 일 ${id}`],
+    backlinks: { projects: [], skills: [] },
+    ...more,
+  });
+  const jobs = [
+    job("a", "career", "2018.05–2024.09", {
+      summary: "운영자가 쓴 요약",
+      backlinks: {
+        projects: [
+          { slug: "p", title: "프로젝트 p", href: "/ko/pages/projects/p/" },
+        ],
+        skills: [{ slug: "s", title: "역량 s", href: "/ko/pages/skills/s/" }],
+      },
+    }),
+    job("b", "career", "2014.01–2017.03"),
+    job("c", "personal", "2024.10–현재"),
+    job("d", "study", "2017.08–2017.12"),
+  ];
+  const open = (search = "") => {
+    window.history.replaceState(null, "", `/${search}`);
+    render(
+      <ExperiencesView
+        {...common}
+        page={{ title: "경력", description: "" } as never}
+        experiences={jobs as never}
+      />,
+    );
+  };
+  const years = () =>
+    screen.queryAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+
+  it("groups by the year of the end, the running work first", () => {
+    expect(
+      groupByEndYear(jobs).map(({ year, items }) => [
+        year,
+        items.map((item) => item.id).join(""),
+      ]),
+    ).toEqual([
+      ["present", "c"],
+      ["2024", "a"],
+      ["2017", "db"],
+    ]);
+    expect(groupByEndYear([])).toEqual([]);
+  });
+
+  it("changes the years, the counts and the jump list with the track", () => {
+    open();
+    expect(years()).toEqual([about.present, "2024", "2017"]);
+    const jump = () =>
+      [...document.querySelectorAll('details a[href^="#year-"]')].map(
+        (a) => a.textContent,
+      );
+    expect(jump()).toEqual([`${about.present} 1`, "2024 1", "2017 2"]);
+    fireEvent.click(
+      screen.getByRole("button", { name: new RegExp(`^${about.trackCareer}`) }),
+    );
+    expect(window.location.search).toBe("?track=career");
+    expect(years()).toEqual(["2024", "2017"]);
+    expect(jump()).toEqual(["2024 1", "2017 1"]);
+    expect(screen.getByRole("status").textContent).toContain("2024 · 2017");
+    for (const a of document.querySelectorAll('a[href^="#year-"]')) {
+      expect(document.querySelector(a.getAttribute("href")!)).toBeTruthy();
+    }
+  });
+
+  it("opens an unknown track as the whole career", () => {
+    open("?track=nothing");
+    expect(years()).toHaveLength(3);
+  });
+
+  it("shows a summary only where one is written, and names the links", () => {
+    open("?track=career");
+    const [first, second] = screen.getAllByRole("heading", { level: 3 });
+    expect(first.textContent).toBe("기관 a");
+    expect(first.previousElementSibling!.textContent).toContain("직책 a");
+    expect(first.nextElementSibling!.textContent).toBe("운영자가 쓴 요약");
+    expect(second.nextElementSibling!.textContent).toBe("한 일 b");
+    const card = within(first.parentElement!);
+    expect(
+      within(card.getByRole("list", { name: about.careerProjects }))
+        .getByRole("link")
+        .getAttribute("href"),
+    ).toBe("/ko/pages/projects/p/");
+    expect(card.getByRole("list", { name: about.careerSkills })).toBeTruthy();
   });
 });
 

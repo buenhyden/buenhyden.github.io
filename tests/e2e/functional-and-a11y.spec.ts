@@ -416,6 +416,62 @@ test.describe("Functional flows", () => {
     await expect(page).toHaveURL(/\/ko\/pages\/about\/experiences\/$/);
   });
 
+  for (const width of [390, 1440]) {
+    test(`a year of the career opens at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/ko/pages/about/experiences/", {
+        waitUntil: "networkidle",
+      });
+      if (width < 1024) {
+        await page.locator("summary", { hasText: "연도별 이동" }).click();
+      }
+      const jump = page.getByRole("navigation", { name: "연도별 이동" });
+      await jump.getByRole("link", { name: /^2017/ }).click();
+      await expect(page).toHaveURL(/#year-2017$/);
+      const year = page.getByRole("heading", { level: 2, name: "2017" });
+      await expect(year).toBeInViewport();
+      // The header of the site must not cover it.
+      await expect
+        .poll(async () => (await year.boundingBox())!.y)
+        .toBeGreaterThan(60);
+      if (width < 1024) await expect(jump).toBeHidden();
+
+      await page
+        .getByRole("group", { name: "경력 및 연대기" })
+        .getByRole("button", { name: /^실무/ })
+        .click();
+      await expect(page).toHaveURL(/\?track=career/);
+      await expect(page.locator("#main-content h2")).toHaveText([
+        "2024",
+        "2017",
+      ]);
+    });
+  }
+
+  for (const [name, path, link] of [
+    ["the career", "pages/about/experiences/", "/ko/pages/skills/ai/"],
+    [
+      "the project list",
+      "pages/projects/",
+      "/ko/pages/projects/content-platform-modernization/",
+    ],
+    ["the archive", "archive/", "/ko/entries/sql-index-design/?from=all"],
+  ]) {
+    test(`${name} keeps its text and links without JavaScript`, async ({
+      browser,
+      baseURL,
+    }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false });
+      const page = await context.newPage();
+      await page.goto(`${baseURL}/ko/${path}`);
+      await expect(page.locator("h1")).toBeVisible();
+      await expect(
+        page.locator(`#main-content a[href="${link}"]`).first(),
+      ).toBeVisible();
+      await context.close();
+    });
+  }
+
   test("cards and entries write the reading time the same way", async ({
     page,
   }) => {
