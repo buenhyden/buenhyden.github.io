@@ -1,6 +1,6 @@
 ---
 title: "사이트 검색의 교체 실행"
-version: "0.4.0"
+version: "0.5.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "frontend-implementer"
@@ -80,6 +80,8 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0014-TSK-0001-EV-0007 | SPEC-0014-AC-0001, SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004, SPEC-0014-AC-0005 | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `955e5fb653`                                             | Vitest               | `npm run lint`, `npm run typecheck`, `npm run validate:public-copy`, `npm run test:unit` (153개 통과), `npm run test:contracts` (38개 통과), `npm run test:integration` (24개 통과), `npm run build`, `npm run verify:export`                                                           | 0    | PASS    | [content-loader.unit.test.ts](../../../../tests/unit/content-loader.unit.test.ts)        | true     | none                       |
 | SPEC-0014-TSK-0001-EV-0008 | SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004, SPEC-0014-AC-0006                    | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `955e5fb653`의 소스를 빌드한 `out/`                      | Playwright, Chromium | `npm run test:e2e` (103개 통과)                                                                                                                                                                                                                                                         | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)         | true     | none                       |
 | SPEC-0014-TSK-0001-EV-0009 | SPEC-0014-AC-0003, SPEC-0014-AC-0006                                                          | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `47a0c05425`의 소스를 빌드한 `out/`, 디자인 시스템 3.8.0 | Playwright, Chromium | `npm run test:e2e` (104개 통과)                                                                                                                                                                                                                                                         | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)         | true     | none                       |
+| SPEC-0014-TSK-0001-EV-0010 | SPEC-0014-AC-0001, SPEC-0014-AC-0005                                                          | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `47a0c05425`, 디자인 시스템 3.8.0                        | Next.js              | `npm run build`, `npm run verify:export`                                                                                                                                                                                                                                                | 0    | PASS    | [verify-static-export.mjs](../../../../scripts/audit/verify-static-export.mjs)           | true     | none                       |
+| SPEC-0014-TSK-0001-EV-0011 | SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004                                       | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `5d35abe727`, 디자인 시스템 3.8.0                        | Vitest               | `npm run lint`, `npm run typecheck`, `npm run validate:config-contracts`, `npm run validate:public-copy`, `npm run test:unit` (154개 통과), `npm run test:contracts` (38개 통과), `npm run test:integration` (24개 통과)                                                                | 0    | PASS    | [content-loader.unit.test.ts](../../../../tests/unit/content-loader.unit.test.ts)        | true     | none                       |
 
 ##### Resolution Links
 
@@ -93,15 +95,17 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------------ | ------------- |
 | SPEC-0014-AC-0001 | undecided | pending    | SPEC-0014-TSK-0001-EV-0007 | none     | none        | SPEC-0014-TSK-0001 | none          |
 | SPEC-0014-AC-0002 | undecided | pending    | SPEC-0014-TSK-0001-EV-0008 | none     | none        | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0003 | undecided | pending    | SPEC-0014-TSK-0001-EV-0008 | none     | none        | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0003 | undecided | pending    | SPEC-0014-TSK-0001-EV-0009 | none     | none        | SPEC-0014-TSK-0001 | none          |
 | SPEC-0014-AC-0004 | undecided | pending    | SPEC-0014-TSK-0001-EV-0008 | none     | none        | SPEC-0014-TSK-0001 | none          |
 | SPEC-0014-AC-0005 | undecided | pending    | SPEC-0014-TSK-0001-EV-0007 | none     | none        | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0006 | undecided | pending    | SPEC-0014-TSK-0001-EV-0008 | none     | none        | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0006 | undecided | pending    | SPEC-0014-TSK-0001-EV-0009 | none     | none        | SPEC-0014-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
 - 수용 결정이 남아 있습니다. 독립 리뷰 뒤에 고친 부분은 독립 리뷰를 다시 받지 않았습니다.
 - 실제 방문자의 검색으로 확인한 것이 아닙니다.
+- 390px에서 탭을 고른 채 검색어를 바꾸면 고른 탭이 탭 줄의 보이는 자리 밖으로 밀릴 수 있습니다. `기록`을 고르고 `Kubernetes`를 찾을 때 확인했습니다. 옆으로 밀면 보입니다. 고른 범위는 디자인 시스템의 창이 가지고 있어 이 저장소에서 고치지 못합니다.
+- `search.indexes` 설정은 읽는 코드가 없지만 스키마가 요구해 남겼습니다.
 
 #### Handoff
 
