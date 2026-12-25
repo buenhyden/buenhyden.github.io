@@ -1,6 +1,6 @@
 ---
 title: "블로그 화면의 배치 실행"
-version: "0.4.0"
+version: "0.5.0"
 type: "sdlc/task"
 owner: "frontend-implementer"
 updated: "2026-12-26"
@@ -51,20 +51,22 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - `ITEM-4`: 운영자의 결정(2026-12-25)에 따라 부품을 기다리는 동안 글 화면을 먼저 구현했습니다. 핵심 요약, 주제별 상자, 같은 주제의 글 두 편을 더했고 목차와 글자 크기 조절은 고치지 않았습니다. `keyPoints`나 `topicBlock`을 쓴 글이 아직 없어, 글 여섯 편에 시험 문장을 잠시 넣은 빌드로 상자 여섯 종류의 화면을 본 뒤 원고를 되돌렸습니다. axe에 남은 항목은 댓글 서비스 Giscus의 틀 안에 있고 바꾸기 전에도 같습니다.
 - 글 화면의 독립 리뷰 지적 여덟 건을 `857925c678`에서 반영했습니다. 상자 여섯 종류의 화면은 시험 빌드에서 눈으로 본 것이 전부이며 브라우저 자동 검사에는 없습니다. 상자를 쓴 첫 글이 들어올 때 다시 확인해야 합니다.
 - `ITEM-5`: 프로젝트의 검색, 연도, 쪽 나누기와 세 칸, 기술의 세 칸과 프로젝트·글의 수, 소개의 전환점과 경력 링크를 구현했습니다. 전환점은 경력 데이터의 `career`와 `study` 항목 다섯 개이며, 진행 중인 `personal` 항목은 뺐습니다. 거르기를 바꾸면 첫 쪽으로 돌아갑니다. 쪽 나누기 때문에 JavaScript가 없으면 프로젝트 목록에는 처음 여섯 개만 보입니다. Spec은 이 화면에 그 조건을 두지 않으며, 나머지 주소는 사이트맵에 있습니다.
-- 나머지 프로필 화면을 390px, 768px, 1440px의 낮과 밤, 두 언어로 찍어 보았고 가로 넘침은 없었습니다. axe에 남은 항목은 영어 화면에서 하위 메뉴와 바닥글의 이름이 같다는 것(`landmark-unique`)이며, 하위 메뉴와 바닥글은 이번에 고치지 않았습니다.
+- 나머지 프로필 화면을 390px, 768px, 1440px의 낮과 밤, 두 언어로 찍어 보았고 가로 넘침은 없었습니다. 거른 목록과 빈 결과는 한국어 낮 화면만 세 폭에서 보았습니다. 모두 움직임을 줄인 상태였고, JavaScript가 없는 화면은 따로 찍지 않았습니다. axe에 남은 항목은 영어 화면에서 하위 메뉴와 바닥글의 이름이 같다는 것(`landmark-unique`)이며, 하위 메뉴와 바닥글은 이번에 고치지 않았습니다.
+- 프로필 화면의 독립 리뷰 지적 열한 건 가운데 `8c3ecd02b2`와 이 기록에서 아홉 건을 반영했습니다. 주소의 모르는 값은 전체로 읽고, 결과 수를 소리로 알리고, 초기화 뒤 초점을 결과 수로 옮기고, 전환점을 마친 때의 순서로 바꿨습니다. 남은 것은 둘입니다. 검색 칸에 `all`만 쓰면 지워지는 것은 디자인 시스템의 동작이고, 한국어 카드의 `Present`는 원고의 값이라 발행 PR에서 고쳐야 합니다. 화면 사진은 이 수정 전에 찍은 것입니다.
 
-| Item   | Work Unit                   | Owner                | Status      | Blocker                                    |
-| ------ | --------------------------- | -------------------- | ----------- | ------------------------------------------ |
-| ITEM-1 | SPEC-0013-PLAN-0001-WU-0001 | frontend-implementer | blocked     | 디자인 시스템의 연재 소개 카드(이슈 151번) |
-| ITEM-2 | SPEC-0013-PLAN-0001-WU-0002 | frontend-implementer | ready       | none                                       |
-| ITEM-3 | SPEC-0013-PLAN-0001-WU-0003 | frontend-implementer | ready       | none                                       |
-| ITEM-4 | SPEC-0013-PLAN-0001-WU-0004 | frontend-implementer | in-progress | none                                       |
-| ITEM-5 | SPEC-0013-PLAN-0001-WU-0005 | frontend-implementer | in-progress | none                                       |
+| Item   | Work Unit                   | Owner                | Status      | Blocker                                                |
+| ------ | --------------------------- | -------------------- | ----------- | ------------------------------------------------------ |
+| ITEM-1 | SPEC-0013-PLAN-0001-WU-0001 | frontend-implementer | blocked     | 디자인 시스템의 연재 소개 카드(이슈 151번)             |
+| ITEM-2 | SPEC-0013-PLAN-0001-WU-0002 | frontend-implementer | blocked     | 디자인 시스템의 연도로 묶는 경력(이슈 151번)           |
+| ITEM-3 | SPEC-0013-PLAN-0001-WU-0003 | frontend-implementer | blocked     | 디자인 시스템의 연재 소개 카드와 태그 색인(이슈 151번) |
+| ITEM-4 | SPEC-0013-PLAN-0001-WU-0004 | frontend-implementer | in-progress | none                                                   |
+| ITEM-5 | SPEC-0013-PLAN-0001-WU-0005 | frontend-implementer | in-progress | none                                                   |
 
 ##### Blockers and Decisions
 
 - Spec과 Plan이 승인되어 `ITEM-1`부터 시작합니다.
-- 디자인 시스템 3.7.0에 모자란 부품 세 가지는 Plan의 Shared Resources에 있습니다. `hy.design-system` 이슈 151번으로 알렸습니다.
+- 디자인 시스템 3.7.0에 모자란 부품 세 가지는 Plan의 Shared Resources에 있습니다. `hy.design-system` 이슈 151번으로 알렸습니다. `ITEM-2`와 `ITEM-3`은 이 부품을 기다립니다.
+- 운영자는 2026-12-25에 "프로젝트·기술·소개 화면을 로컬에서 구현"하라고 지시해, 부품을 기다리는 동안 `ITEM-5`를 먼저 하도록 정했습니다.
 
 #### Verification Evidence
 
@@ -88,6 +90,8 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0013-TSK-0001-EV-0014 | SPEC-0013-AC-0007                                                                             | SPEC-0013-PLAN-0001-WU-0004 | automated   | 커밋 `857925c678`, 시험 데이터                                                           | Vitest               | `npm run lint`, `npm run typecheck`, `npm run test:unit` (128개 통과), `npm run test:integration` (24개 통과), `npm run test:contracts` (6개 통과), `npm run validate:config-contracts`, `npm run build:ci`, `npm run verify:export`, `npm run validate:docs` | 0    | PASS    | [entry-layout.unit.test.tsx](../../../../tests/unit/entry-layout.unit.test.tsx)     | true     | none     |
 | SPEC-0013-TSK-0001-EV-0015 | SPEC-0013-AC-0008                                                                             | SPEC-0013-PLAN-0001-WU-0005 | automated   | 커밋 `697cbac288`을 빌드한 `out/`                                                        | Playwright, Chromium | `npm run test:e2e` (97개 통과)                                                                                                                                                                                                                                | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)    | true     | none     |
 | SPEC-0013-TSK-0001-EV-0016 | SPEC-0013-AC-0008                                                                             | SPEC-0013-PLAN-0001-WU-0005 | automated   | 커밋 `697cbac288`, 시험 데이터                                                           | Vitest               | `npm run lint`, `npm run typecheck`, `npm run test:unit` (136개 통과), `npm run test:integration` (24개 통과), `npm run test:contracts` (6개 통과), `npm run validate:config-contracts`, `npm run build:ci`, `npm run verify:export`, `npm run validate:docs` | 0    | PASS    | [profile-layout.unit.test.tsx](../../../../tests/unit/profile-layout.unit.test.tsx) | true     | none     |
+| SPEC-0013-TSK-0001-EV-0017 | SPEC-0013-AC-0008                                                                             | SPEC-0013-PLAN-0001-WU-0005 | automated   | 커밋 `8c3ecd02b2`를 빌드한 `out/`                                                        | Playwright, Chromium | `npm run test:e2e` (101개 통과)                                                                                                                                                                                                                               | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)    | true     | none     |
+| SPEC-0013-TSK-0001-EV-0018 | SPEC-0013-AC-0008                                                                             | SPEC-0013-PLAN-0001-WU-0005 | automated   | 커밋 `8c3ecd02b2`, 시험 데이터                                                           | Vitest               | `npm run lint`, `npm run typecheck`, `npm run test:unit` (137개 통과), `npm run test:integration` (24개 통과), `npm run test:contracts` (6개 통과), `npm run validate:config-contracts`, `npm run build:ci`, `npm run verify:export`, `npm run validate:docs` | 0    | PASS    | [profile-layout.unit.test.tsx](../../../../tests/unit/profile-layout.unit.test.tsx) | true     | none     |
 
 ##### Resolution Links
 
@@ -122,7 +126,7 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Next Owner
 
-`frontend-implementer`가 `SPEC-0013-PLAN-0001-WU-0001`을 진행합니다.
+이슈 151번의 부품이 든 디자인 시스템 버전이 나오면 `frontend-implementer`가 `SPEC-0013-PLAN-0001-WU-0001`의 연재 카드부터 이어서 진행합니다.
 
 ## 적용과 확인
 
