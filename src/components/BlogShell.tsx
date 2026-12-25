@@ -104,6 +104,48 @@ function swapLocaleInPathname(
   return `/${targetLocale}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
 }
 
+function hashTarget(): HTMLElement | null {
+  try {
+    return document.getElementById(
+      decodeURIComponent(window.location.hash.slice(1)),
+    );
+  } catch {
+    return null; // a broken escape in the address
+  }
+}
+
+/** Where the target of the address stands in the document. */
+function targetPlace(): number | null {
+  const target = hashTarget();
+  return target && target.getBoundingClientRect().top + window.scrollY;
+}
+
+declare global {
+  interface Window {
+    /** Set by the script in the head of `src/app/layout.tsx`. */
+    __readerMoved?: boolean;
+  }
+}
+
+/** Until the first shell has told its lists the address. */
+let isOpening = true;
+
+/**
+ * Reload and Back restore the place of the reader, and a link to a phrase (`#id:~:text=`) goes to the phrase, so only
+ * other new addresses go to their target. WebKit and Firefox do not tell about the phrase.
+ */
+function isNewAddress(): boolean {
+  const [visit] = performance.getEntriesByType(
+    "navigation",
+  ) as PerformanceNavigationTiming[];
+  return visit?.type === "navigate" && !visit.name.includes(":~:");
+}
+
+function showOpenedTarget() {
+  if (!window.__readerMoved)
+    hashTarget()?.scrollIntoView({ behavior: "instant" });
+}
+
 /**
  * A link of Next to the open page changes the address without a `popstate`, the only news `useUrlSyncedFacetState`
  * waits for, so the lists would keep the old filters. Remove this once the adapter of the design system tells it.
@@ -115,18 +157,24 @@ function AddressNews() {
   useEffect(() => {
     const samePage = lastPathname.current === pathname;
     lastPathname.current = pathname;
-    const hashTarget = () =>
-      document.getElementById(window.location.hash.slice(1));
-    const place = () => {
-      const target = hashTarget();
-      return target && target.getBoundingClientRect().top + window.scrollY;
-    };
-    const before = place();
+    const opened = isOpening && isNewAddress();
+    isOpening = false;
+    const before = targetPlace();
     window.dispatchEvent(new PopStateEvent("popstate"));
     // Next looks for the target of the link before the list changes, and does not look again when it appears or moves.
     // On another page a target also moves while the page settles, and Back must keep the place of the reader.
     requestAnimationFrame(() => {
-      const after = place();
+      if (opened) {
+        // The saved text size, the filters and the fonts change the page above the target, and WebKit does not follow it.
+        showOpenedTarget();
+        // Assistive technology can scroll without an event of the reader, so look at the place too.
+        const place = window.scrollY;
+        void document.fonts.ready.then(() => {
+          if (window.scrollY === place) showOpenedTarget();
+        });
+        return;
+      }
+      const after = targetPlace();
       if (after == null) return;
       const moved = before != null && Math.abs(after - before) > 1;
       if (before == null || (samePage && moved)) hashTarget()?.scrollIntoView();

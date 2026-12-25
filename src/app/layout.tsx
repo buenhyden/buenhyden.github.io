@@ -59,6 +59,9 @@ const THEME_INIT_SCRIPT = createThemeBootstrapScript({
   skin: "blog",
 });
 
+/** Tells `BlogShell` whether the reader has moved the page, also before its code arrives. */
+const READER_MOVED_SCRIPT = `["wheel","touchmove","keydown","pointerdown"].forEach(function(type){addEventListener(type,function(){window.__readerMoved=true},{once:true,passive:true,capture:true})})`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -97,6 +100,7 @@ export default function RootLayout({
         />
         <link rel="stylesheet" href={LATIN_MONO_CDN_STYLESHEET_URL} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: READER_MOVED_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-accent-soft selection:text-ink">
         {children}
