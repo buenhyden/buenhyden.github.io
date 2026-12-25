@@ -603,40 +603,72 @@ test.describe("Functional flows", () => {
     });
   }
 
-  for (const [path, id] of [
-    ["/ko/entries/agent-memory-boundaries/", "evaluation"],
-    ["/ko/entries/llm-evaluation-graders-regression/", "능력-평가와-회귀-평가"],
-    ["/ko/pages/about/experiences/?track=study", "year-2017"],
-  ]) {
-    test(`a new address brings its target back: ${path}#${id}`, async ({
-      page,
-    }) => {
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      // The saved size and the filter change the page above the target after it opens.
-      // Chromium keeps the target in place by itself and WebKit does not, so look for the call of the page too.
-      await page.addInitScript((target) => {
-        window.localStorage.setItem("buenhyden-reader-font-size", "xl");
-        const scroll = Element.prototype.scrollIntoView;
-        Element.prototype.scrollIntoView = function (...options) {
-          if (this.id === target)
-            document.documentElement.dataset.pulled = "true";
-          scroll.apply(this, options);
-        };
-      }, id);
-      await page.route("https://giscus.app/**", (route) =>
-        route.fulfill({ body: "" }),
-      );
-      await page.goto(`${path}#${id}`, { waitUntil: "networkidle" });
-      await expect(page.locator("html")).toHaveAttribute("data-pulled");
-      const top = () =>
-        page.evaluate(
-          (target) =>
-            document.getElementById(target)!.getBoundingClientRect().top,
-          id,
+  for (const [path, id, scrolled] of [
+    ["/ko/entries/agent-memory-boundaries/", "evaluation", 150],
+    [
+      "/ko/entries/llm-evaluation-graders-regression/",
+      "능력-평가와-회귀-평가",
+      150,
+    ],
+    ["/ko/pages/about/experiences/?track=study", "year-2017", -100],
+  ] as const) {
+    for (const moved of [0, scrolled]) {
+      test(`a new address ${moved ? "leaves a reader who scrolled" : "opens at its target"}: ${path}#${id}`, async ({
+        page,
+      }) => {
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        // Chromium follows the target by itself and WebKit does not, so look for the call of the page too.
+        await page.addInitScript((target) => {
+          window.localStorage.setItem("buenhyden-reader-font-size", "xl");
+          const scroll = Element.prototype.scrollIntoView;
+          Element.prototype.scrollIntoView = function (...options) {
+            if (this.id === target)
+              document.documentElement.dataset.pulled = "true";
+            scroll.apply(this, options);
+          };
+        }, id);
+        await page.route("https://giscus.app/**", (route) =>
+          route.fulfill({ body: "" }),
         );
-      await expect.poll(top).toBeGreaterThan(0);
-      await expect.poll(top).toBeLessThan(120);
-    });
+        // The text can be read and scrolled before the scripts change the page above the target.
+        let release = () => {};
+        const held = new Promise<void>((resolve) => (release = resolve));
+        await page.route("**/_next/static/chunks/**", async (route) => {
+          await held;
+          await route.continue();
+        });
+        await page.goto(`${path}#${id}`, { waitUntil: "commit" });
+        const place = () =>
+          page.evaluate((target) => {
+            const top = document
+              .getElementById(target)
+              ?.getBoundingClientRect();
+            return top ? Math.round(top.top) : NaN;
+          }, id);
+        const height = () =>
+          page.evaluate(() => document.documentElement.scrollHeight);
+        await expect.poll(place).toBe(88);
+        await page.evaluate(() => document.fonts.ready);
+        if (moved) {
+          await page.mouse.move(640, 400);
+          await page.mouse.wheel(0, moved);
+          await expect.poll(place).toBe(88 - moved);
+        }
+        const before = await height();
+
+        release();
+        await expect.poll(height).not.toBe(before);
+        await page.waitForLoadState("networkidle");
+        if (moved) {
+          // Larger text still moves what the reader sees, but the page must not go back to the target.
+          await page.waitForTimeout(300);
+          await expect(page.locator("html")).not.toHaveAttribute("data-pulled");
+        } else {
+          await expect(page.locator("html")).toHaveAttribute("data-pulled");
+          await expect.poll(place).toBe(88);
+        }
+      });
+    }
   }
 
   test("back to an entry does not scroll to the heading of the address again", async ({
@@ -661,11 +693,13 @@ test.describe("Functional flows", () => {
       waitUntil: "networkidle",
     });
     await expect(page.locator("#evaluation")).toBeInViewport();
+    const title = await page.locator("h1").innerText();
     await page.locator('#main-content a[href^="/ko/entries/"]').last().click();
-    await expect(page).not.toHaveURL(/agent-memory-boundaries/);
+    await expect(page.locator("h1")).not.toHaveText(title);
     await page.evaluate(() => delete document.documentElement.dataset.pulled);
     await page.goBack();
-    await expect(page).toHaveURL(/agent-memory-boundaries\/#evaluation$/);
+    // The page that is left has the same size, so wait for the title first.
+    await expect(page.locator("h1")).toHaveText(title);
     await expect(page.locator('[data-reader-size="xl"]')).toBeAttached();
     await page.waitForTimeout(300);
     await expect(page.locator("html")).not.toHaveAttribute("data-pulled");

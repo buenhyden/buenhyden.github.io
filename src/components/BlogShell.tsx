@@ -4,7 +4,6 @@ import React, {
   Suspense,
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -121,23 +120,27 @@ function targetPlace(): number | null {
   return target && target.getBoundingClientRect().top + window.scrollY;
 }
 
-/**
- * The place of the target when a new address opened the site, before the saved text size and the filters change the
- * page. WebKit does not follow the target then. Undefined until the first shell appears, null once it is used.
- */
-let openedPlace: number | null | undefined;
+declare global {
+  interface Window {
+    /** Set by the script in the head of `src/app/layout.tsx`. */
+    __readerMoved?: boolean;
+  }
+}
 
-function measureOpenedPlace() {
-  if (openedPlace !== undefined) return;
-  openedPlace = null;
+/** Until the first shell has told its lists the address. */
+let isOpening = true;
+
+/** Reload and Back restore the place of the reader, so only a new address goes to its target. */
+function isNewAddress(): boolean {
   const [visit] = performance.getEntriesByType(
     "navigation",
   ) as PerformanceNavigationTiming[];
-  // Reload and Back restore the place of the reader, and a reader who has scrolled away stays there. In WebKit the
-  // text above can shrink before this runs and leave the target up to about 150px over the top.
-  const top = hashTarget()?.getBoundingClientRect().top ?? -Infinity;
-  if (visit?.type === "navigate" && top > -200 && top < window.innerHeight)
-    openedPlace = targetPlace();
+  return visit?.type === "navigate";
+}
+
+function showOpenedTarget() {
+  if (!window.__readerMoved)
+    hashTarget()?.scrollIntoView({ behavior: "instant" });
 }
 
 /**
@@ -151,20 +154,23 @@ function AddressNews() {
   useEffect(() => {
     const samePage = lastPathname.current === pathname;
     lastPathname.current = pathname;
-    const opened = openedPlace ?? null;
-    openedPlace = null;
-    const before = opened ?? targetPlace();
+    const opened = isOpening && isNewAddress();
+    isOpening = false;
+    const before = targetPlace();
     window.dispatchEvent(new PopStateEvent("popstate"));
     // Next looks for the target of the link before the list changes, and does not look again when it appears or moves.
     // On another page a target also moves while the page settles, and Back must keep the place of the reader.
     requestAnimationFrame(() => {
+      if (opened) {
+        // The saved text size, the filters and the fonts change the page above the target, and WebKit does not follow it.
+        showOpenedTarget();
+        void document.fonts.ready.then(showOpenedTarget);
+        return;
+      }
       const after = targetPlace();
       if (after == null) return;
       const moved = before != null && Math.abs(after - before) > 1;
-      if (opened != null && moved)
-        hashTarget()?.scrollIntoView({ behavior: "instant" });
-      else if (before == null || (samePage && moved))
-        hashTarget()?.scrollIntoView();
+      if (before == null || (samePage && moved)) hashTarget()?.scrollIntoView();
     });
   }, [pathname, search]);
   return null;
@@ -186,8 +192,6 @@ function BlogShellInner({
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [indexFailed, setIndexFailed] = useState(false);
   const shortcutHint = useSearchShortcut(() => setPaletteOpen((prev) => !prev));
-
-  useLayoutEffect(measureOpenedPlace, []);
 
   // Sync document language on mount & change
   useEffect(() => {
