@@ -48,9 +48,10 @@ floating navigation, command palette, and footer chrome are consumed from the
   - On mobile touch viewports (`< 640px`), `PortalWindowCarousel` natively hides side arrow buttons (`hidden sm:inline-flex`) so cards (`w-[min(17.5rem,86%)] sm:w-[18.25rem]`) snap-scroll cleanly without clipping copy while hinting the adjacent slide.
   - Below-the-fold sections use `.nb-cv-auto` (`content-visibility: auto; contain-intrinsic-size`) to reduce initial main-thread rendering cost without CLS.
 
-- **Trial Story (`src/components/StoryView.tsx`, `/[locale]/story/`)**:
+- **Story (`src/components/StoryView.tsx`, `/[locale]/story/`)**:
   - Six scenes of three planes in the order house, desk, workshop, sea, room, terrace. The blog supplies pictures, focal points and copy; `ParallaxStory` owns every movement. The camera moves forward only: through a window, past a pillar or through a pair of doors.
   - Copy stands on a calm part of the picture (sky or wall) without a shadow or a box behind it, and passes 4.5:1 by day and night at 375px, 768px and 1440px. On portrait screens it moves to the top left, into the sky or onto the wall.
+  - The home page keeps its cover and links to the story with one line of text directly below it.
   - The menu is hidden over the opening frame and returns with the scroll. With reduced motion, without JavaScript and in print the scenes are stacked as stills.
 
 ## 4. Navigation, Chrome & Theme Continuity

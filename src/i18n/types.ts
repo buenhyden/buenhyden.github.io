@@ -35,6 +35,7 @@ export interface BlogDictionary {
     { label: string; subtitle: string }
   >;
   home: {
+    storyLink: string;
     heroKicker: string;
     heroTitle: string;
     heroDescription: string;

@@ -58,6 +58,7 @@ export const koDictionary: BlogDictionary = {
     },
   },
   home: {
+    storyLink: "여섯 장면으로 보는 이야기",
     heroKicker: "Personal Editorial Archive · 35mm Daylight & Midnight",
     heroTitle: "안주하지 않는 학습과 일상의 기록",
     heroDescription:
