@@ -58,6 +58,22 @@ describe("the search of the site", () => {
     });
   });
 
+  it("names the kinds by their best result, and none without a query", () => {
+    const mixed = openSearchIndex(
+      indexOf([
+        doc("body", { body: "Docker 설명" }),
+        doc("title", { title: "Docker 도입", kind: "project" }),
+        doc("other", { title: "문서" }),
+      ]),
+      "ko",
+    )!;
+    expect(searchSite(mixed, "docker").kinds).toEqual(["project", "entry"]);
+    const similar = searchSite(mixed, "docekr");
+    expect(similar.similar).not.toEqual([]);
+    expect(similar.kinds[0]).toBe("project");
+    expect(searchSite(mixed, " ").kinds).toEqual([]);
+  });
+
   it("puts the newer of two equal documents first", () => {
     expect(find("docker").slugs).toEqual(["newer", "older"]);
   });
