@@ -14,6 +14,7 @@ import {
   OverlappingDeck,
   PaginationNav,
   SearchFilterInput,
+  SectionJump,
   SectionSubNav,
   SubpageParallaxStage,
   useUrlSyncedFacetState,
@@ -31,10 +32,11 @@ import type {
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
 import { pageOf } from "@/lib/paging";
-import { byLatestEnd, endYear } from "@/lib/period";
+import { byLatestEnd, endYear, groupByEndYear } from "@/lib/period";
 
 const PROJECTS_PER_PAGE = 6;
 const PROJECT_RESULTS_ID = "project-results";
+const TRACKS = ["career", "personal", "study"] as const;
 
 const trackLabel = (dict: BlogDictionary, track: LoadedExperience["track"]) =>
   ({
@@ -237,16 +239,29 @@ export function ExperiencesView({
   const { state, updateFacets } = useUrlSyncedFacetState({
     track: "all",
   });
-
-  const filtered = useMemo(() => {
-    if (state.track === "all") return experiences;
-    return experiences.filter((e) => e.track === state.track);
-  }, [experiences, state.track]);
+  const track = TRACKS.find((id) => id === state.track) ?? "all";
+  const shown = experiences.filter((e) => track === "all" || e.track === track);
+  const groups = groupByEndYear(shown).map((group) => ({
+    ...group,
+    title: group.year === "present" ? dict.about.present : group.year,
+  }));
+  const countOf = (items: readonly LoadedExperience[], id: string) =>
+    items.filter((e) => e.track === id).length;
+  const countLabel = (count: number) =>
+    `${count}${dict.about.careerCountSuffix}`;
 
   return (
     <div className="w-full">
       <SubpageParallaxStage
-        kicker={dict.about.experiencesKicker}
+        eyebrow={
+          <Link
+            href={`/${locale}/pages/about/`}
+            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>{dict.about.title}</span>
+          </Link>
+        }
         title={page.title || dict.about.experiencesTitle}
         description={page.description || dict.about.experiencesDesc}
         dayVariant={toVariant(manifest["15"])}
@@ -258,80 +273,94 @@ export function ExperiencesView({
       <OverlappingDeck>
         <ProfileSubNavBar locale={locale} dict={dict} active="experiences" />
 
-        <div className="mb-8">
+        <div className="mb-10 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <FilterChipBar
             label={dict.about.experiencesTitle}
-            allLabel={dict.about.trackAll}
-            selectedIds={state.track === "all" ? [] : [state.track]}
+            allLabel={`${dict.about.trackAll} ${experiences.length}`}
+            selectedIds={track === "all" ? [] : [track]}
             onClearAll={() => updateFacets({ track: "all" }, false)}
             onToggle={(next) =>
-              updateFacets(
-                { track: state.track === next ? "all" : next },
-                false,
-              )
+              updateFacets({ track: track === next ? "all" : next }, false)
             }
-            options={[
-              {
-                id: "career",
-                label: dict.about.trackCareer,
-                count: experiences.filter((e) => e.track === "career").length,
-              },
-              {
-                id: "personal",
-                label: dict.about.trackPersonal,
-                count: experiences.filter((e) => e.track === "personal").length,
-              },
-              {
-                id: "study",
-                label: dict.about.trackStudy,
-                count: experiences.filter((e) => e.track === "study").length,
-              },
-            ]}
+            options={TRACKS.map((id) => ({
+              id,
+              label: trackLabel(dict, id),
+              count: countOf(experiences, id),
+            }))}
+          />
+          <p
+            role="status"
+            className="shrink-0 font-mono text-xs text-ink-secondary tabular-nums"
+          >
+            {groups.map(({ title }) => title).join(" · ")}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Before the list on a narrow screen, beside it on a wide one. */}
+          <aside className="space-y-5 lg:sticky lg:top-28 lg:col-span-4 lg:col-start-9 lg:row-start-1">
+            <SectionJump
+              label={dict.about.careerYears}
+              items={groups.map(({ id, title, items }) => ({
+                id,
+                label: title,
+                count: items.length,
+              }))}
+            />
+            <div className="hidden rounded-2xl border border-rim bg-canvas-subtle/50 p-5 lg:block">
+              <p className="mb-2 px-2 text-sm font-semibold text-ink">
+                {dict.about.careerCounts}
+              </p>
+              <dl className="px-2 text-sm text-ink-secondary">
+                {TRACKS.filter((id) => countOf(shown, id) > 0).map((id) => (
+                  <div key={id} className="flex justify-between gap-3 py-1.5">
+                    <dt>{trackLabel(dict, id)}</dt>
+                    <dd className="font-mono text-xs tabular-nums">
+                      {countOf(shown, id)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </aside>
+
+          <ChronicleTimeline
+            className="min-w-0 lg:col-span-8 lg:row-start-1"
+            highlightStyle="list"
+            groups={groups.map(({ id, title, items }) => ({
+              id,
+              title,
+              countLabel: countLabel(items.length),
+              items: items.map((exp) => ({
+                period: exp.workingPeriod,
+                context: `${trackLabel(dict, exp.track)} · ${exp.designation}`,
+                role: exp.company,
+                summary: exp.summary,
+                highlights: exp.responsibilities,
+                linkGroups: (
+                  [
+                    [dict.about.careerProjects, exp.backlinks.projects],
+                    [dict.about.careerSkills, exp.backlinks.skills],
+                  ] as const
+                ).map(([label, links]) => ({
+                  label,
+                  links: links.map((link) => ({
+                    label: link.title,
+                    href: link.href,
+                  })),
+                })),
+              })),
+            }))}
           />
         </div>
 
-        <div className="space-y-6">
-          {filtered.map((exp) => (
-            <section
-              key={exp.id}
-              id={exp.id}
-              className="rounded-2xl border border-rim bg-canvas-subtle/50 p-6 sm:p-7"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                <span className="rounded-md border border-rim bg-surface px-2.5 py-0.5 text-ink">
-                  {trackLabel(dict, exp.track)}
-                </span>
-                <span className="text-ink-muted">{exp.workingPeriod}</span>
-              </div>
-              <h2 className="mt-3 font-serif text-xl font-semibold text-ink">
-                {exp.company}
-              </h2>
-              <p className="mt-1 text-sm font-medium text-ink-secondary">
-                {exp.designation}
-              </p>
-              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink">
-                {exp.responsibilities.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
-
-              {exp.backlinks.projects.length > 0 && (
-                <div className="mt-5 flex flex-wrap gap-2 border-t border-rim pt-4">
-                  {exp.backlinks.projects.map((p) => (
-                    <Link
-                      key={p.slug}
-                      href={p.href}
-                      className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-rim bg-surface px-3 py-1 font-mono text-xs text-ink hover:border-accent"
-                    >
-                      <span>{p.title}</span>
-                      <ArrowUpRight className="h-3 w-3 text-accent" />
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </section>
-          ))}
-        </div>
+        <ActionButton
+          href={`/${locale}/archive/`}
+          variant="secondary"
+          className="mt-12"
+        >
+          {dict.home.viewAllArchive}
+        </ActionButton>
       </OverlappingDeck>
     </div>
   );

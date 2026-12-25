@@ -204,7 +204,6 @@ export const enDictionary: BlogDictionary = {
     emailLabel: "Email",
     copyLabel: "Copy",
     copiedLabel: "Copied",
-    experiencesKicker: "Chronicle & Tracks",
     experiencesTitle: "Career & Chronicle",
     experiencesDesc:
       "Production engineering roles, personal homelab builds, and academic foundations.",
@@ -212,6 +211,11 @@ export const enDictionary: BlogDictionary = {
     trackCareer: "Career & Research",
     trackPersonal: "Personal Work",
     trackStudy: "Study & Education",
+    careerYears: "Jump to a year",
+    careerCounts: "Count by track",
+    careerProjects: "Related projects",
+    careerSkills: "Related skills",
+    careerCountSuffix: " in total",
     projectsKicker: "Engineering Case Studies",
     projectsTitle: "Projects",
     projectsDesc:

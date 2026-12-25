@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -53,15 +53,13 @@ export default async function ArchivePage({
   return (
     <>
       <JsonLdScript data={breadcrumb} />
-      <Suspense fallback={null}>
-        <ArchiveHubView
-          locale={locale}
-          dict={dict}
-          manifest={manifest}
-          entries={bundle.entries}
-          series={bundle.series}
-        />
-      </Suspense>
+      <ArchiveHubView
+        locale={locale}
+        dict={dict}
+        manifest={manifest}
+        entries={bundle.entries}
+        series={bundle.series}
+      />
     </>
   );
 }
