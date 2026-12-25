@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.13.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.12.1...buenhyden.github.io-v0.13.0) (2026-12-25)
+
+
+### Features
+
+* **blog:** link the story from the home page and list it ([0d4813f](https://github.com/buenhyden/buenhyden.github.io/commit/0d4813f4be5855c95f292336a05fa3c97fa9f1f3))
+* **blog:** link the story from the home page and list it ([4ccc9ac](https://github.com/buenhyden/buenhyden.github.io/commit/4ccc9ac876b1e511b7623eabe2d265ac7d3f1fc8))
+* **content:** publish schema-evolution-compatibility bilingual entry ([91f70ad](https://github.com/buenhyden/buenhyden.github.io/commit/91f70ad571ec3b58ca6bdec5dba05a0e74f2bb9e))
+* **site:** move to design system 3.7.0 and drop replaced code ([39b5b85](https://github.com/buenhyden/buenhyden.github.io/commit/39b5b8545797150dfcd8a59fc56bf6ad8fa9762f))
+* **site:** move to design system 3.7.0 and drop replaced code ([5901099](https://github.com/buenhyden/buenhyden.github.io/commit/5901099b332725c9bc783c07fbc790166a732e32))
+
+
+### Bug Fixes
+
+* **blog:** keep the table of contents of entries as it is ([1973ac6](https://github.com/buenhyden/buenhyden.github.io/commit/1973ac668af9410f68e43ad7ce9d0945d7a82a23))
+
 ## [0.12.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.12.0...buenhyden.github.io-v0.12.1) (2026-12-25)
 
 
