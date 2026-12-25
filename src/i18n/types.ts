@@ -1,4 +1,5 @@
 import type { ReaderSize } from "@buenhyden/design-system";
+import type { TopicId } from "@/lib/content-loader";
 
 export interface BlogDictionary {
   locale: "ko" | "en";
@@ -53,6 +54,7 @@ export interface BlogDictionary {
     /** Follows the number directly, so it carries its own space. */
     seriesPartsSuffix: string;
     seriesStart: string;
+    seriesContents: string;
     seriesRoute: string;
     featuredProjectsKicker: string;
     featuredProjectsHeading: string;
@@ -78,8 +80,14 @@ export interface BlogDictionary {
     description: string;
     allTopics: string;
     tagsLabel: string;
-    expandTags: string;
-    collapseTags: string;
+    tabsLabel: string;
+    entriesTab: string;
+    seriesTab: string;
+    seriesCountLabel: string;
+    tagsCountLabel: string;
+    popularTags: string;
+    otherTags: string;
+    facetLabels: Record<TopicId, string>;
     searchPlaceholder: string;
     clearSearchLabel: string;
     sortLatest: string;

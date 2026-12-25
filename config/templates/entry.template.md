@@ -13,7 +13,11 @@ numberCode: "{{NUMBER_CODE}}"
 featuredOnHome: false
 content_kind: "{{CONTENT_KIND}}"
 content_subkind: "{{CONTENT_SUBKIND}}"
+# Only for tech
 techDomain: "{{TECH_DOMAIN}}"
+# Optional, not for tech: season (daily), region name (travel), format (learning), phase (making)
+# or medium (culture). Except for travel, use an id of config/taxonomy/topics-and-facets.json.
+facet: "{{FACET}}"
 series: "{{SERIES_SLUG}}"
 seriesPart: 1
 categories:

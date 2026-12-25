@@ -180,6 +180,8 @@ export interface LoadedEntry {
   contentKind?: string;
   contentSubkind?: string;
   techDomain?: string;
+  /** The value that filters the entry in its topic, except for tech. */
+  facet?: string;
   series?: string;
   seriesPart?: number;
   categories: string[];
@@ -1502,6 +1504,7 @@ export async function loadLocaleContent(
           ? String(data.content_subkind)
           : undefined,
         techDomain: data.techDomain ? String(data.techDomain) : undefined,
+        facet: data.facet ? String(data.facet) : undefined,
         series: data.series ? String(data.series) : undefined,
         seriesPart:
           typeof data.seriesPart === "number" ? data.seriesPart : undefined,

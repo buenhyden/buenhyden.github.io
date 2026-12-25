@@ -9,6 +9,7 @@ import { buildLocalizedMetadata, resolveOgImageUrl } from "@/lib/seo";
 import {
   getCachedImageManifest,
   getCachedLocaleBundle,
+  getTopicFilters,
   isValidLocale,
 } from "@/lib/site-data";
 
@@ -59,6 +60,7 @@ export default async function ArchivePage({
         manifest={manifest}
         entries={bundle.entries}
         series={bundle.series}
+        topicFilters={getTopicFilters(locale)}
       />
     </>
   );

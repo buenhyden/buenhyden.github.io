@@ -18,6 +18,8 @@ export function SeriesIntro({
   series,
   entries,
   shown,
+  contentsHref,
+  as = "h3",
 }: {
   locale: LocaleCode;
   dict: BlogDictionary;
@@ -25,6 +27,9 @@ export function SeriesIntro({
   entries: readonly LoadedEntry[];
   /** How many parts to list. */
   shown: number;
+  /** Where all parts are listed, for a card that shows some of them. */
+  contentsHref?: string;
+  as?: "h2" | "h3";
 }) {
   const { parts } = series;
   const hrefOf = (slug: string) =>
@@ -51,13 +56,16 @@ export function SeriesIntro({
       total={parts.length}
       startHref={hrefOf(parts[0].slug)}
       startLabel={dict.home.seriesStart}
+      href={contentsHref}
+      ctaLabel={dict.home.seriesContents}
+      as={as}
       categoryTone={series.topic}
       media={
         stops.length > 0 && (
           <RouteMap
             title={`${dict.home.seriesRoute}: ${series.title}`}
             stops={stops}
-            as="h4"
+            as={as === "h2" ? "h3" : "h4"}
           />
         )
       }

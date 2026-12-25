@@ -7,9 +7,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
+import type { TopicFilterValue } from "./archive";
+import topicFacets from "./topic-facets.json";
 import {
   loadImageManifest,
   loadLocaleContent,
+  loadTopicsAndFacets,
   type ImageManifest,
   type LoadedEntry,
   type LocaleCode,
@@ -49,6 +52,24 @@ export const getCachedLocaleBundle = cache(
 export const getCachedImageManifest = cache((): ImageManifest => {
   return loadImageManifest();
 });
+
+/** The names of the values that filter a topic, in the order of the taxonomy. */
+export function getTopicFilters(
+  locale: LocaleCode,
+): Partial<Record<TopicId, TopicFilterValue[]>> {
+  const { facets } = loadTopicsAndFacets() as {
+    facets: Record<
+      string,
+      { id: string; labels: Record<LocaleCode, string> }[]
+    >;
+  };
+  return Object.fromEntries(
+    Object.entries(topicFacets).map(([topic, list]) => [
+      topic,
+      facets[list].map(({ id, labels }) => ({ id, label: labels[locale] })),
+    ]),
+  );
+}
 
 export const getCachedAuthorConfig = cache((): AuthorConfig => {
   const filePath = path.join(
