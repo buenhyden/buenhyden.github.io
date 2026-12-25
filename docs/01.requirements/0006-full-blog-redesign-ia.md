@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Requirements"
-version: "2.6.0"
+version: "2.6.1"
 type: "sdlc/requirement"
 status: "approved"
 owner: "requirements-author"
@@ -25,7 +25,7 @@ read it.
 
 ### 책임과 적용 범위
 
-- **In scope**: bilingual (`ko` / `en`) editorial blog, 6 topic portals,
+- **In scope**: bilingual (`ko` / `en`) editorial blog, topic portals,
   3-plane 2.5D parallax landing hero, URL-synced `/[locale]/archive/` facets,
   `TOPIC_PROFILE_POLICY` (DRP) reader layouts, locale-partitioned static search
   (`CommandPaletteModal` `⌘K`), first-class profile routes (`about`,

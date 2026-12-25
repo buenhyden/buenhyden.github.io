@@ -65,27 +65,34 @@ describe("partLabel", () => {
 
 describe("the home page", () => {
   afterEach(cleanup);
-  const open = (entries: LoadedEntry[]) =>
+  const project = { slug: "p", title: "프로젝트", stack: [] };
+  const open = (entries: LoadedEntry[], series: unknown[] = []) =>
     render(
       <HomeLandingView
         locale="ko"
         dict={koDictionary}
         manifest={{}}
         entries={entries}
-        series={[]}
-        featuredProjects={[]}
+        series={series as never}
+        featuredProjects={[project] as never}
         topicCounts={computeTopicCounts(entries)}
       />,
     );
-  const topics = () =>
-    screen.queryByRole("heading", { name: koDictionary.home.portalsHeading });
+  const { home } = koDictionary;
+  const headings = () =>
+    screen.queryAllByRole("heading", { level: 2 }).map((h) => h.textContent);
 
   it("shows the topics from the third topic on, without the empty ones", () => {
     open([entry("a", "tech"), entry("b", "daily")]);
-    expect(topics()).toBeNull();
+    expect(headings()).not.toContain(home.portalsHeading);
     cleanup();
     open([entry("a", "tech"), entry("b", "daily"), entry("c", "travel")]);
-    expect(topics()).toBeTruthy();
+    expect(headings()).toEqual([
+      home.portalsHeading,
+      home.featuredHeading,
+      home.pickedHeading,
+      home.featuredProjectsHeading,
+    ]);
     const links = [
       ...document.querySelectorAll('a[href^="/ko/archive/?topic="]'),
     ].map((a) => a.getAttribute("href")?.split("=")[1]);
@@ -93,16 +100,27 @@ describe("the home page", () => {
   });
 
   it("has no empty section with no entries or one entry", () => {
-    const names = () =>
-      screen.queryAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     open([]);
-    expect(names()).toEqual([koDictionary.home.featuredProjectsHeading]);
+    expect(headings()).toEqual([home.featuredProjectsHeading]);
     cleanup();
     open(tech(1));
-    expect(names()).toEqual([
-      koDictionary.home.featuredHeading,
-      koDictionary.home.featuredProjectsHeading,
+    expect(headings()).toEqual([
+      home.featuredHeading,
+      home.featuredProjectsHeading,
     ]);
+  });
+
+  it("shows the place in a series on the featured and the picked card", () => {
+    open(tech(3), [
+      { slug: "s", topic: "tech", title: "연재", entries: ["t1", "t2"] },
+    ]);
+    const card = (name: string, title: string) =>
+      within(screen.getByRole("region", { name }))
+        .getByRole("heading", { name: title })
+        .closest("article")!.textContent;
+    expect(card(home.featuredHeading, "글 t1")).toContain("1/2");
+    expect(card(home.pickedHeading, "글 t2")).toContain("2/2");
+    expect(card(home.pickedHeading, "글 t3")).not.toContain("/2");
   });
 
   it("draws a pattern, or the picture of the entry when it has one", () => {

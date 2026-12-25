@@ -247,26 +247,24 @@ export function HomeLandingView({
         {/* 4. Picked entries */}
         {picked.length > 0 && (
           <section aria-labelledby="home-picked-heading" className="mb-14">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-              <h2
-                id="home-picked-heading"
-                className="font-serif text-2xl font-semibold text-ink"
-              >
-                {dict.home.pickedHeading}
-              </h2>
-              <Link
-                href={`/${locale}/archive/`}
-                className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-ink-secondary hover:text-ink"
-              >
-                <span>{dict.home.viewAllArchive}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+            <h2
+              id="home-picked-heading"
+              className="mb-6 font-serif text-2xl font-semibold text-ink"
+            >
+              {dict.home.pickedHeading}
+            </h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {picked.map((entry) => (
                 <EntryCard key={entry.slug} {...cardOf(entry)} />
               ))}
             </div>
+            <Link
+              href={`/${locale}/archive/`}
+              className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-medium text-ink-secondary hover:text-ink"
+            >
+              <span>{dict.home.viewAllArchive}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </section>
         )}
 

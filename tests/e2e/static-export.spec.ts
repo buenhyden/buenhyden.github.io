@@ -61,6 +61,11 @@ for (const vp of VIEWPORTS) {
           document.querySelectorAll("main h2"),
           (h2) => h2.textContent,
         );
+        const width = (selector: string) =>
+          document.querySelector(selector)?.getBoundingClientRect().width ?? 0;
+        const topicCardOverflow =
+          width('[aria-roledescription="캐러셀"] a[data-category]') -
+          width('[aria-roledescription="캐러셀"] .nb-no-scrollbar');
         const planes = [
           '.ds-plane[data-depth="0"]',
           '.ds-plane[data-depth="1"]',
@@ -75,6 +80,7 @@ for (const vp of VIEWPORTS) {
           ctaHeight,
           ctaFontSize,
           headings,
+          topicCardOverflow,
           planes,
         };
       });
@@ -86,15 +92,15 @@ for (const vp of VIEWPORTS) {
       expect(landingChecks.ctaHeight).toBeGreaterThan(0);
       expect(landingChecks.ctaHeight).toBeLessThanOrEqual(52);
       expect(landingChecks.ctaFontSize).toBeGreaterThanOrEqual(13);
-      // The topics come first once three of them have entries.
-      expect(
-        landingChecks.headings.filter((title) => title !== "주제별 서재"),
-      ).toEqual([
+      // The topics come first once three of them have entries, and a card fits its track.
+      const hasTopics = landingChecks.headings[0] === "주제별 서재";
+      expect(landingChecks.headings.slice(hasTopics ? 1 : 0)).toEqual([
         "대표 글",
         "연재 시리즈",
         "골라 읽는 기록",
         "대표 프로젝트 4선",
       ]);
+      expect(landingChecks.topicCardOverflow).toBeLessThanOrEqual(1);
       expect(landingChecks.planes).toEqual([true, true, true]);
     });
 
