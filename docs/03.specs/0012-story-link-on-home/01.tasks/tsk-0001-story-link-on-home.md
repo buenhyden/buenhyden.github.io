@@ -1,8 +1,8 @@
 ---
 title: "홈의 이야기 링크 실행"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/task"
-status: "draft"
+status: "ready"
 owner: "frontend-implementer"
 updated: "2026-12-25"
 artifact_id: "SPEC-0012-TSK-0001"

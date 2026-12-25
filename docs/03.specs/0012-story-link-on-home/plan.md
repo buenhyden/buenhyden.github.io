@@ -1,8 +1,8 @@
 ---
 title: "홈의 이야기 링크 구현 계획"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/plan"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-25"
 artifact_id: "SPEC-0012-PLAN-0001"
@@ -11,7 +11,7 @@ layer: "specs"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Operator request on 2026-12-25: 블로그와 사업 사이트에는 위 두 권장안으로 이야기 링크의 Spec과 Plan 초안을 로컬에 작성"
+adoption: "Approved by the operator on 2026-12-25: 이야기 링크의 Spec과 Plan은 앞서 여쭌 대로 승인"
 ---
 
 # 홈의 이야기 링크 구현 계획

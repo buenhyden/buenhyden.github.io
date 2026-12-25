@@ -1,8 +1,8 @@
 ---
 title: "홈의 이야기 링크"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/spec"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-25"
 artifact_id: "SPEC-0012"
@@ -10,7 +10,7 @@ layer: "specs"
 scope:
   subject: "blog"
   layer: "product"
-adoption: "Operator request on 2026-12-25: 블로그와 사업 사이트에는 위 두 권장안으로 이야기 링크의 Spec과 Plan 초안을 로컬에 작성"
+adoption: "Approved by the operator on 2026-12-25: 이야기 링크의 Spec과 Plan은 앞서 여쭌 대로 승인"
 ---
 
 # 홈의 이야기 링크
@@ -58,7 +58,7 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 
 - `/ko/`와 `/en/`은 표지와 최근 글 사이에 링크 하나를 보여 줍니다. 루트 `/`는 지금처럼 동작합니다.
 - 링크는 화살표가 붙은 글자이며 눌리는 높이가 40px 이상입니다. 같은 화면의 "전체 보기" 링크와 같은 모양을 씁니다.
-- 문구는 아래와 같습니다. 제안이며 운영자가 고칠 수 있습니다.
+- 문구는 아래와 같습니다. 운영자가 승인했습니다.
 
 | 언어   | 문구                      | 주소         |
 | ------ | ------------------------- | ------------ |
