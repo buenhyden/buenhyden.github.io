@@ -43,8 +43,10 @@ floating navigation, command palette, and footer chrome are consumed from the
   - `.ds-plane` layers with `data-depth` 0, 1 and 2 translate via GPU-composited `scale()` + `translate3d()` with opposing fine-pointer depth parallax (`--mx` / `--my`) and `--p` (`0..1`) scroll progress, disabled automatically under `prefers-reduced-motion: reduce` (the copy panel stays at full opacity). Plane 0 uses `lcpPriority` (`fetchPriority="high"`), while Planes 1–2 load with `eager` without LCP priority contention.
   - Editorial restraint above the fold: no `< 13px` eyebrow kicker, no bottom hero stat/meta strip, and no low-contrast scroll-cue overlay so the MaruBuri title, copy, CTA, and 3-plane imagery hold clean WCAG contrast.
   - Primary hero CTA (`ActionButton` `size="md"` with `whitespace-nowrap`) enforces single-line geometry (`height <= 52px`) across mobile (`375px`), tablet (`768px`), and desktop (`1440px`), while `HomeLandingView` sets `focalClassName` (`object-[70%_56%]` on phones) on all three planes, keeping the timber window jamb and distant ridges in frame.
+- **Home Order**: cover and story link, topics, one featured entry, series, six picked entries, then featured projects with one line of links to About and Skills. A section without content is left out. `homeEntries` (`src/lib/home.ts`) picks the entries.
+  - The featured entry is one wide card: from `md`, five columns of picture and seven of text. The picked entries stand in three columns from `lg`.
 - **Topic Portals & Off-Screen Rendering**:
-  - 6 Topic Portal cards render dual light/dark imagery (`12` `<img>` nodes in DOM, automatically subscribed to `useDesignSystemTheme()` with `warmOppositeLayersOnToggle`) with `daily` mug focal alignment via `PortalWindowCardItem.focalClassName="object-[78%_55%]"` and zero broken images.
+  - The section appears once three topics have entries, and shows only those topics. Each card renders dual light/dark imagery (two `<img>` nodes, automatically subscribed to `useDesignSystemTheme()` with `warmOppositeLayersOnToggle`) with `daily` mug focal alignment via `PortalWindowCardItem.focalClassName="object-[78%_55%]"` and zero broken images.
   - On mobile touch viewports (`< 640px`), `PortalWindowCarousel` natively hides side arrow buttons (`hidden sm:inline-flex`) so cards (`w-[min(17.5rem,86%)] sm:w-[18.25rem]`) snap-scroll cleanly without clipping copy while hinting the adjacent slide.
   - Below-the-fold sections use `.nb-cv-auto` (`content-visibility: auto; contain-intrinsic-size`) to reduce initial main-thread rendering cost without CLS.
 
@@ -67,7 +69,7 @@ floating navigation, command palette, and footer chrome are consumed from the
 ## 5. Visual Media & 35mm Film Aesthetic
 
 - Only lightweight locally converted `.avif` / `.webp` derivatives live under `public/images/{parallax,thumbnails,content,external,og}/`, indexed into `src/generated/image-manifest.json` by `scripts/media/build-content-media.mjs`. The story pictures (`public/images/parallax/story/`) have their own `src/generated/story-manifest.json`, so that other pages do not carry it.
-- Legacy technical diagrams that clashed with the 35mm film aesthetic are excluded; technical entries automatically resolve to `#29/#30` (`tech-dial-light`/`dark`) thumbnails.
+- An entry card (`src/components/EntryCard.tsx`) shows the `cover` of the entry. Without one it draws a `ProceduralPlane`: the topic gives the color and the slug the pattern, so an entry looks the same on every page. A part of a series carries its place, such as `1/4`, on the picture.
 - Zero raw master files, zero Git LFS dependencies, and zero broken `<img>` tags in static output.
 
 ## 6. Visual Reader Postures (`DRP`) & CLS Container Guards

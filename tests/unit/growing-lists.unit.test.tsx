@@ -15,7 +15,6 @@ const entries = Array.from({ length: 30 }, (_, i) => ({
   date: "2026-12-24",
   topic: i < 14 ? "tech" : "travel",
   tags: ["tag"],
-  cardMedia: { dayAssetId: "13", nightAssetId: "14" },
   rendered: { readingMinutes: 5 },
 })) as unknown as LoadedEntry[];
 
@@ -49,6 +48,7 @@ describe("the archive with 30 posts", () => {
         dict={koDictionary}
         manifest={{}}
         entries={entries}
+        series={[]}
       />,
     );
   };

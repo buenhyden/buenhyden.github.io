@@ -7,7 +7,6 @@ import {
   AppLink as Link,
   OverlappingDeck,
   PortalWindowCarousel,
-  UnifiedArchiveCard,
   WindowParallaxHero,
   type PortalWindowCardItem,
 } from "@buenhyden/design-system";
@@ -21,10 +20,15 @@ import type {
   TopicId,
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
-import { publishedParts } from "@/lib/series";
+import { homeEntries } from "@/lib/home";
+import { partLabel, publishedParts } from "@/lib/series";
+import { EntryCard, FeaturedEntryCard } from "./EntryCard";
 
 // Keeps the timber window jamb in frame on portrait phones.
 const HERO_FOCAL = "object-[70%_56%] md:object-[60%_center] lg:object-center";
+
+/** Fewer topics than this are no choice, so the section stays away. */
+const MIN_TOPICS = 3;
 
 export interface HomeLandingViewProps {
   locale: LocaleCode;
@@ -66,7 +70,17 @@ export function HomeLandingView({
   const seriesWithParts = series
     .map((item) => ({ ...item, parts: publishedParts(item, entries) }))
     .filter((item) => item.parts.length > 1);
-  const portalItems: PortalWindowCardItem[] = TOPIC_IDS.map((topicId) => {
+  const { featured, picked } = homeEntries(entries);
+  const cardOf = (entry: LoadedEntry) => ({
+    locale,
+    dict,
+    entry,
+    from: "all",
+    part: partLabel(entry.slug, series, entries),
+  });
+  const portalItems: PortalWindowCardItem[] = TOPIC_IDS.filter(
+    (topicId) => topicCounts[topicId] > 0,
+  ).map((topicId) => {
     const pair = TOPIC_BANNER_IDS[topicId];
     return {
       id: topicId,
@@ -74,7 +88,7 @@ export function HomeLandingView({
       title: dict.topics[topicId].label,
       subtitle: dict.topics[topicId].subtitle,
       href: `/${locale}/archive/?topic=${topicId}`,
-      countLabel: `${topicCounts[topicId] ?? 0}`,
+      countLabel: `${topicCounts[topicId]}`,
       dayAsset: toVariant(manifest[pair.day]),
       nightAsset: toVariant(manifest[pair.night]),
       focalClassName: topicId === "daily" ? "object-[78%_55%]" : undefined,
@@ -146,52 +160,40 @@ export function HomeLandingView({
           <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
         </Link>
 
-        {/* 1. Latest Chronicles */}
-        <section aria-labelledby="home-latest-heading" className="mb-14">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h2
-              id="home-latest-heading"
-              className="font-serif text-2xl font-semibold text-ink"
-            >
-              {dict.home.latestHeading}
+        {/* 1. Topics, from the third one with entries on */}
+        {portalItems.length >= MIN_TOPICS && (
+          <div className="mb-14">
+            <h2 className="mb-5 font-serif text-2xl font-semibold text-ink">
+              {dict.home.portalsHeading}
             </h2>
-            <Link
-              href={`/${locale}/archive/`}
-              className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-ink-secondary hover:text-ink"
+            <PortalWindowCarousel
+              ariaLabel={dict.home.portalsHeading}
+              carouselLabel={dict.home.carouselLabel}
+              items={portalItems}
+              prevAriaLabel={
+                locale === "ko" ? "이전 주제로 이동" : "Scroll topics left"
+              }
+              nextAriaLabel={
+                locale === "ko" ? "다음 주제로 이동" : "Scroll topics right"
+              }
+            />
+          </div>
+        )}
+
+        {/* 2. Featured entry */}
+        {featured && (
+          <section aria-labelledby="home-featured-heading" className="mb-14">
+            <h2
+              id="home-featured-heading"
+              className="mb-6 font-serif text-2xl font-semibold text-ink"
             >
-              <span>{dict.home.viewAllArchive}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+              {dict.home.featuredHeading}
+            </h2>
+            <FeaturedEntryCard {...cardOf(featured)} />
+          </section>
+        )}
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {entries.slice(0, 4).map((entry) => (
-              <UnifiedArchiveCard
-                key={entry.slug}
-                transitionId={entry.slug}
-                href={`/${locale}/entries/${entry.slug}/?from=all`}
-                title={entry.title}
-                excerpt={entry.description}
-                layout="grid"
-                categoryTone={entry.topic}
-                kickerLabel={dict.topics[entry.topic].label}
-                codeLabel={entry.numberCode}
-                dateLabel={entry.date.slice(0, 10)}
-                durationLabel={`${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`}
-                dayThumbVariant={toVariant(
-                  manifest[entry.cardMedia.dayAssetId],
-                )}
-                nightThumbVariant={toVariant(
-                  manifest[entry.cardMedia.nightAssetId],
-                )}
-                dayThumbAlt=""
-                readLabel={dict.home.readArticle}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* 2. Curated Series */}
+        {/* 3. Series */}
         {seriesWithParts.length > 0 && (
           <section aria-labelledby="home-series-heading" className="mb-14">
             <h2
@@ -242,8 +244,32 @@ export function HomeLandingView({
           </section>
         )}
 
-        {/* 3. Featured Cross-Domain Projects */}
-        <section aria-labelledby="home-projects-heading" className="mb-14">
+        {/* 4. Picked entries */}
+        {picked.length > 0 && (
+          <section aria-labelledby="home-picked-heading" className="mb-14">
+            <h2
+              id="home-picked-heading"
+              className="mb-6 font-serif text-2xl font-semibold text-ink"
+            >
+              {dict.home.pickedHeading}
+            </h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {picked.map((entry) => (
+                <EntryCard key={entry.slug} {...cardOf(entry)} />
+              ))}
+            </div>
+            <Link
+              href={`/${locale}/archive/`}
+              className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-medium text-ink-secondary hover:text-ink"
+            >
+              <span>{dict.home.viewAllArchive}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </section>
+        )}
+
+        {/* 5. Profile */}
+        <section aria-labelledby="home-projects-heading">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <h2
               id="home-projects-heading"
@@ -288,25 +314,25 @@ export function HomeLandingView({
               </Link>
             ))}
           </div>
-        </section>
 
-        {/* 4. Six Topic Portals */}
-        <div>
-          <h2 className="mb-5 font-serif text-2xl font-semibold text-ink">
-            {dict.home.portalsHeading}
-          </h2>
-          <PortalWindowCarousel
-            ariaLabel={dict.home.portalsHeading}
-            carouselLabel={dict.home.carouselLabel}
-            items={portalItems}
-            prevAriaLabel={
-              locale === "ko" ? "이전 주제로 이동" : "Scroll topics left"
-            }
-            nextAriaLabel={
-              locale === "ko" ? "다음 주제로 이동" : "Scroll topics right"
-            }
-          />
-        </div>
+          <p className="mt-6 flex flex-wrap items-center gap-x-4 text-sm text-ink-secondary">
+            <span>{dict.home.profileGuide}</span>
+            {(
+              [
+                ["about", dict.nav.aboutHomeLabel],
+                ["skills", dict.nav.aboutSkillsLabel],
+              ] as const
+            ).map(([page, label]) => (
+              <Link
+                key={page}
+                href={`/${locale}/pages/${page}/`}
+                className="inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4"
+              >
+                {label}
+              </Link>
+            ))}
+          </p>
+        </section>
       </OverlappingDeck>
     </div>
   );

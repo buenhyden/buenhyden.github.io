@@ -9,19 +9,21 @@ import {
   SearchFilterInput,
   SegmentedControl,
   SubpageParallaxStage,
-  UnifiedArchiveCard,
   useUrlSyncedFacetState,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
 import type {
   ImageManifest,
   LoadedEntry,
+  LoadedSeries,
   LocaleCode,
   TopicId,
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
 import { pageOf } from "@/lib/paging";
+import { partLabel } from "@/lib/series";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
+import { EntryCard } from "./EntryCard";
 
 const TOPIC_IDS: readonly TopicId[] = [
   "daily",
@@ -49,6 +51,7 @@ export interface ArchiveHubViewProps {
   dict: BlogDictionary;
   manifest: ImageManifest;
   entries: LoadedEntry[];
+  series: LoadedSeries[];
 }
 
 export function ArchiveHubView({
@@ -56,6 +59,7 @@ export function ArchiveHubView({
   dict,
   manifest,
   entries,
+  series,
 }: ArchiveHubViewProps) {
   const { state, updateFacets, resetAllFacets } = useUrlSyncedFacetState({
     topic: "all",
@@ -242,27 +246,15 @@ export function ArchiveHubView({
             }
           >
             {items.map((entry) => (
-              <UnifiedArchiveCard
+              <EntryCard
                 key={entry.slug}
-                transitionId={entry.slug}
-                href={`/${locale}/entries/${entry.slug}/?from=${streamParam}`}
-                title={entry.title}
+                locale={locale}
+                dict={dict}
+                entry={entry}
+                from={streamParam}
+                part={partLabel(entry.slug, series, entries)}
                 titleAs="h2"
-                excerpt={entry.description}
                 layout={state.view === "list" ? "list" : "grid"}
-                categoryTone={entry.topic}
-                kickerLabel={dict.topics[entry.topic].label}
-                codeLabel={entry.numberCode}
-                dateLabel={entry.date.slice(0, 10)}
-                durationLabel={`${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`}
-                dayThumbVariant={toVariant(
-                  manifest[entry.cardMedia.dayAssetId],
-                )}
-                nightThumbVariant={toVariant(
-                  manifest[entry.cardMedia.nightAssetId],
-                )}
-                dayThumbAlt=""
-                readLabel={dict.home.readArticle}
               />
             ))}
           </div>

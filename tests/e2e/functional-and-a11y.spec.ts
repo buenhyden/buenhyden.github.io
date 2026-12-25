@@ -69,7 +69,7 @@ test.describe("Functional flows", () => {
     await expect(modal.getByRole("option").first()).toBeVisible();
   });
 
-  test("the theme toggle syncs the color mode, its meta tag and the carousel", async ({
+  test("the theme toggle syncs the color mode, its meta tag and the cover", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "networkidle" });
@@ -83,12 +83,13 @@ test.describe("Functional flows", () => {
       "data-color-mode",
       toggledTheme,
     );
-    const carouselPictures = page
-      .getByRole("region", { name: "여섯 가지 주제의 서재" })
-      .locator('a[data-category="daily"] picture');
-    await expect(carouselPictures).toHaveCount(2);
+    const coverPictures = page
+      .locator('.ds-plane[data-depth="0"]')
+      .first()
+      .locator("picture");
+    await expect(coverPictures).toHaveCount(2);
     const expectedActiveIdx = toggledTheme === "dark" ? 1 : 0;
-    await expect(carouselPictures.nth(expectedActiveIdx)).toHaveClass(
+    await expect(coverPictures.nth(expectedActiveIdx)).toHaveClass(
       /opacity-100/,
     );
     const colorSchemeAfterToggle = await page.evaluate(() => ({

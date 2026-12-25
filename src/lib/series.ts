@@ -16,6 +16,17 @@ export function publishedParts(
   });
 }
 
+/** The place of an entry in its series, such as `1/4`. */
+export function partLabel(
+  ...args: Parameters<typeof seriesOfEntry>
+): string | undefined {
+  const parts = seriesOfEntry(...args)?.parts;
+  return (
+    parts &&
+    `${parts.findIndex((part) => part.slug === args[0]) + 1}/${parts.length}`
+  );
+}
+
 /** The series of an entry, or null when it has no other published part. */
 export function seriesOfEntry(
   slug: string,

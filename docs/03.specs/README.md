@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.16.1"
+version: "2.17.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -47,6 +47,7 @@ Active Packages:
 | [0010-story-and-series/](./0010-story-and-series/)             | SPEC-0010 — 별도 이야기 페이지를 시험하고, 늘어나는 글의 목록과 시리즈를 정돈함                                 |
 | [0011-ci-rerun-and-e2e-scope/](./0011-ci-rerun-and-e2e-scope/) | SPEC-0011 — 발행 PR의 브라우저 검사와 배포 전 검증의 범위를 맞추고, 리뷰 기록을 PR 댓글로 옮겨 CI 재실행을 줄임 |
 | [0012-story-link-on-home/](./0012-story-link-on-home/)         | SPEC-0012 — 홈에서 이야기 페이지로 가는 링크를 두고 검색에 공개합니다.                                          |
+| [0013-site-layout/](./0013-site-layout/)                       | SPEC-0013 — 첫 화면, 경력, 기록 목록, 글과 프로필 화면의 배치를 바꿉니다.                                       |
 
 Retired Documents:
 
