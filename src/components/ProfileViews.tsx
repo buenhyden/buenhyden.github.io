@@ -31,7 +31,7 @@ import type {
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
 import { pageOf } from "@/lib/paging";
-import { endYear } from "@/lib/period";
+import { byLatestEnd, endYear } from "@/lib/period";
 
 const PROJECTS_PER_PAGE = 6;
 const PROJECT_RESULTS_ID = "project-results";
@@ -104,7 +104,7 @@ export function AboutView({
   // The work and the studies mark the way; personal work runs beside them.
   const turningPoints = experiences
     .filter(({ track }) => track !== "personal")
-    .sort((a, b) => b.workingPeriod.localeCompare(a.workingPeriod));
+    .sort((a, b) => byLatestEnd(a.workingPeriod, b.workingPeriod));
   const [emailRevealed, setEmailRevealed] = useState(false);
 
   const assembledEmail = emailRevealed
@@ -373,6 +373,13 @@ export function ProjectsHubView({
     [projects],
   );
 
+  // An address with an unknown value opens the whole list.
+  const known = (options: string[], value: string) =>
+    options.includes(value) ? value : "all";
+  const domain = known(domains, state.domain);
+  const year = known(years, state.year);
+  const visibility = known(["public", "enterprise"], state.visibility);
+
   const featured = useMemo(
     () =>
       projects
@@ -384,22 +391,20 @@ export function ProjectsHubView({
   const filtered = useMemo(() => {
     const q = state.q.trim().toLowerCase();
     return projects.filter((p) => {
-      if (state.domain !== "all" && p.domain !== state.domain) return false;
-      if (state.year !== "all" && endYear(p.period) !== state.year)
-        return false;
-      if (state.visibility === "public" && p.externalLinks.length === 0)
-        return false;
-      if (state.visibility === "enterprise" && p.externalLinks.length > 0)
+      if (domain !== "all" && p.domain !== domain) return false;
+      if (year !== "all" && endYear(p.period) !== year) return false;
+      if (visibility === "public" && p.externalLinks.length === 0) return false;
+      if (visibility === "enterprise" && p.externalLinks.length > 0)
         return false;
       return `${p.title} ${p.description} ${p.stack.join(" ")}`
         .toLowerCase()
         .includes(q);
     });
-  }, [projects, state.q, state.domain, state.year, state.visibility]);
+  }, [projects, state.q, domain, year, visibility]);
 
   const isFiltered =
     state.q.trim() !== "" ||
-    [state.domain, state.year, state.visibility].some((v) => v !== "all");
+    [domain, year, visibility].some((v) => v !== "all");
   const { page, totalPages, items } = pageOf(
     filtered,
     state.page,
@@ -464,10 +469,10 @@ export function ProjectsHubView({
           <FilterChipBar
             label={dict.about.projectsTitle}
             allLabel={dict.about.allDomains}
-            selectedIds={state.domain === "all" ? [] : [state.domain]}
+            selectedIds={domain === "all" ? [] : [domain]}
             onClearAll={() => updateFacets({ domain: "all" })}
             onToggle={(val) =>
-              updateFacets({ domain: state.domain === val ? "all" : val })
+              updateFacets({ domain: domain === val ? "all" : val })
             }
             options={domains.map((d) => ({
               id: d,
@@ -478,25 +483,25 @@ export function ProjectsHubView({
           <FilterChipBar
             label={dict.about.yearLabel}
             allLabel={dict.about.trackAll}
-            selectedIds={state.year === "all" ? [] : [state.year]}
+            selectedIds={year === "all" ? [] : [year]}
             onClearAll={() => updateFacets({ year: "all" })}
             onToggle={(val) =>
-              updateFacets({ year: state.year === val ? "all" : val })
+              updateFacets({ year: year === val ? "all" : val })
             }
-            options={years.map((year) => ({
-              id: year,
-              label: year === "present" ? dict.about.present : year,
-              count: projects.filter((p) => endYear(p.period) === year).length,
+            options={years.map((y) => ({
+              id: y,
+              label: y === "present" ? dict.about.present : y,
+              count: projects.filter((p) => endYear(p.period) === y).length,
             }))}
           />
           <FilterChipBar
             label={dict.about.visibilityLabel}
             allLabel={dict.about.allVisibility}
-            selectedIds={state.visibility === "all" ? [] : [state.visibility]}
+            selectedIds={visibility === "all" ? [] : [visibility]}
             onClearAll={() => updateFacets({ visibility: "all" })}
             onToggle={(val) =>
               updateFacets({
-                visibility: state.visibility === val ? "all" : val,
+                visibility: visibility === val ? "all" : val,
               })
             }
             options={[
@@ -508,6 +513,8 @@ export function ProjectsHubView({
 
         <p
           id={PROJECT_RESULTS_ID}
+          role="status"
+          tabIndex={-1}
           className="mb-5 font-mono text-xs text-ink-muted tabular-nums"
         >
           {filtered.length} {dict.about.projectsCountLabel}
@@ -519,7 +526,11 @@ export function ProjectsHubView({
             titleAs="h2"
             description={dict.about.projectsEmptyDesc}
             resetLabel={dict.archive.resetFilters}
-            onReset={resetAllFacets}
+            onReset={() => {
+              resetAllFacets();
+              // The button leaves with this panel, so the focus moves to the count.
+              document.getElementById(PROJECT_RESULTS_ID)?.focus();
+            }}
           />
         )}
 

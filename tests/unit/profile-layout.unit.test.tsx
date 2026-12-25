@@ -14,7 +14,7 @@ import {
   SkillsHubView,
 } from "@/components/ProfileViews";
 import { koDictionary } from "@/i18n/ko";
-import { endYear } from "@/lib/period";
+import { byLatestEnd, endYear } from "@/lib/period";
 
 const { about, archive } = koDictionary;
 const common = { locale: "ko", dict: koDictionary, manifest: {} } as const;
@@ -27,6 +27,25 @@ describe("endYear", () => {
     expect(endYear("2024.10–현재")).toBe("present");
     expect(endYear("2024.10–Present")).toBe("present");
     expect(endYear("2017.08")).toBe("2017");
+    expect(endYear("2020.01-2022.05")).toBe("2022");
+  });
+
+  it("orders the running periods first, then by the end, then by the start", () => {
+    expect(
+      [
+        "2015.03–2017.02",
+        "2014.01–2017.03",
+        "2016.01–2017.03",
+        "2019.01–현재",
+        "2020.01–2021.12",
+      ].sort(byLatestEnd),
+    ).toEqual([
+      "2019.01–현재",
+      "2020.01–2021.12",
+      "2016.01–2017.03",
+      "2014.01–2017.03",
+      "2015.03–2017.02",
+    ]);
   });
 });
 
@@ -72,6 +91,7 @@ describe("the project list", () => {
       ["?q=kafka", ["3"]],
       ["?q=%EC%84%A4%EB%AA%85%208", ["8"]],
       ["?page=99", ["7", "8"]],
+      ["?domain=foo&year=1999&visibility=foo&page=2", ["7", "8"]],
     ] as const) {
       open(search);
       expect(titles(), search).toEqual(expected);
@@ -104,6 +124,7 @@ describe("the project list", () => {
     fireEvent.click(screen.getByRole("button", { name: archive.resetFilters }));
     expect(window.location.search).toBe("");
     expect(titles()).toHaveLength(6);
+    expect(document.activeElement?.id).toBe("project-results");
   });
 });
 
@@ -157,8 +178,8 @@ describe("the about page", () => {
     const rows = within(section).getAllByRole("heading", { level: 3 });
     expect(rows.map((row) => row.parentElement!.textContent)).toEqual([
       expect.stringMatching(/2018\.05–2024\.09.*기관 b.*직책 b/),
-      expect.stringContaining("기관 c"),
       expect.stringContaining("기관 a"),
+      expect.stringContaining("기관 c"),
     ]);
     expect(
       within(section)
