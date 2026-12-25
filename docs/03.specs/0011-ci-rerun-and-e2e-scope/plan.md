@@ -1,8 +1,8 @@
 ---
 title: "CI 재실행과 브라우저 검사의 범위 구현 계획"
-version: "1.0.0"
+version: "1.1.0"
 type: "sdlc/plan"
-status: "approved"
+status: "in-review"
 owner: "architect"
 updated: "2026-12-25"
 artifact_id: "SPEC-0011-PLAN-0001"
@@ -53,16 +53,17 @@ adoption: "Approved by the operator on 2026-12-25: 위 계획대로 파일을 �
 
 ##### Work Units
 
-| Work Unit                   | Outcome                                                                            | Depends On                  | Owner                                                             | Write Scope                                                                                | Acceptance                                              | Checks                                                     |
-| --------------------------- | ---------------------------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ---------------------------------------------------------- |
-| SPEC-0011-PLAN-0001-WU-0001 | workflow, 분류기, 화면 검사가 계약대로 돌고 계약 테스트가 이를 지킨다              | none                        | [SPEC-0011-TSK-0001](01.tasks/tsk-0001-ci-rerun-and-e2e-scope.md) | `.github/**`, `scripts/lib/git/**`, `tests/**`, `playwright.config.ts`, `docs/03.specs/**` | SPEC-0011-AC-0002, SPEC-0011-AC-0003, SPEC-0011-AC-0004 | SPEC-0011-PLAN-0001-CHK-0001, SPEC-0011-PLAN-0001-CHK-0002 |
-| SPEC-0011-PLAN-0001-WU-0002 | 정책, 절차, 가이드와 PR 템플릿이 새 동작을 설명한다                                | SPEC-0011-PLAN-0001-WU-0001 | [SPEC-0011-TSK-0001](01.tasks/tsk-0001-ci-rerun-and-e2e-scope.md) | `docs/**`, `README.md`, `tests/README.md`, `.github/pull_request_template.md`              | SPEC-0011-AC-0005                                       | SPEC-0011-PLAN-0001-CHK-0004                               |
-| SPEC-0011-PLAN-0001-WU-0003 | 실제 PR의 본문 편집과 CI 수동 실행으로 필수 검사와 브라우저 검사의 동작을 확인한다 | SPEC-0011-PLAN-0001-WU-0002 | [SPEC-0011-TSK-0001](01.tasks/tsk-0001-ci-rerun-and-e2e-scope.md) | `playwright.config.ts`, `docs/03.specs/**`                                                 | SPEC-0011-AC-0001, SPEC-0011-AC-0002                    | SPEC-0011-PLAN-0001-CHK-0003                               |
+| Work Unit                   | Outcome                                                                                              | Depends On                  | Owner                                                             | Write Scope                                                                                | Acceptance                                              | Checks                                                     |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ---------------------------------------------------------- |
+| SPEC-0011-PLAN-0001-WU-0001 | workflow, 분류기, 화면 검사가 계약대로 돌고 계약 테스트가 이를 지킨다                                | none                        | [SPEC-0011-TSK-0001](01.tasks/tsk-0001-ci-rerun-and-e2e-scope.md) | `.github/**`, `scripts/lib/git/**`, `tests/**`, `playwright.config.ts`, `docs/03.specs/**` | SPEC-0011-AC-0002, SPEC-0011-AC-0003, SPEC-0011-AC-0004 | SPEC-0011-PLAN-0001-CHK-0001, SPEC-0011-PLAN-0001-CHK-0002 |
+| SPEC-0011-PLAN-0001-WU-0002 | 정책, 절차, 가이드와 PR 템플릿이 새 동작을 설명한다                                                  | SPEC-0011-PLAN-0001-WU-0001 | [SPEC-0011-TSK-0001](01.tasks/tsk-0001-ci-rerun-and-e2e-scope.md) | `docs/**`, `README.md`, `tests/README.md`, `.github/pull_request_template.md`              | SPEC-0011-AC-0005                                       | SPEC-0011-PLAN-0001-CHK-0004                               |
+| SPEC-0011-PLAN-0001-WU-0003 | 실제 PR의 본문 편집과 CI 수동 실행으로 필수 검사와 브라우저 검사의 동작을 확인한다                   | SPEC-0011-PLAN-0001-WU-0002 | [SPEC-0011-TSK-0001](01.tasks/tsk-0001-ci-rerun-and-e2e-scope.md) | `playwright.config.ts`, `docs/03.specs/**`                                                 | SPEC-0011-AC-0001, SPEC-0011-AC-0002                    | SPEC-0011-PLAN-0001-CHK-0003                               |
+| SPEC-0011-PLAN-0001-WU-0004 | 리뷰 기록을 PR 댓글로 옮긴 템플릿과 절차가 있고, 실제 PR에서 댓글이 검사를 바꾸지 않는 것을 확인한다 | SPEC-0011-PLAN-0001-WU-0003 | [SPEC-0011-TSK-0001](01.tasks/tsk-0001-ci-rerun-and-e2e-scope.md) | `docs/**`, `.github/pull_request_template.md`                                              | SPEC-0011-AC-0001, SPEC-0011-AC-0005                    | SPEC-0011-PLAN-0001-CHK-0003, SPEC-0011-PLAN-0001-CHK-0004 |
 
 ##### Dependency Edges
 
 - `WU-0003`은 PR이 있어야 시작할 수 있습니다. PR의 workflow는 병합 전에도 새 파일로 돕니다.
-- 본문 편집이 `ci`의 결과를 바꾸면 그 조건만 되돌리고 나머지는 유지합니다.
+- 본문 편집에서 CI를 건너뛰는 조건은 `WU-0003`의 시험에서 병합을 막아 되돌렸습니다. `WU-0004`가 다른 방법으로 같은 목적을 채웁니다.
 - 되돌릴 때는 작업 단위의 커밋을 revert합니다. 배포된 사이트에는 영향이 없습니다.
 
 #### Verification Plan
@@ -73,7 +74,7 @@ adoption: "Approved by the operator on 2026-12-25: 위 계획대로 파일을 �
 | ---------------------------- | -------------------------------------------------------------- | --------------------------- | -------------- | ------------- | --------------------------------------------------- |
 | SPEC-0011-PLAN-0001-CHK-0001 | workflow의 조건과 이름, 배포 제외 경로가 계약과 같다           | `.github/`                  | 로컬, CI       | PR 전         | `npm run test:workflows`                            |
 | SPEC-0011-PLAN-0001-CHK-0002 | 분류기와 테스트 코드가 규칙을 지킨다                           | `scripts/lib/git/`, `tests` | 로컬, CI       | PR 전         | `npm run lint`, `npm run typecheck`, `test:unit`    |
-| SPEC-0011-PLAN-0001-CHK-0003 | 본문 편집이 필수 검사를 바꾸지 않고, 전체 브라우저 검사가 돈다 | 실제 PR                     | GitHub         | PR 뒤         | `gh run list`, `gh run view`, `gh workflow run`     |
+| SPEC-0011-PLAN-0001-CHK-0003 | 리뷰 댓글이 필수 검사를 바꾸지 않고, 전체 브라우저 검사가 돈다 | 실제 PR                     | GitHub         | PR 뒤         | `gh run list`, `gh run view`, `gh workflow run`     |
 | SPEC-0011-PLAN-0001-CHK-0004 | 문서 형식과 링크가 맞다                                        | `docs/`                     | 로컬, CI       | PR 전         | `npm run validate:docs`, `validate-cross-links.mjs` |
 
 ##### Evidence Plan
@@ -85,12 +86,12 @@ adoption: "Approved by the operator on 2026-12-25: 위 계획대로 파일을 �
 
 ##### Durable Owners
 
-| Meaning                              | Owner                                                                      | Verification            |
-| ------------------------------------ | -------------------------------------------------------------------------- | ----------------------- |
-| 단계별 검사 배치와 재실행 조건       | [WS-QUA-0002](../../00.workspace/04.quality/0002-quality.md)               | `npm run validate:docs` |
-| PR 전에 실행하는 문서 이력 검사      | [WS-QUA-0001](../../00.workspace/04.quality/0001-validation.md)            | `npm run validate:docs` |
-| 병합 직전의 리뷰 기록 확인           | [WS-PRC-0006](../../00.workspace/03.process/0006-git-workflow.md)          | `npm run validate:docs` |
-| 등급별 리뷰 기록과 PR 본문 편집의 뜻 | [GDE-0003](../../05.operations/01.guides/0003-code-review-and-pr-guide.md) | `npm run validate:docs` |
+| Meaning                         | Owner                                                                      | Verification            |
+| ------------------------------- | -------------------------------------------------------------------------- | ----------------------- |
+| 단계별 검사 배치와 재실행 조건  | [WS-QUA-0002](../../00.workspace/04.quality/0002-quality.md)               | `npm run validate:docs` |
+| PR 전에 실행하는 문서 이력 검사 | [WS-QUA-0001](../../00.workspace/04.quality/0001-validation.md)            | `npm run validate:docs` |
+| 병합 직전의 리뷰 기록 확인      | [WS-PRC-0006](../../00.workspace/03.process/0006-git-workflow.md)          | `npm run validate:docs` |
+| 등급별 리뷰 기록과 그 자리      | [GDE-0003](../../05.operations/01.guides/0003-code-review-and-pr-guide.md) | `npm run validate:docs` |
 
 ##### Consumer Updates
 
@@ -100,7 +101,7 @@ adoption: "Approved by the operator on 2026-12-25: 위 계획대로 파일을 �
 
 ### 적용 방법
 
-`WU-0001`, `WU-0002`, `WU-0003` 순서로 진행합니다.
+`WU-0001`, `WU-0002`, `WU-0003`, `WU-0004` 순서로 진행합니다.
 
 ### 확인 기준
 
@@ -114,4 +115,4 @@ adoption: "Approved by the operator on 2026-12-25: 위 계획대로 파일을 �
 
 ### 외부 근거
 
-건너뛴 job의 처리 근거는 [SPEC-0011](spec.md)의 외부 근거에 있습니다.
+외부 자료를 따르지 않습니다.

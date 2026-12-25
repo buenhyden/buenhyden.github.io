@@ -1,8 +1,8 @@
 ---
 title: "CI 재실행과 브라우저 검사의 범위 실행"
-version: "0.5.0"
+version: "0.6.0"
 type: "sdlc/task"
-status: "in-progress"
+status: "blocked"
 owner: "devops-implementer"
 updated: "2026-12-25"
 artifact_id: "SPEC-0011-TSK-0001"
@@ -59,7 +59,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ##### Blockers and Decisions
 
 - 리뷰가 찾은 결함: workflow의 `startsWith`는 대소문자를 가리지 않고 경로 검사는 가립니다. `Publication/x` 같은 브랜치는 경로 검사를 피하면서 화면 검사도 뺄 수 있었습니다. 경로 검사가 정한 값을 workflow가 읽게 고쳤습니다.
-- SPEC-0011-AC-0001은 지금 방식으로는 채울 수 없습니다. 기준을 바꾸거나 다른 방법을 고르는 일은 운영자의 결정을 기다립니다.
+- SPEC-0011-AC-0001의 개정: 본문 편집 대신 PR 댓글에 리뷰를 기록하는 방식으로 Spec과 Plan을 고쳤습니다. 개정의 승인을 기록하기 전까지 이 Task는 `blocked`이며, 그 전 상태는 `in-progress`입니다.
 
 #### Verification Evidence
 
@@ -103,8 +103,8 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Remaining Conditions
 
-- High 등급이므로 운영자가 최종 diff와 반례를 보고 병합을 정합니다. 기준의 수용도 운영자가 정합니다.
-- AC-0001은 충족하지 못했습니다. AC-0003에서는 버전만 바꾸는 변경이 예외입니다. 이 예외를 받아들일지 수용할 때 정합니다.
+- PR #212는 운영자의 승인으로 `dev`에 병합했습니다(`b82e402191`). 기준의 수용은 운영자가 정합니다.
+- AC-0001은 `WU-0004`에서 확인합니다. AC-0003에서는 버전만 바꾸는 변경이 예외입니다. 이 예외를 받아들일지 수용할 때 정합니다.
 - 줄인 발행 PR 검사와 Dependabot의 빌드는 계약 테스트로만 확인했습니다. 다음 발행 PR과 의존성 PR에서 실제 실행을 봅니다.
 
 #### Handoff
@@ -115,7 +115,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Next Owner
 
-운영자가 PR #212를 보고 병합과 기준의 수용을 정합니다.
+`devops-implementer`가 `SPEC-0011-PLAN-0001-WU-0004`를 이어서 합니다.
 
 ## 적용과 확인
 

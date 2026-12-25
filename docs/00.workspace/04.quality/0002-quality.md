@@ -1,6 +1,6 @@
 ---
 title: "Quality and Verification Policy"
-version: "3.5.2"
+version: "3.6.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -185,7 +185,8 @@ job to be `'success'` or `'skipped'`, providing the required status check `ci`
 on `dev` and pairing with `validate` on `main` (see
 [Branch Protection Rules](../03.process/0004-git.md#branch-protection-rules)).
 Description edits rerun the checks because a run that skips `ci` blocks the merge,
-even after `ci` passed on the same commit.
+even after `ci` passed on the same commit. Reviews and later results therefore go
+into pull request comments, which start no workflow.
 A pull request from a stranger runs with a read-only token and no secrets; the
 deployment job alone uses the `github-pages` environment. A local PASS and a
 hosted PASS check different inputs and are not interchangeable.
