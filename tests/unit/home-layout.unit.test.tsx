@@ -123,6 +123,53 @@ describe("the home page", () => {
     expect(card(home.pickedHeading, "글 t3")).not.toContain("/2");
   });
 
+  it("introduces each series with its first three parts and the way in", () => {
+    const stop = { order: 1, name: "부산역", lat: 35.1, lng: 129 };
+    open(
+      [
+        ...tech(4),
+        entry("v1", "travel", { waypoints: [stop] }),
+        entry("v2", "travel"),
+      ],
+      [
+        {
+          slug: "s",
+          topic: "tech",
+          title: "긴 연재",
+          entries: ["t1", "t2", "t3", "t4"],
+        },
+        {
+          slug: "v",
+          topic: "travel",
+          title: "여행 연재",
+          entries: ["v1", "v2"],
+        },
+        {
+          slug: "x",
+          topic: "tech",
+          title: "한 편뿐",
+          entries: ["t1", "draft"],
+        },
+      ],
+    );
+    const cards = within(
+      screen.getByRole("region", { name: home.seriesHeading }),
+    );
+    expect(
+      cards.getAllByRole("heading", { level: 3 }).map((h) => h.textContent),
+    ).toEqual(["긴 연재", "여행 연재"]);
+    const long = within(cards.getByRole("region", { name: "긴 연재" }));
+    expect(long.getByText("4편")).toBeTruthy();
+    expect(long.getByRole("list").textContent).toBe("1/4글 t12/4글 t23/4글 t3");
+    expect(
+      long.getByRole("link", { name: /^1편부터 읽기/ }).getAttribute("href"),
+    ).toBe("/ko/entries/t1/?from=tech");
+    expect(long.queryByRole("heading", { level: 4 })).toBeNull();
+    const journey = within(cards.getByRole("region", { name: "여행 연재" }));
+    expect(journey.getByRole("heading", { level: 4 })).toBeTruthy();
+    expect(journey.getAllByText("부산역").length).toBeGreaterThan(0);
+  });
+
   it("draws a pattern, or the picture of the entry when it has one", () => {
     open([
       entry("a", "tech"),

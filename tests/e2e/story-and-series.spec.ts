@@ -369,10 +369,16 @@ test.describe("Series", () => {
     });
   }
 
-  test("the home page counts the parts as 1/4", async ({ page }) => {
+  test("the home page shows three of the four parts and starts the first", async ({
+    page,
+  }) => {
     await page.goto("/ko/");
     const series = page.getByRole("region", { name: "연재 시리즈" });
     await expect(series.getByText("1/4", { exact: true })).toBeVisible();
-    await expect(series.getByText("01.", { exact: true })).toHaveCount(0);
+    await expect(series.getByRole("listitem")).toHaveCount(3);
+    await series.getByRole("link", { name: /^1편부터 읽기/ }).click();
+    await expect(page).toHaveURL(
+      /\/ko\/entries\/agent-memory-boundaries\/\?from=tech$/,
+    );
   });
 });
