@@ -1,6 +1,6 @@
 ---
 title: "Quality and Verification Policy"
-version: "3.5.0"
+version: "3.5.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -165,7 +165,7 @@ stages:
 | Integration PR (`PR -> dev`)                                 | `ci.yml` (Fast Integration Tier)                                                                                                                | Affected jobs only: `code` (`lint`, `typecheck`, `validate:public-copy`, `test:unit`, `test:integration`; plus `test:workflows` when `.github/**` changed), `content_contracts` (`validate:config-contracts`, `validate:draft-guard:strict`, `validate:content-structure`, `test:contracts`), `documents` (profiles, cross-links, 5x index parity, package coherence, agent imports, lifecycle range) | `next build`, `test:e2e`, Pages deployment, `validate-pages-contract.yml`                                                                  |
 | Dependabot PR (`-> dev`)                                     | `ci.yml`                                                                                                                                        | The affected jobs of the integration tier, plus `release_verification` when the site is affected, because no author builds the update locally                                                                                                                                                                                                                                                         | Pages deployment, `validate-pages-contract.yml`                                                                                            |
 | Promotion PR (`dev -> main`)                                 | `ci.yml` (Release / Promotion Tier) + `validate-pages-contract.yml`                                                                             | `release_verification` when the site, its content, or a check, contract test or workflow that builds or tests them changed (single `npm run build` [auto `prebuild`], `verify:export`, `test:e2e` with `@axe-core/playwright` WCAG AA), the `documents` lifecycle range check, and `validate`                                                                                                         | `code` and `content_contracts`, which passed on `dev`; `release_verification` when only documents, validators, hooks or unit tests changed |
-| Direct Production PR (`hotfix/*`, `publication/*` -> `main`) | `ci.yml` (Direct Production Tier) + `validate-pages-contract.yml`                                                                               | All affected path tiers (`commit_and_boundary`, `code`, `content_contracts`, `documents`, `release_verification`) plus `validate` because the branch bypasses `dev`. A `publication/*` PR leaves out the browser tests tagged `@story-matrix`: its paths cannot change the story page                                                                                                                 | Live CDN smoke (runs post-deploy), duplicate `test:workflows` in `code`                                                                    |
+| Direct Production PR (`hotfix/*`, `publication/*` -> `main`) | `ci.yml` (Direct Production Tier) + `validate-pages-contract.yml`                                                                               | All affected path tiers (`commit_and_boundary`, `code`, `content_contracts`, `documents`, `release_verification`) plus `validate` because the branch bypasses `dev`. A `publication/*` PR leaves out the browser tests tagged `@story-matrix`: its paths cannot change the scenes of the story page                                                                                                   | Live CDN smoke (runs post-deploy), duplicate `test:workflows` in `code`                                                                    |
 | Version-only PR (Release Please, against `dev`)              | `ci.yml`, decided by file content: `package.json` and the lockfile differ in the version alone                                                  | Common gate and `documents`                                                                                                                                                                                                                                                                                                                                                                           | `code`, `content_contracts` and `release_verification`: the same tree passed them under its old number                                     |
 | Main push (Production Delivery)                              | `pages-build-deploy.yml`                                                                                                                        | Site-affecting pushes only (`paths-ignore` skips documents, governance, hooks, validators and tests; a manual run on `main` always deploys): single `npm run build` (auto `prebuild`) -> `verify:export`, artifact boundary and SHA-256 audit, GitHub Pages deploy, live `smoke_post_deploy`. A running deployment is never cancelled                                                                 | `lint`, `typecheck`, Vitest, Playwright E2E, document audits                                                                               |
 | Release                                                      | `release.yml` (`push -> main`, or a manual run on `main`)                                                                                       | Tag and GitHub Release for an untagged version on `main`; version bump and `CHANGELOG.md` PR against `dev`                                                                                                                                                                                                                                                                                            | Build or test repetition                                                                                                                   |
@@ -173,7 +173,8 @@ stages:
 `scripts/lib/git/pr-review-triage.mjs` owns which path reaches which job, and its
 unit test lists the expected jobs per path. A path it does not know takes the
 code and site checks. A contract test in `npm run test:workflows` confirms that
-every tracked file that starts a deployment also selects `release_verification`.
+every tracked file that starts a deployment also selects `release_verification`;
+a version-only change is the exception in the table above.
 Jobs cache npm downloads only: a cache written by one pull
 request cannot be read by the next, so build and browser caches cost more time
 than they save.
@@ -183,9 +184,11 @@ All jobs run on GitHub-hosted runners. The final `ci` aggregator job requires
 job to be `'success'` or `'skipped'`, providing the required status check `ci`
 on `dev` and pairing with `validate` on `main` (see
 [Branch Protection Rules](../03.process/0004-git.md#branch-protection-rules)).
-GitHub reports a skipped job as a success, so the aggregator takes the name
-`ci (description edit)` when it is skipped for a description edit; the result of
-`ci` on that commit stays as it was.
+GitHub reports a skipped job as a success, so the aggregator skipped by a
+description edit has another name. The check list shows its name expression, and
+the result of `ci` on that commit stays as it was. The short
+`validate-pages-contract.yml` still reruns on every edit of a pull request to
+`main`.
 A pull request from a stranger runs with a read-only token and no secrets; the
 deployment job alone uses the `github-pages` environment. A local PASS and a
 hosted PASS check different inputs and are not interchangeable.

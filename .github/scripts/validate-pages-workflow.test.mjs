@@ -448,7 +448,12 @@ test("only a publication pull request leaves out the story matrix", () => {
   const ci = read(path.resolve(scriptDir, "../workflows/ci.yml"));
   assert.match(
     ci,
-    /PUBLICATION: \$\{\{ startsWith\(github\.head_ref, 'publication\/'\) \}\}/,
+    /PUBLICATION: \$\{\{ needs\.changes\.outputs\.is_publication \}\}/,
+    "the path gate decides, so no branch can skip both the gate and the matrix",
+  );
+  assert.match(
+    ci,
+    /is_publication: \$\{\{ steps\.classify\.outputs\.is_publication \}\}/,
   );
   assert.match(
     ci,

@@ -43,6 +43,7 @@ jobs:
       site: ${{ steps.classify.outputs.site }}
       target_branch: ${{ steps.classify.outputs.target_branch }}
       is_promotion: ${{ steps.classify.outputs.is_promotion }}
+      is_publication: ${{ steps.classify.outputs.is_publication }}
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -350,11 +351,12 @@ jobs:
       - name: Run Playwright E2E against ./out
         shell: bash
         env:
-          PUBLICATION: ${{ startsWith(github.head_ref, 'publication/') }}
+          # From the path gate itself: `startsWith` here would ignore letter case.
+          PUBLICATION: ${{ needs.changes.outputs.is_publication }}
         run: |
           set -euo pipefail
           # The path gate keeps a publication to posts, their images and the taxonomy.
-          # The story page reads none of them, so its scene matrix cannot change.
+          # They reach the story page only as post counts in the menu, not its scenes.
           if [[ "${PUBLICATION}" == "true" ]]; then
             npm run test:e2e -- --grep-invert @story-matrix
           else
@@ -363,7 +365,8 @@ jobs:
 
   ci:
     # GitHub reports a skipped job as a success. Under another name, a description
-    # edit cannot replace the result of the required check `ci`.
+    # edit cannot replace the result of the required check `ci`. GitHub does not
+    # evaluate the name of a skipped job, so the check list shows this expression.
     name: ${{ github.event.action == 'edited' && !github.event.changes.title && !github.event.changes.base && 'ci (description edit)' || 'ci' }}
     needs:
       [

@@ -621,6 +621,7 @@ function runCli() {
     `site=${flags.site}`,
     `target_branch=${targetBranch}`,
     `is_promotion=${isPromotion}`,
+    `is_publication=${publicationCheck.isPublication}`,
   ];
 
   if (githubOutput) {

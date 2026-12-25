@@ -133,7 +133,7 @@ test.describe("Trial story page", () => {
     ),
   )) {
     const title = `every scene of /${locale}/story/ can be read at ${viewport.width}x${viewport.height} in ${colorScheme} mode`;
-    // CI leaves this tag out of publication pull requests: no post reaches the page.
+    // CI leaves this tag out of publication pull requests: no post changes a scene.
     test(title, { tag: "@story-matrix" }, async ({ page }) => {
       test.slow();
       await page.setViewportSize(viewport);

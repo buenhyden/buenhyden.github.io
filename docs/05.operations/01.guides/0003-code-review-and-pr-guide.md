@@ -1,6 +1,6 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.3.0"
+version: "1.3.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -100,7 +100,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 - **PR 제목 검사(`Validate PR title`)가 실패함**: PR 제목이 Conventional Commits(`<type>(<scope>): <description>`) 형식을 벗어나거나 75자를 초과한 경우입니다(Dependabot PR은 200자까지 허용).
 - **`[publication-path-gate]` 오류로 `changes` 잡이 실패함**: `publication/*` 브랜치에 `content/**`, `public/images/content/**`, `config/taxonomy/**` 이외의 코드·설정·문서 파일이 포함된 경우입니다.
 - **GitHub에서 `dev -> main` 머지 커밋이 거부됨**: `main` 브랜치 보호 규칙에 `Require linear history`가 켜져 있으면 병합 커밋(`--merge`)이 거부될 수 있습니다.
-- **본문을 고친 뒤 검사가 `skipped`로 보임**: 본문만 고치면 CI는 아무 job도 실행하지 않습니다. 필수 검사 `ci`의 이전 결과는 그대로 유효합니다.
+- **본문을 고친 뒤 검사가 `skipped`로 보임**: 본문만 고치면 `ci.yml`은 아무 job도 실행하지 않습니다. 이름이 `github.event.action`으로 시작하는 건너뛴 항목도 함께 보입니다. 필수 검사 `ci`의 이전 결과는 성공이든 실패든 그대로 유지됩니다. `main` 대상 PR의 짧은 `validate`는 본문 편집에도 다시 돕니다.
 - **리뷰 에이전트 실행 시 포맷팅 관련 잡음이 반복됨**: 로컬 `.husky/pre-commit`이나 `npm run format:check` 결과를 전달하지 않고 리뷰를 요청한 경우입니다.
 
 ##### Next Action
