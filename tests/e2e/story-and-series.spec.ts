@@ -170,6 +170,38 @@ test.describe("Trial story page", () => {
     await expectStacked(page);
   });
 
+  for (const locale of ["ko", "en"]) {
+    test(`the stacked scenes of /${locale}/story/ can be read on an upright tablet`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 768, height: 954 });
+      await page.emulateMedia({
+        colorScheme: "light",
+        reducedMotion: "reduce",
+      });
+      await page.goto(`/${locale}/story/`);
+      for (const scene of await page.locator(SCENES).all()) {
+        await scene.scrollIntoViewIfNeeded();
+        await scene.evaluate((el) =>
+          Promise.all(
+            [...el.querySelectorAll("img")].map((img) =>
+              img.decode().catch(() => undefined),
+            ),
+          ),
+        );
+      }
+      await page.evaluate(() =>
+        window.scrollTo({ top: 0, behavior: "instant" }),
+      );
+      // The menu fades out at the top; its text is not part of the story.
+      await expect(page.locator("[data-ds-floating-nav]")).toHaveCSS(
+        "opacity",
+        "0",
+      );
+      expect(textProblems(await measureTextContrast(page))).toEqual([]);
+    });
+  }
+
   test("the scenes are stacked without JavaScript", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();

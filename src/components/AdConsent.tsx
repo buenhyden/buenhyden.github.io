@@ -91,7 +91,7 @@ export function AdConsentControl({
       >
         {title}
       </h3>
-      {/* Not the field's own hint: that one is inside the label, so a click on it consents. */}
+      {/* Not the field's own hint: this text describes the whole group. */}
       <p
         id={`${id}-hint`}
         className="mt-1.5 break-keep text-xs leading-relaxed text-ink-secondary"

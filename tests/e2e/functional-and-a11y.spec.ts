@@ -286,7 +286,7 @@ test.describe("Functional flows", () => {
     { path: "?dark", names: ["Midnight horizon"], dark: true },
     {
       path: "",
-      names: ["Primary", "Select language", "Daylight horizon"],
+      names: ["Primary", "Select language: EN", "Daylight horizon"],
       texts: [/^\d+ parts$/],
     },
     {
@@ -417,8 +417,8 @@ base.describe("WCAG 2.1 A/AA", () => {
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
           .analyze();
-        // `label-content-name-mismatch` is experimental and rejects names such as "Search (⌘K)"
-        // for a visible "⌘K". Every other critical or serious WCAG 2.1 A/AA violation fails.
+        // `label-content-name-mismatch` finds the topic cards of the home page: the package names them
+        // "Daily (1 / 6)", without their visible text. Every other critical or serious violation fails.
         const upstreamTrackedSerious = new Set(["label-content-name-mismatch"]);
         const blocking = results.violations.filter(
           (v) =>
