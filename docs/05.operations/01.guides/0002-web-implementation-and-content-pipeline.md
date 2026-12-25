@@ -1,10 +1,10 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.6.1"
+version: "1.7.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-25"
+updated: "2026-12-26"
 artifact_id: "GDE-0002"
 layer: "operations"
 scope:
@@ -73,12 +73,12 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | `src/app/[locale]/page.tsx`                                   | `/{ko,en}/`                                    | 3-평면 패럴랙스 히어로, 주제 포털(글이 있는 주제가 셋 이상일 때), 대표 글, 시리즈, 고른 글 여섯 편, 4개 대표 프로젝트 (`HomeLandingView`). 글은 `src/lib/home.ts`가 고르고, `featuredOnHome: true`인 가장 최근 글이 대표 글이다 |
 | `src/app/[locale]/archive/page.tsx`                           | `/{ko,en}/archive/`                            | URL 동기화 패싯 필터(`topic`, `tag`, `sort`, `view`, `q`, `page` via `history.replaceState`, `ArchiveHubView`)                                                                                                                  |
 | `src/app/[locale]/entries/[slug]/page.tsx`                    | `/{ko,en}/entries/[slug]/`                     | DRP 독서 뷰, 폰트 크기 전환, 목차, `?from=` 이전/다음 스트림, 핵심 요약과 주제별 상자(쓴 글만), 같은 주제의 글 두 편, 조건부 `TravelMaps`, 백링크, `BlogEditorialAdSlot`, `GiscusComments` (`EntryReaderView`)                  |
-| `src/app/[locale]/pages/about/page.tsx`                       | `/{ko,en}/pages/about/`                        | 저자 소개 및 비수확 연락 채널 카드(`ProfileViews`, `config/site/author.config.json`)                                                                                                                                            |
+| `src/app/[locale]/pages/about/page.tsx`                       | `/{ko,en}/pages/about/`                        | 저자 소개, 경력 데이터의 `career`와 `study` 항목으로 만드는 전환점, 비수확 연락 채널 카드(`ProfileViews`, `config/site/author.config.json`)                                                                                     |
 | `src/app/[locale]/pages/about/experiences/page.tsx`           | `/{ko,en}/pages/about/experiences/`            | `career \| personal \| study` 트랙 필터 타임라인 (`ProfileViews`)                                                                                                                                                               |
-| `src/app/[locale]/pages/projects/page.tsx`                    | `/{ko,en}/pages/projects/`                     | 14개 의미 기반 프로젝트 목록 및 대표 순위(`featuredRank: 1..4`)                                                                                                                                                                 |
+| `src/app/[locale]/pages/projects/page.tsx`                    | `/{ko,en}/pages/projects/`                     | 대표 순위(`featuredRank: 1..4`)와 프로젝트 목록. 거르기(`q`, `domain`, `year`, `visibility`)와 `page`를 주소에 적고 한 쪽에 6개. `year`는 `period`가 끝난 해이며 진행 중이면 `present`(`src/lib/period.ts`)                     |
 | `src/app/[locale]/pages/projects/[slug]/page.tsx`             | `/{ko,en}/pages/projects/[slug]/`              | 프로젝트 상세, 외부 링크 바, 양방향 백링크, `SoftwareSourceCode`/`CreativeWork` JSON-LD                                                                                                                                         |
 | `src/app/[locale]/pages/about-projects/[legacySlug]/page.tsx` | `/{ko,en}/pages/about-projects/project-1..14/` | 구 `project-1..14` 슬러그에서 의미 슬러그로의 정적 리다이렉트(`noindex, follow`)                                                                                                                                                |
-| `src/app/[locale]/pages/skills/page.tsx`                      | `/{ko,en}/pages/skills/`                       | 6개 기술 도메인 및 3단계 스택(`production`, `personal`, `learning`)                                                                                                                                                             |
+| `src/app/[locale]/pages/skills/page.tsx`                      | `/{ko,en}/pages/skills/`                       | 6개 기술 도메인 및 3단계 스택(`production`, `personal`, `learning`), 카드마다 연결된 프로젝트와 글의 수                                                                                                                         |
 | `src/app/[locale]/pages/skills/[slug]/page.tsx`               | `/{ko,en}/pages/skills/[slug]/`                | 도메인 상세 및 연관 프로젝트·게시글 백링크                                                                                                                                                                                      |
 | `src/app/[locale]/story/page.tsx`                             | `/{ko,en}/story/`                              | 여섯 장면의 이야기 (`StoryView`). 홈의 링크와 사이트맵으로 열고, 메뉴와 사이트 안의 검색에는 없음                                                                                                                               |
 | `src/app/[locale]/privacy/page.tsx`                           | `/{ko,en}/privacy/`                            | 정적 블로그 `localStorage`·외부 서비스·분석과 광고 미사용 고지                                                                                                                                                                  |

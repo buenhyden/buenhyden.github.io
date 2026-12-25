@@ -161,6 +161,14 @@ export interface BlogDictionary {
     projectsKicker: string;
     projectsTitle: string;
     projectsDesc: string;
+    turningPointsHeading: string;
+    careerLink: string;
+    projectsCountLabel: string;
+    projectsPagesLabel: string;
+    projectsEmptyTitle: string;
+    projectsEmptyDesc: string;
+    yearLabel: string;
+    present: string;
     featuredBadge: string;
     stackLabel: string;
     allDomains: string;

@@ -75,6 +75,7 @@ export default async function AboutPage({
         manifest={manifest}
         page={bundle.about}
         emailParts={author.antiHarvesting.emailParts}
+        experiences={bundle.experiences}
       />
     </>
   );
