@@ -516,6 +516,7 @@ export function ProjectsHubView({
         {filtered.length === 0 && (
           <EmptyStatePanel
             title={dict.about.projectsEmptyTitle}
+            titleAs="h2"
             description={dict.about.projectsEmptyDesc}
             resetLabel={dict.archive.resetFilters}
             onReset={resetAllFacets}

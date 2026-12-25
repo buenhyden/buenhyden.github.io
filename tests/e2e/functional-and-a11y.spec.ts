@@ -272,6 +272,43 @@ test.describe("Functional flows", () => {
     });
   }
 
+  test("the project list keeps its filters and its page in the address", async ({
+    page,
+  }) => {
+    await page.goto("/ko/pages/projects/", { waitUntil: "networkidle" });
+    const cards = page.locator("#project-results ~ div").getByRole("link");
+    await expect(cards).toHaveCount(6);
+    const first = await cards.first().getAttribute("href");
+    await page
+      .getByRole("navigation", { name: "프로젝트 목록 페이지" })
+      .getByRole("button", { name: /다음/ })
+      .click();
+    await expect(page).toHaveURL(/\?page=2$/);
+    await expect(cards.first()).not.toHaveAttribute("href", first!);
+
+    await page
+      .getByRole("group", { name: "마친 해" })
+      .getByRole("button", { name: /^현재/ })
+      .click();
+    await expect(page).toHaveURL(/\?year=present$/);
+    await page.reload();
+    await expect(cards).toHaveCount(4);
+
+    await page.getByRole("searchbox").first().fill("zzz");
+    await expect(cards).toHaveCount(0);
+    await page.getByRole("button", { name: "필터 초기화" }).click();
+    await expect(page).toHaveURL(/\/projects\/$/);
+    await expect(cards).toHaveCount(6);
+  });
+
+  test("the about page leads to the career", async ({ page }) => {
+    await page.goto("/ko/pages/about/");
+    const section = page.getByRole("region", { name: "전환점" });
+    await expect(section.getByRole("heading", { level: 3 })).toHaveCount(5);
+    await section.getByRole("link", { name: "경력 전체 보기" }).click();
+    await expect(page).toHaveURL(/\/ko\/pages\/about\/experiences\/$/);
+  });
+
   test("cards and entries write the reading time the same way", async ({
     page,
   }) => {

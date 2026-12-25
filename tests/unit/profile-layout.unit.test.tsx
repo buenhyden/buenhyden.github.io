@@ -100,7 +100,7 @@ describe("the project list", () => {
 
   it("offers a reset when nothing matches", () => {
     open("?q=없는말");
-    expect(screen.getByText(about.projectsEmptyTitle)).toBeTruthy();
+    screen.getByRole("heading", { level: 2, name: about.projectsEmptyTitle });
     fireEvent.click(screen.getByRole("button", { name: archive.resetFilters }));
     expect(window.location.search).toBe("");
     expect(titles()).toHaveLength(6);
