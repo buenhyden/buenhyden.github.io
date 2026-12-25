@@ -1,6 +1,6 @@
 ---
 title: "블로그 화면의 배치 실행"
-version: "0.8.0"
+version: "1.0.0"
 type: "sdlc/task"
 owner: "frontend-implementer"
 updated: "2026-12-26"
@@ -72,13 +72,13 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 물결표 하나를 취소선으로 읽어 프로젝트 두 곳의 기간에 취소선이 그어져 있었습니다. `~~`만 취소선으로 읽게 했습니다. 이 Spec 전부터 있던 결함입니다.
 - 공개된 화면 열한 가지를 두 언어, 390px과 1440px에서 열어 모두 정상 응답이고 페이지 오류와 가로 넘침이 없는 것을 확인했습니다.
 
-| Item   | Work Unit                   | Owner                | Status      | Blocker |
-| ------ | --------------------------- | -------------------- | ----------- | ------- |
-| ITEM-1 | SPEC-0013-PLAN-0001-WU-0001 | frontend-implementer | completed   | none    |
-| ITEM-2 | SPEC-0013-PLAN-0001-WU-0002 | frontend-implementer | completed   | none    |
-| ITEM-3 | SPEC-0013-PLAN-0001-WU-0003 | frontend-implementer | completed   | none    |
-| ITEM-4 | SPEC-0013-PLAN-0001-WU-0004 | frontend-implementer | completed   | none    |
-| ITEM-5 | SPEC-0013-PLAN-0001-WU-0005 | frontend-implementer | in-progress | none    |
+| Item   | Work Unit                   | Owner                | Status    | Blocker |
+| ------ | --------------------------- | -------------------- | --------- | ------- |
+| ITEM-1 | SPEC-0013-PLAN-0001-WU-0001 | frontend-implementer | completed | none    |
+| ITEM-2 | SPEC-0013-PLAN-0001-WU-0002 | frontend-implementer | completed | none    |
+| ITEM-3 | SPEC-0013-PLAN-0001-WU-0003 | frontend-implementer | completed | none    |
+| ITEM-4 | SPEC-0013-PLAN-0001-WU-0004 | frontend-implementer | completed | none    |
+| ITEM-5 | SPEC-0013-PLAN-0001-WU-0005 | frontend-implementer | completed | none    |
 
 ##### Blockers and Decisions
 
@@ -164,7 +164,6 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 운영자가 2026-12-26에 열 기준을 수용했습니다. 이 행은 이 기록을 담은 PR이 병합될 때 효력이 생깁니다. 다음은 알려진 제한입니다.
 
-- `ITEM-5`의 완료 표시는 남겨 둡니다. Plan이 정한 소유자 `DESIGN.md`와 `PRODUCT.md`를 SDLC 정책은 인정하지만 Registry의 `owner_roots`가 받지 않아, 완료로 바꾸면 문서 검사가 실패합니다. 운영자가 Registry나 Plan을 고치는 방법을 정하면 완료로 바꿉니다.
 - 영어 프로필 화면의 axe에 `landmark-unique`(보통 등급)가 남아 있습니다. 메뉴 두 개의 이름이 같습니다. 바꾸기 전에도 같았습니다.
 - 핵심 요약, 주제별 상자, `facet`을 쓴 글이 아직 없습니다. 첫 글이 들어올 때 화면을 확인합니다.
 - 주제 구역은 글이 있는 주제가 셋이 될 때 폭을 확인합니다.
@@ -174,11 +173,16 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Promotion Receipt
 
-아직 없습니다. Plan의 Promotion Map이 정한 문서는 모두 고쳤습니다. 소유자를 정하는 방법이 결정되면 이 자리에 이전 표를 씁니다.
+| Meaning                             | Owner                                                                                        | Disposition | Target                                 | Consumer Update                                                                             | Verification            | Accepted By | Residual                      |
+| ----------------------------------- | -------------------------------------------------------------------------------------------- | ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------- | ----------- | ----------------------------- |
+| 첫 화면과 목록의 주소가 지킬 요구   | [REQ-0006](../../../01.requirements/0006-full-blog-redesign-ia.md)                           | promoted    | `REQ-0006-FR-0002`, `REQ-0006-FR-0003` | [PROD-AD-0006](../../../02.architecture/01.descriptions/0006-editorial-notebook-product.md) | `npm run validate:docs` | operator    | none                          |
+| 화면의 배치, 카드의 그림, 글의 상자 | [DESIGN.md](../../../../DESIGN.md)                                                           | promoted    | `DESIGN.md`                            | none                                                                                        | `npm run validate:docs` | operator    | 상자를 쓴 첫 글에서 화면 확인 |
+| 화면별 주소와 목적, 쪽의 크기       | [PRODUCT.md](../../../../PRODUCT.md)                                                         | promoted    | `PRODUCT.md`                           | none                                                                                        | `npm run validate:docs` | operator    | none                          |
+| 새 머리말 항목을 쓰는 방법          | [GDE-0002](../../../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md) | promoted    | `GDE-0002`                             | `config/templates/entry.template.md`                                                        | `npm run validate:docs` | operator    | none                          |
 
 ##### Next Owner
 
-패키지의 완료 표시만 남았습니다. 운영자가 Promotion Receipt의 소유자를 정하는 방법을 고르면 `frontend-implementer`가 완료로 바꿉니다.
+없습니다. 패키지는 퇴역을 기다립니다.
 
 ## 적용과 확인
 

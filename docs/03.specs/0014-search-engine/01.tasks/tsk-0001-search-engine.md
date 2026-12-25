@@ -1,8 +1,8 @@
 ---
 title: "사이트 검색의 교체 실행"
-version: "0.6.0"
+version: "1.0.0"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "frontend-implementer"
 updated: "2026-12-26"
 artifact_id: "SPEC-0014-TSK-0001"
@@ -107,7 +107,6 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ##### Remaining Conditions
 
 - 운영자가 2026-12-26에 여섯 기준을 수용했습니다. 이 행은 이 기록을 담은 PR이 병합될 때 효력이 생깁니다. 아래는 알려진 제한입니다.
-- 이 Task의 완료 표시는 남겨 둡니다. Plan이 정한 소유자 `DESIGN.md`와 `PRODUCT.md`를 SDLC 정책은 인정하지만 Registry의 `owner_roots`가 받지 않아, 완료로 바꾸면 문서 검사가 실패합니다. 운영자가 Registry나 Plan을 고치는 방법을 정하면 완료로 바꿉니다.
 - 실제 방문자의 검색으로 확인한 것이 아닙니다.
 - 390px에서 탭을 고른 채 검색어를 바꾸면 고른 탭이 탭 줄의 보이는 자리 밖으로 밀릴 수 있습니다. `기록`을 고르고 `Kubernetes`를 찾을 때 확인했습니다. 옆으로 밀면 보입니다. 고른 범위는 디자인 시스템의 창이 가지고 있어 이 저장소에서 고치지 못합니다.
 - `search.indexes` 설정은 읽는 코드가 없지만 스키마가 요구해 남겼습니다.
@@ -116,11 +115,15 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Promotion Receipt
 
-아직 없습니다. Plan의 Promotion Map이 정한 문서는 모두 고쳤습니다. 소유자를 정하는 방법이 결정되면 이 자리에 이전 표를 씁니다.
+| Meaning                                | Owner                                                                                        | Disposition | Target             | Consumer Update                                                                             | Verification            | Accepted By | Residual                                                   |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- | ----------- | ------------------ | ------------------------------------------------------------------------------------------- | ----------------------- | ----------- | ---------------------------------------------------------- |
+| 검색이 지킬 요구                       | [REQ-0006](../../../01.requirements/0006-full-blog-redesign-ia.md)                           | promoted    | `REQ-0006-FR-0004` | [PROD-AD-0006](../../../02.architecture/01.descriptions/0006-editorial-notebook-product.md) | `npm run validate:docs` | operator    | none                                                       |
+| 검색의 동작과 색인 파일                | [PRODUCT.md](../../../../PRODUCT.md)                                                         | promoted    | `PRODUCT.md`       | none                                                                                        | `npm run validate:docs` | operator    | none                                                       |
+| 색인을 만드는 방법, 동의어를 더하는 곳 | [GDE-0002](../../../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md) | promoted    | `GDE-0002`         | none                                                                                        | `npm run validate:docs` | operator    | `.agents/skills/api-doc-standards/SKILL.md`의 옛 색인 설명 |
 
 ##### Next Owner
 
-패키지의 완료 표시만 남았습니다. 운영자가 Promotion Receipt의 소유자를 정하는 방법을 고르면 `frontend-implementer`가 완료로 바꿉니다.
+없습니다. 패키지는 퇴역을 기다립니다.
 
 ## 적용과 확인
 
