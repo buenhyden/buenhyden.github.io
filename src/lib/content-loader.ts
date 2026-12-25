@@ -1875,7 +1875,7 @@ export function buildStaticSearchIndex(
       date: exp.year,
       tags: [exp.track, ...exp.relatedSkills],
       headings: [exp.company, exp.designation],
-      body: exp.responsibilities.join(" "),
+      body: [exp.summary, ...exp.responsibilities].filter(Boolean).join(" "),
     });
   }
 

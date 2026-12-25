@@ -419,6 +419,8 @@ test.describe("Functional flows", () => {
   for (const width of [390, 1440]) {
     test(`a year of the career opens at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
+      // Without this the page glides, and the heading passes the check below on its way.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/ko/pages/about/experiences/", {
         waitUntil: "networkidle",
       });
