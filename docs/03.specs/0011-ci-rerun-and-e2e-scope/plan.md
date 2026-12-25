@@ -1,8 +1,8 @@
 ---
 title: "CI 재실행과 브라우저 검사의 범위 구현 계획"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/plan"
-status: "in-review"
+status: "approved"
 owner: "architect"
 updated: "2026-12-25"
 artifact_id: "SPEC-0011-PLAN-0001"
@@ -11,7 +11,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
-adoption: "Approved by the operator on 2026-12-25: 위 계획대로 파일을 수정·생성하고, 커밋과 푸시를 거쳐 dev 대상 PR을 연 뒤, 그 PR의 본문 편집과 CI 수동 실행으로 시험까지 진행"
+adoption: "Approved by the operator on 2026-12-25: 위 계획대로 파일을 수정·생성하고, 커밋과 푸시를 거쳐 dev 대상 PR을 연 뒤, 그 PR의 본문 편집과 CI 수동 실행으로 시험까지 진행; revision approved on 2026-12-25: 동의 (review records in pull request comments)"
 ---
 
 # CI 재실행과 브라우저 검사의 범위 구현 계획

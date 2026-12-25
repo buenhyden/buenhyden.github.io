@@ -1,8 +1,8 @@
 ---
 title: "CI 재실행과 브라우저 검사의 범위 실행"
-version: "0.6.0"
+version: "0.7.0"
 type: "sdlc/task"
-status: "blocked"
+status: "in-progress"
 owner: "devops-implementer"
 updated: "2026-12-25"
 artifact_id: "SPEC-0011-TSK-0001"
@@ -55,11 +55,12 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 실패 시험: 제목을 형식에 어긋나게 바꿔 [51717291919](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51717291919)의 `ci`를 실패시켰습니다. 이어서 본문만 고친 [51717891985](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51717891985)은 건너뛰었고, 병합 상태는 `BLOCKED`, 검사 종합은 `FAILURE`로 남았습니다. 그 뒤 제목을 되돌렸습니다. 같은 커밋에서 나중에 끝난 수동 실행의 `ci` 성공도 이 실패를 가리지 않았습니다.
 - 동시 실행 수 시험: 커밋 `db28d9253e`에서 워커 4개로 세 번([51718642400](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51718642400), [51719404197](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51719404197), [51719977956](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51719977956)) 돌려 3.3분, 2.5분, 3.3분이 걸렸고 재시도는 없었습니다. 워커 2개는 3.6분과 3.1분(PR #211)이어서 "세 번 연속 더 빠를 때만"이라는 조건을 채우지 못했습니다. 2개를 유지합니다.
 - 본문 편집 조건을 되돌림: `ci`가 성공해 병합할 수 있던(`CLEAN`) PR #212가 본문만 고친 뒤 `BLOCKED`가 되었고 70초 뒤에도 같았습니다. 전체 검사를 다시 돌리면 `CLEAN`으로 돌아왔습니다. 같은 커밋에서 성공 [51720925295](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51720925295), 본문 편집 [51720931334](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51720931334)(막힘), 전체 재실행 [51721231769](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51721231769)(풀림), 본문 편집 [51721450893](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51721450893)(다시 막힘)의 순서로 보았습니다. GitHub가 마지막 실행에서 필수 검사 `ci`를 찾지 못한 것으로 보입니다. 병합 직전에 본문을 고치는 절차와 맞지 않아 Plan의 대비책대로 이 조건만 되돌렸습니다. 지금은 본문 편집이 예전처럼 전체 검사를 다시 돌립니다.
+- 리뷰 기록의 자리: PR 템플릿, 리뷰 가이드, Git 절차, 품질 정책이 PR을 연 뒤의 리뷰와 추가 검증을 댓글에 남기도록 안내합니다. CI workflow는 바꾸지 않았습니다.
 
 ##### Blockers and Decisions
 
 - 리뷰가 찾은 결함: workflow의 `startsWith`는 대소문자를 가리지 않고 경로 검사는 가립니다. `Publication/x` 같은 브랜치는 경로 검사를 피하면서 화면 검사도 뺄 수 있었습니다. 경로 검사가 정한 값을 workflow가 읽게 고쳤습니다.
-- SPEC-0011-AC-0001의 개정: 본문 편집 대신 PR 댓글에 리뷰를 기록하는 방식으로 Spec과 Plan을 고쳤습니다. 개정의 승인을 기록하기 전까지 이 Task는 `blocked`이며, 그 전 상태는 `in-progress`입니다.
+- SPEC-0011-AC-0001의 개정: 본문 편집 대신 PR 댓글에 리뷰를 기록하는 방식으로 Spec과 Plan을 고쳤습니다. 운영자가 2026-12-25에 "PR #212를 dev에 병합. 동의"로 이 방식을 승인해 `blocked`에서 `in-progress`로 돌아왔습니다. 승인한 것은 대화로 제안한 방식이며, Spec의 문장은 그 제안을 옮겨 적은 것입니다. 템플릿과 절차의 변경은 개정과 같은 커밋에 담겼습니다.
 
 #### Verification Evidence
 
