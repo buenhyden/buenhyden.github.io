@@ -182,6 +182,14 @@ describe("PR Review Triage & CI Path Classifier", () => {
     ).toBe("XL");
   });
 
+  it("reads only the lower-case publication/ prefix as a publication", () => {
+    // Any other spelling skips the path gate, so it must keep the full E2E run.
+    expect(
+      validatePublicationPaths("Publication/x", ["src/app/page.tsx"])
+        .isPublication,
+    ).toBe(false);
+  });
+
   it("enforces publication/* allowed-paths-only boundary", () => {
     expect(
       validatePublicationPaths("feature/add-feature", [
