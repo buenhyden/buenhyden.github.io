@@ -671,6 +671,53 @@ test.describe("Functional flows", () => {
     }
   }
 
+  // Chromium goes back to the target by itself while the page loads, so the second call of the page, once the fonts are
+  // ready, shows only in WebKit.
+  for (const [name, hash, pulls] of [
+    ["a link to a phrase stays at the phrase", "#evaluation:~:text=", null],
+    ["late fonts leave a reader who moved", "#evaluation", "1"],
+  ] as const) {
+    test(name, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.addInitScript(() => {
+        const scroll = Element.prototype.scrollIntoView;
+        let count = 0;
+        Element.prototype.scrollIntoView = function (...options) {
+          if (this.id === "evaluation")
+            document.documentElement.dataset.pulls = String(++count);
+          scroll.apply(this, options);
+        };
+      });
+      await page.route("https://giscus.app/**", (route) =>
+        route.fulfill({ body: "" }),
+      );
+      let release = () => {};
+      const held = new Promise<void>((resolve) => (release = resolve));
+      await page.route(/\.woff2?(\?|$)/, async (route) => {
+        await held;
+        await route.continue();
+      });
+      await page.goto(
+        `/ko/entries/agent-memory-boundaries/${hash}${pulls ? "" : encodeURIComponent("에이전트")}`,
+        { waitUntil: "commit" },
+      );
+      const html = page.locator("html");
+      if (pulls) {
+        await expect(html).toHaveAttribute("data-pulls", pulls);
+        expect(await page.evaluate(() => document.fonts.status)).toBe(
+          "loading",
+        );
+        await page.evaluate(() => window.scrollBy(0, 150));
+      }
+
+      release();
+      await page.waitForLoadState("networkidle");
+      await page.evaluate(() => document.fonts.ready.then(() => {}));
+      await page.waitForTimeout(300);
+      expect(await html.getAttribute("data-pulls")).toBe(pulls);
+    });
+  }
+
   test("back to an entry does not scroll to the heading of the address again", async ({
     page,
   }) => {

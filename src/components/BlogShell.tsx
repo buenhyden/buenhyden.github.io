@@ -130,12 +130,15 @@ declare global {
 /** Until the first shell has told its lists the address. */
 let isOpening = true;
 
-/** Reload and Back restore the place of the reader, so only a new address goes to its target. */
+/**
+ * Reload and Back restore the place of the reader, and a link to a phrase (`#id:~:text=`) goes to the phrase, so only
+ * other new addresses go to their target. WebKit and Firefox do not tell about the phrase.
+ */
 function isNewAddress(): boolean {
   const [visit] = performance.getEntriesByType(
     "navigation",
   ) as PerformanceNavigationTiming[];
-  return visit?.type === "navigate";
+  return visit?.type === "navigate" && !visit.name.includes(":~:");
 }
 
 function showOpenedTarget() {
@@ -164,7 +167,11 @@ function AddressNews() {
       if (opened) {
         // The saved text size, the filters and the fonts change the page above the target, and WebKit does not follow it.
         showOpenedTarget();
-        void document.fonts.ready.then(showOpenedTarget);
+        // Assistive technology can scroll without an event of the reader, so look at the place too.
+        const place = window.scrollY;
+        void document.fonts.ready.then(() => {
+          if (window.scrollY === place) showOpenedTarget();
+        });
         return;
       }
       const after = targetPlace();
