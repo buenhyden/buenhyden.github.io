@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import {
   AppLink as Link,
   ArticleProse,
+  EditorialCallout,
   MetadataSlipCard,
   OverlappingDeck,
   PrevNextBridge,
@@ -15,6 +16,7 @@ import {
   ScalableToc,
   SeriesDigestBox,
   SubpageParallaxStage,
+  TopicBlock,
   type ReaderSize,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
@@ -28,6 +30,7 @@ import { toVariant } from "@/lib/image-variant";
 import type { SeriesPart } from "@/lib/series";
 import { resolveContextualStream, type StreamEntryStub } from "@/lib/streams";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
+import { EntryCard, type CardEntry } from "./EntryCard";
 import { GiscusComments } from "./GiscusComments";
 
 const LazyTravelMaps = dynamic(() => import("./TravelMaps"), { ssr: false });
@@ -43,6 +46,8 @@ const TOPIC_BANNER_IDS: Record<TopicId, { day: string; night: string }> = {
   culture: { day: "37", night: "38" },
 };
 
+export type RelatedEntry = CardEntry & { part?: string };
+
 export interface EntryReaderViewProps {
   locale: LocaleCode;
   dict: BlogDictionary;
@@ -51,6 +56,8 @@ export interface EntryReaderViewProps {
   streamEntries: StreamEntryStub[];
   /** The series of this entry, when it has other published parts. */
   series: { title: string; parts: SeriesPart[] } | null;
+  /** Entries of the same topic, with their place in a series. */
+  related: RelatedEntry[];
 }
 
 /**
@@ -75,6 +82,7 @@ export function EntryReaderView({
   entry,
   streamEntries,
   series,
+  related,
 }: EntryReaderViewProps) {
   const [fromParam, setFromParam] = useState<string | null>(null);
   const [fontSize, setFontSize] = useState<ReaderSize>("md");
@@ -148,6 +156,10 @@ export function EntryReaderView({
     entry.rendered.headings.length > 0 &&
     entry.profile !== "essay" &&
     entry.profile !== "critique";
+
+  const { html, firstSectionEnd } = entry.rendered;
+  const start = entry.topicBlock ? html.slice(0, firstSectionEnd) : html;
+  const rest = html.slice(start.length);
 
   const hasBacklinks =
     entry.backlinks.projects.length > 0 ||
@@ -225,12 +237,20 @@ export function EntryReaderView({
               />
             )}
 
-            {/* Sanitized HTML Prose */}
-            <ArticleProse
-              html={entry.rendered.html}
-              isTitleHidden
-              {...dict.prose}
-            />
+            {entry.keyPoints.length > 0 && (
+              <EditorialCallout
+                variant="synthesis"
+                tone="category"
+                kicker={dict.reader.keyPointsLabel}
+                points={entry.keyPoints}
+                className="mb-8"
+              />
+            )}
+
+            {/* Sanitized HTML Prose, with the topic block after its first section */}
+            <ArticleProse html={start} isTitleHidden {...dict.prose} />
+            {entry.topicBlock && <TopicBlock data={entry.topicBlock} />}
+            {rest && <ArticleProse html={rest} {...dict.prose} />}
 
             {/* Tags */}
             {entry.tags.length > 0 && (
@@ -294,6 +314,29 @@ export function EntryReaderView({
                 }
               />
             </div>
+
+            {related.length > 0 && (
+              <section aria-labelledby="same-topic-heading" className="mt-10">
+                <h2
+                  id="same-topic-heading"
+                  className="mb-5 font-serif text-xl font-semibold text-ink"
+                >
+                  {dict.reader.sameTopicHeading}
+                </h2>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {related.map((item) => (
+                    <EntryCard
+                      key={item.slug}
+                      locale={locale}
+                      dict={dict}
+                      entry={item}
+                      from={streamContext.streamMode}
+                      part={item.part}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* CLS-Safe Footer Ad / Series Slot */}
             <div className="mt-10">

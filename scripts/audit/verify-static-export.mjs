@@ -131,6 +131,11 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
           errors.push(`search-index.${locale}.json contains zero documents`);
         } else {
           for (const doc of parsed.documents) {
+            if (typeof doc.body !== "string") {
+              errors.push(
+                `search-index.${locale}.json has no text of ${doc.id}`,
+              );
+            }
             if (
               doc.locale !== locale ||
               !String(doc.url || "").startsWith(`/${locale}/`)

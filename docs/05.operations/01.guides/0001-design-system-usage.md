@@ -1,10 +1,10 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.14.2"
+version: "1.16.3"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-25"
+updated: "2026-12-26"
 artifact_id: "GDE-0001"
 layer: "operations"
 scope:
@@ -39,7 +39,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ### 입력과 전제
 
 - 저장소 루트에서 Node.js 26(`.nvmrc` 기준)과 설치된 의존성(`npm ci`)이 준비되어 있어야 합니다.
-- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.7.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
+- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.8.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
 - 설치 토큰: 로컬에서는 `read:packages` 권한만 가진 개인 토큰(classic)이 필요합니다. 등록과 설치는 아래 [로컬 설치 절차](#7-로컬-설치-절차)를 따릅니다. 저장소에는 넣지 않습니다. CI는 실행마다 발급되는 `github.token`을 쓰므로 secret 등록이 필요 없습니다. 두 패키지의 설정(Manage Actions access)에 이 저장소의 읽기 권한이 있어야 합니다.
 - 외부 포크의 PR은 비공개 패키지를 설치할 수 없어 CI가 실패합니다. 운영자가 내용을 검토한 뒤 저장소 안의 브랜치로 옮겨 실행합니다.
 - 스타일 진입점: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/BlogShell.tsx`가 현재 소비 경계입니다.
@@ -80,7 +80,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 @source "../../node_modules/@buenhyden/design-system/dist";
 ```
 
-- **역할 분리**: Tailwind v4 `@theme inline`·`@custom-variant dark`는 `tailwind-theme.css`가, 기본 3-평면 반대방향 포인터 시차(`.ds-plane`)·인라인 스크롤 그림자(`.nb-scroll-fade-right`)·네이티브 `<dialog>`/`popover` 전환·`prefers-reduced-motion` 가드는 `parallax-motion.css`가, 페이지 기본값(배경·글자색, 글꼴, `:focus-visible`, `overflow-x: clip`, `scroll-padding-top`)은 `site-base.css`가, 본문 산문·`[data-reader-size]`·Shiki 이중 테마·한국어 줄바꿈·표 가로 스크롤 규칙은 `prose.css`가 소유합니다. `src/app/globals.css`에는 import만 두고 사이트 고유 규칙을 쓰지 않습니다.
+- **역할 분리**: Tailwind v4 `@theme inline`·`@custom-variant dark`는 `tailwind-theme.css`가, 기본 3-평면 반대방향 포인터 시차(`.ds-plane`)·인라인 스크롤 그림자(`.nb-scroll-fade-right`)·네이티브 `<dialog>`/`popover` 전환·`prefers-reduced-motion` 가드는 `parallax-motion.css`가, 페이지 기본값(배경·글자색, 글꼴, `:focus-visible`, `overflow-x: clip`, `scroll-padding-top`)은 `site-base.css`가, 본문 산문·`[data-reader-size]`·Shiki 이중 테마·한국어 줄바꿈·표 가로 스크롤 규칙은 `prose.css`가 소유합니다. `src/app/globals.css`에는 import만 두고 사이트 고유 규칙을 쓰지 않습니다. 예외는 하나로, 낮은 가로 화면의 밤에 이야기의 글을 흰색으로 바꾸는 규칙입니다. `ParallaxStory`가 스스로 4.5:1을 넘으면 지웁니다.
 - **분리 스킨 금지**: `@buenhyden/design-tokens/css/themes/business.css`와 `service.css`는 이 공개 블로그 저장소에서 import하지 않습니다.
 
 ###### 2. 웹폰트 로딩 계약 (`src/app/layout.tsx`, `src/app/globals.css`)
@@ -99,24 +99,26 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ###### 4. 핵심 프리미티브 활용 규칙
 
-| 프리미티브                                         | 소비 위치                                                                   | 지켜야 할 계약                                                                                                                                                                  |
-| :------------------------------------------------- | :-------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `CanonicalShell`                                   | `src/components/BlogShell.tsx`                                              | 내부에 `<main id="main-content" tabIndex={-1}>`를 이미 렌더링하므로 자식으로 `<main>`을 중첩하지 않고 `<div>`를 사용한다.                                                       |
-| `FloatingNav` + `CommandPaletteModal`              | `src/components/BlogShell.tsx`                                              | 3-Zone 헤더(`기록 ▾`, `소개 ▾`, `🔍 ⌘K`, `KO/EN`, `☀️/🌙`), 독서 진행률 헤어라인(`FloatingNavReadingHairline`, `progress` 없이), 검색 입력 `aria-label` 접근성 이름을 유지한다. |
-| `WindowParallaxHero`                               | `src/components/HomeLandingView.tsx`                                        | `planes.{horizon,midplane,foreground}`에 낮/밤 쌍(`01~06`)을 연결하고, 장식적 eyebrow·하단 메타 스트립·스크롤 큐는 생략한다.                                                    |
-| `PortalWindowCarousel`                             | `src/components/HomeLandingView.tsx`                                        | 6개 주제 낮/밤 쌍(`07~14`, `35~38`)을 연결하며, `<= 639px` 모바일에서는 좌우 화살표를 숨기고 카드 폭 `min(17.5rem, 86%)` 스냅 스크롤로 잘림을 막는다.                           |
-| `UnifiedArchiveCard` · `SubpageParallaxStage`      | `ArchiveHubView`, `EntryReaderView`, `ProfileViews`                         | `src/generated/image-manifest.json`의 `.avif`/`.webp` 변형을 `toVariant()`로 전달하고 `DRP` 프로필과 `?from=` 컨텍스트를 유지한다.                                              |
-| `ReadingToolbar` · `ArticleProse`                  | `ReadingToolbar`는 `EntryReaderView`, `ArticleProse`는 `ProfileViews`에서도 | 글자 크기·링크 복사 도구와 마크다운 본문을 맡는다. 정제한 HTML만 `html`로 넘기고, 화면 문구는 `src/i18n`의 `reader`·`prose`에서 넘긴다.                                         |
-| `SectionSubNav` · `ActionButton` · `CheckboxField` | `ProfileViews`, `TravelMaps`, `AdConsent`                                   | 직접 만든 `<button>`·`<input>`을 쓰지 않는다.                                                                                                                                   |
-| `ParallaxStory`                                    | `StoryView`                                                                 | 장면의 이미지, 초점과 문구만 넘긴다. 움직임과 정지 화면은 컴포넌트가 맡는다.                                                                                                    |
-| `PaginationNav` · `SeriesDigestBox`                | `ArchiveHubView`, `EntryReaderView`                                         | 쪽 번호는 주소의 `page`에 두고 `pageOf()`로 범위를 맞춘다. 시리즈는 발행된 글만 `1/4`로 센다.                                                                                   |
-| `SiteFooter`                                       | `src/components/BlogShell.tsx`                                              | 개인 블로그 경계 유지를 위해 `businessInfo={undefined}`를 유지한다.                                                                                                             |
+| 프리미티브                                         | 소비 위치                                                                   | 지켜야 할 계약                                                                                                                                                                       |
+| :------------------------------------------------- | :-------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CanonicalShell`                                   | `src/components/BlogShell.tsx`                                              | 내부에 `<main id="main-content" tabIndex={-1}>`를 이미 렌더링하므로 자식으로 `<main>`을 중첩하지 않고 `<div>`를 사용한다.                                                            |
+| `FloatingNav` + `CommandPaletteModal`              | `src/components/BlogShell.tsx`                                              | 3-Zone 헤더(`기록 ▾`, `소개 ▾`, `🔍 ⌘K`, `KO/EN`, `☀️/🌙`), 독서 진행률 헤어라인(`FloatingNavReadingHairline`, `progress` 없이), 검색 입력 `aria-label` 접근성 이름을 유지한다.      |
+| `WindowParallaxHero`                               | `src/components/HomeLandingView.tsx`                                        | `planes.{horizon,midplane,foreground}`에 낮/밤 쌍(`01~06`)을 연결하고, 장식적 eyebrow·하단 메타 스트립·스크롤 큐는 생략한다.                                                         |
+| `PortalWindowCarousel`                             | `src/components/HomeLandingView.tsx`                                        | 글이 있는 주제가 셋 이상일 때 그 주제의 낮/밤 쌍(`07~14`, `35~38`)을 연결하며, `<= 639px` 모바일에서는 좌우 화살표를 숨기고 카드 폭 `min(17.5rem, 86%)` 스냅 스크롤로 잘림을 막는다. |
+| `UnifiedArchiveCard` · `ArchiveCard`               | `src/components/EntryCard.tsx`                                              | 모든 글 카드는 `EntryCard`를 쓰고, 첫 화면의 대표 글만 `FeaturedEntryCard`를 쓴다. 그림은 글의 `cover`이고, 없으면 `ProceduralPlane`을 주제 색으로 그린다.                           |
+| `SubpageParallaxStage`                             | `ArchiveHubView`, `EntryReaderView`, `ProfileViews`                         | `src/generated/image-manifest.json`의 `.avif`/`.webp` 변형을 `toVariant()`로 전달하고 `DRP` 프로필과 `?from=` 컨텍스트를 유지한다.                                                   |
+| `ReadingToolbar` · `ArticleProse`                  | `ReadingToolbar`는 `EntryReaderView`, `ArticleProse`는 `ProfileViews`에서도 | 글자 크기·링크 복사 도구와 마크다운 본문을 맡는다. 정제한 HTML만 `html`로 넘기고, 화면 문구는 `src/i18n`의 `reader`·`prose`에서 넘긴다.                                              |
+| `EditorialCallout` · `TopicBlock`                  | `EntryReaderView`                                                           | 글 머리말의 `keyPoints`와 `topicBlock`을 그대로 넘긴다. 상자를 직접 만들지 않는다.                                                                                                   |
+| `SectionSubNav` · `ActionButton` · `CheckboxField` | `ProfileViews`, `TravelMaps`, `AdConsent`                                   | 직접 만든 `<button>`·`<input>`을 쓰지 않는다.                                                                                                                                        |
+| `ParallaxStory`                                    | `StoryView`                                                                 | 장면의 이미지, 초점과 문구만 넘긴다. 움직임과 정지 화면은 컴포넌트가 맡는다.                                                                                                         |
+| `PaginationNav` · `SeriesDigestBox`                | `ArchiveHubView`, `EntryReaderView`                                         | 쪽 번호는 주소의 `page`에 두고 `pageOf()`로 범위를 맞춘다. 시리즈는 발행된 글만 `1/4`로 센다.                                                                                        |
+| `SiteFooter`                                       | `src/components/BlogShell.tsx`                                              | 개인 블로그 경계 유지를 위해 `businessInfo={undefined}`를 유지한다.                                                                                                                  |
 
 이야기 페이지(`/[locale]/story/`)를 고칠 때는 다음을 따릅니다.
 
 - 문구는 `src/i18n`의 `story`, 장면의 순서와 초점은 `src/components/StoryView.tsx`에서 고칩니다.
 - 이미지는 비공개 저장소 `hy.design-system`에서 변환한 `.avif`/`.webp`만 `public/images/parallax/story/`에 복사하고, 함께 나온 목록의 주소를 `/images/parallax/story/`로 바꿔 `src/generated/story-manifest.json`에 둡니다. 무손실 원본과 생성 프롬프트는 이 저장소에 넣지 않습니다. 폴더와 목록이 다르면 `story-media.unit.test.ts`가 실패합니다.
-- 글자의 대비는 `?p=`로 장면을 고정해 잽니다. `tests/e2e/story-and-series.spec.ts`가 여섯 장면을 두 언어, 낮과 밤, 여섯 화면 크기에서 확인하고, 모션 감소 화면은 768x954의 낮에서 확인합니다.
+- 글자의 대비는 `?p=`로 장면을 고정해 잽니다. `tests/e2e/story-and-series.spec.ts`가 여섯 장면을 두 언어, 낮과 밤, 여섯 화면 크기에서 확인하고, 모션 감소 화면은 768x954의 낮에서 확인합니다. 휴대폰을 가로로 든 낮은 화면은 568x320, 812x375, 932x430의 밤에서 확인합니다. 이 화면의 밤에는 `src/app/globals.css`가 제목 아래 글을 흰색으로 바꿉니다. `ParallaxStory`가 스스로 4.5:1을 넘으면 그 규칙을 지웁니다.
 - 글의 자리는 `ParallaxStory`가 정합니다. 세로 화면에서는 휴대폰과 태블릿 모두 위쪽이며, 가운데에 두는 마지막 장면 말고는 왼쪽에서 시작합니다. 글이 그림의 물체에 걸리면 `StoryView`에서 그 장면의 초점을 옮기고, 모션 감소 화면도 함께 확인합니다.
 
 ###### 5. 구현 규칙 검사 (`hy-ds-guard`)
@@ -183,8 +185,8 @@ npm run test:e2e
 3. 두 패키지를 읽을 수 있는지 확인합니다. 버전과 해시가 나와야 합니다.
 
    ```bash
-   npm view @buenhyden/design-tokens@3.7.0 version dist.integrity
-   npm view @buenhyden/design-system@3.7.0 version dist.integrity
+   npm view @buenhyden/design-tokens@3.8.0 version dist.integrity
+   npm view @buenhyden/design-system@3.8.0 version dist.integrity
    ```
 
 4. 실행 중인 개발 서버를 끄고 lockfile대로 설치합니다. `npm ci`는 `node_modules`를 지우고 다시 만들며, 받은 파일의 해시가 lockfile과 다르면 멈춥니다.
@@ -232,7 +234,7 @@ npm run test:e2e
   - 단일 `<meta name="color-scheme">` (`length === 1`, 초기 `"light dark"`)
   - `MaruBuri` `@font-face` 등록·로드 및 `integrity`가 있는 `Pretendard Variable` 스타일시트의 적용
   - `.ds-plane[data-depth]` 3-평면 패럴랙스 존재 및 스크롤 중 첫 화면 고정(`[data-ds-stage]` `top` `0`)
-  - 모바일 `375px` 캐러셀 카드 폭 `<=` 트랙 폭(좌우 텍스트 비-잘림), 가로 오버플로우 `0`, 깨진 이미지 `0`
+  - 첫 화면 구역의 순서, 가로 오버플로우 `0`, 깨진 이미지 `0`
 - `npm run verify:export`가 `./out/`의 링크·이미지·언어 격리·공개 경계를 종료 코드 `0`으로 통과합니다.
 
 ## 관계와 출처

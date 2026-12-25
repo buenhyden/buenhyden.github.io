@@ -1,7 +1,13 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import React, {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   CanonicalShell,
   CommandPaletteModal,
@@ -35,8 +41,9 @@ import { NextDesignSystemAdapter } from "@buenhyden/design-system/adapters/next"
 import type { BlogDictionary } from "@/i18n/types";
 import type { LocaleCode, TopicId } from "@/lib/content-loader";
 import {
-  queryClientStaticIndex,
-  type ClientStaticSearchIndex,
+  openSearchIndex,
+  searchSite,
+  type SiteSearch,
 } from "@/lib/client-search";
 import { AdConsentControl } from "./AdConsent";
 
@@ -96,6 +103,23 @@ function swapLocaleInPathname(
   return `/${targetLocale}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
 }
 
+/**
+ * A link of Next to the open page changes the address without a `popstate`, the only news `useUrlSyncedFacetState`
+ * waits for, so the lists would keep the old filters. Remove this once the adapter of the design system tells it.
+ */
+function AddressNews() {
+  const search = useSearchParams();
+  useEffect(() => {
+    const hashTarget = () =>
+      document.getElementById(window.location.hash.slice(1));
+    const wasMissing = window.location.hash && !hashTarget();
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    // Next looks for the target of the link before the list has it, and does not look again.
+    if (wasMissing) requestAnimationFrame(() => hashTarget()?.scrollIntoView());
+  }, [search]);
+  return null;
+}
+
 function BlogShellInner({
   locale,
   dict,
@@ -108,8 +132,7 @@ function BlogShellInner({
 
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchIndex, setSearchIndex] =
-    useState<ClientStaticSearchIndex | null>(null);
+  const [searchIndex, setSearchIndex] = useState<SiteSearch | null>(null);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [indexFailed, setIndexFailed] = useState(false);
   const shortcutHint = useSearchShortcut(() => setPaletteOpen((prev) => !prev));
@@ -152,11 +175,13 @@ function BlogShellInner({
     }
     if (indexFailed || searchIndex?.locale === locale) return;
     let cancelled = false;
-    fetch(`/search-index.${locale}.json`)
+    // Asks the server again, so the file of an older deployment does not stay in use.
+    fetch(`/search-index.${locale}.json`, { cache: "no-cache" })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: ClientStaticSearchIndex | null) => {
+      .then((data: unknown) => {
         if (cancelled) return;
-        if (data?.locale === locale) setSearchIndex(data);
+        const search = openSearchIndex(data, locale);
+        if (search) setSearchIndex(search);
         else setIndexFailed(true);
       })
       .catch(() => {
@@ -260,31 +285,41 @@ function BlogShellInner({
     ];
   }, [dict, locale, pathname, topicCounts]);
 
-  const searchGroups = useMemo<CommandPaletteGroup[]>(
-    () => [
+  const { matches, similar, kinds } = useMemo(
+    () =>
+      searchIndex
+        ? searchSite(searchIndex, searchQuery)
+        : { matches: [], similar: [], kinds: [] },
+    [searchIndex, searchQuery],
+  );
+  // Enter opens the first result on the screen, so the group of the best result stands first.
+  const searchGroups = useMemo<CommandPaletteGroup[]>(() => {
+    const groups = [
       { id: "entry", label: dict.search.groupEntries },
       { id: "project", label: dict.search.groupProjects },
       { id: "skill", label: dict.search.groupSkills },
       { id: "experience", label: dict.search.groupExperiences },
       { id: "page", label: dict.search.groupPages },
-    ],
-    [dict],
+    ] as const;
+    const rank = (id: (typeof groups)[number]["id"]) =>
+      kinds.includes(id) ? kinds.indexOf(id) : kinds.length;
+    return [...groups].sort((a, b) => rank(a.id) - rank(b.id));
+  }, [dict, kinds]);
+  const searchItems = useMemo<CommandPaletteItem[]>(
+    () =>
+      matches.map(({ item: doc, matchedTokens }) => ({
+        id: doc.id,
+        groupId: doc.kind,
+        title: doc.title,
+        subtitle: doc.summary,
+        badge: doc.topic
+          ? dict.topics[doc.topic]?.label
+          : doc.domain || doc.track,
+        href: doc.url,
+        matchedTokens,
+      })),
+    [matches, dict.topics],
   );
-
-  const searchItems = useMemo<CommandPaletteItem[]>(() => {
-    if (!searchIndex) return [];
-    const results = queryClientStaticIndex(searchIndex, searchQuery, 24);
-    return results.map(({ document: doc }) => ({
-      id: doc.id,
-      groupId: doc.kind,
-      title: doc.title,
-      subtitle: doc.summary,
-      badge: doc.topic
-        ? dict.topics[doc.topic as TopicId]?.label
-        : doc.domain || doc.track,
-      href: doc.url,
-    }));
-  }, [searchIndex, searchQuery, dict.topics]);
 
   const handleSelectSearchItem = useCallback(
     (item: CommandPaletteItem) => {
@@ -586,6 +621,11 @@ function BlogShellInner({
         retryLabel={dict.search.retryLabel}
         onRetry={() => setIndexFailed(false)}
         resultsLabel={(count) => `${dict.search.resultsPrefix} ${count}`}
+        resultsNote={
+          similar.length > 0
+            ? `${dict.search.similarPrefix} ${similar.slice(0, 3).join(", ")}${similar.length > 3 ? " …" : ""}`
+            : undefined
+        }
         footerLeftHint={dict.search.footerHint}
         footerRightSummary={`${searchItems.length} · ${locale.toUpperCase()}`}
         ariaLabel={dict.nav.searchLabel}
@@ -613,6 +653,9 @@ export function BlogShell(props: BlogShellProps) {
         warmOppositeLayersOnToggle
       >
         <BlogShellInner {...props} />
+        <Suspense fallback={null}>
+          <AddressNews />
+        </Suspense>
       </WebThemeProvider>
     </NextDesignSystemAdapter>
   );

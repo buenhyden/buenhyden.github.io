@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -57,14 +57,12 @@ export default async function ProjectsPage({
   return (
     <>
       <JsonLdScript data={breadcrumb} />
-      <Suspense fallback={null}>
-        <ProjectsHubView
-          locale={locale}
-          dict={dict}
-          manifest={manifest}
-          projects={bundle.projects}
-        />
-      </Suspense>
+      <ProjectsHubView
+        locale={locale}
+        dict={dict}
+        manifest={manifest}
+        projects={bundle.projects}
+      />
     </>
   );
 }

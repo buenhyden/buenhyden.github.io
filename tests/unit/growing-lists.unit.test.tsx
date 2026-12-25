@@ -15,7 +15,6 @@ const entries = Array.from({ length: 30 }, (_, i) => ({
   date: "2026-12-24",
   topic: i < 14 ? "tech" : "travel",
   tags: ["tag"],
-  cardMedia: { dayAssetId: "13", nightAssetId: "14" },
   rendered: { readingMinutes: 5 },
 })) as unknown as LoadedEntry[];
 
@@ -49,6 +48,8 @@ describe("the archive with 30 posts", () => {
         dict={koDictionary}
         manifest={{}}
         entries={entries}
+        series={[]}
+        topicFilters={{}}
       />,
     );
   };
@@ -57,19 +58,19 @@ describe("the archive with 30 posts", () => {
   const pages = () =>
     screen.queryByRole("navigation", { name: "글 목록 페이지" });
 
-  it("shows 12 posts, counts all of them and keeps the page in the address", () => {
+  it("shows 9 posts, counts all of them and keeps the page in the address", () => {
     open("");
-    expect(cards()).toHaveLength(12);
+    expect(cards()).toHaveLength(9);
     expect(pages()).toBeTruthy();
     expect(screen.getByText("30 편의 기록")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(window.location.search).toBe("?page=2");
-    expect(cards()[0]).toBe("글 13");
+    expect(cards()[0]).toBe("글 10");
   });
 
   it("opens the nearest page of the address", () => {
     open("?page=99");
-    expect(cards()).toHaveLength(6);
+    expect(cards()).toHaveLength(3);
     cleanup();
     open("?page=abc");
     expect(cards()[0]).toBe("글 1");
@@ -82,7 +83,7 @@ describe("the archive with 30 posts", () => {
     fireEvent.click(screen.getByRole("button", { name: /^기술/ }));
     expect(window.location.search).not.toContain("page");
     expect(screen.getByText("14 편의 기록")).toBeTruthy();
-    expect(cards()).toHaveLength(12);
+    expect(cards()).toHaveLength(9);
   });
 
   it("has no page navigation when one page is enough", () => {

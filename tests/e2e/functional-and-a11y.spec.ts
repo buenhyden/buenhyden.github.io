@@ -65,11 +65,115 @@ test.describe("Functional flows", () => {
       "검색을 불러오지 못했습니다",
     );
     await page.unroute(index);
+    // The file of an older deployment is not an empty result either.
+    await page.route(index, (route) =>
+      route.fulfill({
+        json: { version: "3.0.0", locale: "ko", documents: [] },
+      }),
+    );
+    await modal.getByRole("button", { name: "다시 시도" }).click();
+    await expect(modal.getByRole("status")).toHaveText(
+      "검색을 불러오지 못했습니다",
+    );
+    await page.unroute(index);
     await modal.getByRole("button", { name: "다시 시도" }).click();
     await expect(modal.getByRole("option").first()).toBeVisible();
   });
 
-  test("the theme toggle syncs the color mode, its meta tag and the carousel", async ({
+  test("Enter opens the best result, also when it is not an entry", async ({
+    page,
+  }) => {
+    await page.route("**/search-index.ko.json", async (route) => {
+      const index = await (await route.fetch()).json();
+      const entry = index.documents.find(
+        (d: { kind: string }) => d.kind === "entry",
+      );
+      const project = index.documents.find(
+        (d: { kind: string }) => d.kind === "project",
+      );
+      entry.body = "본문의 갈매기";
+      project.title = "갈매기";
+      await route.fulfill({ json: { ...index, documents: [entry, project] } });
+    });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.keyboard.press("Control+k");
+    const modal = page.getByRole("dialog");
+    const options = modal.getByRole("option");
+    await expect(options).toHaveCount(2);
+    await modal.getByRole("combobox").fill("갈매기");
+    await expect(options.first()).toContainText("갈매기");
+    await expect(options.first()).toHaveAttribute("aria-selected", "true");
+    await modal.getByRole("combobox").press("Enter");
+    await expect(page).toHaveURL(/\/ko\/pages\/projects\/[^/]+\/$/);
+  });
+
+  for (const { path, query, note, found, tab, width, scheme } of [
+    {
+      path: "/",
+      query: "인댁스",
+      note: "꼭 맞는 결과가 없어 비슷한 결과를 보여 드립니다: 인덱스",
+      found: "인덱스",
+      tab: "기록",
+      width: 390,
+      scheme: "light",
+    },
+    {
+      path: "/en/",
+      query: "docekr",
+      note: "No exact match. Showing similar results for: docker",
+      found: "docker",
+      tab: "Projects",
+      width: 1440,
+      scheme: "dark",
+    },
+  ] as const) {
+    test(`the search of ${path} says what it found instead and counts all of it`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto(path, { waitUntil: "networkidle" });
+      const locale = path === "/" ? "ko" : "en";
+      const { documentCount } = await (
+        await page.request.get(`/search-index.${locale}.json`)
+      ).json();
+      await page.keyboard.press("Control+k");
+      const modal = page.getByRole("dialog");
+      const options = modal.getByRole("option");
+      await expect(options).toHaveCount(documentCount);
+
+      await modal.getByRole("combobox").fill(query);
+      await expect(modal.getByText(note, { exact: true })).toBeVisible();
+      await expect(modal.getByRole("status")).toContainText(note);
+      await expect(modal.locator("mark").first()).toHaveText(
+        new RegExp(`^${found}$`, "i"),
+      );
+      const count = await options.count();
+      await expect(modal.getByRole("status")).toHaveText(
+        new RegExp(` ${count}$`),
+      );
+
+      const { violations } = await new AxeBuilder({ page })
+        .include("dialog[open]")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      expect(violations.map((v) => v.id)).toEqual([]);
+      expect(
+        await modal.evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeLessThanOrEqual(0);
+
+      const scope = modal.getByRole("button", { name: tab }).first();
+      const inScope = Number((await scope.innerText()).match(/\d+$/)?.[0]);
+      expect(inScope).toBeGreaterThan(0);
+      expect(inScope).toBeLessThan(count);
+      await scope.click();
+      await expect(options).toHaveCount(inScope);
+      await modal.getByRole("combobox").press("Enter");
+      await expect(page).toHaveURL(new RegExp(`/${locale}/(entries|pages)/`));
+    });
+  }
+
+  test("the theme toggle syncs the color mode, its meta tag and the cover", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "networkidle" });
@@ -83,12 +187,13 @@ test.describe("Functional flows", () => {
       "data-color-mode",
       toggledTheme,
     );
-    const carouselPictures = page
-      .getByRole("region", { name: "여섯 가지 주제의 서재" })
-      .locator('a[data-category="daily"] picture');
-    await expect(carouselPictures).toHaveCount(2);
+    const coverPictures = page
+      .locator('.ds-plane[data-depth="0"]')
+      .first()
+      .locator("picture");
+    await expect(coverPictures).toHaveCount(2);
     const expectedActiveIdx = toggledTheme === "dark" ? 1 : 0;
-    await expect(carouselPictures.nth(expectedActiveIdx)).toHaveClass(
+    await expect(coverPictures.nth(expectedActiveIdx)).toHaveClass(
       /opacity-100/,
     );
     const colorSchemeAfterToggle = await page.evaluate(() => ({
@@ -271,6 +376,104 @@ test.describe("Functional flows", () => {
     });
   }
 
+  test("the project list keeps its filters and its page in the address", async ({
+    page,
+  }) => {
+    await page.goto("/ko/pages/projects/", { waitUntil: "networkidle" });
+    const cards = page.locator("#project-results ~ div").getByRole("link");
+    await expect(cards).toHaveCount(6);
+    const first = await cards.first().getAttribute("href");
+    await page
+      .getByRole("navigation", { name: "프로젝트 목록 페이지" })
+      .getByRole("button", { name: /다음/ })
+      .click();
+    await expect(page).toHaveURL(/\?page=2$/);
+    await expect(cards.first()).not.toHaveAttribute("href", first!);
+
+    const running = page
+      .getByRole("group", { name: "마친 해" })
+      .getByRole("button", { name: /^현재/ });
+    const count = Number(/\d+/.exec((await running.textContent())!)![0]);
+    await running.click();
+    await expect(page).toHaveURL(/\?year=present$/);
+    await page.reload();
+    await expect(cards).toHaveCount(Math.min(count, 6));
+
+    await page.getByRole("searchbox").first().fill("zzz");
+    await expect(cards).toHaveCount(0);
+    await page.getByRole("button", { name: "필터 초기화" }).click();
+    await expect(page).toHaveURL(/\/projects\/$/);
+    await expect(cards).toHaveCount(6);
+  });
+
+  test("the about page leads to the career", async ({ page }) => {
+    await page.goto("/ko/pages/about/");
+    const section = page.getByRole("region", { name: "전환점" });
+    await expect(
+      section.getByRole("heading", { level: 3 }).first(),
+    ).toBeVisible();
+    await section.getByRole("link", { name: "경력 전체 보기" }).click();
+    await expect(page).toHaveURL(/\/ko\/pages\/about\/experiences\/$/);
+  });
+
+  for (const width of [390, 1440]) {
+    test(`a year of the career opens at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      // Without this the page glides, and the heading passes the check below on its way.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/ko/pages/about/experiences/", {
+        waitUntil: "networkidle",
+      });
+      if (width < 1024) {
+        await page.locator("summary", { hasText: "연도별 이동" }).click();
+      }
+      const jump = page.getByRole("navigation", { name: "연도별 이동" });
+      await jump.getByRole("link", { name: /^2017/ }).click();
+      await expect(page).toHaveURL(/#year-2017$/);
+      const year = page.getByRole("heading", { level: 2, name: "2017" });
+      await expect(year).toBeInViewport();
+      // The header of the site must not cover it.
+      await expect
+        .poll(async () => (await year.boundingBox())!.y)
+        .toBeGreaterThan(60);
+      if (width < 1024) await expect(jump).toBeHidden();
+
+      await page
+        .getByRole("group", { name: "경력 및 연대기" })
+        .getByRole("button", { name: /^실무/ })
+        .click();
+      await expect(page).toHaveURL(/\?track=career/);
+      await expect(page.locator("#main-content h2")).toHaveText([
+        "2024",
+        "2017",
+      ]);
+    });
+  }
+
+  for (const [name, path, link] of [
+    ["the career", "pages/about/experiences/", "/ko/pages/skills/ai/"],
+    [
+      "the project list",
+      "pages/projects/",
+      "/ko/pages/projects/content-platform-modernization/",
+    ],
+    ["the archive", "archive/", "/ko/entries/sql-index-design/?from=all"],
+  ]) {
+    test(`${name} keeps its text and links without JavaScript`, async ({
+      browser,
+      baseURL,
+    }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false });
+      const page = await context.newPage();
+      await page.goto(`${baseURL}/ko/${path}`);
+      await expect(page.locator("h1")).toBeVisible();
+      await expect(
+        page.locator(`#main-content a[href="${link}"]`).first(),
+      ).toBeVisible();
+      await context.close();
+    });
+  }
+
   test("cards and entries write the reading time the same way", async ({
     page,
   }) => {
@@ -335,6 +538,74 @@ test.describe("Functional flows", () => {
       }
     });
   }
+
+  test("the archive filters a topic, opens a tag and goes back to all entries", async ({
+    page,
+  }) => {
+    const count = page.locator("#archive-results");
+    await page.goto("/ko/archive/", { waitUntil: "networkidle" });
+    const all = await count.textContent();
+    await page.getByRole("button", { name: /^기술/ }).click();
+    await page.getByRole("button", { name: /^MCP/ }).click();
+    await expect(page).toHaveURL(/\?topic=tech&facet=mcp$/);
+    await expect(count).not.toHaveText(all!);
+    await page.reload();
+    await expect(count).not.toHaveText(all!);
+    await page.getByRole("link", { name: "전체 기록으로" }).press("Enter");
+    await expect(page.locator("h1")).toHaveText("기록 아카이브");
+    await expect(count).toBeFocused();
+    await expect(count).toHaveText(all!);
+    // The menu and the footer link to a topic of the page that is already open.
+    await page.locator('footer a[href="/ko/archive/?topic=tech"]').click();
+    await expect(page.locator("h1")).toHaveText("기술");
+    await page.goBack();
+    await expect(page.locator("h1")).toHaveText("기록 아카이브");
+
+    await page.getByRole("radio", { name: "태그" }).click();
+    await page
+      .locator('#main-content a[href="/ko/archive/?tag=mcp"]')
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\?tag=mcp$/);
+    await expect(count).toBeFocused();
+    await expect(count).toHaveText(/편의 기록$/);
+    await page.getByRole("button", { name: /^#mcp/ }).click();
+    await expect(count).toHaveText(all!);
+  });
+
+  test("a career result opens its year when a filter hides it", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/ko/pages/about/experiences/?track=personal", {
+      waitUntil: "networkidle",
+    });
+    const year = page.getByRole("heading", { level: 2, name: "2017" });
+    await expect(year).toHaveCount(0);
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("combobox").fill("공공 보건 연구기관");
+    await dialog
+      .locator('a[href$="#year-2017"], [role="option"]')
+      .filter({ hasText: "공공 보건 연구기관" })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/experiences\/#year-2017$/);
+    await expect(year).toBeInViewport();
+  });
+
+  test("the series card of the home page opens the list of all parts", async ({
+    page,
+  }) => {
+    await page.goto("/ko/", { waitUntil: "networkidle" });
+    await page.getByRole("link", { name: "전체 목차" }).click();
+    await expect(page.locator("#archive-results")).toHaveText(/개의 연재$/);
+    await expect(
+      page.locator(
+        '#main-content a[href^="/ko/entries/mcp-architecture-host-client-server/"]',
+      ),
+    ).toBeVisible();
+  });
 
   test("About names the revealed email in the page language", async ({
     page,
@@ -412,10 +683,17 @@ base.describe("WCAG 2.1 A/AA", () => {
     "/",
     "/en/",
     "/ko/archive/",
+    "/ko/archive/?topic=tech",
+    "/ko/archive/?tab=series",
+    "/ko/archive/?tab=tags",
     "/ko/entries/mcp-architecture-host-client-server/",
     "/ko/pages/about/",
     "/ko/pages/about/experiences/",
     "/ko/pages/projects/",
+    "/en/pages/projects/",
+    "/en/pages/projects/?q=zzz",
+    "/en/pages/about/",
+    "/ko/pages/skills/",
     "/ko/pages/skills/ai/",
     "/en/privacy/",
   ]) {

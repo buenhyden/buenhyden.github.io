@@ -1,4 +1,5 @@
 import type { ReaderSize } from "@buenhyden/design-system";
+import type { TopicId } from "@/lib/content-loader";
 
 export interface BlogDictionary {
   locale: "ko" | "en";
@@ -44,13 +45,17 @@ export interface BlogDictionary {
     scrollCue: string;
     heroNightAlt: string;
     scrollCueSub: string;
-    latestKicker: string;
-    latestHeading: string;
+    featuredHeading: string;
+    pickedHeading: string;
+    profileGuide: string;
     viewAllArchive: string;
     seriesKicker: string;
     seriesHeading: string;
     /** Follows the number directly, so it carries its own space. */
     seriesPartsSuffix: string;
+    seriesStart: string;
+    seriesContents: string;
+    seriesRoute: string;
     featuredProjectsKicker: string;
     featuredProjectsHeading: string;
     viewAllProjects: string;
@@ -75,8 +80,14 @@ export interface BlogDictionary {
     description: string;
     allTopics: string;
     tagsLabel: string;
-    expandTags: string;
-    collapseTags: string;
+    tabsLabel: string;
+    entriesTab: string;
+    seriesTab: string;
+    seriesCountLabel: string;
+    tagsCountLabel: string;
+    popularTags: string;
+    otherTags: string;
+    facetLabels: Record<TopicId, string>;
     searchPlaceholder: string;
     clearSearchLabel: string;
     sortLatest: string;
@@ -108,6 +119,8 @@ export interface BlogDictionary {
     nextLabel: string;
     seriesHeading: string;
     seriesCurrent: string;
+    keyPointsLabel: string;
+    sameTopicHeading: string;
     backlinksHeading: string;
     relatedProjects: string;
     relatedSkills: string;
@@ -148,16 +161,28 @@ export interface BlogDictionary {
     emailLabel: string;
     copyLabel: string;
     copiedLabel: string;
-    experiencesKicker: string;
     experiencesTitle: string;
     experiencesDesc: string;
     trackAll: string;
     trackCareer: string;
     trackPersonal: string;
     trackStudy: string;
+    careerYears: string;
+    careerCounts: string;
+    careerProjects: string;
+    careerSkills: string;
+    careerCountSuffix: string;
     projectsKicker: string;
     projectsTitle: string;
     projectsDesc: string;
+    turningPointsHeading: string;
+    careerLink: string;
+    projectsCountLabel: string;
+    projectsPagesLabel: string;
+    projectsEmptyTitle: string;
+    projectsEmptyDesc: string;
+    yearLabel: string;
+    present: string;
     featuredBadge: string;
     stackLabel: string;
     allDomains: string;
@@ -197,6 +222,7 @@ export interface BlogDictionary {
     errorTitle: string;
     retryLabel: string;
     resultsPrefix: string;
+    similarPrefix: string;
     footerHint: string;
   };
   footer: {

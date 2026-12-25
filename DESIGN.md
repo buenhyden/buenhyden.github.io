@@ -17,7 +17,7 @@ All shared visual tokens, layout primitives, editorial cards, parallax stages,
 floating navigation, command palette, and footer chrome are consumed from the
 `@buenhyden/design-system` package from GitHub Packages:
 
-- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.7.0` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
+- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.8.0` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
 - Active stylesheets mounted in `src/app/globals.css` (with `@source "../../node_modules/@buenhyden/design-system/dist"`):
   - `@buenhyden/design-tokens/css/typography-maruburi.css` (`MaruBuri` 400/600 + optical Latin `Newsreader` headings)
   - `@buenhyden/design-tokens/css/tailwind-theme.css` (canonical Tailwind v4 `@custom-variant dark`, `@theme inline` `--nb-*` semantic/surface/ink/category/status token mapping, and `[data-density="compact"]`)
@@ -26,7 +26,7 @@ floating navigation, command palette, and footer chrome are consumed from the
   - `@buenhyden/design-system/styles/parallax-motion.css` (3-plane opposing pointer parallax, scroll-driven inline fade, native `<dialog>`/`popover`, and reduced-motion guards)
   - `@buenhyden/design-system/styles/prose.css` (`.ds-prose`, `.reader-article-prose`, `[data-reader-size]` scale, and Shiki `--shiki-light`/`--shiki-dark` code blocks)
   - `@buenhyden/design-system/styles/print-reader.css` (clean article printing)
-- `src/app/globals.css` holds only these imports. `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
+- `src/app/globals.css` holds only these imports and one temporary rule: at night on a low landscape screen the text of the story is white. Remove the rule once `ParallaxStory` reaches 4.5:1 there by itself. `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
 - Small text that the site styles uses the ink tokens (`text-ink`, `text-ink-secondary`, `text-ink-muted`). There, accent and category colors mark only icons, borders, and soft backgrounds, because their light values do not all reach 4.5:1. Links in article bodies follow the same rule: `prose.css` gives the text the ink color and only the underline the category color.
 
 ## 2. Typography & Reading Accessibility
@@ -43,8 +43,10 @@ floating navigation, command palette, and footer chrome are consumed from the
   - `.ds-plane` layers with `data-depth` 0, 1 and 2 translate via GPU-composited `scale()` + `translate3d()` with opposing fine-pointer depth parallax (`--mx` / `--my`) and `--p` (`0..1`) scroll progress, disabled automatically under `prefers-reduced-motion: reduce` (the copy panel stays at full opacity). Plane 0 uses `lcpPriority` (`fetchPriority="high"`), while Planes 1–2 load with `eager` without LCP priority contention.
   - Editorial restraint above the fold: no `< 13px` eyebrow kicker, no bottom hero stat/meta strip, and no low-contrast scroll-cue overlay so the MaruBuri title, copy, CTA, and 3-plane imagery hold clean WCAG contrast.
   - Primary hero CTA (`ActionButton` `size="md"` with `whitespace-nowrap`) enforces single-line geometry (`height <= 52px`) across mobile (`375px`), tablet (`768px`), and desktop (`1440px`), while `HomeLandingView` sets `focalClassName` (`object-[70%_56%]` on phones) on all three planes, keeping the timber window jamb and distant ridges in frame.
+- **Home Order**: cover and story link, topics, one featured entry, series, six picked entries, then featured projects with one line of links to About and Skills. A section without content is left out. `homeEntries` (`src/lib/home.ts`) picks the entries.
+  - The featured entry is one wide card: from `md`, five columns of picture and seven of text. The picked entries stand in three columns from `lg`. A series is one `SeriesCard` (`src/components/SeriesIntro.tsx`) with its first three parts and links to the first and to all parts; two or more series stand in two columns, and a journey adds a `RouteMap` of its `waypoints`.
 - **Topic Portals & Off-Screen Rendering**:
-  - 6 Topic Portal cards render dual light/dark imagery (`12` `<img>` nodes in DOM, automatically subscribed to `useDesignSystemTheme()` with `warmOppositeLayersOnToggle`) with `daily` mug focal alignment via `PortalWindowCardItem.focalClassName="object-[78%_55%]"` and zero broken images.
+  - The section appears once three topics have entries, and shows only those topics. Each card renders dual light/dark imagery (two `<img>` nodes, automatically subscribed to `useDesignSystemTheme()` with `warmOppositeLayersOnToggle`) with `daily` mug focal alignment via `PortalWindowCardItem.focalClassName="object-[78%_55%]"` and zero broken images.
   - On mobile touch viewports (`< 640px`), `PortalWindowCarousel` natively hides side arrow buttons (`hidden sm:inline-flex`) so cards (`w-[min(17.5rem,86%)] sm:w-[18.25rem]`) snap-scroll cleanly without clipping copy while hinting the adjacent slide.
   - Below-the-fold sections use `.nb-cv-auto` (`content-visibility: auto; contain-intrinsic-size`) to reduce initial main-thread rendering cost without CLS.
 
@@ -67,7 +69,7 @@ floating navigation, command palette, and footer chrome are consumed from the
 ## 5. Visual Media & 35mm Film Aesthetic
 
 - Only lightweight locally converted `.avif` / `.webp` derivatives live under `public/images/{parallax,thumbnails,content,external,og}/`, indexed into `src/generated/image-manifest.json` by `scripts/media/build-content-media.mjs`. The story pictures (`public/images/parallax/story/`) have their own `src/generated/story-manifest.json`, so that other pages do not carry it.
-- Legacy technical diagrams that clashed with the 35mm film aesthetic are excluded; technical entries automatically resolve to `#29/#30` (`tech-dial-light`/`dark`) thumbnails.
+- An entry card (`src/components/EntryCard.tsx`) shows the `cover` of the entry. Without one it draws a `ProceduralPlane`: the topic gives the color and the slug the pattern, so an entry looks the same on every page. A part of a series carries its place, such as `1/4`, on the picture.
 - Zero raw master files, zero Git LFS dependencies, and zero broken `<img>` tags in static output.
 
 ## 6. Visual Reader Postures (`DRP`) & CLS Container Guards
@@ -79,4 +81,7 @@ floating navigation, command palette, and footer chrome are consumed from the
   - `tech` -> `tech-spec` (allowed: `tech-spec`, `study-note`)
   - `making` -> `build-log` (allowed: `build-log`, `tech-spec`, `photo-journal`)
   - `culture` -> `critique` (allowed: `critique`, `essay`)
+- An entry shows its `keyPoints` (one to three lines) before the body and its `topicBlock` (the data of `TopicBlock`) after the first section, or after the body when there is one section. An entry without them has no box. After Prev/Next come the two latest entries of the same topic outside its series. The table of contents and the font size control keep their place.
+- **Archive**: one switch chooses entries, series or tags. Entries stand in three columns from `lg`, nine to a page. The row of topics leaves once a topic is chosen; a link back to all entries stands above the title and the filter of the topic takes its place: season, region, format, field, phase or medium. Only topics and values with entries show. A chosen tag is one chip the reader can take away. A series card lists every part, and `TagIndex` lists the tags by letter.
+- **Profile hubs**: projects stand in three columns from `lg`, six to a page, under a search field and chips for the domain, the end year and the visibility; the featured ones lead the unfiltered page in two columns. Skills stand in three columns with their counts of projects and entries. About ends with the turning points: career and study in one `ChronicleTimeline`, latest end first, then a link to the whole career. The career stands in groups by the year of the end, the running work first; from `lg` a sticky column beside it holds the jump to a year and the counts per track, and below that the jump folds above the list.
 - `<BlogEditorialAdSlot />` reserves explicit `min-height` containers (`160px` footer/feed, `250px` sidebar) so optional AdSense or editorial series fallback causes zero Cumulative Layout Shift (CLS). See [PRODUCT.md](PRODUCT.md#4-production-seo-aeo--advertising-policy) for consent, privacy, and advertising policy.

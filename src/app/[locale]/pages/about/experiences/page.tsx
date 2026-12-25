@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -68,15 +68,13 @@ export default async function ExperiencesPage({
   return (
     <>
       <JsonLdScript data={breadcrumb} />
-      <Suspense fallback={null}>
-        <ExperiencesView
-          locale={locale}
-          dict={dict}
-          manifest={manifest}
-          page={bundle.experiencesPage}
-          experiences={bundle.experiences}
-        />
-      </Suspense>
+      <ExperiencesView
+        locale={locale}
+        dict={dict}
+        manifest={manifest}
+        page={bundle.experiencesPage}
+        experiences={bundle.experiences}
+      />
     </>
   );
 }

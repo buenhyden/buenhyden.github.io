@@ -19,6 +19,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(__dirname, "../..");
 
+/** The list of the taxonomy that filters each topic. Travel has none: its regions are written in the entries. */
+const TOPIC_FACETS = JSON.parse(
+  fs.readFileSync(path.join(REPO_ROOT, "src/lib/topic-facets.json"), "utf8"),
+);
+
 function walkFiles(dir, filter) {
   if (!fs.existsSync(dir)) return [];
   const out = [];
@@ -35,7 +40,11 @@ function walkFiles(dir, filter) {
 
 async function createValidator(schemasDir) {
   const { default: Ajv2020 } = await import("ajv/dist/2020.js");
-  const ajv = new Ajv2020({ allErrors: true, strict: false });
+  const ajv = new Ajv2020({
+    allErrors: true,
+    strict: false,
+    discriminator: true,
+  });
 
   // Register lightweight format validators (uri, date) without requiring ajv-formats
   ajv.addFormat("uri", {
@@ -68,6 +77,16 @@ async function createValidator(schemasDir) {
 
 function formatAjvErrors(errors = []) {
   return errors.map((e) => `${e.instancePath || "/"} ${e.message}`).join("; ");
+}
+
+/** What is wrong with the `facet` of an entry, or null. */
+export function facetProblem({ topic, facet }, { facets }) {
+  if (facet === undefined) return null;
+  const list = TOPIC_FACETS[topic];
+  if (list === "techDomains") return "a tech entry uses techDomain, not facet";
+  return list && !facets[list].some(({ id }) => id === facet)
+    ? `facet "${facet}" is not in ${list} of the topic "${topic}"`
+    : null;
 }
 
 export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
@@ -128,6 +147,13 @@ export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
   const { default: matter } = await import("gray-matter");
   const mdFiles = walkFiles(contentDir, (f) => f.endsWith(".md"));
 
+  const taxonomy = JSON.parse(
+    fs.readFileSync(
+      path.join(configDir, "taxonomy", "topics-and-facets.json"),
+      "utf8",
+    ),
+  );
+
   const projectFeaturedRanksByLocale = { ko: new Map(), en: new Map() };
   const legacySlugsByLocale = { ko: new Set(), en: new Set() };
 
@@ -156,6 +182,8 @@ export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
           `${rel}: legacy technical figure or raw <img> tag must be stripped`,
         );
       }
+      const wrongFacet = facetProblem(data, taxonomy);
+      if (wrongFacet) errors.push(`${rel}: ${wrongFacet}`);
       for (const forbiddenImgKey of [
         "image",
         "thumbnail",

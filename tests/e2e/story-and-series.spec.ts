@@ -110,6 +110,34 @@ test.describe("Story page", () => {
     });
   }
 
+  test("no button of the story or topic of the home page opens an empty list", async ({
+    page,
+  }) => {
+    // The address filters the list only after hydration, so wait for the title of the topic.
+    const cards = page.locator('#archive-results ~ * a[href*="/ko/entries/"]');
+    await page.goto("/ko/archive/?topic=tech");
+    await expect(page.locator("h1")).toContainText("기술");
+    await expect(cards.first()).toBeVisible();
+
+    for (const path of ["/ko/story/", "/ko/"]) {
+      await page.goto(path);
+      const topics = await page
+        .locator('main a[href*="/archive/?topic="]')
+        .evaluateAll((links) =>
+          links.map((a) => a.getAttribute("href")!.split("topic=")[1]),
+        );
+      for (const topic of new Set(topics)) {
+        await page.goto(`/ko/archive/?topic=${topic}`);
+        await expect(page.locator("h1")).not.toHaveText("기록 아카이브");
+        await expect(cards.first()).toBeVisible();
+      }
+    }
+    await page.goto("/ko/story/");
+    const buttons = page.locator(`${SCENES} .ds-story-actions a`);
+    await expect(buttons.first()).toHaveAttribute("href", "/ko/archive/");
+    await expect(buttons.last()).toHaveAttribute("href", "/ko/archive/");
+  });
+
   test("the menu is away on the opening frame and comes with the scroll", async ({
     page,
   }) => {
@@ -172,7 +200,7 @@ test.describe("Story page", () => {
     });
   }
 
-  test("reduced motion stacks the scenes with all their text and links", async ({
+  test("reduced motion stacks the scenes with all their text", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -212,6 +240,44 @@ test.describe("Story page", () => {
     });
   }
 
+  // On such a low screen the scenes are stacked, so one measurement covers all six.
+  for (const [viewport, locale] of [
+    { width: 568, height: 320 },
+    { width: 812, height: 375 },
+    { width: 932, height: 430 },
+  ].flatMap((size) => ["ko", "en"].map((lang) => [size, lang] as const))) {
+    test(`the scenes of /${locale}/story/ can be read at night on a phone held sideways at ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.goto(`/${locale}/story/?p=0`);
+      // The night pictures arrive with the script.
+      await page.waitForFunction(
+        () =>
+          document.querySelector<HTMLElement>("[data-ds-stage]")?.dataset
+            .qaLockedProgress !== undefined,
+      );
+      await expectStacked(page);
+      await page.locator(SCENES).evaluateAll((scenes) =>
+        Promise.all(
+          scenes.flatMap((scene) =>
+            [...scene.querySelectorAll("img")].map((img) => {
+              img.loading = "eager";
+              return img.decode().catch(() => undefined);
+            }),
+          ),
+        ),
+      );
+      const measured = await measureTextContrast(page);
+      // Only the text of a scene has a deviation: six titles and five lines under them, less the cover.
+      expect(
+        measured.filter(({ deviation }) => deviation !== undefined),
+      ).toHaveLength(10);
+      expect(textProblems(measured)).toEqual([]);
+    });
+  }
+
   test("the scenes are stacked without JavaScript", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
@@ -232,7 +298,10 @@ async function expectStacked(page: Page) {
     expect(box.y).toBeGreaterThanOrEqual(bottom - 1);
     bottom = box.y + box.height;
     await expect(scene.getByRole("heading")).toHaveCSS("opacity", "1");
-    await expect(scene.getByRole("link")).toBeVisible();
+  }
+  // The scenes with a button that does not depend on a topic.
+  for (const i of [0, 2, 5]) {
+    await expect(scenes[i].getByRole("link")).toBeVisible();
   }
 }
 
@@ -309,10 +378,45 @@ test.describe("Series", () => {
     await expect(box).toContainText("3/4");
   });
 
-  test("the home page counts the parts as 1/4", async ({ page }) => {
+  for (const [slug, isInSeries] of [
+    ["agent-memory-retrieval", true],
+    ["sql-index-design", false],
+  ] as const) {
+    test(`${slug} ends with two other entries of its topic`, async ({
+      page,
+    }) => {
+      await page.goto(`/ko/entries/${slug}/?from=all`);
+      const related = page.getByRole("region", { name: "같은 주제의 글" });
+      await expect(related.getByRole("article")).toHaveCount(2);
+      // The address of the reader reaches the links with hydration.
+      await expect(related.getByRole("link").first()).toHaveAttribute(
+        "href",
+        /\?from=all$/,
+      );
+      const parts = page
+        .locator("details", { hasText: "이 글이 속한 시리즈" })
+        .getByRole("link");
+      await expect(parts).toHaveCount(isInSeries ? 4 : 0);
+      const slugsOf = (links: Element[]) =>
+        links.map((a) => a.getAttribute("href")!.split("/")[3]);
+      const shown = await related.getByRole("link").evaluateAll(slugsOf);
+      const left = [slug, ...(await parts.evaluateAll(slugsOf))];
+      expect(shown.filter((item) => left.includes(item))).toEqual([]);
+      await related.getByRole("link").first().click();
+      await expect(page).toHaveURL(new RegExp(`/${shown[0]}/\\?from=all$`));
+    });
+  }
+
+  test("the home page shows three of the four parts and starts the first", async ({
+    page,
+  }) => {
     await page.goto("/ko/");
     const series = page.getByRole("region", { name: "연재 시리즈" });
     await expect(series.getByText("1/4", { exact: true })).toBeVisible();
-    await expect(series.getByText("01.", { exact: true })).toHaveCount(0);
+    await expect(series.getByRole("listitem")).toHaveCount(3);
+    await series.getByRole("link", { name: /^1편부터 읽기/ }).click();
+    await expect(page).toHaveURL(
+      /\/ko\/entries\/agent-memory-boundaries\/\?from=tech$/,
+    );
   });
 });
