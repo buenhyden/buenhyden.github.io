@@ -1,6 +1,6 @@
 ---
 title: "CI 재실행과 브라우저 검사의 범위 실행"
-version: "0.3.0"
+version: "0.4.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "devops-implementer"
@@ -45,7 +45,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ##### Work Performed
 
 - 조사: workflow, 분류기, 테스트, 문서와 최근 CI 기록을 읽고 초안을 썼습니다.
-- 재실행: 본문만 고친 PR 이벤트는 모든 job을 건너뛰고, 별도의 동시 실행 묶음을 써서 진행 중인 검사를 취소하지 않습니다. 이때 집계 job은 `ci`가 아닌 이름을 씁니다. GitHub는 건너뛴 job의 이름 식을 계산하지 않아 식 그대로 보입니다.
+- 재실행(되돌림): 본문만 고친 PR 이벤트에서 모든 job을 건너뛰게 했으나 병합을 막는 문제가 나와 되돌렸습니다. 아래 "본문 편집 조건을 되돌림"에 적었습니다.
 - 브라우저 검사: 이야기 페이지의 화면 검사 24개에 `@story-matrix`를 달고 `publication/*` PR에서만 뺍니다. 91개 중 67개가 남습니다.
 - Dependabot: 사이트에 영향을 주면 `dev` 대상이어도 빌드, 내보내기 검사, 브라우저 검사를 고릅니다.
 - 배포 제외: 파일 세 개를 더하고, 배포를 일으키는 추적 파일이 모두 배포 전 검증을 고르는지 보는 계약 테스트를 더했습니다. 이 테스트는 고치기 전에 그 세 파일을 정확히 짚으며 실패했습니다.
@@ -54,11 +54,12 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 본문 편집 시험(PR #212): 첫 실행 [51716882800](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51716882800)이 도는 중에 본문을 고쳤습니다. 본문 편집 실행 [51716966245](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51716966245)은 모든 job을 건너뛰었고 첫 실행은 끝까지 돌아 성공했습니다.
 - 실패 시험: 제목을 형식에 어긋나게 바꿔 [51717291919](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51717291919)의 `ci`를 실패시켰습니다. 이어서 본문만 고친 [51717891985](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51717891985)은 건너뛰었고, 병합 상태는 `BLOCKED`, 검사 종합은 `FAILURE`로 남았습니다. 그 뒤 제목을 되돌렸습니다. 같은 커밋에서 나중에 끝난 수동 실행의 `ci` 성공도 이 실패를 가리지 않았습니다.
 - 동시 실행 수 시험: 커밋 `db28d9253e`에서 워커 4개로 세 번([51718642400](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51718642400), [51719404197](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51719404197), [51719977956](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51719977956)) 돌려 3.3분, 2.5분, 3.3분이 걸렸고 재시도는 없었습니다. 워커 2개는 3.6분과 3.1분(PR #211)이어서 "세 번 연속 더 빠를 때만"이라는 조건을 채우지 못했습니다. 2개를 유지합니다.
+- 본문 편집 조건을 되돌림: `ci`가 성공해 병합할 수 있던(`CLEAN`) PR #212가 본문만 고친 뒤 `BLOCKED`가 되었고 70초 뒤에도 같았습니다. 전체 검사를 다시 돌리면 `CLEAN`으로 돌아왔습니다. GitHub가 마지막 실행에서 필수 검사 `ci`를 찾지 못한 것으로 보입니다. 병합 직전에 본문을 고치는 절차와 맞지 않아 Plan의 대비책대로 이 조건만 되돌렸습니다. 지금은 본문 편집이 예전처럼 전체 검사를 다시 돌립니다.
 
 ##### Blockers and Decisions
 
 - 리뷰가 찾은 결함: workflow의 `startsWith`는 대소문자를 가리지 않고 경로 검사는 가립니다. `Publication/x` 같은 브랜치는 경로 검사를 피하면서 화면 검사도 뺄 수 있었습니다. 경로 검사가 정한 값을 workflow가 읽게 고쳤습니다.
-- `main` 대상 PR의 `validate`는 본문 편집에도 다시 돕니다. 이 workflow는 승인받은 파일 목록에 없어 고치지 않고 문서에 적었습니다. 약 15초이며 건너뛰지 않으므로 안전합니다.
+- SPEC-0011-AC-0001은 지금 방식으로는 채울 수 없습니다. 기준을 바꾸거나 다른 방법을 고르는 일은 운영자의 결정을 기다립니다.
 
 #### Verification Evidence
 
@@ -76,10 +77,14 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0011-TSK-0001-EV-0008 | SPEC-0011-AC-0001                                       | SPEC-0011-PLAN-0001-WU-0003 | observation | PR #212의 커밋 `c2535d6a48`에서 본문 편집 두 번과 일부러 실패시킨 `ci` | GitHub Actions, `dev` 보호 규칙                         | `gh pr edit 212 --body-file`, `gh pr view 212 --json mergeStateStatus`                                                                                                                                | 0    | PASS    | [ci.yml](../../../../.github/workflows/ci.yml)                                                   | true     | SPEC-0011-TSK-0001-EV-0003 |
 | SPEC-0011-TSK-0001-EV-0009 | SPEC-0011-AC-0002                                       | SPEC-0011-PLAN-0001-WU-0003 | automated   | 커밋 `c2535d6a48`의 CI 수동 실행 51717186090 (워커 2개, 91개 통과)     | GitHub Actions, Playwright                              | `gh workflow run ci.yml`                                                                                                                                                                              | 0    | PASS    | [ci.yml](../../../../.github/workflows/ci.yml)                                                   | true     | SPEC-0011-TSK-0001-EV-0004 |
 | SPEC-0011-TSK-0001-EV-0010 | SPEC-0011-AC-0002, SPEC-0011-AC-0003, SPEC-0011-AC-0004 | SPEC-0011-PLAN-0001-WU-0001 | review      | 커밋 `db28d9253e`의 변경 (승인)                                        | 읽기 전용 `code-reviewer` 에이전트                      | none                                                                                                                                                                                                  | none | PASS    | [ci.yml](../../../../.github/workflows/ci.yml)                                                   | true     | SPEC-0011-TSK-0001-EV-0005 |
+| SPEC-0011-TSK-0001-EV-0011 | SPEC-0011-AC-0001                                       | SPEC-0011-PLAN-0001-WU-0003 | observation | PR #212의 커밋 `eb12811edf`에서 `ci`가 성공한 뒤의 본문 편집           | GitHub Actions, `dev` 보호 규칙                         | `gh pr edit 212 --body-file`, `gh pr view 212 --json mergeStateStatus`                                                                                                                                | 0    | FAIL    | [ci.yml](../../../../.github/workflows/ci.yml)                                                   | true     | none                       |
+| SPEC-0011-TSK-0001-EV-0012 | SPEC-0011-AC-0002, SPEC-0011-AC-0003, SPEC-0011-AC-0004 | SPEC-0011-PLAN-0001-WU-0001 | automated   | 본문 편집 조건을 되돌린 커밋 `ae242b836b`                              | node:test, ESLint                                       | `npm run test:workflows` (22개), `npx eslint .github/scripts`                                                                                                                                         | 0    | PASS    | [validate-pages-workflow.test.mjs](../../../../.github/scripts/validate-pages-workflow.test.mjs) | true     | none                       |
 
 ##### Resolution Links
 
 `EV-0006`부터 `EV-0009`는 초안의 `NOT_RUN` 행을 실제로 실행한 결과입니다. `EV-0005`의 첫 리뷰가 지적한 우회로를 고친 뒤 같은 리뷰어가 `EV-0010`에서 승인했습니다. `cc1d08b802`는 그 뒤 `playwright.config.ts`를 `dev`와 같은 값으로 되돌린 것뿐입니다. `EV-0009`의 실행 뒤 `tests/e2e/`에서는 주석만 바뀌었습니다.
+
+`EV-0008`은 실패한 `ci`가 막힌 채로 남은 것만 보았고, 성공한 뒤의 본문 편집은 보지 않았습니다. 그래서 그 `PASS`는 AC-0001의 근거가 되지 못하며 `EV-0011`이 바로잡습니다. `EV-0006`과 `EV-0010`이 본 본문 편집 조건도 지금은 없습니다. 나머지 조건은 `EV-0012`에서 다시 확인했습니다.
 
 #### Acceptance Decision
 
@@ -87,7 +92,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 | Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner      | Reassigned To |
 | ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0011-AC-0001 | undecided | pending    | SPEC-0011-TSK-0001-EV-0008 | none     | none        | SPEC-0011-TSK-0001 | none          |
+| SPEC-0011-AC-0001 | undecided | pending    | SPEC-0011-TSK-0001-EV-0011 | none     | none        | SPEC-0011-TSK-0001 | none          |
 | SPEC-0011-AC-0002 | undecided | pending    | SPEC-0011-TSK-0001-EV-0006 | none     | none        | SPEC-0011-TSK-0001 | none          |
 | SPEC-0011-AC-0003 | undecided | pending    | SPEC-0011-TSK-0001-EV-0006 | none     | none        | SPEC-0011-TSK-0001 | none          |
 | SPEC-0011-AC-0004 | undecided | pending    | SPEC-0011-TSK-0001-EV-0006 | none     | none        | SPEC-0011-TSK-0001 | none          |
@@ -96,7 +101,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ##### Remaining Conditions
 
 - High 등급이므로 운영자가 최종 diff와 반례를 보고 병합을 정합니다. 기준의 수용도 운영자가 정합니다.
-- AC-0001의 "검사 job이 돌지 않고"는 `ci.yml`의 이야기이며, `main` 대상 PR의 `validate`는 예외입니다. AC-0003에서는 버전만 바꾸는 변경이 예외입니다. 두 예외를 받아들일지 수용할 때 정합니다.
+- AC-0001은 충족하지 못했습니다. AC-0003에서는 버전만 바꾸는 변경이 예외입니다. 이 예외를 받아들일지 수용할 때 정합니다.
 - 줄인 발행 PR 검사와 Dependabot의 빌드는 계약 테스트로만 확인했습니다. 다음 발행 PR과 의존성 PR에서 실제 실행을 봅니다.
 
 #### Handoff
