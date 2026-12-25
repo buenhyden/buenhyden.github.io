@@ -124,11 +124,18 @@ describe("the home page", () => {
   });
 
   it("introduces each series with its first three parts and the way in", () => {
-    const stop = { order: 1, name: "부산역", lat: 35.1, lng: 129 };
+    const stop = (order: number, name: string) => ({
+      order,
+      name,
+      lat: 35 + order / 10,
+      lng: 129,
+    });
     open(
       [
         ...tech(4),
-        entry("v1", "travel", { waypoints: [stop] }),
+        entry("v1", "travel", {
+          waypoints: [stop(2, "해운대"), stop(1, "부산역")],
+        }),
         entry("v2", "travel"),
       ],
       [
@@ -166,8 +173,33 @@ describe("the home page", () => {
     ).toBe("/ko/entries/t1/?from=tech");
     expect(long.queryByRole("heading", { level: 4 })).toBeNull();
     const journey = within(cards.getByRole("region", { name: "여행 연재" }));
-    expect(journey.getByRole("heading", { level: 4 })).toBeTruthy();
-    expect(journey.getAllByText("부산역").length).toBeGreaterThan(0);
+    // The name of the series tells two maps on the page apart.
+    expect(journey.getByRole("heading", { level: 4 }).textContent).toBe(
+      `${home.seriesRoute}: 여행 연재`,
+    );
+    const text = journey.getByRole("region").textContent!;
+    expect(text.indexOf("부산역")).toBeGreaterThan(-1);
+    expect(text.indexOf("부산역")).toBeLessThan(text.indexOf("해운대"));
+  });
+
+  it("puts two series side by side and gives a single one the whole width", () => {
+    const list = (slug: string, parts: string[]) => ({
+      slug,
+      topic: "tech",
+      title: slug,
+      entries: parts,
+    });
+    const hasColumns = (series: unknown[]) => {
+      open(tech(4), series);
+      const { className } = screen
+        .getByRole("region", { name: home.seriesHeading })
+        .querySelector(":scope > div")!;
+      cleanup();
+      return className.includes("lg:grid-cols-2");
+    };
+    const one = list("a", ["t1", "t2"]);
+    expect(hasColumns([one])).toBe(false);
+    expect(hasColumns([one, list("b", ["t3", "t4"])])).toBe(true);
   });
 
   it("draws a pattern, or the picture of the entry when it has one", () => {

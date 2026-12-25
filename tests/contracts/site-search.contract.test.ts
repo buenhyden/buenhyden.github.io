@@ -5,6 +5,7 @@ import {
   type SiteSearch,
 } from "@/lib/client-search";
 import { buildStaticSearchIndex, loadAllContent } from "@/lib/content-loader";
+import { groupByEndYear } from "@/lib/period";
 
 const SQL = ["entry:sql-index-design"];
 const HTTP = ["entry:http-idempotency-and-retries"];
@@ -100,4 +101,13 @@ describe("search over the published content", () => {
   it.each(UNKNOWN)("does not guess at %s", (query) => {
     expect(searchSite(search, query).similar).toEqual([]);
   });
+});
+
+it("leads every career result to a year of the career page", async () => {
+  for (const { experiences } of Object.values(await loadAllContent())) {
+    const years = groupByEndYear(experiences).map(({ id }) => id);
+    expect(experiences.length).toBeGreaterThan(0);
+    for (const { href } of experiences)
+      expect(years).toContain(href.split("#")[1]);
+  }
 });

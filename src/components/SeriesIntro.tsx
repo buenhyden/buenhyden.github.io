@@ -35,15 +35,15 @@ export function SeriesIntro({
   const hrefOf = (slug: string) =>
     `/${locale}/entries/${slug}/?from=${series.topic}`;
   const stops = parts.flatMap(({ slug }) =>
-    (entries.find((entry) => entry.slug === slug)?.waypoints ?? []).map(
-      ({ name, lat, lng, note }, i) => ({
+    [...(entries.find((entry) => entry.slug === slug)?.waypoints ?? [])]
+      .sort((a, b) => a.order - b.order)
+      .map(({ name, lat, lng, note }, i) => ({
         id: `${slug}-${i}`,
         name,
         lat,
         lng,
         description: note,
-      }),
-    ),
+      })),
   );
   return (
     <SeriesCard
@@ -63,7 +63,7 @@ export function SeriesIntro({
       media={
         stops.length > 0 && (
           <RouteMap
-            title={dict.home.seriesRoute}
+            title={`${dict.home.seriesRoute}: ${series.title}`}
             stops={stops}
             as={as === "h2" ? "h3" : "h4"}
           />

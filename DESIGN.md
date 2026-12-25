@@ -26,7 +26,7 @@ floating navigation, command palette, and footer chrome are consumed from the
   - `@buenhyden/design-system/styles/parallax-motion.css` (3-plane opposing pointer parallax, scroll-driven inline fade, native `<dialog>`/`popover`, and reduced-motion guards)
   - `@buenhyden/design-system/styles/prose.css` (`.ds-prose`, `.reader-article-prose`, `[data-reader-size]` scale, and Shiki `--shiki-light`/`--shiki-dark` code blocks)
   - `@buenhyden/design-system/styles/print-reader.css` (clean article printing)
-- `src/app/globals.css` holds only these imports. `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
+- `src/app/globals.css` holds only these imports and one temporary rule: at night on a low landscape screen the text of the story is white. Remove the rule once `ParallaxStory` reaches 4.5:1 there by itself. `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
 - Small text that the site styles uses the ink tokens (`text-ink`, `text-ink-secondary`, `text-ink-muted`). There, accent and category colors mark only icons, borders, and soft backgrounds, because their light values do not all reach 4.5:1. Links in article bodies follow the same rule: `prose.css` gives the text the ink color and only the underline the category color.
 
 ## 2. Typography & Reading Accessibility
