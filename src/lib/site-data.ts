@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import type { TopicFilterValue } from "./archive";
+import topicFacets from "./topic-facets.json";
 import {
   loadImageManifest,
   loadLocaleContent,
@@ -56,24 +57,17 @@ export const getCachedImageManifest = cache((): ImageManifest => {
 export function getTopicFilters(
   locale: LocaleCode,
 ): Partial<Record<TopicId, TopicFilterValue[]>> {
-  const { topics, facets } = loadTopicsAndFacets() as {
-    topics: { id: TopicId; facet?: string }[];
+  const { facets } = loadTopicsAndFacets() as {
     facets: Record<
       string,
       { id: string; labels: Record<LocaleCode, string> }[]
     >;
   };
   return Object.fromEntries(
-    topics.flatMap(({ id, facet }) =>
-      facet
-        ? [
-            [
-              id,
-              facets[facet].map((v) => ({ id: v.id, label: v.labels[locale] })),
-            ],
-          ]
-        : [],
-    ),
+    Object.entries(topicFacets).map(([topic, list]) => [
+      topic,
+      facets[list].map(({ id, labels }) => ({ id, label: labels[locale] })),
+    ]),
   );
 }
 

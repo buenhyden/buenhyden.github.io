@@ -19,6 +19,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(__dirname, "../..");
 
+/** The list of the taxonomy that filters each topic. Travel has none: its regions are written in the entries. */
+const TOPIC_FACETS = JSON.parse(
+  fs.readFileSync(path.join(REPO_ROOT, "src/lib/topic-facets.json"), "utf8"),
+);
+
 function walkFiles(dir, filter) {
   if (!fs.existsSync(dir)) return [];
   const out = [];
@@ -74,10 +79,10 @@ function formatAjvErrors(errors = []) {
   return errors.map((e) => `${e.instancePath || "/"} ${e.message}`).join("; ");
 }
 
-/** What is wrong with the `facet` of an entry, or null. Travel has no list: its regions are written in the entries. */
-export function facetProblem({ topic, facet }, { topics, facets }) {
+/** What is wrong with the `facet` of an entry, or null. */
+export function facetProblem({ topic, facet }, { facets }) {
   if (facet === undefined) return null;
-  const list = topics.find(({ id }) => id === topic)?.facet;
+  const list = TOPIC_FACETS[topic];
   if (list === "techDomains") return "a tech entry uses techDomain, not facet";
   return list && !facets[list].some(({ id }) => id === facet)
     ? `facet "${facet}" is not in ${list} of the topic "${topic}"`

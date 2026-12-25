@@ -110,7 +110,12 @@ function swapLocaleInPathname(
 function AddressNews() {
   const search = useSearchParams();
   useEffect(() => {
+    const hashTarget = () =>
+      document.getElementById(window.location.hash.slice(1));
+    const wasMissing = window.location.hash && !hashTarget();
     window.dispatchEvent(new PopStateEvent("popstate"));
+    // Next looks for the target of the link before the list has it, and does not look again.
+    if (wasMissing) requestAnimationFrame(() => hashTarget()?.scrollIntoView());
   }, [search]);
   return null;
 }

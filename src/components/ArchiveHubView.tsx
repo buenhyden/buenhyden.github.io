@@ -93,6 +93,8 @@ export function ArchiveHubView({
 
   const tab =
     state.tab === "series" || state.tab === "tags" ? state.tab : "entries";
+  const sort = state.sort === "oldest" ? "oldest" : "latest";
+  const view = state.view === "list" ? "list" : "grid";
 
   const topicEntries = useMemo(
     () =>
@@ -130,11 +132,11 @@ export function ArchiveHubView({
       return true;
     });
 
-    if (state.sort === "oldest") {
+    if (sort === "oldest") {
       return [...matched].reverse();
     }
     return matched;
-  }, [topicEntries, facet, state.tag, state.q, state.sort]);
+  }, [topicEntries, facet, state.tag, state.q, sort]);
 
   const { page, totalPages, items } = pageOf(
     filteredEntries,
@@ -155,6 +157,16 @@ export function ArchiveHubView({
 
   // The control that was pressed leaves with its row, so the focus moves to the count.
   const focusResults = () => document.getElementById(RESULTS_ID)?.focus();
+  /** The same for a link that takes itself away. A link opened in a new tab stays. */
+  const followLink = ({
+    target,
+    ctrlKey,
+    metaKey,
+    shiftKey,
+  }: React.MouseEvent<HTMLElement>) => {
+    if ((target as Element).closest("a") && !ctrlKey && !metaKey && !shiftKey)
+      focusResults();
+  };
 
   const streamParam = activeTopic === "all" ? "all" : activeTopic;
 
@@ -171,6 +183,7 @@ export function ArchiveHubView({
               href={`/${locale}/archive/${tab === "entries" ? "" : `?tab=${tab}`}`}
               // It leads to this page, and Next leaves the request for its own page open.
               prefetch={false}
+              onClick={followLink}
               className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -217,12 +230,11 @@ export function ArchiveHubView({
                 updateFacets({ topic, facet: "all", tag: "all" });
                 focusResults();
               }}
-              options={TOPIC_IDS.map((id) => ({
-                id,
-                label: dict.topics[id].label,
-                count: entries.filter((e) => e.topic === id).length,
-                categoryTone: id,
-              }))}
+              options={TOPIC_IDS.flatMap((id) => {
+                const count = entries.filter((e) => e.topic === id).length;
+                const { label } = dict.topics[id];
+                return count ? [{ id, label, count, categoryTone: id }] : [];
+              })}
             />
           ) : (
             tab === "entries" &&
@@ -257,7 +269,7 @@ export function ArchiveHubView({
                 <div className="flex flex-wrap items-center gap-2">
                   <SegmentedControl
                     ariaLabel={dict.archive.sortLabel}
-                    value={state.sort}
+                    value={sort}
                     onChange={(val) => updateFacets({ sort: val })}
                     options={[
                       { value: "latest", label: dict.archive.sortLatest },
@@ -266,7 +278,7 @@ export function ArchiveHubView({
                   />
                   <SegmentedControl
                     ariaLabel={dict.archive.viewLabel}
-                    value={state.view}
+                    value={view}
                     onChange={(val) => updateFacets({ view: val }, false)}
                     options={[
                       { value: "grid", label: dict.archive.gridView },
@@ -322,18 +334,21 @@ export function ArchiveHubView({
         )}
 
         {tab === "tags" && (
-          <TagIndex
-            title={dict.archive.tagsLabel}
-            locale={locale}
-            popularLabel={dict.archive.popularTags}
-            otherLabel={dict.archive.otherTags}
-            tags={tags.map(([tag, count]) => ({
-              id: tag,
-              label: tag,
-              count,
-              href: `/${locale}/archive/?${activeTopic === "all" ? "" : `topic=${activeTopic}&`}tag=${encodeURIComponent(tag)}`,
-            }))}
-          />
+          // The pressed tag leaves with the view. The part takes no handler for its links.
+          <div onClick={followLink}>
+            <TagIndex
+              title={dict.archive.tagsLabel}
+              locale={locale}
+              popularLabel={dict.archive.popularTags}
+              otherLabel={dict.archive.otherTags}
+              tags={tags.map(([tag, count]) => ({
+                id: tag,
+                label: tag,
+                count,
+                href: `/${locale}/archive/?${activeTopic === "all" ? "" : `topic=${activeTopic}&`}tag=${encodeURIComponent(tag)}`,
+              }))}
+            />
+          </div>
         )}
 
         {/* Entries List / Grid */}
@@ -349,7 +364,9 @@ export function ArchiveHubView({
             description={dict.archive.emptyDesc}
             resetLabel={dict.archive.resetFilters}
             onReset={() => {
-              resetAllFacets();
+              // An empty view keeps its place: only the topic can have emptied it.
+              if (tab === "entries") resetAllFacets();
+              else updateFacets({ topic: "all" });
               focusResults();
             }}
           />
@@ -359,7 +376,7 @@ export function ArchiveHubView({
           <>
             <div
               className={
-                state.view === "list"
+                view === "list"
                   ? "flex flex-col gap-4"
                   : "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
               }
@@ -373,7 +390,7 @@ export function ArchiveHubView({
                   from={streamParam}
                   part={partLabel(entry.slug, series, entries)}
                   titleAs="h2"
-                  layout={state.view === "list" ? "list" : "grid"}
+                  layout={view === "list" ? "list" : "grid"}
                 />
               ))}
             </div>

@@ -551,8 +551,9 @@ test.describe("Functional flows", () => {
     await expect(count).not.toHaveText(all!);
     await page.reload();
     await expect(count).not.toHaveText(all!);
-    await page.getByRole("link", { name: "전체 기록으로" }).click();
+    await page.getByRole("link", { name: "전체 기록으로" }).press("Enter");
     await expect(page.locator("h1")).toHaveText("기록 아카이브");
+    await expect(count).toBeFocused();
     await expect(count).toHaveText(all!);
     // The menu and the footer link to a topic of the page that is already open.
     await page.locator('footer a[href="/ko/archive/?topic=tech"]').click();
@@ -566,9 +567,31 @@ test.describe("Functional flows", () => {
       .first()
       .click();
     await expect(page).toHaveURL(/\?tag=mcp$/);
+    await expect(count).toBeFocused();
     await expect(count).toHaveText(/편의 기록$/);
     await page.getByRole("button", { name: /^#mcp/ }).click();
     await expect(count).toHaveText(all!);
+  });
+
+  test("a career result opens its year when a filter hides it", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/ko/pages/about/experiences/?track=personal", {
+      waitUntil: "networkidle",
+    });
+    const year = page.getByRole("heading", { level: 2, name: "2017" });
+    await expect(year).toHaveCount(0);
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("combobox").fill("공공 보건 연구기관");
+    await dialog
+      .locator('a[href$="#year-2017"], [role="option"]')
+      .filter({ hasText: "공공 보건 연구기관" })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/experiences\/#year-2017$/);
+    await expect(year).toBeInViewport();
   });
 
   test("the series card of the home page opens the list of all parts", async ({
