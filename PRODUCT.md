@@ -42,7 +42,7 @@ All public routes are statically exported to `./out/` with `trailingSlash: true`
 - **Strict Locale Isolation**:
   - Routes load only the active locale dictionary (`src/i18n/ko.ts` or `src/i18n/en.ts`).
   - `prebuild` emits strictly partitioned static files: `public/search-index.ko.json`, `public/search-index.en.json`, `public/rss.ko.xml`, `public/rss.en.xml`, `public/feed.xml`, `public/sitemap.xml`, `public/robots.txt`, and `public/.nojekyll`.
-  - Client search (`src/lib/client-search.ts`) runs the engine of `@buenhyden/design-system/core/search` over the text in the index of one language. It lists every document that has all the words of the query, without Korean particles, in the default order of the engine. Only when there is none does it list similar results (initials, synonyms, spaces, typos, half of the words) under a line that names what it found instead. Results are never cut, and no document of the other language appears.
+  - Client search (`src/lib/client-search.ts`) runs the engine of `@buenhyden/design-system/core/search` over the text in the index of one language. It lists every document that has all the words of the query, without Korean particles, in the default order of the engine. Only when there is none does it list similar results (initials, synonyms, spaces, typos, half of the words) under a line that names what it found instead. The window groups the results by kind and puts the group of the best result first, with its tab. Results are never cut, and no document of the other language appears.
 
 ## 4. Production SEO, AEO & Advertising Policy
 
