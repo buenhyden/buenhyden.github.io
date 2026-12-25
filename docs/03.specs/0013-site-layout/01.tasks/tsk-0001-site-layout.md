@@ -1,6 +1,6 @@
 ---
 title: "블로그 화면의 배치 실행"
-version: "0.1.1"
+version: "0.2.0"
 type: "sdlc/task"
 owner: "frontend-implementer"
 updated: "2026-12-25"
@@ -44,14 +44,17 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ##### Work Performed
 
 - 조사: 지금 화면의 코드, 글과 경력 데이터, 디자인 시스템 3.7.0의 부품, 처음 만든 블로그의 화면을 비교하고 초안을 썼습니다. 구현은 하지 않았습니다.
+- `ITEM-1`: 첫 화면의 순서, 대표 글, 고른 글, 주제 구역의 조건, 소개 링크, 글 카드의 그림과 연재 순서, 이야기의 버튼을 구현했습니다. 연재 카드는 이슈 151번의 부품을 기다리며 지금 모양으로 새 자리에 두었습니다. 규칙의 테스트 8개는 구현 전에 실패하는 것을 먼저 확인했습니다.
+- 카드의 무늬는 색을 주제가, 모양을 글 주소가 정합니다. 주제마다 한 가지로 두면 지금 글 8편의 그림이 모두 같아집니다.
+- 주제 구역이 나오지 않으므로 그 카드의 그림 수와 폭을 보던 브라우저 검사는 구역 순서 검사로 바꿨습니다. 주제가 셋일 때의 동작은 단위 테스트가 확인합니다. 그 화면의 폭은 주제가 셋이 될 때 다시 확인해야 합니다.
 
-| Item   | Work Unit                   | Owner                | Status | Blocker |
-| ------ | --------------------------- | -------------------- | ------ | ------- |
-| ITEM-1 | SPEC-0013-PLAN-0001-WU-0001 | frontend-implementer | ready  | none    |
-| ITEM-2 | SPEC-0013-PLAN-0001-WU-0002 | frontend-implementer | ready  | none    |
-| ITEM-3 | SPEC-0013-PLAN-0001-WU-0003 | frontend-implementer | ready  | none    |
-| ITEM-4 | SPEC-0013-PLAN-0001-WU-0004 | frontend-implementer | ready  | none    |
-| ITEM-5 | SPEC-0013-PLAN-0001-WU-0005 | frontend-implementer | ready  | none    |
+| Item   | Work Unit                   | Owner                | Status  | Blocker                                    |
+| ------ | --------------------------- | -------------------- | ------- | ------------------------------------------ |
+| ITEM-1 | SPEC-0013-PLAN-0001-WU-0001 | frontend-implementer | blocked | 디자인 시스템의 연재 소개 카드(이슈 151번) |
+| ITEM-2 | SPEC-0013-PLAN-0001-WU-0002 | frontend-implementer | ready   | none                                       |
+| ITEM-3 | SPEC-0013-PLAN-0001-WU-0003 | frontend-implementer | ready   | none                                       |
+| ITEM-4 | SPEC-0013-PLAN-0001-WU-0004 | frontend-implementer | ready   | none                                       |
+| ITEM-5 | SPEC-0013-PLAN-0001-WU-0005 | frontend-implementer | ready   | none                                       |
 
 ##### Blockers and Decisions
 
@@ -62,18 +65,20 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Results
 
-| Evidence ID                | Criteria                                                                                      | Work Unit                   | Method      | Input                 | Tool and Config      | Command            | Exit | Result  | Location | Required | Resolves |
-| -------------------------- | --------------------------------------------------------------------------------------------- | --------------------------- | ----------- | --------------------- | -------------------- | ------------------ | ---- | ------- | -------- | -------- | -------- |
-| SPEC-0013-TSK-0001-EV-0001 | SPEC-0013-AC-0001, SPEC-0013-AC-0002, SPEC-0013-AC-0003, SPEC-0013-AC-0006, SPEC-0013-AC-0009 | SPEC-0013-PLAN-0001-WU-0001 | automated   | 빌드한 `out/`         | Playwright, Chromium | `npm run test:e2e` | none | NOT_RUN | none     | true     | none     |
-| SPEC-0013-TSK-0001-EV-0002 | SPEC-0013-AC-0004, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0002 | automated   | 빌드한 `out/`         | Playwright, Chromium | `npm run test:e2e` | none | NOT_RUN | none     | true     | none     |
-| SPEC-0013-TSK-0001-EV-0003 | SPEC-0013-AC-0005, SPEC-0013-AC-0006, SPEC-0013-AC-0009                                       | SPEC-0013-PLAN-0001-WU-0003 | automated   | 빌드한 `out/`         | Playwright, Chromium | `npm run test:e2e` | none | NOT_RUN | none     | true     | none     |
-| SPEC-0013-TSK-0001-EV-0004 | SPEC-0013-AC-0007, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0004 | automated   | 빌드한 `out/`         | Playwright, Chromium | `npm run test:e2e` | none | NOT_RUN | none     | true     | none     |
-| SPEC-0013-TSK-0001-EV-0005 | SPEC-0013-AC-0008, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0005 | automated   | 빌드한 `out/`         | Playwright, Chromium | `npm run test:e2e` | none | NOT_RUN | none     | true     | none     |
-| SPEC-0013-TSK-0001-EV-0006 | SPEC-0013-AC-0010                                                                             | SPEC-0013-PLAN-0001-WU-0005 | observation | 바꾸기 전과 후의 화면 | 운영자의 확인        | none               | none | NOT_RUN | none     | true     | none     |
+| Evidence ID                | Criteria                                                                                      | Work Unit                   | Method      | Input                                             | Tool and Config      | Command                          | Exit | Result  | Location                                                                      | Required | Resolves |
+| -------------------------- | --------------------------------------------------------------------------------------------- | --------------------------- | ----------- | ------------------------------------------------- | -------------------- | -------------------------------- | ---- | ------- | ----------------------------------------------------------------------------- | -------- | -------- |
+| SPEC-0013-TSK-0001-EV-0001 | SPEC-0013-AC-0001, SPEC-0013-AC-0002, SPEC-0013-AC-0003, SPEC-0013-AC-0006, SPEC-0013-AC-0009 | SPEC-0013-PLAN-0001-WU-0001 | automated   | 빌드한 `out/`                                     | Playwright, Chromium | `npm run test:e2e`               | none | NOT_RUN | none                                                                          | true     | none     |
+| SPEC-0013-TSK-0001-EV-0002 | SPEC-0013-AC-0004, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0002 | automated   | 빌드한 `out/`                                     | Playwright, Chromium | `npm run test:e2e`               | none | NOT_RUN | none                                                                          | true     | none     |
+| SPEC-0013-TSK-0001-EV-0003 | SPEC-0013-AC-0005, SPEC-0013-AC-0006, SPEC-0013-AC-0009                                       | SPEC-0013-PLAN-0001-WU-0003 | automated   | 빌드한 `out/`                                     | Playwright, Chromium | `npm run test:e2e`               | none | NOT_RUN | none                                                                          | true     | none     |
+| SPEC-0013-TSK-0001-EV-0004 | SPEC-0013-AC-0007, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0004 | automated   | 빌드한 `out/`                                     | Playwright, Chromium | `npm run test:e2e`               | none | NOT_RUN | none                                                                          | true     | none     |
+| SPEC-0013-TSK-0001-EV-0005 | SPEC-0013-AC-0008, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0005 | automated   | 빌드한 `out/`                                     | Playwright, Chromium | `npm run test:e2e`               | none | NOT_RUN | none                                                                          | true     | none     |
+| SPEC-0013-TSK-0001-EV-0006 | SPEC-0013-AC-0010                                                                             | SPEC-0013-PLAN-0001-WU-0005 | observation | 바꾸기 전과 후의 화면                             | 운영자의 확인        | none                             | none | NOT_RUN | none                                                                          | true     | none     |
+| SPEC-0013-TSK-0001-EV-0007 | SPEC-0013-AC-0002, SPEC-0013-AC-0003, SPEC-0013-AC-0006                                       | SPEC-0013-PLAN-0001-WU-0001 | automated   | 커밋 `8b062afa69`를 빌드한 `out/`. 연재 카드 제외 | Playwright, Chromium | `npm run test:e2e` (93개 통과)   | 0    | PASS    | [static-export.spec.ts](../../../../tests/e2e/static-export.spec.ts)          | true     | none     |
+| SPEC-0013-TSK-0001-EV-0008 | SPEC-0013-AC-0001, SPEC-0013-AC-0002, SPEC-0013-AC-0003, SPEC-0013-AC-0006                    | SPEC-0013-PLAN-0001-WU-0001 | automated   | 커밋 `8b062afa69`, 시험 데이터                    | Vitest               | `npm run test:unit` (116개 통과) | 0    | PASS    | [home-layout.unit.test.tsx](../../../../tests/unit/home-layout.unit.test.tsx) | true     | none     |
 
 ##### Resolution Links
 
-없습니다. 아직 실행한 검사가 없습니다.
+없습니다. 실패한 검사가 없습니다.
 
 #### Acceptance Decision
 
