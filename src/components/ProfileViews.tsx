@@ -6,10 +6,14 @@ import {
   ActionButton,
   AppLink as Link,
   ArticleProse,
+  ChronicleTimeline,
   ContactChannelsCard,
+  EmptyStatePanel,
   ExternalLinksBar,
   FilterChipBar,
   OverlappingDeck,
+  PaginationNav,
+  SearchFilterInput,
   SectionSubNav,
   SubpageParallaxStage,
   useUrlSyncedFacetState,
@@ -26,6 +30,18 @@ import type {
   LocaleCode,
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
+import { pageOf } from "@/lib/paging";
+import { endYear } from "@/lib/period";
+
+const PROJECTS_PER_PAGE = 6;
+const PROJECT_RESULTS_ID = "project-results";
+
+const trackLabel = (dict: BlogDictionary, track: LoadedExperience["track"]) =>
+  ({
+    career: dict.about.trackCareer,
+    personal: dict.about.trackPersonal,
+    study: dict.about.trackStudy,
+  })[track];
 
 function ProfileSubNavBar({
   locale,
@@ -76,13 +92,19 @@ export function AboutView({
   manifest,
   page,
   emailParts,
+  experiences,
 }: {
   locale: LocaleCode;
   dict: BlogDictionary;
   manifest: ImageManifest;
   page: LoadedStaticPage;
   emailParts: { user: string; domain: string; tld: string };
+  experiences: LoadedExperience[];
 }) {
+  // The work and the studies mark the way; personal work runs beside them.
+  const turningPoints = experiences
+    .filter(({ track }) => track !== "personal")
+    .sort((a, b) => b.workingPeriod.localeCompare(a.workingPeriod));
   const [emailRevealed, setEmailRevealed] = useState(false);
 
   const assembledEmail = emailRevealed
@@ -134,6 +156,36 @@ export function AboutView({
               isTitleHidden
               {...dict.prose}
             />
+
+            {turningPoints.length > 0 && (
+              <section
+                aria-labelledby="turning-points-heading"
+                className="mt-12"
+              >
+                <h2
+                  id="turning-points-heading"
+                  className="mb-5 font-serif text-2xl font-semibold text-ink"
+                >
+                  {dict.about.turningPointsHeading}
+                </h2>
+                <ChronicleTimeline
+                  items={turningPoints.map((item) => ({
+                    period: item.workingPeriod,
+                    context: trackLabel(dict, item.track),
+                    role: item.company,
+                    summary: item.designation,
+                    highlights: [],
+                  }))}
+                />
+                <ActionButton
+                  href={`/${locale}/pages/about/experiences/`}
+                  variant="secondary"
+                  className="mt-6"
+                >
+                  {dict.about.careerLink}
+                </ActionButton>
+              </section>
+            )}
           </div>
 
           <aside className="min-w-0 lg:col-span-5 space-y-5">
@@ -191,12 +243,6 @@ export function ExperiencesView({
     return experiences.filter((e) => e.track === state.track);
   }, [experiences, state.track]);
 
-  const trackLabel = (track: LoadedExperience["track"]) => {
-    if (track === "career") return dict.about.trackCareer;
-    if (track === "personal") return dict.about.trackPersonal;
-    return dict.about.trackStudy;
-  };
-
   return (
     <div className="w-full">
       <SubpageParallaxStage
@@ -253,7 +299,7 @@ export function ExperiencesView({
             >
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                 <span className="rounded-md border border-rim bg-surface px-2.5 py-0.5 text-ink">
-                  {trackLabel(exp.track)}
+                  {trackLabel(dict, exp.track)}
                 </span>
                 <span className="text-ink-muted">{exp.workingPeriod}</span>
               </div>
@@ -306,13 +352,24 @@ export function ProjectsHubView({
   manifest: ImageManifest;
   projects: LoadedProject[];
 }) {
-  const { state, updateFacets } = useUrlSyncedFacetState({
+  const { state, updateFacets, resetAllFacets } = useUrlSyncedFacetState({
+    q: "",
     domain: "all",
+    year: "all",
     visibility: "all",
+    page: 1,
   });
 
   const domains = useMemo(
     () => Array.from(new Set(projects.map((p) => p.domain))).sort(),
+    [projects],
+  );
+  // "present" sorts before the numbers when the order is reversed.
+  const years = useMemo(
+    () =>
+      Array.from(new Set(projects.map((p) => endYear(p.period))))
+        .sort()
+        .reverse(),
     [projects],
   );
 
@@ -325,15 +382,29 @@ export function ProjectsHubView({
   );
 
   const filtered = useMemo(() => {
+    const q = state.q.trim().toLowerCase();
     return projects.filter((p) => {
       if (state.domain !== "all" && p.domain !== state.domain) return false;
+      if (state.year !== "all" && endYear(p.period) !== state.year)
+        return false;
       if (state.visibility === "public" && p.externalLinks.length === 0)
         return false;
       if (state.visibility === "enterprise" && p.externalLinks.length > 0)
         return false;
-      return true;
+      return `${p.title} ${p.description} ${p.stack.join(" ")}`
+        .toLowerCase()
+        .includes(q);
     });
-  }, [projects, state.domain, state.visibility]);
+  }, [projects, state.q, state.domain, state.year, state.visibility]);
+
+  const isFiltered =
+    state.q.trim() !== "" ||
+    [state.domain, state.year, state.visibility].some((v) => v !== "all");
+  const { page, totalPages, items } = pageOf(
+    filtered,
+    state.page,
+    PROJECTS_PER_PAGE,
+  );
 
   return (
     <div className="w-full">
@@ -351,48 +422,52 @@ export function ProjectsHubView({
         <ProfileSubNavBar locale={locale} dict={dict} active="projects" />
 
         {/* Featured 4 Cross-Domain Projects */}
-        {state.domain === "all" &&
-          state.visibility === "all" &&
-          featured.length > 0 && (
-            <section className="mb-10">
-              <p className="mb-4 font-mono text-xs text-ink-secondary">
-                {dict.about.featuredBadge}
-              </p>
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                {featured.map((proj) => (
-                  <Link
-                    key={proj.slug}
-                    href={`/${locale}/pages/projects/${proj.slug}/`}
-                    className="group rounded-2xl border border-rim bg-canvas-subtle/60 p-6 transition-colors hover:border-accent"
-                  >
-                    <div className="flex items-center justify-between font-mono text-xs text-ink-muted">
-                      <span className="text-ink">{proj.domain}</span>
-                      <span className="tabular-nums">{proj.period}</span>
-                    </div>
-                    <h2 className="mt-2 font-serif text-lg font-semibold text-ink underline-offset-4 group-hover:underline">
-                      {proj.title}
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                      {proj.description}
-                    </p>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
+        {!isFiltered && featured.length > 0 && (
+          <section className="mb-10">
+            <p className="mb-4 font-mono text-xs text-ink-secondary">
+              {dict.about.featuredBadge}
+            </p>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {featured.map((proj) => (
+                <Link
+                  key={proj.slug}
+                  href={`/${locale}/pages/projects/${proj.slug}/`}
+                  className="group rounded-2xl border border-rim bg-canvas-subtle/60 p-6 transition-colors hover:border-accent"
+                >
+                  <div className="flex items-center justify-between font-mono text-xs text-ink-muted">
+                    <span className="text-ink">{proj.domain}</span>
+                    <span className="tabular-nums">{proj.period}</span>
+                  </div>
+                  <h2 className="mt-2 font-serif text-lg font-semibold text-ink underline-offset-4 group-hover:underline">
+                    {proj.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                    {proj.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
-        {/* Domain & Visibility Filters */}
+        {/* Search, Domain, Year & Visibility Filters */}
         <div className="mb-8 space-y-3">
+          <div className="w-full sm:max-w-sm">
+            <SearchFilterInput
+              value={state.q}
+              onChange={(q) => updateFacets({ q })}
+              placeholder={dict.archive.searchPlaceholder}
+              ariaLabel={dict.archive.searchPlaceholder}
+              clearLabel={dict.archive.clearSearchLabel}
+            />
+          </div>
           <FilterChipBar
             label={dict.about.projectsTitle}
             allLabel={dict.about.allDomains}
             selectedIds={state.domain === "all" ? [] : [state.domain]}
-            onClearAll={() => updateFacets({ domain: "all" }, false)}
+            onClearAll={() => updateFacets({ domain: "all" })}
             onToggle={(val) =>
-              updateFacets(
-                { domain: state.domain === val ? "all" : val },
-                false,
-              )
+              updateFacets({ domain: state.domain === val ? "all" : val })
             }
             options={domains.map((d) => ({
               id: d,
@@ -401,15 +476,28 @@ export function ProjectsHubView({
             }))}
           />
           <FilterChipBar
+            label={dict.about.yearLabel}
+            allLabel={dict.about.trackAll}
+            selectedIds={state.year === "all" ? [] : [state.year]}
+            onClearAll={() => updateFacets({ year: "all" })}
+            onToggle={(val) =>
+              updateFacets({ year: state.year === val ? "all" : val })
+            }
+            options={years.map((year) => ({
+              id: year,
+              label: year === "present" ? dict.about.present : year,
+              count: projects.filter((p) => endYear(p.period) === year).length,
+            }))}
+          />
+          <FilterChipBar
             label={dict.about.visibilityLabel}
             allLabel={dict.about.allVisibility}
             selectedIds={state.visibility === "all" ? [] : [state.visibility]}
-            onClearAll={() => updateFacets({ visibility: "all" }, false)}
+            onClearAll={() => updateFacets({ visibility: "all" })}
             onToggle={(val) =>
-              updateFacets(
-                { visibility: state.visibility === val ? "all" : val },
-                false,
-              )
+              updateFacets({
+                visibility: state.visibility === val ? "all" : val,
+              })
             }
             options={[
               { id: "public", label: dict.about.publicOnly },
@@ -418,8 +506,24 @@ export function ProjectsHubView({
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {filtered.map((proj) => (
+        <p
+          id={PROJECT_RESULTS_ID}
+          className="mb-5 font-mono text-xs text-ink-muted tabular-nums"
+        >
+          {filtered.length} {dict.about.projectsCountLabel}
+        </p>
+
+        {filtered.length === 0 && (
+          <EmptyStatePanel
+            title={dict.about.projectsEmptyTitle}
+            description={dict.about.projectsEmptyDesc}
+            resetLabel={dict.archive.resetFilters}
+            onReset={resetAllFacets}
+          />
+        )}
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((proj) => (
             <Link
               key={proj.slug}
               href={`/${locale}/pages/projects/${proj.slug}/`}
@@ -445,6 +549,19 @@ export function ProjectsHubView({
             </Link>
           ))}
         </div>
+
+        <PaginationNav
+          currentPage={page}
+          totalPages={totalPages}
+          totalItems={filtered.length}
+          pageSize={PROJECTS_PER_PAGE}
+          onPageChange={(next) => updateFacets({ page: next })}
+          scrollTargetId={PROJECT_RESULTS_ID}
+          prevLabel={dict.archive.prevPage}
+          nextLabel={dict.archive.nextPage}
+          ariaLabel={dict.about.projectsPagesLabel}
+          className="mt-10"
+        />
       </OverlappingDeck>
     </div>
   );
@@ -617,7 +734,7 @@ export function SkillsHubView({
       <OverlappingDeck>
         <ProfileSubNavBar locale={locale} dict={dict} active="skills" />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill) => (
             <Link
               key={skill.slug}
@@ -625,18 +742,22 @@ export function SkillsHubView({
               className="group flex flex-col justify-between rounded-2xl border border-rim bg-canvas-subtle/50 p-6 transition-colors hover:border-accent"
             >
               <div>
-                <div className="flex items-center justify-between font-mono text-xs text-ink-muted">
-                  <span className="text-ink">{skill.code}</span>
-                  <span>
-                    {skill.backlinks.projects.length}{" "}
-                    {dict.about.evidenceProjects}
-                  </span>
-                </div>
+                <p className="font-mono text-xs text-ink">{skill.code}</p>
                 <h2 className="mt-2 font-serif text-xl font-semibold text-ink underline-offset-4 group-hover:underline">
                   {skill.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                   {skill.description}
+                </p>
+                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-ink-secondary tabular-nums">
+                  <span>
+                    {dict.about.evidenceProjects}{" "}
+                    {skill.backlinks.projects.length}
+                  </span>
+                  <span>
+                    {dict.about.evidenceEntries}{" "}
+                    {skill.backlinks.entries.length}
+                  </span>
                 </p>
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rim pt-3">
