@@ -1,6 +1,6 @@
 ---
 title: "Quality and Verification Policy"
-version: "3.5.2"
+version: "3.6.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -70,11 +70,11 @@ Actions Summary, and the author confirms or raises the tier in
 design, logic, security, and maintainability rather than automated formatting or
 lint). An unknown impact takes the higher tier.
 
-| Risk   | Covers                                                                                                                                                      | Required review                                                                                                               |
-| :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
-| Low    | Wording, navigation, records and tests whose impact the focused checks cover                                                                                | Author check: the focused checks pass on the exact revision, and the author records what ran and what did not                 |
-| Medium | A behavior change to site code, a script, a validator or a runtime adapter whose impact reaches beyond the focused checks                                   | One review by a read-only agent in a fresh context, given the exact revision and criteria; every finding resolved or recorded |
-| High   | Permission, approval or authority; secrets or tokens; CI trust; destructive deletion; the public boundary; a publication pull request; Criterion Acceptance | The operator reviews the final diff, the criteria and at least one counterexample, recorded by the merge                      |
+| Risk   | Covers                                                                                                                                                      | Required review                                                                                                                                                          |
+| :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Low    | Wording, navigation, records and tests whose impact the focused checks cover                                                                                | Author check: the focused checks pass on the exact revision, and the author records what ran and what did not                                                            |
+| Medium | A behavior change to site code, a script, a validator or a runtime adapter whose impact reaches beyond the focused checks                                   | One review by a read-only agent in a fresh context, given the exact revision and criteria; every finding resolved or recorded                                            |
+| High   | Permission, approval or authority; secrets or tokens; CI trust; destructive deletion; the public boundary; a publication pull request; Criterion Acceptance | The operator reviews the final diff, the criteria and at least one counterexample; a pull request comment names the reviewed revision and the merge records the approval |
 
 An agent review is never recorded as a human approval, and an author check is
 never recorded as an independent review. A review covers the revision it read;
@@ -185,7 +185,8 @@ job to be `'success'` or `'skipped'`, providing the required status check `ci`
 on `dev` and pairing with `validate` on `main` (see
 [Branch Protection Rules](../03.process/0004-git.md#branch-protection-rules)).
 Description edits rerun the checks because a run that skips `ci` blocks the merge,
-even after `ci` passed on the same commit.
+even after `ci` passed on the same commit. Reviews and later results therefore go
+into pull request comments, which start no workflow.
 A pull request from a stranger runs with a read-only token and no secrets; the
 deployment job alone uses the `github-pages` environment. A local PASS and a
 hosted PASS check different inputs and are not interchangeable.
