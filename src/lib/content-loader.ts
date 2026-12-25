@@ -855,6 +855,7 @@ const INLINE_PARENTS = new Set([
   "delete",
   "link",
   "linkReference",
+  "footnoteReference",
 ]);
 
 /** The words of the page as its own parser reads them: code as written, no comments and no raw HTML. */

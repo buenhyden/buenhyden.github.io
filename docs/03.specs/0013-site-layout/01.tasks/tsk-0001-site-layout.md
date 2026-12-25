@@ -70,6 +70,8 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 구분을 고른 채 검색에서 이미 보이는 연도의 경력을 누르면, 위쪽 연도들이 다시 나타나면서 고른 연도가 화면 밖으로 밀렸습니다. 처음에는 화면이 다음 주소를 미리 받기 전에 눌러 재서 재현하지 못했다고 PR #238에 적었습니다. 테스트를 더해 재현했고, 목적지가 움직이면 다시 그 자리로 가게 했습니다.
 - 글이 없는 주제로 가는 링크의 테스트는 기술 말고 글이 있는 주제가 없어 아무것도 확인하지 않았습니다. 글이 없는 주제마다 링크가 없는지 보도록 바꿨습니다.
 - 물결표 하나를 취소선으로 읽어 프로젝트 두 곳의 기간에 취소선이 그어져 있었습니다. `~~`만 취소선으로 읽게 했습니다. 이 Spec 전부터 있던 결함입니다.
+- PR #240의 독립 리뷰(커밋 `edad24ae42`)는 막는 문제 없이 한 건의 회귀와 작은 지적 몇 건을 냈습니다. 글자 크기를 바꿔 둔 독자가 제목 주소로 연 글에 뒤로 가기로 돌아오면, `96bafab9b4`가 읽던 자리 대신 그 제목으로 끌어당겼습니다. Firefox와 WebKit에서 확인했고, Chromium은 전부터 제목으로 가서 드러나지 않습니다. `1777dd862a`에서 이미 열린 화면으로 가는 링크만 움직인 목적지를 따라가게 했습니다. 고친 부분은 독립 리뷰를 받지 않았습니다.
+- 경력 화면의 위치는 `96bafab9b4`에서 WebKit과 Firefox로도 확인했습니다. 이 저장소의 테스트는 Chromium만 씁니다.
 - 공개된 화면 열한 가지를 두 언어, 390px과 1440px에서 열어 모두 정상 응답이고 페이지 오류와 가로 넘침이 없는 것을 확인했습니다.
 
 | Item   | Work Unit                   | Owner                | Status    | Blocker |
@@ -138,6 +140,8 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0013-TSK-0001-EV-0043 | SPEC-0013-AC-0008, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0005 | automated   | 커밋 `96bafab9b4`를 빌드한 `out/`                                                         | Playwright, Chromium          | `npm run test:e2e` (122개 통과)                                                                                                                                                                                                                                                                                                      | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)    | true     | SPEC-0013-TSK-0001-EV-0005 |
 | SPEC-0013-TSK-0001-EV-0044 | SPEC-0013-AC-0005, SPEC-0013-AC-0006                                                          | SPEC-0013-PLAN-0001-WU-0003 | automated   | 커밋 `96bafab9b4`, 시험 데이터                                                            | Vitest                        | `npm run lint`, `npm run typecheck`, `npm run test:unit` (181개 통과), `npm run test:contracts` (39개 통과), `npm run test:integration` (24개 통과), `npm run validate:config-contracts`, `npm run validate:public-copy`, `npm run build:ci`, `npm run verify:export`                                                                | 0    | PASS    | [archive-layout.unit.test.tsx](../../../../tests/unit/archive-layout.unit.test.tsx) | true     | none                       |
 | SPEC-0013-TSK-0001-EV-0045 | SPEC-0013-AC-0010                                                                             | SPEC-0013-PLAN-0001-WU-0005 | observation | 커밋 `d5624b9d46`의 화면을 바꾸기 전과 나란히 찍은 사진과, 같은 내용을 배포한 공개 사이트 | GitHub Actions, 운영자의 확인 | `gh run view 51831061416`로 배포의 성공을 확인한 뒤 운영자가 수용                                                                                                                                                                                                                                                                    | 0    | PASS    | [pages-build-deploy.yml](../../../../.github/workflows/pages-build-deploy.yml)      | true     | SPEC-0013-TSK-0001-EV-0006 |
+| SPEC-0013-TSK-0001-EV-0046 | SPEC-0013-AC-0004, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0002 | automated   | 커밋 `1777dd862a`을 빌드한 `out/`                                                         | Playwright, Chromium          | `npm run test:e2e` (123개 통과)                                                                                                                                                                                                                                                                                                      | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)    | true     | none                       |
+| SPEC-0013-TSK-0001-EV-0047 | SPEC-0013-AC-0001, SPEC-0013-AC-0002, SPEC-0013-AC-0003, SPEC-0013-AC-0006                    | SPEC-0013-PLAN-0001-WU-0001 | automated   | 커밋 `1777dd862a`, 시험 데이터                                                            | Vitest                        | `npm run lint`, `npm run typecheck`, `npm run test:unit` (181개 통과), `npm run test:contracts` (39개 통과), `npm run test:integration` (24개 통과), `npm run validate:config-contracts`, `npm run validate:public-copy`, `npm run build:ci`, `npm run verify:export`                                                                | 0    | PASS    | [home-layout.unit.test.tsx](../../../../tests/unit/home-layout.unit.test.tsx)       | true     | none                       |
 
 ##### Resolution Links
 
@@ -164,6 +168,7 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 운영자가 2026-12-26에 열 기준을 수용했습니다. 이 행은 이 기록을 담은 PR이 병합될 때 효력이 생깁니다. 다음은 알려진 제한입니다.
 
+- 운영자가 수용한 것은 공개된 결과(커밋 `d5624b9d46`의 내용)입니다. 그 뒤의 수정은 아직 공개되지 않았고, 기준의 증거는 수정 뒤의 실행을 가리킵니다.
 - 영어 프로필 화면의 axe에 `landmark-unique`(보통 등급)가 남아 있습니다. 메뉴 두 개의 이름이 같습니다. 바꾸기 전에도 같았습니다.
 - 핵심 요약, 주제별 상자, `facet`을 쓴 글이 아직 없습니다. 첫 글이 들어올 때 화면을 확인합니다.
 - 주제 구역은 글이 있는 주제가 셋이 될 때 폭을 확인합니다.

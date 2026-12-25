@@ -123,6 +123,7 @@ test.describe("Story page", () => {
         .filter((d: { kind: string }) => d.kind === "entry")
         .map((d: { topic: string }) => d.topic),
     );
+    expect(written.size).toBeGreaterThan(0);
     // The address filters the list only after hydration, so wait for the title of the topic.
     const cards = page.locator('#archive-results ~ * a[href*="/ko/entries/"]');
     for (const topic of written) {

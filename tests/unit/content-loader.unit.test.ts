@@ -166,6 +166,7 @@ describe("the text of a post in the index", () => {
         "| 역할 | 일 |\n| --- | --- |\n| **호스트**는 | 연결 |\n\n- 하나\n- 둘",
       ),
     ).toBe("역할 일 호스트는 연결 하나 둘");
+    expect(toSearchText("낱말[^1]은\n\n[^1]: 각주")).toBe("낱말은 각주");
   });
 
   it("strikes text out between double tildes, not between two periods of time", async () => {

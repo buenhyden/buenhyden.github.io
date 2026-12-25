@@ -603,6 +603,38 @@ test.describe("Functional flows", () => {
     });
   }
 
+  test("back to an entry does not scroll to the heading of the address again", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // The saved size is applied after the page appears, so every heading moves.
+    // Chromium goes to the heading by itself, Firefox and WebKit keep the place, so count the calls of the page.
+    await page.addInitScript(() => {
+      window.localStorage.setItem("buenhyden-reader-font-size", "xl");
+      const scroll = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function (...options) {
+        if (this.id === "evaluation")
+          document.documentElement.dataset.pulled = "true";
+        scroll.apply(this, options);
+      };
+    });
+    await page.route("https://giscus.app/**", (route) =>
+      route.fulfill({ body: "" }),
+    );
+    await page.goto("/ko/entries/agent-memory-boundaries/#evaluation", {
+      waitUntil: "networkidle",
+    });
+    await expect(page.locator("#evaluation")).toBeInViewport();
+    await page.locator('#main-content a[href^="/ko/entries/"]').last().click();
+    await expect(page).not.toHaveURL(/agent-memory-boundaries/);
+    await page.evaluate(() => delete document.documentElement.dataset.pulled);
+    await page.goBack();
+    await expect(page).toHaveURL(/agent-memory-boundaries\/#evaluation$/);
+    await expect(page.locator("#evaluation")).toBeAttached();
+    await page.waitForTimeout(300);
+    await expect(page.locator("html")).not.toHaveAttribute("data-pulled");
+  });
+
   test("the series card of the home page opens the list of all parts", async ({
     page,
   }) => {
