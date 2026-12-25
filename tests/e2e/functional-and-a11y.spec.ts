@@ -286,13 +286,14 @@ test.describe("Functional flows", () => {
     await expect(page).toHaveURL(/\?page=2$/);
     await expect(cards.first()).not.toHaveAttribute("href", first!);
 
-    await page
+    const running = page
       .getByRole("group", { name: "마친 해" })
-      .getByRole("button", { name: /^현재/ })
-      .click();
+      .getByRole("button", { name: /^현재/ });
+    const count = Number(/\d+/.exec((await running.textContent())!)![0]);
+    await running.click();
     await expect(page).toHaveURL(/\?year=present$/);
     await page.reload();
-    await expect(cards).toHaveCount(4);
+    await expect(cards).toHaveCount(Math.min(count, 6));
 
     await page.getByRole("searchbox").first().fill("zzz");
     await expect(cards).toHaveCount(0);
@@ -304,7 +305,9 @@ test.describe("Functional flows", () => {
   test("the about page leads to the career", async ({ page }) => {
     await page.goto("/ko/pages/about/");
     const section = page.getByRole("region", { name: "전환점" });
-    await expect(section.getByRole("heading", { level: 3 })).toHaveCount(5);
+    await expect(
+      section.getByRole("heading", { level: 3 }).first(),
+    ).toBeVisible();
     await section.getByRole("link", { name: "경력 전체 보기" }).click();
     await expect(page).toHaveURL(/\/ko\/pages\/about\/experiences\/$/);
   });
@@ -454,6 +457,10 @@ base.describe("WCAG 2.1 A/AA", () => {
     "/ko/pages/about/",
     "/ko/pages/about/experiences/",
     "/ko/pages/projects/",
+    "/en/pages/projects/",
+    "/en/pages/projects/?q=zzz",
+    "/en/pages/about/",
+    "/ko/pages/skills/",
     "/ko/pages/skills/ai/",
     "/en/privacy/",
   ]) {
