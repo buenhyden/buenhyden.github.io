@@ -128,13 +128,6 @@ export interface BidirectionalBacklinks {
   experiences: BacklinkRef[];
 }
 
-export interface CardThumbnailPair {
-  dayAssetId: string;
-  nightAssetId: string;
-  day: HarmonizedLocalImageProps;
-  night: HarmonizedLocalImageProps;
-}
-
 export interface ExternalLinkRecord {
   type: "live" | "github" | "package" | "docs";
   url: string;
@@ -187,7 +180,6 @@ export interface LoadedEntry {
   comments: boolean;
   url: string;
   sourcePath: string;
-  cardMedia: CardThumbnailPair;
   rendered: RenderedMarkdownResult;
   backlinks: BidirectionalBacklinks;
 }
@@ -604,15 +596,6 @@ export function sanitizeAllowedUrl(
   }
 }
 
-const TOPIC_THUMBNAIL_IDS: Record<TopicId, { day: string; night: string }> = {
-  daily: { day: "23", night: "24" },
-  travel: { day: "25", night: "26" },
-  learning: { day: "27", night: "28" },
-  tech: { day: "29", night: "30" },
-  making: { day: "31", night: "32" },
-  culture: { day: "33", night: "34" },
-};
-
 function manifestEntryToHarmonizedImage(
   entry: ImageManifestEntry,
   alt: string,
@@ -627,45 +610,6 @@ function manifestEntryToHarmonizedImage(
     blurDataURL: entry.blurDataURL,
     alt,
     aspectRatio: entry.aspect.replace(":", " / "),
-  };
-}
-
-export function resolveTopicCardMedia(
-  topic: TopicId,
-  alt: string,
-  manifest: ImageManifest,
-): CardThumbnailPair {
-  const pairIds = TOPIC_THUMBNAIL_IDS[topic] ?? TOPIC_THUMBNAIL_IDS.tech;
-  const dayEntry = manifest[pairIds.day] ?? {
-    id: pairIds.day,
-    bucket: "thumbnails" as const,
-    base: "thumbnails/tech-dial-light",
-    aspect: "4:3",
-    src: "/images/thumbnails/tech-dial-light-800w.webp",
-    fallbackSrc: "/images/thumbnails/tech-dial-light.webp",
-    webpSrcSet: "",
-    avifSrcSet: "",
-    blurDataURL: null,
-    hasAlpha: false,
-  };
-  const nightEntry = manifest[pairIds.night] ?? {
-    id: pairIds.night,
-    bucket: "thumbnails" as const,
-    base: "thumbnails/tech-dial-dark",
-    aspect: "4:3",
-    src: "/images/thumbnails/tech-dial-dark-800w.webp",
-    fallbackSrc: "/images/thumbnails/tech-dial-dark.webp",
-    webpSrcSet: "",
-    avifSrcSet: "",
-    blurDataURL: null,
-    hasAlpha: false,
-  };
-
-  return {
-    dayAssetId: dayEntry.id,
-    nightAssetId: nightEntry.id,
-    day: manifestEntryToHarmonizedImage(dayEntry, alt, "photo"),
-    night: manifestEntryToHarmonizedImage(nightEntry, alt, "photo"),
   };
 }
 
@@ -1572,7 +1516,6 @@ export async function loadLocaleContent(
         comments: data.comments !== false,
         url: `/${locale}/entries/${slug}/`,
         sourcePath: rel,
-        cardMedia: resolveTopicCardMedia(topic, title, manifest),
         rendered,
         backlinks: emptyBacklinks(),
       });

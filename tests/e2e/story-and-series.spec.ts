@@ -110,6 +110,29 @@ test.describe("Story page", () => {
     });
   }
 
+  test("no button of the story or topic of the home page opens an empty list", async ({
+    page,
+  }) => {
+    for (const path of ["/ko/story/", "/ko/"]) {
+      await page.goto(path);
+      const topics = await page
+        .locator('main a[href*="/archive/?topic="]')
+        .evaluateAll((links) =>
+          links.map((a) => a.getAttribute("href")!.split("topic=")[1]),
+        );
+      for (const topic of new Set(topics)) {
+        await page.goto(`/ko/archive/?topic=${topic}`);
+        await expect(
+          page.locator('#archive-results ~ * a[href*="/ko/entries/"]').first(),
+        ).toBeVisible();
+      }
+    }
+    await page.goto("/ko/story/");
+    const buttons = page.locator(`${SCENES} .ds-story-actions a`);
+    await expect(buttons.first()).toHaveAttribute("href", "/ko/archive/");
+    await expect(buttons.last()).toHaveAttribute("href", "/ko/archive/");
+  });
+
   test("the menu is away on the opening frame and comes with the scroll", async ({
     page,
   }) => {
@@ -172,7 +195,7 @@ test.describe("Story page", () => {
     });
   }
 
-  test("reduced motion stacks the scenes with all their text and links", async ({
+  test("reduced motion stacks the scenes with all their text", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -232,7 +255,6 @@ async function expectStacked(page: Page) {
     expect(box.y).toBeGreaterThanOrEqual(bottom - 1);
     bottom = box.y + box.height;
     await expect(scene.getByRole("heading")).toHaveCSS("opacity", "1");
-    await expect(scene.getByRole("link")).toBeVisible();
   }
 }
 

@@ -44,8 +44,9 @@ export interface BlogDictionary {
     scrollCue: string;
     heroNightAlt: string;
     scrollCueSub: string;
-    latestKicker: string;
-    latestHeading: string;
+    featuredHeading: string;
+    pickedHeading: string;
+    profileGuide: string;
     viewAllArchive: string;
     seriesKicker: string;
     seriesHeading: string;

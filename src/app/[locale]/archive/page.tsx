@@ -59,6 +59,7 @@ export default async function ArchivePage({
           dict={dict}
           manifest={manifest}
           entries={bundle.entries}
+          series={bundle.series}
         />
       </Suspense>
     </>

@@ -9,7 +9,7 @@ import {
 } from "@buenhyden/design-system";
 import media from "@/generated/story-manifest.json";
 import type { BlogDictionary } from "@/i18n/types";
-import type { LocaleCode } from "@/lib/content-loader";
+import type { LocaleCode, TopicId } from "@/lib/content-loader";
 
 /** The pictures of one plane; `focal` keeps the part that a portrait screen must show. */
 const picture = (
@@ -93,28 +93,40 @@ const SCENES: readonly Scene[] = [
   },
 ];
 
+/** The scenes with their copy. A button to a topic without entries is left out. */
+export function storyScenes(
+  locale: LocaleCode,
+  dict: BlogDictionary,
+  topicCounts: Record<TopicId, number>,
+): StorySceneData<React.ReactNode>[] {
+  return SCENES.map(({ href, ...scene }) => {
+    const { title, body, action } = dict.story.scenes[scene.id];
+    const topic = href.split("?topic=")[1] as TopicId | undefined;
+    return {
+      ...scene,
+      title,
+      body,
+      actions: (!topic || topicCounts[topic] > 0) && (
+        <ActionButton href={`/${locale}/${href}`}>{action}</ActionButton>
+      ),
+    };
+  });
+}
+
 /** The story: the blog owns the pictures and the copy, `ParallaxStory` every movement. */
 export function StoryView({
   locale,
   dict,
+  topicCounts,
 }: {
   locale: LocaleCode;
   dict: BlogDictionary;
+  topicCounts: Record<TopicId, number>;
 }) {
   return (
     <ParallaxStory
       aria-label={dict.story.label}
-      scenes={SCENES.map(({ href, ...scene }) => {
-        const { title, body, action } = dict.story.scenes[scene.id];
-        return {
-          ...scene,
-          title,
-          body,
-          actions: (
-            <ActionButton href={`/${locale}/${href}`}>{action}</ActionButton>
-          ),
-        };
-      })}
+      scenes={storyScenes(locale, dict, topicCounts)}
     />
   );
 }
