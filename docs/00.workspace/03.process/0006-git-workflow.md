@@ -1,6 +1,6 @@
 ---
 title: "Git 작업 Runbook"
-version: "3.6.0"
+version: "3.6.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "devops-engineer"
@@ -97,7 +97,7 @@ PR과 병합("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`"):
 2. PR 브랜치가 `dev`보다 뒤처졌으면 `gh pr update-branch <n>`으로 최신화한다. `gh pr checks <n>`으로 필수 검사 `ci` 통과를 확인하고, 5번의 리뷰 기록을 확인한 뒤 `gh pr merge <n> --merge --match-head-commit <sha> --delete-branch`로 `dev`에 병합한다.
 3. 배포할 준비가 되면 `gh pr create --base main --head dev`로 승격 PR을 열고 필수 검사 `ci`와 `validate` 통과를 확인한다. 버전을 올릴 때는 승격 PR보다 먼저 아래 릴리스 절차를 따른다. 병합 직전에 `git fetch origin` 뒤 `git log --no-merges origin/dev..origin/main`이 비어 있는지 확인한다. 커밋이 나오면 승격을 멈추고, `main`을 병합한 `chore/*` 브랜치의 PR로 먼저 `dev`를 동기화한다. `gh pr update-branch`는 `dev`를 직접 바꾸므로 승격 PR에 쓰지 않는다.
 4. 긴급 운영 결함은 최신 `main`에서 `hotfix/<slug>` 브랜치를 분기해 `gh pr create --base main`으로 PR을 연다. `dev`를 거치지 않으므로 변경에 해당하는 검사가 모두 여기서 실행된다. 병합 전에 `main`이 바뀌었으면 `gh pr update-branch <n>`으로 최신화하고 검사를 다시 통과시킨다. `main` 병합 후 반드시 `dev`에도 역병합해 동기화한다.
-5. 병합 직전에 리뷰 기록을 확인한다. Low는 본문의 "자가 점검"이면 된다. Medium과 High는 PR 댓글에 리뷰어와 리뷰한 커밋이 있어야 하고, 그 커밋이 병합할 SHA와 다르면 뒤의 변경도 리뷰했는지 적혀 있어야 한다. 누구나 댓글을 달 수 있으므로 PR 작성자와 운영자의 댓글만 기록으로 본다. CI는 이 기록을 검사하지 않는다. 승인 뒤 `gh pr merge <n> --merge --match-head-commit <sha>`로 병합하고, 로컬 완료 브랜치는 `git branch -d`로 정리하며 로컬 `main`과 `dev`를 `origin/main`·`origin/dev`와 동기화한다.
+5. 병합 직전에 리뷰 기록을 확인한다. Low는 본문의 "자가 점검"이면 된다. Medium과 High는 PR 댓글에 리뷰어와 리뷰한 커밋이 있어야 하고, 그 커밋이 병합할 SHA와 다르면 뒤의 변경도 리뷰했는지 적혀 있어야 한다. 누구나 댓글을 달 수 있으므로 저장소 소유자 계정의 댓글만 기록으로 본다. `gh pr view <n> --json comments`의 `authorAssociation`이 `OWNER`인지 확인한다. CI는 이 기록을 검사하지 않는다. 승인 뒤 `gh pr merge <n> --merge --match-head-commit <sha>`로 병합하고, 로컬 완료 브랜치는 `git branch -d`로 정리하며 로컬 `main`과 `dev`를 `origin/main`·`origin/dev`와 동기화한다.
 
 릴리스:
 
@@ -111,7 +111,7 @@ PR과 병합("개발은 `feature/*`, 통합은 `dev`, 배포는 `main`"):
 발행 PR 확인:
 
 1. `gh pr diff <n> --name-only`로 변경 경로가 `content/**`, `public/images/content/**`, `config/taxonomy/**`뿐인지 확인한다.
-2. CI의 콘텐츠·정적 내보내기·공개 경계 검사 결과를 확인하고, 발행 검토 역할의 결과를 PR에 남긴다.
+2. CI의 콘텐츠·정적 내보내기·공개 경계 검사 결과를 확인하고, 발행 검토 역할의 결과를 PR 댓글에 남긴다.
 3. 병합 전에 `main`이 바뀌었으면 `gh pr update-branch <n>`으로 최신화하고 검사를 다시 통과시킨다. 병합은 [승인 정책](../04.quality/0003-approval.md)이 정한 승인 뒤에만 하며, `main` 병합 뒤 `dev`를 최신 `main`과 동기화한다.
 
 브랜치 보호 규칙 확인:

@@ -1,6 +1,6 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.4.0"
+version: "1.4.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -58,7 +58,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | 2    | 커밋 전 로컬 훅(`.husky/pre-commit`, `.husky/commit-msg`)과 변경 표면에 맞는 최소 검증을 실행한다.         | Prettier, staged ESLint, 문서 수명주기·리비전 감사, Commitlint(`<= 75`자)와 범위별 테스트가 종료 코드 `0`이다.           | 오류를 수정한 뒤 다시 커밋하며 `--no-verify`는 사용하지 않는다.             |
 | 3    | PR 제목을 Conventional Commits(`<= 75`자)로 작성하고 `.github/pull_request_template.md`의 항목을 채운다.   | 위험 등급, 리뷰 기록(Low는 자가 점검), 의미적 체크리스트와 실제 실행한 검증 결과가 기록된다.                             | PR 제목 길이나 형식을 보정하고 누락된 검증·리스크 메모를 보완한다.          |
 | 4    | CI의 `Classify changes and target tier` 요약과 자동 라벨(`labeler.yml`)을 확인한다.                        | Diff 크기(`XS~XL`), 최소 위험 등급, 권장 리뷰 초점, `publication/*` 경로 게이트와 필수 CI 체크(`ci`, `validate`)가 뜬다. | `publication/*` 허용 경로 위반이나 PR 제목 Commitlint 실패를 즉시 수정한다. |
-| 5    | 위험 등급에 맞춰 자동 검증 외의 의미적 리뷰(자가 점검 / 읽기 전용 에이전트 / 운영자 정밀 검토)를 수행한다. | `CRITICAL`·`HIGH` 결함이 모두 해소되고 모든 리뷰 스레드가 해결(`resolved`)되며, 리뷰 기록이 댓글에 있다.                 | 수정 커밋을 추가하고 해당 diff만 재검토한 뒤 CI 녹색을 다시 확인한다.       |
+| 5    | 위험 등급에 맞춰 자동 검증 외의 의미적 리뷰(자가 점검 / 읽기 전용 에이전트 / 운영자 정밀 검토)를 수행한다. | `CRITICAL`·`HIGH` 결함이 모두 해소되고 모든 리뷰 스레드가 해결(`resolved`)되며, Medium과 High의 리뷰 기록이 댓글에 있다. | 수정 커밋을 추가하고 해당 diff만 재검토한 뒤 CI 녹색을 다시 확인한다.       |
 | 6    | 필수 상태 검사가 최신 HEAD SHA에서 모두 통과한 뒤 `--merge --match-head-commit <sha>`로 병합한다.          | 커밋 이력과 `<commit>:<path>` 증적이 보존되고(`dev -> main` 시 `--delete-branch` 미사용), 브랜치가 동기화된다.           | 실패·취소·구버전 SHA 체크가 있으면 병합을 중단하고 원인을 해소한다.         |
 
 ###### 1. 자동 검증 vs 수동 리뷰 역할 분리
