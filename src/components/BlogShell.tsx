@@ -4,6 +4,7 @@ import React, {
   Suspense,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -104,6 +105,41 @@ function swapLocaleInPathname(
   return `/${targetLocale}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
 }
 
+function hashTarget(): HTMLElement | null {
+  try {
+    return document.getElementById(
+      decodeURIComponent(window.location.hash.slice(1)),
+    );
+  } catch {
+    return null; // a broken escape in the address
+  }
+}
+
+/** Where the target of the address stands in the document. */
+function targetPlace(): number | null {
+  const target = hashTarget();
+  return target && target.getBoundingClientRect().top + window.scrollY;
+}
+
+/**
+ * The place of the target when a new address opened the site, before the saved text size and the filters change the
+ * page. WebKit does not follow the target then. Undefined until the first shell appears, null once it is used.
+ */
+let openedPlace: number | null | undefined;
+
+function measureOpenedPlace() {
+  if (openedPlace !== undefined) return;
+  openedPlace = null;
+  const [visit] = performance.getEntriesByType(
+    "navigation",
+  ) as PerformanceNavigationTiming[];
+  // Reload and Back restore the place of the reader, and a reader who has scrolled away stays there. In WebKit the
+  // text above can shrink before this runs and leave the target up to about 150px over the top.
+  const top = hashTarget()?.getBoundingClientRect().top ?? -Infinity;
+  if (visit?.type === "navigate" && top > -200 && top < window.innerHeight)
+    openedPlace = targetPlace();
+}
+
 /**
  * A link of Next to the open page changes the address without a `popstate`, the only news `useUrlSyncedFacetState`
  * waits for, so the lists would keep the old filters. Remove this once the adapter of the design system tells it.
@@ -115,21 +151,20 @@ function AddressNews() {
   useEffect(() => {
     const samePage = lastPathname.current === pathname;
     lastPathname.current = pathname;
-    const hashTarget = () =>
-      document.getElementById(window.location.hash.slice(1));
-    const place = () => {
-      const target = hashTarget();
-      return target && target.getBoundingClientRect().top + window.scrollY;
-    };
-    const before = place();
+    const opened = openedPlace ?? null;
+    openedPlace = null;
+    const before = opened ?? targetPlace();
     window.dispatchEvent(new PopStateEvent("popstate"));
     // Next looks for the target of the link before the list changes, and does not look again when it appears or moves.
     // On another page a target also moves while the page settles, and Back must keep the place of the reader.
     requestAnimationFrame(() => {
-      const after = place();
+      const after = targetPlace();
       if (after == null) return;
       const moved = before != null && Math.abs(after - before) > 1;
-      if (before == null || (samePage && moved)) hashTarget()?.scrollIntoView();
+      if (opened != null && moved)
+        hashTarget()?.scrollIntoView({ behavior: "instant" });
+      else if (before == null || (samePage && moved))
+        hashTarget()?.scrollIntoView();
     });
   }, [pathname, search]);
   return null;
@@ -151,6 +186,8 @@ function BlogShellInner({
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [indexFailed, setIndexFailed] = useState(false);
   const shortcutHint = useSearchShortcut(() => setPaletteOpen((prev) => !prev));
+
+  useLayoutEffect(measureOpenedPlace, []);
 
   // Sync document language on mount & change
   useEffect(() => {

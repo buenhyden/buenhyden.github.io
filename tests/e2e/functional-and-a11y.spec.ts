@@ -603,6 +603,42 @@ test.describe("Functional flows", () => {
     });
   }
 
+  for (const [path, id] of [
+    ["/ko/entries/agent-memory-boundaries/", "evaluation"],
+    ["/ko/entries/llm-evaluation-graders-regression/", "능력-평가와-회귀-평가"],
+    ["/ko/pages/about/experiences/?track=study", "year-2017"],
+  ]) {
+    test(`a new address brings its target back: ${path}#${id}`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      // The saved size and the filter change the page above the target after it opens.
+      // Chromium keeps the target in place by itself and WebKit does not, so look for the call of the page too.
+      await page.addInitScript((target) => {
+        window.localStorage.setItem("buenhyden-reader-font-size", "xl");
+        const scroll = Element.prototype.scrollIntoView;
+        Element.prototype.scrollIntoView = function (...options) {
+          if (this.id === target)
+            document.documentElement.dataset.pulled = "true";
+          scroll.apply(this, options);
+        };
+      }, id);
+      await page.route("https://giscus.app/**", (route) =>
+        route.fulfill({ body: "" }),
+      );
+      await page.goto(`${path}#${id}`, { waitUntil: "networkidle" });
+      await expect(page.locator("html")).toHaveAttribute("data-pulled");
+      const top = () =>
+        page.evaluate(
+          (target) =>
+            document.getElementById(target)!.getBoundingClientRect().top,
+          id,
+        );
+      await expect.poll(top).toBeGreaterThan(0);
+      await expect.poll(top).toBeLessThan(120);
+    });
+  }
+
   test("back to an entry does not scroll to the heading of the address again", async ({
     page,
   }) => {
@@ -630,7 +666,7 @@ test.describe("Functional flows", () => {
     await page.evaluate(() => delete document.documentElement.dataset.pulled);
     await page.goBack();
     await expect(page).toHaveURL(/agent-memory-boundaries\/#evaluation$/);
-    await expect(page.locator("#evaluation")).toBeAttached();
+    await expect(page.locator('[data-reader-size="xl"]')).toBeAttached();
     await page.waitForTimeout(300);
     await expect(page.locator("html")).not.toHaveAttribute("data-pulled");
   });
