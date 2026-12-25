@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.5.0"
+version: "1.6.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -72,7 +72,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | `src/app/[locale]/layout.tsx`                                 | `/{ko,en}/*` 공통 레이아웃                     | 활성 로케일 사전만 로드(`getDictionary(locale)`), `BlogShell` 마운트                                                                                                                                                            |
 | `src/app/[locale]/page.tsx`                                   | `/{ko,en}/`                                    | 3-평면 패럴랙스 히어로, 주제 포털(글이 있는 주제가 셋 이상일 때), 대표 글, 시리즈, 고른 글 여섯 편, 4개 대표 프로젝트 (`HomeLandingView`). 글은 `src/lib/home.ts`가 고르고, `featuredOnHome: true`인 가장 최근 글이 대표 글이다 |
 | `src/app/[locale]/archive/page.tsx`                           | `/{ko,en}/archive/`                            | URL 동기화 패싯 필터(`topic`, `tag`, `sort`, `view`, `q`, `page` via `history.replaceState`, `ArchiveHubView`)                                                                                                                  |
-| `src/app/[locale]/entries/[slug]/page.tsx`                    | `/{ko,en}/entries/[slug]/`                     | DRP 독서 뷰, 폰트 크기 전환, 목차, `?from=` 이전/다음 스트림, 조건부 `TravelMaps`, 백링크, `BlogEditorialAdSlot`, `GiscusComments` (`EntryReaderView`)                                                                          |
+| `src/app/[locale]/entries/[slug]/page.tsx`                    | `/{ko,en}/entries/[slug]/`                     | DRP 독서 뷰, 폰트 크기 전환, 목차, `?from=` 이전/다음 스트림, 핵심 요약과 주제별 상자(쓴 글만), 같은 주제의 글 두 편, 조건부 `TravelMaps`, 백링크, `BlogEditorialAdSlot`, `GiscusComments` (`EntryReaderView`)                  |
 | `src/app/[locale]/pages/about/page.tsx`                       | `/{ko,en}/pages/about/`                        | 저자 소개 및 비수확 연락 채널 카드(`ProfileViews`, `config/site/author.config.json`)                                                                                                                                            |
 | `src/app/[locale]/pages/about/experiences/page.tsx`           | `/{ko,en}/pages/about/experiences/`            | `career \| personal \| study` 트랙 필터 타임라인 (`ProfileViews`)                                                                                                                                                               |
 | `src/app/[locale]/pages/projects/page.tsx`                    | `/{ko,en}/pages/projects/`                     | 14개 의미 기반 프로젝트 목록 및 대표 순위(`featuredRank: 1..4`)                                                                                                                                                                 |
@@ -108,13 +108,14 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | `src/lib/client-search.ts`                 | 클라이언트    | Node.js 내장 모듈이 없는 순수 브라우저 검색기. 한국어 조사 제거(`stripKoreanParticlesClient`)와 다중 토큰 AND 가중치 순위(`Title×5 > Tags×4 > Headings×2.5 > Summary×1.5 > Body×0.5`)를 활성 로케일 색인에서만 수행.                                                                                                      |
 | `src/lib/seo.ts`                           | 서버·빌드만   | `metadataBase: https://buenhyden.github.io`, 정규 URL(`canonical`), OG 이미지 폴백(`entry.cover` -> 주제 라이트 카드), 대응 번역 파일 존재 시에만 `alternates.languages`(`ko` <-> `en`) 생성.                                                                                                                             |
 | `src/lib/safe-json-ld.ts`                  | 서버·빌드만   | `BlogPosting`(AEO `abstract`/`keywords` 포함), `CreativeWork`/`SoftwareSourceCode`, `Person`, `BreadcrumbList` 생성 및 `<`, `>`, `&`, U+2028/2029 유니코드 이스케이프.                                                                                                                                                    |
-| `src/lib/streams.ts`                       | 공용 순수함수 | `?from=all` 또는 `?from=<topic>` 쿼리를 해석해 독자 하단의 문맥형 이전/다음 글 스트림을 계산.                                                                                                                                                                                                                             |
+| `src/lib/streams.ts`                       | 공용 순수함수 | `?from=all` 또는 `?from=<topic>` 쿼리를 해석해 독자 하단의 문맥형 이전/다음 글 스트림을 계산하고, 같은 주제의 최신 글 두 편을 고릅니다.                                                                                                                                                                                   |
 | `src/i18n/{ko,en,get-dictionary,types}.ts` | 공용          | 라우트당 활성 로케일 사전 1개만 로드해 반대 언어 문자열 번들 혼입을 차단.                                                                                                                                                                                                                                                 |
 
 ###### 4. 컴포넌트 경계 및 지연 로드 규칙 (`src/components/`)
 
 - `BlogShell.tsx`: `<CanonicalShell>` + `FloatingNav` 부품 + `<CommandPaletteModal>` + `<SiteFooter businessInfo={undefined} />`를 조합하며 `localStorage` 테마·로케일·최근 검색어 동기화를 소유합니다.
 - **글은 정적 HTML만으로 읽을 수 있어야 합니다.** 정적 내보내기는 `useSearchParams()`를 부르는 컴포넌트부터 가장 가까운 `<Suspense>`까지를 비워 둡니다. 그래서 글 화면에서는 주소의 쿼리를 아무것도 그리지 않는 작은 컴포넌트(`EntryReaderView.tsx`의 `ReadFromParam`)에서만 읽고, 그 컴포넌트만 `<Suspense>`로 감쌉니다. `useSearchParams()`를 부르는 화면 전체를 `<Suspense fallback={null}>`로 감싸면 그 화면이 정적 HTML에서 통째로 빠집니다. 이 훅을 부르지 않는 화면의 `<Suspense>`는 해당하지 않습니다. `verify:export`가 글마다 내용이 있는 `h1` 하나와 본문 영역의 글자를 확인합니다.
+- 핵심 요약과 주제별 상자는 글 머리말의 선택 항목 `keyPoints`(한 줄에서 세 줄)와 `topicBlock`입니다. `topicBlock`은 디자인 시스템 `TopicBlock`의 종류(`quote`, `field-note`, `concept`, `decision`, `before-after`, `work`)를 따르고, 모양은 `config/schemas/content-entry.schema.json`이 정합니다. 맞지 않으면 `npm run validate:config-contracts`가 실패합니다. 상자의 자리는 `renderSanitizedMarkdown()`이 돌려주는 `firstSectionEnd`로 정합니다. 절은 본문의 `##`이므로, 상자를 쓰는 글은 `#` 제목을 맨 앞에 하나만 두고 `##`로 절을 나눕니다. `concept`, `decision`, `before-after`의 제목은 `h3`이라 `##`이 없는 글에는 쓰지 않습니다.
 - `EntryReaderView.tsx`: `TravelMaps.tsx`(SVG)는 `next/dynamic(..., { ssr: false })`로 `waypoints`가 존재하는 글에서만 지연 로드합니다.
 - `EditorialAdSlot.tsx`(`BlogEditorialAdSlot`): 고정 `min-height` 컨테이너 안에서 `IntersectionObserver`(`rootMargin: '250px'`)로 `NEXT_PUBLIC_ADSENSE_CLIENT_ID`가 설정되고 방문자가 동의했을 때만 광고를 지연 로드하며, 미설정·미동의·차단 시 시리즈 추천 폴백을 렌더링합니다. 동의와 철회는 `AdConsent.tsx`가 푸터 개인정보 안내 창에서 처리합니다.
 - `JsonLdScript.tsx`: 반드시 `serializeSafeJsonLd()` 출력만 `<script type="application/ld+json">`에 삽입합니다.

@@ -109,6 +109,8 @@ export interface BlogDictionary {
     nextLabel: string;
     seriesHeading: string;
     seriesCurrent: string;
+    keyPointsLabel: string;
+    sameTopicHeading: string;
     backlinksHeading: string;
     relatedProjects: string;
     relatedSkills: string;

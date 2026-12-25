@@ -159,6 +159,8 @@ export const enDictionary: BlogDictionary = {
     nextLabel: "Next",
     seriesHeading: "Series Reading Path",
     seriesCurrent: "This entry",
+    keyPointsLabel: "Key Points",
+    sameTopicHeading: "More on This Topic",
     backlinksHeading: "Connected Work & Capabilities",
     relatedProjects: "Related Projects",
     relatedSkills: "Related Skill Domains",

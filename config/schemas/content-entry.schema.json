@@ -53,6 +53,138 @@
     "relatedExperiences": { "type": "array", "items": { "type": "string" } },
     "toc": { "type": "boolean" },
     "comments": { "type": "boolean" },
+    "keyPoints": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "topicBlock": { "$ref": "#/$defs/topicBlock" },
     "url": { "type": "string", "pattern": "^/" }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "part": {
+      "type": "object",
+      "required": ["label", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "body": { "$ref": "#/$defs/text" }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": ["label", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "body": { "$ref": "#/$defs/text" },
+        "isChosen": { "type": "boolean" }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": ["label", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "value": { "$ref": "#/$defs/text" }
+      }
+    },
+    "topicBlock": {
+      "description": "The data of the design system part TopicBlock, without its media.",
+      "type": "object",
+      "discriminator": { "propertyName": "kind" },
+      "required": ["kind"],
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "label", "quote"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "quote" },
+            "label": { "$ref": "#/$defs/text" },
+            "quote": { "$ref": "#/$defs/text" },
+            "source": { "$ref": "#/$defs/text" },
+            "context": { "$ref": "#/$defs/text" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "label", "facts"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "field-note" },
+            "label": { "$ref": "#/$defs/text" },
+            "facts": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/fact" }
+            },
+            "note": { "$ref": "#/$defs/text" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "label", "title", "parts"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "concept" },
+            "label": { "$ref": "#/$defs/text" },
+            "title": { "$ref": "#/$defs/text" },
+            "parts": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/part" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "label", "title", "options"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "decision" },
+            "label": { "$ref": "#/$defs/text" },
+            "title": { "$ref": "#/$defs/text" },
+            "options": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/option" }
+            },
+            "outcomeLabel": { "$ref": "#/$defs/text" },
+            "outcome": { "$ref": "#/$defs/text" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "label", "title", "before", "after"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "before-after" },
+            "label": { "$ref": "#/$defs/text" },
+            "title": { "$ref": "#/$defs/text" },
+            "before": { "$ref": "#/$defs/part" },
+            "after": { "$ref": "#/$defs/part" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "label", "facts"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "work" },
+            "label": { "$ref": "#/$defs/text" },
+            "code": { "$ref": "#/$defs/text" },
+            "facts": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/fact" }
+            }
+          }
+        }
+      ]
+    }
   }
 }

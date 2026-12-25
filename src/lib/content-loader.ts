@@ -25,6 +25,7 @@ import type {
   HarmonizedExternalVideoProps,
   HarmonizedLocalImageProps,
   HarmonizedMediaProps,
+  TopicBlockData,
 } from "@buenhyden/design-system";
 
 // ============================================================================
@@ -136,6 +137,8 @@ export interface ExternalLinkRecord {
 
 export interface RenderedMarkdownResult {
   html: string;
+  /** Where the first section of `html` ends: the end of `html` when there is no second one. */
+  firstSectionEnd: number;
   headings: TocHeading[];
   plainText: string;
   media: HarmonizedMediaProps[];
@@ -166,6 +169,10 @@ export interface LoadedEntry {
   featuredOnHome: boolean;
   cover?: string;
   waypoints?: TravelWaypoint[];
+  /** At most three lines before the body. */
+  keyPoints: string[];
+  /** The box after the first section. The config contract checks its shape. */
+  topicBlock?: TopicBlockData;
   contentKind?: string;
   contentSubkind?: string;
   techDomain?: string;
@@ -871,6 +878,9 @@ export function normalizeInternalHref(
   return rawHref;
 }
 
+const isSection = (node: Root["children"][number]) =>
+  node.type === "element" && node.tagName === "h2";
+
 export async function renderSanitizedMarkdown(
   markdownBody: string,
   options: {
@@ -1010,8 +1020,15 @@ export async function renderSanitizedMarkdown(
     })
     .use(rehypeStringify);
 
-  const file = await processor.process(markdownBody);
-  const html = String(file);
+  const tree = await processor.run(processor.parse(markdownBody));
+  const html = processor.stringify(tree);
+  const [, secondSection] = tree.children.filter(isSection);
+  const firstSectionEnd = secondSection
+    ? processor.stringify({
+        ...tree,
+        children: tree.children.slice(0, tree.children.indexOf(secondSection)),
+      }).length
+    : html.length;
   const plainText = markdownBody
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/`[^`]+`/g, " ")
@@ -1027,6 +1044,7 @@ export async function renderSanitizedMarkdown(
 
   return {
     html,
+    firstSectionEnd,
     headings,
     plainText,
     media,
@@ -1499,6 +1517,8 @@ export async function loadLocaleContent(
         featuredOnHome: Boolean(data.featuredOnHome),
         cover: typeof data.cover === "string" ? data.cover : undefined,
         waypoints,
+        keyPoints: asStringArray(data.keyPoints),
+        topicBlock: data.topicBlock as TopicBlockData | undefined,
         contentKind: data.content_kind ? String(data.content_kind) : undefined,
         contentSubkind: data.content_subkind
           ? String(data.content_subkind)

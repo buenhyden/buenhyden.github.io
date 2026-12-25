@@ -81,4 +81,5 @@ floating navigation, command palette, and footer chrome are consumed from the
   - `tech` -> `tech-spec` (allowed: `tech-spec`, `study-note`)
   - `making` -> `build-log` (allowed: `build-log`, `tech-spec`, `photo-journal`)
   - `culture` -> `critique` (allowed: `critique`, `essay`)
+- An entry shows its `keyPoints` (one to three lines) before the body and its `topicBlock` (the data of `TopicBlock`) after the first section, or after the body when there is one section. An entry without them has no box. After Prev/Next come the two latest entries of the same topic outside its series. The table of contents and the font size control keep their place.
 - `<BlogEditorialAdSlot />` reserves explicit `min-height` containers (`160px` footer/feed, `250px` sidebar) so optional AdSense or editorial series fallback causes zero Cumulative Layout Shift (CLS). See [PRODUCT.md](PRODUCT.md#4-production-seo-aeo--advertising-policy) for consent, privacy, and advertising policy.

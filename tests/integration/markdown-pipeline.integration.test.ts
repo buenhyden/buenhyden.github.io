@@ -44,4 +44,18 @@ describe("Sanitized Bilingual Markdown Pipeline Integration (Shiki + rehype-sani
     expect(rendered.html).not.toContain("Same As Title");
     expect(rendered.html).toContain('<h2 id="later">Later</h2>');
   });
+
+  it("finds the end of the first section, where a heading inside a quote is no section", async () => {
+    const split = async (md: string) => {
+      const { html, firstSectionEnd } = await renderSanitizedMarkdown(md);
+      return [html.slice(0, firstSectionEnd), html.slice(firstSectionEnd)];
+    };
+    const [first, rest] = await split(
+      "# Title\n\nIntro\n\n## One\n\n> ## Quoted\n\nText < &\n\n### Sub\n\n## Two\n\nEnd",
+    );
+    expect(first).toMatch(/Sub<\/h3>\s*$/);
+    expect(rest).toMatch(/^<h2 id="two">Two<\/h2>/);
+    expect((await split("Intro\n\n## One\n\nText"))[1]).toBe("");
+    expect((await split("Text only"))[1]).toBe("");
+  });
 });

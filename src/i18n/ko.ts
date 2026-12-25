@@ -154,6 +154,8 @@ export const koDictionary: BlogDictionary = {
     nextLabel: "다음 글",
     seriesHeading: "이 글이 속한 시리즈",
     seriesCurrent: "지금 읽는 글",
+    keyPointsLabel: "핵심 요약",
+    sameTopicHeading: "같은 주제의 글",
     backlinksHeading: "연결된 작업과 역량",
     relatedProjects: "관련 프로젝트",
     relatedSkills: "관련 기술 도메인",

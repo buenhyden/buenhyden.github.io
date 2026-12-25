@@ -2,7 +2,10 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { EntryReaderView } from "@/components/EntryReaderView";
+import {
+  EntryReaderView,
+  type RelatedEntry,
+} from "@/components/EntryReaderView";
 import { JsonLdScript } from "@/components/JsonLdScript";
 import { loadLocaleContent } from "@/lib/content-loader";
 import {
@@ -15,8 +18,8 @@ import {
   getCachedLocaleBundle,
   isValidLocale,
 } from "@/lib/site-data";
-import { seriesOfEntry } from "@/lib/series";
-import type { StreamEntryStub } from "@/lib/streams";
+import { partLabel, seriesOfEntry } from "@/lib/series";
+import { sameTopicEntries, type StreamEntryStub } from "@/lib/streams";
 
 export async function generateStaticParams() {
   const [ko, en] = await Promise.all([
@@ -86,6 +89,20 @@ export default async function EntryPage({
     url: e.url,
   }));
 
+  const related = sameTopicEntries(slug, bundle.series, bundle.entries).map(
+    (e): RelatedEntry => ({
+      slug: e.slug,
+      title: e.title,
+      description: e.description,
+      topic: e.topic,
+      numberCode: e.numberCode,
+      date: e.date,
+      cover: e.cover,
+      rendered: { readingMinutes: e.rendered.readingMinutes },
+      part: partLabel(e.slug, bundle.series, bundle.entries),
+    }),
+  );
+
   const wordCount = entry.rendered.plainText
     ? entry.rendered.plainText.split(/\s+/).length
     : undefined;
@@ -119,6 +136,7 @@ export default async function EntryPage({
         entry={entry}
         streamEntries={streamEntries}
         series={seriesOfEntry(entry.slug, bundle.series, bundle.entries)}
+        related={related}
       />
     </>
   );

@@ -26,10 +26,16 @@ const patternOf = (slug: string) =>
       PATTERNS.length
   ];
 
+/** What a card reads, so that a page can leave out the bodies of other entries. */
+export type CardEntry = Pick<
+  LoadedEntry,
+  "slug" | "title" | "description" | "topic" | "numberCode" | "date" | "cover"
+> & { rendered: Pick<LoadedEntry["rendered"], "readingMinutes"> };
+
 export interface EntryCardProps {
   locale: LocaleCode;
   dict: BlogDictionary;
-  entry: LoadedEntry;
+  entry: CardEntry;
   /** The list the reader came from: a topic, or `all`. */
   from: string;
   /** The place in its series, such as `1/4`. */
@@ -37,7 +43,7 @@ export interface EntryCardProps {
 }
 
 /** The picture says no more than the title, so it has no text for a screen reader. */
-const EntryPicture = ({ entry }: { entry: LoadedEntry }) =>
+const EntryPicture = ({ entry }: { entry: CardEntry }) =>
   entry.cover ? (
     // The export has no image server, so `next/image` would add nothing.
     // eslint-disable-next-line @next/next/no-img-element
@@ -95,7 +101,7 @@ export function FeaturedEntryCard({
   entry,
   from,
   part,
-}: EntryCardProps) {
+}: EntryCardProps & { entry: Pick<LoadedEntry, "tags"> }) {
   return (
     <ArchiveCard.Root
       categoryTone={entry.topic}
