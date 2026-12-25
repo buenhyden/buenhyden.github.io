@@ -35,6 +35,11 @@ describe("sameTopicEntries", () => {
     expect(slugs(sameTopicEntries("p1", series, entries))).toEqual(["a", "b"]);
   });
 
+  it("leaves out the parts of every series of the entry", () => {
+    const both = [...series, { entries: ["p1", "a"] }];
+    expect(slugs(sameTopicEntries("p1", both, entries))).toEqual(["b", "c"]);
+  });
+
   it("gives nothing when the topic has no other entry", () => {
     expect(sameTopicEntries("day", series, entries)).toEqual([]);
   });
@@ -42,7 +47,8 @@ describe("sameTopicEntries", () => {
 
 describe("the entry page", () => {
   afterEach(cleanup);
-  const html = "<h2>첫 절</h2><p>하나</p><h2>둘째 절</h2><p>둘</p>";
+  const html =
+    '<h2 id="one">첫 절</h2><p>하나</p><h2 id="two">둘째 절</h2><p>마지막</p>';
   const open = (more = {}, related: unknown[] = []) =>
     render(
       <EntryReaderView
@@ -66,7 +72,7 @@ describe("the entry page", () => {
               html,
               headings: [],
               readingMinutes: 5,
-              firstSectionEnd: html.indexOf("<h2>둘째"),
+              firstSectionEnd: html.indexOf('<h2 id="two"'),
             },
             ...more,
           } as unknown as LoadedEntry
@@ -98,10 +104,39 @@ describe("the entry page", () => {
         parts: [{ label: "뜻", body: "설명" }],
       },
     });
-    const order = ["요점", "첫 절", "하나", "개념 상자", "둘째 절", "둘"];
+    const order = [
+      koDictionary.reader.keyPointsLabel,
+      "요점",
+      "첫 절",
+      "하나",
+      "개념 상자",
+      "둘째 절",
+      "마지막",
+    ];
     const places = order.map((part) => text().indexOf(part));
     expect(places).not.toContain(-1);
     expect(places).toEqual([...places].sort((x, y) => x - y));
+  });
+
+  it("keeps every target of the table of contents and the font size with a block", () => {
+    open({
+      toc: true,
+      topicBlock: { kind: "quote", label: "글귀", quote: "문장" },
+      rendered: {
+        html,
+        headings: ["one", "two"].map((id) => ({ id, heading: id, level: 2 })),
+        readingMinutes: 5,
+        firstSectionEnd: html.indexOf('<h2 id="two"'),
+      },
+    });
+    for (const id of ["one", "two"]) {
+      expect(document.querySelectorAll(`#${id}`)).toHaveLength(1);
+      expect(document.querySelectorAll(`a[href="#${id}"]`)).toHaveLength(1);
+    }
+    const sized = document.querySelectorAll(
+      "[data-reader-size] .ds-prose-article",
+    );
+    expect(sized).toHaveLength(2);
   });
 
   it("lists the entries of the same topic after the previous and next links", () => {
@@ -133,7 +168,7 @@ describe("the entry page", () => {
 });
 
 describe("the front matter contract", () => {
-  const validate = new Ajv2020({ strict: false }).compile(
+  const validate = new Ajv2020({ strict: false, discriminator: true }).compile(
     JSON.parse(
       fs.readFileSync("config/schemas/content-entry.schema.json", "utf8"),
     ),
@@ -185,6 +220,19 @@ describe("the front matter contract", () => {
     ]) {
       expect(accepts({ topicBlock }), topicBlock.kind).toBe(true);
     }
+  });
+
+  it("names only the fields of the chosen kind in an error", () => {
+    accepts({
+      topicBlock: {
+        kind: "work",
+        label: "작품",
+        facts: [{ label: "해", value: 2024 }],
+      },
+    });
+    expect(validate.errors?.map((e) => e.instancePath)).toEqual([
+      "/topicBlock/facts/0/value",
+    ]);
   });
 
   it("rejects wrong key points and topic blocks", () => {

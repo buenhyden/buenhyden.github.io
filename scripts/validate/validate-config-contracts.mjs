@@ -35,7 +35,11 @@ function walkFiles(dir, filter) {
 
 async function createValidator(schemasDir) {
   const { default: Ajv2020 } = await import("ajv/dist/2020.js");
-  const ajv = new Ajv2020({ allErrors: true, strict: false });
+  const ajv = new Ajv2020({
+    allErrors: true,
+    strict: false,
+    discriminator: true,
+  });
 
   // Register lightweight format validators (uri, date) without requiring ajv-formats
   ajv.addFormat("uri", {

@@ -1,6 +1,7 @@
 /**
  * Contextual Reader Stream Navigation (`?from=all` vs `?from=<topic>`) (`src/lib/streams.ts`).
- * Pure helper computing Previous / Next entries for an article based on the reader's entry stream.
+ * Pure helpers computing Previous / Next entries for an article based on the reader's entry stream,
+ * and the latest entries of the same topic.
  */
 
 import type { LocaleCode, TopicId } from "./content-loader";
@@ -36,13 +37,15 @@ export function sameTopicEntries<T extends { slug: string; topic: string }>(
   entries: readonly T[],
 ): T[] {
   const topic = entries.find((entry) => entry.slug === slug)?.topic;
-  const parts = allSeries.find((item) => item.entries.includes(slug))?.entries;
+  const parts = allSeries
+    .filter((item) => item.entries.includes(slug))
+    .flatMap((item) => item.entries);
   return entries
     .filter(
       (entry) =>
         entry.topic === topic &&
         entry.slug !== slug &&
-        !parts?.includes(entry.slug),
+        !parts.includes(entry.slug),
     )
     .slice(0, 2);
 }

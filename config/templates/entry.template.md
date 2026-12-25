@@ -30,7 +30,7 @@ relatedExperiences:
 keyPoints:
   - "{{KEY_POINT}}"
 # Optional: a box after the first section. The kinds and their fields are in
-# config/schemas/content-entry.schema.json
+# config/schemas/content-entry.schema.json. Put numbers and dates in quotes.
 topicBlock:
   kind: concept
   label: "{{BLOCK_LABEL}}"
