@@ -1,10 +1,10 @@
 ---
 title: "검증 Runbook"
-version: "2.5.1"
+version: "2.6.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-23"
+updated: "2026-12-25"
 artifact_id: "WS-QUA-0001"
 scope:
   subject: "workspace"
@@ -68,21 +68,23 @@ Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰�
 
 2. 변경한 관심사에 맞는 검사만 실행한다. 실패하면 고친 뒤 같은 검사를 다시 실행한다.
 
-   | 관심사                    | 검사 명령                                                                                                                                                       |
-   | :------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | TypeScript·React 코드     | `npm run lint`, `npm run typecheck`, `npm run validate:public-copy`, `npm run test:unit`, `npm run test:integration`                                            |
-   | 콘텐츠·분류·구조·코퍼스   | `npm run validate:config-contracts`, `npm run validate:content-structure`, `npm run test:contracts`                                                             |
-   | 초안 차단·저장소 경계     | `npm run validate:draft-guard:strict`, `npm run validate:boundary`                                                                                              |
-   | Pages workflow 계약       | `npm run test:workflows`                                                                                                                                        |
-   | 미디어·정적 SEO/검색 생성 | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                                          |
-   | 정적 빌드·내보내기 감사   | `npm run build`, `npm run verify:export`                                                                                                                        |
-   | 정적 내보내기 E2E·WCAG AA | `npm run test:e2e`                                                                                                                                              |
-   | 문서 프로필               | `npm run validate:docs` (`node scripts/validation/validate-document-profiles.mjs --check`)                                                                      |
-   | 문서 링크                 | `node scripts/validation/validate-cross-links.mjs`                                                                                                              |
-   | 문서 색인                 | `node scripts/validation/validate-document-index-parity.mjs --<종류>-directory <폴더>` (`requirement`, `architecture-description`, `adr`, `spec`, `operations`) |
-   | 수명주기와 판본           | `node scripts/validation/audit-lifecycle-transitions.mjs --staged`, `node scripts/validation/audit-metadata-revision.mjs`                                       |
-   | Spec 패키지               | `node scripts/validation/audit-package-coherence.mjs --check`                                                                                                   |
-   | 에이전트·공급자 연결      | `node scripts/validation/validate-agent-imports.mjs`                                                                                                            |
+   | 관심사                    | 검사 명령                                                                                                                                                                                                                                                        |
+   | :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | TypeScript·React 코드     | `npm run lint`, `npm run typecheck`, `npm run validate:public-copy`, `npm run test:unit`, `npm run test:integration`                                                                                                                                             |
+   | 콘텐츠·분류·구조·코퍼스   | `npm run validate:config-contracts`, `npm run validate:content-structure`, `npm run test:contracts`                                                                                                                                                              |
+   | 초안 차단·저장소 경계     | `npm run validate:draft-guard:strict`, `npm run validate:boundary`                                                                                                                                                                                               |
+   | Pages workflow 계약       | `npm run test:workflows`                                                                                                                                                                                                                                         |
+   | 미디어·정적 SEO/검색 생성 | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                                                                                                                                           |
+   | 정적 빌드·내보내기 감사   | `npm run build`, `npm run verify:export`                                                                                                                                                                                                                         |
+   | 정적 내보내기 E2E·WCAG AA | `npm run test:e2e`                                                                                                                                                                                                                                               |
+   | 문서 프로필               | `npm run validate:docs` (`node scripts/validation/validate-document-profiles.mjs --check`)                                                                                                                                                                       |
+   | 문서 링크                 | `node scripts/validation/validate-cross-links.mjs`                                                                                                                                                                                                               |
+   | 문서 색인                 | `node scripts/validation/validate-document-index-parity.mjs --<종류>-directory <폴더>` (`requirement`, `architecture-description`, `adr`, `spec`, `operations`)                                                                                                  |
+   | 수명주기와 판본           | `node scripts/validation/audit-lifecycle-transitions.mjs --staged`, `node scripts/validation/audit-metadata-revision.mjs`. Spec 패키지를 바꾼 브랜치는 푸시 전에 `node scripts/validation/audit-lifecycle-transitions.mjs --range "$(git rev-parse origin/dev)"` |
+   | Spec 패키지               | `node scripts/validation/audit-package-coherence.mjs --check`                                                                                                                                                                                                    |
+   | 에이전트·공급자 연결      | `node scripts/validation/validate-agent-imports.mjs`                                                                                                                                                                                                             |
+
+   `--range`는 커밋마다의 상태 이동과 이미 커밋한 증거 행을 본다. CI가 PR에서 같은 검사를 하며, 푸시한 이력은 고칠 수 없으므로 먼저 실행한다.
 
 3. 콘텐츠나 공개 표면이 바뀌면 `validate:config-contracts`, `validate:draft-guard:strict`,
    `validate:content-structure`, `validate:boundary`, `test:contracts`를 함께 실행한다. 발행 PR은 이 다섯 검사가 기본이다.

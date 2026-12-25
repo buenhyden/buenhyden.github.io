@@ -1,10 +1,10 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.2.1"
+version: "1.3.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-23"
+updated: "2026-12-25"
 artifact_id: "GDE-0003"
 layer: "operations"
 scope:
@@ -56,7 +56,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | ---- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
 | 1    | 하나의 명확한 목적으로 `feature/*`(기준 `dev`) 또는 `hotfix/*`(기준 `main`) 브랜치를 만들고 변경을 나눈다. | 비생성 diff가 권장 상한(`<= 500`줄, `XS~M`) 안에 머물고 관련 없는 파일이 섞이지 않는다.                                  | 서로 다른 관심사를 별도 커밋·PR로 분리한다.                                 |
 | 2    | 커밋 전 로컬 훅(`.husky/pre-commit`, `.husky/commit-msg`)과 변경 표면에 맞는 최소 검증을 실행한다.         | Prettier, staged ESLint, 문서 수명주기·리비전 감사, Commitlint(`<= 75`자)와 범위별 테스트가 종료 코드 `0`이다.           | 오류를 수정한 뒤 다시 커밋하며 `--no-verify`는 사용하지 않는다.             |
-| 3    | PR 제목을 Conventional Commits(`<= 75`자)로 작성하고 `.github/pull_request_template.md`의 항목을 채운다.   | 위험 등급, 리뷰어, 리뷰한 커밋, 남은 지적, 의미적 체크리스트와 실제 실행한 검증 결과가 기록된다.                         | PR 제목 길이나 형식을 보정하고 누락된 검증·리스크 메모를 보완한다.          |
+| 3    | PR 제목을 Conventional Commits(`<= 75`자)로 작성하고 `.github/pull_request_template.md`의 항목을 채운다.   | 위험 등급, 리뷰 기록(Low는 자가 점검), 의미적 체크리스트와 실제 실행한 검증 결과가 기록된다.                             | PR 제목 길이나 형식을 보정하고 누락된 검증·리스크 메모를 보완한다.          |
 | 4    | CI의 `Classify changes and target tier` 요약과 자동 라벨(`labeler.yml`)을 확인한다.                        | Diff 크기(`XS~XL`), 최소 위험 등급, 권장 리뷰 초점, `publication/*` 경로 게이트와 필수 CI 체크(`ci`, `validate`)가 뜬다. | `publication/*` 허용 경로 위반이나 PR 제목 Commitlint 실패를 즉시 수정한다. |
 | 5    | 위험 등급에 맞춰 자동 검증 외의 의미적 리뷰(자가 점검 / 읽기 전용 에이전트 / 운영자 정밀 검토)를 수행한다. | `CRITICAL`·`HIGH` 결함이 모두 해소되고 모든 리뷰 스레드가 해결(`resolved`)된다.                                          | 수정 커밋을 추가하고 해당 diff만 재검토한 뒤 CI 녹색을 다시 확인한다.       |
 | 6    | 필수 상태 검사가 최신 HEAD SHA에서 모두 통과한 뒤 `--merge --match-head-commit <sha>`로 병합한다.          | 커밋 이력과 `<commit>:<path>` 증적이 보존되고(`dev -> main` 시 `--delete-branch` 미사용), 브랜치가 동기화된다.           | 실패·취소·구버전 SHA 체크가 있으면 병합을 중단하고 원인을 해소한다.         |
@@ -74,7 +74,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ###### 2. 위험 등급(`Risk Tier`)별 리뷰 기준
 
-`scripts/lib/git/pr-review-triage.mjs`가 변경 경로와 브랜치에서 최소 위험 등급을 자동 산출하며, 작성자는 영향 범위에 따라 등급을 올릴 수 있습니다. 고위험 경로의 원본은 이 스크립트의 목록이며 라벨 설정은 단위 테스트로 일치를 확인합니다. 리뷰어, 리뷰한 커밋, 남은 지적은 PR 본문의 `리뷰` 항목에 적습니다.
+`scripts/lib/git/pr-review-triage.mjs`가 변경 경로와 브랜치에서 최소 위험 등급을 자동 산출하며, 작성자는 영향 범위에 따라 등급을 올릴 수 있습니다. 고위험 경로의 원본은 이 스크립트의 목록이며 라벨 설정은 단위 테스트로 일치를 확인합니다. PR 본문의 `리뷰` 항목에 Medium과 High는 리뷰어, 리뷰한 커밋, 남은 지적을 적고, Low는 "자가 점검"만 적습니다. 병합 직전의 확인은 [Git 작업 절차](../../00.workspace/03.process/0006-git-workflow.md)를 따릅니다.
 
 | 등급       | 자동 매칭 주요 경로 / 조건                                                                                                                             | 필수 리뷰 수준 (`WS-QUA-0002` 연계)                                                              |
 | :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
@@ -100,11 +100,12 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 - **PR 제목 검사(`Validate PR title`)가 실패함**: PR 제목이 Conventional Commits(`<type>(<scope>): <description>`) 형식을 벗어나거나 75자를 초과한 경우입니다(Dependabot PR은 200자까지 허용).
 - **`[publication-path-gate]` 오류로 `changes` 잡이 실패함**: `publication/*` 브랜치에 `content/**`, `public/images/content/**`, `config/taxonomy/**` 이외의 코드·설정·문서 파일이 포함된 경우입니다.
 - **GitHub에서 `dev -> main` 머지 커밋이 거부됨**: `main` 브랜치 보호 규칙에 `Require linear history`가 켜져 있으면 병합 커밋(`--merge`)이 거부될 수 있습니다.
+- **본문을 고친 뒤 검사가 `skipped`로 보임**: 본문만 고치면 CI는 아무 job도 실행하지 않습니다. 필수 검사 `ci`의 이전 결과는 그대로 유효합니다.
 - **리뷰 에이전트 실행 시 포맷팅 관련 잡음이 반복됨**: 로컬 `.husky/pre-commit`이나 `npm run format:check` 결과를 전달하지 않고 리뷰를 요청한 경우입니다.
 
 ##### Next Action
 
-1. PR 제목 실패 시 GitHub에서 제목을 75자 이내 Conventional Commits로 고칩니다. 제목이나 대상 브랜치를 바꾸면 CI가 새로 실행됩니다. 이전 실행을 재실행하면 옛 제목을 다시 검사하므로 새 실행의 결과를 봅니다.
+1. PR 제목 실패 시 GitHub에서 제목을 75자 이내 Conventional Commits로 고칩니다. 제목이나 대상 브랜치를 바꾸면 CI가 새로 실행되고, 본문만 바꾸면 실행되지 않습니다. 이전 실행을 재실행하면 옛 제목을 다시 검사하므로 새 실행의 결과를 봅니다.
 2. `publication/*` 경로 위반 시 비허용 파일을 별도 `feature/* -> dev` PR로 분리하고 게시 브랜치에서 제거합니다.
 3. `main` 보호 규칙의 `Require linear history` 충돌이 발생하면 운영자 승인 하에 저장소 설정(`Settings -> Branches -> main`)에서 `Require linear history`를 해제해 `WS-PRC-0004`의 merge-commit 정책과 일치시킵니다.
 4. 에이전트 리뷰 요청 시 이미 통과한 CI/로컬 검사 결과(`lint`, `format:check`, `typecheck`, `test:*`)를 입력 컨텍스트로 전달해 기계적 재검사를 방지합니다.

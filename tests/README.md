@@ -1,10 +1,10 @@
 ---
 title: "사이트 테스트"
-version: "3.3.0"
+version: "3.4.0"
 type: "common/service-readme"
 status: "active"
 owner: "qa-engineer"
-updated: "2026-12-23"
+updated: "2026-12-25"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -67,8 +67,9 @@ Local Constraints:
 1. 순수 로직·컴포넌트는 `tests/unit/`, Shiki·자식 프로세스·임시 FS 통합은 `tests/integration/`, 실제 콘텐츠·`config/`를 읽는 계약은 `tests/contracts/`, `./out` 브라우저·접근성 검증은 `tests/e2e/`에 둡니다.
 2. 테스트는 현재 구현된 동작만 보호하며, 폐기된 경로·스크립트·프로필의 기대값을 재생산하지 않습니다.
 3. E2E는 한 테스트에 한 흐름만 담아, 앞선 실패가 다른 흐름을 가리지 않게 합니다.
-4. 비밀값·배포 토큰·자격증명은 문서·테스트·로그에 노출하지 않습니다.
-5. 변경 뒤 관련 명령과 실제 결과를 소유 Task에 기록합니다.
+4. `@story-matrix`는 발행 PR의 E2E에서 빼는 태그입니다. 글, 글의 이미지, 분류가 결과를 바꿀 수 없는 테스트에만 붙입니다.
+5. 비밀값·배포 토큰·자격증명은 문서·테스트·로그에 노출하지 않습니다.
+6. 변경 뒤 관련 명령과 실제 결과를 소유 Task에 기록합니다.
 
 ### 확인 기준
 
