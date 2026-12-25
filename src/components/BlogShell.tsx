@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -109,14 +110,28 @@ function swapLocaleInPathname(
  */
 function AddressNews() {
   const search = useSearchParams();
+  const pathname = usePathname();
+  const lastPathname = useRef<string | null>(null);
   useEffect(() => {
+    const samePage = lastPathname.current === pathname;
+    lastPathname.current = pathname;
     const hashTarget = () =>
       document.getElementById(window.location.hash.slice(1));
-    const wasMissing = window.location.hash && !hashTarget();
+    const place = () => {
+      const target = hashTarget();
+      return target && target.getBoundingClientRect().top + window.scrollY;
+    };
+    const before = place();
     window.dispatchEvent(new PopStateEvent("popstate"));
-    // Next looks for the target of the link before the list has it, and does not look again.
-    if (wasMissing) requestAnimationFrame(() => hashTarget()?.scrollIntoView());
-  }, [search]);
+    // Next looks for the target of the link before the list changes, and does not look again when it appears or moves.
+    // On another page a target also moves while the page settles, and Back must keep the place of the reader.
+    requestAnimationFrame(() => {
+      const after = place();
+      if (after == null) return;
+      const moved = before != null && Math.abs(after - before) > 1;
+      if (before == null || (samePage && moved)) hashTarget()?.scrollIntoView();
+    });
+  }, [pathname, search]);
   return null;
 }
 

@@ -1,6 +1,6 @@
 ---
 title: "사이트 검색의 교체 실행"
-version: "0.5.0"
+version: "0.7.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "frontend-implementer"
@@ -54,6 +54,9 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 고친 뒤 색인은 한국어 94KB(gzip 27KB), 영어 89KB(gzip 25KB)입니다. 32개 화면을 다시 찍었고 가로 넘침과 axe 지적이 없었습니다.
 - 브라우저에서 입력부터 다음 화면까지 다섯 번씩 잰 가운데 값은 첫 비슷한 검색 57ms, 다음 비슷한 검색 48ms, 맞는 결과 35ms입니다. CPU를 네 배 느리게 하면 144ms, 151ms, 66ms입니다. 실제 휴대폰에서는 재지 않았습니다.
 - PR #231을 병합한 뒤 디자인 시스템을 3.8.0으로 올렸습니다. 이 버전부터 Enter가 화면의 첫 결과를 열므로, 검색어가 있으면 가장 맞는 결과가 든 묶음과 탭을 맨 앞에 둡니다. 검색어가 없을 때의 순서는 그대로입니다.
+- 배포 전 독립 리뷰(커밋 `d5624b9d46`)는 닫히지 않은 주석이나 짝이 맞지 않는 백틱이 있으면 주석이 색인에 남을 수 있다고 지적했습니다. `a16efde4ca`에서 색인의 본문을 글 화면과 같은 해석기로 읽게 했습니다. 그래서 하이픈이 든 낱말, `user_id` 같은 이름, 굵은 글자 뒤의 조사도 화면에 보이는 대로 남습니다. 낱말 19개를 두 언어에서 찾은 결과의 수는 전과 같습니다. 고친 부분은 독립 리뷰를 받지 않았습니다.
+- 공개된 사이트에서 초성 `ㅌㄹㅈㅅ`과 `structuredContent`로 맞는 글을 찾는 것을 확인했습니다.
+- PR #240의 독립 리뷰는 각주 표시가 낱말을 둘로 나눈다고 지적했습니다. `1777dd862a`에서 고쳤습니다. 아무 데서도 부르지 않은 각주는 화면에 나오지 않지만 색인에는 남습니다. 지금 각주를 쓴 글은 없습니다.
 
 ##### Blockers and Decisions
 
@@ -82,6 +85,8 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0014-TSK-0001-EV-0009 | SPEC-0014-AC-0003, SPEC-0014-AC-0006                                                          | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `47a0c05425`의 소스를 빌드한 `out/`, 디자인 시스템 3.8.0 | Playwright, Chromium | `npm run test:e2e` (104개 통과)                                                                                                                                                                                                                                                         | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)         | true     | none                       |
 | SPEC-0014-TSK-0001-EV-0010 | SPEC-0014-AC-0001, SPEC-0014-AC-0005                                                          | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `47a0c05425`, 디자인 시스템 3.8.0                        | Next.js              | `npm run build`, `npm run verify:export`                                                                                                                                                                                                                                                | 0    | PASS    | [verify-static-export.mjs](../../../../scripts/audit/verify-static-export.mjs)           | true     | none                       |
 | SPEC-0014-TSK-0001-EV-0011 | SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004                                       | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `5d35abe727`, 디자인 시스템 3.8.0                        | Vitest               | `npm run lint`, `npm run typecheck`, `npm run validate:config-contracts`, `npm run validate:public-copy`, `npm run test:unit` (154개 통과), `npm run test:contracts` (38개 통과), `npm run test:integration` (24개 통과)                                                                | 0    | PASS    | [content-loader.unit.test.ts](../../../../tests/unit/content-loader.unit.test.ts)        | true     | none                       |
+| SPEC-0014-TSK-0001-EV-0012 | SPEC-0014-AC-0001, SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004, SPEC-0014-AC-0005 | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `96bafab9b4`, 실제 글로 만든 색인                        | Vitest               | `npm run lint`, `npm run typecheck`, `npm run test:unit` (181개 통과), `npm run test:contracts` (39개 통과), `npm run test:integration` (24개 통과), `npm run validate:public-copy`, `npm run build:ci`, `npm run verify:export`                                                        | 0    | PASS    | [content-loader.unit.test.ts](../../../../tests/unit/content-loader.unit.test.ts)        | true     | SPEC-0014-TSK-0001-EV-0001 |
+| SPEC-0014-TSK-0001-EV-0013 | SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004, SPEC-0014-AC-0006                    | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `96bafab9b4`를 빌드한 `out/`                             | Playwright, Chromium | `npm run test:e2e` (122개 통과)                                                                                                                                                                                                                                                         | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)         | true     | SPEC-0014-TSK-0001-EV-0002 |
 
 ##### Resolution Links
 
@@ -91,18 +96,19 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0014-AC-0001 | undecided | pending    | SPEC-0014-TSK-0001-EV-0007 | none     | none        | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0002 | undecided | pending    | SPEC-0014-TSK-0001-EV-0008 | none     | none        | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0003 | undecided | pending    | SPEC-0014-TSK-0001-EV-0009 | none     | none        | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0004 | undecided | pending    | SPEC-0014-TSK-0001-EV-0008 | none     | none        | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0005 | undecided | pending    | SPEC-0014-TSK-0001-EV-0007 | none     | none        | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0006 | undecided | pending    | SPEC-0014-TSK-0001-EV-0009 | none     | none        | SPEC-0014-TSK-0001 | none          |
+| Criterion         | Intent | Acceptance | Evidence                   | Decision                                                                               | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | ------ | ---------- | -------------------------- | -------------------------------------------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0014-AC-0001 | accept | accepted   | SPEC-0014-TSK-0001-EV-0012 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0002 | accept | accepted   | SPEC-0014-TSK-0001-EV-0013 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0003 | accept | accepted   | SPEC-0014-TSK-0001-EV-0013 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0004 | accept | accepted   | SPEC-0014-TSK-0001-EV-0013 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0005 | accept | accepted   | SPEC-0014-TSK-0001-EV-0012 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0006 | accept | accepted   | SPEC-0014-TSK-0001-EV-0013 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-- 수용 결정이 남아 있습니다. 독립 리뷰 뒤에 고친 부분은 독립 리뷰를 다시 받지 않았습니다.
+- 운영자가 2026-12-26에 여섯 기준을 수용했습니다. 이 행은 이 기록을 담은 PR이 병합될 때 효력이 생깁니다. 아래는 알려진 제한입니다.
+- 이 Task의 완료 표시는 남겨 둡니다. Plan이 정한 소유자 `DESIGN.md`와 `PRODUCT.md`를 SDLC 정책은 인정하지만 Registry의 `owner_roots`가 받지 않아, 완료로 바꾸면 문서 검사가 실패합니다. 운영자가 Registry나 Plan을 고치는 방법을 정하면 완료로 바꿉니다.
 - 실제 방문자의 검색으로 확인한 것이 아닙니다.
 - 390px에서 탭을 고른 채 검색어를 바꾸면 고른 탭이 탭 줄의 보이는 자리 밖으로 밀릴 수 있습니다. `기록`을 고르고 `Kubernetes`를 찾을 때 확인했습니다. 옆으로 밀면 보입니다. 고른 범위는 디자인 시스템의 창이 가지고 있어 이 저장소에서 고치지 못합니다.
 - `search.indexes` 설정은 읽는 코드가 없지만 스키마가 요구해 남겼습니다.
@@ -111,11 +117,11 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Promotion Receipt
 
-작업 단위를 마칠 때 이 Task가 Plan의 Promotion Map을 따라 기록합니다.
+아직 없습니다. Plan의 Promotion Map이 정한 문서는 모두 고쳤습니다. 소유자를 정하는 방법이 결정되면 이 자리에 이전 표를 씁니다.
 
 ##### Next Owner
 
-수용과 PR의 병합은 운영자가 결정합니다.
+패키지의 완료 표시만 남았습니다. 운영자가 Promotion Receipt의 소유자를 정하는 방법을 고르면 `frontend-implementer`가 완료로 바꿉니다.
 
 ## 적용과 확인
 

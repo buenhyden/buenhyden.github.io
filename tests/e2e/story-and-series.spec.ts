@@ -12,6 +12,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const STORY = "[data-ds-story]";
 const SCENES = `${STORY} [data-ds-story-scene]`;
+const TOPICS = ["daily", "travel", "learning", "tech", "making", "culture"];
 const TIMELINE = createStoryTimeline(6);
 const SIZES = [
   { width: 375, height: 812 },
@@ -112,24 +113,36 @@ test.describe("Story page", () => {
 
   test("no button of the story or topic of the home page opens an empty list", async ({
     page,
+    request,
   }) => {
+    const { documents } = await (
+      await request.get("/search-index.ko.json")
+    ).json();
+    const written = new Set(
+      documents
+        .filter((d: { kind: string }) => d.kind === "entry")
+        .map((d: { topic: string }) => d.topic),
+    );
+    expect(written.size).toBeGreaterThan(0);
     // The address filters the list only after hydration, so wait for the title of the topic.
     const cards = page.locator('#archive-results ~ * a[href*="/ko/entries/"]');
-    await page.goto("/ko/archive/?topic=tech");
-    await expect(page.locator("h1")).toContainText("기술");
-    await expect(cards.first()).toBeVisible();
+    for (const topic of written) {
+      await page.goto(`/ko/archive/?topic=${topic}`);
+      await expect(page.locator("h1")).not.toHaveText("기록 아카이브");
+      await expect(cards.first()).toBeVisible();
+    }
 
+    const empty = TOPICS.filter((topic) => !written.has(topic));
     for (const path of ["/ko/story/", "/ko/"]) {
       await page.goto(path);
-      const topics = await page
-        .locator('main a[href*="/archive/?topic="]')
-        .evaluateAll((links) =>
-          links.map((a) => a.getAttribute("href")!.split("topic=")[1]),
-        );
-      for (const topic of new Set(topics)) {
-        await page.goto(`/ko/archive/?topic=${topic}`);
-        await expect(page.locator("h1")).not.toHaveText("기록 아카이브");
-        await expect(cards.first()).toBeVisible();
+      // The page has arrived once its link to the archive is there.
+      await expect(
+        page.locator('a[href*="/ko/archive/"]').first(),
+      ).toBeAttached();
+      for (const topic of empty) {
+        await expect(
+          page.locator(`main a[href*="topic=${topic}"]`),
+        ).toHaveCount(0);
       }
     }
     await page.goto("/ko/story/");

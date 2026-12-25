@@ -6,7 +6,7 @@ import {
   searchSite,
   type StaticSearchDocument,
 } from "@/lib/client-search";
-import { toSearchText } from "@/lib/content-loader";
+import { renderSanitizedMarkdown, toSearchText } from "@/lib/content-loader";
 import { resolveContextualStream, type StreamEntryStub } from "@/lib/streams";
 
 const doc = (
@@ -148,6 +148,33 @@ describe("the text of a post in the index", () => {
       ),
     ).toBe(
       "확인 실제 행은 EXPLAIN ANALYZE로 봅니다. 문서 const max_tokens = 1;",
+    );
+  });
+
+  it("leaves out a comment beside an unpaired backtick and one without an end", () => {
+    expect(toSearchText("it`s here\n\n<!-- 메모 `비밀` -->\n\n끝")).toBe(
+      "it`s here 끝",
+    );
+    expect(toSearchText("본문입니다.\n\n<!-- 비밀 메모\n\n이어지는 비밀")).toBe(
+      "본문입니다.",
+    );
+  });
+
+  it("separates blocks and table cells, and joins the parts of a word", () => {
+    expect(
+      toSearchText(
+        "| 역할 | 일 |\n| --- | --- |\n| **호스트**는 | 연결 |\n\n- 하나\n- 둘",
+      ),
+    ).toBe("역할 일 호스트는 연결 하나 둘");
+    expect(toSearchText("낱말[^1]은\n\n[^1]: 각주")).toBe("낱말은 각주");
+  });
+
+  it("strikes text out between double tildes, not between two periods of time", async () => {
+    const periods = "2021년 9월~2022년 2월, 2022년 9월~2023년 6월";
+    expect(toSearchText(periods)).toBe(periods);
+    expect((await renderSanitizedMarkdown(periods)).html).toContain(periods);
+    expect((await renderSanitizedMarkdown("~~옛 말~~")).html).toContain(
+      "<del>옛 말</del>",
     );
   });
 });
