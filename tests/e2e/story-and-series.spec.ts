@@ -240,6 +240,44 @@ test.describe("Story page", () => {
     });
   }
 
+  // On such a low screen the scenes are stacked, so one measurement covers all six.
+  for (const [viewport, locale] of [
+    { width: 568, height: 320 },
+    { width: 812, height: 375 },
+    { width: 932, height: 430 },
+  ].flatMap((size) => ["ko", "en"].map((lang) => [size, lang] as const))) {
+    test(`the scenes of /${locale}/story/ can be read at night on a phone held sideways at ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.goto(`/${locale}/story/?p=0`);
+      // The night pictures arrive with the script.
+      await page.waitForFunction(
+        () =>
+          document.querySelector<HTMLElement>("[data-ds-stage]")?.dataset
+            .qaLockedProgress !== undefined,
+      );
+      await expectStacked(page);
+      await page.locator(SCENES).evaluateAll((scenes) =>
+        Promise.all(
+          scenes.flatMap((scene) =>
+            [...scene.querySelectorAll("img")].map((img) => {
+              img.loading = "eager";
+              return img.decode().catch(() => undefined);
+            }),
+          ),
+        ),
+      );
+      const measured = await measureTextContrast(page);
+      // Only the text of a scene has a deviation: six titles and five lines under them, less the cover.
+      expect(
+        measured.filter(({ deviation }) => deviation !== undefined),
+      ).toHaveLength(10);
+      expect(textProblems(measured)).toEqual([]);
+    });
+  }
+
   test("the scenes are stacked without JavaScript", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();

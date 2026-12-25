@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.16.1"
+version: "1.16.3"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -80,7 +80,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 @source "../../node_modules/@buenhyden/design-system/dist";
 ```
 
-- **역할 분리**: Tailwind v4 `@theme inline`·`@custom-variant dark`는 `tailwind-theme.css`가, 기본 3-평면 반대방향 포인터 시차(`.ds-plane`)·인라인 스크롤 그림자(`.nb-scroll-fade-right`)·네이티브 `<dialog>`/`popover` 전환·`prefers-reduced-motion` 가드는 `parallax-motion.css`가, 페이지 기본값(배경·글자색, 글꼴, `:focus-visible`, `overflow-x: clip`, `scroll-padding-top`)은 `site-base.css`가, 본문 산문·`[data-reader-size]`·Shiki 이중 테마·한국어 줄바꿈·표 가로 스크롤 규칙은 `prose.css`가 소유합니다. `src/app/globals.css`에는 import만 두고 사이트 고유 규칙을 쓰지 않습니다.
+- **역할 분리**: Tailwind v4 `@theme inline`·`@custom-variant dark`는 `tailwind-theme.css`가, 기본 3-평면 반대방향 포인터 시차(`.ds-plane`)·인라인 스크롤 그림자(`.nb-scroll-fade-right`)·네이티브 `<dialog>`/`popover` 전환·`prefers-reduced-motion` 가드는 `parallax-motion.css`가, 페이지 기본값(배경·글자색, 글꼴, `:focus-visible`, `overflow-x: clip`, `scroll-padding-top`)은 `site-base.css`가, 본문 산문·`[data-reader-size]`·Shiki 이중 테마·한국어 줄바꿈·표 가로 스크롤 규칙은 `prose.css`가 소유합니다. `src/app/globals.css`에는 import만 두고 사이트 고유 규칙을 쓰지 않습니다. 예외는 하나로, 낮은 가로 화면의 밤에 이야기의 글을 흰색으로 바꾸는 규칙입니다. `ParallaxStory`가 스스로 4.5:1을 넘으면 지웁니다.
 - **분리 스킨 금지**: `@buenhyden/design-tokens/css/themes/business.css`와 `service.css`는 이 공개 블로그 저장소에서 import하지 않습니다.
 
 ###### 2. 웹폰트 로딩 계약 (`src/app/layout.tsx`, `src/app/globals.css`)
@@ -118,7 +118,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 - 문구는 `src/i18n`의 `story`, 장면의 순서와 초점은 `src/components/StoryView.tsx`에서 고칩니다.
 - 이미지는 비공개 저장소 `hy.design-system`에서 변환한 `.avif`/`.webp`만 `public/images/parallax/story/`에 복사하고, 함께 나온 목록의 주소를 `/images/parallax/story/`로 바꿔 `src/generated/story-manifest.json`에 둡니다. 무손실 원본과 생성 프롬프트는 이 저장소에 넣지 않습니다. 폴더와 목록이 다르면 `story-media.unit.test.ts`가 실패합니다.
-- 글자의 대비는 `?p=`로 장면을 고정해 잽니다. `tests/e2e/story-and-series.spec.ts`가 여섯 장면을 두 언어, 낮과 밤, 여섯 화면 크기에서 확인하고, 모션 감소 화면은 768x954의 낮에서 확인합니다.
+- 글자의 대비는 `?p=`로 장면을 고정해 잽니다. `tests/e2e/story-and-series.spec.ts`가 여섯 장면을 두 언어, 낮과 밤, 여섯 화면 크기에서 확인하고, 모션 감소 화면은 768x954의 낮에서 확인합니다. 휴대폰을 가로로 든 낮은 화면은 568x320, 812x375, 932x430의 밤에서 확인합니다. 이 화면의 밤에는 `src/app/globals.css`가 제목 아래 글을 흰색으로 바꿉니다. `ParallaxStory`가 스스로 4.5:1을 넘으면 그 규칙을 지웁니다.
 - 글의 자리는 `ParallaxStory`가 정합니다. 세로 화면에서는 휴대폰과 태블릿 모두 위쪽이며, 가운데에 두는 마지막 장면 말고는 왼쪽에서 시작합니다. 글이 그림의 물체에 걸리면 `StoryView`에서 그 장면의 초점을 옮기고, 모션 감소 화면도 함께 확인합니다.
 
 ###### 5. 구현 규칙 검사 (`hy-ds-guard`)
