@@ -15,7 +15,6 @@ import {
   ScalableToc,
   SeriesDigestBox,
   SubpageParallaxStage,
-  useActiveSection,
   type ReaderSize,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
@@ -79,8 +78,8 @@ export function EntryReaderView({
 }: EntryReaderViewProps) {
   const [fromParam, setFromParam] = useState<string | null>(null);
   const [fontSize, setFontSize] = useState<ReaderSize>("md");
-  const activeHeadingId = useActiveSection(
-    entry.rendered.headings.map((h) => h.id),
+  const [activeHeadingId, setActiveHeadingId] = useState<string>(
+    entry.rendered.headings[0]?.id ?? "",
   );
 
   useEffect(() => {
@@ -101,6 +100,29 @@ export function EntryReaderView({
       // ignore
     }
   };
+
+  useEffect(() => {
+    const ids = entry.rendered.headings.map((h) => h.id);
+    if (ids.length === 0 || typeof IntersectionObserver === "undefined") return;
+    const els = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (els.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (items) => {
+        const visible = items
+          .filter((i) => i.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target?.id) {
+          setActiveHeadingId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-18% 0px -65% 0px", threshold: [0, 0.25, 1] },
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [entry.rendered.headings]);
 
   const streamContext = useMemo(
     () =>
@@ -331,9 +353,7 @@ export function EntryReaderView({
             {showToc && (
               <ScalableToc
                 sections={entry.rendered.headings}
-                activeSectionId={
-                  activeHeadingId ?? entry.rendered.headings[0].id
-                }
+                activeSectionId={activeHeadingId}
                 title={dict.reader.tocTitle}
                 maxCollapsedItems={6}
                 expandLabel={(count) =>
