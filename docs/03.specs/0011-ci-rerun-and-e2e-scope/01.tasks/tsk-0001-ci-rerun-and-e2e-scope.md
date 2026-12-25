@@ -1,6 +1,6 @@
 ---
 title: "CI 재실행과 브라우저 검사의 범위 실행"
-version: "0.8.0"
+version: "0.9.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "devops-implementer"
@@ -57,7 +57,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 동시 실행 수 시험: 커밋 `db28d9253e`에서 워커 4개로 세 번([51718642400](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51718642400), [51719404197](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51719404197), [51719977956](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51719977956)) 돌려 3.3분, 2.5분, 3.3분이 걸렸고 재시도는 없었습니다. 워커 2개는 3.6분과 3.1분(PR #211)이어서 "세 번 연속 더 빠를 때만"이라는 조건을 채우지 못했습니다. 2개를 유지합니다.
 - 본문 편집 조건을 되돌림: `ci`가 성공해 병합할 수 있던(`CLEAN`) PR #212가 본문만 고친 뒤 `BLOCKED`가 되었고 70초 뒤에도 같았습니다. 전체 검사를 다시 돌리면 `CLEAN`으로 돌아왔습니다. 같은 커밋에서 성공 [51720925295](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51720925295), 본문 편집 [51720931334](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51720931334)(막힘), 전체 재실행 [51721231769](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51721231769)(풀림), 본문 편집 [51721450893](https://github.com/buenhyden/buenhyden.github.io/actions/runs/51721450893)(다시 막힘)의 순서로 보았습니다. GitHub가 마지막 실행에서 필수 검사 `ci`를 찾지 못한 것으로 보입니다. 병합 직전에 본문을 고치는 절차와 맞지 않아 Plan의 대비책대로 이 조건만 되돌렸습니다. 지금은 본문 편집이 예전처럼 전체 검사를 다시 돌립니다.
 - 리뷰 기록의 자리: PR 템플릿, 리뷰 가이드, Git 절차, 품질 정책이 PR을 연 뒤의 리뷰와 추가 검증을 댓글에 남기도록 안내합니다. CI workflow는 바꾸지 않았습니다.
-- 댓글 시험: PR #213의 `ci`가 성공하고 `CLEAN`일 때 [리뷰 댓글](https://github.com/buenhyden/buenhyden.github.io/pull/213#issuecomment-8055822413)을 남겼습니다. 50초 뒤에도 새 실행이 없었고 `CLEAN`도 그대로였습니다.
+- 댓글 시험: PR #213의 `ci`가 성공하고 `CLEAN`일 때 [리뷰 댓글](https://github.com/buenhyden/buenhyden.github.io/pull/213#issuecomment-8055822413)을 남겼습니다. 50초 뒤에도 새 실행이 없었고 `CLEAN`도 그대로였습니다. 재검토의 댓글에서도 같았습니다. PR #213의 마지막 커밋 `b7eb7b9ee2`는 `EV-0020`의 작업 단위를 잘못 적어 패키지 검사에 걸렸습니다. 커밋한 증거 행은 고칠 수 없어 그 앞의 `b4733d762f`에서 새 브랜치를 만들어 이어 갔고, PR #213은 병합하지 않습니다.
 
 ##### Blockers and Decisions
 
@@ -88,6 +88,8 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0011-TSK-0001-EV-0016 | SPEC-0011-AC-0005                                       | SPEC-0011-PLAN-0001-WU-0004 | review      | 커밋 `940cbc555e`의 문서 (변경 요청)                                   | 읽기 전용 `code-reviewer` 에이전트                      | none                                                                                                                                                                                                  | none | FAIL    | [0006-git-workflow.md](../../../00.workspace/03.process/0006-git-workflow.md)                    | true     | none                       |
 | SPEC-0011-TSK-0001-EV-0017 | SPEC-0011-AC-0001                                       | SPEC-0011-PLAN-0001-WU-0004 | observation | PR #213의 커밋 `940cbc555e`에서 `ci`가 성공한 뒤의 리뷰 댓글           | GitHub Actions, `dev` 보호 규칙                         | `gh pr comment 213 --body-file`, `gh run list`, `gh pr view 213 --json mergeStateStatus`                                                                                                              | 0    | PASS    | [0006-git-workflow.md](../../../00.workspace/03.process/0006-git-workflow.md)                    | true     | none                       |
 | SPEC-0011-TSK-0001-EV-0018 | SPEC-0011-AC-0001, SPEC-0011-AC-0005                    | SPEC-0011-PLAN-0001-WU-0004 | automated   | 커밋 `e27342745d`의 `docs/`, `.github/`                                | 문서 검사기, node:test                                  | `npm run validate:docs`, `validate-cross-links.mjs`, `audit-package-coherence.mjs --check`, `npm run validate:boundary`, `npm run test:workflows` (22개)                                              | 0    | PASS    | [0006-git-workflow.md](../../../00.workspace/03.process/0006-git-workflow.md)                    | true     | none                       |
+| SPEC-0011-TSK-0001-EV-0019 | SPEC-0011-AC-0005                                       | SPEC-0011-PLAN-0001-WU-0004 | review      | 커밋 `b4733d762f`의 문서 (승인)                                        | 읽기 전용 `code-reviewer` 에이전트                      | none                                                                                                                                                                                                  | none | PASS    | [0006-git-workflow.md](../../../00.workspace/03.process/0006-git-workflow.md)                    | true     | SPEC-0011-TSK-0001-EV-0016 |
+| SPEC-0011-TSK-0001-EV-0020 | SPEC-0011-AC-0001                                       | SPEC-0011-PLAN-0001-WU-0003 | observation | PR #213의 커밋 `b4733d762f`에서 `ci`가 성공한 뒤의 두 번째 리뷰 댓글   | GitHub Actions, `dev` 보호 규칙                         | `gh pr comment 213 --body-file`, `gh run list`, `gh pr view 213 --json mergeStateStatus`                                                                                                              | 0    | PASS    | [0006-git-workflow.md](../../../00.workspace/03.process/0006-git-workflow.md)                    | true     | SPEC-0011-TSK-0001-EV-0011 |
 
 ##### Resolution Links
 
@@ -95,7 +97,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 `EV-0008`은 실패한 `ci`가 막힌 채로 남은 것만 보았고, 성공한 뒤의 본문 편집은 보지 않았습니다. 그래서 그 `PASS`는 AC-0001의 근거가 되지 못하며 `EV-0011`이 바로잡습니다. `EV-0006`과 `EV-0010`이 본 본문 편집 조건도 지금은 없습니다. 나머지 조건과 문서는 `EV-0013`과 `EV-0014`에서 다시 확인했습니다. `EV-0015` 뒤의 변경은 그 리뷰의 지적을 반영한 주석, 색인 문장, 계약 검사 한 줄과 이 기록입니다.
 
-`EV-0003`, `EV-0008`, `EV-0011`은 AC-0001의 옛 문장(본문 편집)을 시험한 것입니다. 개정한 문장은 `EV-0017`에서 확인했습니다. `EV-0016`이 지적한 기록의 신뢰 기준은 커밋 `e27342745d`에서 저장소 소유자 계정으로 좁혔습니다. Spec 문장도 함께 고쳤으며, 운영자가 승인한 방식은 바꾸지 않았습니다.
+`EV-0003`, `EV-0008`, `EV-0011`은 AC-0001의 옛 문장(본문 편집)을 시험한 것입니다. 개정한 문장은 `EV-0017`과 `EV-0020`에서 확인했습니다. `EV-0016`이 지적한 기록의 신뢰 기준은 커밋 `e27342745d`에서 저장소 소유자 계정으로 좁혔습니다. Spec 문장도 함께 고쳤으며, 운영자가 승인한 방식은 바꾸지 않았습니다.
 
 #### Acceptance Decision
 
@@ -103,7 +105,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 | Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner      | Reassigned To |
 | ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0011-AC-0001 | undecided | pending    | SPEC-0011-TSK-0001-EV-0017 | none     | none        | SPEC-0011-TSK-0001 | none          |
+| SPEC-0011-AC-0001 | undecided | pending    | SPEC-0011-TSK-0001-EV-0020 | none     | none        | SPEC-0011-TSK-0001 | none          |
 | SPEC-0011-AC-0002 | undecided | pending    | SPEC-0011-TSK-0001-EV-0013 | none     | none        | SPEC-0011-TSK-0001 | none          |
 | SPEC-0011-AC-0003 | undecided | pending    | SPEC-0011-TSK-0001-EV-0013 | none     | none        | SPEC-0011-TSK-0001 | none          |
 | SPEC-0011-AC-0004 | undecided | pending    | SPEC-0011-TSK-0001-EV-0013 | none     | none        | SPEC-0011-TSK-0001 | none          |
@@ -112,7 +114,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ##### Remaining Conditions
 
 - PR #212는 운영자의 승인으로 `dev`에 병합했습니다(`b82e402191`). 기준의 수용은 운영자가 정합니다.
-- PR #213은 병합 정책을 바꾸는 High 등급이므로 운영자가 최종 diff와 반례를 보고 병합을 정합니다.
+- PR #213을 대신하는 PR은 병합 정책을 바꾸는 High 등급이므로 운영자가 최종 diff와 반례를 보고 병합을 정합니다.
 - AC-0003에서는 버전만 바꾸는 변경이 예외입니다. 이 예외를 받아들일지 수용할 때 정합니다.
 - 줄인 발행 PR 검사와 Dependabot의 빌드는 계약 테스트로만 확인했습니다. 다음 발행 PR과 의존성 PR에서 실제 실행을 봅니다.
 
@@ -124,7 +126,7 @@ SPEC-0011의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Next Owner
 
-운영자가 PR #213을 보고 병합과 기준의 수용을 정합니다.
+운영자가 PR #213을 대신하는 PR을 보고 병합과 기준의 수용을 정합니다.
 
 ## 적용과 확인
 
