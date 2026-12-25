@@ -24,7 +24,6 @@ export const enDictionary: BlogDictionary = {
     aboutSectionHeading: "Profile & Work",
     searchLabel: "Search",
     searchPlaceholder: "Search titles, tags, headings, and summaries…",
-    searchShortcut: "⌘K",
     themeToggleLabel: "Toggle lighting theme",
     primaryLabel: "Primary",
     localeSectionLabel: "Language Edition",
@@ -250,6 +249,10 @@ export const enDictionary: BlogDictionary = {
     resetLabel: "Reset",
     noResultsPrefix: "No results for",
     noResultsHint: "Try another term or fewer keywords to broaden your search.",
+    loadingLabel: "Loading the search…",
+    errorTitle: "The search could not be loaded",
+    retryLabel: "Try again",
+    resultsPrefix: "Results:",
     footerHint: "↑↓ Navigate · Enter Open · Esc Close",
   },
   footer: {

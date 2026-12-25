@@ -216,6 +216,8 @@ test.describe("Story page", () => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto("/ko/story/");
+    // The menu stands above the scenes here, and its height changes when the font arrives.
+    await page.evaluate(() => document.fonts.ready);
     await expectStacked(page);
     await context.close();
   });

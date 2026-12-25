@@ -1,6 +1,6 @@
 ---
 title: "실행 환경 정책"
-version: "2.2.6"
+version: "2.2.7"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
@@ -56,7 +56,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | 단위 테스트     | Vitest `5.x`                                     | `package.json`, `vitest.config.ts`                         |
 | 브라우저 테스트 | Playwright `1.x` lockfile 고정판                 | `package-lock.json`, `playwright.config.ts`                |
 | lint와 포맷     | ESLint `10.x`, Prettier `3.x`                    | `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore` |
-| 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.4.0 | `package.json`, `package-lock.json`, `.npmrc`              |
+| 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.7.0 | `package.json`, `package-lock.json`, `.npmrc`              |
 | CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)              | `.github/workflows/*.yml`의 `runs-on`                      |
 
 #### AI Agent 샌드박스 및 권한 경계

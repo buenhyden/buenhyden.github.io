@@ -22,7 +22,6 @@ export interface BlogDictionary {
     aboutSectionHeading: string;
     searchLabel: string;
     searchPlaceholder: string;
-    searchShortcut: string;
     themeToggleLabel: string;
     primaryLabel: string;
     localeSectionLabel: string;
@@ -194,6 +193,10 @@ export interface BlogDictionary {
     resetLabel: string;
     noResultsPrefix: string;
     noResultsHint: string;
+    loadingLabel: string;
+    errorTitle: string;
+    retryLabel: string;
+    resultsPrefix: string;
     footerHint: string;
   };
   footer: {
