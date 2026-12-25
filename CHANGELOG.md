@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.12.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.12.0...buenhyden.github.io-v0.12.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **design-system:** correct the notes and tests around 3.4.0 ([408d68e](https://github.com/buenhyden/buenhyden.github.io/commit/408d68ef7ad8d633b2663370886f2eeed5bd0aee))
+* **design-system:** update the packages to 3.4.0 ([2de7aba](https://github.com/buenhyden/buenhyden.github.io/commit/2de7ababb7de870bbc952e5105b580f59c467035))
+* **design-system:** update the packages to 3.4.0 ([442a340](https://github.com/buenhyden/buenhyden.github.io/commit/442a3400b4854fdca05992d47be91ccd379cf423))
+* **workflows:** let the path gate decide the publication scope ([db28d92](https://github.com/buenhyden/buenhyden.github.io/commit/db28d9253e305548f3d6e22fba7a693fcfbc66d7))
+* **workflows:** run the checks again on description edits ([ae242b8](https://github.com/buenhyden/buenhyden.github.io/commit/ae242b836bd39c5ef606f47e094a93c2e78df1c9))
+
 ## [0.12.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.11.0...buenhyden.github.io-v0.12.0) (2026-12-24)
 
 
