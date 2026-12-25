@@ -1,6 +1,6 @@
 /**
  * Sanitized Bilingual Markdown Loader, Bidirectional Backlink Graph &
- * Weighted Multi-Token Search Indexer (`src/lib/content-loader.ts`).
+ * Search Index Builder (`src/lib/content-loader.ts`).
  *
  * Server / build-time module — never import from `'use client'` components.
  */
@@ -27,6 +27,7 @@ import type {
   HarmonizedMediaProps,
   TopicBlockData,
 } from "@buenhyden/design-system";
+import type { StaticSearchDocument, StaticSearchIndex } from "./client-search";
 
 // ============================================================================
 // Core Types
@@ -343,57 +344,6 @@ export interface LocaleContentBundle {
   projects: LoadedProject[];
   skills: LoadedSkill[];
   legacyRedirects: LegacyRedirectRecord[];
-}
-
-// ============================================================================
-// Weighted Search Index Types & Weights
-// ============================================================================
-
-export const SEARCH_FIELD_WEIGHTS = Object.freeze({
-  title: 5.0,
-  tags: 4.0,
-  headings: 2.5,
-  summary: 1.5,
-  body: 0.5,
-});
-
-export interface StaticSearchDocument {
-  id: string;
-  kind: "entry" | "project" | "skill" | "experience" | "page";
-  locale: LocaleCode;
-  slug: string;
-  url: string;
-  title: string;
-  summary: string;
-  topic?: TopicId;
-  domain?: string;
-  track?: ExperienceTrack;
-  date?: string;
-  tags: string[];
-  headings: string[];
-  /** Normalized tokens pre-computed at prebuild for fast client matching */
-  tokens: {
-    title: string[];
-    tags: string[];
-    headings: string[];
-    summary: string[];
-    body: string[];
-  };
-}
-
-export interface StaticLocaleSearchIndex {
-  version: "3.0.0";
-  locale: LocaleCode;
-  weights: typeof SEARCH_FIELD_WEIGHTS;
-  documentCount: number;
-  documents: StaticSearchDocument[];
-}
-
-export interface WeightedSearchResult {
-  document: StaticSearchDocument;
-  score: number;
-  matchedFields: Array<"title" | "tags" | "headings" | "summary" | "body">;
-  matchedTokens: string[];
 }
 
 // ============================================================================
@@ -1810,144 +1760,23 @@ export function hasTranslatedCounterpart(
 }
 
 // ============================================================================
-// Korean Particle Stripping & Weighted Multi-Token AND Search Indexer
+// Search Index of the Site
 // ============================================================================
-
-/**
- * Korean postpositions (조사) ordered longest-first so compound forms
- * (`에서는`, `으로는`, `에게는`, `까지`, `부터`, `에서`, `으로`...) strip before
- * single-syllable particles (`은`, `는`, `이`, `가`, `을`, `를`, `에`, `의`, `로`...).
- */
-const KOREAN_PARTICLES: readonly string[] = [
-  "에서는",
-  "으로는",
-  "에게는",
-  "한테는",
-  "부터는",
-  "까지는",
-  "에서도",
-  "으로도",
-  "에게도",
-  "입니다",
-  "합니다",
-  "에서",
-  "에게",
-  "한테",
-  "으로",
-  "까지",
-  "부터",
-  "보다",
-  "처럼",
-  "같이",
-  "마다",
-  "밖에",
-  "조차",
-  "마저",
-  "이나",
-  "이랑",
-  "이며",
-  "이라",
-  "은",
-  "는",
-  "이",
-  "가",
-  "을",
-  "를",
-  "에",
-  "의",
-  "로",
-  "와",
-  "과",
-  "도",
-  "만",
-  "랑",
-  "나",
-];
-
-const HANGUL_WORD_RE = /^[\uAC00-\uD7A3]+$/;
-const TOKEN_SPLIT_RE = /[\s·•,./:;()[\]{}<>!?'"`~@#$%^&*+=|\\—–-]+/u;
-
-/**
- * Strips trailing Korean particles (조사) from Hangul tokens while preserving
- * roots of at least 2 syllables (so short words like `시간` or `로그` stay intact).
- */
-export function stripKoreanParticles(rawToken: string): string {
-  const normalized = rawToken.normalize("NFKC").toLowerCase().trim();
-  if (!normalized) return "";
-  if (!HANGUL_WORD_RE.test(normalized)) return normalized;
-
-  for (const particle of KOREAN_PARTICLES) {
-    if (
-      normalized.endsWith(particle) &&
-      normalized.length - particle.length >= 2
-    ) {
-      return normalized.slice(0, normalized.length - particle.length);
-    }
-  }
-  return normalized;
-}
-
-export function tokenizeForLocale(
-  rawText: string,
-  locale: LocaleCode,
-  options: { expandKoreanStems?: boolean } = {},
-): string[] {
-  const normalized = rawText.normalize("NFKC").toLowerCase().trim();
-  if (!normalized) return [];
-
-  const tokens = new Set<string>();
-  for (const part of normalized.split(TOKEN_SPLIT_RE)) {
-    const clean = part.trim();
-    if (!clean) continue;
-    if (locale === "ko") {
-      const stripped = stripKoreanParticles(clean);
-      if (stripped) tokens.add(stripped);
-      if (options.expandKoreanStems && clean !== stripped) {
-        tokens.add(clean);
-      }
-    } else {
-      tokens.add(clean);
-    }
-  }
-  return Array.from(tokens);
-}
 
 export function buildStaticSearchIndex(
   bundle: LocaleContentBundle,
-): StaticLocaleSearchIndex {
+): StaticSearchIndex {
   const { locale } = bundle;
   const documents: StaticSearchDocument[] = [];
 
-  const addDoc = (
-    doc: Omit<StaticSearchDocument, "tokens"> & { bodyText: string },
-  ) => {
+  const addDoc = (doc: StaticSearchDocument) => {
     // Hard locale-isolation guard: never allow cross-language leakage
     if (doc.locale !== locale) {
       throw new Error(
         `Search index cross-language leakage prevented: doc "${doc.id}" (${doc.locale}) into "${locale}" index`,
       );
     }
-    const { bodyText, ...rest } = doc;
-    documents.push({
-      ...rest,
-      tokens: {
-        title: tokenizeForLocale(rest.title, locale, {
-          expandKoreanStems: true,
-        }),
-        tags: tokenizeForLocale(rest.tags.join(" "), locale, {
-          expandKoreanStems: true,
-        }),
-        headings: tokenizeForLocale(rest.headings.join(" "), locale, {
-          expandKoreanStems: true,
-        }),
-        summary: tokenizeForLocale(rest.summary, locale, {
-          expandKoreanStems: true,
-        }),
-        body: tokenizeForLocale(bodyText, locale, {
-          expandKoreanStems: false,
-        }).slice(0, 400),
-      },
-    });
+    documents.push({ ...doc, body: doc.body.replace(/\s+/g, " ").trim() });
   };
 
   for (const entry of bundle.entries) {
@@ -1963,7 +1792,7 @@ export function buildStaticSearchIndex(
       date: entry.date,
       tags: entry.tags,
       headings: entry.rendered.headings.map((h) => h.heading),
-      bodyText: entry.rendered.plainText,
+      body: entry.rendered.plainText,
     });
   }
 
@@ -1980,7 +1809,7 @@ export function buildStaticSearchIndex(
       date: proj.date,
       tags: [...proj.stack, proj.domain, proj.legacySlug].filter(Boolean),
       headings: proj.rendered.headings.map((h) => h.heading),
-      bodyText: proj.rendered.plainText,
+      body: proj.rendered.plainText,
     });
   }
 
@@ -2001,7 +1830,7 @@ export function buildStaticSearchIndex(
         ...skill.tiers.learning,
       ],
       headings: skill.rendered.headings.map((h) => h.heading),
-      bodyText: skill.rendered.plainText,
+      body: skill.rendered.plainText,
     });
   }
 
@@ -2018,7 +1847,7 @@ export function buildStaticSearchIndex(
       date: exp.year,
       tags: [exp.track, ...exp.relatedSkills],
       headings: [exp.company, exp.designation],
-      bodyText: exp.responsibilities.join(" "),
+      body: exp.responsibilities.join(" "),
     });
   }
 
@@ -2036,124 +1865,14 @@ export function buildStaticSearchIndex(
       date: page.date,
       tags: [page.slug],
       headings: page.rendered.headings.map((h) => h.heading),
-      bodyText: page.rendered.plainText,
+      body: page.rendered.plainText,
     });
   }
 
   return {
-    version: "3.0.0",
+    version: "4.0.0",
     locale,
-    weights: SEARCH_FIELD_WEIGHTS,
     documentCount: documents.length,
     documents,
   };
-}
-
-function tokenMatchesList(
-  queryToken: string,
-  fieldTokens: readonly string[],
-): number {
-  for (const candidate of fieldTokens) {
-    if (candidate === queryToken) return 1.0;
-  }
-  for (const candidate of fieldTokens) {
-    if (candidate.startsWith(queryToken) || candidate.includes(queryToken)) {
-      return 0.85;
-    }
-  }
-  return 0;
-}
-
-/**
- * Weighted multi-token AND search strictly scoped to one locale index.
- * Field weight hierarchy: `Title×5 > Tags×4 > Headings×2.5 > Summary×1.5` (> Body×0.5).
- */
-export function searchWeightedIndex(
-  index: StaticLocaleSearchIndex,
-  rawQuery: string,
-  options: {
-    limit?: number;
-    kind?: StaticSearchDocument["kind"];
-    topic?: TopicId;
-  } = {},
-): WeightedSearchResult[] {
-  const queryTokens = tokenizeForLocale(rawQuery, index.locale, {
-    expandKoreanStems: false,
-  });
-  if (queryTokens.length === 0) return [];
-
-  const results: WeightedSearchResult[] = [];
-
-  for (const doc of index.documents) {
-    if (doc.locale !== index.locale) continue;
-    if (options.kind && doc.kind !== options.kind) continue;
-    if (options.topic && doc.topic !== options.topic) continue;
-
-    let totalScore = 0;
-    const matchedFieldsSet = new Set<
-      "title" | "tags" | "headings" | "summary" | "body"
-    >();
-    let allTokensMatched = true;
-
-    for (const qTok of queryTokens) {
-      let tokenScore = 0;
-
-      const titleHit = tokenMatchesList(qTok, doc.tokens.title);
-      if (titleHit > 0) {
-        tokenScore += SEARCH_FIELD_WEIGHTS.title * titleHit;
-        matchedFieldsSet.add("title");
-      }
-
-      const tagsHit = tokenMatchesList(qTok, doc.tokens.tags);
-      if (tagsHit > 0) {
-        tokenScore += SEARCH_FIELD_WEIGHTS.tags * tagsHit;
-        matchedFieldsSet.add("tags");
-      }
-
-      const headingsHit = tokenMatchesList(qTok, doc.tokens.headings);
-      if (headingsHit > 0) {
-        tokenScore += SEARCH_FIELD_WEIGHTS.headings * headingsHit;
-        matchedFieldsSet.add("headings");
-      }
-
-      const summaryHit = tokenMatchesList(qTok, doc.tokens.summary);
-      if (summaryHit > 0) {
-        tokenScore += SEARCH_FIELD_WEIGHTS.summary * summaryHit;
-        matchedFieldsSet.add("summary");
-      }
-
-      const bodyHit = tokenMatchesList(qTok, doc.tokens.body);
-      if (bodyHit > 0) {
-        tokenScore += SEARCH_FIELD_WEIGHTS.body * bodyHit;
-        matchedFieldsSet.add("body");
-      }
-
-      // Multi-token AND requirement: every token must match at least one field
-      if (tokenScore === 0) {
-        allTokensMatched = false;
-        break;
-      }
-      totalScore += tokenScore;
-    }
-
-    if (!allTokensMatched) continue;
-
-    results.push({
-      document: doc,
-      score: Math.round(totalScore * 1000) / 1000,
-      matchedFields: Array.from(matchedFieldsSet),
-      matchedTokens: queryTokens,
-    });
-  }
-
-  results.sort(
-    (a, b) =>
-      b.score - a.score ||
-      (b.document.date ?? "").localeCompare(a.document.date ?? "") ||
-      a.document.slug.localeCompare(b.document.slug, "en"),
-  );
-
-  return typeof options.limit === "number"
-    ? results.slice(0, options.limit)
-    : results;
 }

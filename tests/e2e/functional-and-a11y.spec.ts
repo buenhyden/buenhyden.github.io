@@ -65,9 +65,86 @@ test.describe("Functional flows", () => {
       "검색을 불러오지 못했습니다",
     );
     await page.unroute(index);
+    // The file of an older deployment is not an empty result either.
+    await page.route(index, (route) =>
+      route.fulfill({
+        json: { version: "3.0.0", locale: "ko", documents: [] },
+      }),
+    );
+    await modal.getByRole("button", { name: "다시 시도" }).click();
+    await expect(modal.getByRole("status")).toHaveText(
+      "검색을 불러오지 못했습니다",
+    );
+    await page.unroute(index);
     await modal.getByRole("button", { name: "다시 시도" }).click();
     await expect(modal.getByRole("option").first()).toBeVisible();
   });
+
+  for (const { path, query, note, found, tab, width, scheme } of [
+    {
+      path: "/",
+      query: "인댁스",
+      note: "꼭 맞는 결과가 없어 비슷한 결과를 보여 드립니다: 인덱스",
+      found: "인덱스",
+      tab: "기록",
+      width: 390,
+      scheme: "light",
+    },
+    {
+      path: "/en/",
+      query: "docekr",
+      note: "No exact match. Showing similar results for: docker",
+      found: "docker",
+      tab: "Projects",
+      width: 1440,
+      scheme: "dark",
+    },
+  ] as const) {
+    test(`the search of ${path} says what it found instead and counts all of it`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto(path, { waitUntil: "networkidle" });
+      const locale = path === "/" ? "ko" : "en";
+      const { documentCount } = await (
+        await page.request.get(`/search-index.${locale}.json`)
+      ).json();
+      await page.keyboard.press("Control+k");
+      const modal = page.getByRole("dialog");
+      const options = modal.getByRole("option");
+      await expect(options).toHaveCount(documentCount);
+
+      await modal.getByRole("combobox").fill(query);
+      await expect(modal.getByText(note, { exact: true })).toBeVisible();
+      await expect(modal.getByRole("status")).toContainText(note);
+      await expect(modal.locator("mark").first()).toHaveText(
+        new RegExp(`^${found}$`, "i"),
+      );
+      const count = await options.count();
+      await expect(modal.getByRole("status")).toHaveText(
+        new RegExp(` ${count}$`),
+      );
+
+      const { violations } = await new AxeBuilder({ page })
+        .include("dialog[open]")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      expect(violations.map((v) => v.id)).toEqual([]);
+      expect(
+        await modal.evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeLessThanOrEqual(0);
+
+      await modal
+        .getByRole("button", { name: tab, exact: false })
+        .first()
+        .click();
+      expect(await options.count()).toBeGreaterThan(0);
+      expect(await options.count()).toBeLessThanOrEqual(count);
+      await modal.getByRole("combobox").press("Enter");
+      await expect(page).toHaveURL(new RegExp(`/${locale}/(entries|pages)/`));
+    });
+  }
 
   test("the theme toggle syncs the color mode, its meta tag and the cover", async ({
     page,

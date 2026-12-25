@@ -264,6 +264,7 @@ export const enDictionary: BlogDictionary = {
     errorTitle: "The search could not be loaded",
     retryLabel: "Try again",
     resultsPrefix: "Results:",
+    similarPrefix: "No exact match. Showing similar results for:",
     footerHint: "↑↓ Navigate · Enter Open · Esc Close",
   },
   footer: {
