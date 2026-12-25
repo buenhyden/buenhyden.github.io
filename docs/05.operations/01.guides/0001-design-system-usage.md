@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.15.0"
+version: "1.16.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -108,6 +108,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | `UnifiedArchiveCard` · `ArchiveCard`               | `src/components/EntryCard.tsx`                                              | 모든 글 카드는 `EntryCard`를 쓰고, 첫 화면의 대표 글만 `FeaturedEntryCard`를 쓴다. 그림은 글의 `cover`이고, 없으면 `ProceduralPlane`을 주제 색으로 그린다.                           |
 | `SubpageParallaxStage`                             | `ArchiveHubView`, `EntryReaderView`, `ProfileViews`                         | `src/generated/image-manifest.json`의 `.avif`/`.webp` 변형을 `toVariant()`로 전달하고 `DRP` 프로필과 `?from=` 컨텍스트를 유지한다.                                                   |
 | `ReadingToolbar` · `ArticleProse`                  | `ReadingToolbar`는 `EntryReaderView`, `ArticleProse`는 `ProfileViews`에서도 | 글자 크기·링크 복사 도구와 마크다운 본문을 맡는다. 정제한 HTML만 `html`로 넘기고, 화면 문구는 `src/i18n`의 `reader`·`prose`에서 넘긴다.                                              |
+| `EditorialCallout` · `TopicBlock`                  | `EntryReaderView`                                                           | 글 머리말의 `keyPoints`와 `topicBlock`을 그대로 넘긴다. 상자를 직접 만들지 않는다.                                                                                                   |
 | `SectionSubNav` · `ActionButton` · `CheckboxField` | `ProfileViews`, `TravelMaps`, `AdConsent`                                   | 직접 만든 `<button>`·`<input>`을 쓰지 않는다.                                                                                                                                        |
 | `ParallaxStory`                                    | `StoryView`                                                                 | 장면의 이미지, 초점과 문구만 넘긴다. 움직임과 정지 화면은 컴포넌트가 맡는다.                                                                                                         |
 | `PaginationNav` · `SeriesDigestBox`                | `ArchiveHubView`, `EntryReaderView`                                         | 쪽 번호는 주소의 `page`에 두고 `pageOf()`로 범위를 맞춘다. 시리즈는 발행된 글만 `1/4`로 센다.                                                                                        |

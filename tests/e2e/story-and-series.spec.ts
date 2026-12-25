@@ -340,6 +340,30 @@ test.describe("Series", () => {
     await expect(box).toContainText("3/4");
   });
 
+  for (const [slug, isInSeries] of [
+    ["agent-memory-retrieval", true],
+    ["sql-index-design", false],
+  ] as const) {
+    test(`${slug} ends with two other entries of its topic`, async ({
+      page,
+    }) => {
+      await page.goto(`/ko/entries/${slug}/?from=all`);
+      const related = page.getByRole("region", { name: "같은 주제의 글" });
+      await expect(related.getByRole("article")).toHaveCount(2);
+      const parts = page
+        .locator("details", { hasText: "이 글이 속한 시리즈" })
+        .getByRole("link");
+      await expect(parts).toHaveCount(isInSeries ? 4 : 0);
+      const slugsOf = (links: Element[]) =>
+        links.map((a) => a.getAttribute("href")!.split("/")[3]);
+      const shown = await related.getByRole("link").evaluateAll(slugsOf);
+      const left = [slug, ...(await parts.evaluateAll(slugsOf))];
+      expect(shown.filter((item) => left.includes(item))).toEqual([]);
+      await related.getByRole("link").first().click();
+      await expect(page).toHaveURL(new RegExp(`/${shown[0]}/\\?from=all$`));
+    });
+  }
+
   test("the home page counts the parts as 1/4", async ({ page }) => {
     await page.goto("/ko/");
     const series = page.getByRole("region", { name: "연재 시리즈" });
