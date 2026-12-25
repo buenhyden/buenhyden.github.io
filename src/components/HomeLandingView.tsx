@@ -138,6 +138,14 @@ export function HomeLandingView({
       />
 
       <OverlappingDeck>
+        <Link
+          href={`/${locale}/story/`}
+          className="mb-8 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink"
+        >
+          <span>{dict.home.storyLink}</span>
+          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+        </Link>
+
         {/* 1. Latest Chronicles */}
         <section aria-labelledby="home-latest-heading" className="mb-14">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -176,8 +184,7 @@ export function HomeLandingView({
                 nightThumbVariant={toVariant(
                   manifest[entry.cardMedia.nightAssetId],
                 )}
-                dayThumbAlt={entry.title}
-                nightThumbAlt={entry.title}
+                dayThumbAlt=""
                 readLabel={dict.home.readArticle}
               />
             ))}

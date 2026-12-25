@@ -93,7 +93,7 @@ const SCENES: readonly Scene[] = [
   },
 ];
 
-/** The trial story: the blog owns the pictures and the copy, `ParallaxStory` every movement. */
+/** The story: the blog owns the pictures and the copy, `ParallaxStory` every movement. */
 export function StoryView({
   locale,
   dict,

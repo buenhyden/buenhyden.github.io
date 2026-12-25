@@ -141,6 +141,7 @@ function buildSitemapXml({ ko, en }) {
   const bilingualHubs = [
     { koPath: "/ko/", enPath: "/en/" },
     { koPath: "/ko/archive/", enPath: "/en/archive/" },
+    { koPath: "/ko/story/", enPath: "/en/story/" },
     { koPath: "/ko/pages/about/", enPath: "/en/pages/about/" },
     { koPath: "/ko/pages/about/experiences/", enPath: "/en/pages/about/experiences/" },
     { koPath: "/ko/pages/projects/", enPath: "/en/pages/projects/" },

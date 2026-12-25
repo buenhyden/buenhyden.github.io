@@ -1,10 +1,10 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.4.0"
+version: "1.4.1"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-24"
+updated: "2026-12-25"
 artifact_id: "GDE-0002"
 layer: "operations"
 scope:
@@ -80,7 +80,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | `src/app/[locale]/pages/about-projects/[legacySlug]/page.tsx` | `/{ko,en}/pages/about-projects/project-1..14/` | 구 `project-1..14` 슬러그에서 의미 슬러그로의 정적 리다이렉트(`noindex, follow`)                                                                       |
 | `src/app/[locale]/pages/skills/page.tsx`                      | `/{ko,en}/pages/skills/`                       | 6개 기술 도메인 및 3단계 스택(`production`, `personal`, `learning`)                                                                                    |
 | `src/app/[locale]/pages/skills/[slug]/page.tsx`               | `/{ko,en}/pages/skills/[slug]/`                | 도메인 상세 및 연관 프로젝트·게시글 백링크                                                                                                             |
-| `src/app/[locale]/story/page.tsx`                             | `/{ko,en}/story/`                              | 여섯 장면의 시험 이야기 (`StoryView`, `noindex, follow`, 메뉴·사이트맵·검색 제외)                                                                      |
+| `src/app/[locale]/story/page.tsx`                             | `/{ko,en}/story/`                              | 여섯 장면의 이야기 (`StoryView`). 홈의 링크와 사이트맵으로 열고, 메뉴와 사이트 안의 검색에는 없음                                                      |
 | `src/app/[locale]/privacy/page.tsx`                           | `/{ko,en}/privacy/`                            | 정적 블로그 `localStorage`·외부 서비스·분석과 광고 미사용 고지                                                                                         |
 | `src/app/not-found.tsx`                                       | `/404.html`                                    | 존재하지 않거나 은퇴한 구 경로 복구 화면 (`NotFoundView`)                                                                                              |
 

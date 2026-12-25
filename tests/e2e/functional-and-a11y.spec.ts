@@ -41,15 +41,32 @@ test.describe("Functional flows", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     await page.keyboard.press("Control+k");
     const modal = page.getByRole("dialog");
-    const modalSearchbox = modal.getByRole("searchbox");
+    const modalSearchbox = modal.getByRole("combobox");
     await expect(modalSearchbox).toBeVisible();
     // The empty query lists default entries, so first prove the query filters them.
+    await expect(modal.getByRole("option").first()).toBeVisible();
     await modalSearchbox.fill("zzqxjv");
-    await expect(modal.locator("button[data-cmd-idx]")).toHaveCount(0);
+    await expect(modal.getByRole("option")).toHaveCount(0);
     await modalSearchbox.fill("아키텍처를");
-    await expect(modal.locator("button[data-cmd-idx]").first()).toBeVisible();
+    await expect(modal.getByRole("option").first()).toBeVisible();
     await modal.getByRole("button", { name: "검색 닫기" }).click();
     await expect(modal).toBeHidden();
+  });
+
+  test("the search says when its index cannot be loaded and loads it again", async ({
+    page,
+  }) => {
+    const index = "**/search-index.ko.json";
+    await page.route(index, (route) => route.fulfill({ status: 404 }));
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.keyboard.press("Control+k");
+    const modal = page.getByRole("dialog");
+    await expect(modal.getByRole("status")).toHaveText(
+      "검색을 불러오지 못했습니다",
+    );
+    await page.unroute(index);
+    await modal.getByRole("button", { name: "다시 시도" }).click();
+    await expect(modal.getByRole("option").first()).toBeVisible();
   });
 
   test("the theme toggle syncs the color mode, its meta tag and the carousel", async ({
@@ -212,29 +229,21 @@ test.describe("Functional flows", () => {
         .locator(
           "body :is([aria-label], [aria-roledescription], [alt], [placeholder], [title]):not(iframe, .ds-code-scroll)",
         )
-        .evaluateAll((elements) => {
-          // A post may have an English title, and its card picture repeats it.
-          const headings = new Set(
-            [...document.querySelectorAll("h1, h2, h3")].map((heading) =>
-              heading.textContent?.trim(),
-            ),
-          );
-          return elements
-            .flatMap((el) => [
-              ...[
+        .evaluateAll((elements) =>
+          elements
+            .flatMap((el) =>
+              [
                 "aria-label",
                 "aria-roledescription",
+                "alt",
                 "placeholder",
                 "title",
               ].map((name) => el.getAttribute(name) ?? ""),
-              ...[el.getAttribute("alt") ?? ""].filter(
-                (alt) => !headings.has(alt),
-              ),
-            ])
+            )
             .filter(
               (name) => /[A-Za-z]{3}/.test(name) && !/[가-힣]/.test(name),
-            );
-        });
+            ),
+        );
       expect(english).toEqual([]);
       if (label) {
         await expect(page.getByText(label, { exact: true })).toHaveCount(0);
@@ -411,19 +420,14 @@ base.describe("WCAG 2.1 A/AA", () => {
     "/en/privacy/",
   ]) {
     base(
-      `has zero critical or consumer-owned serious axe violations on ${route}`,
+      `has zero critical or serious axe violations on ${route}`,
       async ({ page }) => {
         await page.goto(route, { waitUntil: "networkidle" });
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
           .analyze();
-        // `label-content-name-mismatch` finds the topic cards of the home page: the package names them
-        // "Daily (1 / 6)", without their visible text. Every other critical or serious violation fails.
-        const upstreamTrackedSerious = new Set(["label-content-name-mismatch"]);
         const blocking = results.violations.filter(
-          (v) =>
-            v.impact === "critical" ||
-            (v.impact === "serious" && !upstreamTrackedSerious.has(v.id)),
+          (v) => v.impact === "critical" || v.impact === "serious",
         );
         expect(
           blocking,

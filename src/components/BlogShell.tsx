@@ -27,6 +27,7 @@ import {
   SiteFooterTopButton,
   WebThemeProvider,
   useDesignSystemTheme,
+  useSearchShortcut,
   type CommandPaletteGroup,
   type CommandPaletteItem,
 } from "@buenhyden/design-system";
@@ -110,7 +111,8 @@ function BlogShellInner({
   const [searchIndex, setSearchIndex] =
     useState<ClientStaticSearchIndex | null>(null);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
-  const [readingProgress, setReadingProgress] = useState<number | null>(null);
+  const [indexFailed, setIndexFailed] = useState(false);
+  const shortcutHint = useSearchShortcut(() => setPaletteOpen((prev) => !prev));
 
   // Sync document language on mount & change
   useEffect(() => {
@@ -141,63 +143,29 @@ function BlogShellInner({
     }
   }, []);
 
-  // Reading progress hairline on article reader routes
-  useEffect(() => {
-    const isEntryRoute = /\/entries\/[^/]+/.test(pathname);
-    if (!isEntryRoute) {
-      setReadingProgress(null);
-      return;
-    }
-    const updateProgress = () => {
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight <= 0) {
-        setReadingProgress(0);
-        return;
-      }
-      const ratio = Math.min(1, Math.max(0, window.scrollY / docHeight));
-      setReadingProgress(ratio);
-    };
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
-    return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
-    };
-  }, [pathname]);
-
-  // Cmd+K / Ctrl+K shortcut to open CommandPaletteModal
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setPaletteOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
   // Lazy-load ONLY the active locale static search index when CommandPaletteModal opens
   useEffect(() => {
-    if (!paletteOpen) return;
-    if (searchIndex && searchIndex.locale === locale) return;
+    if (!paletteOpen) {
+      // Opening the palette again tries again.
+      setIndexFailed(false);
+      return;
+    }
+    if (indexFailed || searchIndex?.locale === locale) return;
     let cancelled = false;
     fetch(`/search-index.${locale}.json`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: ClientStaticSearchIndex | null) => {
-        if (!cancelled && data && data.locale === locale) {
-          setSearchIndex(data);
-        }
+        if (cancelled) return;
+        if (data?.locale === locale) setSearchIndex(data);
+        else setIndexFailed(true);
       })
       .catch(() => {
-        // fail quietly
+        if (!cancelled) setIndexFailed(true);
       });
     return () => {
       cancelled = true;
     };
-  }, [paletteOpen, locale, searchIndex]);
+  }, [paletteOpen, locale, searchIndex, indexFailed]);
 
   const handleSelectLocale = useCallback(
     (code: string) => {
@@ -372,7 +340,7 @@ function BlogShellInner({
       <FloatingNavUtilityZone>
         <FloatingNavSearchButton
           label={dict.nav.searchLabel}
-          shortcutHint={dict.nav.searchShortcut}
+          shortcutHint={shortcutHint}
           onClick={() => setPaletteOpen(true)}
         />
         <div className="hidden md:block">
@@ -399,9 +367,7 @@ function BlogShellInner({
           </section>
         </FloatingNavMobileDialog>
       </FloatingNavUtilityZone>
-      {readingProgress !== null && (
-        <FloatingNavReadingHairline progress={readingProgress} />
-      )}
+      {/\/entries\/[^/]+/.test(pathname) && <FloatingNavReadingHairline />}
     </FloatingNavRoot>
   );
 
@@ -608,6 +574,18 @@ function BlogShellInner({
         }}
         noResultsTitle={(q) => `${dict.search.noResultsPrefix} "${q}"`}
         noResultsHint={dict.search.noResultsHint}
+        status={
+          searchIndex?.locale === locale
+            ? "ready"
+            : indexFailed
+              ? "error"
+              : "loading"
+        }
+        loadingLabel={dict.search.loadingLabel}
+        errorTitle={dict.search.errorTitle}
+        retryLabel={dict.search.retryLabel}
+        onRetry={() => setIndexFailed(false)}
+        resultsLabel={(count) => `${dict.search.resultsPrefix} ${count}`}
         footerLeftHint={dict.search.footerHint}
         footerRightSummary={`${searchItems.length} · ${locale.toUpperCase()}`}
         ariaLabel={dict.nav.searchLabel}

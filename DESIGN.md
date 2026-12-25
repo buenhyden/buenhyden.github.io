@@ -17,16 +17,16 @@ All shared visual tokens, layout primitives, editorial cards, parallax stages,
 floating navigation, command palette, and footer chrome are consumed from the
 `@buenhyden/design-system` package from GitHub Packages:
 
-- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.4.0` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
+- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.7.0` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
 - Active stylesheets mounted in `src/app/globals.css` (with `@source "../../node_modules/@buenhyden/design-system/dist"`):
   - `@buenhyden/design-tokens/css/typography-maruburi.css` (`MaruBuri` 400/600 + optical Latin `Newsreader` headings)
   - `@buenhyden/design-tokens/css/tailwind-theme.css` (canonical Tailwind v4 `@custom-variant dark`, `@theme inline` `--nb-*` semantic/surface/ink/category/status token mapping, and `[data-density="compact"]`)
   - `@buenhyden/design-tokens/css/themes/blog.css` (35mm daylight paper & midnight film skin, `[data-skin="blog"]`)
   - `@buenhyden/design-system/styles/site-base.css` (page defaults: canvas and ink colors, sans font, `overflow-x: clip`, focus ring, and the scroll offset under the floating navigation)
-  - `@buenhyden/design-system/styles/parallax-motion.css` (3-plane opposing pointer parallax, reading hairline, scroll-driven inline fade, native `<dialog>`/`popover`, and reduced-motion guards)
+  - `@buenhyden/design-system/styles/parallax-motion.css` (3-plane opposing pointer parallax, scroll-driven inline fade, native `<dialog>`/`popover`, and reduced-motion guards)
   - `@buenhyden/design-system/styles/prose.css` (`.ds-prose`, `.reader-article-prose`, `[data-reader-size]` scale, and Shiki `--shiki-light`/`--shiki-dark` code blocks)
   - `@buenhyden/design-system/styles/print-reader.css` (clean article printing)
-- `src/app/globals.css` holds only these imports and one temporary rule for the story copy on portrait tablets (GDE-0001). `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
+- `src/app/globals.css` holds only these imports. `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
 - Small text that the site styles uses the ink tokens (`text-ink`, `text-ink-secondary`, `text-ink-muted`). There, accent and category colors mark only icons, borders, and soft backgrounds, because their light values do not all reach 4.5:1. Links in article bodies follow the same rule: `prose.css` gives the text the ink color and only the underline the category color.
 
 ## 2. Typography & Reading Accessibility
@@ -48,9 +48,10 @@ floating navigation, command palette, and footer chrome are consumed from the
   - On mobile touch viewports (`< 640px`), `PortalWindowCarousel` natively hides side arrow buttons (`hidden sm:inline-flex`) so cards (`w-[min(17.5rem,86%)] sm:w-[18.25rem]`) snap-scroll cleanly without clipping copy while hinting the adjacent slide.
   - Below-the-fold sections use `.nb-cv-auto` (`content-visibility: auto; contain-intrinsic-size`) to reduce initial main-thread rendering cost without CLS.
 
-- **Trial Story (`src/components/StoryView.tsx`, `/[locale]/story/`)**:
+- **Story (`src/components/StoryView.tsx`, `/[locale]/story/`)**:
   - Six scenes of three planes in the order house, desk, workshop, sea, room, terrace. The blog supplies pictures, focal points and copy; `ParallaxStory` owns every movement. The camera moves forward only: through a window, past a pillar or through a pair of doors.
   - Copy stands on a calm part of the picture (sky or wall) without a shadow or a box behind it, and passes 4.5:1 by day and night at 375px, 768px and 1440px. On portrait screens it moves to the top left, into the sky or onto the wall.
+  - The home page keeps its cover and links to the story with one line of text directly below it.
   - The menu is hidden over the opening frame and returns with the scroll. With reduced motion, without JavaScript and in print the scenes are stacked as stills.
 
 ## 4. Navigation, Chrome & Theme Continuity
