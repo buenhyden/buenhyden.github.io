@@ -1,6 +1,6 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.3.1"
+version: "1.3.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -100,12 +100,12 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 - **PR 제목 검사(`Validate PR title`)가 실패함**: PR 제목이 Conventional Commits(`<type>(<scope>): <description>`) 형식을 벗어나거나 75자를 초과한 경우입니다(Dependabot PR은 200자까지 허용).
 - **`[publication-path-gate]` 오류로 `changes` 잡이 실패함**: `publication/*` 브랜치에 `content/**`, `public/images/content/**`, `config/taxonomy/**` 이외의 코드·설정·문서 파일이 포함된 경우입니다.
 - **GitHub에서 `dev -> main` 머지 커밋이 거부됨**: `main` 브랜치 보호 규칙에 `Require linear history`가 켜져 있으면 병합 커밋(`--merge`)이 거부될 수 있습니다.
-- **본문을 고친 뒤 검사가 `skipped`로 보임**: 본문만 고치면 `ci.yml`은 아무 job도 실행하지 않습니다. 이름이 `github.event.action`으로 시작하는 건너뛴 항목도 함께 보입니다. 필수 검사 `ci`의 이전 결과는 성공이든 실패든 그대로 유지됩니다. `main` 대상 PR의 짧은 `validate`는 본문 편집에도 다시 돕니다.
+- **본문을 고쳤는데 CI가 다시 돎**: 제목, 대상 브랜치, 본문 가운데 무엇을 고쳐도 전체 검사가 새로 돌고 진행 중인 실행은 취소됩니다. 고칠 내용을 모아 한 번에 고칩니다.
 - **리뷰 에이전트 실행 시 포맷팅 관련 잡음이 반복됨**: 로컬 `.husky/pre-commit`이나 `npm run format:check` 결과를 전달하지 않고 리뷰를 요청한 경우입니다.
 
 ##### Next Action
 
-1. PR 제목 실패 시 GitHub에서 제목을 75자 이내 Conventional Commits로 고칩니다. 제목이나 대상 브랜치를 바꾸면 CI가 새로 실행되고, 본문만 바꾸면 실행되지 않습니다. 이전 실행을 재실행하면 옛 제목을 다시 검사하므로 새 실행의 결과를 봅니다.
+1. PR 제목 실패 시 GitHub에서 제목을 75자 이내 Conventional Commits로 고칩니다. 제목이나 대상 브랜치를 바꾸면 CI가 새로 실행됩니다. 이전 실행을 재실행하면 옛 제목을 다시 검사하므로 새 실행의 결과를 봅니다.
 2. `publication/*` 경로 위반 시 비허용 파일을 별도 `feature/* -> dev` PR로 분리하고 게시 브랜치에서 제거합니다.
 3. `main` 보호 규칙의 `Require linear history` 충돌이 발생하면 운영자 승인 하에 저장소 설정(`Settings -> Branches -> main`)에서 `Require linear history`를 해제해 `WS-PRC-0004`의 merge-commit 정책과 일치시킵니다.
 4. 에이전트 리뷰 요청 시 이미 통과한 CI/로컬 검사 결과(`lint`, `format:check`, `typecheck`, `test:*`)를 입력 컨텍스트로 전달해 기계적 재검사를 방지합니다.

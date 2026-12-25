@@ -415,35 +415,6 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   );
 });
 
-test("a description edit runs no CI job and leaves the required check alone", () => {
-  const ci = read(path.resolve(scriptDir, "../workflows/ci.yml"));
-  const descriptionEdit =
-    "github.event.action == 'edited' && !github.event.changes.title && !github.event.changes.base";
-  const jobs = Object.fromEntries(extractJobBlocks(ci));
-  // Its own group: it must not cancel the checks that are still running.
-  assert.ok(
-    ci.includes(
-      `\n  group: ci-\${{ github.event.pull_request.number || github.ref }}\${{ ${descriptionEdit} && '-description' || '' }}\n`,
-    ),
-  );
-  assert.ok(jobs.changes.includes(`\n    if: \${{ !(${descriptionEdit}) }}\n`));
-  assert.ok(
-    jobs.ci.includes(`\n    if: \${{ always() && !(${descriptionEdit}) }}\n`),
-  );
-  // GitHub reports a skipped job as a success, so it must not be named `ci`.
-  assert.ok(
-    jobs.ci.includes(
-      `\n    name: \${{ ${descriptionEdit} && 'ci (description edit)' || 'ci' }}\n`,
-    ),
-  );
-  // Every other job is skipped with `changes`, unless it ignores a skipped need.
-  for (const [id, block] of Object.entries(jobs)) {
-    if (id === "changes" || id === "ci") continue;
-    assert.match(block, /\n {4}needs: changes\n/, id);
-    assert.doesNotMatch(block, /always\(\)|cancelled\(\)|failure\(\)/, id);
-  }
-});
-
 test("only a publication pull request leaves out the story matrix", () => {
   const ci = read(path.resolve(scriptDir, "../workflows/ci.yml"));
   assert.match(

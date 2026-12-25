@@ -11,7 +11,7 @@
 ## 리뷰
 
 <!-- 등급은 CI의 "CI Tier Routing & PR Review Triage" 요약이 정한 최소 등급 이상으로 고릅니다.
-     Low는 리뷰어에 "자가 점검"만 적고 아래 두 줄을 지웁니다. 본문만 고치면 CI는 다시 돌지 않습니다.
+     Low는 리뷰어에 "자가 점검"만 적고 아래 두 줄을 지웁니다. 본문을 고칠 때마다 CI가 다시 돌므로 한 번에 고칩니다.
      등급별 필요한 리뷰: docs/05.operations/01.guides/0003-code-review-and-pr-guide.md -->
 
 - 위험 등급: Low / Medium / High
