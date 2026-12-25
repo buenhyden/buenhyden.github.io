@@ -252,6 +252,13 @@ test.describe("Story page", () => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ colorScheme: "dark" });
       await page.goto(`/${locale}/story/?p=0`);
+      // The night pictures arrive with the script.
+      await page.waitForFunction(
+        () =>
+          document.querySelector<HTMLElement>("[data-ds-stage]")?.dataset
+            .qaLockedProgress !== undefined,
+      );
+      await expectStacked(page);
       await page.locator(SCENES).evaluateAll((scenes) =>
         Promise.all(
           scenes.flatMap((scene) =>
@@ -263,9 +270,10 @@ test.describe("Story page", () => {
         ),
       );
       const measured = await measureTextContrast(page);
+      // Only the text of a scene has a deviation: six titles and five lines under them, less the cover.
       expect(
-        measured.filter(({ selector }) => selector).length,
-      ).toBeGreaterThan(11);
+        measured.filter(({ deviation }) => deviation !== undefined),
+      ).toHaveLength(10);
       expect(textProblems(measured)).toEqual([]);
     });
   }
