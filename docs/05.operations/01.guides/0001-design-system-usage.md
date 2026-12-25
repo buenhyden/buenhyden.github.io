@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.14.1"
+version: "1.14.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -39,7 +39,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ### 입력과 전제
 
 - 저장소 루트에서 Node.js 26(`.nvmrc` 기준)과 설치된 의존성(`npm ci`)이 준비되어 있어야 합니다.
-- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.4.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
+- 패키지 연결: 루트 `package.json`이 `@buenhyden/design-system`과 `@buenhyden/design-tokens`를 같은 버전(`3.7.0`)으로 고정합니다. `.npmrc`는 `@buenhyden` 범위를 GitHub Packages로 보냅니다.
 - 설치 토큰: 로컬에서는 `read:packages` 권한만 가진 개인 토큰(classic)이 필요합니다. 등록과 설치는 아래 [로컬 설치 절차](#7-로컬-설치-절차)를 따릅니다. 저장소에는 넣지 않습니다. CI는 실행마다 발급되는 `github.token`을 쓰므로 secret 등록이 필요 없습니다. 두 패키지의 설정(Manage Actions access)에 이 저장소의 읽기 권한이 있어야 합니다.
 - 외부 포크의 PR은 비공개 패키지를 설치할 수 없어 CI가 실패합니다. 운영자가 내용을 검토한 뒤 저장소 안의 브랜치로 옮겨 실행합니다.
 - 스타일 진입점: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/BlogShell.tsx`가 현재 소비 경계입니다.
@@ -80,7 +80,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 @source "../../node_modules/@buenhyden/design-system/dist";
 ```
 
-- **역할 분리**: Tailwind v4 `@theme inline`·`@custom-variant dark`는 `tailwind-theme.css`가, 기본 3-평면 반대방향 포인터 시차(`.ds-plane`)·독서 진행률 헤어라인(`.nb-reading-progress`)·인라인 스크롤 그림자(`.nb-scroll-fade-right`)·네이티브 `<dialog>`/`popover` 전환·`prefers-reduced-motion` 가드는 `parallax-motion.css`가, 페이지 기본값(배경·글자색, 글꼴, `:focus-visible`, `overflow-x: clip`, `scroll-padding-top`)은 `site-base.css`가, 본문 산문·`[data-reader-size]`·Shiki 이중 테마·한국어 줄바꿈·표 가로 스크롤 규칙은 `prose.css`가 소유합니다. `src/app/globals.css`에는 import만 두고 사이트 고유 규칙을 쓰지 않습니다.
+- **역할 분리**: Tailwind v4 `@theme inline`·`@custom-variant dark`는 `tailwind-theme.css`가, 기본 3-평면 반대방향 포인터 시차(`.ds-plane`)·인라인 스크롤 그림자(`.nb-scroll-fade-right`)·네이티브 `<dialog>`/`popover` 전환·`prefers-reduced-motion` 가드는 `parallax-motion.css`가, 페이지 기본값(배경·글자색, 글꼴, `:focus-visible`, `overflow-x: clip`, `scroll-padding-top`)은 `site-base.css`가, 본문 산문·`[data-reader-size]`·Shiki 이중 테마·한국어 줄바꿈·표 가로 스크롤 규칙은 `prose.css`가 소유합니다. `src/app/globals.css`에는 import만 두고 사이트 고유 규칙을 쓰지 않습니다.
 - **분리 스킨 금지**: `@buenhyden/design-tokens/css/themes/business.css`와 `service.css`는 이 공개 블로그 저장소에서 import하지 않습니다.
 
 ###### 2. 웹폰트 로딩 계약 (`src/app/layout.tsx`, `src/app/globals.css`)
@@ -99,18 +99,18 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ###### 4. 핵심 프리미티브 활용 규칙
 
-| 프리미티브                                         | 소비 위치                                                                   | 지켜야 할 계약                                                                                                                                        |
-| :------------------------------------------------- | :-------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CanonicalShell`                                   | `src/components/BlogShell.tsx`                                              | 내부에 `<main id="main-content" tabIndex={-1}>`를 이미 렌더링하므로 자식으로 `<main>`을 중첩하지 않고 `<div>`를 사용한다.                             |
-| `FloatingNav` + `CommandPaletteModal`              | `src/components/BlogShell.tsx`                                              | 3-Zone 헤더(`기록 ▾`, `소개 ▾`, `🔍 ⌘K`, `KO/EN`, `☀️/🌙`), 독서 진행률 헤어라인, 검색 입력 `aria-label` 접근성 이름을 유지한다.                      |
-| `WindowParallaxHero`                               | `src/components/HomeLandingView.tsx`                                        | `planes.{horizon,midplane,foreground}`에 낮/밤 쌍(`01~06`)을 연결하고, 장식적 eyebrow·하단 메타 스트립·스크롤 큐는 생략한다.                          |
-| `PortalWindowCarousel`                             | `src/components/HomeLandingView.tsx`                                        | 6개 주제 낮/밤 쌍(`07~14`, `35~38`)을 연결하며, `<= 639px` 모바일에서는 좌우 화살표를 숨기고 카드 폭 `min(17.5rem, 86%)` 스냅 스크롤로 잘림을 막는다. |
-| `UnifiedArchiveCard` · `SubpageParallaxStage`      | `ArchiveHubView`, `EntryReaderView`, `ProfileViews`                         | `src/generated/image-manifest.json`의 `.avif`/`.webp` 변형을 `toVariant()`로 전달하고 `DRP` 프로필과 `?from=` 컨텍스트를 유지한다.                    |
-| `ReadingToolbar` · `ArticleProse`                  | `ReadingToolbar`는 `EntryReaderView`, `ArticleProse`는 `ProfileViews`에서도 | 글자 크기·링크 복사 도구와 마크다운 본문을 맡는다. 정제한 HTML만 `html`로 넘기고, 화면 문구는 `src/i18n`의 `reader`·`prose`에서 넘긴다.               |
-| `SectionSubNav` · `ActionButton` · `CheckboxField` | `ProfileViews`, `TravelMaps`, `AdConsent`                                   | 직접 만든 `<button>`·`<input>`을 쓰지 않는다.                                                                                                         |
-| `ParallaxStory`                                    | `StoryView`                                                                 | 장면의 이미지, 초점과 문구만 넘긴다. 움직임과 정지 화면은 컴포넌트가 맡는다.                                                                          |
-| `PaginationNav` · `SeriesDigestBox`                | `ArchiveHubView`, `EntryReaderView`                                         | 쪽 번호는 주소의 `page`에 두고 `pageOf()`로 범위를 맞춘다. 시리즈는 발행된 글만 `1/4`로 센다.                                                         |
-| `SiteFooter`                                       | `src/components/BlogShell.tsx`                                              | 개인 블로그 경계 유지를 위해 `businessInfo={undefined}`를 유지한다.                                                                                   |
+| 프리미티브                                         | 소비 위치                                                                   | 지켜야 할 계약                                                                                                                                                                  |
+| :------------------------------------------------- | :-------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `CanonicalShell`                                   | `src/components/BlogShell.tsx`                                              | 내부에 `<main id="main-content" tabIndex={-1}>`를 이미 렌더링하므로 자식으로 `<main>`을 중첩하지 않고 `<div>`를 사용한다.                                                       |
+| `FloatingNav` + `CommandPaletteModal`              | `src/components/BlogShell.tsx`                                              | 3-Zone 헤더(`기록 ▾`, `소개 ▾`, `🔍 ⌘K`, `KO/EN`, `☀️/🌙`), 독서 진행률 헤어라인(`FloatingNavReadingHairline`, `progress` 없이), 검색 입력 `aria-label` 접근성 이름을 유지한다. |
+| `WindowParallaxHero`                               | `src/components/HomeLandingView.tsx`                                        | `planes.{horizon,midplane,foreground}`에 낮/밤 쌍(`01~06`)을 연결하고, 장식적 eyebrow·하단 메타 스트립·스크롤 큐는 생략한다.                                                    |
+| `PortalWindowCarousel`                             | `src/components/HomeLandingView.tsx`                                        | 6개 주제 낮/밤 쌍(`07~14`, `35~38`)을 연결하며, `<= 639px` 모바일에서는 좌우 화살표를 숨기고 카드 폭 `min(17.5rem, 86%)` 스냅 스크롤로 잘림을 막는다.                           |
+| `UnifiedArchiveCard` · `SubpageParallaxStage`      | `ArchiveHubView`, `EntryReaderView`, `ProfileViews`                         | `src/generated/image-manifest.json`의 `.avif`/`.webp` 변형을 `toVariant()`로 전달하고 `DRP` 프로필과 `?from=` 컨텍스트를 유지한다.                                              |
+| `ReadingToolbar` · `ArticleProse`                  | `ReadingToolbar`는 `EntryReaderView`, `ArticleProse`는 `ProfileViews`에서도 | 글자 크기·링크 복사 도구와 마크다운 본문을 맡는다. 정제한 HTML만 `html`로 넘기고, 화면 문구는 `src/i18n`의 `reader`·`prose`에서 넘긴다.                                         |
+| `SectionSubNav` · `ActionButton` · `CheckboxField` | `ProfileViews`, `TravelMaps`, `AdConsent`                                   | 직접 만든 `<button>`·`<input>`을 쓰지 않는다.                                                                                                                                   |
+| `ParallaxStory`                                    | `StoryView`                                                                 | 장면의 이미지, 초점과 문구만 넘긴다. 움직임과 정지 화면은 컴포넌트가 맡는다.                                                                                                    |
+| `PaginationNav` · `SeriesDigestBox`                | `ArchiveHubView`, `EntryReaderView`                                         | 쪽 번호는 주소의 `page`에 두고 `pageOf()`로 범위를 맞춘다. 시리즈는 발행된 글만 `1/4`로 센다.                                                                                   |
+| `SiteFooter`                                       | `src/components/BlogShell.tsx`                                              | 개인 블로그 경계 유지를 위해 `businessInfo={undefined}`를 유지한다.                                                                                                             |
 
 이야기 페이지(`/[locale]/story/`)를 고칠 때는 다음을 따릅니다.
 
@@ -127,7 +127,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 본문 링크는 3.2.0부터 `prose.css`가 글자에 본문색을, 밑줄에만 분류색을 씁니다. 그래서 axe의 명암비 검사에 본문 링크의 예외가 없습니다.
 
-패키지 부품의 라벨 prop(`label`, `ariaLabel` 등)은 넘기지 않으면 영어 기본값이 나옵니다. 타입 검사와 `hy-ds-guard`는 이를 알려 주지 않으므로, 부품을 쓸 때 라벨 prop을 확인하고 `src/i18n`의 번역한 값을 넘깁니다. 입력하거나 펼쳐야 나오는 상태의 라벨도 확인합니다. E2E는 한국어 홈(낮과 밤), 아카이브(검색어를 넣은 상태), 프로젝트 목록과 상세 하나, 글 하나에서 한글이 없는 이름을 찾으면 실패합니다. 그림의 `alt`가 화면의 제목과 같으면 영문이어도 허용합니다. 다른 화면과 본문 글자는 정해 둔 라벨만 보므로 직접 확인합니다. 예외는 하나입니다. 코드 블록의 이름은 `python` 같은 언어 이름이라 검사하지 않습니다.
+패키지 부품의 라벨 prop(`label`, `ariaLabel` 등)은 넘기지 않으면 영어 기본값이 나옵니다. 타입 검사와 `hy-ds-guard`는 이를 알려 주지 않으므로, 부품을 쓸 때 라벨 prop을 확인하고 `src/i18n`의 번역한 값을 넘깁니다. 입력하거나 펼쳐야 나오는 상태의 라벨도 확인합니다. E2E는 한국어 홈(낮과 밤), 아카이브(검색어를 넣은 상태), 프로젝트 목록과 상세 하나, 글 하나에서 한글이 없는 이름을 찾으면 실패합니다. 다른 화면과 본문 글자는 정해 둔 라벨만 보므로 직접 확인합니다. 예외는 하나입니다. 코드 블록의 이름은 `python` 같은 언어 이름이라 검사하지 않습니다.
 
 ###### 6. 디자인 시스템 버전 갱신 절차
 
@@ -183,8 +183,8 @@ npm run test:e2e
 3. 두 패키지를 읽을 수 있는지 확인합니다. 버전과 해시가 나와야 합니다.
 
    ```bash
-   npm view @buenhyden/design-tokens@3.4.0 version dist.integrity
-   npm view @buenhyden/design-system@3.4.0 version dist.integrity
+   npm view @buenhyden/design-tokens@3.7.0 version dist.integrity
+   npm view @buenhyden/design-system@3.7.0 version dist.integrity
    ```
 
 4. 실행 중인 개발 서버를 끄고 lockfile대로 설치합니다. `npm ci`는 `node_modules`를 지우고 다시 만들며, 받은 파일의 해시가 lockfile과 다르면 멈춥니다.

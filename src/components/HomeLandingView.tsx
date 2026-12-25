@@ -184,8 +184,7 @@ export function HomeLandingView({
                 nightThumbVariant={toVariant(
                   manifest[entry.cardMedia.nightAssetId],
                 )}
-                dayThumbAlt={entry.title}
-                nightThumbAlt={entry.title}
+                dayThumbAlt=""
                 readLabel={dict.home.readArticle}
               />
             ))}

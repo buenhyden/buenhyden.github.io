@@ -23,7 +23,6 @@ export const koDictionary: BlogDictionary = {
     aboutSectionHeading: "프로필과 작업",
     searchLabel: "검색",
     searchPlaceholder: "제목, 태그, 헤딩, 본문 검색 (조사 자동 제거)…",
-    searchShortcut: "⌘K",
     themeToggleLabel: "조명 테마 전환",
     primaryLabel: "주 메뉴",
     localeSectionLabel: "언어 에디션",
@@ -246,6 +245,10 @@ export const koDictionary: BlogDictionary = {
     noResultsPrefix: "검색 결과가 없습니다:",
     noResultsHint:
       "다른 키워드를 입력하거나 띄어쓰기 단위를 줄여 다시 검색해 보세요.",
+    loadingLabel: "검색을 준비하고 있습니다…",
+    errorTitle: "검색을 불러오지 못했습니다",
+    retryLabel: "다시 시도",
+    resultsPrefix: "검색 결과:",
     footerHint: "↑↓ 이동 · Enter 열기 · Esc 닫기",
   },
   footer: {
