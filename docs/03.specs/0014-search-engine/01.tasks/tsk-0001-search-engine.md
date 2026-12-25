@@ -1,6 +1,6 @@
 ---
 title: "사이트 검색의 교체 실행"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "completed"
 owner: "frontend-implementer"
@@ -57,6 +57,7 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 배포 전 독립 리뷰(커밋 `d5624b9d46`)는 닫히지 않은 주석이나 짝이 맞지 않는 백틱이 있으면 주석이 색인에 남을 수 있다고 지적했습니다. `a16efde4ca`에서 색인의 본문을 글 화면과 같은 해석기로 읽게 했습니다. 그래서 하이픈이 든 낱말, `user_id` 같은 이름, 굵은 글자 뒤의 조사도 화면에 보이는 대로 남습니다. 낱말 19개를 두 언어에서 찾은 결과의 수는 전과 같습니다. 고친 부분은 독립 리뷰를 받지 않았습니다.
 - 공개된 사이트에서 초성 `ㅌㄹㅈㅅ`과 `structuredContent`로 맞는 글을 찾는 것을 확인했습니다.
 - PR #240의 독립 리뷰는 각주 표시가 낱말을 둘로 나눈다고 지적했습니다. `1777dd862a`에서 고쳤습니다. 아무 데서도 부르지 않은 각주는 화면에 나오지 않지만 색인에는 남습니다. 지금 각주를 쓴 글은 없습니다.
+- 커밋 `1777dd862a`만 따로 독립 리뷰했고 막는 문제가 없었습니다. 뒤로 가기 테스트가 글자 크기가 실제로 커졌는지 먼저 확인하지 않는다는 작은 지적 한 건은 남겼습니다.
 
 ##### Blockers and Decisions
 
@@ -66,6 +67,7 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - `.agents/skills/api-doc-standards/SKILL.md`의 색인 설명에 없어진 `weights`가 남아 있습니다. 이 작업의 쓰기 범위 밖이라 고치지 않았습니다.
 - 옛 검색의 설정(`weights`, `koreanParticleStripping`, `multiTokenOperator`, `maxResults`)이 `config/site/site.config.json`과 그 스키마에 남아 있습니다. 읽는 코드는 없습니다. 승인된 쓰기 범위 밖이라 고치지 않았습니다.
 - 위의 옛 설정은 운영자의 승인(2026-12-26)을 받아 커밋 `47a0c05425`에서 지웠습니다.
+- 운영자는 2026-12-26에 "별도 로컬 브랜치에서 검사기의 허용 목록에 DESIGN.md와 PRODUCT.md를 더해 두 Spec을 완료로 바꾼다"고 지시했습니다. Registry의 `promotion.owner_roots`에 두 문서를 더하고 이 Task를 완료로 바꿨습니다.
 - 배포 전에 열어 둔 탭은 옛 코드로 새 색인을 받으므로, 검색어를 치면 화면이 오류로 바뀔 수 있습니다. 새로고침하면 돌아옵니다. 색인의 주소를 바꾸면 막을 수 있지만 Spec이 주소를 그대로 두기로 했습니다.
 
 #### Verification Evidence
@@ -87,6 +89,8 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0014-TSK-0001-EV-0011 | SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004                                       | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `5d35abe727`, 디자인 시스템 3.8.0                        | Vitest               | `npm run lint`, `npm run typecheck`, `npm run validate:config-contracts`, `npm run validate:public-copy`, `npm run test:unit` (154개 통과), `npm run test:contracts` (38개 통과), `npm run test:integration` (24개 통과)                                                                | 0    | PASS    | [content-loader.unit.test.ts](../../../../tests/unit/content-loader.unit.test.ts)        | true     | none                       |
 | SPEC-0014-TSK-0001-EV-0012 | SPEC-0014-AC-0001, SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004, SPEC-0014-AC-0005 | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `96bafab9b4`, 실제 글로 만든 색인                        | Vitest               | `npm run lint`, `npm run typecheck`, `npm run test:unit` (181개 통과), `npm run test:contracts` (39개 통과), `npm run test:integration` (24개 통과), `npm run validate:public-copy`, `npm run build:ci`, `npm run verify:export`                                                        | 0    | PASS    | [content-loader.unit.test.ts](../../../../tests/unit/content-loader.unit.test.ts)        | true     | SPEC-0014-TSK-0001-EV-0001 |
 | SPEC-0014-TSK-0001-EV-0013 | SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004, SPEC-0014-AC-0006                    | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `96bafab9b4`를 빌드한 `out/`                             | Playwright, Chromium | `npm run test:e2e` (122개 통과)                                                                                                                                                                                                                                                         | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)         | true     | SPEC-0014-TSK-0001-EV-0002 |
+| SPEC-0014-TSK-0001-EV-0014 | SPEC-0014-AC-0001, SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004, SPEC-0014-AC-0005 | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `1777dd862a`, 실제 글로 만든 색인                        | Vitest               | `npm run lint`, `npm run typecheck`, `npm run test:unit` (181개 통과), `npm run test:contracts` (39개 통과), `npm run test:integration` (24개 통과), `npm run validate:config-contracts`, `npm run validate:public-copy`, `npm run build:ci`, `npm run verify:export`                   | 0    | PASS    | [content-loader.unit.test.ts](../../../../tests/unit/content-loader.unit.test.ts)        | true     | none                       |
+| SPEC-0014-TSK-0001-EV-0015 | SPEC-0014-AC-0002, SPEC-0014-AC-0003, SPEC-0014-AC-0004, SPEC-0014-AC-0006                    | SPEC-0014-PLAN-0001-WU-0001 | automated | 커밋 `1777dd862a`을 빌드한 `out/`                             | Playwright, Chromium | `npm run test:e2e` (123개 통과)                                                                                                                                                                                                                                                         | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)         | true     | none                       |
 
 ##### Resolution Links
 
@@ -98,16 +102,17 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 | Criterion         | Intent | Acceptance | Evidence                   | Decision                                                                               | Accepted By | Current Owner      | Reassigned To |
 | ----------------- | ------ | ---------- | -------------------------- | -------------------------------------------------------------------------------------- | ----------- | ------------------ | ------------- |
-| SPEC-0014-AC-0001 | accept | accepted   | SPEC-0014-TSK-0001-EV-0012 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0002 | accept | accepted   | SPEC-0014-TSK-0001-EV-0013 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0003 | accept | accepted   | SPEC-0014-TSK-0001-EV-0013 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0004 | accept | accepted   | SPEC-0014-TSK-0001-EV-0013 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0005 | accept | accepted   | SPEC-0014-TSK-0001-EV-0012 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
-| SPEC-0014-AC-0006 | accept | accepted   | SPEC-0014-TSK-0001-EV-0013 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0001 | accept | accepted   | SPEC-0014-TSK-0001-EV-0014 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0002 | accept | accepted   | SPEC-0014-TSK-0001-EV-0015 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0003 | accept | accepted   | SPEC-0014-TSK-0001-EV-0015 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0004 | accept | accepted   | SPEC-0014-TSK-0001-EV-0015 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0005 | accept | accepted   | SPEC-0014-TSK-0001-EV-0014 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
+| SPEC-0014-AC-0006 | accept | accepted   | SPEC-0014-TSK-0001-EV-0015 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0014-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
 - 운영자가 2026-12-26에 여섯 기준을 수용했습니다. 이 행은 이 기록을 담은 PR이 병합될 때 효력이 생깁니다. 아래는 알려진 제한입니다.
+- 운영자가 수용한 것은 공개된 결과(커밋 `d5624b9d46`의 내용)입니다. 그 뒤의 수정은 아직 공개되지 않았고, 기준의 증거는 수정 뒤의 실행을 가리킵니다.
 - 실제 방문자의 검색으로 확인한 것이 아닙니다.
 - 390px에서 탭을 고른 채 검색어를 바꾸면 고른 탭이 탭 줄의 보이는 자리 밖으로 밀릴 수 있습니다. `기록`을 고르고 `Kubernetes`를 찾을 때 확인했습니다. 옆으로 밀면 보입니다. 고른 범위는 디자인 시스템의 창이 가지고 있어 이 저장소에서 고치지 못합니다.
 - `search.indexes` 설정은 읽는 코드가 없지만 스키마가 요구해 남겼습니다.
@@ -119,12 +124,12 @@ SPEC-0014의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | Meaning                                | Owner                                                                                        | Disposition | Target             | Consumer Update                                                                             | Verification            | Accepted By | Residual                                                   |
 | -------------------------------------- | -------------------------------------------------------------------------------------------- | ----------- | ------------------ | ------------------------------------------------------------------------------------------- | ----------------------- | ----------- | ---------------------------------------------------------- |
 | 검색이 지킬 요구                       | [REQ-0006](../../../01.requirements/0006-full-blog-redesign-ia.md)                           | promoted    | `REQ-0006-FR-0004` | [PROD-AD-0006](../../../02.architecture/01.descriptions/0006-editorial-notebook-product.md) | `npm run validate:docs` | operator    | none                                                       |
-| 검색의 동작과 색인 파일                | [PRODUCT.md](../../../../PRODUCT.md)                                                         | promoted    | `PRODUCT.md`       | none                                                                                        | `npm run validate:docs` | operator    | none                                                       |
+| 검색의 동작과 색인 파일                | [PRODUCT.md](../../../../PRODUCT.md)                                                         | promoted    | `PRODUCT.md` 3절   | none                                                                                        | `npm run validate:docs` | operator    | none                                                       |
 | 색인을 만드는 방법, 동의어를 더하는 곳 | [GDE-0002](../../../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md) | promoted    | `GDE-0002`         | none                                                                                        | `npm run validate:docs` | operator    | `.agents/skills/api-doc-standards/SKILL.md`의 옛 색인 설명 |
 
 ##### Next Owner
 
-없습니다. 패키지는 퇴역을 기다립니다.
+`doc-governor`가 `.agents/skills/api-doc-standards/SKILL.md`의 색인 설명에서 없어진 `weights`를 지웁니다. 운영자의 승인을 받은 별도 변경으로 하며, 패키지를 퇴역시키기 전에 끝냅니다.
 
 ## 적용과 확인
 

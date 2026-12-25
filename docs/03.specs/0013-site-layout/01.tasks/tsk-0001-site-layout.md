@@ -1,6 +1,6 @@
 ---
 title: "블로그 화면의 배치 실행"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 owner: "frontend-implementer"
 updated: "2026-12-26"
@@ -70,7 +70,8 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 구분을 고른 채 검색에서 이미 보이는 연도의 경력을 누르면, 위쪽 연도들이 다시 나타나면서 고른 연도가 화면 밖으로 밀렸습니다. 처음에는 화면이 다음 주소를 미리 받기 전에 눌러 재서 재현하지 못했다고 PR #238에 적었습니다. 테스트를 더해 재현했고, 목적지가 움직이면 다시 그 자리로 가게 했습니다.
 - 글이 없는 주제로 가는 링크의 테스트는 기술 말고 글이 있는 주제가 없어 아무것도 확인하지 않았습니다. 글이 없는 주제마다 링크가 없는지 보도록 바꿨습니다.
 - 물결표 하나를 취소선으로 읽어 프로젝트 두 곳의 기간에 취소선이 그어져 있었습니다. `~~`만 취소선으로 읽게 했습니다. 이 Spec 전부터 있던 결함입니다.
-- PR #240의 독립 리뷰(커밋 `edad24ae42`)는 막는 문제 없이 한 건의 회귀와 작은 지적 몇 건을 냈습니다. 글자 크기를 바꿔 둔 독자가 제목 주소로 연 글에 뒤로 가기로 돌아오면, `96bafab9b4`가 읽던 자리 대신 그 제목으로 끌어당겼습니다. Firefox와 WebKit에서 확인했고, Chromium은 전부터 제목으로 가서 드러나지 않습니다. `1777dd862a`에서 이미 열린 화면으로 가는 링크만 움직인 목적지를 따라가게 했습니다. 고친 부분은 독립 리뷰를 받지 않았습니다.
+- PR #240의 독립 리뷰(커밋 `edad24ae42`)는 막는 문제 없이 한 건의 회귀와 작은 지적 몇 건을 냈습니다. 글자 크기를 바꿔 둔 독자가 제목 주소로 연 글에 뒤로 가기로 돌아오면, `96bafab9b4`가 읽던 자리 대신 그 제목으로 끌어당겼습니다. Firefox와 WebKit에서 확인했고, Chromium은 전부터 제목으로 가서 드러나지 않습니다. `1777dd862a`에서 이미 열린 화면으로 가는 링크만 움직인 목적지를 따라가게 했습니다.
+- 커밋 `1777dd862a`만 따로 독립 리뷰했고 막는 문제가 없었습니다. 뒤로 가기 테스트가 글자 크기가 실제로 커졌는지 먼저 확인하지 않는다는 작은 지적 한 건은 남겼습니다.
 - 경력 화면의 위치는 `96bafab9b4`에서 WebKit과 Firefox로도 확인했습니다. 이 저장소의 테스트는 Chromium만 씁니다.
 - 공개된 화면 열한 가지를 두 언어, 390px과 1440px에서 열어 모두 정상 응답이고 페이지 오류와 가로 넘침이 없는 것을 확인했습니다.
 
@@ -88,6 +89,7 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 - 디자인 시스템 3.7.0에 모자란 부품 세 가지는 Plan의 Shared Resources에 있습니다. `hy.design-system` 이슈 151번으로 알렸습니다. `ITEM-2`와 `ITEM-3`은 이 부품을 기다렸습니다.
 - 부품은 디자인 시스템 3.8.0에 들어왔습니다. 운영자는 2026-12-26에 "로컬 브랜치에서 첫 화면의 연재 카드, 경력, 기록 목록을 구현"하라고 지시했습니다.
 - 운영자는 2026-12-25에 "프로젝트·기술·소개 화면을 로컬에서 구현"하라고 지시해, 부품을 기다리는 동안 `ITEM-5`를 먼저 하도록 정했습니다.
+- 운영자는 2026-12-26에 "별도 로컬 브랜치에서 검사기의 허용 목록에 DESIGN.md와 PRODUCT.md를 더해 두 Spec을 완료로 바꾼다"고 지시했습니다. Registry의 `promotion.owner_roots`에 두 문서를 더하고 이 Task를 완료로 바꿨습니다.
 
 #### Verification Evidence
 
@@ -142,6 +144,11 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0013-TSK-0001-EV-0045 | SPEC-0013-AC-0010                                                                             | SPEC-0013-PLAN-0001-WU-0005 | observation | 커밋 `d5624b9d46`의 화면을 바꾸기 전과 나란히 찍은 사진과, 같은 내용을 배포한 공개 사이트 | GitHub Actions, 운영자의 확인 | `gh run view 51831061416`로 배포의 성공을 확인한 뒤 운영자가 수용                                                                                                                                                                                                                                                                    | 0    | PASS    | [pages-build-deploy.yml](../../../../.github/workflows/pages-build-deploy.yml)      | true     | SPEC-0013-TSK-0001-EV-0006 |
 | SPEC-0013-TSK-0001-EV-0046 | SPEC-0013-AC-0004, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0002 | automated   | 커밋 `1777dd862a`을 빌드한 `out/`                                                         | Playwright, Chromium          | `npm run test:e2e` (123개 통과)                                                                                                                                                                                                                                                                                                      | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)    | true     | none                       |
 | SPEC-0013-TSK-0001-EV-0047 | SPEC-0013-AC-0001, SPEC-0013-AC-0002, SPEC-0013-AC-0003, SPEC-0013-AC-0006                    | SPEC-0013-PLAN-0001-WU-0001 | automated   | 커밋 `1777dd862a`, 시험 데이터                                                            | Vitest                        | `npm run lint`, `npm run typecheck`, `npm run test:unit` (181개 통과), `npm run test:contracts` (39개 통과), `npm run test:integration` (24개 통과), `npm run validate:config-contracts`, `npm run validate:public-copy`, `npm run build:ci`, `npm run verify:export`                                                                | 0    | PASS    | [home-layout.unit.test.tsx](../../../../tests/unit/home-layout.unit.test.tsx)       | true     | none                       |
+| SPEC-0013-TSK-0001-EV-0048 | SPEC-0013-AC-0001, SPEC-0013-AC-0002, SPEC-0013-AC-0003, SPEC-0013-AC-0006                    | SPEC-0013-PLAN-0001-WU-0001 | automated   | 커밋 `1777dd862a`을 빌드한 `out/`                                                         | Playwright, Chromium          | `npm run test:e2e` (123개 통과)                                                                                                                                                                                                                                                                                                      | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)    | true     | none                       |
+| SPEC-0013-TSK-0001-EV-0049 | SPEC-0013-AC-0004, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0002 | automated   | 커밋 `1777dd862a`을 빌드한 `out/`                                                         | Playwright, Chromium          | `npm run test:e2e` (123개 통과)                                                                                                                                                                                                                                                                                                      | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)    | true     | none                       |
+| SPEC-0013-TSK-0001-EV-0050 | SPEC-0013-AC-0005, SPEC-0013-AC-0006                                                          | SPEC-0013-PLAN-0001-WU-0003 | automated   | 커밋 `1777dd862a`을 빌드한 `out/`                                                         | Playwright, Chromium          | `npm run test:e2e` (123개 통과)                                                                                                                                                                                                                                                                                                      | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)    | true     | none                       |
+| SPEC-0013-TSK-0001-EV-0051 | SPEC-0013-AC-0007                                                                             | SPEC-0013-PLAN-0001-WU-0004 | automated   | 커밋 `1777dd862a`을 빌드한 `out/`                                                         | Playwright, Chromium          | `npm run test:e2e` (123개 통과)                                                                                                                                                                                                                                                                                                      | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)    | true     | none                       |
+| SPEC-0013-TSK-0001-EV-0052 | SPEC-0013-AC-0008, SPEC-0013-AC-0009                                                          | SPEC-0013-PLAN-0001-WU-0005 | automated   | 커밋 `1777dd862a`을 빌드한 `out/`                                                         | Playwright, Chromium          | `npm run test:e2e` (123개 통과)                                                                                                                                                                                                                                                                                                      | 0    | PASS    | [functional-and-a11y.spec.ts](../../../../tests/e2e/functional-and-a11y.spec.ts)    | true     | none                       |
 
 ##### Resolution Links
 
@@ -153,15 +160,15 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 | Criterion         | Intent | Acceptance | Evidence                   | Decision                                                                               | Accepted By | Current Owner      | Reassigned To |
 | ----------------- | ------ | ---------- | -------------------------- | -------------------------------------------------------------------------------------- | ----------- | ------------------ | ------------- |
-| SPEC-0013-AC-0001 | accept | accepted   | SPEC-0013-TSK-0001-EV-0038 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
-| SPEC-0013-AC-0002 | accept | accepted   | SPEC-0013-TSK-0001-EV-0038 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
-| SPEC-0013-AC-0003 | accept | accepted   | SPEC-0013-TSK-0001-EV-0038 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
-| SPEC-0013-AC-0004 | accept | accepted   | SPEC-0013-TSK-0001-EV-0039 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
-| SPEC-0013-AC-0005 | accept | accepted   | SPEC-0013-TSK-0001-EV-0041 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
-| SPEC-0013-AC-0006 | accept | accepted   | SPEC-0013-TSK-0001-EV-0041 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
-| SPEC-0013-AC-0007 | accept | accepted   | SPEC-0013-TSK-0001-EV-0042 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
-| SPEC-0013-AC-0008 | accept | accepted   | SPEC-0013-TSK-0001-EV-0043 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
-| SPEC-0013-AC-0009 | accept | accepted   | SPEC-0013-TSK-0001-EV-0043 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
+| SPEC-0013-AC-0001 | accept | accepted   | SPEC-0013-TSK-0001-EV-0047 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
+| SPEC-0013-AC-0002 | accept | accepted   | SPEC-0013-TSK-0001-EV-0048 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
+| SPEC-0013-AC-0003 | accept | accepted   | SPEC-0013-TSK-0001-EV-0048 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
+| SPEC-0013-AC-0004 | accept | accepted   | SPEC-0013-TSK-0001-EV-0049 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
+| SPEC-0013-AC-0005 | accept | accepted   | SPEC-0013-TSK-0001-EV-0050 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
+| SPEC-0013-AC-0006 | accept | accepted   | SPEC-0013-TSK-0001-EV-0050 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
+| SPEC-0013-AC-0007 | accept | accepted   | SPEC-0013-TSK-0001-EV-0051 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
+| SPEC-0013-AC-0008 | accept | accepted   | SPEC-0013-TSK-0001-EV-0052 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
+| SPEC-0013-AC-0009 | accept | accepted   | SPEC-0013-TSK-0001-EV-0052 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
 | SPEC-0013-AC-0010 | accept | accepted   | SPEC-0013-TSK-0001-EV-0045 | operator 2026-12-26: "공개된 결과로 SPEC-0013과 SPEC-0014를 수용한 것으로 문서에 기록" | operator    | SPEC-0013-TSK-0001 | none          |
 
 ##### Remaining Conditions
@@ -169,6 +176,7 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 운영자가 2026-12-26에 열 기준을 수용했습니다. 이 행은 이 기록을 담은 PR이 병합될 때 효력이 생깁니다. 다음은 알려진 제한입니다.
 
 - 운영자가 수용한 것은 공개된 결과(커밋 `d5624b9d46`의 내용)입니다. 그 뒤의 수정은 아직 공개되지 않았고, 기준의 증거는 수정 뒤의 실행을 가리킵니다.
+- WebKit에서 구분과 연도가 함께 든 경력 주소(`?track=study#year-2017`)를 새로 열면 그 연도가 화면 위로 약 1,100px 벗어납니다. 글자 크기를 바꿔 둔 채 제목 주소로 글을 열면 약 190px 아래에 섭니다. 글의 것은 이 Spec 전부터 같습니다. Chromium과 Firefox는 제자리에 섭니다.
 - 영어 프로필 화면의 axe에 `landmark-unique`(보통 등급)가 남아 있습니다. 메뉴 두 개의 이름이 같습니다. 바꾸기 전에도 같았습니다.
 - 핵심 요약, 주제별 상자, `facet`을 쓴 글이 아직 없습니다. 첫 글이 들어올 때 화면을 확인합니다.
 - 주제 구역은 글이 있는 주제가 셋이 될 때 폭을 확인합니다.
@@ -181,13 +189,18 @@ SPEC-0013의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | Meaning                             | Owner                                                                                        | Disposition | Target                                 | Consumer Update                                                                             | Verification            | Accepted By | Residual                      |
 | ----------------------------------- | -------------------------------------------------------------------------------------------- | ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------- | ----------- | ----------------------------- |
 | 첫 화면과 목록의 주소가 지킬 요구   | [REQ-0006](../../../01.requirements/0006-full-blog-redesign-ia.md)                           | promoted    | `REQ-0006-FR-0002`, `REQ-0006-FR-0003` | [PROD-AD-0006](../../../02.architecture/01.descriptions/0006-editorial-notebook-product.md) | `npm run validate:docs` | operator    | none                          |
-| 화면의 배치, 카드의 그림, 글의 상자 | [DESIGN.md](../../../../DESIGN.md)                                                           | promoted    | `DESIGN.md`                            | none                                                                                        | `npm run validate:docs` | operator    | 상자를 쓴 첫 글에서 화면 확인 |
-| 화면별 주소와 목적, 쪽의 크기       | [PRODUCT.md](../../../../PRODUCT.md)                                                         | promoted    | `PRODUCT.md`                           | none                                                                                        | `npm run validate:docs` | operator    | none                          |
+| 화면의 배치, 카드의 그림, 글의 상자 | [DESIGN.md](../../../../DESIGN.md)                                                           | promoted    | `DESIGN.md` 3, 5, 6절                  | none                                                                                        | `npm run validate:docs` | operator    | 상자를 쓴 첫 글에서 화면 확인 |
+| 화면별 주소와 목적, 쪽의 크기       | [PRODUCT.md](../../../../PRODUCT.md)                                                         | promoted    | `PRODUCT.md` 2절                       | none                                                                                        | `npm run validate:docs` | operator    | none                          |
 | 새 머리말 항목을 쓰는 방법          | [GDE-0002](../../../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md) | promoted    | `GDE-0002`                             | `config/templates/entry.template.md`                                                        | `npm run validate:docs` | operator    | none                          |
 
 ##### Next Owner
 
-없습니다. 패키지는 퇴역을 기다립니다.
+`frontend-implementer`가 아래를 맡습니다. 패키지를 퇴역시킬 때까지 끝나지 않은 것은 지우기 전에 이슈로 옮깁니다.
+
+- `BlogShell.tsx`의 `AddressNews`를 다음에 고칠 때: WebKit에서 주소를 새로 열 때의 자리를 고치고, 뒤로 가기 테스트에 글자 크기의 확인을 더합니다.
+- 핵심 요약, 주제별 상자, `facet`을 쓴 첫 글이 들어올 때: 그 화면을 확인합니다.
+- 글이 있는 주제가 셋이 될 때: 첫 화면의 주제 구역의 폭을 확인합니다.
+- 기록 목록의 검색 칸을 다음에 고칠 때: 한글을 조합하며 입력하는 경우를 확인합니다.
 
 ## 적용과 확인
 
