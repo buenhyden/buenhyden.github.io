@@ -276,7 +276,7 @@ export function ExperiencesView({
         <div className="mb-10 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <FilterChipBar
             label={dict.about.experiencesTitle}
-            allLabel={dict.about.trackAll}
+            allLabel={`${dict.about.trackAll} ${experiences.length}`}
             selectedIds={track === "all" ? [] : [track]}
             onClearAll={() => updateFacets({ track: "all" }, false)}
             onToggle={(next) =>

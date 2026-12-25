@@ -115,6 +115,9 @@ describe("the career", () => {
         (a) => a.textContent,
       );
     expect(jump()).toEqual([`${about.present} 1`, "2024 1", "2017 2"]);
+    expect(
+      screen.getByRole("button", { name: `${about.trackAll} 4` }),
+    ).toBeTruthy();
     fireEvent.click(
       screen.getByRole("button", { name: new RegExp(`^${about.trackCareer}`) }),
     );
