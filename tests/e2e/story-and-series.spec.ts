@@ -350,6 +350,11 @@ test.describe("Series", () => {
       await page.goto(`/ko/entries/${slug}/?from=all`);
       const related = page.getByRole("region", { name: "같은 주제의 글" });
       await expect(related.getByRole("article")).toHaveCount(2);
+      // The address of the reader reaches the links with hydration.
+      await expect(related.getByRole("link").first()).toHaveAttribute(
+        "href",
+        /\?from=all$/,
+      );
       const parts = page
         .locator("details", { hasText: "이 글이 속한 시리즈" })
         .getByRole("link");
