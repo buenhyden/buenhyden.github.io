@@ -17,7 +17,7 @@ All shared visual tokens, layout primitives, editorial cards, parallax stages,
 floating navigation, command palette, and footer chrome are consumed from the
 `@buenhyden/design-system` package from GitHub Packages:
 
-- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.7.0` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
+- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.8.0` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
 - Active stylesheets mounted in `src/app/globals.css` (with `@source "../../node_modules/@buenhyden/design-system/dist"`):
   - `@buenhyden/design-tokens/css/typography-maruburi.css` (`MaruBuri` 400/600 + optical Latin `Newsreader` headings)
   - `@buenhyden/design-tokens/css/tailwind-theme.css` (canonical Tailwind v4 `@custom-variant dark`, `@theme inline` `--nb-*` semantic/surface/ink/category/status token mapping, and `[data-density="compact"]`)

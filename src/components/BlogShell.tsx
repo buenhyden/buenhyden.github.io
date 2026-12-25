@@ -262,24 +262,26 @@ function BlogShellInner({
     ];
   }, [dict, locale, pathname, topicCounts]);
 
-  const searchGroups = useMemo<CommandPaletteGroup[]>(
-    () => [
+  const { matches, similar, kinds } = useMemo(
+    () =>
+      searchIndex
+        ? searchSite(searchIndex, searchQuery)
+        : { matches: [], similar: [], kinds: [] },
+    [searchIndex, searchQuery],
+  );
+  // Enter opens the first result on the screen, so the group of the best result stands first.
+  const searchGroups = useMemo<CommandPaletteGroup[]>(() => {
+    const groups = [
       { id: "entry", label: dict.search.groupEntries },
       { id: "project", label: dict.search.groupProjects },
       { id: "skill", label: dict.search.groupSkills },
       { id: "experience", label: dict.search.groupExperiences },
       { id: "page", label: dict.search.groupPages },
-    ],
-    [dict],
-  );
-
-  const { matches, similar } = useMemo(
-    () =>
-      searchIndex
-        ? searchSite(searchIndex, searchQuery)
-        : { matches: [], similar: [] },
-    [searchIndex, searchQuery],
-  );
+    ] as const;
+    const rank = (id: (typeof groups)[number]["id"]) =>
+      kinds.includes(id) ? kinds.indexOf(id) : kinds.length;
+    return [...groups].sort((a, b) => rank(a.id) - rank(b.id));
+  }, [dict, kinds]);
   const searchItems = useMemo<CommandPaletteItem[]>(
     () =>
       matches.map(({ item: doc, matchedTokens }) => ({
