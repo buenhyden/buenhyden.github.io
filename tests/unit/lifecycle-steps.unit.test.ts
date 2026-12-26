@@ -137,6 +137,29 @@ describe("lifecycle steps of a commit range", { timeout: 30_000 }, () => {
     expect(reasons(base)).toEqual([REOPENED]);
   });
 
+  it("reports a merge that returns to the state before a step", () => {
+    base = commit("ready");
+    git(["switch", "-qc", "started"]);
+    commit("in-progress");
+    git(["switch", "-q", "main"]);
+    commit("ready", "a later note");
+    git(["merge", "-q", "--no-commit", "started"], { allowFailure: true });
+    git(["rev-parse", "--verify", "MERGE_HEAD"]);
+    commit("ready", "a later note");
+    expect(reasons(base)).toEqual([
+      "sdlc/task transition in-progress -> ready is not permitted",
+    ]);
+  });
+
+  it("accepts a merge that brings in a way back of several steps", () => {
+    git(["switch", "-qc", "back"]);
+    commit("blocked");
+    commit("ready");
+    git(["switch", "-q", "main"]);
+    git(["merge", "-q", "--no-ff", "--no-edit", "back"]);
+    expect(reasons(base)).toEqual([]);
+  });
+
   it("accepts a merge that brings in several steps at once", () => {
     base = commit("draft");
     git(["switch", "-qc", "steps"]);
@@ -155,17 +178,15 @@ describe("lifecycle steps of a commit range", { timeout: 30_000 }, () => {
     expect(reasons(base)).toEqual([REOPENED]);
   });
 
-  it("reports a status that is removed or never written", () => {
+  it("reports a status that is removed or never written, not its repair", () => {
+    const before = base;
     base = commit(null);
-    commit("completed");
-    expect(reasons(base)).toContain(
-      "sdlc/task transition (none) -> completed is not permitted",
-    );
-    git(["reset", "-q", "--hard", `${base}^`]);
-    commit(null);
-    expect(reasons(`${base}^`)).toContain(
+    commit("in-progress");
+    expect(reasons(base)).toEqual([]);
+    expect(reasons(before)).toEqual([
       "sdlc/task status (none) is not allowed",
-    );
+      "sdlc/task transition in-progress -> (none) is not permitted",
+    ]);
     base = remove();
     commit(null);
     expect(reasons(base)).toContain("sdlc/task status (none) is not allowed");
@@ -203,6 +224,7 @@ describe("lifecycle steps of a commit range", { timeout: 30_000 }, () => {
     git(["switch", "-q", "main"]);
     commit("in-progress", "main");
     git(["merge", "-q", "--no-commit", "side"], { allowFailure: true });
+    git(["rev-parse", "--verify", "MERGE_HEAD"]);
     write("ready", "both");
     const added = path.join(root, TASK.replace("0001", "0003"));
     writeFileSync(

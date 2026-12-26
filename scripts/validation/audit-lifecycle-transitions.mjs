@@ -556,18 +556,33 @@ function stateOf(context, filePath, profileId, text) {
  * `parents` holds the state in each parent, without the parents that lack the
  * document. An ordinary commit has to take one step of the graph. A merge brings
  * together steps its branches already took, so its result has to be reachable
- * from every parent, and has to equal one of them or be one step from it.
+ * from every parent, and has to equal one of them or be one step from it. A graph
+ * with a way back makes an old state reachable too, so a merge that returns to
+ * the state at the `fork` of its parents has undone the step of the other side.
+ *
+ * A parent without a status is no state to step from: the commit that lost the
+ * status is reported itself, and a later one may repair it.
  *
  * The content rules judge the item steps of an ordinary commit. They see neither
  * a merge nor what a re-added Task held before, so `unseen` asks here that a
  * terminal Task stays terminal.
  */
-function stepSequence(lifecycle, parents, to, { unseen }) {
-  if (!parents.length) return { sequence: [to.state], created: !to.items };
+function stepSequence(lifecycle, texts, to, { unseen, fork }) {
+  // The content rules judge the items of a new Task, except in a merge.
+  if (!texts.length)
+    return { sequence: [to.state], created: !to.items || unseen };
+  const parents = texts.filter(({ state }) => state !== "(none)");
   const direct = (from) =>
     (lifecycle.transitions ?? []).some(
       (step) => step.from === from && step.to === to.state,
     );
+  const undone = parents.find(
+    (from) =>
+      !from.items &&
+      !to.items &&
+      from.state !== to.state &&
+      !direct(from.state),
+  );
   const broken =
     parents.find((from) =>
       from.items || to.items
@@ -580,7 +595,9 @@ function stepSequence(lifecycle, parents, to, { unseen }) {
     parents.some(
       (from) => from.items || from.state === to.state || direct(from.state),
     )
-      ? undefined
+      ? undone && fork?.()?.state === to.state
+        ? undone
+        : undefined
       : parents[0]);
   return {
     sequence: broken ? [broken.state, to.state] : [to.state],
@@ -635,7 +652,7 @@ export function recordedHistories(context, base, { runGit = git } = {}) {
       steps.push({
         path: filePath,
         after,
-        merge,
+        merge: merge && parents,
         unseen: merge || readded,
         before: readded
           ? [removed.get(filePath)]
@@ -673,10 +690,21 @@ export function recordedHistories(context, base, { runGit = git } = {}) {
     if (!lifecycle?.allowed?.length) continue;
     const read = (candidate) =>
       stateOf(context, filePath, profileId, candidate);
+    const fork = () => {
+      const commit = runGit(["merge-base", "--octopus", ...merge], {
+        allowFailure: true,
+      }).trim();
+      const forkText =
+        commit && blobs.read(`${commit}:${filePath}`, { allowFailure: true });
+      return forkText ? read(forkText) : undefined;
+    };
     histories.push({
       path: filePath,
       profileId,
-      ...stepSequence(lifecycle, parentTexts.map(read), read(text), { unseen }),
+      ...stepSequence(lifecycle, parentTexts.map(read), read(text), {
+        unseen,
+        fork: merge ? fork : undefined,
+      }),
     });
   }
   return histories;
