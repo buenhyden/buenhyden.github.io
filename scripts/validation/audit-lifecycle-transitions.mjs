@@ -23,8 +23,7 @@
  *   cannot be made legal and a permanently failing gate is an ignored one.
  *
  * Both modes hand sequences to the same pure audit in `lifecycle-history.mjs`:
- * a staged change is a two-element sequence, a new document a one-element one,
- * and a full history however many distinct states it held. This module
+ * a change is a two-element sequence and a new document a one-element one. This module
  * performs the process work its pure core refuses to.
  */
 import path from "node:path";
@@ -538,55 +537,147 @@ function reachable(lifecycle, from, to) {
   return seen.has(to);
 }
 
+/** The state a document text holds; an Execution Items table owns its Task's state. */
+function stateOf(context, filePath, profileId, text) {
+  if (profileId === "sdlc/task" && text) {
+    const { state, items } = effectiveTaskExecutionState(
+      executionDocument(text, filePath),
+      context.registry,
+    );
+    // An unreadable table reads as blocked; the package audits report it.
+    if (items.length) return { state: state ?? "blocked", items: true };
+  }
+  return { state: statusOf(text) ?? "(none)", items: false };
+}
+
+/**
+ * One commit's step for one document, as the sequence the pure audit decides.
+ *
+ * `parents` holds the state in each parent, without the parents that lack the
+ * document. An ordinary commit has to take one step of the graph. A merge brings
+ * together steps its branches already took, so its result has to be reachable
+ * from every parent, and has to equal one of them or be one step from it.
+ *
+ * The content rules judge the item steps of an ordinary commit. They see neither
+ * a merge nor what a re-added Task held before, so `unseen` asks here that a
+ * terminal Task stays terminal.
+ */
+function stepSequence(lifecycle, parents, to, { unseen }) {
+  if (!parents.length) return { sequence: [to.state], created: !to.items };
+  const direct = (from) =>
+    (lifecycle.transitions ?? []).some(
+      (step) => step.from === from && step.to === to.state,
+    );
+  const broken =
+    parents.find((from) =>
+      from.items || to.items
+        ? unseen &&
+          from.state !== to.state &&
+          lifecycle.semantics?.terminal?.includes(from.state)
+        : !reachable(lifecycle, from.state, to.state),
+    ) ??
+    (to.items ||
+    parents.some(
+      (from) => from.items || from.state === to.state || direct(from.state),
+    )
+      ? undefined
+      : parents[0]);
+  return {
+    sequence: broken ? [broken.state, to.state] : [to.state],
+    created: false,
+  };
+}
+
 /**
  * The step every commit in `<base>..HEAD` made to each governed document, read
- * against the commit's own parent. Commits of parallel branches are never read
+ * against the commit's own parents. Commits of parallel branches are never read
  * as one line: their order in a log says nothing about which came from which.
- *
- * A merge brings together steps its branches already took, so its result only
- * has to be reachable from each parent. One that is not has undone a step.
  */
 export function recordedHistories(context, base, { runGit = git } = {}) {
   const blobs = blobReader(runGit);
   const lifecycles = new Map(
     context.registry.profiles.map(({ id, lifecycle }) => [id, lifecycle]),
   );
-  const steps = runGit(["rev-list", "--reverse", "--parents", `${base}..HEAD`])
+  // A document that is deleted and added again continues from where it was.
+  const removed = new Map();
+  const steps = [];
+  for (const line of runGit([
+    "rev-list",
+    "--reverse",
+    "--topo-order",
+    "--parents",
+    `${base}..HEAD`,
+  ])
     .split("\n")
-    .filter(Boolean)
-    .flatMap((line) => {
-      const [commit, ...parents] = line.split(" ");
-      return parents.flatMap((parent) =>
-        changedPaths(runGit, parent, commit)
-          .filter(({ status, newPath }) => status !== "D" && governed(newPath))
-          .map(({ oldPath, newPath }) => ({
-            path: newPath,
-            before: `${parent}:${oldPath}`,
-            after: `${commit}:${newPath}`,
-            merge: parents.length > 1,
-          })),
+    .filter(Boolean)) {
+    const [commit, ...parents] = line.split(" ");
+    const merge = parents.length > 1;
+    const changes = parents.map(
+      (parent) =>
+        new Map(
+          changedPaths(runGit, parent, commit).map((change) => [
+            change.newPath,
+            change,
+          ]),
+        ),
+    );
+    const paths = new Set(changes.flatMap((change) => [...change.keys()]));
+    for (const filePath of [...paths].filter(governed)) {
+      if (changes.some((change) => change.get(filePath)?.status === "D")) {
+        if (!merge) removed.set(filePath, `${parents[0]}:${filePath}`);
+        continue;
+      }
+      const after = `${commit}:${filePath}`;
+      const added = changes.some(
+        (change) => change.get(filePath)?.status === "A",
       );
-    });
-  blobs.prefetch(steps.flatMap(({ before, after }) => [before, after]));
-  const histories = [];
-  for (const { path: filePath, before, after, merge } of steps) {
-    const text = blobs.read(after, { allowFailure: true });
-    const profileId = text && profileIdOf(context, filePath, text);
-    if (!profileId) continue;
-    const parentText = blobs.read(before, { allowFailure: true });
-    const from = statusOf(parentText);
-    // A status that disappears is a step too, or the next commit could set any.
-    const to = statusOf(text) ?? (from && "(none)");
-    if (merge && (!from || reachable(lifecycles.get(profileId), from, to)))
-      continue;
-    const sequence = collapseStatusReadings([from, to]);
-    if (sequence.length > 0)
-      histories.push({
+      const readded = !merge && added && removed.has(filePath);
+      steps.push({
         path: filePath,
-        profileId,
-        sequence,
-        created: parentText === "",
+        after,
+        merge,
+        unseen: merge || readded,
+        before: readded
+          ? [removed.get(filePath)]
+          : changes.flatMap((change, index) => {
+              const found = change.get(filePath);
+              if (!found) return [after];
+              return found.status === "A"
+                ? []
+                : [`${parents[index]}:${found.oldPath}`];
+            }),
       });
+    }
+  }
+  blobs.prefetch(steps.flatMap(({ before, after }) => [...before, after]));
+  const artifactOf = (text) => /^artifact_id:.*$/mu.exec(text)?.[0];
+  const histories = [];
+  for (const { path: filePath, before, after, merge, unseen } of steps) {
+    const text = blobs.read(after);
+    const parentTexts = before
+      .map((spec) => ({ spec, text: blobs.read(spec) }))
+      // Across a whole merge, a rename can pair two documents that only look alike.
+      .filter(
+        (parent) =>
+          !merge ||
+          parent.spec.endsWith(`:${filePath}`) ||
+          artifactOf(parent.text) === artifactOf(text),
+      )
+      .map((parent) => parent.text);
+    const profileId = [text, ...parentTexts]
+      .map(
+        (candidate) => candidate && profileIdOf(context, filePath, candidate),
+      )
+      .find(Boolean);
+    const lifecycle = lifecycles.get(profileId);
+    if (!lifecycle?.allowed?.length) continue;
+    const read = (candidate) =>
+      stateOf(context, filePath, profileId, candidate);
+    histories.push({
+      path: filePath,
+      profileId,
+      ...stepSequence(lifecycle, parentTexts.map(read), read(text), { unseen }),
+    });
   }
   return histories;
 }

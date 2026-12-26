@@ -47,12 +47,10 @@ export function pairStagedPathsWithHistory(fields) {
 /**
  * Collapse a per-commit status reading into the sequence of distinct states.
  *
- * A document is read once per commit that touched it, so most readings repeat
- * the previous state. Only a change of state is a transition. A commit with no
- * readable status contributes nothing: the document did not exist yet, or the
- * commit rewrote the frontmatter without a status key.
+ * Only a change of state is a transition. A reading without a status contributes
+ * nothing.
  *
- * @param {(string | null | undefined)[]} readings oldest-first, one per commit
+ * @param {(string | null | undefined)[]} readings oldest first
  * @returns {string[]} distinct consecutive states, oldest first
  */
 export function collapseStatusReadings(readings) {
