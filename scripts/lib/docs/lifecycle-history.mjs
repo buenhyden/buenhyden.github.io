@@ -45,45 +45,6 @@ export function pairStagedPathsWithHistory(fields) {
 }
 
 /**
- * Pair each commit in a followed log with the path the document had then.
- *
- * `git log --follow --name-only` rewrites the path per commit, which is the
- * only way to read a relocated document at every revision: without it the
- * history begins at the move, and the entry rule gets applied to a
- * body that has been in the tree for months.
- *
- * The caller supplies the output of `--format=%x00%H` with `--name-only` or
- * `--name-status`, so a record is a commit followed by the paths it touched.
- * The last path in a record is the document's name at that commit. With
- * `--name-status`, a rename also carries `from`, the name before that commit.
- *
- * @param {string} output the log output, NUL-delimited per commit
- * @returns {{commit: string, path: string, from?: string}[]} oldest first
- */
-export function parseFollowedRevisions(output) {
-  const revisions = [];
-  for (const record of String(output ?? "").split("\0")) {
-    const lines = record
-      .split("\n")
-      .map((line) => line.trim())
-      .filter((line) => line !== "");
-    const [commit, ...entries] = lines;
-    if (!commit || entries.length === 0) continue;
-    // A `--name-status` entry is tab-separated; a rename or copy also names the
-    // path it came from, which is where the document was before this commit.
-    const fields = entries.at(-1).split("	");
-    const status = fields.length > 1 ? fields[0] : "";
-    const revision = { commit, path: fields.at(-1) };
-    if (/^R/u.test(status) && fields.length === 3) revision.from = fields[1];
-    revisions.push(revision);
-    // A copy leaves its source in place, so the document begins at this commit.
-    // The older records `--follow` returns belong to the source, not to it.
-    if (/^C/u.test(status)) break;
-  }
-  return revisions.reverse();
-}
-
-/**
  * Collapse a per-commit status reading into the sequence of distinct states.
  *
  * A document is read once per commit that touched it, so most readings repeat

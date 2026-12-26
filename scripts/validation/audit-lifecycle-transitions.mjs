@@ -15,9 +15,9 @@
  *   comparing the index with its parent states, including MERGE_HEAD. That step is
  *   actionable: an author can correct it before the commit exists.
  * - `--range <base>` is the same gate for a pull request. It decides every step
- *   the commits in `<base>..HEAD` made to the governed documents they changed,
- *   seeded with each document's state at `<base>`. A local hook can be bypassed;
- *   this mode lets CI decide the same graph on the candidate it checks out.
+ *   the commits in `<base>..HEAD` made to governed documents, each against the
+ *   commit's own parents. A local hook can be bypassed; this mode lets CI decide
+ *   the same graph on the candidate it checks out.
  * - the default is a report. It walks the whole recorded history and prints
  *   what it finds without failing, because an illegal step already committed
  *   cannot be made legal and a permanently failing gate is an ignored one.
@@ -47,7 +47,6 @@ import {
   auditLifecycleHistories,
   collapseStatusReadings,
   pairStagedPathsWithHistory,
-  parseFollowedRevisions,
   partitionAcknowledged,
 } from "../lib/docs/lifecycle-history.mjs";
 
@@ -505,75 +504,88 @@ export function historyBoundary(
   }
 }
 
+/** Paths under the governed roots that differ between two revisions, renames paired. */
+function changedPaths(runGit, from, to) {
+  const fields = runGit([
+    "diff-tree",
+    "-r",
+    "-M",
+    "--name-status",
+    "-z",
+    from,
+    to,
+    "--",
+    ...GOVERNED_PATHSPEC,
+  ]).split("\0");
+  const changed = [];
+  for (let index = 0; fields[index];) {
+    const status = fields[index];
+    const renamed = status.startsWith("R");
+    const oldPath = fields[index + 1];
+    const newPath = renamed ? fields[index + 2] : oldPath;
+    changed.push({ status, oldPath, newPath });
+    index += renamed ? 3 : 2;
+  }
+  return changed;
+}
+
+/** Whether a graph leads from one state to another in any number of steps. */
+function reachable(lifecycle, from, to) {
+  const seen = new Set([from]);
+  for (const state of seen)
+    for (const step of lifecycle?.transitions ?? [])
+      if (step.from === state) seen.add(step.to);
+  return seen.has(to);
+}
+
 /**
- * Sequences for every distinct state each governed document has held, read
- * against the current lifecycle graph. A state an older vocabulary used is
- * reported as such; the mode is a report, so that never fails it.
+ * The step every commit in `<base>..HEAD` made to each governed document, read
+ * against the commit's own parent. Commits of parallel branches are never read
+ * as one line: their order in a log says nothing about which came from which.
+ *
+ * A merge brings together steps its branches already took, so its result only
+ * has to be reachable from each parent. One that is not has undone a step.
  */
-export function recordedHistories(
-  context,
-  { runGit = git, authorityActivation = historyBoundary(runGit), paths } = {},
-) {
-  const tracked = runGit(["ls-files", "-z", ...GOVERNED_PATHSPEC])
-    .split("\0")
-    .filter(
-      (entry) =>
-        entry !== "" && governed(entry) && (!paths || paths.has(entry)),
-    );
-  const histories = [];
+export function recordedHistories(context, base, { runGit = git } = {}) {
   const blobs = blobReader(runGit);
-  blobs.prefetch(tracked.map((filePath) => `HEAD:${filePath}`));
-  for (const filePath of tracked) {
-    const text = blobs.read(`HEAD:${filePath}`, { allowFailure: true });
-    if (text === "") continue;
-    const profileId = profileIdOf(context, filePath, text);
+  const lifecycles = new Map(
+    context.registry.profiles.map(({ id, lifecycle }) => [id, lifecycle]),
+  );
+  const steps = runGit(["rev-list", "--reverse", "--parents", `${base}..HEAD`])
+    .split("\n")
+    .filter(Boolean)
+    .flatMap((line) => {
+      const [commit, ...parents] = line.split(" ");
+      return parents.flatMap((parent) =>
+        changedPaths(runGit, parent, commit)
+          .filter(({ status, newPath }) => status !== "D" && governed(newPath))
+          .map(({ oldPath, newPath }) => ({
+            path: newPath,
+            before: `${parent}:${oldPath}`,
+            after: `${commit}:${newPath}`,
+            merge: parents.length > 1,
+          })),
+      );
+    });
+  blobs.prefetch(steps.flatMap(({ before, after }) => [before, after]));
+  const histories = [];
+  for (const { path: filePath, before, after, merge } of steps) {
+    const text = blobs.read(after, { allowFailure: true });
+    const profileId = text && profileIdOf(context, filePath, text);
     if (!profileId) continue;
-    // `--follow` so a relocated document is read at the name it had at each
-    // commit. Without it the history begins at the move and the entry
-    // rule is applied to a body that has been in the tree for months.
-    const revisions = parseFollowedRevisions(
-      runGit([
-        "log",
-        "--follow",
-        "--format=%x00%H",
-        "--name-status",
-        `${authorityActivation}..HEAD`,
-        "--",
-        filePath,
-      ]),
-    );
-    // A document already present at the boundary did not begin there. Its state
-    // at that commit seeds the sequence so the first step after it is still
-    // read as a step, and `created` stays false so no entry rule is applied to
-    // a creation that predates the rules. The boundary is read at the earliest
-    // name the follow found, which is where the document was then. When the
-    // earliest commit in the window is the move itself, that name is the one it
-    // moved from, not the one it moved to.
-    const boundaryPath = revisions[0]?.from ?? revisions[0]?.path ?? filePath;
-    const history = blobReader(runGit);
-    history.prefetch([
-      `${authorityActivation}:${boundaryPath}`,
-      ...revisions.map(
-        ({ commit, path: revisionPath }) => `${commit}:${revisionPath}`,
-      ),
-    ]);
-    const atBoundary = statusOf(
-      history.read(`${authorityActivation}:${boundaryPath}`, {
-        allowFailure: true,
-      }),
-    );
-    const readings = revisions.map(({ commit, path: revisionPath }) =>
-      statusOf(
-        history.read(`${commit}:${revisionPath}`, { allowFailure: true }),
-      ),
-    );
-    const sequence = collapseStatusReadings([atBoundary, ...readings]);
+    const parentText = blobs.read(before, { allowFailure: true });
+    const from = statusOf(parentText);
+    // A status that disappears is a step too, or the next commit could set any.
+    const to = statusOf(text) ?? (from && "(none)");
+    if (merge && (!from || reachable(lifecycles.get(profileId), from, to)))
+      continue;
+    const sequence = collapseStatusReadings([from, to]);
     if (sequence.length > 0)
       histories.push({
         path: filePath,
         profileId,
         sequence,
-        created: atBoundary === null,
+        created: parentText === "",
       });
   }
   return histories;
@@ -714,7 +726,6 @@ export function executionSummaryFindings(
   );
 }
 
-/** Governed paths a pull request's commits changed; the base must be an ancestor of HEAD. */
 /**
  * The staged gate's content rules, applied to every commit of a range, so a commit
  * made with --no-verify is judged in CI as at the hook: forecast rows stay as
@@ -743,41 +754,12 @@ export function rangeContentFindings(context, base, { runGit = git } = {}) {
     .split("\n")
     .filter(Boolean);
   for (const commit of commits) {
-    const fields = runGit([
-      "diff-tree",
-      "--no-commit-id",
-      "-r",
-      "-M",
-      "--name-status",
-      "-z",
-      `${commit}^`,
-      commit,
-      "--",
-      ...GOVERNED_PATHSPEC,
-    ]).split("\0");
-    const changed = [];
-    const renames = new Map();
-    for (let index = 0; index < fields.length; index += 1) {
-      const status = fields[index];
-      if (!status) continue;
-      if (status.startsWith("R") || status.startsWith("C")) {
-        if (status.startsWith("R"))
-          renames.set(fields[index + 1], fields[index + 2]);
-        changed.push({
-          oldPath: fields[index + 1],
-          newPath: fields[index + 2],
-          status,
-        });
-        index += 2;
-      } else {
-        changed.push({
-          oldPath: fields[index + 1],
-          newPath: fields[index + 1],
-          status,
-        });
-        index += 1;
-      }
-    }
+    const changed = changedPaths(runGit, `${commit}^`, commit);
+    const renames = new Map(
+      changed
+        .filter(({ status }) => status.startsWith("R"))
+        .map(({ oldPath, newPath }) => [oldPath, newPath]),
+    );
     for (const { oldPath, newPath, status } of changed) {
       if (status === "D" || !governed(newPath)) continue;
       const text = blobs.read(`${commit}:${newPath}`, { allowFailure: true });
@@ -822,27 +804,11 @@ export function rangeContentFindings(context, base, { runGit = git } = {}) {
   return findings;
 }
 
-export function rangePaths(base, runGit = git) {
+function assertRangeBase(base) {
   if (!/^[a-f0-9]{40}$/u.test(base ?? ""))
     throw new Error("--range needs a full commit SHA");
-  if (
-    runGit(["merge-base", base, "HEAD"], { allowFailure: true }).trim() !== base
-  )
+  if (git(["merge-base", base, "HEAD"], { allowFailure: true }).trim() !== base)
     throw new Error(`--range base ${base} is not an ancestor of HEAD`);
-  return new Set(
-    runGit([
-      "diff",
-      "--name-only",
-      "--no-renames",
-      "-z",
-      base,
-      "HEAD",
-      "--",
-      ...GOVERNED_PATHSPEC,
-    ])
-      .split("\0")
-      .filter((entry) => entry !== "" && governed(entry)),
-  );
 }
 
 function main() {
@@ -866,7 +832,7 @@ function main() {
   const gate = args.has("--staged");
   const range = rangeAt >= 0;
   // Decide the base before any expensive read, so a wrong SHA fails at once.
-  const changedInRange = range ? rangePaths(base) : undefined;
+  if (range) assertRangeBase(base);
 
   // Package evidence is read from the working tree. A staged gate may use it
   // only when these inputs are byte-equivalent to the index. Refuse mixed
@@ -903,12 +869,7 @@ function main() {
       : null;
   const histories = gate
     ? stagedHistories(context)
-    : range
-      ? recordedHistories(context, {
-          authorityActivation: base,
-          paths: changedInRange,
-        })
-      : recordedHistories(context);
+    : recordedHistories(context, range ? base : historyBoundary());
   const audited = auditLifecycleHistories(histories, lifecycles);
   // The ledger applies to recorded history only. A step being taken right now
   // is never acknowledged in advance; the gate decides it on its own terms.
@@ -932,7 +893,7 @@ function main() {
       JSON.stringify(
         {
           mode: gate ? "staged" : range ? "range" : "recorded",
-          documents: histories.length,
+          documents: new Set(histories.map((history) => history.path)).size,
           findings,
           acknowledged,
           execution_summaries: execution?.execution ?? [],
@@ -944,7 +905,7 @@ function main() {
   } else {
     console.log(
       `Lifecycle transitions (${gate ? "staged" : range ? `range ${base.slice(0, 10)}..HEAD` : "recorded"}): ` +
-        `documents=${histories.length} findings=${findings.length} acknowledged=${acknowledged.length}`,
+        `documents=${new Set(histories.map((history) => history.path)).size} findings=${findings.length} acknowledged=${acknowledged.length}`,
     );
     for (const { path: candidate, reason } of findings)
       console.log(`DCP_TRANSITION\t${candidate}\t${reason}`);
