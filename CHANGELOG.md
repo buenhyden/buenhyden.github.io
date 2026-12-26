@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.14.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.14.0...buenhyden.github.io-v0.14.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **governance:** close the gaps the review found in the status check ([22a409c](https://github.com/buenhyden/buenhyden.github.io/commit/22a409c207197a7acac73bf8f9aaa7e7143ce05d))
+* **governance:** read a status step against its parent commit ([cd7f78d](https://github.com/buenhyden/buenhyden.github.io/commit/cd7f78dad0a95a7537e748b945af1f1c603fc555))
+* **governance:** read a status step against its parent commit ([b323905](https://github.com/buenhyden/buenhyden.github.io/commit/b3239057899424bf4254e0829365ce5f1fc85320))
+* **governance:** report a merge that returns to the state before a step ([bd48c97](https://github.com/buenhyden/buenhyden.github.io/commit/bd48c97172fb3c21a95ac803aa5aa634b064b22c))
+
 ## [0.14.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.13.0...buenhyden.github.io-v0.14.0) (2026-12-25)
 
 
