@@ -266,7 +266,7 @@ describe("lifecycle steps of a commit range", { timeout: 30_000 }, () => {
   it("accepts a completed Task with a table that a branch brings in", () => {
     base = remove();
     git(["switch", "-qc", "dev"]);
-    commit(null, items("completed", "in-progress"));
+    commit(null, items("in-progress", "in-progress"));
     commit(null, items("completed", "completed"));
     git(["switch", "-q", "main"]);
     git(["merge", "-q", "--no-ff", "--no-edit", "dev"]);
