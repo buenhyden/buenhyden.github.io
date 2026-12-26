@@ -846,20 +846,36 @@ function stripMarkdown(prose: string): string {
     .replace(/[*_~>|#-]+/g, " ");
 }
 
-/** Keeps code as written, because readers search for names in it. A comment is not on the page, so it is not in the index. */
+/** One `~` joins two dates in Korean, so only `~~` strikes text out. */
+const GFM_OPTIONS = { singleTilde: false };
+
+const INLINE_PARENTS = new Set([
+  "emphasis",
+  "strong",
+  "delete",
+  "link",
+  "linkReference",
+  "footnoteReference",
+]);
+
+/** The words of the page as its own parser reads them: code as written, no comments and no raw HTML. */
 export function toSearchText(markdownBody: string): string {
-  return markdownBody
-    .split(/(<!--[\s\S]*?-->|```[\s\S]*?```|`[^`]+`)/)
-    .map((part, i) => {
-      if (i % 2 === 0) return stripMarkdown(part);
-      if (part.startsWith("<!--")) return " ";
-      return part.startsWith("```")
-        ? part.replace(/^```.*|```$/g, " ")
-        : part.slice(1, -1);
-    })
-    .join("")
-    .replace(/\s+/g, " ")
-    .trim();
+  const parts: string[] = [];
+  visit(
+    unified()
+      .use(remarkParse)
+      .use(remarkGfm, GFM_OPTIONS)
+      .use(remarkMath)
+      .parse(markdownBody),
+    (node) => {
+      if (node.type === "html") return;
+      if ("value" in node) {
+        const isBlock = node.type === "code" || node.type === "math";
+        parts.push(isBlock ? ` ${node.value} ` : String(node.value));
+      } else if (!INLINE_PARENTS.has(node.type)) parts.push(" ");
+    },
+  );
+  return parts.join("").replace(/\s+/g, " ").trim();
 }
 
 export async function renderSanitizedMarkdown(
@@ -877,7 +893,7 @@ export async function renderSanitizedMarkdown(
 
   const processor = unified()
     .use(remarkParse)
-    .use(remarkGfm)
+    .use(remarkGfm, GFM_OPTIONS)
     .use(remarkMath)
     .use(remarkRehype, { allowDangerousHtml: false })
     .use(rehypeSlug)

@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.10.2"
+version: "1.10.3"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -97,7 +97,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 3. **정적 SEO·피드·검색 색인 생성 (`npm run generate:seo-search` -> `scripts/content/generate-static-seo-and-search.mjs`)**:
    - `trailingSlash: true` 정적 내보내기와 충돌하는 동적 `route.ts` 대신 순수 정적 파일을 `public/`에 생성합니다.
    - 출력 목록: `public/search-index.ko.json`, `public/search-index.en.json`, `public/rss.ko.xml`, `public/rss.en.xml`, `public/feed.xml`, `public/sitemap.xml`, `public/robots.txt`, `public/.nojekyll`.
-   - 검색 색인은 문서마다 제목, 요약, 태그, 소제목, 본문을 담습니다. 본문은 마크다운 기호와 주석을 빼고, 코드는 글자 그대로 둡니다. 한 언어의 색인이 gzip 100KB를 넘으면 본문의 앞부분만 담는 방법을 다시 정합니다. `npm run build:ci`는 색인을 다시 만들지 않으므로, 글이나 색인의 모양을 바꾼 뒤에는 `npm run generate:seo-search`를 먼저 실행합니다.
+   - 검색 색인은 문서마다 제목, 요약, 태그, 소제목, 본문을 담습니다. 본문은 글 화면과 같은 해석기로 읽어 주석과 HTML 태그를 빼고, 코드는 글자 그대로 둡니다. 물결표 하나(`2023년 7월~2024년 1월`)는 기간이고, 취소선은 `~~`로만 씁니다. 한 언어의 색인이 gzip 100KB를 넘으면 본문의 앞부분만 담는 방법을 다시 정합니다. `npm run build:ci`는 색인을 다시 만들지 않으므로, 글이나 색인의 모양을 바꾼 뒤에는 `npm run generate:seo-search`를 먼저 실행합니다.
    - 같은 콘텐츠면 어느 컴퓨터에서 만들어도 결과가 같습니다. 피드와 사이트맵은 시간대가 없는 날짜를 UTC로 읽고, 날짜가 없거나 `2026-10-21`, `2026-10-21 09:00:00`, `2026-10-21T09:00:00+09:00` 같은 형식이 아니거나 달력에 없는 날이면 날짜를 생략합니다.
 
 ###### 3. 핵심 라이브러리 책임 분리 (`src/lib/`, `src/i18n/`)

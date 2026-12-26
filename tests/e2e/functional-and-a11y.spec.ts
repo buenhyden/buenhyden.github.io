@@ -573,25 +573,183 @@ test.describe("Functional flows", () => {
     await expect(count).toHaveText(all!);
   });
 
-  test("a career result opens its year when a filter hides it", async ({
+  // The first filter hides the year. The second shows it, and the years above it come back.
+  for (const [track, shown] of [
+    ["personal", 0],
+    ["study", 1],
+  ] as const) {
+    test(`a career result opens its year from the filter "${track}"`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`/ko/pages/about/experiences/?track=${track}`, {
+        waitUntil: "networkidle",
+      });
+      const year = page.getByRole("heading", { level: 2, name: "2017" });
+      await expect(year).toHaveCount(shown);
+      await page.keyboard.press("Control+k");
+      const dialog = page.getByRole("dialog");
+      await dialog.getByRole("combobox").fill("공공 보건 연구기관");
+      await dialog
+        .locator('a[href$="#year-2017"], [role="option"]')
+        .filter({ hasText: "공공 보건 연구기관" })
+        .first()
+        .click();
+      await expect(page).toHaveURL(/experiences\/#year-2017$/);
+      await expect(page.locator("#year-2024")).toHaveCount(1);
+      await expect
+        .poll(async () => Math.abs((await year.boundingBox())!.y))
+        .toBeLessThan(200);
+    });
+  }
+
+  for (const [path, id, scrolled] of [
+    ["/ko/entries/agent-memory-boundaries/", "evaluation", 150],
+    [
+      "/ko/entries/llm-evaluation-graders-regression/",
+      "능력-평가와-회귀-평가",
+      150,
+    ],
+    ["/ko/pages/about/experiences/?track=study", "year-2017", -100],
+  ] as const) {
+    for (const moved of [0, scrolled]) {
+      test(`a new address ${moved ? "leaves a reader who scrolled" : "opens at its target"}: ${path}#${id}`, async ({
+        page,
+      }) => {
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        // Chromium follows the target by itself and WebKit does not, so look for the call of the page too.
+        await page.addInitScript((target) => {
+          window.localStorage.setItem("buenhyden-reader-font-size", "xl");
+          const scroll = Element.prototype.scrollIntoView;
+          Element.prototype.scrollIntoView = function (...options) {
+            if (this.id === target)
+              document.documentElement.dataset.pulled = "true";
+            scroll.apply(this, options);
+          };
+        }, id);
+        await page.route("https://giscus.app/**", (route) =>
+          route.fulfill({ body: "" }),
+        );
+        // The text can be read and scrolled before the scripts change the page above the target.
+        let release = () => {};
+        const held = new Promise<void>((resolve) => (release = resolve));
+        await page.route("**/_next/static/chunks/**", async (route) => {
+          await held;
+          await route.continue();
+        });
+        await page.goto(`${path}#${id}`, { waitUntil: "commit" });
+        const place = () =>
+          page.evaluate((target) => {
+            const top = document
+              .getElementById(target)
+              ?.getBoundingClientRect();
+            return top ? Math.round(top.top) : NaN;
+          }, id);
+        const height = () =>
+          page.evaluate(() => document.documentElement.scrollHeight);
+        await expect.poll(place).toBe(88);
+        await page.evaluate(() => document.fonts.ready);
+        if (moved) {
+          await page.mouse.move(640, 400);
+          await page.mouse.wheel(0, moved);
+          await expect.poll(place).toBe(88 - moved);
+        }
+        const before = await height();
+
+        release();
+        await expect.poll(height).not.toBe(before);
+        await page.waitForLoadState("networkidle");
+        if (moved) {
+          // Larger text still moves what the reader sees, but the page must not go back to the target.
+          await page.waitForTimeout(300);
+          await expect(page.locator("html")).not.toHaveAttribute("data-pulled");
+        } else {
+          await expect(page.locator("html")).toHaveAttribute("data-pulled");
+          await expect.poll(place).toBe(88);
+        }
+      });
+    }
+  }
+
+  // Chromium goes back to the target by itself while the page loads, so the second call of the page, once the fonts are
+  // ready, shows only in WebKit.
+  for (const [name, hash, pulls] of [
+    ["a link to a phrase stays at the phrase", "#evaluation:~:text=", null],
+    ["late fonts leave a reader who moved", "#evaluation", "1"],
+  ] as const) {
+    test(name, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.addInitScript(() => {
+        const scroll = Element.prototype.scrollIntoView;
+        let count = 0;
+        Element.prototype.scrollIntoView = function (...options) {
+          if (this.id === "evaluation")
+            document.documentElement.dataset.pulls = String(++count);
+          scroll.apply(this, options);
+        };
+      });
+      await page.route("https://giscus.app/**", (route) =>
+        route.fulfill({ body: "" }),
+      );
+      let release = () => {};
+      const held = new Promise<void>((resolve) => (release = resolve));
+      await page.route(/\.woff2?(\?|$)/, async (route) => {
+        await held;
+        await route.continue();
+      });
+      await page.goto(
+        `/ko/entries/agent-memory-boundaries/${hash}${pulls ? "" : encodeURIComponent("에이전트")}`,
+        { waitUntil: "commit" },
+      );
+      const html = page.locator("html");
+      if (pulls) {
+        await expect(html).toHaveAttribute("data-pulls", pulls);
+        expect(await page.evaluate(() => document.fonts.status)).toBe(
+          "loading",
+        );
+        await page.evaluate(() => window.scrollBy(0, 150));
+      }
+
+      release();
+      await page.waitForLoadState("networkidle");
+      await page.evaluate(() => document.fonts.ready.then(() => {}));
+      await page.waitForTimeout(300);
+      expect(await html.getAttribute("data-pulls")).toBe(pulls);
+    });
+  }
+
+  test("back to an entry does not scroll to the heading of the address again", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/ko/pages/about/experiences/?track=personal", {
+    // The saved size is applied after the page appears, so every heading moves.
+    // Chromium goes to the heading by itself, Firefox and WebKit keep the place, so count the calls of the page.
+    await page.addInitScript(() => {
+      window.localStorage.setItem("buenhyden-reader-font-size", "xl");
+      const scroll = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function (...options) {
+        if (this.id === "evaluation")
+          document.documentElement.dataset.pulled = "true";
+        scroll.apply(this, options);
+      };
+    });
+    await page.route("https://giscus.app/**", (route) =>
+      route.fulfill({ body: "" }),
+    );
+    await page.goto("/ko/entries/agent-memory-boundaries/#evaluation", {
       waitUntil: "networkidle",
     });
-    const year = page.getByRole("heading", { level: 2, name: "2017" });
-    await expect(year).toHaveCount(0);
-    await page.keyboard.press("Control+k");
-    const dialog = page.getByRole("dialog");
-    await dialog.getByRole("combobox").fill("공공 보건 연구기관");
-    await dialog
-      .locator('a[href$="#year-2017"], [role="option"]')
-      .filter({ hasText: "공공 보건 연구기관" })
-      .first()
-      .click();
-    await expect(page).toHaveURL(/experiences\/#year-2017$/);
-    await expect(year).toBeInViewport();
+    await expect(page.locator("#evaluation")).toBeInViewport();
+    const title = await page.locator("h1").innerText();
+    await page.locator('#main-content a[href^="/ko/entries/"]').last().click();
+    await expect(page.locator("h1")).not.toHaveText(title);
+    await page.evaluate(() => delete document.documentElement.dataset.pulled);
+    await page.goBack();
+    // The page that is left has the same size, so wait for the title first.
+    await expect(page.locator("h1")).toHaveText(title);
+    await expect(page.locator('[data-reader-size="xl"]')).toBeAttached();
+    await page.waitForTimeout(300);
+    await expect(page.locator("html")).not.toHaveAttribute("data-pulled");
   });
 
   test("the series card of the home page opens the list of all parts", async ({
