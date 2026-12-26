@@ -249,6 +249,30 @@ describe("lifecycle steps of a commit range", { timeout: 30_000 }, () => {
     expect(reasons(base)).toEqual([REOPENED]);
   });
 
+  it("judges a Task with an Execution Items table that only the merge adds", () => {
+    base = remove();
+    git(["commit", "-q", "--allow-empty", "-m", "main"]);
+    git(["switch", "-qc", "side", base]);
+    git(["commit", "-q", "--allow-empty", "-m", "side"]);
+    git(["switch", "-q", "main"]);
+    git(["merge", "-q", "--no-ff", "--no-commit", "side"]);
+    git(["rev-parse", "--verify", "MERGE_HEAD"]);
+    commit(null, items("completed", "completed"));
+    expect(reasons(base)).toEqual([
+      expect.stringContaining("cannot be created as completed"),
+    ]);
+  });
+
+  it("accepts a completed Task with a table that a branch brings in", () => {
+    base = remove();
+    git(["switch", "-qc", "dev"]);
+    commit(null, items("completed", "in-progress"));
+    commit(null, items("completed", "completed"));
+    git(["switch", "-q", "main"]);
+    git(["merge", "-q", "--no-ff", "--no-edit", "dev"]);
+    expect(reasons(base)).toEqual([]);
+  });
+
   it("does not pair two look-alike documents across a merge", () => {
     const next = TASK.replace("0001", "0002");
     const text = (id: string, status: string) =>
