@@ -1,6 +1,6 @@
 ---
 title: "실행 환경 정책"
-version: "2.2.9"
+version: "2.2.10"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
@@ -51,7 +51,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | 구성 요소       | 기준                                                          | 기준 원천과 강제 수단                                                        |
 | :-------------- | :------------------------------------------------------------ | :--------------------------------------------------------------------------- |
 | Node.js         | `26` (`.nvmrc`, `.node-version`), 최소 `>=26.13.1`            | `package.json#engines.node`, `tests/contracts/runtime-pins.contract.test.ts` |
-| Python          | `3.14`, 로컬 보조 스크립트용. 사이트와 CI는 쓰지 않는다       | `.python-version`                                                            |
+| Python          | `3.14.11`, 로컬 보조 스크립트용. 사이트와 CI는 쓰지 않는다    | `.python-version`                                                            |
 | 패키지 관리자   | lockfile을 쓰는 `npm` 11, CI는 `npm ci`                       | `package.json#packageManager`, `package-lock.json`                           |
 | 프레임워크      | Next.js `16.x`, TypeScript `6.0.x`(`target`과 `lib`는 ES2025) | `package.json`, `tsconfig.json`, `next.config.ts`                            |
 | 단위 테스트     | Vitest `5.x`                                                  | `package.json`, `vitest.config.ts`                                           |
