@@ -39,6 +39,7 @@ jobs:
       docs_gov: ${{ steps.classify.outputs.docs_gov }}
       workflows: ${{ steps.classify.outputs.workflows }}
       site: ${{ steps.classify.outputs.site }}
+      pins: ${{ steps.classify.outputs.pins }}
       target_branch: ${{ steps.classify.outputs.target_branch }}
       is_promotion: ${{ steps.classify.outputs.is_promotion }}
       is_publication: ${{ steps.classify.outputs.is_publication }}
@@ -55,7 +56,9 @@ jobs:
         # actions/setup-node@v6
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "26"
+          node-version-file: ".nvmrc"
+          # This job installs nothing; it would save an empty npm cache for the others.
+          package-manager-cache: false
 
       - name: Classify changed files, CI tier, and PR review triage
         id: classify
@@ -86,7 +89,7 @@ jobs:
         # actions/setup-node@v6
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "26"
+          node-version-file: ".nvmrc"
           # Only pull request caches: other branches' caches are readable by forks.
           cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
           package-manager-cache: false
@@ -151,7 +154,7 @@ jobs:
   content_contracts:
     name: Content, Structure & Corpus Contracts
     needs: changes
-    if: needs.changes.outputs.is_promotion != 'true' && needs.changes.outputs.content_config == 'true'
+    if: needs.changes.outputs.is_promotion != 'true' && (needs.changes.outputs.content_config == 'true' || needs.changes.outputs.pins == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -167,7 +170,7 @@ jobs:
         # actions/setup-node@v6
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "26"
+          node-version-file: ".nvmrc"
           # Only pull request caches: other branches' caches are readable by forks.
           cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
           package-manager-cache: false
@@ -209,7 +212,7 @@ jobs:
         # actions/setup-node@v6
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "26"
+          node-version-file: ".nvmrc"
           # Only pull request caches: other branches' caches are readable by forks.
           cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
           package-manager-cache: false
@@ -256,7 +259,7 @@ jobs:
         # actions/setup-node@v6
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "26"
+          node-version-file: ".nvmrc"
           # Only pull request caches: other branches' caches are readable by forks.
           cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
           package-manager-cache: false
@@ -315,7 +318,7 @@ jobs:
         # actions/setup-node@v6
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "26"
+          node-version-file: ".nvmrc"
           # Only pull request caches: other branches' caches are readable by forks.
           cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
           package-manager-cache: false
@@ -380,6 +383,7 @@ jobs:
         shell: bash
         env:
           CHANGES: ${{ needs.changes.result }}
+          APP_CODE: ${{ needs.changes.outputs.app_code }}
           COMMIT_AND_BOUNDARY: ${{ needs.commit_and_boundary.result }}
           CONTENT_CONTRACTS: ${{ needs.content_contracts.result }}
           CODE: ${{ needs.code.result }}
@@ -388,6 +392,8 @@ jobs:
         run: |
           set -euo pipefail
           [[ "${CHANGES}" == "success" ]]
+          # Without an answer from the classifier every check below is skipped.
+          [[ "${APP_CODE}" == "true" || "${APP_CODE}" == "false" ]]
           [[ "${COMMIT_AND_BOUNDARY}" == "success" ]]
           for result in "${CONTENT_CONTRACTS}" "${CODE}" "${DOCUMENTS}" "${RELEASE_VERIFICATION}"; do
             [[ "${result}" == "success" || "${result}" == "skipped" ]]

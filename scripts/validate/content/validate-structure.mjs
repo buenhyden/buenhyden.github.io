@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { REPO_ROOT } from "../../lib/workspace/repository-layout.mjs";
 
@@ -38,6 +37,6 @@ export function validateStructure({ contentRoot = CONTENT_ROOT } = {}) {
   );
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   validateStructure(process.argv[2] ? { contentRoot: path.resolve(process.argv[2]) } : {});
 }

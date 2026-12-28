@@ -1,10 +1,10 @@
 ---
 title: "사이트 테스트"
-version: "3.4.0"
+version: "3.4.3"
 type: "common/service-readme"
 status: "active"
 owner: "qa-engineer"
-updated: "2026-12-25"
+updated: "2026-12-28"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -32,7 +32,7 @@ GitHub Pages 워크플로 계약 테스트는 `.github/scripts/validate-pages-wo
 
 ### 입력과 전제
 
-Node.js 26 이상이 필요하며, 기준은 `package.json`의 `engines.node`(`>=26`)와 저장소 루트의 `.nvmrc`(`26`)입니다.
+Node.js가 필요하며, 판본은 저장소 루트의 `.nvmrc`와 `package.json`의 `engines.node`가 정합니다.
 단위·통합·계약 테스트는 Vitest, 정적 내보내기 브라우저·접근성 테스트는 Playwright(Chromium 필요)로 실행합니다.
 `npm run test:e2e` 실행 전 `npm run build`로 `./out` 정적 산출물을 생성해야 합니다.
 
@@ -42,13 +42,13 @@ Node.js 26 이상이 필요하며, 기준은 `package.json`의 `engines.node`(`>
 
 ##### Interfaces
 
-| 직계 항목                      | 찾을 내용                                                                                                                |
-| :----------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
-| [unit/](./unit/)               | 프로세스를 띄우거나 실제 콘텐츠·분류 설정을 읽지 않는 순수 로직과 React 컴포넌트 Vitest 단위 테스트                      |
-| [integration/](./integration/) | Shiki/KaTeX/sanitize 마크다운 파이프라인 및 검증·감사·Husky CLI·Hook 어댑터 자식 프로세스 Vitest 통합 테스트             |
-| [contracts/](./contracts/)     | 실제 코퍼스와 `config/taxonomy`의 태그 레지스트리·초안 무누출·KO/EN 검색 색인 격리·주제별 프로필(DRP) Vitest 계약 테스트 |
-| [e2e/](./e2e/)                 | Playwright 병렬 `./out` 반응형(`375/768/1440px`), 기능·피드·404 및 `@axe-core/playwright` WCAG AA 브라우저 테스트        |
-| [AGENTS.md](./AGENTS.md)       | 에이전트용 테스트 작업 루트 진입                                                                                         |
+| 직계 항목                      | 찾을 내용                                                                                                                                  |
+| :----------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| [unit/](./unit/)               | 프로세스를 띄우거나 실제 콘텐츠·분류 설정을 읽지 않는 순수 로직과 React 컴포넌트 Vitest 단위 테스트                                        |
+| [integration/](./integration/) | Shiki/KaTeX/sanitize 마크다운 파이프라인 및 검증·감사·Husky CLI·Hook 어댑터 자식 프로세스 Vitest 통합 테스트                               |
+| [contracts/](./contracts/)     | 실제 코퍼스와 `config/taxonomy`의 태그 레지스트리·초안 무누출·KO/EN 검색 색인 격리·주제별 프로필(DRP), 런타임 판본 고정 Vitest 계약 테스트 |
+| [e2e/](./e2e/)                 | Playwright 병렬 `./out` 반응형(`375/768/1440px`), 기능·피드·404 및 `@axe-core/playwright` WCAG AA 브라우저 테스트                          |
+| [AGENTS.md](./AGENTS.md)       | 에이전트용 테스트 작업 루트 진입                                                                                                           |
 
 #### Failure Handling
 

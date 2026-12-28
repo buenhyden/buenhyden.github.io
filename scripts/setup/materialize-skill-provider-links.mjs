@@ -4,13 +4,12 @@ import * as fs from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   matchesSkillProviderTarget,
   validateGovernanceSkillLayout,
 } from "../lib/runtime/governance-skill-contract.mjs";
 
-const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const REPO_ROOT = resolve(import.meta.dirname, "../..");
 const LINK_ROOT = ".claude/skills";
 const reject = (code, path = LINK_ROOT, exitCode = 1) => {
   const error = new Error(code);
@@ -480,10 +479,7 @@ async function main() {
   process.exitCode = result.exitCode;
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
-) {
+if (import.meta.main) {
   main().catch(() => {
     console.error(
       JSON.stringify([

@@ -48,21 +48,32 @@ describe("PR Review Triage & CI Path Classifier", () => {
     ["tests/e2e/static-export.spec.ts", ["app_code", "site"]],
     ["src/components/Header.tsx", ["app_code", "site"]],
     ["src/lib/content-loader.ts", ["app_code", "content_config", "site"]],
-    ["package.json", ["app_code", "content_config", "site"]],
+    ["package.json", ["app_code", "content_config", "pins", "site"]],
     ["package-lock.json", ["app_code", "content_config", "site"]],
     ["content/entries/sample/index.md", ["content_config"]],
     ["config/taxonomy/tag-registry.json", ["content_config"]],
     // The public copy scan in the code job reads config/site.
     ["config/site/site.config.json", ["app_code", "content_config", "site"]],
     [".github/scripts/validate-pages-workflow.mjs", ["app_code", "workflows"]],
-    [".github/workflows/ci.yml", ["site", "workflows"]],
-    [".github/workflows/pages-build-deploy.yml", ["site", "workflows"]],
+    [".github/workflows/ci.yml", ["pins", "site", "workflows"]],
+    [".github/workflows/pages-build-deploy.yml", ["pins", "site", "workflows"]],
     [".github/labeler.yml", ["app_code", "workflows"]],
     ["vitest.config.ts", ["app_code", "content_config", "site"]],
     ["docs/99.templates/registry.json", ["app_code", "docs_gov"]],
     [
       "docs/99.templates/01.contracts/common-document-contract.json",
       ["app_code", "docs_gov"],
+    ],
+    // The runtime pin contract compares these files.
+    [".nvmrc", ["app_code", "pins", "site"]],
+    [".node-version", ["app_code", "pins", "site"]],
+    [".python-version", ["app_code", "pins", "site"]],
+    ["tsconfig.json", ["app_code", "pins", "site"]],
+    ["eslint.config.mjs", ["app_code", "pins", "site"]],
+    [".github/workflows/labeler.yml", ["pins", "workflows"]],
+    [
+      "docs/00.workspace/05.environment/0002-environment-charter.md",
+      ["docs_gov", "pins"],
     ],
     // An unlisted path takes the site checks rather than none.
     ["some-new-file.txt", ["app_code", "site"]],
@@ -117,6 +128,7 @@ describe("PR Review Triage & CI Path Classifier", () => {
       docs_gov: true,
       workflows: false,
       site: false,
+      pins: false,
     });
   });
 
@@ -322,6 +334,7 @@ describe("PR Review Triage & CI Path Classifier", () => {
         docs_gov: false,
         workflows: false,
         site: false,
+        pins: false,
       },
       size: {
         bucket: "L",

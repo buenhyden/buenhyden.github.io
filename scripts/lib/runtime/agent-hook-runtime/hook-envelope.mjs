@@ -1,7 +1,6 @@
 import { lstatSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import {
   ADVISORY_CONTEXT_EVENTS,
@@ -224,10 +223,7 @@ function shellWriteDecision({
   });
 }
 
-const REPO_ROOT = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../../..",
-);
+const REPO_ROOT = path.resolve(import.meta.dirname, "../../../..");
 
 const HOOK_CAPABILITY_CONTRACT = compileHookCapabilityRegistry({
   registry: await loadHookCapabilityRegistry({ repoRoot: REPO_ROOT }),

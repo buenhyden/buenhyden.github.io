@@ -1,7 +1,5 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 const DOCS_GOV_ROOT_FILES = new Set([
   "README.md",
@@ -37,6 +35,19 @@ const CONTENT_CHECK_PATHS = [
   "scripts/validate/",
   "scripts/lib/workspace/",
   "scripts/lib/docs/yaml-frontmatter.mjs",
+];
+
+// runtime-pins.contract.test.ts compares these. They select the contract tests
+// only; whether the site must be built is decided by the other flags.
+const RUNTIME_PIN_PATHS = [
+  "package.json",
+  ".nvmrc",
+  ".node-version",
+  ".python-version",
+  "tsconfig.json",
+  "eslint.config.mjs",
+  ".github/workflows/",
+  "docs/00.workspace/05.environment/0002-environment-charter.md",
 ];
 
 // Provider hook code, registries and contracts that unit and integration tests read.
@@ -92,6 +103,7 @@ export const HIGH_RISK_EXACT_PATHS = new Set([
   "package.json",
   "package-lock.json",
   ".npmrc",
+  ".nvmrc",
   "scripts/audit/verify-static-export.mjs",
   "scripts/validate/content/validate-draft-guard.mjs",
   "scripts/validation/validate-repository-boundary.mjs",
@@ -152,7 +164,7 @@ function isNestedGovernanceMarkdown(file) {
  * tested; an unlisted path raises it, so a new path takes more checks, not fewer.
  * @param {string[]} files
  * @param {{ versionOnly?: boolean }} [options]
- * @returns {{ app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean, site: boolean }}
+ * @returns {{ app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean, site: boolean, pins: boolean }}
  */
 export function classifyChangedFiles(files, { versionOnly = false } = {}) {
   const flags = {
@@ -161,6 +173,7 @@ export function classifyChangedFiles(files, { versionOnly = false } = {}) {
     docs_gov: false,
     workflows: false,
     site: false,
+    pins: false,
   };
   // The same tree already passed the code and site checks under its old number.
   if (versionOnly) return { ...flags, docs_gov: true };
@@ -205,6 +218,7 @@ export function classifyChangedFiles(files, { versionOnly = false } = {}) {
       if (!NON_SITE_CODE_PREFIXES.some(under)) flags.site = true;
     }
     if (CONTENT_CHECK_PATHS.some(under)) flags.content_config = true;
+    if (RUNTIME_PIN_PATHS.some(under)) flags.pins = true;
   }
 
   return flags;
@@ -481,7 +495,7 @@ export function inferReviewTriage({ files, headRef, isPromotion }) {
  *   targetBranch: string,
  *   headRef: string,
  *   isPromotion: boolean,
- *   flags: { app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean, site: boolean },
+ *   flags: { app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean, site: boolean, pins: boolean },
  *   size: { bucket: string, effectiveLines: number, totalFiles: number, ignoredFiles: number, exceedsSoftLimit: boolean },
  *   triage: { riskTier: string, focusAreas: string[] },
  *   publicationCheck: { isPublication: boolean, valid: boolean, disallowedFiles: string[] },
@@ -515,6 +529,7 @@ export function formatTriageSummary({
     `- Docs/governance changed: \`${flags.docs_gov}\``,
     `- Workflows/GitHub meta changed: \`${flags.workflows}\``,
     `- Exported site affected: \`${flags.site}\``,
+    `- Runtime pins or their sources changed: \`${flags.pins}\``,
   ];
 
   if (size.exceedsSoftLimit && !isPromotion) {
@@ -579,6 +594,7 @@ function runCli() {
     docs_gov: true,
     workflows: true,
     site: true,
+    pins: true,
   };
 
   if (hasValidBaseSha) {
@@ -619,6 +635,7 @@ function runCli() {
     `docs_gov=${flags.docs_gov}`,
     `workflows=${flags.workflows}`,
     `site=${flags.site}`,
+    `pins=${flags.pins}`,
     `target_branch=${targetBranch}`,
     `is_promotion=${isPromotion}`,
     `is_publication=${publicationCheck.isPublication}`,
@@ -654,7 +671,6 @@ function runCli() {
   }
 }
 
-const currentFile = fileURLToPath(import.meta.url);
-if (process.argv[1] && path.resolve(process.argv[1]) === currentFile) {
+if (import.meta.main) {
   runCli();
 }

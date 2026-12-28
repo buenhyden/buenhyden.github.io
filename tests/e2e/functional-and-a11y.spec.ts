@@ -457,7 +457,8 @@ test.describe("Functional flows", () => {
       "pages/projects/",
       "/ko/pages/projects/content-platform-modernization/",
     ],
-    ["the archive", "archive/", "/ko/entries/sql-index-design/?from=all"],
+    // Any entry: a named one moves to the next page as posts are added.
+    ["the archive", "archive/", "/ko/entries/"],
   ]) {
     test(`${name} keeps its text and links without JavaScript`, async ({
       browser,
@@ -468,7 +469,7 @@ test.describe("Functional flows", () => {
       await page.goto(`${baseURL}/ko/${path}`);
       await expect(page.locator("h1")).toBeVisible();
       await expect(
-        page.locator(`#main-content a[href="${link}"]`).first(),
+        page.locator(`#main-content a[href^="${link}"]`).first(),
       ).toBeVisible();
       await context.close();
     });

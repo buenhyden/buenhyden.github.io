@@ -29,7 +29,6 @@
 import path from "node:path";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 
 import { resolveExistingDocumentProfile } from "../lib/docs/document-profile-validator.mjs";
 import { parseMarkdownDocument } from "../lib/docs/governed-markdown-parsing.mjs";
@@ -49,11 +48,7 @@ import {
   partitionAcknowledged,
 } from "../lib/docs/lifecycle-history.mjs";
 
-const repoRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-);
+const repoRoot = path.resolve(import.meta.dirname, "..", "..");
 
 // Stage 99 template scaffolds are forms, not governed documents, and hold no
 // status of their own.
@@ -1037,10 +1032,7 @@ function main() {
   return (gate || range) && findings.length > 0 ? 1 : 0;
 }
 
-if (
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
+if (import.meta.main) {
   try {
     process.exitCode = main();
   } catch (error) {

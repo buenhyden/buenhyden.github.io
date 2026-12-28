@@ -1,10 +1,10 @@
 ---
 title: "backend-implementer — Backend Developer"
-version: "1.4.1"
+version: "1.4.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-28"
 artifact_id: "GOV-ROLE-BACKEND-IMPLEMENTER"
 scope:
   subject: "workspace"
@@ -66,7 +66,7 @@ Apply the Backend Developer responsibilities below as the authoritative contract
 3. **REFACTOR**: Clean the code while ensuring tests remain green.
 4. **EVIDENCE**: Record test output and lint results in the Verification Summary of the Task document.
 
-- **Runtime**: Node.js >= 26
+- **Runtime**: Node.js at the version in `.nvmrc`
 - **Framework**: Next.js App Router built as a static export (`output: "export"`,
   `trailingSlash: true`); the site has no runtime API routes or backend server.
   All data preparation (image manifest, config contract validation, static SEO

@@ -15,10 +15,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const REPO_ROOT = path.resolve(__dirname, "../..");
+export const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
 export const PUBLIC_IMAGES_DIR = path.join(REPO_ROOT, "public", "images");
 export const CONTENT_DIR = path.join(REPO_ROOT, "content");
 export const MANIFEST_PATH = path.join(
@@ -725,10 +723,7 @@ async function main() {
   );
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
-) {
+if (import.meta.main) {
   main().catch((err) => {
     console.error(`[media] ${err.message}`);
     process.exitCode = 1;

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 import { sanitizedGitEnv } from "../lib/git/git-env.mjs";
 import {
   decodeDocumentPath,
@@ -26,10 +26,7 @@ if (selectedFiles?.some((file) => !crossLinkSelectable(file)))
   throw new Error("Cross-link scope must contain repository-relative paths");
 const errors = [];
 // Parser tooling belongs to this checkout, even while a test supplies a fixture cwd.
-const toolRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../..",
-);
+const toolRoot = path.resolve(import.meta.dirname, "../..");
 const require = createRequire(path.join(toolRoot, "package.json"));
 const linkPattern = /\]\(([^)]+)\)/gu;
 const wikilinkPattern = /\[\[([^\]\n]+)\]\]/gu;

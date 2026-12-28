@@ -2,7 +2,6 @@
 
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
 
 import {
   agentRuntimeCatalogContract,
@@ -17,8 +16,7 @@ import {
   validateSharedAuthoritySurface,
 } from "../lib/runtime/provider-runtime-surface.mjs";
 
-const SCRIPT_PATH = fileURLToPath(import.meta.url);
-const REPO_ROOT = resolve(dirname(SCRIPT_PATH), "../..");
+const REPO_ROOT = resolve(import.meta.dirname, "../..");
 const PROVIDER_PATHS = {
   claude: {
     directory: `${PROVIDER_ADAPTER_ROOTS.claude}/agents`,
@@ -551,9 +549,6 @@ async function main() {
   );
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
-) {
+if (import.meta.main) {
   await main();
 }

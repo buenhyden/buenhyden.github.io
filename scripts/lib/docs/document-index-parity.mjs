@@ -1,11 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { collectReadmeLinks } from "./readme-navigation.mjs";
 import { loadDocumentRegistry } from "./document-registry.mjs";
 import { packageValidation } from "../../validation/audit-package-coherence.mjs";
 
-const repoRoot = path.resolve(fileURLToPath(import.meta.url), "../../../..");
+const repoRoot = path.resolve(import.meta.dirname, "../../..");
 const registry = JSON.parse(
   fs.readFileSync(
     path.join(repoRoot, "docs/99.templates/registry.json"),

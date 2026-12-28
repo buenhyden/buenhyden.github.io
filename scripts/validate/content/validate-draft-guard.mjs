@@ -7,7 +7,6 @@
 
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
 import { parseYamlFrontmatter as matter } from "../../lib/docs/yaml-frontmatter.mjs";
 import { REPO_ROOT } from "../../lib/workspace/repository-layout.mjs";
 
@@ -47,6 +46,6 @@ export function run({ repoRoot = REPO_ROOT, strict = false } = {}) {
   return 0;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   process.exitCode = run({ strict: process.argv.includes("--strict") });
 }
