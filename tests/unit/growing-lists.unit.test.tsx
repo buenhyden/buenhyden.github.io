@@ -143,6 +143,14 @@ describe("the archive with 30 posts", () => {
       expect(window.location.search).toBe("?page=2");
       expect(field().value).toBe("all");
     });
+
+    it("keeps the page when the text returns to the same query", () => {
+      open("?q=글&page=2");
+      type("글x");
+      type("글");
+      wait();
+      expect(new URLSearchParams(window.location.search).get("page")).toBe("2");
+    });
   });
 });
 

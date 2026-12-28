@@ -47,7 +47,8 @@ export function UrlSearchInput({
         setText(next);
         clearTimeout(timer.current);
         timer.current = setTimeout(() => {
-          if (latest.current.value === value) latest.current.onChange(next);
+          if (latest.current.value === value && kept(next) !== value)
+            latest.current.onChange(next);
         }, PAUSE_MS);
       }}
       placeholder={dict.archive.searchPlaceholder}
