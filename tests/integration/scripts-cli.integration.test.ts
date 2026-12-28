@@ -168,7 +168,7 @@ describe("verify-static-export.mjs CLI", () => {
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(
         path.join(dir, "index.html"),
-        `<!doctype html><html lang="ko"><body>${body}<footer><p>Footer</p></footer></body></html>`,
+        `<!doctype html><html lang="ko"><head><link rel="alternate" hrefLang="ko" href="https://buenhyden.github.io/ko/entries/${slug}/"/></head><body>${body}<footer><p>Footer</p></footer></body></html>`,
       );
     }
 
@@ -192,6 +192,46 @@ describe("verify-static-export.mjs CLI", () => {
     }
     expect(audit.stderr).not.toContain("ko/entries/served/");
     expect(audit.stderr).not.toContain("ko/entries/list-only/");
+  });
+
+  it("reports hreflang links that do not match the languages of a page", () => {
+    const outDir = makeTempDir("hreflang-export-");
+    const pages = {
+      "ko/both": ["ko", "en"],
+      "en/both": ["ko", "en"],
+      "ko/only": ["ko"],
+      "ko/invented": ["ko", "en"],
+      "ko/forgotten": ["ko"],
+      "en/forgotten": ["ko", "en"],
+      "ko/pages/about-projects/old": [],
+    };
+    for (const [page, langs] of Object.entries(pages)) {
+      const [locale, ...rest] = page.split("/");
+      const links = langs.map(
+        (lang) =>
+          `<link rel="alternate" hrefLang="${lang}" href="https://buenhyden.github.io/${lang}/${rest.join("/")}/"/>`,
+      );
+      fs.mkdirSync(path.join(outDir, page), { recursive: true });
+      fs.writeFileSync(
+        path.join(outDir, page, "index.html"),
+        `<!doctype html><html lang="${locale}"><head>${links.join("")}</head></html>`,
+      );
+    }
+
+    const audit = spawnSync(
+      process.execPath,
+      [
+        path.resolve("scripts/audit/verify-static-export.mjs"),
+        "--out-dir",
+        outDir,
+      ],
+      { encoding: "utf8" },
+    );
+    const wrong = [...audit.stderr.matchAll(/Wrong hreflang links in (\S+):/g)];
+    expect(wrong.map(([, file]) => file).sort()).toEqual([
+      "ko/forgotten/index.html",
+      "ko/invented/index.html",
+    ]);
   });
 });
 
