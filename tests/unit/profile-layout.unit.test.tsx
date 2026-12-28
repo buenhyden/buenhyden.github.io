@@ -1,13 +1,14 @@
 // @vitest-environment happy-dom
 import React from "react";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
   screen,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   AboutView,
   ExperiencesView,
@@ -243,6 +244,22 @@ describe("the project list", () => {
     expect(window.location.search).toBe("");
     expect(titles()).toHaveLength(6);
     expect(document.activeElement?.id).toBe("project-results");
+  });
+
+  it("writes the address once while a reader types", () => {
+    vi.useFakeTimers();
+    try {
+      open();
+      const write = vi.spyOn(window.history, "replaceState");
+      for (const value of ["k", "ka", "kaf", "kafk", "kafka"])
+        fireEvent.change(screen.getByRole("searchbox"), { target: { value } });
+      act(() => vi.advanceTimersByTime(1000));
+      expect(write).toHaveBeenCalledTimes(1);
+      expect(titles()).toEqual(["3"]);
+    } finally {
+      vi.restoreAllMocks();
+      vi.useRealTimers();
+    }
   });
 });
 
