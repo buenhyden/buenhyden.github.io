@@ -1,6 +1,12 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ArchiveHubView } from "@/components/ArchiveHubView";
 import { koDictionary } from "@/i18n/ko";
@@ -89,6 +95,62 @@ describe("the archive with 30 posts", () => {
   it("has no page navigation when one page is enough", () => {
     open("?q=글 30");
     expect(pages()).toBeNull();
+  });
+
+  describe("while a reader types", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.restoreAllMocks();
+      vi.useRealTimers();
+    });
+    const field = () => screen.getByRole<HTMLInputElement>("searchbox");
+    const type = (value: string) =>
+      fireEvent.change(field(), { target: { value } });
+    const wait = () => act(() => vi.advanceTimersByTime(1000));
+
+    it("writes the address once, after a pause", () => {
+      open("");
+      const write = vi.spyOn(window.history, "replaceState");
+      for (let length = 1; length <= 200; length++) type("글".repeat(length));
+      expect(write).not.toHaveBeenCalled();
+      type("글 30");
+      wait();
+      expect(write).toHaveBeenCalledTimes(1);
+      expect(cards()).toEqual(["글 30"]);
+    });
+
+    it("keeps a filter that is pressed before the pause ends", () => {
+      open("");
+      type("글 1");
+      fireEvent.click(screen.getByRole("button", { name: /^여행/ }));
+      wait();
+      const search = new URLSearchParams(window.location.search);
+      expect([search.get("topic"), search.get("q")]).toEqual([
+        "travel",
+        "글 1",
+      ]);
+    });
+
+    it("keeps the text `all`, which the address cannot hold, and the page", () => {
+      open("?q=글");
+      type("all");
+      wait();
+      expect(field().value).toBe("all");
+      fireEvent.click(screen.getByRole("button", { name: "다음" }));
+      wait();
+      expect(window.location.search).toBe("?page=2");
+      expect(field().value).toBe("all");
+    });
+
+    it("keeps the page when the text returns to the same query", () => {
+      open("?q=글&page=2");
+      type("글x");
+      type("글");
+      wait();
+      expect(new URLSearchParams(window.location.search).get("page")).toBe("2");
+    });
   });
 });
 
