@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
 
 // Two static exports are equivalent when their file sets match outside _next/,
 // every file whose bytes cannot carry a chunk id is identical, and every HTML page
@@ -78,10 +77,7 @@ export function compareExportTrees(first, second) {
   return { compared: common.length, violations };
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
-) {
+if (import.meta.main) {
   const [first, second] = process.argv.slice(2);
   if (!first || !second) {
     console.error("usage: compare-export-trees.mjs <first> <second>");

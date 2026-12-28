@@ -1,10 +1,10 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.3.1"
+version: "1.3.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-28"
 artifact_id: "GOV-ROLE-DEVOPS-ENGINEER"
 scope:
   subject: "workspace"
@@ -78,7 +78,7 @@ Apply the DevOps Engineer responsibilities below as the authoritative contract f
   (release export build + Playwright E2E), and `pages-build-deploy.yml`
   rebuilds and deploys `main` to GitHub Pages without repeating unit/E2E suites;
   a remote success is not local QA evidence.
-- **Environment**: Node.js >= 26 and a Next.js App Router static export
+- **Environment**: Node.js at the version in `.nvmrc` and a Next.js App Router static export
   (`output: "export"`) served by GitHub Pages. The design system comes from GitHub
   Packages with the run's own token and zero repository secrets.
 - **Content boundary**: Published posts arrive only by a publication pull

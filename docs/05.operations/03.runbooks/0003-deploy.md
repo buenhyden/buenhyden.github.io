@@ -1,10 +1,10 @@
 ---
 title: "배포 Runbook"
-version: "2.4.4"
+version: "2.4.5"
 type: "operation/runbook"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-24"
+updated: "2026-12-28"
 artifact_id: "RUN-0003"
 layer: "operations"
 scope:
@@ -31,7 +31,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ### 입력과 전제
 
 - 병합, 수동 실행, 재시도, rollback 각각의 승인을 확인한다.
-- 로컬 검사는 저장소 루트에서 [환경 정책](../../00.workspace/05.environment/0002-environment-charter.md)의 Node 26 런타임으로 실행한다.
+- 로컬 검사는 저장소 루트에서 [환경 정책](../../00.workspace/05.environment/0002-environment-charter.md)의 Node 런타임으로 실행한다.
 - 입력은 `main`의 정확한 커밋이다. workflow는 그 커밋을 checkout하고 `git rev-parse HEAD`가 `${BLOG_SOURCE_SHA}`와 일치하는지 확인한다.
 - 의존성 설치는 실행마다 발급되는 `github.token`으로 GitHub Packages를 읽는다. repository secret은 쓰지 않는다. 설치가 `403`으로 실패하면 두 패키지 설정의 Manage Actions access에 이 저장소의 읽기 권한이 있는지 확인한다.
 - 배포는 GitHub Actions Pages(`github-pages` Environment)로 한다. `build` 작업은 `contents: read`와 `packages: read`만, `deploy` 작업만 `pages: write`와 `id-token: write`를, `smoke_post_deploy` 작업은 `permissions: {}`로 실행한다.

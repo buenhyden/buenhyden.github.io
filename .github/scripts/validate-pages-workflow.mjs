@@ -10,7 +10,6 @@
 // - Uploads `./out` directly via `actions/upload-pages-artifact` and verifies live routes + 404.
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 const FULL_SHA_ACTION = /^[^@\s]+@[a-f0-9]{40}$/;
 const EXPECTED_JOB_PERMISSIONS = new Map([
@@ -272,7 +271,7 @@ export function validateWorkflowFile(workflowPath) {
 }
 
 function main() {
-  const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+  const scriptDir = import.meta.dirname;
   const workflowPath = path.resolve(
     process.argv[2] ??
       path.resolve(scriptDir, "../workflows/pages-build-deploy.yml"),
@@ -285,4 +284,4 @@ function main() {
   console.log(`Pages workflow policy: PASS (${workflowPath})`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) main();
+if (import.meta.main) main();

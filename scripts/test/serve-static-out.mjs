@@ -2,17 +2,14 @@ import { readFile, realpath, stat } from "node:fs/promises";
 import { realpathSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 const selectedExportDir = process.env.TEST_EXPORT_DIR;
 if (selectedExportDir !== undefined && !selectedExportDir.trim()) {
   throw new Error("TEST_EXPORT_DIR must name an existing directory");
 }
 const rootDir =
   selectedExportDir === undefined
-    ? path.resolve(__dirname, "../../out")
+    ? path.resolve(import.meta.dirname, "../../out")
     : realpathSync(path.resolve(selectedExportDir));
 if (selectedExportDir !== undefined && !statSync(rootDir).isDirectory()) {
   throw new Error("TEST_EXPORT_DIR must name an existing directory");

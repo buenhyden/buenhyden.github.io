@@ -19,6 +19,8 @@ import { fileURLToPath } from "node:url";
 
 import { translateAntigravityEvent } from "../lib/runtime/antigravity-payload.mjs";
 
+// Not import.meta.dirname: a Node without it would throw here, before `fail`
+// can answer, and Antigravity would let the call through.
 const repoRoot = realpathSync.native(
   path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
 );

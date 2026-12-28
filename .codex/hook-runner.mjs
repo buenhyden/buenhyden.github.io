@@ -3,7 +3,6 @@ import { appendFileSync, lstatSync, readSync, realpathSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import process from "node:process";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 const [event, capability, ...extra] = process.argv.slice(2);
 const startedAt = Date.now();
@@ -32,9 +31,7 @@ try {
     throw new Error("CODEX_HOOK_ARGUMENTS");
   if (process.env.CODEX_SHARED_HOOK_ACTIVE === "1")
     throw new Error("CODEX_HOOK_REENTRY");
-  const ownRoot = realpathSync.native(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
-  );
+  const ownRoot = realpathSync.native(path.resolve(import.meta.dirname, ".."));
   // A main worktree owns its .git directory and .codex holds no repository of
   // its own, so Git would report ownRoot; skip the spawn then.
   const gitEntry = (dir) =>

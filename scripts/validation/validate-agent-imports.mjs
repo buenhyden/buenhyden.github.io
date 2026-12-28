@@ -2,8 +2,7 @@
 
 import { spawnSync } from "node:child_process";
 import { lstat, readFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { join, resolve } from "node:path";
 import {
   ADAPTER_TRANSPORT_TIMEOUT_MS,
   HOOK_CAPABILITY_REGISTRY_PATH,
@@ -38,8 +37,7 @@ import {
   validateProviderCoverage,
 } from "../setup/materialize-agent-provider-adapters.mjs";
 
-const SCRIPT_PATH = fileURLToPath(import.meta.url);
-const REPO_ROOT = resolve(dirname(SCRIPT_PATH), "../..");
+const REPO_ROOT = resolve(import.meta.dirname, "../..");
 const PROVIDERS = PROVIDER_NAMES;
 const SKILL_ROOT = ".agents/skills";
 const ROOT_SHIMS = Object.freeze({
@@ -671,10 +669,7 @@ async function main() {
   console.log("Agent runtime contract validation passed.");
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
-) {
+if (import.meta.main) {
   try {
     await main();
   } catch (error) {

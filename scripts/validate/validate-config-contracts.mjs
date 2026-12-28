@@ -14,10 +14,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const REPO_ROOT = path.resolve(__dirname, "../..");
+export const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
 
 /** The list of the taxonomy that filters each topic. Travel has none: its regions are written in the entries. */
 const TOPIC_FACETS = JSON.parse(
@@ -275,10 +273,7 @@ async function main() {
   );
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
-) {
+if (import.meta.main) {
   main().catch((err) => {
     console.error(`[config-contracts] ${err.message}`);
     process.exit(1);
