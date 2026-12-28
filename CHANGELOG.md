@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.14.2](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.14.1...buenhyden.github.io-v0.14.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **ci:** compare a pull request with the current base ([2b9bef0](https://github.com/buenhyden/buenhyden.github.io/commit/2b9bef087aa788d631cdfb83389ee582eff058a5))
+* **ci:** compare a pull request with the current base ([750fb2d](https://github.com/buenhyden/buenhyden.github.io/commit/750fb2da3085d0e0e3c51561d3e3b6a8ed2582f0))
+* **ci:** name the target branch by its full reference ([6637993](https://github.com/buenhyden/buenhyden.github.io/commit/66379937dd772f125713e1757df2effd9c5d9972))
+* **ci:** refuse a merge into another branch as the base ([2b59841](https://github.com/buenhyden/buenhyden.github.io/commit/2b59841f2186c904425c60b3c67758624ee7e379))
+
 ## [0.14.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.14.0...buenhyden.github.io-v0.14.1) (2026-12-28)
 
 
