@@ -17,7 +17,7 @@ All shared visual tokens, layout primitives, editorial cards, parallax stages,
 floating navigation, command palette, and footer chrome are consumed from the
 `@buenhyden/design-system` package from GitHub Packages:
 
-- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.8.0` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
+- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.14.1` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
 - Active stylesheets mounted in `src/app/globals.css` (with `@source "../../node_modules/@buenhyden/design-system/dist"`):
   - `@buenhyden/design-tokens/css/typography-maruburi.css` (`MaruBuri` 400/600 + optical Latin `Newsreader` headings)
   - `@buenhyden/design-tokens/css/tailwind-theme.css` (canonical Tailwind v4 `@custom-variant dark`, `@theme inline` `--nb-*` semantic/surface/ink/category/status token mapping, and `[data-density="compact"]`)
@@ -26,7 +26,7 @@ floating navigation, command palette, and footer chrome are consumed from the
   - `@buenhyden/design-system/styles/parallax-motion.css` (3-plane opposing pointer parallax, scroll-driven inline fade, native `<dialog>`/`popover`, and reduced-motion guards)
   - `@buenhyden/design-system/styles/prose.css` (`.ds-prose`, `.reader-article-prose`, `[data-reader-size]` scale, and Shiki `--shiki-light`/`--shiki-dark` code blocks)
   - `@buenhyden/design-system/styles/print-reader.css` (clean article printing)
-- `src/app/globals.css` holds only these imports and one temporary rule: at night on a low landscape screen the text of the story is white. Remove the rule once `ParallaxStory` reaches 4.5:1 there by itself. `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
+- `src/app/globals.css` holds only these imports. `npm run lint` runs `hy-ds-guard`, which refuses raw controls, color literals, and arbitrary size values in `src/`.
 - Small text that the site styles uses the ink tokens (`text-ink`, `text-ink-secondary`, `text-ink-muted`). There, accent and category colors mark only icons, borders, and soft backgrounds, because their light values do not all reach 4.5:1. Links in article bodies follow the same rule: `prose.css` gives the text the ink color and only the underline the category color.
 
 ## 2. Typography & Reading Accessibility
