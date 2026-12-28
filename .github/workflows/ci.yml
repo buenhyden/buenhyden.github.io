@@ -39,6 +39,7 @@ jobs:
       docs_gov: ${{ steps.classify.outputs.docs_gov }}
       workflows: ${{ steps.classify.outputs.workflows }}
       site: ${{ steps.classify.outputs.site }}
+      pins: ${{ steps.classify.outputs.pins }}
       target_branch: ${{ steps.classify.outputs.target_branch }}
       is_promotion: ${{ steps.classify.outputs.is_promotion }}
       is_publication: ${{ steps.classify.outputs.is_publication }}
@@ -153,7 +154,7 @@ jobs:
   content_contracts:
     name: Content, Structure & Corpus Contracts
     needs: changes
-    if: needs.changes.outputs.is_promotion != 'true' && needs.changes.outputs.content_config == 'true'
+    if: needs.changes.outputs.is_promotion != 'true' && (needs.changes.outputs.content_config == 'true' || needs.changes.outputs.pins == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

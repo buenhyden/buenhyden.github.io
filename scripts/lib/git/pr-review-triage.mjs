@@ -35,7 +35,12 @@ const CONTENT_CHECK_PATHS = [
   "scripts/validate/",
   "scripts/lib/workspace/",
   "scripts/lib/docs/yaml-frontmatter.mjs",
-  // runtime-pins.contract.test.ts compares these.
+];
+
+// runtime-pins.contract.test.ts compares these. They select the contract tests
+// only; whether the site must be built is decided by the other flags.
+const RUNTIME_PIN_PATHS = [
+  "package.json",
   ".nvmrc",
   ".node-version",
   ".python-version",
@@ -159,7 +164,7 @@ function isNestedGovernanceMarkdown(file) {
  * tested; an unlisted path raises it, so a new path takes more checks, not fewer.
  * @param {string[]} files
  * @param {{ versionOnly?: boolean }} [options]
- * @returns {{ app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean, site: boolean }}
+ * @returns {{ app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean, site: boolean, pins: boolean }}
  */
 export function classifyChangedFiles(files, { versionOnly = false } = {}) {
   const flags = {
@@ -168,6 +173,7 @@ export function classifyChangedFiles(files, { versionOnly = false } = {}) {
     docs_gov: false,
     workflows: false,
     site: false,
+    pins: false,
   };
   // The same tree already passed the code and site checks under its old number.
   if (versionOnly) return { ...flags, docs_gov: true };
@@ -212,6 +218,7 @@ export function classifyChangedFiles(files, { versionOnly = false } = {}) {
       if (!NON_SITE_CODE_PREFIXES.some(under)) flags.site = true;
     }
     if (CONTENT_CHECK_PATHS.some(under)) flags.content_config = true;
+    if (RUNTIME_PIN_PATHS.some(under)) flags.pins = true;
   }
 
   return flags;
@@ -488,7 +495,7 @@ export function inferReviewTriage({ files, headRef, isPromotion }) {
  *   targetBranch: string,
  *   headRef: string,
  *   isPromotion: boolean,
- *   flags: { app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean, site: boolean },
+ *   flags: { app_code: boolean, content_config: boolean, docs_gov: boolean, workflows: boolean, site: boolean, pins: boolean },
  *   size: { bucket: string, effectiveLines: number, totalFiles: number, ignoredFiles: number, exceedsSoftLimit: boolean },
  *   triage: { riskTier: string, focusAreas: string[] },
  *   publicationCheck: { isPublication: boolean, valid: boolean, disallowedFiles: string[] },
@@ -522,6 +529,7 @@ export function formatTriageSummary({
     `- Docs/governance changed: \`${flags.docs_gov}\``,
     `- Workflows/GitHub meta changed: \`${flags.workflows}\``,
     `- Exported site affected: \`${flags.site}\``,
+    `- Runtime pins or their sources changed: \`${flags.pins}\``,
   ];
 
   if (size.exceedsSoftLimit && !isPromotion) {
@@ -586,6 +594,7 @@ function runCli() {
     docs_gov: true,
     workflows: true,
     site: true,
+    pins: true,
   };
 
   if (hasValidBaseSha) {
@@ -626,6 +635,7 @@ function runCli() {
     `docs_gov=${flags.docs_gov}`,
     `workflows=${flags.workflows}`,
     `site=${flags.site}`,
+    `pins=${flags.pins}`,
     `target_branch=${targetBranch}`,
     `is_promotion=${isPromotion}`,
     `is_publication=${publicationCheck.isPublication}`,

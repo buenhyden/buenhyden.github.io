@@ -371,7 +371,7 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   );
   assert.match(
     ci,
-    /if: needs\.changes\.outputs\.is_promotion != 'true' && needs\.changes\.outputs\.content_config == 'true'/,
+    /if: needs\.changes\.outputs\.is_promotion != 'true' && \(needs\.changes\.outputs\.content_config == 'true' \|\| needs\.changes\.outputs\.pins == 'true'\)/,
   );
   assert.match(
     ci,
