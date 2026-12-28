@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.15.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.15.0...buenhyden.github.io-v0.15.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **a11y:** give the English footer menu its own name ([73fb379](https://github.com/buenhyden/buenhyden.github.io/commit/73fb3793d93e7d1f399821529a6f59fbc7af737a))
+* **blog:** keep the page alive while a reader searches a list ([1a9b348](https://github.com/buenhyden/buenhyden.github.io/commit/1a9b348b9215c904cccb2a9c44de0bfa83cb6df4))
+* **blog:** keep the page alive while a reader types in a list search ([fe0fe75](https://github.com/buenhyden/buenhyden.github.io/commit/fe0fe7569ed5f8db5ec437afdffb2064f8bbe10f))
+* **blog:** keep the page of a list when the search text does not change ([262990d](https://github.com/buenhyden/buenhyden.github.io/commit/262990d4c8e00a725dc3b2f92bd2d1c0bc08f3c2))
+* **blog:** start the wait of the list search from a key only ([8cd4586](https://github.com/buenhyden/buenhyden.github.io/commit/8cd45864c9385079ff6fecb8e02944a159da621d))
+
 ## [0.15.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.14.2...buenhyden.github.io-v0.15.0) (2026-12-28)
 
 
