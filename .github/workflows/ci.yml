@@ -40,6 +40,7 @@ jobs:
       workflows: ${{ steps.classify.outputs.workflows }}
       site: ${{ steps.classify.outputs.site }}
       pins: ${{ steps.classify.outputs.pins }}
+      base_sha: ${{ steps.classify.outputs.base_sha }}
       target_branch: ${{ steps.classify.outputs.target_branch }}
       is_promotion: ${{ steps.classify.outputs.is_promotion }}
       is_publication: ${{ steps.classify.outputs.is_publication }}
@@ -65,7 +66,6 @@ jobs:
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           BASE_REF: ${{ github.event.pull_request.base.ref }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
@@ -110,7 +110,7 @@ jobs:
       - name: Check formatting of PR changed files
         shell: bash
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ needs.changes.outputs.base_sha }}
         run: |
           set -euo pipefail
           if [[ ! "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
@@ -139,7 +139,7 @@ jobs:
         if: needs.changes.outputs.is_promotion != 'true'
         shell: bash
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ needs.changes.outputs.base_sha }}
         run: |
           set -euo pipefail
           if [[ ! "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
@@ -291,7 +291,7 @@ jobs:
       - name: Audit lifecycle transitions across PR range
         shell: bash
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ needs.changes.outputs.base_sha }}
         run: |
           set -euo pipefail
           if [[ "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then

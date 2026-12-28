@@ -567,7 +567,6 @@ export function formatTriageSummary({
  */
 function runCli() {
   const eventName = process.env.EVENT_NAME ?? "";
-  const baseSha = (process.env.BASE_SHA ?? "").trim();
   const baseRef = (process.env.BASE_REF ?? "").trim();
   const headRef = (process.env.HEAD_REF ?? "").trim();
   const githubOutput = process.env.GITHUB_OUTPUT ?? "";
@@ -582,7 +581,19 @@ function runCli() {
     baseRepo: (process.env.GITHUB_REPOSITORY ?? "").trim(),
   });
 
-  const hasValidBaseSha = /^[0-9a-f]{40}$/u.test(baseSha);
+  const git = (...args) =>
+    execFileSync("git", args, {
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+    });
+  // A pull request run checks out its merge into the current base. The event's
+  // base.sha can be older and would count what the base gained since. ^2 fails
+  // when HEAD is not that merge.
+  let baseSha = "";
+  if (eventName === "pull_request") {
+    git("rev-parse", "--verify", "--quiet", "HEAD^2");
+    baseSha = git("rev-parse", "HEAD^1").trim();
+  }
 
   /** @type {string[]} */
   let changedFiles = [];
@@ -597,12 +608,7 @@ function runCli() {
     pins: true,
   };
 
-  if (hasValidBaseSha) {
-    const git = (...args) =>
-      execFileSync("git", args, {
-        encoding: "utf8",
-        maxBuffer: 64 * 1024 * 1024,
-      });
+  if (baseSha) {
     const range = `${baseSha}...HEAD`;
     // --no-renames lists the path a moved file left, which needs its checks too.
     changedFiles = git("diff", "--name-only", "--no-renames", "-z", range)
@@ -611,11 +617,10 @@ function runCli() {
       .filter(Boolean);
     numstatEntries = parseGitNumstat(git("diff", "--numstat", range));
 
-    const mergeBase = git("merge-base", baseSha, "HEAD").trim();
     flags = classifyChangedFiles(changedFiles, {
       versionOnly: isVersionOnlyChange(
         changedFiles,
-        (file) => git("show", `${mergeBase}:${file}`),
+        (file) => git("show", `${baseSha}:${file}`),
         (file) => git("show", `HEAD:${file}`),
       ),
     });
@@ -636,6 +641,7 @@ function runCli() {
     `workflows=${flags.workflows}`,
     `site=${flags.site}`,
     `pins=${flags.pins}`,
+    `base_sha=${baseSha}`,
     `target_branch=${targetBranch}`,
     `is_promotion=${isPromotion}`,
     `is_publication=${publicationCheck.isPublication}`,
