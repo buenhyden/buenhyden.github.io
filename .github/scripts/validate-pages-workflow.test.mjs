@@ -383,7 +383,22 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
     ci,
     /if: \(needs\.changes\.outputs\.target_branch == 'main' \|\| github\.event\.pull_request\.user\.login == 'dependabot\[bot\]'\) && \(needs\.changes\.outputs\.site == 'true' \|\| needs\.changes\.outputs\.content_config == 'true'\)/,
   );
-  assert.match(ci, /site: \$\{\{ steps\.classify\.outputs\.site \}\}/);
+  for (const output of ["site", "pins", "base_sha"])
+    assert.ok(
+      ci.includes(
+        `\n      ${output}: \${{ steps.classify.outputs.${output} }}\n`,
+      ),
+      `the changes job must export ${output}`,
+    );
+  assert.doesNotMatch(
+    ci,
+    /pull_request\.base\.sha/,
+    "the event's base can be older than the base the run checks out",
+  );
+  assert.equal(
+    ci.split("BASE_SHA: ${{ needs.changes.outputs.base_sha }}").length - 1,
+    3,
+  );
   assert.match(
     ci,
     /HEAD_REPO: \$\{\{ github\.event\.pull_request\.head\.repo\.full_name \}\}/,
