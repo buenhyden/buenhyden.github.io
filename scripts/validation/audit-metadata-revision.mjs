@@ -17,7 +17,6 @@
  */
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 
 import { DOCUMENT_REGISTRY_PATH } from "../lib/docs/document-registry.mjs";
 import { parseMarkdownDocument } from "../lib/docs/governed-markdown-parsing.mjs";
@@ -31,11 +30,7 @@ import { projectSkillMetadata } from "../lib/docs/skill-metadata.mjs";
 import { projectFormContract } from "../lib/docs/template-definition.mjs";
 import { localCalendarDate } from "../lib/workspace/dates.mjs";
 
-const repoRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-);
+const repoRoot = path.resolve(import.meta.dirname, "..", "..");
 const TEMPLATE_SCAFFOLD_ROOT = "docs/99.templates/02.templates/";
 
 // Hidden roots contain shared governance and provider documents. Native files
@@ -356,10 +351,7 @@ function main() {
   return gate && findings.length > 0 ? 1 : 0;
 }
 
-if (
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
+if (import.meta.main) {
   try {
     process.exitCode = main();
   } catch (error) {

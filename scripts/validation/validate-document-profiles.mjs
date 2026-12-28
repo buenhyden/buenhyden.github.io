@@ -3,8 +3,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { parseReadmeGitEntries } from "../lib/docs/readme-navigation.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
 import {
   authorizesStructuredPrefixOpaqueTail,
@@ -735,9 +734,6 @@ export function documentProfilePayload(
   };
 }
 
-if (
-  process.argv[1] &&
-  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
+if (import.meta.main) {
   main();
 }

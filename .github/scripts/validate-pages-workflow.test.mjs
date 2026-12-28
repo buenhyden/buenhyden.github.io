@@ -3,7 +3,6 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
 
 import { classifyChangedFiles } from "../../scripts/lib/git/pr-review-triage.mjs";
 import {
@@ -11,7 +10,7 @@ import {
   validateWorkflowText,
 } from "./validate-pages-workflow.mjs";
 
-const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const scriptDir = import.meta.dirname;
 const workflowPath = path.resolve(
   scriptDir,
   "../workflows/pages-build-deploy.yml",

@@ -1,7 +1,5 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 const DOCS_GOV_ROOT_FILES = new Set([
   "README.md",
@@ -654,7 +652,6 @@ function runCli() {
   }
 }
 
-const currentFile = fileURLToPath(import.meta.url);
-if (process.argv[1] && path.resolve(process.argv[1]) === currentFile) {
+if (import.meta.main) {
   runCli();
 }

@@ -4,9 +4,7 @@
 // ignored session spool. Pre-edit then refuses writes once a newer request,
 // correction or cancellation replaces it, or a material input changes.
 // Admission records identities and hashes only; it grants no authority.
-import path from "node:path";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
 
 import { compareHandoffFiles } from "../../.agents/skills/context-handoff-validation/scripts/validate-handoff.mjs";
 import {
@@ -86,8 +84,4 @@ export function runCli(argv, { stdout = process.stdout } = {}) {
   return EXIT[output.status];
 }
 
-if (
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-)
-  process.exitCode = runCli(process.argv.slice(2));
+if (import.meta.main) process.exitCode = runCli(process.argv.slice(2));

@@ -3,7 +3,6 @@
 import path from "node:path";
 import { readFileSync, realpathSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import { parseMarkdownDocument } from "../lib/docs/governed-markdown-parsing.mjs";
 import { retentionRegistry } from "../lib/docs/document-retention.mjs";
 import { loadDocumentRegistry } from "../lib/docs/document-registry.mjs";
@@ -31,11 +30,7 @@ import {
 } from "../lib/docs/task-execution-state.mjs";
 import { existingWorktreePaths } from "../lib/docs/worktree-paths.mjs";
 
-const repoRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-);
+const repoRoot = path.resolve(import.meta.dirname, "..", "..");
 const gitOptions = { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 };
 
 /**
@@ -485,10 +480,7 @@ export function main(argv = process.argv.slice(2)) {
   );
 }
 
-if (
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
+if (import.meta.main) {
   try {
     process.exitCode = main();
   } catch (error) {

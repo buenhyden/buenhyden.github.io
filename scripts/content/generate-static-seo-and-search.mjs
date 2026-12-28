@@ -16,15 +16,13 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   buildStaticSearchIndex,
   hasTranslatedCounterpart,
   loadAllContent,
 } from "../../src/lib/content-loader.ts";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, "..", "..");
+const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
 const PUBLIC_DIR = path.join(REPO_ROOT, "public");
 const ROOT_FILES_DIR = path.join(REPO_ROOT, "root-files");
 const SITE_ORIGIN = "https://buenhyden.github.io";
@@ -288,7 +286,7 @@ export async function generateStaticSeoAndSearch() {
   );
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   generateStaticSeoAndSearch().catch((err) => {
     console.error(err);
     process.exit(1);

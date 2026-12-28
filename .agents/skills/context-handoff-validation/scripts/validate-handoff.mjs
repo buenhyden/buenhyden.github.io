@@ -4,7 +4,6 @@ import { createHash } from "node:crypto";
 import process from "node:process";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   declaredPaths,
   result,
@@ -219,8 +218,4 @@ export async function runCli(
     return EXIT[output.status];
   }
 }
-if (
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-)
-  process.exitCode = await runCli(process.argv.slice(2));
+if (import.meta.main) process.exitCode = await runCli(process.argv.slice(2));

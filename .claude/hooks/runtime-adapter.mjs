@@ -1,7 +1,6 @@
 import { lstatSync, realpathSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import {
   ADAPTER_TRANSPORT_TIMEOUT_MS,
@@ -11,7 +10,7 @@ import {
   loadHookCapabilityRegistry,
 } from "../../scripts/lib/runtime/hook-capability-registry.mjs";
 
-const adapterDir = path.dirname(fileURLToPath(import.meta.url));
+const adapterDir = import.meta.dirname;
 const timeoutMs = ADAPTER_TRANSPORT_TIMEOUT_MS;
 // "allow" carries the pre-edit folder context; the core emits no "ask", and a
 // PermissionRequest is only ever denied, so hook output can never approve a prompt.

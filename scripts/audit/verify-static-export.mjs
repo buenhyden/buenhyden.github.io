@@ -21,10 +21,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, "..", "..");
+const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
 
 function parseArgs(argv) {
   let outDir = path.join(REPO_ROOT, "out");
@@ -394,10 +392,7 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
   };
 }
 
-if (
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
+if (import.meta.main) {
   const { outDir } = parseArgs(process.argv.slice(2));
   const result = verifyStaticExport(outDir);
   if (!result.ok) {
