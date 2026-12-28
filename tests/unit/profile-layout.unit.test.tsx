@@ -14,6 +14,7 @@ import {
   ProjectsHubView,
   SkillsHubView,
 } from "@/components/ProfileViews";
+import { enDictionary } from "@/i18n/en";
 import { koDictionary } from "@/i18n/ko";
 import { byLatestEnd, endYear, groupByEndYear } from "@/lib/period";
 
@@ -21,6 +22,20 @@ const { about, archive } = koDictionary;
 const common = { locale: "ko", dict: koDictionary, manifest: {} } as const;
 beforeEach(() => window.history.replaceState(null, "", "/"));
 afterEach(cleanup);
+
+describe("the menus of a profile page", () => {
+  // The header, the profile menu and the footer stand on one page, and a screen reader lists them by name.
+  it.each([koDictionary, enDictionary])("have different names", (dict) => {
+    const names = [
+      dict.nav.primaryLabel,
+      dict.nav.aboutSectionHeading,
+      dict.footer.sitemapArchiveHeading,
+      dict.footer.sitemapAboutHeading,
+      dict.footer.sitemapFeedsHeading,
+    ];
+    expect(new Set(names).size).toBe(names.length);
+  });
+});
 
 describe("endYear", () => {
   it("gives the year in which the work ended, or `present`", () => {
