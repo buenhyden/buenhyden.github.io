@@ -343,34 +343,31 @@ test.describe("From a card to its page", () => {
       };
     });
     await page.goto("/ko/archive/", { waitUntil: "networkidle" });
-    await page
-      .locator('a[href^="/ko/entries/agent-memory-retrieval/"]')
-      .first()
-      .click();
+    // Any card will do: a named post moves to the next page as posts are added.
+    const card = page.locator('main a[href^="/ko/entries/"]').first();
+    const slug = (await card.getAttribute("href"))?.split("/")[3];
+    await card.click();
+    await expect(page).toHaveURL(new RegExp(`/ko/entries/${slug}/`));
     await expect(page.locator("article h1")).toBeVisible();
-    return () =>
+    const moved = () =>
       page.evaluate(() =>
         [
           ...(window as unknown as { movedPairs: Set<string> }).movedPairs,
         ].sort(),
       );
+    return { slug, moved };
   }
 
   test("the picture and the title of the card move into the header", async ({
     page,
   }) => {
-    const moved = await openEntry(page);
-    await expect
-      .poll(moved)
-      .toEqual([
-        "ds-image-agent-memory-retrieval",
-        "ds-title-agent-memory-retrieval",
-      ]);
+    const { slug, moved } = await openEntry(page);
+    await expect.poll(moved).toEqual([`ds-image-${slug}`, `ds-title-${slug}`]);
   });
 
   test("the page changes at once with reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    const moved = await openEntry(page);
+    const { moved } = await openEntry(page);
     await page.waitForTimeout(500);
     expect(await moved()).toEqual([]);
   });
