@@ -350,12 +350,14 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
       }
     }
 
-    // A page names exactly the languages it exists in. The redirect stubs name none.
-    const [, , route] = /^(ko|en)\/(.*)index\.html$/.exec(rel) ?? [];
-    if (route !== undefined && !route.startsWith("pages/about-projects/")) {
+    // A page names exactly the languages it exists in; `/` names both homes and the redirect stubs name none.
+    const route = /^(?:(?:ko|en)\/)?(.*)index\.html$/.exec(rel)?.[1];
+    if (route !== undefined) {
       const expected = ["en", "ko"]
-        .filter((lang) =>
-          fs.existsSync(path.join(outDir, lang, route, "index.html")),
+        .filter(
+          (lang) =>
+            !route.startsWith("pages/about-projects/") &&
+            fs.existsSync(path.join(outDir, lang, route, "index.html")),
         )
         .map((lang) => `${lang}=${SITE_ORIGIN}/${lang}/${route}`)
         .join(" ");

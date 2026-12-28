@@ -203,13 +203,18 @@ describe("verify-static-export.mjs CLI", () => {
       "ko/invented": ["ko", "en"],
       "ko/forgotten": ["ko"],
       "en/forgotten": ["ko", "en"],
+      "ko/misdirected": ["ko"],
       "ko/pages/about-projects/old": [],
+      "ko/pages/about-projects/linked": ["ko"],
+      ".": ["ko"],
     };
     for (const [page, langs] of Object.entries(pages)) {
       const [locale, ...rest] = page.split("/");
+      const route =
+        page === "ko/misdirected" ? "elsewhere/" : `${rest.join("/")}/`;
       const links = langs.map(
         (lang) =>
-          `<link rel="alternate" hrefLang="${lang}" href="https://buenhyden.github.io/${lang}/${rest.join("/")}/"/>`,
+          `<link rel="alternate" hrefLang="${lang}" href="https://buenhyden.github.io/${lang}/${route}"/>`,
       );
       fs.mkdirSync(path.join(outDir, page), { recursive: true });
       fs.writeFileSync(
@@ -229,8 +234,11 @@ describe("verify-static-export.mjs CLI", () => {
     );
     const wrong = [...audit.stderr.matchAll(/Wrong hreflang links in (\S+):/g)];
     expect(wrong.map(([, file]) => file).sort()).toEqual([
+      "index.html",
       "ko/forgotten/index.html",
       "ko/invented/index.html",
+      "ko/misdirected/index.html",
+      "ko/pages/about-projects/linked/index.html",
     ]);
   });
 });
