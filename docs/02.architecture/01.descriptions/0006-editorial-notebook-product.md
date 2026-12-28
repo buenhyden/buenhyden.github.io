@@ -1,10 +1,10 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.4.9"
+version: "2.4.10"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-26"
+updated: "2026-12-29"
 artifact_id: "PROD-AD-0006"
 adoption: "updated to reflect the renewed standalone bilingual blog (SPEC-0003) after business-site and API separation into hy-business.web"
 layer: "architecture"
@@ -241,7 +241,7 @@ Requirement mapping:
 | REQ-0006-FR-0007        | observed | `scripts/validation/validate-repository-boundary.mjs`, `scripts/audit/verify-static-export.mjs`                                                           |
 | REQ-0006-FR-0008        | observed | `scripts/validate/validate-config-contracts.mjs`, `scripts/validate/content/validate-draft-guard.mjs`                                                     |
 | REQ-0006-FR-0009        | observed | `src/lib/content-loader.ts`, `src/lib/safe-json-ld.ts`, `tests/integration/markdown-pipeline.integration.test.ts`, `tests/unit/safe-json-ld.unit.test.ts` |
-| REQ-0006-FR-0010        | observed | `src/lib/seo.ts`                                                                                                                                          |
+| REQ-0006-FR-0010        | observed | `src/lib/seo.ts`, `scripts/audit/verify-static-export.mjs`                                                                                                |
 | REQ-0006-FR-0011        | observed | `src/app/[locale]/pages/{about,projects,skills}/`, `src/app/[locale]/privacy/page.tsx`                                                                    |
 | REQ-0006-IF-0001..0004  | observed | `next.config.ts`, `scripts/media/build-content-media.mjs`, `src/components/EditorialAdSlot.tsx`                                                           |
 | REQ-0006-NFR-0001..0003 | observed | `tests/e2e/{static-export,functional-and-a11y}.spec.ts`, `.github/scripts/validate-pages-workflow.test.mjs`                                               |
