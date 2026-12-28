@@ -127,7 +127,7 @@ declare global {
   }
 }
 
-/** Until the first shell has told its lists the address. */
+/** Until the first shell has looked at the address. */
 let isOpening = true;
 
 /**
@@ -146,11 +146,8 @@ function showOpenedTarget() {
     hashTarget()?.scrollIntoView({ behavior: "instant" });
 }
 
-/**
- * A link of Next to the open page changes the address without a `popstate`, the only news `useUrlSyncedFacetState`
- * waits for, so the lists would keep the old filters. Remove this once the adapter of the design system tells it.
- */
-function AddressNews() {
+/** Brings the target of a new address into sight after the lists and the fonts have moved it. */
+function AddressTarget() {
   const search = useSearchParams();
   const pathname = usePathname();
   const lastPathname = useRef<string | null>(null);
@@ -160,7 +157,6 @@ function AddressNews() {
     const opened = isOpening && isNewAddress();
     isOpening = false;
     const before = targetPlace();
-    window.dispatchEvent(new PopStateEvent("popstate"));
     // Next looks for the target of the link before the list changes, and does not look again when it appears or moves.
     // On another page a target also moves while the page settles, and Back must keep the place of the reader.
     requestAnimationFrame(() => {
@@ -717,7 +713,7 @@ export function BlogShell(props: BlogShellProps) {
       >
         <BlogShellInner {...props} />
         <Suspense fallback={null}>
-          <AddressNews />
+          <AddressTarget />
         </Suspense>
       </WebThemeProvider>
     </NextDesignSystemAdapter>

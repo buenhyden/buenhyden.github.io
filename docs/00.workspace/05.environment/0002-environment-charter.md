@@ -1,10 +1,10 @@
 ---
 title: "실행 환경 정책"
-version: "2.2.12"
+version: "2.2.13"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-28"
+updated: "2026-12-29"
 artifact_id: "WS-ENV-0002"
 scope:
   subject: "workspace"
@@ -58,7 +58,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | 단위 테스트     | Vitest `5.x`                                            | `package.json`, `vitest.config.ts`                                           |
 | 브라우저 테스트 | Playwright `1.x` lockfile 고정판                        | `package-lock.json`, `playwright.config.ts`                                  |
 | lint와 포맷     | ESLint `10.x`, Prettier `3.x`                           | `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`                   |
-| 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.8.0        | `package.json`, `package-lock.json`, `.npmrc`                                |
+| 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.14.1       | `package.json`, `package-lock.json`, `.npmrc`                                |
 | CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)                     | `.github/workflows/*.yml`의 `runs-on`                                        |
 
 Node, Python, ECMAScript 판본의 숫자는 고정 파일과 이 표에만 적는다. 판본을 올릴 때는 `.nvmrc`,

@@ -17,12 +17,14 @@
  *  7. Zero symlinks inside `./out/`.
  *  8. `<html lang>` is `en` under `./out/en/` and `ko` everywhere else.
  *  9. Every exported entry serves one non-empty `<h1>` and body text without JavaScript.
+ * 10. `hreflang` links name a language only when the page exists in it, and always then.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
+const SITE_ORIGIN = "https://buenhyden.github.io";
 
 function parseArgs(argv) {
   let outDir = path.join(REPO_ROOT, "out");
@@ -345,6 +347,31 @@ export function verifyStaticExport(outDir = path.join(REPO_ROOT, "out")) {
       const body = afterProse.slice(0, proseEnd ?? 0);
       if (!body.replace(/<[^>]*>/g, "").trim()) {
         errors.push(`Entry body is missing from its static HTML: ${rel}`);
+      }
+    }
+
+    // A page names exactly the languages it exists in; `/` names both homes and the redirect stubs name none.
+    const route = /^(?:(?:ko|en)\/)?(.*)index\.html$/.exec(rel)?.[1];
+    if (route !== undefined) {
+      const expected = ["en", "ko"]
+        .filter(
+          (lang) =>
+            !route.startsWith("pages/about-projects/") &&
+            fs.existsSync(path.join(outDir, lang, route, "index.html")),
+        )
+        .map((lang) => `${lang}=${SITE_ORIGIN}/${lang}/${route}`)
+        .join(" ");
+      const actual = (html.match(/<link\b[^>]*\bhreflang="[^>]*>/gi) ?? [])
+        .map((tag) => {
+          const lang = /\bhreflang="([^"]*)"/i.exec(tag)?.[1];
+          return `${lang}=${/\bhref="([^"]*)"/i.exec(tag)?.[1]}`;
+        })
+        .sort()
+        .join(" ");
+      if (actual !== expected) {
+        errors.push(
+          `Wrong hreflang links in ${rel}: "${actual}", expected "${expected}"`,
+        );
       }
     }
 
