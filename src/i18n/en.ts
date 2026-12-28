@@ -293,7 +293,7 @@ export const enDictionary: BlogDictionary = {
       "Static GitHub Pages Edition · Strictly Partitioned KO / EN Archive",
     ],
     sitemapArchiveHeading: "Archive",
-    sitemapAboutHeading: "Profile & Work",
+    sitemapAboutHeading: "About & Work",
     sitemapFeedsHeading: "Feeds & Policy",
     privacyTrigger: "Privacy & Cookies",
     privacyModalKicker: "Static Privacy Policy",

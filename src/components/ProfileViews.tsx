@@ -13,7 +13,6 @@ import {
   FilterChipBar,
   OverlappingDeck,
   PaginationNav,
-  SearchFilterInput,
   SectionJump,
   SectionSubNav,
   SubpageParallaxStage,
@@ -33,6 +32,7 @@ import type {
 import { toVariant } from "@/lib/image-variant";
 import { pageOf } from "@/lib/paging";
 import { byLatestEnd, endYear, groupByEndYear } from "@/lib/period";
+import { UrlSearchInput } from "./UrlSearchInput";
 
 const PROJECTS_PER_PAGE = 6;
 const PROJECT_RESULTS_ID = "project-results";
@@ -487,12 +487,10 @@ export function ProjectsHubView({
         {/* Search, Domain, Year & Visibility Filters */}
         <div className="mb-8 space-y-3">
           <div className="w-full sm:max-w-sm">
-            <SearchFilterInput
+            <UrlSearchInput
+              dict={dict}
               value={state.q}
               onChange={(q) => updateFacets({ q })}
-              placeholder={dict.archive.searchPlaceholder}
-              ariaLabel={dict.archive.searchPlaceholder}
-              clearLabel={dict.archive.clearSearchLabel}
             />
           </div>
           <FilterChipBar
