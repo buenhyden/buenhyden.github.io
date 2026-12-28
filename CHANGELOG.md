@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.14.2...buenhyden.github.io-v0.15.0) (2026-12-28)
+
+
+### Features
+
+* **blog:** update the design system to 3.14.1 ([00a9d02](https://github.com/buenhyden/buenhyden.github.io/commit/00a9d026be238615f6692c8cfa0995fc95355e12))
+* **blog:** update the design system to 3.14.1 ([5578902](https://github.com/buenhyden/buenhyden.github.io/commit/557890218440caafb549a5c10cc84bbae2f3b21e))
+
 ## [0.14.2](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.14.1...buenhyden.github.io-v0.14.2) (2026-12-28)
 
 
