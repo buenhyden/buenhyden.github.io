@@ -1,10 +1,10 @@
 ---
 title: "홈의 이야기 링크 실행"
-version: "0.2.2"
+version: "1.0.0"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "frontend-implementer"
-updated: "2026-12-25"
+updated: "2026-12-29"
 artifact_id: "SPEC-0012-TSK-0001"
 parent_ids: ["SPEC-0012-PLAN-0001"]
 layer: "specs"
@@ -79,15 +79,15 @@ EV-0003이 EV-0001을, EV-0004가 EV-0002를, EV-0008이 EV-0006을 해결합니
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner      | Reassigned To |
-| ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------------ | ------------- |
-| SPEC-0012-AC-0001 | undecided | pending    | SPEC-0012-TSK-0001-EV-0001 | none     | none        | SPEC-0012-TSK-0001 | none          |
-| SPEC-0012-AC-0002 | undecided | pending    | SPEC-0012-TSK-0001-EV-0001 | none     | none        | SPEC-0012-TSK-0001 | none          |
-| SPEC-0012-AC-0003 | undecided | pending    | SPEC-0012-TSK-0001-EV-0001 | none     | none        | SPEC-0012-TSK-0001 | none          |
+| Criterion         | Intent | Acceptance | Evidence                   | Decision                                                                         | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | ------ | ---------- | -------------------------- | -------------------------------------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0012-AC-0001 | accept | accepted   | SPEC-0012-TSK-0001-EV-0003 | operator 2026-12-29: "예" (남은 기준을 제안한 조건대로 수용할지 물은 데 대한 답) | operator    | SPEC-0012-TSK-0001 | none          |
+| SPEC-0012-AC-0002 | accept | accepted   | SPEC-0012-TSK-0001-EV-0004 | operator 2026-12-29: "예" (남은 기준을 제안한 조건대로 수용할지 물은 데 대한 답) | operator    | SPEC-0012-TSK-0001 | none          |
+| SPEC-0012-AC-0003 | accept | accepted   | SPEC-0012-TSK-0001-EV-0003 | operator 2026-12-29: "예" (남은 기준을 제안한 조건대로 수용할지 물은 데 대한 답) | operator    | SPEC-0012-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-- 기준의 수용은 운영자가 정합니다.
+- 운영자가 2026-12-29에 세 기준을 수용했습니다. 이 행은 이 기록을 담은 PR이 병합될 때 효력이 생깁니다.
 - 홈의 axe에는 이 변경과 무관한 위반이 하나 남습니다. 표지 아래 카드의 이름(`label-content-name-mismatch`)이며, 디자인 시스템 3.5.0을 받으면 사라집니다.
 - 홈의 숫자 "0"은 낮 화면에서 대비가 4.5:1보다 낮습니다(3.12~4.10:1). 공개된 사이트에도 같은 문제가 있고, 이 링크와 무관하므로 따로 고칩니다.
 - Safari, Firefox와 실제 휴대폰은 확인하지 않았습니다.
@@ -96,11 +96,14 @@ EV-0003이 EV-0001을, EV-0004가 EV-0002를, EV-0008이 EV-0006을 해결합니
 
 ##### Promotion Receipt
 
-작업을 마칠 때 이 Task가 Plan의 Promotion Map을 따라 기록합니다.
+| Meaning                          | Owner                                | Disposition | Target           | Consumer Update                                                                              | Verification            | Accepted By | Residual |
+| -------------------------------- | ------------------------------------ | ----------- | ---------------- | -------------------------------------------------------------------------------------------- | ----------------------- | ----------- | -------- |
+| 표지 아래의 링크와 이야기의 자리 | [DESIGN.md](../../../../DESIGN.md)   | promoted    | `DESIGN.md`      | none                                                                                         | `npm run validate:docs` | operator    | none     |
+| 이야기 페이지의 주소와 검색 공개 | [PRODUCT.md](../../../../PRODUCT.md) | promoted    | `PRODUCT.md` 2절 | [GDE-0002](../../../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md) | `npm run validate:docs` | operator    | none     |
 
 ##### Next Owner
 
-운영자가 화면을 보고 병합과 수용을 정합니다.
+없습니다. 패키지는 퇴역을 기다립니다.
 
 ## 적용과 확인
 
