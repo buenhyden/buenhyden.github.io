@@ -593,6 +593,9 @@ function runCli() {
   if (eventName === "pull_request") {
     git("rev-parse", "--verify", "--quiet", "HEAD^2");
     baseSha = git("rev-parse", "HEAD^1").trim();
+    // After a change of the target branch, HEAD could still be the merge into
+    // the previous one, whose files the publication gate would not see.
+    git("merge-base", "--is-ancestor", baseSha, `origin/${targetBranch}`);
   }
 
   /** @type {string[]} */
