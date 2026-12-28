@@ -3,11 +3,11 @@ name: "static-export-verification"
 description: "Verify the static export of the site before a release: build it, then check routes, internal links, both languages and, when two builds are compared, that the exports are equal. Uses the repository's own build and verify commands and reports their exits. Records the source revision; the deploy workflow checks the build identity. Does not deploy, change content or run the full quality gate."
 metadata:
   title: "Static Export Verification"
-  version: "0.1.6"
+  version: "0.1.7"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2026-12-28"
   artifact_id: "GOV-SKILL-STATIC-EXPORT-VERIFICATION"
 ---
 
@@ -43,7 +43,7 @@ changing selection or the description.
 
 ### Steps
 
-Inputs: the revision to release and a clean checkout with `npm ci` done. Node.js 26 or later.
+Inputs: the revision to release and a clean checkout with `npm ci` done. Node.js 26.13.1 or later.
 The commands and the validators behind them are described in [scripts/README.md](../../../scripts/README.md)
 and [verify-static-export.mjs](../../../scripts/audit/verify-static-export.mjs).
 

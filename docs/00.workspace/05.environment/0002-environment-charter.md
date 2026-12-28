@@ -1,10 +1,10 @@
 ---
 title: "실행 환경 정책"
-version: "2.2.8"
+version: "2.2.9"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-26"
+updated: "2026-12-28"
 artifact_id: "WS-ENV-0002"
 scope:
   subject: "workspace"
@@ -31,7 +31,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 
 ### 입력과 전제
 
-- 실행 기준의 원천은 `.nvmrc`, 루트 `package.json`과 `package-lock.json`, `.npmrc`,
+- 실행 기준의 원천은 `.nvmrc`, `.node-version`, `.python-version`, 루트 `package.json`과 `package-lock.json`, `.npmrc`,
   `.github/workflows/`다.
 - Node 기준, 패키지 스크립트, workflow가 바뀌면 이 표와 설정 파일, CI를 같은 변경에서 함께 검토한다.
 
@@ -39,25 +39,26 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 
 #### 지원 OS 및 툴체인 매트릭스
 
-| Rule ID | Condition                           | Requirement                                                  | Enforcement                                              | Evidence                     |
-| ------- | ----------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------- | ---------------------------- |
-| ENV-1   | 별도 실행 위치가 명시되지 않은 명령 | 저장소 루트를 사용한다.                                      | 루트 `package.json`의 스크립트 경로                      | 실행한 명령의 작업 디렉터리  |
-| ENV-2   | DEV, QA, CI의 Node                  | `.nvmrc`의 판본을 사용한다(필수).                            | `.nvmrc`, `package.json#engines.node`, CI의 `setup-node` | `node --version` 출력        |
-| ENV-3   | 해당 작업의 승인이 없을 때          | 의존성 설치·업그레이드, 배포, 원격 변경을 하지 않는다(금지). | [승인 정책](../04.quality/0003-approval.md)              | 소유 Task나 PR의 승인 기록   |
-| ENV-4   | 공유 문서, 스크립트, workflow       | 개인별 절대 경로를 하드코딩하지 않는다(금지).                | 코드 검토                                                | PR diff                      |
-| ENV-5   | CI 실행                             | GitHub 호스트 러너만 사용한다(필수).                         | workflow의 `runs-on`, `test:workflows`                   | workflow 정의와 실행 기록    |
-| ENV-6   | 비밀값                              | GitHub Environment나 추적되지 않는 로컬 파일에만 둔다(필수). | `.gitignore`, 코드 검토                                  | `gh secret list`의 이름 목록 |
+| Rule ID | Condition                           | Requirement                                                  | Enforcement                                                              | Evidence                     |
+| ------- | ----------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------ | ---------------------------- |
+| ENV-1   | 별도 실행 위치가 명시되지 않은 명령 | 저장소 루트를 사용한다.                                      | 루트 `package.json`의 스크립트 경로                                      | 실행한 명령의 작업 디렉터리  |
+| ENV-2   | DEV, QA, CI의 Node                  | `.nvmrc`의 판본을 사용한다(필수).                            | `.nvmrc`, `package.json#engines.node`, `.nvmrc`를 읽는 CI의 `setup-node` | `node --version` 출력        |
+| ENV-3   | 해당 작업의 승인이 없을 때          | 의존성 설치·업그레이드, 배포, 원격 변경을 하지 않는다(금지). | [승인 정책](../04.quality/0003-approval.md)                              | 소유 Task나 PR의 승인 기록   |
+| ENV-4   | 공유 문서, 스크립트, workflow       | 개인별 절대 경로를 하드코딩하지 않는다(금지).                | 코드 검토                                                                | PR diff                      |
+| ENV-5   | CI 실행                             | GitHub 호스트 러너만 사용한다(필수).                         | workflow의 `runs-on`, `test:workflows`                                   | workflow 정의와 실행 기록    |
+| ENV-6   | 비밀값                              | GitHub Environment나 추적되지 않는 로컬 파일에만 둔다(필수). | `.gitignore`, 코드 검토                                                  | `gh secret list`의 이름 목록 |
 
-| 구성 요소       | 기준                                             | 기준 원천과 강제 수단                                      |
-| :-------------- | :----------------------------------------------- | :--------------------------------------------------------- |
-| Node.js         | `26` (`.nvmrc`), 최소 `>=26`                     | `.nvmrc`, `package.json#engines.node`                      |
-| 패키지 관리자   | lockfile을 쓰는 `npm`, CI는 `npm ci`             | `package-lock.json`                                        |
-| 프레임워크      | Next.js `16.x`, TypeScript `6.0.x`               | `package.json`, `tsconfig.json`, `next.config.ts`          |
-| 단위 테스트     | Vitest `5.x`                                     | `package.json`, `vitest.config.ts`                         |
-| 브라우저 테스트 | Playwright `1.x` lockfile 고정판                 | `package-lock.json`, `playwright.config.ts`                |
-| lint와 포맷     | ESLint `10.x`, Prettier `3.x`                    | `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore` |
-| 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.8.0 | `package.json`, `package-lock.json`, `.npmrc`              |
-| CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)              | `.github/workflows/*.yml`의 `runs-on`                      |
+| 구성 요소       | 기준                                                          | 기준 원천과 강제 수단                                                        |
+| :-------------- | :------------------------------------------------------------ | :--------------------------------------------------------------------------- |
+| Node.js         | `26` (`.nvmrc`, `.node-version`), 최소 `>=26.13.1`            | `package.json#engines.node`, `tests/contracts/runtime-pins.contract.test.ts` |
+| Python          | `3.14`, 로컬 보조 스크립트용. 사이트와 CI는 쓰지 않는다       | `.python-version`                                                            |
+| 패키지 관리자   | lockfile을 쓰는 `npm` 11, CI는 `npm ci`                       | `package.json#packageManager`, `package-lock.json`                           |
+| 프레임워크      | Next.js `16.x`, TypeScript `6.0.x`(`target`과 `lib`는 ES2025) | `package.json`, `tsconfig.json`, `next.config.ts`                            |
+| 단위 테스트     | Vitest `5.x`                                                  | `package.json`, `vitest.config.ts`                                           |
+| 브라우저 테스트 | Playwright `1.x` lockfile 고정판                              | `package-lock.json`, `playwright.config.ts`                                  |
+| lint와 포맷     | ESLint `10.x`, Prettier `3.x`                                 | `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`                   |
+| 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.8.0              | `package.json`, `package-lock.json`, `.npmrc`                                |
+| CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)                           | `.github/workflows/*.yml`의 `runs-on`                                        |
 
 #### AI Agent 샌드박스 및 권한 경계
 

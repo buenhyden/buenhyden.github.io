@@ -1,10 +1,10 @@
 ---
 title: "사이트 테스트"
-version: "3.4.0"
+version: "3.4.1"
 type: "common/service-readme"
 status: "active"
 owner: "qa-engineer"
-updated: "2026-12-25"
+updated: "2026-12-28"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -32,7 +32,7 @@ GitHub Pages 워크플로 계약 테스트는 `.github/scripts/validate-pages-wo
 
 ### 입력과 전제
 
-Node.js 26 이상이 필요하며, 기준은 `package.json`의 `engines.node`(`>=26`)와 저장소 루트의 `.nvmrc`(`26`)입니다.
+Node.js 26.13.1 이상이 필요하며, 기준은 `package.json`의 `engines.node`(`>=26.13.1`)와 저장소 루트의 `.nvmrc`(`26`)입니다.
 단위·통합·계약 테스트는 Vitest, 정적 내보내기 브라우저·접근성 테스트는 Playwright(Chromium 필요)로 실행합니다.
 `npm run test:e2e` 실행 전 `npm run build`로 `./out` 정적 산출물을 생성해야 합니다.
 

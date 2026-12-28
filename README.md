@@ -1,10 +1,10 @@
 ---
 title: "buenhyden.github.io"
-version: "3.3.0"
+version: "3.3.1"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-25"
+updated: "2026-12-28"
 scope:
   subject: "pages"
   layer: "product"
@@ -40,7 +40,7 @@ URL 동기화 아카이브, 로케일 분리 `⌘K` 가중치 검색, DRP 독자
 
 ### 입력과 전제
 
-Node.js 26 이상이 필요합니다. 기준은 `package.json`의 `engines.node`(`>=26`)와 `.nvmrc`(`26`)입니다.
+Node.js 26.13.1 이상이 필요합니다. 기준은 `package.json`의 `engines.node`(`>=26.13.1`)와 `.nvmrc`(`26`)입니다.
 Playwright 정적 내보내기 E2E 검증에는 Chromium이 필요합니다. 비밀값·배포 토큰·자격증명은 문서·테스트·로그·생성 출력에 쓰지 않습니다.
 
 ### 본문과 규칙
