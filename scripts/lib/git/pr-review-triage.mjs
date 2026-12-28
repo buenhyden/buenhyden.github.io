@@ -35,6 +35,14 @@ const CONTENT_CHECK_PATHS = [
   "scripts/validate/",
   "scripts/lib/workspace/",
   "scripts/lib/docs/yaml-frontmatter.mjs",
+  // runtime-pins.contract.test.ts compares these.
+  ".nvmrc",
+  ".node-version",
+  ".python-version",
+  "tsconfig.json",
+  "eslint.config.mjs",
+  ".github/workflows/",
+  "docs/00.workspace/05.environment/0002-environment-charter.md",
 ];
 
 // Provider hook code, registries and contracts that unit and integration tests read.
@@ -90,6 +98,7 @@ export const HIGH_RISK_EXACT_PATHS = new Set([
   "package.json",
   "package-lock.json",
   ".npmrc",
+  ".nvmrc",
   "scripts/audit/verify-static-export.mjs",
   "scripts/validate/content/validate-draft-guard.mjs",
   "scripts/validation/validate-repository-boundary.mjs",

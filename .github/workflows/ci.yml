@@ -56,6 +56,8 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version-file: ".nvmrc"
+          # This job installs nothing; it would save an empty npm cache for the others.
+          package-manager-cache: false
 
       - name: Classify changed files, CI tier, and PR review triage
         id: classify
@@ -380,6 +382,7 @@ jobs:
         shell: bash
         env:
           CHANGES: ${{ needs.changes.result }}
+          APP_CODE: ${{ needs.changes.outputs.app_code }}
           COMMIT_AND_BOUNDARY: ${{ needs.commit_and_boundary.result }}
           CONTENT_CONTRACTS: ${{ needs.content_contracts.result }}
           CODE: ${{ needs.code.result }}
@@ -388,6 +391,8 @@ jobs:
         run: |
           set -euo pipefail
           [[ "${CHANGES}" == "success" ]]
+          # Without an answer from the classifier every check below is skipped.
+          [[ "${APP_CODE}" == "true" || "${APP_CODE}" == "false" ]]
           [[ "${COMMIT_AND_BOUNDARY}" == "success" ]]
           for result in "${CONTENT_CONTRACTS}" "${CODE}" "${DOCUMENTS}" "${RELEASE_VERIFICATION}"; do
             [[ "${result}" == "success" || "${result}" == "skipped" ]]

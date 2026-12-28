@@ -63,6 +63,7 @@ export default tseslint.config(
       "tests/**/*.{js,mjs,cjs}",
       "*.{js,mjs,cjs}",
       ".github/**/*.{js,mjs,cjs}",
+      ".agents/**/*.{js,mjs,cjs}",
       ".claude/**/*.{js,mjs,cjs}",
       ".codex/**/*.{js,mjs,cjs}",
     ],

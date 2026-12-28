@@ -55,14 +55,28 @@ describe("PR Review Triage & CI Path Classifier", () => {
     // The public copy scan in the code job reads config/site.
     ["config/site/site.config.json", ["app_code", "content_config", "site"]],
     [".github/scripts/validate-pages-workflow.mjs", ["app_code", "workflows"]],
-    [".github/workflows/ci.yml", ["site", "workflows"]],
-    [".github/workflows/pages-build-deploy.yml", ["site", "workflows"]],
+    [".github/workflows/ci.yml", ["content_config", "site", "workflows"]],
+    [
+      ".github/workflows/pages-build-deploy.yml",
+      ["content_config", "site", "workflows"],
+    ],
     [".github/labeler.yml", ["app_code", "workflows"]],
     ["vitest.config.ts", ["app_code", "content_config", "site"]],
     ["docs/99.templates/registry.json", ["app_code", "docs_gov"]],
     [
       "docs/99.templates/01.contracts/common-document-contract.json",
       ["app_code", "docs_gov"],
+    ],
+    // The runtime pin contract compares these files.
+    [".nvmrc", ["app_code", "content_config", "site"]],
+    [".node-version", ["app_code", "content_config", "site"]],
+    [".python-version", ["app_code", "content_config", "site"]],
+    ["tsconfig.json", ["app_code", "content_config", "site"]],
+    ["eslint.config.mjs", ["app_code", "content_config", "site"]],
+    [".github/workflows/labeler.yml", ["content_config", "workflows"]],
+    [
+      "docs/00.workspace/05.environment/0002-environment-charter.md",
+      ["content_config", "docs_gov"],
     ],
     // An unlisted path takes the site checks rather than none.
     ["some-new-file.txt", ["app_code", "site"]],

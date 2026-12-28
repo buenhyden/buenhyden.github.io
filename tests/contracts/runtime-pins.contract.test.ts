@@ -5,32 +5,36 @@ const read = (file: string) => readFileSync(file, "utf8");
 const CHARTER = read(
   "docs/00.workspace/05.environment/0002-environment-charter.md",
 );
-const EXACT = /^\d+\.\d+\.\d+$/;
 
 describe("Runtime version pins", () => {
-  it("names one exact Node version in every pin", () => {
+  it("names one Node major in every pin", () => {
     const node = read(".nvmrc").trim();
-    expect(node).toMatch(EXACT);
+    // .codex/hook-runner.sh looks up a bare major.
+    expect(node).toMatch(/^\d+$/);
     expect(read(".node-version").trim()).toBe(node);
     expect(CHARTER).toContain(`| \`${node}\` (\`.nvmrc\``);
 
     const { engines, packageManager } = JSON.parse(read("package.json"));
-    expect(engines.node).toBe(`>=${node}`);
-    expect(packageManager).toMatch(
-      new RegExp(`^npm@${engines.npm.replace(">=", "")}\\.`),
-    );
+    expect(engines.node).toBe(`${node}.x`);
+    // Scripts run through import.meta.main, which older releases leave undefined.
+    expect(Number(node)).toBeGreaterThanOrEqual(26);
+    const major = (range: string) => /(\d+)/.exec(range)?.[1];
+    expect(packageManager).toMatch(/^npm@\d+\.\d+\.\d+$/);
+    expect(major(packageManager)).toBe(major(engines.npm));
   });
 
-  it("names one exact Python version", () => {
+  it("names one Python minor", () => {
     const python = read(".python-version").trim();
-    expect(python).toMatch(EXACT);
+    expect(python).toMatch(/^3\.\d+$/);
     expect(CHARTER).toContain(`| \`${python}\`,`);
   });
 
   it("compiles and lints against one ECMAScript version", () => {
     const { target, lib } = JSON.parse(read("tsconfig.json")).compilerOptions;
     expect(target).toMatch(/^ES20\d\d$/);
-    expect(lib).toContain(target.toLowerCase());
+    expect(lib.filter((name: string) => /^es/i.test(name))).toEqual([
+      target.toLowerCase(),
+    ]);
     expect(read("eslint.config.mjs")).toContain(
       `ecmaVersion: ${target.slice(2)}`,
     );
