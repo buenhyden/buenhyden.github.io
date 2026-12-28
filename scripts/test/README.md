@@ -1,6 +1,6 @@
 ---
 title: "웹 내보내기 테스트 서버"
-version: "2.1.2"
+version: "2.1.3"
 type: "common/service-readme"
 status: "active"
 owner: "qa-engineer"
@@ -32,7 +32,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ### 입력과 전제
 
-Node.js 26.13.1 이상이 필요하며, 기준은 `package.json`의 `engines.node`(`>=26.13.1`)와 저장소 루트의 `.nvmrc`(`26`)입니다.
+Node.js가 필요하며, 판본은 저장소 루트의 `.nvmrc`와 `package.json`의 `engines.node`가 정합니다.
 Playwright E2E 테스트(`npm run test:e2e`) 실행 전에 `npm run build`로 `out/` 산출물이 준비되어 있어야 합니다.
 브라우저 검증에는 Chromium이 필요하며, 미리 설치된 브라우저 빌드를 쓰는 호스트는 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`를 지정할 수 있습니다.
 

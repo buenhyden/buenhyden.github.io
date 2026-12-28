@@ -1,10 +1,10 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.4.1"
+version: "1.4.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-25"
+updated: "2026-12-28"
 artifact_id: "GDE-0003"
 layer: "operations"
 scope:
@@ -39,7 +39,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ### 입력과 전제
 
-- 저장소 루트에서 Node.js 26(`.nvmrc` 기준)과 `npm ci`로 설치된 의존성 및 Husky Hook(`.husky/_`, `npm run prepare` 자동 등록)이 준비되어 있어야 합니다.
+- 저장소 루트에서 Node.js(`.nvmrc`의 판본)와 `npm ci`로 설치된 의존성 및 Husky Hook(`.husky/_`, `npm run prepare` 자동 등록)이 준비되어 있어야 합니다.
 - PR 작성 및 상태 확인에 GitHub CLI(`gh`) 또는 GitHub Web UI를 사용할 수 있어야 합니다.
 - PR 자동 분류·트리아지 설정: `.github/workflows/ci.yml`, `scripts/lib/git/pr-review-triage.mjs`, `.github/labeler.yml`, `.github/CODEOWNERS`, `.github/pull_request_template.md`.
 - 1인 운영 개인 저장소로서 `dev`와 `main`은 모두 PR 필수(`required_approving_review_count: 0`, 대화 해결 필수, 필수 상태 검사 통과 필수)로 보호되며, `dev` 또는 `main`으로의 직접 푸시와 `gh pr merge --admin` 강제 병합은 금지됩니다.

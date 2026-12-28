@@ -54,10 +54,12 @@ if ! command -v timeout >/dev/null 2>&1; then
   exit 2
 fi
 if ! command -v node >/dev/null 2>&1; then
-  NODE_MAJOR=""
-  [[ -f "$PROJECT/.nvmrc" ]] && NODE_MAJOR="$(< "$PROJECT/.nvmrc")"
-  if [[ "$NODE_MAJOR" =~ ^[0-9]+$ ]]; then
-    for NODE_RUNTIME in "${NVM_DIR:-${HOME:-}/.nvm}"/versions/node/v"$NODE_MAJOR".*/bin/node; do
+  NODE_PIN=""
+  [[ -f "$PROJECT/.nvmrc" ]] && NODE_PIN="$(< "$PROJECT/.nvmrc")"
+  if [[ "$NODE_PIN" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    NODE_ROOT="${NVM_DIR:-${HOME:-}/.nvm}/versions/node"
+    # The pinned version first, then any other release of its major.
+    for NODE_RUNTIME in "$NODE_ROOT/v$NODE_PIN/bin/node" "$NODE_ROOT/v${NODE_PIN%%.*}".*/bin/node; do
       if [[ -x "$NODE_RUNTIME" ]]; then
         export PATH="$(dirname "$NODE_RUNTIME"):$PATH"
         break

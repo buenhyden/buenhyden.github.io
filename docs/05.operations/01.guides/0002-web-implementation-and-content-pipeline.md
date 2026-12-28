@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.10.4"
+version: "1.10.5"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -39,7 +39,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ### 입력과 전제
 
-- 저장소 루트에서 Node.js 26(`.nvmrc`, `package.json` `engines.node >=26.13.1`)과 `npm ci`로 설치된 의존성이 준비되어 있어야 합니다.
+- 저장소 루트에서 Node.js(`.nvmrc`의 판본)와 `npm ci`로 설치된 의존성이 준비되어 있어야 합니다.
 - `next.config.ts`는 `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }`로 고정되어 있으므로 런타임 서버 기능(동적 API 라우트, 서버 세션, 요청 시 SSR)을 전제로 구현하지 않습니다.
 - 로컬 개발 서버는 `npm run dev`(`next dev --turbopack --hostname 127.0.0.1`)로 실행하고, 프로덕션 정적 내보내기는 `npm run build`(`prebuild` 1회 자동 실행 후 `next build --webpack`)로 `./out`을 생성합니다.
 - 정적 내보내기 브라우저 회귀 검증(`npm run test:e2e`)을 실행하려면 Playwright Chromium이 설치되어 있어야 합니다.

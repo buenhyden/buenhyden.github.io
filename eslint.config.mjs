@@ -68,7 +68,7 @@ export default tseslint.config(
     ],
     languageOptions: {
       sourceType: "module",
-      ecmaVersion: "latest",
+      ecmaVersion: 2025,
       globals: nodeGlobals,
     },
   },

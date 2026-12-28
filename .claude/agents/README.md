@@ -1,6 +1,6 @@
 ---
 title: "Claude 에이전트 미러"
-version: "1.4.2"
+version: "1.4.3"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -31,7 +31,7 @@ Markdown frontmatter와 가져오기를 사용합니다.
 
 ### 입력과 전제
 
-Claude Code가 읽는 Markdown 미러(frontmatter와 가져오기)입니다. 미러를 만드는 생성기와 검증기는 Node `.mjs`이며 Node.js 26 기준입니다(`.nvmrc`의 `26`, 루트 `package.json`의 `engines.node` `>=26.13.1`). 기준은 [환경 헌장](../../docs/00.workspace/05.environment/0002-environment-charter.md)이 정합니다.
+Claude Code가 읽는 Markdown 미러(frontmatter와 가져오기)입니다. 미러를 만드는 생성기와 검증기는 Node `.mjs`이며 Node.js 판본은 루트의 `.nvmrc`를 따릅니다. 기준은 [환경 헌장](../../docs/00.workspace/05.environment/0002-environment-charter.md)이 정합니다.
 
 쓰기 대상은 생성기가 만드는 역할별 `*.md` 미러뿐이며 하위 폴더를 만들지 않습니다. 역할 지시문은 미러에 복사하지 않고 원본 `.agents/roles/<agent-name>.md`를 바꾼 뒤 재생성합니다. 모델 별칭은 레지스트리에서 도출하며 `fable`은 `planning` 등급에 한정됩니다([provider.md](../provider.md)). 미러를 직접 고쳐 원본과의 불일치를 숨기지 않습니다.
 

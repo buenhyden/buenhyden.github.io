@@ -1,6 +1,6 @@
 ---
 title: "사이트 자동화"
-version: "3.1.2"
+version: "3.1.3"
 type: "common/service-readme"
 status: "active"
 owner: "backend-implementer"
@@ -32,7 +32,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ### 입력과 전제
 
-Node.js 26.13.1 이상이 필요하며, 기준은 `package.json`의 `engines.node`(`>=26.13.1`)와 `.nvmrc`(`26`)입니다.
+Node.js가 필요하며, 판본은 `.nvmrc`와 `package.json`의 `engines.node`가 정합니다.
 의존성은 저장소 루트에서 `npm ci`로 설치하고, 명령은 저장소 루트에서 `npm run <name>`으로
 실행합니다. 브라우저 검증에는 Chromium이 필요합니다.
 
