@@ -7,10 +7,10 @@ legacySlug: project-12
 title: "hy-home.k8s · 로컬 Kubernetes와 GitOps"
 description: "Linux·Docker·k3d와 ArgoCD로 로컬 플랫폼의 원하는 상태를 관리합니다."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Infra & Platform"
-period: "2025.01–Present"
+period: "2025.11–Present"
 year: "2026"
 role: "로컬 Kubernetes·GitOps 플랫폼 구성"
 stack:

@@ -61,10 +61,10 @@ experiences:
     track: personal
     company: "Personal Home Infrastructure & GitOps"
     designation: "Open-Source Homelab & Platform Maintainer"
-    working_period: "2024.10–Present"
-    year: "2024–2026"
+    working_period: "2025.11–Present"
+    year: "2025–2026"
     responsibilities:
-      - "Maintain an 11-layer Docker Compose home infrastructure with selectable profiles in hy-home.docker."
+      - "Maintain a 13-layer Docker Compose home infrastructure with selectable profiles in hy-home.docker."
       - "Operate a local multi-node Kubernetes & ArgoCD GitOps setup with k3d, Helm, and OpenBao in hy-home.k8s."
     relatedProjects:
       - hy-home-docker

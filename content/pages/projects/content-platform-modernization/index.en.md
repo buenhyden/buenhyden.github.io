@@ -44,6 +44,6 @@ I implemented OpenSearch queries and synchronization with the database, alongsid
 
 ## Outcome
 
-The work brought 50% less development time, 30% faster processing, and 30% fewer incorrect search results. After development and user testing, further features were considered, but follow-up development was paused because other projects took priority.
+Registering content took about 50% less time, the production process became about 30% shorter, and incorrect search results fell by about 30%. After development and user testing, further features were considered, but follow-up development was paused because other projects took priority.
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)
