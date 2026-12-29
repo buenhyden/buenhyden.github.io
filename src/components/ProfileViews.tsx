@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ArrowLeft, ArrowUpRight, Lock, Mail } from "lucide-react";
+import { ArrowLeft, Lock, Mail } from "lucide-react";
 import {
   ActionButton,
   AppLink as Link,
@@ -30,14 +30,20 @@ import type {
   LoadedStaticPage,
   LocaleCode,
 } from "@/lib/content-loader";
+import { countText } from "@/lib/count-text";
 import { toVariant } from "@/lib/image-variant";
 import { pageOf } from "@/lib/paging";
 import { byLatestEnd, endYear, groupByEndYear } from "@/lib/period";
 import { ProjectCard } from "./ProjectCard";
+import { RelatedLinks } from "./RelatedLinks";
 
 const PROJECTS_PER_PAGE = 6;
 const PROJECT_RESULTS_ID = "project-results";
 const TRACKS = ["career", "personal", "study"] as const;
+
+/** The name of a tool or a language. */
+const TECH_CHIP =
+  "rounded-md border border-rim bg-surface px-2.5 py-1 font-mono text-xs text-ink-secondary";
 
 const trackLabel = (dict: BlogDictionary, track: LoadedExperience["track"]) =>
   ({
@@ -140,7 +146,6 @@ export function AboutView({
   return (
     <div className="w-full">
       <SubpageParallaxStage
-        kicker={dict.about.kicker}
         title={page.title || dict.about.title}
         description={page.description || dict.about.description}
         dayVariant={toVariant(manifest["15"])}
@@ -193,7 +198,6 @@ export function AboutView({
 
           <aside className="min-w-0 lg:col-span-5 space-y-5">
             <ContactChannelsCard
-              kicker={dict.about.contactKicker}
               heading={dict.about.contactHeading}
               description={dict.about.contactDesc}
               channels={channels}
@@ -257,7 +261,7 @@ export function ExperiencesView({
         eyebrow={
           <Link
             href={`/${locale}/pages/about/`}
-            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink pointer-coarse:min-h-11"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{dict.about.title}</span>
@@ -444,7 +448,6 @@ export function ProjectsHubView({
   return (
     <div className="w-full">
       <SubpageParallaxStage
-        kicker={dict.about.projectsKicker}
         title={dict.about.projectsTitle}
         description={dict.about.projectsDesc}
         dayVariant={toVariant(manifest["17"])}
@@ -537,7 +540,7 @@ export function ProjectsHubView({
           tabIndex={-1}
           className="mb-5 text-xs text-ink-muted tabular-nums"
         >
-          {filtered.length} {dict.about.projectsCountLabel}
+          {countText(filtered.length, dict.about.projectsCountLabel)}
         </p>
 
         {filtered.length === 0 && (
@@ -610,7 +613,7 @@ export function ProjectDetailView({
         eyebrow={
           <Link
             href={`/${locale}/pages/projects/`}
-            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink pointer-coarse:min-h-11"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{dict.about.projectsTitle}</span>
@@ -663,10 +666,7 @@ export function ProjectDetailView({
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-rim bg-surface px-2.5 py-1 font-mono text-xs text-ink-secondary"
-                    >
+                    <span key={tech} className={TECH_CHIP}>
                       {tech}
                     </span>
                   ))}
@@ -678,18 +678,7 @@ export function ProjectDetailView({
                   <p className="text-xs text-ink-muted">
                     {dict.reader.relatedSkills}
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.backlinks.skills.map((s) => (
-                      <Link
-                        key={s.slug}
-                        href={s.href}
-                        className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-rim bg-surface px-2.5 py-1 text-xs text-ink hover:border-category"
-                      >
-                        <span>{s.title}</span>
-                        <ArrowUpRight className="h-3 w-3 text-category" />
-                      </Link>
-                    ))}
-                  </div>
+                  <RelatedLinks items={project.backlinks.skills} wrap />
                 </div>
               )}
 
@@ -698,18 +687,7 @@ export function ProjectDetailView({
                   <p className="text-xs text-ink-muted">
                     {dict.about.evidenceEntries}
                   </p>
-                  <div className="flex flex-col gap-1.5">
-                    {project.backlinks.entries.map((e) => (
-                      <Link
-                        key={e.slug}
-                        href={e.href}
-                        className="inline-flex min-h-9 items-center justify-between gap-2 rounded-lg border border-rim bg-surface px-3 py-1.5 text-xs text-ink hover:border-category"
-                      >
-                        <span className="truncate">{e.title}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-category" />
-                      </Link>
-                    ))}
-                  </div>
+                  <RelatedLinks items={project.backlinks.entries} />
                 </div>
               )}
             </div>
@@ -738,7 +716,6 @@ export function SkillsHubView({
   return (
     <div className="w-full">
       <SubpageParallaxStage
-        kicker={dict.about.skillsKicker}
         title={dict.about.skillsTitle}
         description={dict.about.skillsDesc}
         dayVariant={toVariant(manifest["19"])}
@@ -778,10 +755,7 @@ export function SkillsHubView({
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rim pt-3">
                 {skill.tiers.production.slice(0, 4).map((tool) => (
-                  <span
-                    key={tool}
-                    className="rounded border border-rim bg-surface px-2 py-0.5 font-mono text-xs text-ink-secondary"
-                  >
+                  <span key={tool} className={TECH_CHIP}>
                     {tool}
                   </span>
                 ))}
@@ -829,7 +803,7 @@ export function SkillDetailView({
         eyebrow={
           <Link
             href={`/${locale}/pages/skills/`}
-            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink pointer-coarse:min-h-11"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{dict.about.skillsTitle}</span>
@@ -861,10 +835,7 @@ export function SkillDetailView({
                   <p className="text-xs font-semibold text-ink">{tier.label}</p>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {tier.items.map((tool) => (
-                      <li
-                        key={tool}
-                        className="rounded-md border border-rim bg-surface px-2.5 py-1 font-mono text-xs text-ink"
-                      >
+                      <li key={tool} className={TECH_CHIP}>
                         {tool}
                       </li>
                     ))}
@@ -888,18 +859,7 @@ export function SkillDetailView({
                     {dict.about.evidenceProjects} (
                     {skill.backlinks.projects.length})
                   </p>
-                  <div className="flex flex-col gap-1.5">
-                    {skill.backlinks.projects.map((p) => (
-                      <Link
-                        key={p.slug}
-                        href={p.href}
-                        className="inline-flex min-h-9 items-center justify-between gap-2 rounded-lg border border-rim bg-surface px-3 py-1.5 text-xs text-ink hover:border-category"
-                      >
-                        <span className="truncate">{p.title}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-category" />
-                      </Link>
-                    ))}
-                  </div>
+                  <RelatedLinks items={skill.backlinks.projects} />
                 </div>
               )}
 
@@ -909,18 +869,7 @@ export function SkillDetailView({
                     {dict.about.evidenceEntries} (
                     {skill.backlinks.entries.length})
                   </p>
-                  <div className="flex flex-col gap-1.5">
-                    {skill.backlinks.entries.map((e) => (
-                      <Link
-                        key={e.slug}
-                        href={e.href}
-                        className="inline-flex min-h-9 items-center justify-between gap-2 rounded-lg border border-rim bg-surface px-3 py-1.5 text-xs text-ink hover:border-category"
-                      >
-                        <span className="truncate">{e.title}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-category" />
-                      </Link>
-                    ))}
-                  </div>
+                  <RelatedLinks items={skill.backlinks.entries} />
                 </div>
               )}
             </div>
@@ -952,13 +901,12 @@ export function PrivacyView({
         eyebrow={
           <Link
             href={`/${locale}/`}
-            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink pointer-coarse:min-h-11"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>buenhyden</span>
           </Link>
         }
-        kicker={dict.about.privacyKicker}
         title={page.title || dict.about.privacyTitle}
         description={page.description || dict.about.privacyDesc}
         dayVariant={toVariant(manifest["15"])}

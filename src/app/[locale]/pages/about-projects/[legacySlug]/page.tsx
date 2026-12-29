@@ -74,7 +74,7 @@ export default async function LegacyProjectRedirectPage({
           __html: `window.location.replace(${safeTargetJson});`,
         }}
       />
-      <p className="text-xs uppercase tracking-widest text-ink-muted">
+      <p className="text-sm text-ink-muted">
         {locale === "en" ? "Moved Permanently" : "페이지 주소가 이동되었습니다"}
       </p>
       <h1 className="mt-3 font-serif text-2xl font-semibold text-ink">

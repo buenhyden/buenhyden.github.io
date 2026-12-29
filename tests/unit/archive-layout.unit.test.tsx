@@ -12,8 +12,10 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ArchiveHubView } from "@/components/ArchiveHubView";
+import { enDictionary } from "@/i18n/en";
 import { koDictionary } from "@/i18n/ko";
 import type { LoadedEntry, LoadedSeries } from "@/lib/content-loader";
+import { countText } from "@/lib/count-text";
 import { getTopicFilters } from "@/lib/site-data";
 import {
   facetProblem,
@@ -81,14 +83,14 @@ describe("the archive", () => {
     fireEvent.click(screen.getByRole("radio", { name: "연재" }));
     expect(window.location.search).toBe("?tab=series");
     expect(titles()).toEqual(["MCP 연재"]);
-    expect(count()).toBe("1 개의 연재");
+    expect(count()).toBe("1개의 연재");
     for (const slug of ["mcp-1", "mcp-2"])
       expect(screen.getByRole("link", { name: new RegExp(slug) })).toBeTruthy();
   });
 
   it("links each tag to its entries and lets the reader take the tag away", () => {
     open("?tab=tags");
-    expect(count()).toBe("3 개의 태그");
+    expect(count()).toBe("3개의 태그");
     const link = screen.getByRole("link", { name: /설계/ });
     expect(link.getAttribute("href")).toBe(
       `/ko/archive/?tag=${encodeURIComponent("설계")}`,
@@ -137,9 +139,9 @@ describe("the archive", () => {
 
   it("moves the focus to the count after a reset", () => {
     open("?q=zzz&topic=tech");
-    expect(count()).toBe("0 편의 기록");
+    expect(count()).toBe("0편의 기록");
     fireEvent.click(screen.getByRole("button", { name: "필터 초기화" }));
-    expect(count()).toBe("5 편의 기록");
+    expect(count()).toBe("5편의 기록");
     expect(document.activeElement).toBe(screen.getByRole("status"));
   });
 
@@ -153,6 +155,10 @@ describe("the archive", () => {
       open(search);
       expect(titles()).toEqual([koDictionary.archive.emptyTopicTitle]);
       expect(screen.queryByRole("button", { name: "필터 초기화" })).toBeNull();
+      // Nothing to choose, search or sort, but the count stays for the focus.
+      expect(screen.queryByRole("searchbox")).toBeNull();
+      expect(screen.queryAllByRole("radio")).toEqual([]);
+      expect(screen.getByRole("status").className).toBe("sr-only");
       expect(
         screen
           .getByRole("link", { name: koDictionary.home.viewAllArchive })
@@ -160,6 +166,35 @@ describe("the archive", () => {
       ).toMatch(/^\/ko\/archive\/?$/);
       cleanup();
     }
+  });
+
+  it("leads to the series from every view but that one", async () => {
+    // The box draws its content once it is near the screen.
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(private seen: (entries: object[]) => void) {}
+        observe() {
+          this.seen([{ isIntersecting: true }]);
+        }
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    const name = koDictionary.reader.adFallbackCta;
+    open("?topic=tech");
+    const link = await screen.findByRole("link", { name });
+    expect(link.getAttribute("href")).toMatch(/^\/ko\/archive\/?\?tab=series$/);
+    cleanup();
+    open("?tab=series");
+    await new Promise((done) => setTimeout(done, 50));
+    expect(screen.queryByRole("link", { name })).toBeNull();
+  });
+
+  it("writes a count as one phrase", () => {
+    expect(countText(10, koDictionary.archive.countLabel)).toBe("10편의 기록");
+    expect(countText(1, enDictionary.archive.countLabel)).toBe("1 entry");
+    expect(countText(0, enDictionary.archive.countLabel)).toBe("0 entries");
   });
 
   it("offers only the topics that have entries", () => {

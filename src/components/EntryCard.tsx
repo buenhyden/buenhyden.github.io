@@ -89,7 +89,8 @@ export function EntryCard({
       durationLabel={`${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`}
       abstractVisual={<EntryPicture entry={entry} />}
       thumbnailOverlay={part && <PartBadge part={part} />}
-      readLabel={dict.home.readArticle}
+      // The title is the link. Without a label the card shows only its arrow.
+      readLabel=""
     />
   );
 }

@@ -29,6 +29,7 @@ import {
   topicFilterOptions,
   type TopicFilterValue,
 } from "@/lib/archive";
+import { countText } from "@/lib/count-text";
 import { toVariant } from "@/lib/image-variant";
 import { pageOf } from "@/lib/paging";
 import { partLabel, readableSeries } from "@/lib/series";
@@ -151,9 +152,9 @@ export function ArchiveHubView({
       : TOPIC_STAGE_ASSETS[activeTopic];
 
   const total = {
-    entries: `${filteredEntries.length} ${dict.archive.countLabel}`,
-    series: `${shownSeries.length} ${dict.archive.seriesCountLabel}`,
-    tags: `${tags.length} ${dict.archive.tagsCountLabel}`,
+    entries: countText(filteredEntries.length, dict.archive.countLabel),
+    series: countText(shownSeries.length, dict.archive.seriesCountLabel),
+    tags: countText(tags.length, dict.archive.tagsCountLabel),
   }[tab];
 
   // The control that was pressed leaves with its row, so the focus moves to the count.
@@ -181,7 +182,6 @@ export function ArchiveHubView({
       data-category={activeTopic === "all" ? undefined : activeTopic}
     >
       <SubpageParallaxStage
-        kicker={activeTopic === "all" ? dict.archive.kicker : undefined}
         eyebrow={
           activeTopic === "all" ? undefined : (
             <Link
@@ -189,7 +189,7 @@ export function ArchiveHubView({
               // It leads to this page, and Next leaves the request for its own page open.
               prefetch={false}
               onClick={followLink}
-              className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink pointer-coarse:min-h-11"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>{dict.reader.backToAll}</span>
@@ -213,111 +213,119 @@ export function ArchiveHubView({
       />
 
       <OverlappingDeck>
-        <div className="mb-6 space-y-4">
-          <SegmentedControl
-            ariaLabel={dict.archive.tabsLabel}
-            value={tab}
-            onChange={(val) => updateFacets({ tab: val })}
-            options={[
-              { value: "entries", label: dict.archive.entriesTab },
-              { value: "series", label: dict.archive.seriesTab },
-              { value: "tags", label: dict.archive.tagsLabel },
-            ]}
-          />
-
-          {activeTopic === "all" ? (
-            <FilterChipBar
-              label={dict.archive.title}
-              allLabel={dict.archive.allTopics}
-              selectedIds={[]}
-              onClearAll={() => updateFacets({ topic: "all" })}
-              onToggle={(topic) => {
-                updateFacets({ topic, facet: "all", tag: "all" });
-                focusResults();
-              }}
-              options={TOPIC_IDS.flatMap((id) => {
-                const count = entries.filter((e) => e.topic === id).length;
-                const { label } = dict.topics[id];
-                return count ? [{ id, label, count, categoryTone: id }] : [];
-              })}
+        {/* An empty topic has nothing to choose, search or sort. */}
+        {!isEmptyTopic && (
+          <div className="mb-6 space-y-4">
+            <SegmentedControl
+              ariaLabel={dict.archive.tabsLabel}
+              value={tab}
+              onChange={(val) => updateFacets({ tab: val })}
+              options={[
+                { value: "entries", label: dict.archive.entriesTab },
+                { value: "series", label: dict.archive.seriesTab },
+                { value: "tags", label: dict.archive.tagsLabel },
+              ]}
             />
-          ) : (
-            tab === "entries" &&
-            facetOptions.length > 0 && (
+
+            {activeTopic === "all" ? (
               <FilterChipBar
-                label={dict.archive.facetLabels[activeTopic]}
+                label={dict.archive.title}
                 allLabel={dict.archive.allTopics}
-                selectedIds={facet === "all" ? [] : [facet]}
-                onClearAll={() => updateFacets({ facet: "all" })}
-                onToggle={(next) =>
-                  updateFacets({ facet: facet === next ? "all" : next })
-                }
-                options={facetOptions}
+                selectedIds={[]}
+                onClearAll={() => updateFacets({ topic: "all" })}
+                onToggle={(topic) => {
+                  updateFacets({ topic, facet: "all", tag: "all" });
+                  focusResults();
+                }}
+                options={TOPIC_IDS.flatMap((id) => {
+                  const count = entries.filter((e) => e.topic === id).length;
+                  const { label } = dict.topics[id];
+                  return count ? [{ id, label, count, categoryTone: id }] : [];
+                })}
               />
-            )
-          )}
-
-          {tab === "entries" && (
-            <>
-              {/* Search + Sort + Grid/List Controls */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="w-full sm:max-w-sm">
-                  <SearchFilterInput
-                    value={state.q}
-                    onChange={(q) => updateFacets({ q })}
-                    placeholder={dict.archive.searchPlaceholder}
-                    ariaLabel={dict.archive.searchPlaceholder}
-                    clearLabel={dict.archive.clearSearchLabel}
-                  />
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <SegmentedControl
-                    ariaLabel={dict.archive.sortLabel}
-                    value={sort}
-                    onChange={(val) => updateFacets({ sort: val })}
-                    options={[
-                      { value: "latest", label: dict.archive.sortLatest },
-                      { value: "oldest", label: dict.archive.sortOldest },
-                    ]}
-                  />
-                  <SegmentedControl
-                    ariaLabel={dict.archive.viewLabel}
-                    value={view}
-                    onChange={(val) => updateFacets({ view: val }, false)}
-                    options={[
-                      { value: "grid", label: dict.archive.gridView },
-                      { value: "list", label: dict.archive.listView },
-                    ]}
-                  />
-                </div>
-              </div>
-
-              {state.tag !== "all" && (
+            ) : (
+              tab === "entries" &&
+              facetOptions.length > 0 && (
                 <FilterChipBar
-                  label={dict.archive.tagsLabel}
+                  label={dict.archive.facetLabels[activeTopic]}
                   allLabel={dict.archive.allTopics}
-                  selectedIds={[state.tag]}
-                  onClearAll={() => {
-                    updateFacets({ tag: "all" });
-                    focusResults();
-                  }}
-                  onToggle={() => {
-                    updateFacets({ tag: "all" });
-                    focusResults();
-                  }}
-                  options={[{ id: state.tag, label: `#${state.tag}` }]}
+                  selectedIds={facet === "all" ? [] : [facet]}
+                  onClearAll={() => updateFacets({ facet: "all" })}
+                  onToggle={(next) =>
+                    updateFacets({ facet: facet === next ? "all" : next })
+                  }
+                  options={facetOptions}
                 />
-              )}
-            </>
-          )}
-        </div>
+              )
+            )}
+
+            {tab === "entries" && (
+              <>
+                {/* Search + Sort + Grid/List Controls */}
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="w-full sm:max-w-sm">
+                    <SearchFilterInput
+                      value={state.q}
+                      onChange={(q) => updateFacets({ q })}
+                      placeholder={dict.archive.searchPlaceholder}
+                      ariaLabel={dict.archive.searchPlaceholder}
+                      clearLabel={dict.archive.clearSearchLabel}
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <SegmentedControl
+                      ariaLabel={dict.archive.sortLabel}
+                      value={sort}
+                      onChange={(val) => updateFacets({ sort: val })}
+                      options={[
+                        { value: "latest", label: dict.archive.sortLatest },
+                        { value: "oldest", label: dict.archive.sortOldest },
+                      ]}
+                    />
+                    <SegmentedControl
+                      ariaLabel={dict.archive.viewLabel}
+                      value={view}
+                      onChange={(val) => updateFacets({ view: val }, false)}
+                      options={[
+                        { value: "grid", label: dict.archive.gridView },
+                        { value: "list", label: dict.archive.listView },
+                      ]}
+                    />
+                  </div>
+                </div>
+
+                {state.tag !== "all" && (
+                  <FilterChipBar
+                    label={dict.archive.tagsLabel}
+                    allLabel={dict.archive.allTopics}
+                    selectedIds={[state.tag]}
+                    onClearAll={() => {
+                      updateFacets({ tag: "all" });
+                      focusResults();
+                    }}
+                    onToggle={() => {
+                      updateFacets({ tag: "all" });
+                      focusResults();
+                    }}
+                    options={[{ id: state.tag, label: `#${state.tag}` }]}
+                  />
+                )}
+              </>
+            )}
+          </div>
+        )}
 
         <p
           id={RESULTS_ID}
           role="status"
           tabIndex={-1}
-          className="mb-5 text-xs text-ink-muted tabular-nums"
+          // It stays in the page, because the link of an empty topic moves the focus here.
+          className={
+            isEmptyTopic
+              ? "sr-only"
+              : "mb-5 text-xs text-ink-muted tabular-nums"
+          }
         >
           {total}
         </p>
@@ -434,19 +442,21 @@ export function ArchiveHubView({
           </>
         )}
 
-        {/* CLS-Safe Archive Feed Ad / Editorial Series Slot */}
-        <div className="mt-12">
-          <BlogEditorialAdSlot
-            variant="archive-feed"
-            label={dict.reader.adLabel}
-            reservedLabel={dict.reader.adReservedLabel}
-            fallbackKicker={dict.reader.adFallbackKicker}
-            fallbackTitle={dict.reader.adFallbackTitle}
-            fallbackDescription={dict.reader.adFallbackDesc}
-            fallbackCtaLabel={dict.reader.adFallbackCta}
-            fallbackCtaHref={`/${locale}/archive/?topic=tech`}
-          />
-        </div>
+        {/* CLS-Safe Archive Feed Ad / Editorial Series Slot. It leads to the series, so it leaves that view. */}
+        {tab !== "series" && (
+          <div className="mt-12" onClick={followLink}>
+            <BlogEditorialAdSlot
+              variant="archive-feed"
+              label={dict.reader.adLabel}
+              reservedLabel={dict.reader.adReservedLabel}
+              fallbackKicker={dict.reader.adFallbackKicker}
+              fallbackTitle={dict.reader.adFallbackTitle}
+              fallbackDescription={dict.reader.adFallbackDesc}
+              fallbackCtaLabel={dict.reader.adFallbackCta}
+              fallbackCtaHref={`/${locale}/archive/?tab=series`}
+            />
+          </div>
+        )}
       </OverlappingDeck>
     </div>
   );
