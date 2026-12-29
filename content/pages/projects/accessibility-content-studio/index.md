@@ -10,8 +10,8 @@ date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Backend & Database"
-period: "2018.05–2022.05"
-year: "2022"
+period: "2019.05–2021.01"
+year: "2021"
 role: "콘텐츠 제작 플랫폼 백엔드 개발"
 stack:
   - "Python"

@@ -10,7 +10,7 @@ date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Backend & Database"
-period: "2021.03–2022.11"
+period: "2021.04–2022.12"
 year: "2022"
 role: "CAP XML 수신·알림 백엔드 개발"
 stack:

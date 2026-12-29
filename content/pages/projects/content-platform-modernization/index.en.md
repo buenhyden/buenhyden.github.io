@@ -10,7 +10,7 @@ date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Backend & Database"
-period: "2022.06–2023.12"
+period: "2022.01–2023.04"
 year: "2023"
 role: "Backend Architecture & Search/Async Lead"
 featuredRank: 2

@@ -10,7 +10,7 @@ date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Backend & Database"
-period: "2019.04–2024.06"
+period: "2021.07–2024.09"
 year: "2024"
 role: "Service Backend & Operations Maintainer"
 stack:
