@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.17.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.16.0...buenhyden.github.io-v0.17.0) (2026-12-29)
+
+
+### Features
+
+* **blog:** add DevOps to the author description ([ecdeaea](https://github.com/buenhyden/buenhyden.github.io/commit/ecdeaea2bc7e934e2e1f9c55ec0be2cbef9b016c))
+* **blog:** describe the author by the four roles of the career page ([fe69f8e](https://github.com/buenhyden/buenhyden.github.io/commit/fe69f8eeb5673646752a228d27f0963136a5a6b6))
+* **blog:** describe the author by the four roles of the career page ([ff7510d](https://github.com/buenhyden/buenhyden.github.io/commit/ff7510d83b340156fbf2feca8e323e216dc2e38e))
+* **blog:** polish the home, archive, project cards and footer ([552ca45](https://github.com/buenhyden/buenhyden.github.io/commit/552ca450877a0df45285f3e8e0afcceb8b81805a))
+* **blog:** polish the home, archive, project cards and footer ([e67f6de](https://github.com/buenhyden/buenhyden.github.io/commit/e67f6de01cd1b3949d2c17ae2afe2650bb04d97a))
+
+
+### Bug Fixes
+
+* **blog:** keep the mono font for tool names and skill codes ([2daf0e6](https://github.com/buenhyden/buenhyden.github.io/commit/2daf0e64ca5c2dc8f655c6516fce3cf84529c721))
+* **content:** add the DevOps role and the confirmed SaaS operations facts ([d11a059](https://github.com/buenhyden/buenhyden.github.io/commit/d11a0594d9a1564a08405c6036491d8cf98b092b))
+* **content:** align the career, project and skill pages ([e6a9912](https://github.com/buenhyden/buenhyden.github.io/commit/e6a9912cfb5241173faffbf30d7b2b30fecd2e10))
+* **content:** match the recovery figure and the career description ([5c74dd4](https://github.com/buenhyden/buenhyden.github.io/commit/5c74dd43cdc40b8f3184c0091eecc492bc4900da))
+
 ## [0.16.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.15.1...buenhyden.github.io-v0.16.0) (2026-12-29)
 
 
