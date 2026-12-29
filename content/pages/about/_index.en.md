@@ -20,11 +20,12 @@ url: /en/about/
 
 This is a personal blog about work, learning, and everyday life. Alongside development and operations notes, I want it to hold thoughts that come up while reading and things I have learned from travel and daily life.
 
-I have built backends in Python and Node.js and kept checking on and fixing the services after deployment. While developing an accessibility service, a content production platform, and a disaster alert system, I also handled their operations in cloud and on-premises environments. That work covered four roles.
+I have built backends in Python and Node.js and kept checking on and fixing the services after deployment. While developing an accessibility service, a content production platform, and a disaster alert system, I also handled their operations in cloud and on-premises environments. That work covered five roles.
 
 - AI engineer: changed and integrated STT engines for an announcement service and analyzed recognition quality.
 - Backend developer: built content, user, and service APIs, external integrations, asynchronous jobs, and search.
 - Data engineer: built ETL for STT and delivery results and carried out a MySQL-to-MariaDB migration.
+- DevOps engineer: built and ran CI/CD, Kubernetes deployments, multi-cloud monitoring, and the incident response process.
 - Forward deployed engineer (FDE): integrated, deployed, and operated services in the environments of public institutions and exhibition venues.
 
 ## What I have worked on

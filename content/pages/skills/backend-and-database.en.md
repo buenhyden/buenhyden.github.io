@@ -47,7 +47,7 @@ skills:
     description: Professional · Worked on persistence models and read/write logic for content, delivery, and service data. Migrated from MySQL to MariaDB.
   - name: Celery / Redis
     icon: redis
-    description: Professional · Used for asynchronous jobs and caching in the production platform.
+    description: Professional · Used for asynchronous jobs and caching in the production platform. Redis also served as the cache of the public SaaS.
   - name: OpenSearch
     icon: default
     description: Professional · Implemented content search and synchronization between the database and search index.
@@ -89,7 +89,7 @@ Professional · Worked on persistence models and read/write logic for content, d
 
 ### Celery / Redis
 
-Professional · Used for asynchronous jobs and caching in the production platform.
+Professional · Used for asynchronous jobs and caching in the production platform. Redis also served as the cache of the public SaaS.
 
 ### OpenSearch
 

@@ -41,7 +41,7 @@ skills:
     description: 실무·개인 프로젝트 · 사내 테스트 환경을 만들고, 홈랩에서는 include와 실행 프로필로 서비스 조합을 관리합니다.
   - name: Kubernetes / NKS
     icon: kubernetes
-    description: 실무 · NKS에서 마이크로서비스를 배포하고 HPA·PDB·파드 분산 배치를 다뤘습니다.
+    description: 실무 · NKS에서 마이크로서비스를 배포하고 HPA·PDB·파드 분산 배치와 카나리·블루그린 배포를 다뤘습니다.
   - name: NCP DevTools / GitHub Actions
     icon: default
     description: 실무·개인 프로젝트 · 빌드·배포 흐름과 저장소 구조 검사를 자동화했습니다.
@@ -81,7 +81,7 @@ url: /skills/infra-and-platform/
 
 ### Kubernetes / NKS
 
-실무 · NKS에서 마이크로서비스를 배포하고 HPA·PDB·파드 분산 배치를 다뤘습니다.
+실무 · NKS에서 마이크로서비스를 배포하고 HPA·PDB·파드 분산 배치와 카나리·블루그린 배포를 다뤘습니다.
 
 ### NCP DevTools / GitHub Actions
 

@@ -12,7 +12,7 @@ draft: false
 domain: "Observability"
 period: "2021.09–2022.02, 2022.09–2023.06"
 year: "2023"
-role: "멀티 클라우드·온프레미스 모니터링 구축"
+role: "멀티 클라우드·온프레미스 모니터링 구축(DevOps)"
 stack:
   - "Prometheus"
   - "Grafana"
@@ -38,7 +38,7 @@ url: /projects/multi-cloud-observability/
 
 ## 수집과 알림
 
-Node Exporter로 호스트 지표를, Blackbox Exporter로 외부에서 확인하는 응답 상태를 수집했습니다. Prometheus와 Grafana로 대시보드를 구성하고 Alertmanager를 통해 알림을 연결했습니다. 사내 관제 서버 구축도 맡았습니다.
+Node Exporter로 호스트 지표를, Blackbox Exporter로 외부에서 확인하는 응답 상태를 수집했습니다. Prometheus와 Grafana로 대시보드를 구성하고 Alertmanager를 통해 알림을 연결했습니다. 데이터베이스·검색·큐의 상태는 클라우드 자체 모니터링으로 확인했습니다. 사내 관제 서버 구축도 맡았습니다.
 
 ## 결과
 

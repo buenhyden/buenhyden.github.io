@@ -20,7 +20,7 @@ experiences:
   - id: accessibility-services-company
     track: career
     company: "접근성 서비스 기업"
-    designation: "개발팀 책임 — 백엔드·플랫폼, AI 연동, 데이터, FDE"
+    designation: "개발팀 책임 — 백엔드·플랫폼, AI 연동, 데이터, DevOps, FDE"
     working_period: "2018.05–2024.09"
     year: "2018–2024"
     responsibilities:

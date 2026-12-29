@@ -29,7 +29,7 @@ tiers:
 skills:
   - name: Prometheus / Grafana
     icon: default
-    description: Professional · Built metric collection and dashboards across Azure, NCP, and on-premises systems.
+    description: Professional · Built metric collection and dashboards across Azure, NCP, and on-premises systems, alongside the clouds' own monitoring.
   - name: Node Exporter / Blackbox Exporter
     icon: default
     description: Professional · Collected host metrics and externally observed service responses.
@@ -67,7 +67,7 @@ In monitoring, beyond collecting metrics, I also set who received an alert and i
 
 ### Prometheus / Grafana
 
-Professional · Built metric collection and dashboards across Azure, NCP, and on-premises systems.
+Professional · Built metric collection and dashboards across Azure, NCP, and on-premises systems, alongside the clouds' own monitoring.
 
 ### Node Exporter / Blackbox Exporter
 

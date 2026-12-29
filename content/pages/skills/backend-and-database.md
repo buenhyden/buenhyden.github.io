@@ -47,7 +47,7 @@ skills:
     description: 실무 · 콘텐츠·발송·서비스 데이터의 저장 모델과 조회·갱신 로직을 다뤘습니다. MySQL에서 MariaDB로 마이그레이션했습니다.
   - name: Celery / Redis
     icon: redis
-    description: 실무 · 제작 플랫폼의 비동기 작업과 캐싱에 사용했습니다.
+    description: 실무 · 제작 플랫폼의 비동기 작업과 캐싱에 사용했습니다. Redis는 공공 SaaS의 캐시로도 썼습니다.
   - name: OpenSearch
     icon: default
     description: 실무 · 콘텐츠 검색과 데이터베이스·검색 인덱스의 동기화를 구현했습니다.
@@ -89,7 +89,7 @@ url: /skills/backend-and-database/
 
 ### Celery / Redis
 
-실무 · 제작 플랫폼의 비동기 작업과 캐싱에 사용했습니다.
+실무 · 제작 플랫폼의 비동기 작업과 캐싱에 사용했습니다. Redis는 공공 SaaS의 캐시로도 썼습니다.
 
 ### OpenSearch
 

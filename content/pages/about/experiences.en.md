@@ -20,7 +20,7 @@ experiences:
   - id: accessibility-services-company
     track: career
     company: "Accessibility services company"
-    designation: "Lead Engineer, Development Team — Backend / Platform, AI Integration, Data, FDE"
+    designation: "Lead Engineer, Development Team — Backend / Platform, AI Integration, Data, DevOps, FDE"
     working_period: "2018.05–2024.09"
     year: "2018–2024"
     responsibilities:

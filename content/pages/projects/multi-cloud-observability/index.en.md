@@ -12,7 +12,7 @@ draft: false
 domain: "Observability"
 period: "2021.09–2022.02, 2022.09–2023.06"
 year: "2023"
-role: "Multi-Cloud & On-Premises Monitoring Lead"
+role: "Multi-Cloud & On-Premises Monitoring Lead (DevOps)"
 stack:
   - "Prometheus"
   - "Grafana"
@@ -38,7 +38,7 @@ I configured monitoring for Azure, NCP, and on-premises services in September 20
 
 ## Collection and alerting
 
-Node Exporter collected host metrics and Blackbox Exporter checked externally visible responses. Prometheus, Grafana, and Alertmanager connected collection, dashboards, and notifications. I also built the on-premises monitoring server.
+Node Exporter collected host metrics and Blackbox Exporter checked externally visible responses. Prometheus, Grafana, and Alertmanager connected collection, dashboards, and notifications. The clouds' own monitoring covered databases, search, and queues. I also built the on-premises monitoring server.
 
 ## Result
 
