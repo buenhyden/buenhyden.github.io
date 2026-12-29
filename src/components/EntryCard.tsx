@@ -63,7 +63,6 @@ function EntryPicture({
         </>
       )}
       {/* The export has no image server, so `next/image` would add nothing. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={entry.cover || photo?.src}
         alt=""
