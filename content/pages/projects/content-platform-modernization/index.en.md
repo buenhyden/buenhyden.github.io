@@ -7,7 +7,7 @@ legacySlug: project-3
 title: "Content production platform modernization"
 description: "Backend improvements that reworked content state, search, and asynchronous processing together."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Backend & Database"
 period: "2022.06–2023.12"
@@ -36,7 +36,7 @@ weight: 3
 url: /en/projects/content-platform-modernization/
 ---
 
-Between January 2022 and April 2023, I improved the management features and translation-work backend of a sign-language content production platform. Before adding features, I redefined service, user, and content states and revised the storage logic.
+Between January 2022 and April 2023, I improved the management features and translation-work backend of an accessibility content production platform. Before adding features, I redefined service, user, and content states and revised the storage logic.
 
 ## Search and processing
 
@@ -44,8 +44,6 @@ I implemented OpenSearch queries and synchronization with the database, alongsid
 
 ## Outcome
 
-My public profile records 50% less development time, 30% faster processing, and 30% fewer incorrect search results. After development and user testing, further features were considered, but follow-up development was paused because other projects took priority.
-
-[Public project record](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+The work brought 50% less development time, 30% faster processing, and 30% fewer incorrect search results. After development and user testing, further features were considered, but follow-up development was paused because other projects took priority.
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)

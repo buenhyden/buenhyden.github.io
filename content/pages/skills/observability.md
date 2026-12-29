@@ -8,7 +8,7 @@ domainName: "관측성·장애 대응"
 title: "관측성·장애 대응"
 description: "모니터링에서는 지표를 모으는 데 더해 누가 알림을 받고 어떤 순서로 확인할지도 정했습니다"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -48,8 +48,8 @@ skills:
 relatedProjects:
   - incident-response-process
   - multi-cloud-observability
-  - avatar-sign-language-saas
-  - sign-language-notification-ops
+  - accessibility-translation-saas
+  - announcement-notification-ops
   - hy-home-docker
   - hy-home-k8s
 relatedEntries:
@@ -89,4 +89,4 @@ url: /skills/observability/
 
 학습 · 사용자 여정의 성공 조건과 측정 창, 오류 예산을 공부합니다.
 
-[관련 프로젝트](/projects/multi-cloud-observability/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[관련 프로젝트](/projects/multi-cloud-observability/)

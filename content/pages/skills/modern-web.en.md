@@ -8,7 +8,7 @@ domainName: "Modern Web"
 title: "Web interfaces and API integration"
 description: "I am extending backend API experience into how interfaces handle loading, failure, and empty responses"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -39,8 +39,8 @@ skills:
     icon: default
     description: Learning · Reviewing keyboard flow, accessible names, roles, states, and error messages.
 relatedProjects:
-  - barrier-free-smart-exhibition
-  - sign-language-content-studio
+  - accessible-exhibition-guide
+  - accessibility-content-studio
   - project-template-standards
 relatedEntries: []
 relatedExperiences:
@@ -70,4 +70,4 @@ Professional · Documented request and response contracts for management and int
 
 Learning · Reviewing keyboard flow, accessible names, roles, states, and error messages.
 
-[Related project](/en/projects/avatar-sign-language-saas/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[Related project](/en/projects/accessibility-translation-saas/)

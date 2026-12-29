@@ -7,7 +7,7 @@ legacySlug: project-7
 title: "Multi-cloud and on-premises monitoring"
 description: "Connected metrics, dashboards, and alerts across cloud and on-premises environments."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Observability"
 period: "2020.01–2024.09"
@@ -42,8 +42,6 @@ Node Exporter collected host metrics and Blackbox Exporter checked externally vi
 
 ## Result
 
-My public profile records 300% wider monitoring coverage and a 30% reduction in MTTR. Beyond collecting more metrics, the work built a monitoring flow that lets the team respond once something looks wrong.
-
-[Public project record](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+Monitoring coverage grew by 300% and MTTR fell by 30%. Beyond collecting more metrics, the work built a monitoring flow that lets the team respond once something looks wrong.
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)

@@ -8,7 +8,7 @@ domainName: "Observability"
 title: "Observability and incident response"
 description: "In monitoring, beyond collecting metrics, I also set who received an alert and in what order things were checked"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -48,8 +48,8 @@ skills:
 relatedProjects:
   - incident-response-process
   - multi-cloud-observability
-  - avatar-sign-language-saas
-  - sign-language-notification-ops
+  - accessibility-translation-saas
+  - announcement-notification-ops
   - hy-home-docker
   - hy-home-k8s
 relatedEntries:
@@ -89,4 +89,4 @@ Personal and learning · Exploring log/trace collection and correlation.
 
 Learning · Studying user-journey success criteria, measurement windows, and error budgets.
 
-[Related project](/en/projects/multi-cloud-observability/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[Related project](/en/projects/multi-cloud-observability/)

@@ -8,7 +8,7 @@ domainName: "AI 도구·에이전트 학습"
 title: "AI 도구·에이전트 학습"
 description: "로컬 모델 실행과 검색·도구 연결, 에이전트의 작업 범위를 공부합니다"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -71,4 +71,4 @@ url: /skills/ai/
 
 개인 프로젝트 · 요구사항·작업 범위·검증 결과를 문서로 연결하고 공급자별 진입점을 정리합니다.
 
-[관련 프로젝트](/projects/hy-home-learned/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[관련 프로젝트](/projects/hy-home-learned/)

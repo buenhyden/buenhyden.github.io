@@ -8,7 +8,7 @@ domainName: "백엔드·데이터베이스"
 title: "백엔드·데이터베이스"
 description: "주로 Python과 Node.js로 콘텐츠·사용자·서비스 관리 API를 개발했습니다"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -34,10 +34,10 @@ tiers:
 skills:
   - name: Python / Django / DRF
     icon: python
-    description: 실무 · 수어 콘텐츠의 생성·편집·검색·업로드·상태 관리 API를 개발했습니다.
+    description: 실무 · 접근성 콘텐츠의 생성·편집·검색·업로드·상태 관리 API를 개발했습니다.
   - name: Flask / FastAPI
     icon: python
-    description: 실무 · 음성·STT·수어 매칭 서버의 API와 서비스 연동을 개발·유지보수했습니다.
+    description: 실무 · 음성·STT·콘텐츠 매칭 서버의 API와 서비스 연동을 개발·유지보수했습니다.
   - name: Node.js / Express.js / Sequelize
     icon: default
     description: 실무 · 콘텐츠 API와 데이터 접근 로직을 구현하고 Django API를 리팩터링했습니다.
@@ -52,10 +52,10 @@ skills:
     description: 실무 · 콘텐츠 검색과 데이터베이스·검색 인덱스의 동기화를 구현했습니다.
 relatedProjects:
   - content-platform-modernization
-  - avatar-sign-language-saas
-  - deaf-emergency-alert-system
-  - sign-language-notification-ops
-  - sign-language-content-studio
+  - accessibility-translation-saas
+  - emergency-alert-system
+  - announcement-notification-ops
+  - accessibility-content-studio
 relatedEntries:
   - agent-memory-boundaries
   - agent-memory-retrieval
@@ -72,11 +72,11 @@ url: /skills/backend-and-database/
 
 ### Python / Django / DRF
 
-실무 · 수어 콘텐츠의 생성·편집·검색·업로드·상태 관리 API를 개발했습니다.
+실무 · 접근성 콘텐츠의 생성·편집·검색·업로드·상태 관리 API를 개발했습니다.
 
 ### Flask / FastAPI
 
-실무 · 음성·STT·수어 매칭 서버의 API와 서비스 연동을 개발·유지보수했습니다.
+실무 · 음성·STT·콘텐츠 매칭 서버의 API와 서비스 연동을 개발·유지보수했습니다.
 
 ### Node.js / Express.js / Sequelize
 
@@ -94,4 +94,4 @@ url: /skills/backend-and-database/
 
 실무 · 콘텐츠 검색과 데이터베이스·검색 인덱스의 동기화를 구현했습니다.
 
-[관련 프로젝트](/projects/content-platform-modernization/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[관련 프로젝트](/projects/content-platform-modernization/)

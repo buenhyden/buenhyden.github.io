@@ -8,7 +8,7 @@ domainName: "Backend & Database"
 title: "Backend and databases"
 description: "I mainly built content, user, and service APIs with Python and Node.js"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -34,10 +34,10 @@ tiers:
 skills:
   - name: Python / Django / DRF
     icon: python
-    description: Professional · Built create, edit, search, upload, and state-management APIs for sign-language content.
+    description: Professional · Built create, edit, search, upload, and state-management APIs for accessibility content.
   - name: Flask / FastAPI
     icon: python
-    description: Professional · Developed and maintained APIs connecting audio, STT, and sign-language matching services.
+    description: Professional · Developed and maintained APIs connecting audio, STT, and content matching services.
   - name: Node.js / Express.js / Sequelize
     icon: default
     description: Professional · Implemented content APIs and data-access logic, and refactored Django APIs.
@@ -52,10 +52,10 @@ skills:
     description: Professional · Implemented content search and synchronization between the database and search index.
 relatedProjects:
   - content-platform-modernization
-  - avatar-sign-language-saas
-  - deaf-emergency-alert-system
-  - sign-language-notification-ops
-  - sign-language-content-studio
+  - accessibility-translation-saas
+  - emergency-alert-system
+  - announcement-notification-ops
+  - accessibility-content-studio
 relatedEntries:
   - agent-memory-boundaries
   - agent-memory-retrieval
@@ -72,11 +72,11 @@ I mainly built content, user, and service APIs with Python and Node.js. Search, 
 
 ### Python / Django / DRF
 
-Professional · Built create, edit, search, upload, and state-management APIs for sign-language content.
+Professional · Built create, edit, search, upload, and state-management APIs for accessibility content.
 
 ### Flask / FastAPI
 
-Professional · Developed and maintained APIs connecting audio, STT, and sign-language matching services.
+Professional · Developed and maintained APIs connecting audio, STT, and content matching services.
 
 ### Node.js / Express.js / Sequelize
 
@@ -94,4 +94,4 @@ Professional · Used for asynchronous jobs and caching in the production platfor
 
 Professional · Implemented content search and synchronization between the database and search index.
 
-[Related project](/en/projects/content-platform-modernization/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[Related project](/en/projects/content-platform-modernization/)

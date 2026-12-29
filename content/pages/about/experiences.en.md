@@ -6,7 +6,7 @@ slug: experiences
 title: "Career"
 description: "Backend/platform work at an accessibility services company and genomic analysis at a public health research institute."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tracks:
   - career
@@ -26,17 +26,17 @@ experiences:
     responsibilities:
       - "Developed REST APIs and content-management backends using Django, Flask, FastAPI, and Express.js."
       - "Configured cloud and on-premises services, Kubernetes deployments, CI/CD, and monitoring."
-      - "Analyzed audio/STT data, maintained sign-language services, and documented incident response."
+      - "Analyzed audio/STT data, maintained accessibility services, and documented incident response."
     relatedProjects:
       - incident-response-process
-      - avatar-sign-language-saas
+      - accessibility-translation-saas
       - content-platform-modernization
-      - sign-language-stt-analysis
-      - deaf-emergency-alert-system
-      - barrier-free-smart-exhibition
+      - announcement-stt-analysis
+      - emergency-alert-system
+      - accessible-exhibition-guide
       - multi-cloud-observability
-      - sign-language-notification-ops
-      - sign-language-content-studio
+      - announcement-notification-ops
+      - accessibility-content-studio
     relatedSkills:
       - infra-and-platform
       - backend-and-database
@@ -52,9 +52,9 @@ experiences:
     responsibilities:
       - "Preprocessed and analyzed DNA sequencing data using Samtools, Linux, and Python."
       - "Examined genetic-variant frequencies and differences between populations."
-      - "Annotated variants using public databases as part of the KRGDB research."
+      - "Annotated variants using public databases as part of the institute's research."
     relatedProjects:
-      - krgdb-genomic-database
+      - genomic-variant-analysis
     relatedSkills:
       - data-and-analysis
   - id: home-infrastructure-gitops
@@ -88,11 +88,11 @@ experiences:
       - ai
       - data-and-analysis
       - modern-web
-  - id: fastcampus-data-science
+  - id: data-science-program
     track: study
-    company: "Fast Campus Data Science School (6th cohort)"
+    company: "Data science training provider"
     designation: "Intensive Data Analysis & Machine Learning Program"
-    working_period: "2017.08–2017.12"
+    working_period: "2017"
     year: "2017"
     responsibilities:
       - "Completed intensive coursework in Python data preprocessing, statistical analysis, and machine learning fundamentals."
@@ -100,23 +100,23 @@ experiences:
     relatedSkills:
       - data-and-analysis
       - ai
-  - id: hanyang-ms-life-science
+  - id: ms-life-science
     track: study
-    company: "Hanyang University (Seoul)"
+    company: "Graduate school"
     designation: "M.S. in Life Science"
-    working_period: "2015.03–2017.02"
+    working_period: "2015–2017"
     year: "2015–2017"
     responsibilities:
       - "Conducted genomic variant analysis and bioinformatics research."
     relatedProjects:
-      - krgdb-genomic-database
+      - genomic-variant-analysis
     relatedSkills:
       - data-and-analysis
-  - id: hanyang-bs-molecular-life-science
+  - id: bs-molecular-life-science
     track: study
-    company: "Hanyang University (ERICA)"
+    company: "University"
     designation: "B.S. in Molecular Life Science"
-    working_period: "2007.03–2013.02"
+    working_period: "2007–2013"
     year: "2007–2013"
     responsibilities:
       - "Studied molecular biology, biochemistry, and genetics."
@@ -131,18 +131,18 @@ url: /en/about/experiences/
 
 ## Accessibility services company · May 2018–September 2024
 
-As a lead engineer in the development team, I worked on Python/Node.js backends and service environments for B2G and B2B products, including content production, sign-language accessibility, and disaster alerts.
+As a lead engineer in the development team, I worked on Python/Node.js backends and service environments for B2G and B2B products, including content production, accessibility, and disaster alerts.
 
 - Developed management and integration APIs with Django, Flask, FastAPI, and Express.js.
 - Worked on Azure, NCP, and on-premises delivery, CI/CD, and Kubernetes configuration.
 - Implemented OpenSearch queries, Celery/Redis jobs, and data synchronization.
 - Improved operations through Prometheus/Grafana monitoring, incident response manuals, and audio/STT analysis.
 
-My public profile records 6 years and 5 months of backend/platform experience. The [project pages](/en/projects/) describe individual contributions and outcomes.
+This adds up to 6 years and 5 months of backend/platform experience. The [project pages](/en/projects/) describe individual contributions and outcomes.
 
 ## Public health research institute · January 2014–March 2017
 
-I worked there as a general researcher, preprocessing and analyzing genomic data with Linux, Python, and Samtools. I examined variant frequencies and population differences and contributed variant annotations to KRGDB.
+I worked there as a general researcher, preprocessing and analyzing genomic data with Linux, Python, and Samtools. I examined variant frequencies and population differences and contributed variant annotations.
 
 ## Ongoing personal work
 

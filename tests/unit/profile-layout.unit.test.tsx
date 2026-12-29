@@ -281,7 +281,7 @@ describe("the skill cards", () => {
 });
 
 describe("the about page", () => {
-  it("lists the work and the studies, the latest first, and links to the career", () => {
+  it("lists the work without the studies, the latest first, and links to the career", () => {
     const item = (id: string, track: string, workingPeriod: string) => ({
       id,
       track,
@@ -314,7 +314,6 @@ describe("the about page", () => {
     expect(rows.map((row) => row.parentElement!.textContent)).toEqual([
       expect.stringMatching(/2018\.05–2024\.09.*기관 b.*직책 b/),
       expect.stringContaining("기관 a"),
-      expect.stringContaining("기관 c"),
     ]);
     expect(
       within(section)

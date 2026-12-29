@@ -8,7 +8,7 @@ domainName: "웹 화면·API 연동"
 title: "웹 화면·API 연동"
 description: "백엔드에서 API를 제공하던 경험을 바탕으로, 화면이 로딩·실패·빈 응답을 어떻게 다루는지 공부합니다"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -39,8 +39,8 @@ skills:
     icon: default
     description: 학습 · 키보드 흐름, 이름·역할·상태, 오류 안내를 화면의 동작과 함께 확인합니다.
 relatedProjects:
-  - barrier-free-smart-exhibition
-  - sign-language-content-studio
+  - accessible-exhibition-guide
+  - accessibility-content-studio
   - project-template-standards
 relatedEntries: []
 relatedExperiences:
@@ -70,4 +70,4 @@ url: /skills/modern-web/
 
 학습 · 키보드 흐름, 이름·역할·상태, 오류 안내를 화면의 동작과 함께 확인합니다.
 
-[관련 프로젝트](/projects/avatar-sign-language-saas/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[관련 프로젝트](/projects/accessibility-translation-saas/)
