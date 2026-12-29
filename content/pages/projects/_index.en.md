@@ -31,7 +31,7 @@ These projects cover backend development, delivery environments, data analysis, 
 
 ## Personal projects
 
-- [hy-home.docker · Compose home infrastructure](/en/projects/hy-home-docker/) — Maintains 11 layers of Compose service definitions, selectable profiles, and operating procedures.
+- [hy-home.docker · Compose home infrastructure](/en/projects/hy-home-docker/) — Maintains 13 layers of Compose service definitions, selectable profiles, and operating procedures.
 - [hy-home.k8s · Local Kubernetes and GitOps](/en/projects/hy-home-k8s/) — Manages the desired state of a local Linux, Docker, and k3d platform through ArgoCD.
 - [hy-home.Learned · Reusable learning notes](/en/projects/hy-home-learned/) — Connects dated TIL notes and experiments with Python tooling, tests, and documentation.
 - [Project Template · Repeated setup](/en/projects/project-template-standards/) — Organizes language and framework starters with code checks and CI configuration.

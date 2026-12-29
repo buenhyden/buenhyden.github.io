@@ -5,12 +5,12 @@ locale: en
 slug: hy-home-docker
 legacySlug: project-11
 title: "hy-home.docker · Compose home infrastructure"
-description: "Maintains 11 layers of Compose service definitions, selectable profiles, and operating procedures."
+description: "Maintains 13 layers of Compose service definitions, selectable profiles, and operating procedures."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Infra & Platform"
-period: "2024.10–Present"
+period: "2025.11–Present"
 year: "2026"
 role: "Personal Home Infrastructure Architect"
 stack:
@@ -43,7 +43,7 @@ As I add services to a home server, finding their settings and dependencies take
 
 ## Choosing services
 
-The root Compose file uses include to assemble 11 layers, from gateway services to experimental tools. Profiles such as HOME and core are selected explicitly, with environment and secret prerequisites checked before use.
+The root Compose file uses include to assemble 13 layers, from gateway services to experimental tools. Profiles such as HOME and core are selected explicitly, with environment and secret prerequisites checked before use.
 
 ## Keeping configuration understandable
 

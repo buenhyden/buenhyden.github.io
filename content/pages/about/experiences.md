@@ -61,10 +61,10 @@ experiences:
     track: personal
     company: "개인 홈 인프라 & GitOps"
     designation: "오픈소스·개인 플랫폼 운영"
-    working_period: "2024.10–현재"
-    year: "2024–2026"
+    working_period: "2025.11–현재"
+    year: "2025–2026"
     responsibilities:
-      - "hy-home.docker로 11개 계층 Docker Compose 홈 인프라와 실행 프로필을 관리합니다."
+      - "hy-home.docker로 13개 계층 Docker Compose 홈 인프라와 실행 프로필을 관리합니다."
       - "hy-home.k8s로 Linux·k3d·Helm·ArgoCD 기반 로컬 Kubernetes GitOps를 구성합니다."
     relatedProjects:
       - hy-home-docker
