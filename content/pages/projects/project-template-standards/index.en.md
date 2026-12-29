@@ -18,6 +18,12 @@ stack:
   - "Markdown"
   - "Static Analysis"
   - "CI Workflows"
+externalLinks:
+  - type: docs
+    url: "https://github.com/buenhyden?tab=repositories"
+    label:
+      ko: "GitHub 저장소 목록"
+      en: "GitHub Repositories"
 relatedSkills:
   - modern-web
   - infra-and-platform

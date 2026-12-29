@@ -103,9 +103,9 @@ export function AboutView({
   emailParts: { user: string; domain: string; tld: string };
   experiences: LoadedExperience[];
 }) {
-  // The work and the studies mark the way; personal work runs beside them.
+  // Only the work marks the way: the about page shows no dates of the studies.
   const turningPoints = experiences
-    .filter(({ track }) => track !== "personal")
+    .filter(({ track }) => track === "career")
     .sort((a, b) => byLatestEnd(a.workingPeriod, b.workingPeriod));
   const [emailRevealed, setEmailRevealed] = useState(false);
 

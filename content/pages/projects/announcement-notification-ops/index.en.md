@@ -33,7 +33,7 @@ weight: 8
 url: /en/projects/announcement-notification-ops/
 ---
 
-From July 2021 to September 2024, I maintained and improved a service that turns spoken announcements into text and accessible content.
+From July 2021 to September 2024, I maintained and improved a service that turns spoken announcements into text and accessible content and delivers it.
 
 ## Connected services
 

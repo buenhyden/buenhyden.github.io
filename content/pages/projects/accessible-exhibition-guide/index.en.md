@@ -35,7 +35,7 @@ weight: 6
 url: /en/projects/accessible-exhibition-guide/
 ---
 
-I worked on the backend of an accessible exhibition service in July 2022–February 2023 and July 2023–January 2024. The work covered content APIs, partner integrations, and operational monitoring.
+I worked on the backend of an accessible exhibition guide service in July 2022–February 2023 and July 2023–January 2024. The work covered content APIs, partner integrations, and operational monitoring.
 
 ## Implementation
 
