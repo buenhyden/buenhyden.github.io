@@ -3,28 +3,28 @@
 import React from "react";
 import {
   ArchiveCard,
-  ProceduralPlane,
   SharedElement,
   UnifiedArchiveCard,
-  type ProceduralPlaneId,
+  useDesignSystemTheme,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
-import type { LoadedEntry, LocaleCode } from "@/lib/content-loader";
+import type {
+  ImageManifest,
+  LoadedEntry,
+  LocaleCode,
+  TopicId,
+} from "@/lib/content-loader";
+import { toVariant } from "@/lib/image-variant";
 
-const PATTERNS: readonly ProceduralPlaneId[] = [
-  "blueprint-grid",
-  "topology-flow",
-  "telemetry-wave",
-  "editorial-aperture",
-  "optical-bokeh",
-];
-
-/** An entry without a picture keeps one pattern on every page; its topic gives the color. */
-const patternOf = (slug: string) =>
-  PATTERNS[
-    [...slug].reduce((h, char) => (h * 31 + char.charCodeAt(0)) >>> 0, 0) %
-      PATTERNS.length
-  ];
+/** The day and night photo of each topic, as in the reading list of the design system. */
+const TOPIC_PHOTO_IDS: Record<TopicId, { day: string; night: string }> = {
+  daily: { day: "23", night: "24" },
+  travel: { day: "25", night: "26" },
+  learning: { day: "27", night: "28" },
+  tech: { day: "29", night: "30" },
+  making: { day: "31", night: "32" },
+  culture: { day: "33", night: "34" },
+};
 
 /** What a card reads, so that a page can leave out the bodies of other entries. */
 export type CardEntry = Pick<
@@ -35,6 +35,7 @@ export type CardEntry = Pick<
 export interface EntryCardProps {
   locale: LocaleCode;
   dict: BlogDictionary;
+  manifest: ImageManifest;
   entry: CardEntry;
   /** The list the reader came from: a topic, or `all`. */
   from: string;
@@ -43,20 +44,36 @@ export interface EntryCardProps {
 }
 
 /** The picture says no more than the title, so it has no text for a screen reader. */
-const EntryPicture = ({ entry }: { entry: CardEntry }) =>
-  entry.cover ? (
-    // The export has no image server, so `next/image` would add nothing.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={entry.cover}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      className="h-full w-full object-cover"
-    />
-  ) : (
-    <ProceduralPlane variant={patternOf(entry.slug)} />
+function EntryPicture({
+  entry,
+  manifest,
+  sizes = "(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 360px",
+}: Pick<EntryCardProps, "entry" | "manifest"> & { sizes?: string }) {
+  const { theme } = useDesignSystemTheme();
+  const { day, night } = TOPIC_PHOTO_IDS[entry.topic];
+  const photo = entry.cover
+    ? undefined
+    : toVariant(manifest[theme === "dark" ? night : day]);
+  return (
+    <picture>
+      {photo && (
+        <>
+          <source type="image/avif" srcSet={photo.avifSrcSet} sizes={sizes} />
+          <source type="image/webp" srcSet={photo.webpSrcSet} sizes={sizes} />
+        </>
+      )}
+      {/* The export has no image server, so `next/image` would add nothing. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={entry.cover || photo?.src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover"
+      />
+    </picture>
   );
+}
 
 const PartBadge = ({ part }: { part: string }) => (
   <span className="rounded-full border border-rim bg-surface px-2.5 py-1 font-mono text-xs text-ink tabular-nums">
@@ -68,6 +85,7 @@ const PartBadge = ({ part }: { part: string }) => (
 export function EntryCard({
   locale,
   dict,
+  manifest,
   entry,
   from,
   part,
@@ -87,7 +105,7 @@ export function EntryCard({
       codeLabel={entry.numberCode}
       dateLabel={entry.date.slice(0, 10)}
       durationLabel={`${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`}
-      abstractVisual={<EntryPicture entry={entry} />}
+      abstractVisual={<EntryPicture entry={entry} manifest={manifest} />}
       thumbnailOverlay={part && <PartBadge part={part} />}
       // The title is the link. Without a label the card shows only its arrow.
       readLabel=""
@@ -99,6 +117,7 @@ export function EntryCard({
 export function FeaturedEntryCard({
   locale,
   dict,
+  manifest,
   entry,
   from,
   part,
@@ -113,7 +132,11 @@ export function FeaturedEntryCard({
           overlay={part && <PartBadge part={part} />}
           className="md:col-span-5 md:aspect-auto md:h-full md:border-r md:border-b-0"
         >
-          <EntryPicture entry={entry} />
+          <EntryPicture
+            entry={entry}
+            manifest={manifest}
+            sizes="(max-width: 768px) 92vw, 520px"
+          />
         </ArchiveCard.ParallaxMedia>
       </SharedElement>
       <ArchiveCard.Body className="md:col-span-7 md:p-8">

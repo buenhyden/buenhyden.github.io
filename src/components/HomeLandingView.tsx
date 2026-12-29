@@ -82,6 +82,7 @@ export function HomeLandingView({
   const cardOf = (entry: LoadedEntry) => ({
     locale,
     dict,
+    manifest,
     entry,
     from: "all",
     part: partLabel(entry.slug, series, entries),
