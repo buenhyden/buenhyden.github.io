@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.18.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.17.0...buenhyden.github.io-v0.18.0) (2026-12-29)
+
+
+### Features
+
+* **blog:** update the design system to 3.16.1 ([6934d4e](https://github.com/buenhyden/buenhyden.github.io/commit/6934d4e3deb569d592af5aff8ce7a9eceec6fbac))
+* **blog:** update the design system to 3.16.1 ([952dcd8](https://github.com/buenhyden/buenhyden.github.io/commit/952dcd845cf817ea488fb1a843bfe3d5a808ba28)), refs [#294](https://github.com/buenhyden/buenhyden.github.io/issues/294) [#296](https://github.com/buenhyden/buenhyden.github.io/issues/296)
+
+
+### Bug Fixes
+
+* **content:** state the monitoring growth as four times the servers ([692c35d](https://github.com/buenhyden/buenhyden.github.io/commit/692c35d1ac3883cf7865b76e6b2cfccc3a47270c))
+* **content:** state the monitoring growth as four times the servers ([54e31e4](https://github.com/buenhyden/buenhyden.github.io/commit/54e31e497641562bd009a4f1279d5578da399c42))
+
 ## [0.17.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.16.0...buenhyden.github.io-v0.17.0) (2026-12-29)
 
 
