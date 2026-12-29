@@ -10,8 +10,8 @@ date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Observability"
-period: "2020.01–2024.09"
-year: "2024"
+period: "2021.09–2022.02, 2022.09–2023.06"
+year: "2023"
 role: "멀티 클라우드·온프레미스 모니터링 구축"
 stack:
   - "Prometheus"
