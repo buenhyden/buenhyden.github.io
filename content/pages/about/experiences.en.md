@@ -4,7 +4,7 @@ status: active
 locale: en
 slug: experiences
 title: "Career"
-description: "Backend/platform work at an accessibility services company and genomic analysis at a public health research institute."
+description: "Backend, platform, AI integration, data, and DevOps work at an accessibility services company and genomic analysis at a public health research institute."
 date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false

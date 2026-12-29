@@ -4,7 +4,7 @@ status: active
 locale: ko
 slug: experiences
 title: "경력"
-description: "접근성 서비스 기업의 백엔드·플랫폼 업무와 공공 보건 연구기관의 유전체 분석 경력을 정리했습니다."
+description: "접근성 서비스 기업의 백엔드·플랫폼·AI 연동·데이터·DevOps 업무와 공공 보건 연구기관의 유전체 분석 경력을 정리했습니다."
 date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
