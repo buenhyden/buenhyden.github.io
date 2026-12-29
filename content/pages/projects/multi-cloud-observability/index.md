@@ -42,6 +42,6 @@ Node Exporter로 호스트 지표를, Blackbox Exporter로 외부에서 확인�
 
 ## 결과
 
-모니터링 범위는 300% 늘었습니다. 지표를 더 수집하는 데서 그치지 않고 이상을 발견한 뒤 대응할 수 있는 관제 흐름을 만드는 작업이었습니다. 복구 시간 단축은 [장애 대응 프로세스](/projects/incident-response-process/)에 적었습니다.
+모니터링 범위를 서버 기준 4배로 확대했습니다. 지표를 더 수집하는 데서 그치지 않고 이상을 발견한 뒤 대응할 수 있는 관제 흐름을 만드는 작업이었습니다. 복구 시간 단축은 [장애 대응 프로세스](/projects/incident-response-process/)에 적었습니다.
 
 [전체 프로젝트](/projects/) · [경력](/about/experiences/)

@@ -42,6 +42,6 @@ Node Exporter collected host metrics and Blackbox Exporter checked externally vi
 
 ## Result
 
-Monitoring coverage grew by 300%. Beyond collecting more metrics, the work built a monitoring flow that lets the team respond once something looks wrong. The shorter recovery time is covered in the [incident response process](/en/projects/incident-response-process/).
+Monitoring coverage grew to four times as many servers. Beyond collecting more metrics, the work built a monitoring flow that lets the team respond once something looks wrong. The shorter recovery time is covered in the [incident response process](/en/projects/incident-response-process/).
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)
