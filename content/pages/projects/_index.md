@@ -31,7 +31,7 @@ API 개발, 배포 환경, 데이터 분석, 운영 절차를 프로젝트별로
 
 ## 개인 프로젝트
 
-- [hy-home.docker · Docker Compose 홈 인프라](/projects/hy-home-docker/) — 11개 계층의 Compose 서비스 선언과 선택 프로필·운영 절차를 관리합니다.
+- [hy-home.docker · Docker Compose 홈 인프라](/projects/hy-home-docker/) — 13개 계층의 Compose 서비스 선언과 선택 프로필·운영 절차를 관리합니다.
 - [hy-home.k8s · 로컬 Kubernetes와 GitOps](/projects/hy-home-k8s/) — Linux·Docker·k3d와 ArgoCD로 로컬 플랫폼의 원하는 상태를 관리합니다.
 - [hy-home.Learned · 다시 실행하는 학습 기록](/projects/hy-home-learned/) — 날짜별 TIL과 실험, Python 환경·테스트·문서 흐름을 함께 관리합니다.
 - [Project Template · 반복되는 초기 설정](/projects/project-template-standards/) — 언어·프레임워크별 프로젝트 구조와 코드 검사·CI 시작 구성을 정리합니다.

@@ -7,10 +7,10 @@ legacySlug: project-12
 title: "hy-home.k8s · Local Kubernetes and GitOps"
 description: "Manages the desired state of a local Linux, Docker, and k3d platform through ArgoCD."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Infra & Platform"
-period: "2025.01–Present"
+period: "2025.11–Present"
 year: "2026"
 role: "Local Kubernetes & GitOps Platform Builder"
 stack:

@@ -5,12 +5,12 @@ locale: ko
 slug: hy-home-docker
 legacySlug: project-11
 title: "hy-home.docker · Docker Compose 홈 인프라"
-description: "11개 계층의 Compose 서비스 선언과 선택 프로필·운영 절차를 관리합니다."
+description: "13개 계층의 Compose 서비스 선언과 선택 프로필·운영 절차를 관리합니다."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Infra & Platform"
-period: "2024.10–Present"
+period: "2025.11–Present"
 year: "2026"
 role: "개인 홈 인프라 설계·운영"
 stack:
@@ -43,7 +43,7 @@ url: /projects/hy-home-docker/
 
 ## 서비스 선택과 실행
 
-루트 Compose의 include를 통해 게이트웨이부터 실험 도구까지 11개 계층의 서비스 정의를 모읍니다. HOME·core 같은 실행 프로필을 명시적으로 선택하고 서비스마다 필요한 환경과 비밀값의 준비 조건을 확인하도록 구성했습니다.
+루트 Compose의 include를 통해 게이트웨이부터 실험 도구까지 13개 계층의 서비스 정의를 모읍니다. HOME·core 같은 실행 프로필을 명시적으로 선택하고 서비스마다 필요한 환경과 비밀값의 준비 조건을 확인하도록 구성했습니다.
 
 ## 구성과 검사를 같이 두기
 
