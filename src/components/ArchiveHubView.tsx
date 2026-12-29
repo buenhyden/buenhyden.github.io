@@ -418,6 +418,7 @@ export function ArchiveHubView({
                   key={entry.slug}
                   locale={locale}
                   dict={dict}
+                  manifest={manifest}
                   entry={entry}
                   from={streamParam}
                   part={partLabel(entry.slug, series, entries)}

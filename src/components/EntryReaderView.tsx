@@ -330,6 +330,7 @@ export function EntryReaderView({
                       key={item.slug}
                       locale={locale}
                       dict={dict}
+                      manifest={manifest}
                       entry={item}
                       from={streamContext.streamMode}
                       part={item.part}
