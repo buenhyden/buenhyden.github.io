@@ -406,6 +406,40 @@ test.describe("Functional flows", () => {
     await expect(cards).toHaveCount(6);
   });
 
+  for (const path of ["/ko/archive/", "/ko/pages/projects/"]) {
+    test(`fast typing on ${path} changes the address seldom and keeps the text`, async ({
+      page,
+    }) => {
+      // WebKit stops the page after 100 changes in ten seconds.
+      await page.addInitScript(() => {
+        const replace = history.replaceState;
+        const times: number[] = [];
+        history.replaceState = function (...args) {
+          times.push(Date.now());
+          return replace.apply(this, args);
+        };
+        Object.assign(window, { addressChanges: times });
+      });
+      await page.goto(path, { waitUntil: "networkidle" });
+      const field = page.locator("#main-content").getByRole("searchbox");
+      const text = "all" + "z".repeat(150);
+      await field.pressSequentially(text);
+      await expect(field).toHaveValue(text);
+      await expect(page).toHaveURL(new RegExp(`[?&]q=${text}$`));
+      const most = await page.evaluate(() => {
+        const { addressChanges: t } = window as unknown as {
+          addressChanges: number[];
+        };
+        return Math.max(
+          ...t.map((s) => t.filter((n) => n >= s && n < s + 10_000).length),
+        );
+      });
+      expect(most).toBeLessThan(100);
+      await field.fill("");
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+    });
+  }
+
   test("the about page leads to the career", async ({ page }) => {
     await page.goto("/ko/pages/about/");
     const section = page.getByRole("region", { name: "전환점" });

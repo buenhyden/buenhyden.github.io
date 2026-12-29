@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.10.7"
+version: "1.10.8"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -120,7 +120,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 - 기록 목록의 주제별 거르기는 머리말의 선택 항목 `facet`입니다. 일상은 계절, 학습은 형식, 창작·제작은 제작 단계, 문화는 매체의 ID를 `config/taxonomy/topics-and-facets.json`에서 골라 적고(주제와 목록의 짝은 `src/lib/topic-facets.json`에 있습니다), 여행은 지역 이름을 그 글의 언어로 적습니다. 기술은 `facet` 대신 `techDomain`을 씁니다. 주제와 맞지 않는 값은 `npm run validate:config-contracts`가 실패로 알립니다.
 - 경력의 요약은 `content/pages/about/experiences.md`와 `experiences.en.md`의 이력마다 두는 선택 항목 `summary`입니다. 운영자가 쓴 문장만 넣으며, 없으면 자리를 두지 않습니다. 이력은 끝난 해로 묶고(기간은 `2015–2017`, `2018.05–2024.09`, `2024.10–현재`, `2024.10–Present` 형식만 검사를 통과합니다), 검색과 관련 링크는 그 묶음(`#year-2024`)으로 갑니다.
 - 주소의 상태를 읽는 `useUrlSyncedFacetState`에는 `Suspense`가 필요 없습니다. 감싸면 큰 화면의 내용이 숨은 상자로 나가 JavaScript 없이는 보이지 않습니다.
-- 주소에 검색어를 두는 목록은 `UrlSearchInput`을 씁니다. 글자마다 주소를 바꾸면 WebKit이 10초에 100번을 넘는 변경을 오류로 막아 페이지가 멈춥니다.
+- 주소에 검색어를 두는 목록은 `SearchFilterInput`을 `useUrlSyncedFacetState`에 바로 연결합니다. 훅이 주소 변경을 모아 씁니다. 글자마다 `history.replaceState`를 직접 부르지 않습니다. WebKit이 10초에 100번을 넘는 변경을 오류로 막아 페이지가 멈춥니다.
 - `EntryReaderView.tsx`: `TravelMaps.tsx`(SVG)는 `next/dynamic(..., { ssr: false })`로 `waypoints`가 존재하는 글에서만 지연 로드합니다.
 - `EditorialAdSlot.tsx`(`BlogEditorialAdSlot`): 고정 `min-height` 컨테이너 안에서 `IntersectionObserver`(`rootMargin: '250px'`)로 `NEXT_PUBLIC_ADSENSE_CLIENT_ID`가 설정되고 방문자가 동의했을 때만 광고를 지연 로드하며, 미설정·미동의·차단 시 시리즈 추천 폴백을 렌더링합니다. 동의와 철회는 `AdConsent.tsx`가 푸터 개인정보 안내 창에서 처리합니다.
 - `JsonLdScript.tsx`: 반드시 `serializeSafeJsonLd()` 출력만 `<script type="application/ld+json">`에 삽입합니다.
