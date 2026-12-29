@@ -6,12 +6,14 @@ slug: transaction-boundaries
 title: 트랜잭션은 어디까지 묶어야 할까
 description: 함께 성공해야 하는 변경과 데이터베이스 밖의 부수효과를 구분합니다.
 date: "2026-12-25"
+updated: "2026-12-29"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-07
 content_kind: reference
 content_subkind: concept-reference
+techDomain: architecture
 categories:
   - dev
 tags:

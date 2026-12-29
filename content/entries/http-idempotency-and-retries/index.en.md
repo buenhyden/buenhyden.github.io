@@ -6,12 +6,14 @@ slug: http-idempotency-and-retries
 title: Is It Safe to Resend a Request After a Timeout?
 description: Distinguishes HTTP idempotency from an application's own contract for handling duplicates.
 date: "2026-10-23"
+updated: "2026-12-29"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-05
 content_kind: reference
 content_subkind: concept-reference
+techDomain: architecture
 categories:
   - dev
 tags:
@@ -19,7 +21,7 @@ tags:
   - api
 toc: true
 comments: true
-url: /entries/http-idempotency-and-retries/
+url: /en/entries/http-idempotency-and-retries/
 ---
 
 # Is It Safe to Resend a Request After a Timeout?

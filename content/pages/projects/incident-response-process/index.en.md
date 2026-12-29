@@ -10,7 +10,7 @@ date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Observability"
-period: "2023.01–2024.09"
+period: "2024.01–2024.03"
 year: "2024"
 role: "Lead Backend, Platform & DevOps Engineer"
 featuredRank: 3

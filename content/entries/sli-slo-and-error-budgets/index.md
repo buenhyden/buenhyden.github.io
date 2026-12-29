@@ -6,12 +6,14 @@ slug: sli-slo-and-error-budgets
 title: 99.9%라는 목표 앞에 먼저 정할 것
 description: 성공 조건·유효 요청·측정 창을 정한 뒤 오류 예산을 계산합니다.
 date: "2026-12-29"
+updated: "2026-12-29"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-10
 content_kind: reference
 content_subkind: concept-reference
+techDomain: infra
 categories:
   - dev
 tags:
@@ -33,7 +35,7 @@ url: /entries/sli-slo-and-error-budgets/
 
 99.9% 목표의 성공 조건·분모·오류 예산 사용 정책은 어떻게 연결할까?
 
-사용자 과업의 성공, 요청 기반과 시간 기반 계산, 예산 소진 시 판단을 구분한다.
+사용자 과업의 성공, 요청 기반과 시간 기반 계산, 오류 예산(목표 안에서 허용하는 실패량) 소진 시 판단을 구분한다.
 
 ## Concepts and Connections
 
@@ -57,7 +59,7 @@ url: /entries/sli-slo-and-error-budgets/
 
 서비스 수준 지표(Service Level Indicator, SLI)는 측정값, SLO는 목표, 오류 예산은 목표 안에서 허용하는 실패량을 나타낸다. 예산 소진 시 배포와 신뢰성 작업의 우선순위를 어떻게 바꿀지는 팀이 합의할 정책이다. 긴급 수정의 예외와, 측정이 빠진 구간을 성공·실패·제외 중 무엇으로 셀지도 정해야 한다.
 
-Google SRE Workbook의 예시 정책은 지난 4주의 예산을 넘기면 서비스가 다시 SLO를 만족할 때까지 변경과 배포를 멈춘다. 최우선(P0) 문제와 보안 수정은 예외로 둔다. 이 규칙을 그대로 따를 필요는 없다. 다만 무엇을 멈추고, 무엇을 예외로 두고, 언제 다시 시작할지는 예산이 바닥나기 전에 적어 두어야 한다.
+Google SRE Workbook의 예시 정책은 지난 4주의 예산을 넘기면 서비스가 다시 SLO를 만족할 때까지 변경과 배포를 멈춘다. 최우선(P0) 문제와 보안 수정 등은 예외로 둔다. 이 규칙을 그대로 따를 필요는 없다. 다만 무엇을 멈추고, 무엇을 예외로 두고, 언제 다시 시작할지는 예산이 바닥나기 전에 적어 두어야 한다.
 
 ## References
 

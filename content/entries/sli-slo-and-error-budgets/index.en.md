@@ -6,12 +6,14 @@ slug: sli-slo-and-error-budgets
 title: What to Define Before Setting a 99.9% Target
 description: Defines success criteria, valid requests, and measurement windows before calculating an error budget.
 date: "2026-12-29"
+updated: "2026-12-29"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-10
 content_kind: reference
 content_subkind: concept-reference
+techDomain: infra
 categories:
   - dev
 tags:
@@ -33,7 +35,7 @@ If you set an availability target of 99.9%, you first need to explain 99.9% of w
 
 How do success criteria, denominators, and error budget policies connect under a 99.9% target?
 
-This article separates user-task success, request-based versus time-based calculations, and the decisions made when a budget runs out.
+This article separates user-task success, request-based versus time-based calculations, and the decisions made when the error budget (the failures allowed within the target) runs out.
 
 ## Concepts and Connections
 
@@ -57,7 +59,7 @@ You can only calculate a budget after fixing the measurement window. The 1,000,0
 
 A service level indicator (SLI) is the measurement, an SLO is the target, and an error budget is the amount of failure permitted within that target. How a team reprioritizes releases and reliability work once the budget is exhausted is a policy decision the team agrees on. You also need to decide which emergency fixes are exempt and whether gaps in measurement count as success, failure, or excluded intervals.
 
-The example policy in the Google SRE Workbook freezes changes and releases once the trailing four-week budget is exceeded, until the service meets its SLO again. Priority-zero (P0) issues and security fixes are exceptions. Teams do not have to copy that exact rule, but they should write down what stops, what is exempt, and when releases resume before the budget runs dry.
+The example policy in the Google SRE Workbook freezes changes and releases once the trailing four-week budget is exceeded, until the service meets its SLO again. Exceptions include priority-zero (P0) issues and security fixes. Teams do not have to copy that exact rule, but they should write down what stops, what is exempt, and when releases resume before the budget runs dry.
 
 ## References
 

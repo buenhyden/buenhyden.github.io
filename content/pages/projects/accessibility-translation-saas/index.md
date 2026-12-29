@@ -10,7 +10,7 @@ date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Infra & Platform"
-period: "2023.04–2024.08"
+period: "2023.04–2024.09"
 year: "2024"
 role: "API 설계·NCP Kubernetes 배포 리드"
 featuredRank: 1

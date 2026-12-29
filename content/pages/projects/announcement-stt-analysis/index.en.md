@@ -10,8 +10,8 @@ date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Data & Analysis"
-period: "2021.09–2023.06"
-year: "2023"
+period: "2022.08–2024.09"
+year: "2024"
 role: "Audio/STT Data Analysis & Automation"
 stack:
   - "Python"
