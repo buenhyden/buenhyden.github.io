@@ -42,6 +42,6 @@ I integrated an external content-management module and updated the database when
 
 ## What followed
 
-The platform gave more team members a way to participate in translation work for each piece of content. Later improvements to management, search, and asynchronous processing are covered in the [modernization project](/en/projects/content-platform-modernization/).
+Production efficiency roughly doubled. The platform gave more team members a way to participate in translation work for each piece of content. Later improvements to management, search, and asynchronous processing are covered in the [modernization project](/en/projects/content-platform-modernization/).
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)

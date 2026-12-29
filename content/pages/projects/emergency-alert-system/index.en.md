@@ -15,6 +15,8 @@ year: "2022"
 role: "CAP XML Ingestion & Alert Backend Engineer"
 stack:
   - "Python"
+  - "Django"
+  - "Django REST Framework"
   - "Requests"
   - "Pandas"
   - "MySQL"

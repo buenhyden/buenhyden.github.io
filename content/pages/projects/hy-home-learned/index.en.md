@@ -7,10 +7,10 @@ legacySlug: project-13
 title: "hy-home.Learned · Reusable learning notes"
 description: "Connects dated TIL notes and experiments with Python tooling, tests, and documentation."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "AI & Agents"
-period: "2025.01–Present"
+period: "2025.11–Present"
 year: "2026"
 role: "Reproducible Learning & Experiment Archive Maintainer"
 featuredRank: 4

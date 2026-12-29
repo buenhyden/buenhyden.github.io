@@ -42,6 +42,6 @@ url: /projects/accessibility-content-studio/
 
 ## 이후의 작업
 
-제작 환경을 마련해 여러 구성원이 콘텐츠별 번역 작업에 참여할 수 있게 했습니다. 이후 관리 기능과 검색·비동기 처리를 확장한 작업은 [플랫폼 고도화](/projects/content-platform-modernization/)에서 정리했습니다.
+제작 효율은 약 2배로 높아졌습니다. 제작 환경을 마련해 여러 구성원이 콘텐츠별 번역 작업에 참여할 수 있게 했습니다. 이후 관리 기능과 검색·비동기 처리를 확장한 작업은 [플랫폼 고도화](/projects/content-platform-modernization/)에서 정리했습니다.
 
 [전체 프로젝트](/projects/) · [경력](/about/experiences/)

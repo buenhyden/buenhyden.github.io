@@ -4,7 +4,7 @@ status: active
 locale: en
 slug: experiences
 title: "Career"
-description: "Backend/platform work at an accessibility services company and genomic analysis at a public health research institute."
+description: "Backend, platform, AI integration, data, and DevOps work at an accessibility services company and genomic analysis at a public health research institute."
 date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
@@ -20,13 +20,15 @@ experiences:
   - id: accessibility-services-company
     track: career
     company: "Accessibility services company"
-    designation: "Lead Engineer, Development Team — Backend / Platform / DevOps"
+    designation: "Lead Engineer, Development Team — Backend / Platform, AI Integration, Data, DevOps, FDE"
     working_period: "2018.05–2024.09"
     year: "2018–2024"
     responsibilities:
       - "Developed REST APIs and content-management backends using Django, Flask, FastAPI, and Express.js."
       - "Configured cloud and on-premises services, Kubernetes deployments, CI/CD, and monitoring."
-      - "Analyzed audio/STT data, maintained accessibility services, and documented incident response."
+      - "Integrated STT engines and built ETL to analyze audio, STT, and delivery results."
+      - "Integrated, deployed, and operated services in the environments of public institutions and exhibition venues (FDE)."
+      - "Maintained accessibility services and documented incident response."
     relatedProjects:
       - incident-response-process
       - accessibility-translation-saas
@@ -43,6 +45,7 @@ experiences:
       - observability
       - modern-web
       - data-and-analysis
+      - ai
   - id: public-health-research-institute
     track: career
     company: "Public health research institute"
@@ -88,6 +91,19 @@ experiences:
       - ai
       - data-and-analysis
       - modern-web
+  - id: semantic-search-tools
+    track: personal
+    company: "AI search and knowledge tools"
+    designation: "Design and development"
+    working_period: "2026.11–Present"
+    year: "2026"
+    responsibilities:
+      - "Build vault-related-notes, an Obsidian plugin that finds notes with similar meaning in a Qdrant index."
+      - "Develop a knowledge wiki that combines a local LLM, embeddings, and vector search with keyword search."
+    relatedProjects: []
+    relatedSkills:
+      - ai
+      - backend-and-database
   - id: data-science-program
     track: study
     company: "Data science training provider"
@@ -136,9 +152,12 @@ As a lead engineer in the development team, I worked on Python/Node.js backends 
 - Developed management and integration APIs with Django, Flask, FastAPI, and Express.js.
 - Worked on Azure, NCP, and on-premises delivery, CI/CD, and Kubernetes configuration.
 - Implemented OpenSearch queries, Celery/Redis jobs, and data synchronization.
-- Improved operations through Prometheus/Grafana monitoring, incident response manuals, and audio/STT analysis.
+- Integrated STT engines and analyzed recognition quality and delivery errors with ETL on audio and delivery results.
+- Modeled data in MySQL and MongoDB and carried out a MySQL-to-MariaDB migration.
+- Implemented access policies for each institution and partner-system integrations, and supported on-site adoption (FDE).
+- Improved operations through Prometheus/Grafana monitoring and incident response manuals.
 
-This adds up to 6 years and 5 months of backend/platform experience. The [project pages](/en/projects/) describe individual contributions and outcomes.
+This adds up to 6 years and 5 months of development experience at the company. The [project pages](/en/projects/) describe individual contributions and outcomes.
 
 ## Public health research institute · January 2014–March 2017
 
@@ -146,4 +165,4 @@ I worked there as a general researcher, preprocessing and analyzing genomic data
 
 ## Ongoing personal work
 
-I maintain Compose home infrastructure and local Kubernetes/GitOps repositories, while studying data pipelines, AI tools, and web interfaces. See [personal projects](/en/projects/) and my [GitHub profile](https://github.com/buenhyden) for current work.
+I maintain Compose home infrastructure and local Kubernetes/GitOps repositories, build knowledge tools with a local LLM and vector search, and study data pipelines, AI tools, and web interfaces. See [personal projects](/en/projects/) and my [GitHub profile](https://github.com/buenhyden) for current work.

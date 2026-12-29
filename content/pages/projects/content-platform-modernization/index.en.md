@@ -20,7 +20,9 @@ stack:
   - "Django REST Framework"
   - "Celery"
   - "Redis"
+  - "NumPy"
   - "MySQL"
+  - "MariaDB"
   - "MongoDB"
   - "OpenSearch"
   - "Azure"
@@ -40,7 +42,7 @@ Between January 2022 and April 2023, I improved the management features and tran
 
 ## Search and processing
 
-I implemented OpenSearch queries and synchronization with the database, alongside asynchronous processing with Celery and Redis. API documentation and a test environment were part of the same work. The work meant treating stored content and searchable content as separate states.
+I implemented OpenSearch queries and synchronization with the database, alongside asynchronous processing with Celery and Redis. API documentation and a test environment were part of the same work. I also normalized the database and migrated it from MySQL to MariaDB. The work meant treating stored content and searchable content as separate states.
 
 ## Outcome
 

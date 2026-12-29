@@ -29,7 +29,7 @@ tiers:
 skills:
   - name: Prometheus / Grafana
     icon: default
-    description: 실무 · Azure·NCP·온프레미스의 수집 지표와 대시보드를 구성했습니다.
+    description: 실무 · Azure·NCP·온프레미스의 수집 지표와 대시보드를 구성하고, 클라우드 자체 모니터링을 함께 썼습니다.
   - name: Node Exporter / Blackbox Exporter
     icon: default
     description: 실무 · 호스트 상태와 외부에서 확인하는 서비스 응답을 함께 수집했습니다.
@@ -67,7 +67,7 @@ url: /skills/observability/
 
 ### Prometheus / Grafana
 
-실무 · Azure·NCP·온프레미스의 수집 지표와 대시보드를 구성했습니다.
+실무 · Azure·NCP·온프레미스의 수집 지표와 대시보드를 구성하고, 클라우드 자체 모니터링을 함께 썼습니다.
 
 ### Node Exporter / Blackbox Exporter
 
