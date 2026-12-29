@@ -42,7 +42,7 @@ export function ProjectCard({
           {project.description}
         </p>
         {stack.length > 0 && (
-          <ArchiveCard.Metrics className="mt-auto pt-4">
+          <ArchiveCard.Metrics className="mt-auto pt-4 font-mono">
             {stack.map((name) => (
               <span key={name}>{name}</span>
             ))}

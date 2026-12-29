@@ -837,7 +837,7 @@ export function SkillDetailView({
         }
         metaLine={
           <div className="text-xs text-ink-secondary">
-            {skill.code} · {skill.domainName}
+            <span className="font-mono">{skill.code}</span> · {skill.domainName}
           </div>
         }
         title={skill.title}
