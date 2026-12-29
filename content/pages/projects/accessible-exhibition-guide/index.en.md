@@ -10,8 +10,8 @@ date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Modern Web"
-period: "2020.07–2021.12"
-year: "2021"
+period: "2020.07–2024.01"
+year: "2024"
 role: "Content API & Kiosk Integration Engineer"
 stack:
   - "Python"
@@ -35,7 +35,7 @@ weight: 6
 url: /en/projects/accessible-exhibition-guide/
 ---
 
-I worked on the backend of an accessible exhibition guide service in July 2022–February 2023 and July 2023–January 2024. The work covered content APIs, partner integrations, and operational monitoring.
+From July 2020 to January 2024, I worked on the backend of an accessible exhibition guide service. The work covered content APIs, partner integrations, and operational monitoring.
 
 ## Implementation
 
