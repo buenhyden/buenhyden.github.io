@@ -53,6 +53,14 @@ import { AdConsentControl } from "./AdConsent";
 const THEME_STORAGE_KEY = "buenhyden-spatial-theme";
 const LOCALE_STORAGE_KEY = "buenhyden-locale";
 const RECENT_SEARCHES_KEY = "buenhyden-recent-searches";
+const TOPIC_IDS: readonly TopicId[] = [
+  "daily",
+  "travel",
+  "learning",
+  "tech",
+  "making",
+  "culture",
+];
 
 export interface BlogShellProps {
   locale: LocaleCode;
@@ -276,15 +284,16 @@ function BlogShellInner({
     });
   }, []);
 
+  // The topics with entries first; both parts keep their order.
+  const topicIds = useMemo(
+    () => [
+      ...TOPIC_IDS.filter((id) => topicCounts[id] > 0),
+      ...TOPIC_IDS.filter((id) => !topicCounts[id]),
+    ],
+    [topicCounts],
+  );
+
   const umbrellaGroups = useMemo<NavGroup[]>(() => {
-    const topicIds: TopicId[] = [
-      "daily",
-      "travel",
-      "learning",
-      "tech",
-      "making",
-      "culture",
-    ];
     return [
       {
         id: "archive",
@@ -345,7 +354,7 @@ function BlogShellInner({
         ],
       },
     ];
-  }, [dict, locale, pathname, topicCounts]);
+  }, [dict, locale, pathname, topicCounts, topicIds]);
 
   const { matches, similar } = useMemo(
     () =>
@@ -499,30 +508,10 @@ function BlogShellInner({
               emphasized: true,
               spanTwoColumns: true,
             },
-            {
-              label: dict.topics.daily.label,
-              href: `/${locale}/archive/?topic=daily`,
-            },
-            {
-              label: dict.topics.travel.label,
-              href: `/${locale}/archive/?topic=travel`,
-            },
-            {
-              label: dict.topics.learning.label,
-              href: `/${locale}/archive/?topic=learning`,
-            },
-            {
-              label: dict.topics.tech.label,
-              href: `/${locale}/archive/?topic=tech`,
-            },
-            {
-              label: dict.topics.making.label,
-              href: `/${locale}/archive/?topic=making`,
-            },
-            {
-              label: dict.topics.culture.label,
-              href: `/${locale}/archive/?topic=culture`,
-            },
+            ...topicIds.map((id) => ({
+              label: dict.topics[id].label,
+              href: `/${locale}/archive/?topic=${id}`,
+            })),
           ],
         },
         {
@@ -563,7 +552,6 @@ function BlogShellInner({
         </SiteFooterColophonLink>
         <SiteFooterPrivacyDialog
           triggerLabel={dict.footer.privacyTrigger}
-          kicker={dict.footer.privacyModalKicker}
           title={dict.footer.privacyModalTitle}
           intro={dict.footer.privacyModalIntro}
           closeLabel={dict.footer.privacyClose}
@@ -676,7 +664,7 @@ function BlogShellInner({
             : undefined
         }
         footerLeftHint={dict.search.footerHint}
-        footerRightSummary={`${searchItems.length} · ${locale.toUpperCase()}`}
+        footerRightSummary={`${dict.search.resultsPrefix} ${searchItems.length}`}
         ariaLabel={dict.nav.searchLabel}
         inputAriaLabel={dict.nav.searchPlaceholder}
         closeLabel={dict.search.closeLabel}

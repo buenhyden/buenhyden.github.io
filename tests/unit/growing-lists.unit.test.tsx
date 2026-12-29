@@ -68,7 +68,7 @@ describe("the archive with 30 posts", () => {
     open("");
     expect(cards()).toHaveLength(9);
     expect(pages()).toBeTruthy();
-    expect(screen.getByText("30 편의 기록")).toBeTruthy();
+    expect(screen.getByText("30편의 기록")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(window.location.search).toBe("?page=2");
     expect(cards()[0]).toBe("글 10");
@@ -88,7 +88,7 @@ describe("the archive with 30 posts", () => {
     expect(window.location.search).toContain("page=2");
     fireEvent.click(screen.getByRole("button", { name: /^기술/ }));
     expect(window.location.search).not.toContain("page");
-    expect(screen.getByText("14 편의 기록")).toBeTruthy();
+    expect(screen.getByText("14편의 기록")).toBeTruthy();
     expect(cards()).toHaveLength(9);
   });
 

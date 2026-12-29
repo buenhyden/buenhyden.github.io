@@ -473,7 +473,7 @@ test.describe("Functional flows", () => {
       if (width < 1024) await expect(jump).toBeHidden();
 
       await page
-        .getByRole("group", { name: "경력 및 연대기" })
+        .getByRole("group", { name: "경력" })
         .getByRole("button", { name: /^실무/ })
         .click();
       await expect(page).toHaveURL(/\?track=career/);

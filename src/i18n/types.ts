@@ -1,5 +1,6 @@
 import type { ReaderSize } from "@buenhyden/design-system";
 import type { TopicId } from "@/lib/content-loader";
+import type { CountLabel } from "@/lib/count-text";
 
 export interface BlogDictionary {
   locale: "ko" | "en";
@@ -57,7 +58,6 @@ export interface BlogDictionary {
     portalsHeading: string;
     /** What a screen reader calls this kind of region. */
     carouselLabel: string;
-    readArticle: string;
   };
   story: {
     title: string;
@@ -69,7 +69,6 @@ export interface BlogDictionary {
     >;
   };
   archive: {
-    kicker: string;
     title: string;
     description: string;
     allTopics: string;
@@ -77,8 +76,8 @@ export interface BlogDictionary {
     tabsLabel: string;
     entriesTab: string;
     seriesTab: string;
-    seriesCountLabel: string;
-    tagsCountLabel: string;
+    seriesCountLabel: CountLabel;
+    tagsCountLabel: CountLabel;
     popularTags: string;
     otherTags: string;
     facetLabels: Record<TopicId, string>;
@@ -95,7 +94,7 @@ export interface BlogDictionary {
     emptyDesc: string;
     emptyTopicTitle: string;
     emptyTopicDesc: string;
-    countLabel: string;
+    countLabel: CountLabel;
     prevPage: string;
     nextPage: string;
     pagesLabel: string;
@@ -147,10 +146,8 @@ export interface BlogDictionary {
     };
   };
   about: {
-    kicker: string;
     title: string;
     description: string;
-    contactKicker: string;
     contactHeading: string;
     contactDesc: string;
     revealEmailLabel: string;
@@ -168,12 +165,11 @@ export interface BlogDictionary {
     careerProjects: string;
     careerSkills: string;
     careerCountSuffix: string;
-    projectsKicker: string;
     projectsTitle: string;
     projectsDesc: string;
     turningPointsHeading: string;
     careerLink: string;
-    projectsCountLabel: string;
+    projectsCountLabel: CountLabel;
     projectsPagesLabel: string;
     projectsEmptyTitle: string;
     projectsEmptyDesc: string;
@@ -188,7 +184,6 @@ export interface BlogDictionary {
     enterpriseOnly: string;
     privateNotice: string;
     externalResources: string;
-    skillsKicker: string;
     skillsTitle: string;
     skillsDesc: string;
     tierProduction: string;
@@ -196,7 +191,6 @@ export interface BlogDictionary {
     tierLearning: string;
     evidenceProjects: string;
     evidenceEntries: string;
-    privacyKicker: string;
     privacyTitle: string;
     privacyDesc: string;
   };
@@ -226,7 +220,6 @@ export interface BlogDictionary {
     sitemapArchiveHeading: string;
     sitemapAboutHeading: string;
     privacyTrigger: string;
-    privacyModalKicker: string;
     privacyModalTitle: string;
     privacyModalIntro: string;
     privacyClose: string;

@@ -3,7 +3,7 @@
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import {
   AppLink as Link,
   ArticleProse,
@@ -32,6 +32,7 @@ import { resolveContextualStream, type StreamEntryStub } from "@/lib/streams";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 import { EntryCard, type CardEntry } from "./EntryCard";
 import { GiscusComments } from "./GiscusComments";
+import { RelatedLinks } from "./RelatedLinks";
 
 const LazyTravelMaps = dynamic(() => import("./TravelMaps"), { ssr: false });
 
@@ -180,7 +181,7 @@ export function EntryReaderView({
           <div className="flex w-full flex-wrap items-center justify-between gap-3">
             <Link
               href={streamContext.archiveHref}
-              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-ink-secondary hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-ink-secondary hover:text-ink pointer-coarse:min-h-11"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>{backLabel}</span>
@@ -348,7 +349,7 @@ export function EntryReaderView({
                 fallbackTitle={dict.reader.adFallbackTitle}
                 fallbackDescription={dict.reader.adFallbackDesc}
                 fallbackCtaLabel={dict.reader.adFallbackCta}
-                fallbackCtaHref={`/${locale}/archive/?topic=${entry.topic}`}
+                fallbackCtaHref={`/${locale}/archive/?tab=series`}
               />
             </div>
 
@@ -419,18 +420,7 @@ export function EntryReaderView({
                     <p className="text-xs text-ink-muted">
                       {dict.reader.relatedProjects}
                     </p>
-                    <div className="flex flex-col gap-1.5">
-                      {entry.backlinks.projects.map((p) => (
-                        <Link
-                          key={p.slug}
-                          href={p.href}
-                          className="inline-flex min-h-9 items-center justify-between gap-2 rounded-lg border border-rim bg-surface px-3 py-1.5 text-xs text-ink hover:border-category"
-                        >
-                          <span className="truncate">{p.title}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-category" />
-                        </Link>
-                      ))}
-                    </div>
+                    <RelatedLinks items={entry.backlinks.projects} />
                   </div>
                 )}
 
@@ -439,18 +429,7 @@ export function EntryReaderView({
                     <p className="text-xs text-ink-muted">
                       {dict.reader.relatedSkills}
                     </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {entry.backlinks.skills.map((s) => (
-                        <Link
-                          key={s.slug}
-                          href={s.href}
-                          className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-rim bg-surface px-2.5 py-1 text-xs text-ink hover:border-category"
-                        >
-                          <span>{s.title}</span>
-                          <ArrowUpRight className="h-3 w-3 text-category" />
-                        </Link>
-                      ))}
-                    </div>
+                    <RelatedLinks items={entry.backlinks.skills} wrap />
                   </div>
                 )}
 
@@ -459,18 +438,7 @@ export function EntryReaderView({
                     <p className="text-xs text-ink-muted">
                       {dict.reader.relatedExperiences}
                     </p>
-                    <div className="flex flex-col gap-1.5">
-                      {entry.backlinks.experiences.map((x) => (
-                        <Link
-                          key={x.slug}
-                          href={x.href}
-                          className="inline-flex min-h-9 items-center justify-between gap-2 rounded-lg border border-rim bg-surface px-3 py-1.5 text-xs text-ink hover:border-category"
-                        >
-                          <span className="truncate">{x.title}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-category" />
-                        </Link>
-                      ))}
-                    </div>
+                    <RelatedLinks items={entry.backlinks.experiences} />
                   </div>
                 )}
               </div>
