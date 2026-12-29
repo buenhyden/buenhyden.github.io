@@ -2,8 +2,9 @@
 
 import React, { useMemo } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, NotebookPen } from "lucide-react";
 import {
+  ActionButton,
   EmptyStatePanel,
   FilterChipBar,
   OverlappingDeck,
@@ -168,6 +169,10 @@ export function ArchiveHubView({
       focusResults();
   };
 
+  /** No filter emptied this list: the topic has no entry yet. */
+  const isEmptyTopic =
+    activeTopic !== "all" && !entries.some((e) => e.topic === activeTopic);
+
   const streamParam = activeTopic === "all" ? "all" : activeTopic;
 
   return (
@@ -184,7 +189,7 @@ export function ArchiveHubView({
               // It leads to this page, and Next leaves the request for its own page open.
               prefetch={false}
               onClick={followLink}
-              className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>{dict.reader.backToAll}</span>
@@ -312,7 +317,7 @@ export function ArchiveHubView({
           id={RESULTS_ID}
           role="status"
           tabIndex={-1}
-          className="mb-5 font-mono text-xs text-ink-muted tabular-nums"
+          className="mb-5 text-xs text-ink-muted tabular-nums"
         >
           {total}
         </p>
@@ -357,20 +362,39 @@ export function ArchiveHubView({
           : tab === "series"
             ? shownSeries
             : tags
-        ).length === 0 && (
-          <EmptyStatePanel
-            title={dict.archive.emptyTitle}
-            titleAs="h2"
-            description={dict.archive.emptyDesc}
-            resetLabel={dict.archive.resetFilters}
-            onReset={() => {
-              // An empty view keeps its place: only the topic can have emptied it.
-              if (tab === "entries") resetAllFacets();
-              else updateFacets({ topic: "all" });
-              focusResults();
-            }}
-          />
-        )}
+        ).length === 0 &&
+          (isEmptyTopic ? (
+            <EmptyStatePanel
+              title={dict.archive.emptyTopicTitle}
+              titleAs="h2"
+              description={dict.archive.emptyTopicDesc}
+              icon={<NotebookPen aria-hidden="true" className="h-5 w-5" />}
+              secondaryAction={
+                <ActionButton asChild variant="secondary" size="md">
+                  <Link
+                    href={`/${locale}/archive/`}
+                    prefetch={false}
+                    onClick={followLink}
+                  >
+                    {dict.home.viewAllArchive}
+                  </Link>
+                </ActionButton>
+              }
+            />
+          ) : (
+            <EmptyStatePanel
+              title={dict.archive.emptyTitle}
+              titleAs="h2"
+              description={dict.archive.emptyDesc}
+              resetLabel={dict.archive.resetFilters}
+              onReset={() => {
+                // An empty view keeps its place: only the topic can have emptied it.
+                if (tab === "entries") resetAllFacets();
+                else updateFacets({ topic: "all" });
+                focusResults();
+              }}
+            />
+          ))}
 
         {tab === "entries" && (
           <>

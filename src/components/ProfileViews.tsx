@@ -33,6 +33,7 @@ import type {
 import { toVariant } from "@/lib/image-variant";
 import { pageOf } from "@/lib/paging";
 import { byLatestEnd, endYear, groupByEndYear } from "@/lib/period";
+import { ProjectCard } from "./ProjectCard";
 
 const PROJECTS_PER_PAGE = 6;
 const PROJECT_RESULTS_ID = "project-results";
@@ -256,7 +257,7 @@ export function ExperiencesView({
         eyebrow={
           <Link
             href={`/${locale}/pages/about/`}
-            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{dict.about.title}</span>
@@ -290,7 +291,7 @@ export function ExperiencesView({
           />
           <p
             role="status"
-            className="shrink-0 font-mono text-xs text-ink-secondary tabular-nums"
+            className="shrink-0 text-xs text-ink-secondary tabular-nums"
           >
             {groups.map(({ title }) => title).join(" · ")}
           </p>
@@ -458,27 +459,17 @@ export function ProjectsHubView({
         {/* Featured 4 Cross-Domain Projects */}
         {!isFiltered && featured.length > 0 && (
           <section className="mb-10">
-            <p className="mb-4 font-mono text-xs text-ink-secondary">
+            <p className="mb-4 text-xs text-ink-secondary">
               {dict.about.featuredBadge}
             </p>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {featured.map((proj) => (
-                <Link
+                <ProjectCard
                   key={proj.slug}
-                  href={`/${locale}/pages/projects/${proj.slug}/`}
-                  className="group rounded-2xl border border-rim bg-canvas-subtle/60 p-6 transition-colors hover:border-accent"
-                >
-                  <div className="flex items-center justify-between font-mono text-xs text-ink-muted">
-                    <span className="text-ink">{proj.domain}</span>
-                    <span className="tabular-nums">{proj.period}</span>
-                  </div>
-                  <h2 className="mt-2 font-serif text-lg font-semibold text-ink underline-offset-4 group-hover:underline">
-                    {proj.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                    {proj.description}
-                  </p>
-                </Link>
+                  locale={locale}
+                  project={proj}
+                  titleAs="h2"
+                />
               ))}
             </div>
           </section>
@@ -544,7 +535,7 @@ export function ProjectsHubView({
           id={PROJECT_RESULTS_ID}
           role="status"
           tabIndex={-1}
-          className="mb-5 font-mono text-xs text-ink-muted tabular-nums"
+          className="mb-5 text-xs text-ink-muted tabular-nums"
         >
           {filtered.length} {dict.about.projectsCountLabel}
         </p>
@@ -565,29 +556,13 @@ export function ProjectsHubView({
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((proj) => (
-            <Link
+            <ProjectCard
               key={proj.slug}
-              href={`/${locale}/pages/projects/${proj.slug}/`}
-              className="group flex flex-col justify-between rounded-2xl border border-rim bg-canvas-subtle/40 p-5 transition-colors hover:border-accent"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
-                  <span className="text-ink">{proj.domain}</span>
-                  <span>{proj.period}</span>
-                </div>
-                <h2 className="mt-2 font-serif text-base font-semibold text-ink underline-offset-4 group-hover:underline">
-                  {proj.title}
-                </h2>
-                <p className="mt-1.5 text-sm text-ink-secondary">
-                  {proj.description}
-                </p>
-              </div>
-              <div className="mt-4 border-t border-rim pt-3">
-                <p className="truncate font-mono text-xs text-ink-muted">
-                  {proj.stack.slice(0, 5).join(" · ")}
-                </p>
-              </div>
-            </Link>
+              locale={locale}
+              project={proj}
+              titleAs="h2"
+              stackCount={5}
+            />
           ))}
         </div>
 
@@ -635,14 +610,14 @@ export function ProjectDetailView({
         eyebrow={
           <Link
             href={`/${locale}/pages/projects/`}
-            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{dict.about.projectsTitle}</span>
           </Link>
         }
         metaLine={
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-secondary">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-secondary">
             <span className="font-semibold text-ink">{project.domain}</span>
             <span aria-hidden="true">·</span>
             <span>{project.period}</span>
@@ -683,7 +658,7 @@ export function ProjectDetailView({
 
             <div className="rounded-2xl border border-rim bg-canvas-subtle/50 p-5 text-xs space-y-4">
               <div>
-                <p className="font-mono text-xs font-semibold text-ink">
+                <p className="text-xs font-semibold text-ink">
                   {dict.about.stackLabel}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -700,7 +675,7 @@ export function ProjectDetailView({
 
               {project.backlinks.skills.length > 0 && (
                 <div className="border-t border-rim pt-3 space-y-2">
-                  <p className="font-mono text-xs text-ink-muted">
+                  <p className="text-xs text-ink-muted">
                     {dict.reader.relatedSkills}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -708,7 +683,7 @@ export function ProjectDetailView({
                       <Link
                         key={s.slug}
                         href={s.href}
-                        className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-rim bg-surface px-2.5 py-1 font-mono text-xs text-ink hover:border-category"
+                        className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-rim bg-surface px-2.5 py-1 text-xs text-ink hover:border-category"
                       >
                         <span>{s.title}</span>
                         <ArrowUpRight className="h-3 w-3 text-category" />
@@ -720,7 +695,7 @@ export function ProjectDetailView({
 
               {project.backlinks.entries.length > 0 && (
                 <div className="border-t border-rim pt-3 space-y-2">
-                  <p className="font-mono text-xs text-ink-muted">
+                  <p className="text-xs text-ink-muted">
                     {dict.about.evidenceEntries}
                   </p>
                   <div className="flex flex-col gap-1.5">
@@ -790,7 +765,7 @@ export function SkillsHubView({
                 <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                   {skill.description}
                 </p>
-                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-ink-secondary tabular-nums">
+                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-secondary tabular-nums">
                   <span>
                     {dict.about.evidenceProjects}{" "}
                     {skill.backlinks.projects.length}
@@ -854,15 +829,15 @@ export function SkillDetailView({
         eyebrow={
           <Link
             href={`/${locale}/pages/skills/`}
-            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{dict.about.skillsTitle}</span>
           </Link>
         }
         metaLine={
-          <div className="font-mono text-xs text-ink-secondary">
-            {skill.code} · {skill.domainName}
+          <div className="text-xs text-ink-secondary">
+            <span className="font-mono">{skill.code}</span> · {skill.domainName}
           </div>
         }
         title={skill.title}
@@ -883,9 +858,7 @@ export function SkillDetailView({
                   key={tier.key}
                   className="rounded-2xl border border-rim bg-canvas-subtle/50 p-4"
                 >
-                  <p className="font-mono text-xs font-semibold text-ink">
-                    {tier.label}
-                  </p>
+                  <p className="text-xs font-semibold text-ink">{tier.label}</p>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {tier.items.map((tool) => (
                       <li
@@ -911,7 +884,7 @@ export function SkillDetailView({
             <div className="rounded-2xl border border-rim bg-canvas-subtle/50 p-5 text-xs space-y-4">
               {skill.backlinks.projects.length > 0 && (
                 <div className="space-y-2">
-                  <p className="font-mono text-xs font-semibold text-ink">
+                  <p className="text-xs font-semibold text-ink">
                     {dict.about.evidenceProjects} (
                     {skill.backlinks.projects.length})
                   </p>
@@ -932,7 +905,7 @@ export function SkillDetailView({
 
               {skill.backlinks.entries.length > 0 && (
                 <div className="border-t border-rim pt-3 space-y-2">
-                  <p className="font-mono text-xs font-semibold text-ink">
+                  <p className="text-xs font-semibold text-ink">
                     {dict.about.evidenceEntries} (
                     {skill.backlinks.entries.length})
                   </p>
@@ -979,7 +952,7 @@ export function PrivacyView({
         eyebrow={
           <Link
             href={`/${locale}/`}
-            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-ink"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>buenhyden</span>

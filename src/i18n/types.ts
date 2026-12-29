@@ -99,6 +99,8 @@ export interface BlogDictionary {
     resetFilters: string;
     emptyTitle: string;
     emptyDesc: string;
+    emptyTopicTitle: string;
+    emptyTopicDesc: string;
     countLabel: string;
     prevPage: string;
     nextPage: string;
@@ -229,7 +231,6 @@ export interface BlogDictionary {
     ethosLines: readonly string[];
     sitemapArchiveHeading: string;
     sitemapAboutHeading: string;
-    sitemapFeedsHeading: string;
     privacyTrigger: string;
     privacyModalKicker: string;
     privacyModalTitle: string;

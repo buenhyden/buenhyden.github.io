@@ -46,8 +46,8 @@ export function buildPersonJsonLd(locale: LocaleCode): Record<string, unknown> {
     sameAs: ["https://github.com/buenhyden"],
     jobTitle:
       locale === "en"
-        ? "Backend, Platform & DevOps Engineer"
-        : "백엔드·플랫폼·DevOps 엔지니어",
+        ? "AI, Backend, Data & DevOps Engineer, FDE"
+        : "AI·백엔드·데이터·DevOps 엔지니어, FDE",
     description:
       locale === "en"
         ? "Personal editorial archive covering software systems, AI agents, learning notes, and everyday reflections."
