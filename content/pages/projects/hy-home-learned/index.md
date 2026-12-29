@@ -7,10 +7,10 @@ legacySlug: project-13
 title: "hy-home.Learned · 다시 실행하는 학습 기록"
 description: "날짜별 TIL과 실험, Python 환경·테스트·문서 흐름을 함께 관리합니다."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "AI & Agents"
-period: "2025.01–Present"
+period: "2025.11–Present"
 year: "2026"
 role: "재현 가능한 학습·실험 아카이브 운영"
 featuredRank: 4
