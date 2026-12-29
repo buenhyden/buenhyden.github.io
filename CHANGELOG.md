@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.16.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.15.1...buenhyden.github.io-v0.16.0) (2026-12-29)
+
+
+### Features
+
+* **blog:** update the design system to 3.15.0 ([ab5e89a](https://github.com/buenhyden/buenhyden.github.io/commit/ab5e89af71462e8444e1059a210092630c268b3c))
+* **blog:** update the design system to 3.15.0 ([aafcce6](https://github.com/buenhyden/buenhyden.github.io/commit/aafcce6dc2d599cba942ef43226322e10ef3c82d))
+* **content:** publish 6 bilingual entries ([05cefc7](https://github.com/buenhyden/buenhyden.github.io/commit/05cefc7e517188931d97a3d1205f5c9bfe93ed35))
+* **content:** update 6 bilingual entries ([07c613b](https://github.com/buenhyden/buenhyden.github.io/commit/07c613bb560b4bf6285091bf25b38c742dd4f372))
+
+
+### Bug Fixes
+
+* **blog:** keep the dates of the studies off the about page ([6008a1a](https://github.com/buenhyden/buenhyden.github.io/commit/6008a1a8647fddb6edf1b870c0772ec3c0d8c16a))
+* **blog:** leave the studies out of the about page data ([536ddda](https://github.com/buenhyden/buenhyden.github.io/commit/536ddda1c9fa727189991b26e54945a7682824d0))
+* **content:** correct the home infrastructure and platform facts ([c5407e2](https://github.com/buenhyden/buenhyden.github.io/commit/c5407e286ec7c91fbc13b9e4bd4dc4e8b742f5c8))
+* **content:** correct the home infrastructure and platform facts ([517ba73](https://github.com/buenhyden/buenhyden.github.io/commit/517ba73569407e90a1186151da2543a28522b4de))
+* **content:** correct the period of the exhibition guide project ([a88418d](https://github.com/buenhyden/buenhyden.github.io/commit/a88418d87267c609c07f2cbc2c0d719fdd87d5ec))
+* **content:** describe past work without product or project names ([0a2baa6](https://github.com/buenhyden/buenhyden.github.io/commit/0a2baa6b349fff16cac60006d0c76e7f7687788c))
+* **content:** match the project periods to their descriptions ([edf5f6f](https://github.com/buenhyden/buenhyden.github.io/commit/edf5f6fd224a7aabeed765e48ef02b3077129cca))
+* **content:** match the project periods to their descriptions ([45414b6](https://github.com/buenhyden/buenhyden.github.io/commit/45414b6aa245c2ff6d010f66a522cc755fbdb419))
+* **content:** remove personal and employer details ([f72cf6b](https://github.com/buenhyden/buenhyden.github.io/commit/f72cf6b5baa04d0d27ad66d6d20576f29988f594))
+* **content:** remove school names from the public profile ([67d6e59](https://github.com/buenhyden/buenhyden.github.io/commit/67d6e595143725c43f69da80236cfbcf02925bd9))
+
 ## [0.15.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.15.0...buenhyden.github.io-v0.15.1) (2026-12-28)
 
 
