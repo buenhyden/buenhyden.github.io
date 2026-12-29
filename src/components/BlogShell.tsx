@@ -16,6 +16,7 @@ import {
   FloatingNavBrand,
   FloatingNavClosesPanel,
   FloatingNavMenuGroup,
+  FloatingNavMenuHeading,
   FloatingNavMenuItem,
   FloatingNavMobileDialog,
   FloatingNavReadingHairline,
@@ -39,6 +40,7 @@ import {
   type CommandPaletteItem,
 } from "@buenhyden/design-system";
 import { NextDesignSystemAdapter } from "@buenhyden/design-system/adapters/next";
+import { orderSearchGroups } from "@buenhyden/design-system/core/search";
 import type { BlogDictionary } from "@/i18n/types";
 import type { LocaleCode, TopicId } from "@/lib/content-loader";
 import {
@@ -344,26 +346,24 @@ function BlogShellInner({
     ];
   }, [dict, locale, pathname, topicCounts]);
 
-  const { matches, similar, kinds } = useMemo(
+  const { matches, similar } = useMemo(
     () =>
       searchIndex
         ? searchSite(searchIndex, searchQuery)
-        : { matches: [], similar: [], kinds: [] },
+        : { matches: [], similar: [] },
     [searchIndex, searchQuery],
   );
   // Enter opens the first result on the screen, so the group of the best result stands first.
   const searchGroups = useMemo<CommandPaletteGroup[]>(() => {
-    const groups = [
+    const groups: CommandPaletteGroup[] = [
       { id: "entry", label: dict.search.groupEntries },
       { id: "project", label: dict.search.groupProjects },
       { id: "skill", label: dict.search.groupSkills },
       { id: "experience", label: dict.search.groupExperiences },
       { id: "page", label: dict.search.groupPages },
-    ] as const;
-    const rank = (id: (typeof groups)[number]["id"]) =>
-      kinds.includes(id) ? kinds.indexOf(id) : kinds.length;
-    return [...groups].sort((a, b) => rank(a.id) - rank(b.id));
-  }, [dict, kinds]);
+    ];
+    return orderSearchGroups(groups, matches, searchQuery);
+  }, [dict, matches, searchQuery]);
   const searchItems = useMemo<CommandPaletteItem[]>(
     () =>
       matches.map(({ item: doc, matchedTokens }) => ({
@@ -401,9 +401,7 @@ function BlogShellInner({
     >
       {group.featuredItem && renderNavItem(group.featuredItem)}
       {group.sectionHeading && (
-        <p className="px-3 py-1.5 font-mono text-xs text-ink-muted sm:col-span-full">
-          {group.sectionHeading}
-        </p>
+        <FloatingNavMenuHeading>{group.sectionHeading}</FloatingNavMenuHeading>
       )}
       {group.items.map(renderNavItem)}
     </FloatingNavMenuGroup>

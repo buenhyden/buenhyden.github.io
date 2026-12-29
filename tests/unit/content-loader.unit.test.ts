@@ -6,6 +6,7 @@ import {
   searchSite,
   type StaticSearchDocument,
 } from "@/lib/client-search";
+import { orderSearchGroups } from "@buenhyden/design-system/core/search";
 import { renderSanitizedMarkdown, toSearchText } from "@/lib/content-loader";
 import { resolveContextualStream, type StreamEntryStub } from "@/lib/streams";
 
@@ -58,7 +59,7 @@ describe("the search of the site", () => {
     });
   });
 
-  it("names the kinds by their best result, and none without a query", () => {
+  it("puts the group of the best result first, and keeps the order without a query", () => {
     const mixed = openSearchIndex(
       indexOf([
         doc("body", { body: "Docker 설명" }),
@@ -67,11 +68,15 @@ describe("the search of the site", () => {
       ]),
       "ko",
     )!;
-    expect(searchSite(mixed, "docker").kinds).toEqual(["project", "entry"]);
-    const similar = searchSite(mixed, "docekr");
-    expect(similar.similar).not.toEqual([]);
-    expect(similar.kinds[0]).toBe("project");
-    expect(searchSite(mixed, " ").kinds).toEqual([]);
+    const groups = [{ id: "entry" }, { id: "project" }];
+    const order = (query: string) =>
+      orderSearchGroups(groups, searchSite(mixed, query).matches, query).map(
+        ({ id }) => id,
+      );
+    expect(order("docker")).toEqual(["project", "entry"]);
+    expect(searchSite(mixed, "docekr").similar).not.toEqual([]);
+    expect(order("docekr")[0]).toBe("project");
+    expect(order(" ")).toEqual(["entry", "project"]);
   });
 
   it("puts the newer of two equal documents first", () => {
