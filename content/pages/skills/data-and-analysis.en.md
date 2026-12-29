@@ -28,9 +28,12 @@ tiers:
     - "dbt"
     - "Data Quality Contracts"
 skills:
-  - name: Pandas / NumPy / Jupyter Notebook
+  - name: Pandas / Jupyter Notebook
     icon: python
     description: Professional · Analyzed audio/STT output and delivery errors and prepared reports.
+  - name: NumPy
+    icon: python
+    description: Professional · Used in development of the content production platform.
   - name: Python / cron / ETL
     icon: python
     description: Professional · Automated recurring collection, preprocessing, and analysis to inform matching changes.
@@ -45,6 +48,7 @@ skills:
     description: Learning · Studying streaming, scheduling, transformation layers, and data quality checks.
 relatedProjects:
   - announcement-stt-analysis
+  - content-platform-modernization
   - genomic-variant-analysis
   - hy-home-learned
 relatedEntries: []
@@ -60,9 +64,13 @@ url: /en/skills/data-and-analysis/
 
 In genomic research I analyzed variants; in service work I compared audio, STT output, and delivery results. Experience automating recurring analysis now informs my study of ingestion, transformation, and validation boundaries.
 
-### Pandas / NumPy / Jupyter Notebook
+### Pandas / Jupyter Notebook
 
 Professional · Analyzed audio/STT output and delivery errors and prepared reports.
+
+### NumPy
+
+Professional · Used in development of the content production platform.
 
 ### Python / cron / ETL
 
