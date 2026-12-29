@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s · buenhyden",
   },
   description:
-    "AI·백엔드·데이터 엔지니어이자 FDE의 기술 기록, 학습 노트, 일상의 소회와 프로젝트 아카이브.",
+    "AI·백엔드·데이터·DevOps 엔지니어이자 FDE의 기술 기록, 학습 노트, 일상의 소회와 프로젝트 아카이브.",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
