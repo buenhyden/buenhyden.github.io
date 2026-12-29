@@ -34,29 +34,27 @@ export const enDictionary: BlogDictionary = {
   topics: {
     daily: {
       label: "Daily",
-      subtitle: "Everyday rhythms, shifting seasons, and field notes",
+      subtitle: "Everyday rhythms, seasons, and field notes",
     },
     travel: {
       label: "Travel",
-      subtitle: "Walking routes and 35mm film-toned field journals",
+      subtitle: "Walking routes and 35mm-toned journals",
     },
     learning: {
       label: "Learning",
-      subtitle: "Literature notes, mental models, and reusable TIL logs",
+      subtitle: "Book notes, mental models, and TIL logs",
     },
     tech: {
       label: "Tech",
-      subtitle:
-        "Backend architecture, AI agent systems, protocols, and evaluations",
+      subtitle: "Backends, AI agents, and protocols",
     },
     making: {
       label: "Making",
-      subtitle: "Build logs from planning and design systems to retrospectives",
+      subtitle: "Build logs from planning to retrospectives",
     },
     culture: {
       label: "Culture",
-      subtitle:
-        "Measured notes and critiques on books, cinema, and exhibitions",
+      subtitle: "Notes on books, cinema, and exhibitions",
     },
   },
   home: {
@@ -153,6 +151,8 @@ export const enDictionary: BlogDictionary = {
     viewLabel: "Layout view",
     listView: "List",
     resetFilters: "Reset filters",
+    emptyTopicTitle: "No entries yet",
+    emptyTopicDesc: "Entries on this topic will appear here.",
     emptyTitle: "No matching entries found",
     emptyDesc:
       "Try broadening your topic selection or clearing the filter query.",
@@ -294,7 +294,6 @@ export const enDictionary: BlogDictionary = {
     ],
     sitemapArchiveHeading: "Archive",
     sitemapAboutHeading: "About & Work",
-    sitemapFeedsHeading: "Feeds & Policy",
     privacyTrigger: "Privacy & Cookies",
     privacyModalKicker: "Static Privacy Policy",
     privacyModalTitle: "Privacy, Cookies & Advertising Disclosure",

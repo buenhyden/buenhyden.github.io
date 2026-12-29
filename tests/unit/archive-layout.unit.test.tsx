@@ -148,6 +148,20 @@ describe("the archive", () => {
     expect(titles()).toEqual([koDictionary.archive.emptyTitle]);
   });
 
+  it("says that a topic has no entry yet, without a filter to reset", () => {
+    for (const search of ["?topic=daily", "?tab=series&topic=daily"]) {
+      open(search);
+      expect(titles()).toEqual([koDictionary.archive.emptyTopicTitle]);
+      expect(screen.queryByRole("button", { name: "필터 초기화" })).toBeNull();
+      expect(
+        screen
+          .getByRole("link", { name: koDictionary.home.viewAllArchive })
+          .getAttribute("href"),
+      ).toMatch(/^\/ko\/archive\/?$/);
+      cleanup();
+    }
+  });
+
   it("offers only the topics that have entries", () => {
     open("");
     expect(

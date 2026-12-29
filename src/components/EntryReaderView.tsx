@@ -180,7 +180,7 @@ export function EntryReaderView({
           <div className="flex w-full flex-wrap items-center justify-between gap-3">
             <Link
               href={streamContext.archiveHref}
-              className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium text-ink-secondary hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-ink-secondary hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>{backLabel}</span>
@@ -198,7 +198,7 @@ export function EntryReaderView({
           </div>
         }
         metaLine={
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-secondary">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-secondary">
             <span className="font-semibold text-ink">{topicLabel}</span>
             {entry.numberCode && (
               <>
@@ -259,7 +259,7 @@ export function EntryReaderView({
                   <Link
                     key={tag}
                     href={`/${locale}/archive/?tag=${encodeURIComponent(tag)}`}
-                    className="inline-flex min-h-9 items-center rounded-lg border border-rim bg-canvas-subtle/60 px-3 py-1 font-mono text-xs text-ink-secondary transition-colors hover:border-category hover:text-ink"
+                    className="inline-flex min-h-9 items-center rounded-lg border border-rim bg-canvas-subtle/60 px-3 py-1 text-xs text-ink-secondary transition-colors hover:border-category hover:text-ink"
                   >
                     #{tag}
                   </Link>
@@ -410,13 +410,13 @@ export function EntryReaderView({
             {/* Bidirectional Backlinks (`entries <-> projects <-> skills <-> experiences`) */}
             {hasBacklinks && (
               <div className="rounded-2xl border border-rim bg-canvas-subtle/50 p-5 text-xs space-y-4">
-                <p className="font-mono text-xs font-semibold text-ink">
+                <p className="text-xs font-semibold text-ink">
                   {dict.reader.backlinksHeading}
                 </p>
 
                 {entry.backlinks.projects.length > 0 && (
                   <div className="space-y-2 border-t border-rim pt-3">
-                    <p className="font-mono text-xs text-ink-muted">
+                    <p className="text-xs text-ink-muted">
                       {dict.reader.relatedProjects}
                     </p>
                     <div className="flex flex-col gap-1.5">
@@ -436,7 +436,7 @@ export function EntryReaderView({
 
                 {entry.backlinks.skills.length > 0 && (
                   <div className="space-y-2 border-t border-rim pt-3">
-                    <p className="font-mono text-xs text-ink-muted">
+                    <p className="text-xs text-ink-muted">
                       {dict.reader.relatedSkills}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -444,7 +444,7 @@ export function EntryReaderView({
                         <Link
                           key={s.slug}
                           href={s.href}
-                          className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-rim bg-surface px-2.5 py-1 font-mono text-xs text-ink hover:border-category"
+                          className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-rim bg-surface px-2.5 py-1 text-xs text-ink hover:border-category"
                         >
                           <span>{s.title}</span>
                           <ArrowUpRight className="h-3 w-3 text-category" />
@@ -456,7 +456,7 @@ export function EntryReaderView({
 
                 {entry.backlinks.experiences.length > 0 && (
                   <div className="space-y-2 border-t border-rim pt-3">
-                    <p className="font-mono text-xs text-ink-muted">
+                    <p className="text-xs text-ink-muted">
                       {dict.reader.relatedExperiences}
                     </p>
                     <div className="flex flex-col gap-1.5">

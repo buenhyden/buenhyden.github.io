@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   ActionButton,
   AppLink as Link,
@@ -23,6 +23,7 @@ import { toVariant } from "@/lib/image-variant";
 import { homeEntries } from "@/lib/home";
 import { partLabel, readableSeries } from "@/lib/series";
 import { EntryCard, FeaturedEntryCard } from "./EntryCard";
+import { ProjectCard } from "./ProjectCard";
 import { SeriesIntro } from "./SeriesIntro";
 
 // Keeps the timber window jamb in frame on portrait phones.
@@ -33,6 +34,11 @@ const MIN_TOPICS = 3;
 
 /** The parts of a series that its card shows. */
 const HOME_PARTS = 3;
+
+/** A heading with the link to the whole list beside it. */
+const HEADING_ROW = "mb-6 flex flex-wrap items-center justify-between gap-x-4";
+const ALL_LINK =
+  "inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink";
 
 export interface HomeLandingViewProps {
   locale: LocaleCode;
@@ -165,7 +171,7 @@ export function HomeLandingView({
         {/* 1. Topics, from the third one with entries on */}
         {portalItems.length >= MIN_TOPICS && (
           <div className="mb-14">
-            <h2 className="mb-5 font-serif text-2xl font-semibold text-ink">
+            <h2 className="mb-6 font-serif text-2xl font-semibold text-ink">
               {dict.home.portalsHeading}
             </h2>
             <PortalWindowCarousel
@@ -200,12 +206,12 @@ export function HomeLandingView({
           <section aria-labelledby="home-series-heading" className="mb-14">
             <h2
               id="home-series-heading"
-              className="mb-5 font-serif text-2xl font-semibold text-ink"
+              className="mb-6 font-serif text-2xl font-semibold text-ink"
             >
               {dict.home.seriesHeading}
             </h2>
             <div
-              className={`grid grid-cols-1 gap-5 ${seriesWithParts.length > 1 ? "lg:grid-cols-2" : ""}`}
+              className={`grid grid-cols-1 gap-6 ${seriesWithParts.length > 1 ? "lg:grid-cols-2" : ""}`}
             >
               {seriesWithParts.map((item) => (
                 <SeriesIntro
@@ -225,71 +231,49 @@ export function HomeLandingView({
         {/* 4. Picked entries */}
         {picked.length > 0 && (
           <section aria-labelledby="home-picked-heading" className="mb-14">
-            <h2
-              id="home-picked-heading"
-              className="mb-6 font-serif text-2xl font-semibold text-ink"
-            >
-              {dict.home.pickedHeading}
-            </h2>
+            <div className={HEADING_ROW}>
+              <h2
+                id="home-picked-heading"
+                className="font-serif text-2xl font-semibold text-ink"
+              >
+                {dict.home.pickedHeading}
+              </h2>
+              <Link href={`/${locale}/archive/`} className={ALL_LINK}>
+                <span>{dict.home.viewAllArchive}</span>
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+              </Link>
+            </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {picked.map((entry) => (
                 <EntryCard key={entry.slug} {...cardOf(entry)} />
               ))}
             </div>
-            <Link
-              href={`/${locale}/archive/`}
-              className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-medium text-ink-secondary hover:text-ink"
-            >
-              <span>{dict.home.viewAllArchive}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
           </section>
         )}
 
         {/* 5. Profile */}
         <section aria-labelledby="home-projects-heading">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className={HEADING_ROW}>
             <h2
               id="home-projects-heading"
               className="font-serif text-2xl font-semibold text-ink"
             >
               {dict.home.featuredProjectsHeading}
             </h2>
-            <Link
-              href={`/${locale}/pages/projects/`}
-              className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-ink-secondary hover:text-ink"
-            >
+            <Link href={`/${locale}/pages/projects/`} className={ALL_LINK}>
               <span>{dict.home.viewAllProjects}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {featuredProjects.map((proj) => (
-              <Link
+              <ProjectCard
                 key={proj.slug}
-                href={`/${locale}/pages/projects/${proj.slug}/`}
-                className="group flex flex-col justify-between rounded-2xl border border-rim bg-canvas-subtle/50 p-6 transition-colors hover:border-accent"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
-                    <span className="text-ink">{proj.domain}</span>
-                    <span className="tabular-nums">{proj.period}</span>
-                  </div>
-                  <h3 className="mt-2 font-serif text-lg font-semibold text-ink underline-offset-4 group-hover:underline">
-                    {proj.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                    {proj.description}
-                  </p>
-                </div>
-                <div className="mt-4 flex items-center justify-between gap-3 border-t border-rim pt-3">
-                  <p className="truncate font-mono text-xs text-ink-muted">
-                    {proj.stack.slice(0, 4).join(" · ")}
-                  </p>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-              </Link>
+                locale={locale}
+                project={proj}
+                stackCount={4}
+              />
             ))}
           </div>
 

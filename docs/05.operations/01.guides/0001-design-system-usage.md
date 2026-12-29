@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.16.6"
+version: "1.16.7"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -105,7 +105,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | `FloatingNav` + `CommandPaletteModal`              | `src/components/BlogShell.tsx`                                              | 3-Zone 헤더(`기록 ▾`, `소개 ▾`, `🔍 ⌘K`, `KO/EN`, `☀️/🌙`), 독서 진행률 헤어라인(`FloatingNavReadingHairline`, `progress` 없이), 검색 입력 `aria-label` 접근성 이름을 유지한다.      |
 | `WindowParallaxHero`                               | `src/components/HomeLandingView.tsx`                                        | `planes.{horizon,midplane,foreground}`에 낮/밤 쌍(`01~06`)을 연결하고, 장식적 eyebrow·하단 메타 스트립·스크롤 큐는 생략한다.                                                         |
 | `PortalWindowCarousel`                             | `src/components/HomeLandingView.tsx`                                        | 글이 있는 주제가 셋 이상일 때 그 주제의 낮/밤 쌍(`07~14`, `35~38`)을 연결하며, `<= 639px` 모바일에서는 좌우 화살표를 숨기고 카드 폭 `min(17.5rem, 86%)` 스냅 스크롤로 잘림을 막는다. |
-| `UnifiedArchiveCard` · `ArchiveCard`               | `src/components/EntryCard.tsx`                                              | 모든 글 카드는 `EntryCard`를 쓰고, 첫 화면의 대표 글만 `FeaturedEntryCard`를 쓴다. 그림은 글의 `cover`이고, 없으면 `ProceduralPlane`을 주제 색으로 그린다.                           |
+| `UnifiedArchiveCard` · `ArchiveCard`               | `src/components/EntryCard.tsx`, `src/components/ProjectCard.tsx`            | 모든 글 카드는 `EntryCard`를 쓰고, 첫 화면의 대표 글만 `FeaturedEntryCard`를 쓴다. 그림은 글의 `cover`이고, 없으면 `ProceduralPlane`을 주제 색으로 그린다.                           |
 | `SubpageParallaxStage`                             | `ArchiveHubView`, `EntryReaderView`, `ProfileViews`                         | `src/generated/image-manifest.json`의 `.avif`/`.webp` 변형을 `toVariant()`로 전달하고 `DRP` 프로필과 `?from=` 컨텍스트를 유지한다.                                                   |
 | `ReadingToolbar` · `ArticleProse`                  | `ReadingToolbar`는 `EntryReaderView`, `ArticleProse`는 `ProfileViews`에서도 | 글자 크기·링크 복사 도구와 마크다운 본문을 맡는다. 정제한 HTML만 `html`로 넘기고, 화면 문구는 `src/i18n`의 `reader`·`prose`에서 넘긴다.                                              |
 | `EditorialCallout` · `TopicBlock`                  | `EntryReaderView`                                                           | 글 머리말의 `keyPoints`와 `topicBlock`을 그대로 넘긴다. 상자를 직접 만들지 않는다.                                                                                                   |

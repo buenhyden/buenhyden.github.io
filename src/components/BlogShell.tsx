@@ -303,7 +303,8 @@ function BlogShellInner({
           label: dict.topics[topicId].label,
           subtitle: dict.topics[topicId].subtitle,
           href: `/${locale}/archive/?topic=${topicId}`,
-          count: topicCounts[topicId] ?? 0,
+          // A row of zeros would draw the eye to the empty topics.
+          count: topicCounts[topicId] || undefined,
           categoryTone: topicId,
         })),
       },
@@ -540,15 +541,6 @@ function BlogShellInner({
               label: dict.nav.aboutSkillsLabel,
               href: `/${locale}/pages/skills/`,
             },
-          ],
-        },
-        {
-          heading: dict.footer.sitemapFeedsHeading,
-          items: [
-            { label: dict.footer.privacyTrigger, href: `/${locale}/privacy/` },
-            { label: "RSS (KO)", href: "/rss.ko.xml" },
-            { label: "RSS (EN)", href: "/rss.en.xml" },
-            { label: "Sitemap", href: "/sitemap.xml" },
           ],
         },
       ].map((group) => (

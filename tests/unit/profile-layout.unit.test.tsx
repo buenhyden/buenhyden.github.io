@@ -32,7 +32,6 @@ describe("the menus of a profile page", () => {
       dict.nav.aboutSectionHeading,
       dict.footer.sitemapArchiveHeading,
       dict.footer.sitemapAboutHeading,
-      dict.footer.sitemapFeedsHeading,
     ];
     expect(new Set(names).size).toBe(names.length);
   });

@@ -56,7 +56,7 @@ export default function TravelMaps({
       className="my-8 rounded-2xl border border-rim bg-canvas-subtle/50 p-5 sm:p-6"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-mono text-xs font-medium text-ink-secondary">
+        <div className="flex items-center gap-2 text-xs font-medium text-ink-secondary">
           <Navigation className="h-3.5 w-3.5 text-category" />
           <span>
             {locale === "en"
