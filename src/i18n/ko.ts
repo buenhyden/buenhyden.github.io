@@ -49,7 +49,7 @@ export const koDictionary: BlogDictionary = {
     },
     making: {
       label: "창작·제작기",
-      subtitle: "기획부터 디자인 시스템, 구현, 회고까지의 제작 일지",
+      subtitle: "기획과 구현, 회고까지의 제작 일지",
     },
     culture: {
       label: "문화·비평",
@@ -151,6 +151,8 @@ export const koDictionary: BlogDictionary = {
     resetFilters: "필터 초기화",
     emptyTitle: "조건에 맞는 기록이 없습니다",
     emptyDesc: "선택한 주제나 키워드 조건을 넓혀 다시 확인해 보세요.",
+    emptyTopicTitle: "아직 글이 없습니다",
+    emptyTopicDesc: "이 주제에 글이 올라오면 여기에 모입니다.",
     countLabel: "편의 기록",
     prevPage: "이전",
     nextPage: "다음",
@@ -290,7 +292,6 @@ export const koDictionary: BlogDictionary = {
     ],
     sitemapArchiveHeading: "서재 탐색",
     sitemapAboutHeading: "소개와 작업",
-    sitemapFeedsHeading: "피드와 정책",
     privacyTrigger: "개인정보·쿠키 안내",
     privacyModalKicker: "Static Privacy Policy",
     privacyModalTitle: "개인정보 및 쿠키·광고 안내",

@@ -77,7 +77,7 @@ function AdSenseLazyMount({
 
   if (!activated) {
     return (
-      <div className="flex h-full min-h-30 items-center justify-center font-mono text-xs text-ink-muted">
+      <div className="flex h-full min-h-30 items-center justify-center text-xs text-ink-muted">
         {reservedLabel}
       </div>
     );
