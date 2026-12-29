@@ -260,7 +260,7 @@ export function EntryReaderView({
                   <Link
                     key={tag}
                     href={`/${locale}/archive/?tag=${encodeURIComponent(tag)}`}
-                    className="inline-flex min-h-9 items-center rounded-lg border border-rim bg-canvas-subtle/60 px-3 py-1 text-xs text-ink-secondary transition-colors hover:border-category hover:text-ink"
+                    className="inline-flex min-h-9 items-center rounded-lg border border-rim bg-canvas-subtle/60 px-3 py-1 text-xs text-ink-secondary transition-colors hover:border-category hover:text-ink pointer-coarse:min-h-11"
                   >
                     #{tag}
                   </Link>
@@ -330,6 +330,7 @@ export function EntryReaderView({
                       key={item.slug}
                       locale={locale}
                       dict={dict}
+                      manifest={manifest}
                       entry={item}
                       from={streamContext.streamMode}
                       part={item.part}

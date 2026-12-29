@@ -4,8 +4,9 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { HomeLandingView } from "@/components/HomeLandingView";
 import { storyScenes } from "@/components/StoryView";
+import manifest from "@/generated/image-manifest.json";
 import { koDictionary } from "@/i18n/ko";
-import type { LoadedEntry, TopicId } from "@/lib/content-loader";
+import type { ImageManifest, LoadedEntry, TopicId } from "@/lib/content-loader";
 import { homeEntries } from "@/lib/home";
 import { partLabel } from "@/lib/series";
 import { computeTopicCounts } from "@/lib/site-data";
@@ -71,7 +72,7 @@ describe("the home page", () => {
       <HomeLandingView
         locale="ko"
         dict={koDictionary}
-        manifest={{}}
+        manifest={manifest as unknown as ImageManifest}
         entries={entries}
         series={series as never}
         featuredProjects={[project] as never}
@@ -202,7 +203,7 @@ describe("the home page", () => {
     expect(hasColumns([one, list("b", ["t3", "t4"])])).toBe(true);
   });
 
-  it("draws a pattern, or the picture of the entry when it has one", () => {
+  it("shows the photos of the topic, or the picture of the entry when it has one", () => {
     open([
       entry("a", "tech"),
       entry("b", "tech"),
@@ -211,9 +212,9 @@ describe("the home page", () => {
     const picked = screen.getByRole("region", {
       name: koDictionary.home.pickedHeading,
     });
-    const [pattern, picture] = within(picked).getAllByRole("article");
-    expect(pattern.querySelector("[data-ds-procedural-plane]")).toBeTruthy();
-    expect(picture.querySelector("[data-ds-procedural-plane]")).toBeNull();
+    const [photo, picture] = within(picked).getAllByRole("article");
+    expect(photo.innerHTML).toContain("/images/thumbnails/tech-dial-");
+    expect(picture.innerHTML).not.toContain("/images/thumbnails/");
     expect(picture.innerHTML).toContain("/images/content/c.webp");
   });
 });

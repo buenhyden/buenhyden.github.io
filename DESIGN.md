@@ -17,7 +17,7 @@ All shared visual tokens, layout primitives, editorial cards, parallax stages,
 floating navigation, command palette, and footer chrome are consumed from the
 `@buenhyden/design-system` package from GitHub Packages:
 
-- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.16.3` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
+- Package: `@buenhyden/design-system` and `@buenhyden/design-tokens` `3.16.4` (consumption and update guide: `GDE-0001` via [docs/05.operations/README.md](docs/05.operations/README.md))
 - Active stylesheets mounted in `src/app/globals.css` (with `@source "../../node_modules/@buenhyden/design-system/dist"`):
   - `@buenhyden/design-tokens/css/typography-maruburi.css` (`MaruBuri` 400/600 + optical Latin `Newsreader` headings)
   - `@buenhyden/design-tokens/css/tailwind-theme.css` (canonical Tailwind v4 `@custom-variant dark`, `@theme inline` `--nb-*` semantic/surface/ink/category/status token mapping, and `[data-density="compact"]`)
@@ -69,7 +69,7 @@ floating navigation, command palette, and footer chrome are consumed from the
 ## 5. Visual Media & 35mm Film Aesthetic
 
 - Only lightweight locally converted `.avif` / `.webp` derivatives live under `public/images/{parallax,thumbnails,content,external,og}/`, indexed into `src/generated/image-manifest.json` by `scripts/media/build-content-media.mjs`. The story pictures (`public/images/parallax/story/`) have their own `src/generated/story-manifest.json`, so that other pages do not carry it.
-- An entry card (`src/components/EntryCard.tsx`) shows the `cover` of the entry. Without one it draws a `ProceduralPlane`: the topic gives the color and the slug the pattern, so an entry looks the same on every page. A part of a series carries its place, such as `1/4`, on the picture.
+- An entry card (`src/components/EntryCard.tsx`) shows the `cover` of the entry. Without one it shows the photo of its topic, one for day and one for night, as the reading list of the design system does. A part of a series carries its place, such as `1/4`, on the picture.
 - Zero raw master files, zero Git LFS dependencies, and zero broken `<img>` tags in static output.
 
 ## 6. Visual Reader Postures (`DRP`) & CLS Container Guards
