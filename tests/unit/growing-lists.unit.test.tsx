@@ -99,7 +99,8 @@ describe("the archive with 30 posts", () => {
 
   describe("while a reader types", () => {
     beforeEach(() => {
-      vi.useFakeTimers();
+      // The package remembers when it wrote, so the clock must not start again with every test.
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     });
     afterEach(() => {
       vi.restoreAllMocks();
@@ -110,15 +111,17 @@ describe("the archive with 30 posts", () => {
       fireEvent.change(field(), { target: { value } });
     const wait = () => act(() => vi.advanceTimersByTime(1000));
 
-    it("writes the address once, after a pause", () => {
+    it("shows the result at once and writes the address seldom", () => {
       open("");
       const write = vi.spyOn(window.history, "replaceState");
       for (let length = 1; length <= 200; length++) type("글".repeat(length));
-      expect(write).not.toHaveBeenCalled();
       type("글 30");
-      wait();
-      expect(write).toHaveBeenCalledTimes(1);
       expect(cards()).toEqual(["글 30"]);
+      wait();
+      expect(write.mock.calls.length).toBeLessThan(20);
+      expect(new URLSearchParams(window.location.search).get("q")).toBe(
+        "글 30",
+      );
     });
 
     it("keeps a filter that is pressed before the pause ends", () => {
@@ -133,23 +136,13 @@ describe("the archive with 30 posts", () => {
       ]);
     });
 
-    it("keeps the text `all`, which the address cannot hold, and the page", () => {
-      open("?q=글");
+    it("looks for the text `all` like for any other", () => {
+      open("?q=글&page=2");
       type("all");
       wait();
+      expect(window.location.search).toBe("?q=all");
       expect(field().value).toBe("all");
-      fireEvent.click(screen.getByRole("button", { name: "다음" }));
-      wait();
-      expect(window.location.search).toBe("?page=2");
-      expect(field().value).toBe("all");
-    });
-
-    it("keeps the page when the text returns to the same query", () => {
-      open("?q=글&page=2");
-      type("글x");
-      type("글");
-      wait();
-      expect(new URLSearchParams(window.location.search).get("page")).toBe("2");
+      expect(pages()).toBeNull();
     });
   });
 });

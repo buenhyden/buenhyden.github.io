@@ -246,18 +246,16 @@ describe("the project list", () => {
     expect(document.activeElement?.id).toBe("project-results");
   });
 
-  it("writes the address once while a reader types", () => {
-    vi.useFakeTimers();
+  it("follows the text at once, and the address follows too", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {
       open();
-      const write = vi.spyOn(window.history, "replaceState");
       for (const value of ["k", "ka", "kaf", "kafk", "kafka"])
         fireEvent.change(screen.getByRole("searchbox"), { target: { value } });
-      act(() => vi.advanceTimersByTime(1000));
-      expect(write).toHaveBeenCalledTimes(1);
       expect(titles()).toEqual(["3"]);
+      act(() => vi.advanceTimersByTime(1000));
+      expect(window.location.search).toBe("?q=kafka");
     } finally {
-      vi.restoreAllMocks();
       vi.useRealTimers();
     }
   });

@@ -8,6 +8,7 @@ import {
   FilterChipBar,
   OverlappingDeck,
   PaginationNav,
+  SearchFilterInput,
   SegmentedControl,
   SubpageParallaxStage,
   TagIndex,
@@ -33,7 +34,6 @@ import { partLabel, readableSeries } from "@/lib/series";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 import { EntryCard } from "./EntryCard";
 import { SeriesIntro } from "./SeriesIntro";
-import { UrlSearchInput } from "./UrlSearchInput";
 
 const TOPIC_IDS: readonly TopicId[] = [
   "daily",
@@ -257,10 +257,12 @@ export function ArchiveHubView({
               {/* Search + Sort + Grid/List Controls */}
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="w-full sm:max-w-sm">
-                  <UrlSearchInput
-                    dict={dict}
+                  <SearchFilterInput
                     value={state.q}
-                    onChange={(val) => updateFacets({ q: val })}
+                    onChange={(q) => updateFacets({ q })}
+                    placeholder={dict.archive.searchPlaceholder}
+                    ariaLabel={dict.archive.searchPlaceholder}
+                    clearLabel={dict.archive.clearSearchLabel}
                   />
                 </div>
 
