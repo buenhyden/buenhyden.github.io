@@ -2,12 +2,12 @@
 type: content/project
 status: active
 locale: en
-slug: sign-language-stt-analysis
+slug: announcement-stt-analysis
 legacySlug: project-4
-title: "Sign-language matching and data analysis"
+title: "Announcement data analysis and matching"
 description: "Compared audio, STT output, and delivery results to classify errors, and automated recurring analysis."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Data & Analysis"
 period: "2021.09–2023.06"
@@ -30,10 +30,10 @@ relatedExperiences:
 toc: false
 comments: false
 weight: 4
-url: /en/projects/sign-language-stt-analysis/
+url: /en/projects/announcement-stt-analysis/
 ---
 
-From August 2022 to September 2024, I analyzed audio and STT output for a sign-language notification service and improved its matching logic. The investigation followed each announcement from recognized text to its selected template.
+From August 2022 to September 2024, I analyzed audio and STT output for an announcement notification service and improved its matching logic. The investigation followed each announcement from recognized text to its selected template.
 
 ## From analysis to changes
 
@@ -41,8 +41,6 @@ I classified incorrect and missing deliveries, corrected search and variable-sub
 
 ## Result
 
-My public profile records a 25% improvement in analysis lead time. I used the findings to fix the matching and delivery code instead of leaving them in reports.
-
-[Public project record](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+Analysis lead time improved by 25%. I used the findings to fix the matching and delivery code instead of leaving them in reports.
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)

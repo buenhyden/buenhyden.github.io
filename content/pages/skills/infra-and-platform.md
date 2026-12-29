@@ -8,7 +8,7 @@ domainName: "클라우드·플랫폼"
 title: "클라우드·플랫폼"
 description: "실무에서는 Azure·NCP·NHN Cloud의 서비스 환경과 배포를 다뤘습니다"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -51,7 +51,7 @@ skills:
     icon: default
     description: 개인 프로젝트 · 외부 비밀 저장소와 Kubernetes의 연결 설정을 다룹니다.
 relatedProjects:
-  - avatar-sign-language-saas
+  - accessibility-translation-saas
   - content-platform-modernization
   - incident-response-process
   - multi-cloud-observability
@@ -94,4 +94,4 @@ url: /skills/infra-and-platform/
 
 개인 프로젝트 · 외부 비밀 저장소와 Kubernetes의 연결 설정을 다룹니다.
 
-[관련 프로젝트](/projects/hy-home-docker/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[관련 프로젝트](/projects/hy-home-docker/)

@@ -8,7 +8,7 @@ domainName: "데이터 분석·파이프라인"
 title: "데이터 분석·파이프라인"
 description: "유전체 연구에서는 변이를 분석했고, 서비스에서는 음성 파일·STT·발송 결과를 비교했습니다"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -44,8 +44,8 @@ skills:
     icon: default
     description: 학습 · 스트리밍·스케줄링·변환 계층과 데이터 품질 검사를 공부합니다.
 relatedProjects:
-  - sign-language-stt-analysis
-  - krgdb-genomic-database
+  - announcement-stt-analysis
+  - genomic-variant-analysis
   - hy-home-learned
 relatedEntries: []
 relatedExperiences:
@@ -80,4 +80,4 @@ url: /skills/data-and-analysis/
 
 학습 · 스트리밍·스케줄링·변환 계층과 데이터 품질 검사를 공부합니다.
 
-[관련 프로젝트](/projects/sign-language-stt-analysis/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[관련 프로젝트](/projects/announcement-stt-analysis/)

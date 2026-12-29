@@ -7,7 +7,7 @@ legacySlug: project-7
 title: "멀티 클라우드·온프레미스 모니터링"
 description: "환경마다 흩어진 상태 수집·대시보드·알림을 연결했습니다."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Observability"
 period: "2020.01–2024.09"
@@ -42,8 +42,6 @@ Node Exporter로 호스트 지표를, Blackbox Exporter로 외부에서 확인�
 
 ## 결과
 
-공개 프로필에는 모니터링 커버리지 300% 확대와 MTTR 30% 감소로 정리했습니다. 지표를 더 수집하는 데서 그치지 않고 이상을 발견한 뒤 대응할 수 있는 관제 흐름을 만드는 작업이었습니다.
-
-[공개 프로젝트 기록](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+모니터링 커버리지는 300% 늘고 MTTR은 30% 줄었습니다. 지표를 더 수집하는 데서 그치지 않고 이상을 발견한 뒤 대응할 수 있는 관제 흐름을 만드는 작업이었습니다.
 
 [전체 프로젝트](/projects/) · [경력](/about/experiences/)

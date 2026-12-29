@@ -20,7 +20,7 @@ url: /en/about/
 
 This is a personal blog about work, learning, and everyday life. Alongside development and operations notes, I want it to hold thoughts that come up while reading and things I have learned from travel and daily life.
 
-I have built backends in Python and Node.js and kept checking on and fixing the services after deployment. While developing a sign-language accessibility service, a content production platform, and a disaster alert system, I also handled their operations in cloud and on-premises environments.
+I have built backends in Python and Node.js and kept checking on and fixing the services after deployment. While developing an accessibility service, a content production platform, and a disaster alert system, I also handled their operations in cloud and on-premises environments.
 
 ## What I have worked on
 
@@ -32,10 +32,10 @@ Before that, I analyzed genomic data at a public health research institute from 
 
 [hy-home.docker](https://github.com/buenhyden/hy-home.docker) holds my home infrastructure, and [hy-home.k8s](https://github.com/buenhyden/hy-home.k8s) covers local Kubernetes and GitOps. I keep learning notes and experiment conditions in [hy-home.Learned](https://github.com/buenhyden/hy-home.Learned). Lately I have been studying data pipelines, AI tools, and web interfaces.
 
-The [career timeline](/en/about/experiences/) lists dates of employment and responsibilities, and [projects](/en/projects/) describe what I built and how it turned out. The [skills pages](/en/skills/) separate tools I used at work from ones I am learning on my own. Recent public activity is also on my [GitHub profile](https://github.com/buenhyden/buenhyden/blob/main/README.md).
+The [career timeline](/en/about/experiences/) lists dates of employment and responsibilities, and [projects](/en/projects/) describe what I built and how it turned out. The [skills pages](/en/skills/) separate tools I used at work from ones I am learning on my own.
 
 ## Education
 
-- M.S. in Life Science, March 2015–February 2017.
-- B.S. in Molecular Life Science, March 2007–February 2013.
-- Data analysis and machine learning program, August–December 2017.
+- M.S. in Life Science
+- B.S. in Molecular Life Science
+- Data analysis and machine learning program
