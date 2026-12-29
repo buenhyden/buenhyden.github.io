@@ -4,7 +4,7 @@ status: active
 locale: ko
 slug: experiences
 title: "경력"
-description: "접근성 서비스 기업의 백엔드·플랫폼 업무와 공공 보건 연구기관의 유전체 분석 경력을 정리했습니다."
+description: "접근성 서비스 기업의 백엔드·플랫폼·AI 연동·데이터·DevOps 업무와 공공 보건 연구기관의 유전체 분석 경력을 정리했습니다."
 date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
@@ -20,13 +20,15 @@ experiences:
   - id: accessibility-services-company
     track: career
     company: "접근성 서비스 기업"
-    designation: "개발팀 책임 — 백엔드·플랫폼·DevOps"
+    designation: "개발팀 책임 — 백엔드·플랫폼, AI 연동, 데이터, DevOps, FDE"
     working_period: "2018.05–2024.09"
     year: "2018–2024"
     responsibilities:
       - "Django·Flask·FastAPI·Express.js 기반 REST API와 콘텐츠 관리 백엔드를 개발했습니다."
       - "클라우드·온프레미스 환경, Kubernetes 배포, CI/CD와 모니터링을 구성했습니다."
-      - "음성·STT 데이터를 분석하고 접근성 서비스를 유지보수하며 장애 대응 절차를 문서화했습니다."
+      - "STT 엔진을 연동하고 음성·STT·발송 결과를 분석하는 ETL을 구축했습니다."
+      - "공공기관·전시 시설의 환경에 맞춰 서비스를 연동·배포·운영했습니다(FDE)."
+      - "접근성 서비스를 유지보수하며 장애 대응 절차를 문서화했습니다."
     relatedProjects:
       - incident-response-process
       - accessibility-translation-saas
@@ -43,6 +45,7 @@ experiences:
       - observability
       - modern-web
       - data-and-analysis
+      - ai
   - id: public-health-research-institute
     track: career
     company: "공공 보건 연구기관"
@@ -88,6 +91,19 @@ experiences:
       - ai
       - data-and-analysis
       - modern-web
+  - id: semantic-search-tools
+    track: personal
+    company: "AI 검색·지식 도구"
+    designation: "설계·개발"
+    working_period: "2026.11–현재"
+    year: "2026"
+    responsibilities:
+      - "vault-related-notes로 의미가 가까운 노트를 Qdrant 색인에서 찾아 보여 주는 Obsidian 플러그인을 만듭니다."
+      - "로컬 LLM과 임베딩·벡터 검색을 단어 검색과 결합한 지식 위키를 개발하고 있습니다."
+    relatedProjects: []
+    relatedSkills:
+      - ai
+      - backend-and-database
   - id: data-science-program
     track: study
     company: "데이터 사이언스 교육기관"
@@ -136,9 +152,12 @@ url: /about/experiences/
 - Django·Flask·FastAPI·Express.js로 관리 API와 서비스 연동을 개발했습니다.
 - Azure·NCP·온프레미스 환경의 배포와 CI/CD, Kubernetes 구성을 다뤘습니다.
 - OpenSearch 검색, Celery·Redis 비동기 처리와 데이터 동기화를 구현했습니다.
-- Prometheus·Grafana 모니터링, 장애 대응 매뉴얼, 음성·STT 분석을 통해 운영을 개선했습니다.
+- STT 엔진 연동과 음성·발송 결과 ETL로 인식 품질과 발송 오류를 분석했습니다.
+- MySQL·MongoDB 데이터를 모델링하고 MySQL → MariaDB 마이그레이션을 수행했습니다.
+- 공공기관·전시 시설별 접속 정책과 협력사 시스템 연동을 구현하고 현장 적용을 지원했습니다(FDE).
+- Prometheus·Grafana 모니터링과 장애 대응 매뉴얼로 운영을 개선했습니다.
 
-백엔드·플랫폼 경력은 6년 5개월입니다. 프로젝트별 역할과 성과는 [실무 프로젝트](/projects/)에서 볼 수 있습니다.
+이 회사에서의 개발 경력은 6년 5개월입니다. 프로젝트별 역할과 성과는 [실무 프로젝트](/projects/)에서 볼 수 있습니다.
 
 ## 공공 보건 연구기관 · 2014.01–2017.03
 
@@ -146,4 +165,4 @@ url: /about/experiences/
 
 ## 이후에 이어 가는 일
 
-Compose 홈 인프라와 로컬 Kubernetes·GitOps를 공개 저장소로 관리하고 있습니다. 데이터 파이프라인과 AI 도구, 웹 화면 학습도 함께 기록합니다. 구체적인 구성은 [개인 프로젝트](/projects/), 최근 활동은 [GitHub](https://github.com/buenhyden)에서 이어 볼 수 있습니다.
+Compose 홈 인프라와 로컬 Kubernetes·GitOps를 공개 저장소로 관리하고 있습니다. 로컬 LLM과 벡터 검색을 이용한 지식 도구도 만들고 있으며, 데이터 파이프라인과 AI 도구, 웹 화면 학습도 함께 기록합니다. 구체적인 구성은 [개인 프로젝트](/projects/), 최근 활동은 [GitHub](https://github.com/buenhyden)에서 이어 볼 수 있습니다.

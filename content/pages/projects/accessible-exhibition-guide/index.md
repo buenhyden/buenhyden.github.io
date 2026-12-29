@@ -12,7 +12,7 @@ draft: false
 domain: "Modern Web"
 period: "2020.07–2024.01"
 year: "2024"
-role: "콘텐츠 API·외부 키오스크 연동"
+role: "콘텐츠 API·키오스크 연동·현장 적용(FDE)"
 stack:
   - "Python"
   - "Django"

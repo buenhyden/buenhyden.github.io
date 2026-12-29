@@ -13,13 +13,13 @@ draft: false
 tiers:
   production:
     - "Pandas"
+    - "NumPy"
     - "Jupyter Notebook"
     - "Python ETL / Cron"
     - "Samtools"
     - "Linux Genomics Pipelines"
   personal:
     - "uv"
-    - "NumPy"
     - "Polars"
     - "Reproducible Experiment Notebooks"
   learning:
@@ -31,20 +31,24 @@ skills:
   - name: Pandas / Jupyter Notebook
     icon: python
     description: 실무 · 음성·STT 결과와 발송 오류를 분석하고 보고서를 정리했습니다.
+  - name: NumPy
+    icon: python
+    description: 실무 · 콘텐츠 제작 플랫폼 개발에서 사용했습니다.
   - name: Python / cron / ETL
     icon: python
     description: 실무 · 반복 수집·전처리·분석을 자동화하고 매칭 로직 개선에 연결했습니다.
   - name: Samtools / Linux
     icon: default
     description: 연구 · 유전체 데이터를 전처리하고 변이 빈도와 어노테이션을 다뤘습니다.
-  - name: NumPy / Polars
+  - name: Polars
     icon: default
-    description: 활용·학습 · 배열·테이블 처리와 변환 방식을 비교하며 익힙니다.
+    description: 활용·학습 · 테이블 처리와 변환 방식을 비교하며 익힙니다.
   - name: Kafka / Airflow / dbt
     icon: default
     description: 학습 · 스트리밍·스케줄링·변환 계층과 데이터 품질 검사를 공부합니다.
 relatedProjects:
   - announcement-stt-analysis
+  - content-platform-modernization
   - genomic-variant-analysis
   - hy-home-learned
 relatedEntries: []
@@ -64,6 +68,10 @@ url: /skills/data-and-analysis/
 
 실무 · 음성·STT 결과와 발송 오류를 분석하고 보고서를 정리했습니다.
 
+### NumPy
+
+실무 · 콘텐츠 제작 플랫폼 개발에서 사용했습니다.
+
 ### Python / cron / ETL
 
 실무 · 반복 수집·전처리·분석을 자동화하고 매칭 로직 개선에 연결했습니다.
@@ -72,9 +80,9 @@ url: /skills/data-and-analysis/
 
 연구 · 유전체 데이터를 전처리하고 변이 빈도와 어노테이션을 다뤘습니다.
 
-### NumPy / Polars
+### Polars
 
-활용·학습 · 배열·테이블 처리와 변환 방식을 비교하며 익힙니다.
+활용·학습 · 테이블 처리와 변환 방식을 비교하며 익힙니다.
 
 ### Kafka / Airflow / dbt
 

@@ -12,7 +12,7 @@ draft: false
 domain: "Observability"
 period: "2021.09–2022.02, 2022.09–2023.06"
 year: "2023"
-role: "Multi-Cloud & On-Premises Monitoring Lead"
+role: "Multi-Cloud & On-Premises Monitoring Lead (DevOps)"
 stack:
   - "Prometheus"
   - "Grafana"
@@ -38,10 +38,10 @@ I configured monitoring for Azure, NCP, and on-premises services in September 20
 
 ## Collection and alerting
 
-Node Exporter collected host metrics and Blackbox Exporter checked externally visible responses. Prometheus, Grafana, and Alertmanager connected collection, dashboards, and notifications. I also built the on-premises monitoring server.
+Node Exporter collected host metrics and Blackbox Exporter checked externally visible responses. Prometheus, Grafana, and Alertmanager connected collection, dashboards, and notifications. The clouds' own monitoring covered databases, search, and queues. I also built the on-premises monitoring server.
 
 ## Result
 
-Monitoring coverage grew by 300% and MTTR fell by 30%. Beyond collecting more metrics, the work built a monitoring flow that lets the team respond once something looks wrong.
+Monitoring coverage grew by 300%. Beyond collecting more metrics, the work built a monitoring flow that lets the team respond once something looks wrong. The shorter recovery time is covered in the [incident response process](/en/projects/incident-response-process/).
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)

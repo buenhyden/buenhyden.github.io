@@ -10,7 +10,7 @@ date: "2026-10-23T09:00:00+09:00"
 updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Modern Web"
-period: "2024.10–Present"
+period: "2026.02–Present"
 year: "2026"
 role: "Multi-Language Project Template Author"
 stack:

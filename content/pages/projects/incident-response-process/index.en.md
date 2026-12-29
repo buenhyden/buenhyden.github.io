@@ -38,6 +38,6 @@ I organized the process around detection, declaration, recovery, and improvement
 
 ## Result
 
-The work produced a company-wide response manual and recovery procedures. Recovery time fell by 30%. The figure belongs to this project; it does not mean every service or incident type would improve by the same amount.
+The work produced a company-wide response manual and recovery procedures. Recovery time (MTTR) fell by about 30%. The figure belongs to this project; it does not mean every service or incident type would improve by the same amount.
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)

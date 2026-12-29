@@ -12,7 +12,7 @@ draft: false
 domain: "Modern Web"
 period: "2020.07–2024.01"
 year: "2024"
-role: "Content API & Kiosk Integration Engineer"
+role: "Content API, Kiosk Integration & FDE"
 stack:
   - "Python"
   - "Django"

@@ -41,6 +41,6 @@ I classified incorrect and missing deliveries, corrected search and variable-sub
 
 ## Result
 
-Analysis lead time improved by 25%. I used the findings to fix the matching and delivery code instead of leaving them in reports.
+Analysis lead time improved by about 25%. I used the findings to fix the matching and delivery code instead of leaving them in reports.
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)
