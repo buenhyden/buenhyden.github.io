@@ -69,7 +69,7 @@ export default function TravelMaps({
             href={`https://www.openstreetmap.org/?mlat=${active.lat}&mlon=${active.lng}#map=14/${active.lat}/${active.lng}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-ink-secondary underline underline-offset-4"
+            className="inline-flex items-center font-mono text-xs text-ink-secondary underline underline-offset-4 pointer-coarse:min-h-11"
           >
             {active.lat.toFixed(3)}, {active.lng.toFixed(3)} ↗
           </a>
