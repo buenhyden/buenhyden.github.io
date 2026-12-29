@@ -12,7 +12,7 @@ draft: false
 domain: "Infra & Platform"
 period: "2023.04–2024.09"
 year: "2024"
-role: "API 설계·NCP Kubernetes 배포 리드"
+role: "API 설계·NCP Kubernetes 배포 리드·기관별 적용(FDE)"
 featuredRank: 1
 stack:
   - "Python"
@@ -37,7 +37,7 @@ weight: 2
 url: /projects/accessibility-translation-saas/
 ---
 
-문장을 이용자에게 맞는 접근성 콘텐츠로 바꿔 제공하는 공공 서비스입니다. 2023년 4월부터 2024년 9월까지 이 서비스의 백엔드와 플랫폼을 개발했습니다. 콘텐츠·사용자·서비스 관리 API, 콘텐츠 데이터 전송 서버와 Swagger 문서가 담당 범위였습니다.
+문장을 이용자에게 맞는 접근성 콘텐츠로 바꿔 제공하는 공공 서비스입니다. 2023년 4월부터 2024년 9월까지 이 서비스의 백엔드와 플랫폼을 개발했습니다. 콘텐츠·사용자·서비스 관리 API, 콘텐츠 데이터 전송 서버와 Swagger 문서가 담당 범위였습니다. 기관별로 테넌시와 접속 정책을 나누고, 외부 호출 실패가 번지지 않도록 시간 제한과 서킷 브레이커를 구현했습니다.
 
 ## 배포 환경
 

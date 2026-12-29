@@ -12,7 +12,7 @@ draft: false
 domain: "Infra & Platform"
 period: "2023.04–2024.09"
 year: "2024"
-role: "API Design & NCP Kubernetes Delivery Lead"
+role: "API Design & NCP Kubernetes Delivery Lead, FDE"
 featuredRank: 1
 stack:
   - "Python"
@@ -37,7 +37,7 @@ weight: 2
 url: /en/projects/accessibility-translation-saas/
 ---
 
-From April 2023 to September 2024, I developed the backend and platform for a public service that turns text into accessible content. My work covered content, user, and service APIs, content delivery, and Swagger documentation.
+From April 2023 to September 2024, I developed the backend and platform for a public service that turns text into accessible content. My work covered content, user, and service APIs, content delivery, and Swagger documentation. I separated tenancy and access policies for each institution, and implemented timeouts and a circuit breaker so that failed external calls would not spread.
 
 ## Delivery environment
 

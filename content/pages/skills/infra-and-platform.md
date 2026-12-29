@@ -18,6 +18,8 @@ tiers:
     - "Kubernetes / NKS"
     - "Docker"
     - "NCP DevTools"
+    - "GitHub Actions"
+    - "k6"
   personal:
     - "Docker Compose"
     - "k3d"
@@ -26,7 +28,6 @@ tiers:
     - "Traefik"
     - "OpenBao"
     - "External Secrets"
-    - "GitHub Actions"
   learning:
     - "Multi-Cluster GitOps"
     - "Service Mesh"

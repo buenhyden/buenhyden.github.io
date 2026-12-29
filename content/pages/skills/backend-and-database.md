@@ -20,6 +20,7 @@ tiers:
     - "Express.js"
     - "Sequelize"
     - "MySQL"
+    - "MariaDB"
     - "MongoDB"
     - "Celery / Redis"
     - "OpenSearch"
@@ -41,9 +42,9 @@ skills:
   - name: Node.js / Express.js / Sequelize
     icon: default
     description: 실무 · 콘텐츠 API와 데이터 접근 로직을 구현하고 Django API를 리팩터링했습니다.
-  - name: MySQL / MongoDB
+  - name: MySQL / MariaDB / MongoDB
     icon: mysql
-    description: 실무 · 콘텐츠·발송·서비스 데이터의 저장 모델과 조회·갱신 로직을 다뤘습니다.
+    description: 실무 · 콘텐츠·발송·서비스 데이터의 저장 모델과 조회·갱신 로직을 다뤘습니다. MySQL에서 MariaDB로 마이그레이션했습니다.
   - name: Celery / Redis
     icon: redis
     description: 실무 · 제작 플랫폼의 비동기 작업과 캐싱에 사용했습니다.
@@ -82,9 +83,9 @@ url: /skills/backend-and-database/
 
 실무 · 콘텐츠 API와 데이터 접근 로직을 구현하고 Django API를 리팩터링했습니다.
 
-### MySQL / MongoDB
+### MySQL / MariaDB / MongoDB
 
-실무 · 콘텐츠·발송·서비스 데이터의 저장 모델과 조회·갱신 로직을 다뤘습니다.
+실무 · 콘텐츠·발송·서비스 데이터의 저장 모델과 조회·갱신 로직을 다뤘습니다. MySQL에서 MariaDB로 마이그레이션했습니다.
 
 ### Celery / Redis
 

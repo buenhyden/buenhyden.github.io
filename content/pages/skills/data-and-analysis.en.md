@@ -13,13 +13,13 @@ draft: false
 tiers:
   production:
     - "Pandas"
+    - "NumPy"
     - "Jupyter Notebook"
     - "Python ETL / Cron"
     - "Samtools"
     - "Linux Genomics Pipelines"
   personal:
     - "uv"
-    - "NumPy"
     - "Polars"
     - "Reproducible Experiment Notebooks"
   learning:
@@ -28,7 +28,7 @@ tiers:
     - "dbt"
     - "Data Quality Contracts"
 skills:
-  - name: Pandas / Jupyter Notebook
+  - name: Pandas / NumPy / Jupyter Notebook
     icon: python
     description: Professional · Analyzed audio/STT output and delivery errors and prepared reports.
   - name: Python / cron / ETL
@@ -37,9 +37,9 @@ skills:
   - name: Samtools / Linux
     icon: default
     description: Research · Preprocessed genomic data and worked with variant frequencies and annotation.
-  - name: NumPy / Polars
+  - name: Polars
     icon: default
-    description: Use and learning · Comparing array and table processing and transformation approaches.
+    description: Use and learning · Comparing table processing and transformation approaches.
   - name: Kafka / Airflow / dbt
     icon: default
     description: Learning · Studying streaming, scheduling, transformation layers, and data quality checks.
@@ -60,7 +60,7 @@ url: /en/skills/data-and-analysis/
 
 In genomic research I analyzed variants; in service work I compared audio, STT output, and delivery results. Experience automating recurring analysis now informs my study of ingestion, transformation, and validation boundaries.
 
-### Pandas / Jupyter Notebook
+### Pandas / NumPy / Jupyter Notebook
 
 Professional · Analyzed audio/STT output and delivery errors and prepared reports.
 
@@ -72,9 +72,9 @@ Professional · Automated recurring collection, preprocessing, and analysis to i
 
 Research · Preprocessed genomic data and worked with variant frequencies and annotation.
 
-### NumPy / Polars
+### Polars
 
-Use and learning · Comparing array and table processing and transformation approaches.
+Use and learning · Comparing table processing and transformation approaches.
 
 ### Kafka / Airflow / dbt
 

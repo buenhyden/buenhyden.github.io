@@ -12,7 +12,7 @@ draft: false
 domain: "Backend & Database"
 period: "2021.07–2024.09"
 year: "2024"
-role: "서비스 백엔드 개선·운영 유지보수"
+role: "백엔드 개선·STT 연동·현장 적용(FDE)"
 stack:
   - "Python"
   - "Flask"
@@ -41,6 +41,6 @@ STT 엔진 변경에 맞춰 연동 코드를 수정하고 콘텐츠 매칭 서�
 
 ## 운영 결과
 
-발송 오류율은 75% 줄고 서비스 규모는 5배로 커졌습니다. [음성·STT 분석 작업](/projects/announcement-stt-analysis/)은 이 서비스의 오류 원인을 분류하고 매칭 로직을 개선하기 위해 함께 진행한 일입니다.
+오·미발송률은 약 75% 줄고 서비스 규모는 5배로 커졌습니다. [음성·STT 분석 작업](/projects/announcement-stt-analysis/)은 이 서비스의 오류 원인을 분류하고 매칭 로직을 개선하기 위해 함께 진행한 일입니다.
 
 [전체 프로젝트](/projects/) · [경력](/about/experiences/)

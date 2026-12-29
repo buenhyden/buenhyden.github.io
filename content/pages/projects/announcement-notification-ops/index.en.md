@@ -12,7 +12,7 @@ draft: false
 domain: "Backend & Database"
 period: "2021.07–2024.09"
 year: "2024"
-role: "Service Backend & Operations Maintainer"
+role: "Service Backend, STT Integration & FDE"
 stack:
   - "Python"
   - "Flask"
@@ -41,6 +41,6 @@ I updated integrations as STT engines changed, maintained matching services, and
 
 ## Outcome
 
-Delivery errors fell by 75% and the service grew to five times its size. The [audio and STT analysis work](/en/projects/announcement-stt-analysis/) helped classify errors and improve the same service's matching logic.
+Incorrect and missed deliveries fell by about 75% and the service grew to five times its size. The [audio and STT analysis work](/en/projects/announcement-stt-analysis/) helped classify errors and improve the same service's matching logic.
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)

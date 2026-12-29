@@ -20,6 +20,7 @@ tiers:
     - "Express.js"
     - "Sequelize"
     - "MySQL"
+    - "MariaDB"
     - "MongoDB"
     - "Celery / Redis"
     - "OpenSearch"
@@ -41,9 +42,9 @@ skills:
   - name: Node.js / Express.js / Sequelize
     icon: default
     description: Professional · Implemented content APIs and data-access logic, and refactored Django APIs.
-  - name: MySQL / MongoDB
+  - name: MySQL / MariaDB / MongoDB
     icon: mysql
-    description: Professional · Worked on persistence models and read/write logic for content, delivery, and service data.
+    description: Professional · Worked on persistence models and read/write logic for content, delivery, and service data. Migrated from MySQL to MariaDB.
   - name: Celery / Redis
     icon: redis
     description: Professional · Used for asynchronous jobs and caching in the production platform.
@@ -82,9 +83,9 @@ Professional · Developed and maintained APIs connecting audio, STT, and content
 
 Professional · Implemented content APIs and data-access logic, and refactored Django APIs.
 
-### MySQL / MongoDB
+### MySQL / MariaDB / MongoDB
 
-Professional · Worked on persistence models and read/write logic for content, delivery, and service data.
+Professional · Worked on persistence models and read/write logic for content, delivery, and service data. Migrated from MySQL to MariaDB.
 
 ### Celery / Redis
 
