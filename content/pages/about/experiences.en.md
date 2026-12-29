@@ -6,7 +6,7 @@ slug: experiences
 title: "Career"
 description: "Backend/platform work at an accessibility services company and genomic analysis at a public health research institute."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tracks:
   - career
@@ -88,9 +88,9 @@ experiences:
       - ai
       - data-and-analysis
       - modern-web
-  - id: fastcampus-data-science
+  - id: data-science-program
     track: study
-    company: "Fast Campus Data Science School (6th cohort)"
+    company: "Data science training provider"
     designation: "Intensive Data Analysis & Machine Learning Program"
     working_period: "2017.08–2017.12"
     year: "2017"
@@ -100,9 +100,9 @@ experiences:
     relatedSkills:
       - data-and-analysis
       - ai
-  - id: hanyang-ms-life-science
+  - id: ms-life-science
     track: study
-    company: "Hanyang University (Seoul)"
+    company: "Graduate school"
     designation: "M.S. in Life Science"
     working_period: "2015.03–2017.02"
     year: "2015–2017"
@@ -112,9 +112,9 @@ experiences:
       - krgdb-genomic-database
     relatedSkills:
       - data-and-analysis
-  - id: hanyang-bs-molecular-life-science
+  - id: bs-molecular-life-science
     track: study
-    company: "Hanyang University (ERICA)"
+    company: "University"
     designation: "B.S. in Molecular Life Science"
     working_period: "2007.03–2013.02"
     year: "2007–2013"

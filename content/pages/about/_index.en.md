@@ -6,7 +6,7 @@ slug: about
 title: "About"
 description: "Work, study, and everyday life, with notes on the projects along the way."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 antiHarvestContact:
   obfuscatedEmail: true
@@ -36,6 +36,6 @@ The [career timeline](/en/about/experiences/) lists dates of employment and resp
 
 ## Education
 
-- M.S. in Life Science, Hanyang University (Seoul), March 2015–February 2017.
-- B.S. in Molecular Life Science, Hanyang University (ERICA), March 2007–February 2013.
-- Fast Campus Data Science School (6th cohort), August–December 2017.
+- M.S. in Life Science, March 2015–February 2017.
+- B.S. in Molecular Life Science, March 2007–February 2013.
+- Data analysis and machine learning program, August–December 2017.

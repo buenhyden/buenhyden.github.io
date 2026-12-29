@@ -6,7 +6,7 @@ slug: experiences
 title: "경력"
 description: "접근성 서비스 기업의 백엔드·플랫폼 업무와 공공 보건 연구기관의 유전체 분석 경력을 정리했습니다."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tracks:
   - career
@@ -88,9 +88,9 @@ experiences:
       - ai
       - data-and-analysis
       - modern-web
-  - id: fastcampus-data-science
+  - id: data-science-program
     track: study
-    company: "패스트캠퍼스 데이터 사이언스 School 6기"
+    company: "데이터 사이언스 교육기관"
     designation: "데이터 분석·머신러닝 집중 과정"
     working_period: "2017.08–2017.12"
     year: "2017"
@@ -100,9 +100,9 @@ experiences:
     relatedSkills:
       - data-and-analysis
       - ai
-  - id: hanyang-ms-life-science
+  - id: ms-life-science
     track: study
-    company: "한양대학교 서울캠퍼스 대학원"
+    company: "대학원"
     designation: "생명과학 석사"
     working_period: "2015.03–2017.02"
     year: "2015–2017"
@@ -112,9 +112,9 @@ experiences:
       - krgdb-genomic-database
     relatedSkills:
       - data-and-analysis
-  - id: hanyang-bs-molecular-life-science
+  - id: bs-molecular-life-science
     track: study
-    company: "한양대학교 ERICA캠퍼스"
+    company: "대학교"
     designation: "분자생명과학 학사"
     working_period: "2007.03–2013.02"
     year: "2007–2013"
