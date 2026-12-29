@@ -6,12 +6,14 @@ slug: schema-evolution-compatibility
 title: 필드 하나를 바꿔도 소비자는 동시에 바뀌지 않는다
 description: 스키마 호환성의 방향을 정리하고, 과거 데이터와 애플리케이션 의미를 따로 확인해야 하는 이유를 설명합니다.
 date: "2026-12-25"
+updated: "2026-12-29"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-08
 content_kind: reference
 content_subkind: concept-reference
+techDomain: architecture
 categories:
   - dev
 tags:

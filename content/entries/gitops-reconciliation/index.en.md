@@ -6,12 +6,14 @@ slug: gitops-reconciliation
 title: When the State in Git Diverges from the Cluster
 description: Separates what automated sync, selfHeal, and prune each control, and what to verify separately during progressive delivery and rollbacks.
 date: "2026-12-29"
+updated: "2026-12-29"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-09
 content_kind: reference
 content_subkind: concept-reference
+techDomain: infra
 categories:
   - dev
 tags:
@@ -58,9 +60,10 @@ You cannot use Argo CD's built-in rollback feature while automated sync is enabl
 
 When an automated sync fails, Argo CD retries it up to five times by default. If it still fails, Argo CD does not start another automated sync for the same commit and parameters. That is why you also need alerts that surface sync failures.
 
-A Git revert only restores manifests; it does not undo a database migration that already ran or restore deleted data. When a change touches persistent data, prepare a separate recovery procedure. This article does not include logs from an actual cluster sync or canary verification.
+A Git revert only restores manifests; it does not undo a database migration that already ran or restore deleted data. When a change touches persistent data, prepare a separate recovery procedure. No cluster sync or canary verification was run for this article.
 
 ## References
 
 - [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
 - [Argo Rollouts · Analysis](https://argoproj.github.io/argo-rollouts/features/analysis/)
+- [Argo CD 3.6.7 · appcontroller.go](https://github.com/argoproj/argo-cd/blob/v3.6.7/controller/appcontroller.go#L2725)
