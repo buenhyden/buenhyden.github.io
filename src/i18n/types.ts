@@ -36,30 +36,24 @@ export interface BlogDictionary {
   >;
   home: {
     storyLink: string;
-    heroKicker: string;
     heroTitle: string;
     heroDescription: string;
     heroPrimaryCta: string;
     heroSecondaryCta: string;
     heroDayAlt: string;
-    scrollCue: string;
     heroNightAlt: string;
-    scrollCueSub: string;
     featuredHeading: string;
     pickedHeading: string;
     profileGuide: string;
     viewAllArchive: string;
-    seriesKicker: string;
     seriesHeading: string;
     /** Follows the number directly, so it carries its own space. */
     seriesPartsSuffix: string;
     seriesStart: string;
     seriesContents: string;
     seriesRoute: string;
-    featuredProjectsKicker: string;
     featuredProjectsHeading: string;
     viewAllProjects: string;
-    portalsKicker: string;
     portalsHeading: string;
     /** What a screen reader calls this kind of region. */
     carouselLabel: string;
