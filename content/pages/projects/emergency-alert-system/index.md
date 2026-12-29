@@ -15,6 +15,8 @@ year: "2022"
 role: "CAP XML 수신·알림 백엔드 개발"
 stack:
   - "Python"
+  - "Django"
+  - "Django REST Framework"
   - "Requests"
   - "Pandas"
   - "MySQL"

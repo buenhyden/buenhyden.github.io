@@ -13,13 +13,13 @@ draft: false
 tiers:
   production:
     - "Pandas"
+    - "NumPy"
     - "Jupyter Notebook"
     - "Python ETL / Cron"
     - "Samtools"
     - "Linux Genomics Pipelines"
   personal:
     - "uv"
-    - "NumPy"
     - "Polars"
     - "Reproducible Experiment Notebooks"
   learning:
@@ -31,20 +31,24 @@ skills:
   - name: Pandas / Jupyter Notebook
     icon: python
     description: Professional · Analyzed audio/STT output and delivery errors and prepared reports.
+  - name: NumPy
+    icon: python
+    description: Professional · Used in development of the content production platform.
   - name: Python / cron / ETL
     icon: python
     description: Professional · Automated recurring collection, preprocessing, and analysis to inform matching changes.
   - name: Samtools / Linux
     icon: default
     description: Research · Preprocessed genomic data and worked with variant frequencies and annotation.
-  - name: NumPy / Polars
+  - name: Polars
     icon: default
-    description: Use and learning · Comparing array and table processing and transformation approaches.
+    description: Use and learning · Comparing table processing and transformation approaches.
   - name: Kafka / Airflow / dbt
     icon: default
     description: Learning · Studying streaming, scheduling, transformation layers, and data quality checks.
 relatedProjects:
   - announcement-stt-analysis
+  - content-platform-modernization
   - genomic-variant-analysis
   - hy-home-learned
 relatedEntries: []
@@ -64,6 +68,10 @@ In genomic research I analyzed variants; in service work I compared audio, STT o
 
 Professional · Analyzed audio/STT output and delivery errors and prepared reports.
 
+### NumPy
+
+Professional · Used in development of the content production platform.
+
 ### Python / cron / ETL
 
 Professional · Automated recurring collection, preprocessing, and analysis to inform matching changes.
@@ -72,9 +80,9 @@ Professional · Automated recurring collection, preprocessing, and analysis to i
 
 Research · Preprocessed genomic data and worked with variant frequencies and annotation.
 
-### NumPy / Polars
+### Polars
 
-Use and learning · Comparing array and table processing and transformation approaches.
+Use and learning · Comparing table processing and transformation approaches.
 
 ### Kafka / Airflow / dbt
 

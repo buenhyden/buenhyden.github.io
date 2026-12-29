@@ -20,7 +20,9 @@ stack:
   - "Django REST Framework"
   - "Celery"
   - "Redis"
+  - "NumPy"
   - "MySQL"
+  - "MariaDB"
   - "MongoDB"
   - "OpenSearch"
   - "Azure"
@@ -40,7 +42,7 @@ url: /projects/content-platform-modernization/
 
 ## 검색과 작업 처리
 
-OpenSearch 검색과 데이터베이스·검색엔진 간 동기화를 구현했습니다. Celery와 Redis를 이용한 비동기 처리, API 문서화, 테스트 환경 구성도 함께 맡았습니다. 데이터가 저장된 상태와 검색에 나타나는 상태를 구분해 다루는 작업이었습니다.
+OpenSearch 검색과 데이터베이스·검색엔진 간 동기화를 구현했습니다. Celery와 Redis를 이용한 비동기 처리, API 문서화, 테스트 환경 구성도 함께 맡았습니다. 데이터베이스는 정규화하고 MySQL에서 MariaDB로 마이그레이션했습니다. 데이터가 저장된 상태와 검색에 나타나는 상태를 구분해 다루는 작업이었습니다.
 
 ## 결과와 후속 상태
 

@@ -18,6 +18,8 @@ tiers:
     - "Kubernetes / NKS"
     - "Docker"
     - "NCP DevTools"
+    - "GitHub Actions"
+    - "k6"
   personal:
     - "Docker Compose"
     - "k3d"
@@ -26,7 +28,6 @@ tiers:
     - "Traefik"
     - "OpenBao"
     - "External Secrets"
-    - "GitHub Actions"
   learning:
     - "Multi-Cluster GitOps"
     - "Service Mesh"
@@ -40,7 +41,7 @@ skills:
     description: Professional and personal · Built internal test environments; use include and explicit profiles for homelab service combinations.
   - name: Kubernetes / NKS
     icon: kubernetes
-    description: Professional · Deployed microservices on NKS and worked with HPA, PodDisruptionBudgets (PDB), and pod spreading.
+    description: Professional · Deployed microservices on NKS and worked with HPA, PodDisruptionBudgets (PDB), pod spreading, and canary and blue-green deployments.
   - name: NCP DevTools / GitHub Actions
     icon: default
     description: Professional and personal · Automated build/delivery flows and repository-structure checks.
@@ -80,7 +81,7 @@ Professional and personal · Built internal test environments; use include and e
 
 ### Kubernetes / NKS
 
-Professional · Deployed microservices on NKS and worked with HPA, PodDisruptionBudgets (PDB), and pod spreading.
+Professional · Deployed microservices on NKS and worked with HPA, PodDisruptionBudgets (PDB), pod spreading, and canary and blue-green deployments.
 
 ### NCP DevTools / GitHub Actions
 
