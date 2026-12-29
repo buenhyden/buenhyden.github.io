@@ -8,7 +8,7 @@ domainName: "Data & Analysis"
 title: "Data analysis and pipelines"
 description: "In genomic research I analyzed variants; in service work I compared audio, STT output, and delivery results"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -44,8 +44,8 @@ skills:
     icon: default
     description: Learning · Studying streaming, scheduling, transformation layers, and data quality checks.
 relatedProjects:
-  - sign-language-stt-analysis
-  - krgdb-genomic-database
+  - announcement-stt-analysis
+  - genomic-variant-analysis
   - hy-home-learned
 relatedEntries: []
 relatedExperiences:
@@ -80,4 +80,4 @@ Use and learning · Comparing array and table processing and transformation appr
 
 Learning · Studying streaming, scheduling, transformation layers, and data quality checks.
 
-[Related project](/en/projects/sign-language-stt-analysis/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[Related project](/en/projects/announcement-stt-analysis/)

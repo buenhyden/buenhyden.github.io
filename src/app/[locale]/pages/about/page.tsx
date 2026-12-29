@@ -75,7 +75,10 @@ export default async function AboutPage({
         manifest={manifest}
         page={bundle.about}
         emailParts={author.antiHarvesting.emailParts}
-        experiences={bundle.experiences}
+        // The page data must not carry the dates of the studies either.
+        experiences={bundle.experiences.filter(
+          ({ track }) => track === "career",
+        )}
       />
     </>
   );

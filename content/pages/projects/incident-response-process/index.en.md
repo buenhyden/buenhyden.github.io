@@ -7,7 +7,7 @@ legacySlug: project-1
 title: "Incident response process"
 description: "A response procedure that set who makes the calls and what gets recovered first once an incident is declared."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Observability"
 period: "2023.01–2024.09"
@@ -38,8 +38,6 @@ I organized the process around detection, declaration, recovery, and improvement
 
 ## Result
 
-The work produced a company-wide response manual and recovery procedures. My public profile records a 30% reduction in recovery time for this work. The figure belongs to this project; it does not mean every service or incident type would improve by the same amount.
-
-[Public project record](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+The work produced a company-wide response manual and recovery procedures. Recovery time fell by 30%. The figure belongs to this project; it does not mean every service or incident type would improve by the same amount.
 
 [All projects](/en/projects/) · [Career](/en/about/experiences/)

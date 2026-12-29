@@ -8,7 +8,7 @@ domainName: "AI & Agents"
 title: "AI tools and agent study"
 description: "My current study covers local model execution, retrieval, tool connections, and agent scope"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -71,4 +71,4 @@ Learning · Exploring model use, inference, and serving fundamentals.
 
 Personal · Connect requirements, scope, and verification records, with provider-specific entry points.
 
-[Related project](/en/projects/hy-home-learned/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[Related project](/en/projects/hy-home-learned/)

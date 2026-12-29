@@ -7,7 +7,7 @@ legacySlug: project-1
 title: "장애 대응 프로세스 구축"
 description: "장애를 선언한 뒤 누가 판단하고 무엇부터 복구할지 정한 대응 절차입니다."
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 domain: "Observability"
 period: "2023.01–2024.09"
@@ -38,8 +38,6 @@ url: /projects/incident-response-process/
 
 ## 남긴 결과
 
-전사 장애 대응 매뉴얼과 복구 절차를 마련했습니다. 공개 프로필에 정리한 결과는 복구 시간 30% 단축입니다. 이 수치는 해당 업무의 성과 기록입니다. 모든 서비스나 장애 유형에 같은 개선 폭을 적용한다는 뜻은 아닙니다.
-
-[공개 프로젝트 기록](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+전사 장애 대응 매뉴얼과 복구 절차를 마련했습니다. 그 결과 복구 시간이 30% 줄었습니다. 이 수치는 해당 업무의 성과 기록입니다. 모든 서비스나 장애 유형에 같은 개선 폭을 적용한다는 뜻은 아닙니다.
 
 [전체 프로젝트](/projects/) · [경력](/about/experiences/)

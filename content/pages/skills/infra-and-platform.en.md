@@ -8,7 +8,7 @@ domainName: "Infra & Platform"
 title: "Cloud and platform"
 description: "My professional work covered service environments and delivery on Azure, NCP, and NHN Cloud"
 date: "2026-10-23T09:00:00+09:00"
-updated: "2026-10-23T09:00:00+09:00"
+updated: "2026-12-29T09:00:00+09:00"
 draft: false
 tiers:
   production:
@@ -51,7 +51,7 @@ skills:
     icon: default
     description: Personal · Work on the connection between an external secret store and Kubernetes.
 relatedProjects:
-  - avatar-sign-language-saas
+  - accessibility-translation-saas
   - content-platform-modernization
   - incident-response-process
   - multi-cloud-observability
@@ -94,4 +94,4 @@ Personal · Manage a local multi-node cluster and App-of-Apps/ApplicationSet dec
 
 Personal · Work on the connection between an external secret store and Kubernetes.
 
-[Related project](/en/projects/hy-home-docker/) · [GitHub](https://github.com/buenhyden/buenhyden/blob/main/README.md)
+[Related project](/en/projects/hy-home-docker/)

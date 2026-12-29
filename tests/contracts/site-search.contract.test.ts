@@ -17,13 +17,13 @@ const MONITORING = ["project:multi-cloud-observability"];
 const PROMETHEUS = [
   ...MONITORING,
   "skill:observability",
-  "project:barrier-free-smart-exhibition",
+  "project:accessible-exhibition-guide",
 ];
 const INCIDENT = ["project:incident-response-process", "skill:observability"];
-const GENOME = ["project:krgdb-genomic-database"];
+const GENOME = ["project:genomic-variant-analysis"];
 const KUBERNETES = [
   "project:hy-home-k8s",
-  "project:avatar-sign-language-saas",
+  "project:accessibility-translation-saas",
   "skill:infra-and-platform",
 ];
 
@@ -41,7 +41,7 @@ const JUDGED: [kind: string, query: string, good: string[]][] = [
   ["particle", "채점기마다", ["entry:llm-evaluation-graders-regression"]],
   ["spaces", "에이전트메모리", MEMORY],
   ["spaces", "장애대응", INCIDENT],
-  ["spaces", "수어 번역", ["project:avatar-sign-language-saas"]],
+  ["spaces", "접근성번역", ["project:accessibility-translation-saas"]],
   [
     "spaces",
     "홈인프라",
