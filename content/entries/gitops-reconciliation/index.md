@@ -6,12 +6,14 @@ slug: gitops-reconciliation
 title: Git에 적은 상태와 클러스터가 어긋났을 때
 description: 동기화·selfHeal·prune 설정이 각각 맡는 일과, 점진적 배포와 되돌리기에서 따로 확인할 것을 구분합니다.
 date: "2026-12-29"
+updated: "2026-12-29"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-09
 content_kind: reference
 content_subkind: concept-reference
+techDomain: infra
 categories:
   - dev
 tags:
@@ -58,9 +60,10 @@ Git에는 `replicas: 3`이 적혀 있는데 누군가 `kubectl`로 5개까지 �
 
 자동 동기화가 실패하면 Argo CD는 기본적으로 다섯 번까지 다시 시도한다. 그래도 실패하면 같은 커밋과 파라미터로는 자동 동기화를 새로 시작하지 않는다. 그래서 동기화 실패를 알려 줄 알림도 필요하다.
 
-Git revert는 매니페스트를 되돌릴 뿐, 이미 실행한 데이터베이스 마이그레이션이나 지워진 데이터를 되살리지 않는다. 데이터 변경이 있으면 복구 절차를 따로 준비한다. 실제 클러스터 동기화나 카나리 검증을 수행한 기록은 이 글에 포함하지 않는다.
+Git revert는 매니페스트를 되돌릴 뿐, 이미 실행한 데이터베이스 마이그레이션이나 지워진 데이터를 되살리지 않는다. 데이터 변경이 있으면 복구 절차를 따로 준비한다. 이 글을 쓰면서 클러스터 동기화나 카나리 검증을 실행하지는 않았다.
 
 ## References
 
 - [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
 - [Argo Rollouts · Analysis](https://argoproj.github.io/argo-rollouts/features/analysis/)
+- [Argo CD 3.6.7 · appcontroller.go](https://github.com/argoproj/argo-cd/blob/v3.6.7/controller/appcontroller.go#L2725)
