@@ -228,7 +228,7 @@ export function HomeLandingView({
           </section>
         )}
 
-        {/* 4. Picked entries */}
+        {/* 4. Picked entries: three on a phone, all six from `md` */}
         {picked.length > 0 && (
           <section aria-labelledby="home-picked-heading" className="mb-14">
             <div className={HEADING_ROW}>
@@ -243,7 +243,7 @@ export function HomeLandingView({
                 <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 max-md:*:nth-[n+4]:hidden md:grid-cols-2 lg:grid-cols-3">
               {picked.map((entry) => (
                 <EntryCard key={entry.slug} {...cardOf(entry)} />
               ))}
@@ -251,8 +251,8 @@ export function HomeLandingView({
           </section>
         )}
 
-        {/* 5. Profile */}
-        <section aria-labelledby="home-projects-heading">
+        {/* 5. Profile. The wider gap parts it from the reading above. */}
+        <section aria-labelledby="home-projects-heading" className="mt-20">
           <div className={HEADING_ROW}>
             <h2
               id="home-projects-heading"

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.20.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.19.0...buenhyden.github.io-v0.20.0) (2026-12-29)
+
+
+### Features
+
+* **blog:** give empty topics a quiet page and shorten the interface texts ([263fc2e](https://github.com/buenhyden/buenhyden.github.io/commit/263fc2ed328dd6dc85b65ffa3d89a41b5935cb97))
+* **blog:** give empty topics a quiet page and shorten the interface texts ([9175929](https://github.com/buenhyden/buenhyden.github.io/commit/9175929ae7c2c43e12d385a18ebac2c085d61549))
+* **blog:** update the design system to 3.16.3 ([28806f0](https://github.com/buenhyden/buenhyden.github.io/commit/28806f0b660a4c369aa5936d078c49515c898d12))
+* **blog:** update the design system to 3.16.3 ([f38ef94](https://github.com/buenhyden/buenhyden.github.io/commit/f38ef9403858949c456e46ca4d6a307d4079c772)), refs [#308](https://github.com/buenhyden/buenhyden.github.io/issues/308)
+
 ## [0.19.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.18.1...buenhyden.github.io-v0.19.0) (2026-12-29)
 
 

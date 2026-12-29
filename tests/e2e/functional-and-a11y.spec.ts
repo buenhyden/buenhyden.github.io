@@ -281,11 +281,11 @@ test.describe("Functional flows", () => {
   test("the profile menu shows the current page on a phone", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 375, height: 800 });
+    await page.setViewportSize({ width: 320, height: 800 });
     await page.goto("/ko/pages/skills/");
     const menu = page.getByRole("navigation", { name: "프로필과 작업" });
     await expect(menu.getByRole("link")).toHaveCount(4);
-    // The row is wider than the phone, so it must have scrolled to its last page.
+    // The row is wider than a narrow phone, so it must have scrolled to its last page.
     await expect(menu.getByRole("link").first()).not.toBeInViewport({
       ratio: 1,
     });
@@ -473,7 +473,7 @@ test.describe("Functional flows", () => {
       if (width < 1024) await expect(jump).toBeHidden();
 
       await page
-        .getByRole("group", { name: "경력 및 연대기" })
+        .getByRole("group", { name: "경력" })
         .getByRole("button", { name: /^실무/ })
         .click();
       await expect(page).toHaveURL(/\?track=career/);
