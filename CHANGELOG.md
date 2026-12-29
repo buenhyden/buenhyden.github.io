@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.18.0...buenhyden.github.io-v0.18.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **blog:** draw the letters of the tab icon as a path ([6dc5ec6](https://github.com/buenhyden/buenhyden.github.io/commit/6dc5ec67af95b077acf6a2d9a22f8ae31123e759))
+* **blog:** draw the letters of the tab icon as a path ([cd1e200](https://github.com/buenhyden/buenhyden.github.io/commit/cd1e200a9d067bfd440d80c4679f1116f5cac5c5))
+
 ## [0.18.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.17.0...buenhyden.github.io-v0.18.0) (2026-12-29)
 
 
