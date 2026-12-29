@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.21.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.20.0...buenhyden.github.io-v0.21.0) (2026-12-29)
+
+
+### Features
+
+* **blog:** update the design system to 3.16.4 ([a6d33dc](https://github.com/buenhyden/buenhyden.github.io/commit/a6d33dca36c07a0a7c01d39c3c4edb0dfa813cfb))
+* **blog:** update the design system to 3.16.4 ([04d9b06](https://github.com/buenhyden/buenhyden.github.io/commit/04d9b06d1faf8e361089bc1ea0faacf0f95b85c0)), refs [#316](https://github.com/buenhyden/buenhyden.github.io/issues/316)
+
+
+### Bug Fixes
+
+* **blog:** make the tag links under an entry 44px high on touch screens ([d62063d](https://github.com/buenhyden/buenhyden.github.io/commit/d62063db75a4625bcc34964499d58550fee38722))
+* **blog:** make the tag links under an entry 44px high on touch screens ([93a5146](https://github.com/buenhyden/buenhyden.github.io/commit/93a5146f804f7cb37a591161e2509f2cd376b927))
+
 ## [0.20.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.19.0...buenhyden.github.io-v0.20.0) (2026-12-29)
 
 
