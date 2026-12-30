@@ -152,7 +152,7 @@ export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
   }
 
   // 3. Validate all Markdown frontmatter under content/
-  const { default: matter } = await import("gray-matter");
+  const { parseFrontMatter } = await import("../../src/lib/front-matter.ts");
   const mdFiles = walkFiles(contentDir, (f) => f.endsWith(".md"));
 
   for (const name of fs.existsSync(contentDir)
@@ -174,7 +174,7 @@ export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
   for (const filePath of mdFiles) {
     const rel = path.relative(repoRoot, filePath).replaceAll("\\", "/");
     const raw = fs.readFileSync(filePath, "utf8");
-    const parsed = matter(raw);
+    const parsed = parseFrontMatter(raw);
     const data = parsed.data ?? {};
     const expectedLocale = filePath.endsWith(".en.md") ? "en" : "ko";
 

@@ -7,7 +7,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
+import { parseFrontMatter } from "./front-matter.ts";
 import type { Element, ElementContent, Root, Text } from "hast";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
@@ -1254,7 +1254,7 @@ async function readStaticPageIfExists(
 ): Promise<{ page: LoadedStaticPage; data: Record<string, unknown> } | null> {
   if (!fs.existsSync(filePath)) return null;
   const raw = fs.readFileSync(filePath, "utf8");
-  const parsed = matter(raw);
+  const parsed = parseFrontMatter(raw);
   const data = parsed.data as Record<string, unknown>;
   const rel = path.relative(repoRoot, filePath).replaceAll("\\", "/");
   assertLocaleMatch(data, locale, rel);
@@ -1387,7 +1387,7 @@ export async function loadLocaleContent(
       if (!dirEntry.isDirectory()) continue;
       const filePath = path.join(topicsDir, dirEntry.name, indexSuffix);
       if (!fs.existsSync(filePath)) continue;
-      const parsed = matter(fs.readFileSync(filePath, "utf8"));
+      const parsed = parseFrontMatter(fs.readFileSync(filePath, "utf8"));
       const data = parsed.data as Record<string, unknown>;
       const rel = path.relative(repoRoot, filePath).replaceAll("\\", "/");
       assertLocaleMatch(data, locale, rel);
@@ -1433,7 +1433,7 @@ export async function loadLocaleContent(
       if (!dirEntry.isDirectory()) continue;
       const filePath = path.join(seriesDir, dirEntry.name, indexSuffix);
       if (!fs.existsSync(filePath)) continue;
-      const parsed = matter(fs.readFileSync(filePath, "utf8"));
+      const parsed = parseFrontMatter(fs.readFileSync(filePath, "utf8"));
       const data = parsed.data as Record<string, unknown>;
       const rel = path.relative(repoRoot, filePath).replaceAll("\\", "/");
       assertLocaleMatch(data, locale, rel);
@@ -1477,7 +1477,7 @@ export async function loadLocaleContent(
       if (!dirEntry.isDirectory()) continue;
       const filePath = path.join(entriesDir, dirEntry.name, entrySuffix);
       if (!fs.existsSync(filePath)) continue;
-      const parsed = matter(fs.readFileSync(filePath, "utf8"));
+      const parsed = parseFrontMatter(fs.readFileSync(filePath, "utf8"));
       const data = parsed.data as Record<string, unknown>;
       const rel = path.relative(repoRoot, filePath).replaceAll("\\", "/");
       assertLocaleMatch(data, locale, rel);
@@ -1560,7 +1560,7 @@ export async function loadLocaleContent(
       if (!dirEntry.isDirectory()) continue;
       const filePath = path.join(projectsDir, dirEntry.name, entrySuffix);
       if (!fs.existsSync(filePath)) continue;
-      const parsed = matter(fs.readFileSync(filePath, "utf8"));
+      const parsed = parseFrontMatter(fs.readFileSync(filePath, "utf8"));
       const data = parsed.data as Record<string, unknown>;
       const rel = path.relative(repoRoot, filePath).replaceAll("\\", "/");
       assertLocaleMatch(data, locale, rel);
@@ -1642,7 +1642,7 @@ export async function loadLocaleContent(
         continue;
       const filePath = path.join(skillsDir, fileName);
       if (!fs.statSync(filePath).isFile()) continue;
-      const parsed = matter(fs.readFileSync(filePath, "utf8"));
+      const parsed = parseFrontMatter(fs.readFileSync(filePath, "utf8"));
       const data = parsed.data as Record<string, unknown>;
       const rel = path.relative(repoRoot, filePath).replaceAll("\\", "/");
       assertLocaleMatch(data, locale, rel);

@@ -25,6 +25,7 @@ const GOVERNANCE_CODE_PREFIXES = [
 // Code whose change can also break the content contracts.
 const CODE_AND_CONTENT_PATHS = new Set([
   "src/lib/content-loader.ts",
+  "src/lib/front-matter.ts",
   "vitest.config.ts",
   "package.json",
   "package-lock.json",
@@ -92,6 +93,7 @@ export const HIGH_RISK_EXACT_PATHS = new Set([
   "CLAUDE.md",
   "RTK.md",
   "src/lib/content-loader.ts",
+  "src/lib/front-matter.ts",
   "src/lib/safe-json-ld.ts",
   "src/lib/seo.ts",
   "next.config.ts",
