@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.2](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.23.1...buenhyden.github.io-v0.23.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **blog:** update the design system to 3.19.1 ([9f7d644](https://github.com/buenhyden/buenhyden.github.io/commit/9f7d644c984441410081a00d6635202ad3aeee51))
+* **blog:** update the design system to 3.19.1 ([cfb0f77](https://github.com/buenhyden/buenhyden.github.io/commit/cfb0f7709fc7f96b3cf99b6f598daf330ffda837)), refs [#346](https://github.com/buenhyden/buenhyden.github.io/issues/346)
+
 ## [0.23.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.23.0...buenhyden.github.io-v0.23.1) (2026-12-30)
 
 
