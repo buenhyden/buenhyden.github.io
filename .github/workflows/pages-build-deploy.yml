@@ -114,39 +114,13 @@ jobs:
           npm run build
           npm run verify:export
 
-      - name: Verify public artifact boundaries
+      # `verify:export` above refused missing files, sources, keys and symbolic links.
+      - name: Refuse hard links and record the payload
         shell: bash
         env:
           PAYLOAD_MANIFEST: ${{ runner.temp }}/payload-manifest.sha256
         run: |
           set -euo pipefail
-
-          test -d out
-          test -f out/.nojekyll
-          test -f out/404.html
-          test -f out/sitemap.xml
-          test -f out/robots.txt
-          test -f out/rss.ko.xml
-          test -f out/rss.en.xml
-          test -f out/search-index.ko.json
-          test -f out/search-index.en.json
-
-          if find out \
-            \( -name ".git" -o -name ".github" -o -name "*.pem" -o -name "*.key" \) \
-            -print -quit | grep -q .; then
-            echo "::error::Repository metadata or key material was found in ./out."
-            exit 1
-          fi
-
-          if find out -type f \( -path "out/content/*" -o -name "*.md" \) -print -quit | grep -q .; then
-            echo "::error::Source content files were found in ./out."
-            exit 1
-          fi
-
-          if find out -type l -print -quit | grep -q .; then
-            echo "::error::Symbolic links are forbidden in ./out."
-            exit 1
-          fi
 
           if find out -type f -links +1 -print -quit | grep -q .; then
             echo "::error::Hard links are forbidden in ./out."

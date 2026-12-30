@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — src"
-version: "1.1.0"
+version: "1.1.1"
 type: "common/agents-entry"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-23"
+updated: "2026-12-30"
 scope:
   subject: "workspace"
   layer: "agent"
@@ -118,7 +118,6 @@ says, then run the checks below.
 ```bash
 npm run lint
 npm run typecheck
-npm run validate:public-copy
 npm run test:unit
 npm run test:integration
 npm run build

@@ -1,10 +1,10 @@
 ---
 title: "Repository Project Map"
-version: "2.1.1"
+version: "2.1.2"
 type: "governance/knowledge"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "GOV-KNOWLEDGE-PROJECT-MAP"
 scope:
   subject: "workspace"
@@ -73,8 +73,7 @@ Commands are owned by `package.json`. The composed entry points are
 `generate:seo-search`), `npm run build` (with its `postbuild` step, which sets the page
 language on English pages), `npm run verify:export` (static export audit on `./out`),
 `npm run test:e2e` (Playwright checks on `./out`), and `npm run quality:gate`
-(`lint`, `typecheck`, `validate:public-copy`, `validate:content-structure`,
-`test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`,
+(`lint`, `typecheck`, `test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`,
 `verify:export`, `test:e2e`).
 
 When an owner in the table below moves, its row is rewritten or removed in the

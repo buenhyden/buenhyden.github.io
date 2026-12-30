@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.1.2"
+version: "1.1.3"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -208,7 +208,6 @@ and keep `src/app/design-system.txt` synchronized with `npm run ds:css`.
 npm run ds:css
 npm run lint
 npm run typecheck
-npm run validate:public-copy
 npm run test:unit
 npm run test:e2e
 ```

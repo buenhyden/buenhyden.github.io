@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io"
-version: "3.3.3"
+version: "3.3.4"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
@@ -127,16 +127,16 @@ npm run dev
 
 자주 쓰는 명령:
 
-| 목적                      | 명령                                                                                                                                                                                                                         |
-| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Git 훅 등록(크로스플랫폼) | `npm run prepare`                                                                                                                                                                                                            |
-| 빌드 전 생성·검증         | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                                                                                                       |
-| 개발·정적 빌드            | `npm run dev`, `npm run build`(자동 `prebuild` 포함), `npm run build:ci`                                                                                                                                                     |
-| 정적 코드 검사            | `npm run lint`, `npm run format:check`, `npm run typecheck`                                                                                                                                                                  |
-| 단위·통합·계약·워크플로   | `npm run test:unit`, `npm run test:integration`, `npm run test:contracts`, `npm run test:workflows`                                                                                                                          |
-| 공개 경계·초안·문구·구조  | `npm run validate:config-contracts`, `npm run validate:content-structure`, `npm run validate:public-copy`, `npm run validate:boundary`, `npm run validate:draft-guard:strict`, `npm run validate:docs`, `npm run audit:deps` |
-| 정적 내보내기 감사·E2E    | `npm run verify:export`, `npm run test:e2e`                                                                                                                                                                                  |
-| 종합 품질 관문            | `npm run quality:gate`                                                                                                                                                                                                       |
+| 목적                      | 명령                                                                                                                                                 |
+| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Git 훅 등록(크로스플랫폼) | `npm run prepare`                                                                                                                                    |
+| 빌드 전 생성·검증         | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                               |
+| 개발·정적 빌드            | `npm run dev`, `npm run build`(자동 `prebuild` 포함)                                                                                                 |
+| 정적 코드 검사            | `npm run lint`, `npm run format:check`, `npm run typecheck`                                                                                          |
+| 단위·통합·계약·워크플로   | `npm run test:unit`, `npm run test:integration`, `npm run test:contracts`, `npm run test:workflows`                                                  |
+| 공개 경계·초안·문구·구조  | `npm run validate:config-contracts`, `npm run validate:boundary`, `npm run validate:config-contracts`, `npm run validate:docs`, `npm run audit:deps` |
+| 정적 내보내기 감사·E2E    | `npm run verify:export`, `npm run test:e2e`                                                                                                          |
+| 종합 품질 관문            | `npm run quality:gate`                                                                                                                               |
 
 ### 확인 기준
 

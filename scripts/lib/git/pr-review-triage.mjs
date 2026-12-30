@@ -31,11 +31,7 @@ const CODE_AND_CONTENT_PATHS = new Set([
 ]);
 
 // Checks that read the real content, and the libraries they import.
-const CONTENT_CHECK_PATHS = [
-  "scripts/validate/",
-  "scripts/lib/workspace/",
-  "scripts/lib/docs/yaml-frontmatter.mjs",
-];
+const CONTENT_CHECK_PATHS = ["scripts/validate/", "scripts/lib/workspace/"];
 
 // runtime-pins.contract.test.ts compares these. They select the contract tests
 // only; whether the site must be built is decided by the other flags.
@@ -104,7 +100,7 @@ export const HIGH_RISK_EXACT_PATHS = new Set([
   ".npmrc",
   ".nvmrc",
   "scripts/audit/verify-static-export.mjs",
-  "scripts/validate/content/validate-draft-guard.mjs",
+  "scripts/validate/validate-config-contracts.mjs",
   "scripts/validation/validate-repository-boundary.mjs",
 ]);
 

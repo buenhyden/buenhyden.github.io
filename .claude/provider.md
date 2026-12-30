@@ -1,10 +1,10 @@
 ---
 title: "Claude Provider Notes"
-version: "1.19.0"
+version: "1.19.1"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "GOV-PROVIDER-CLAUDE"
 scope:
   subject: "workspace"
@@ -159,7 +159,7 @@ Skill folders. Fresh provider observations and required trust remain separate.
   target, so a `scoped-write` Role is refused it and uses Edit or Write instead.
 - A cost entry names `test:e2e` and every package entrypoint that composes it,
   not only the innermost one. The suite's parts (`prebuild`, `build`,
-  `build:ci`, `verify:export`, `test:contracts`, `test:unit`) stay focused checks that Quality
+  `verify:export`, `test:contracts`, `test:unit`) stay focused checks that Quality
   Policy selects one at a time; they carry no cost entry. `quality:gate` is contract-bound to compose
   `test:e2e`, so guarding only `test:e2e` leaves the composing call able to
   start the same build without the cost prompt. Calling a composing entrypoint

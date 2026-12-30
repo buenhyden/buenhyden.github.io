@@ -1,6 +1,6 @@
 ---
 title: "검증 Runbook"
-version: "2.8.0"
+version: "2.8.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
@@ -70,10 +70,10 @@ Environment:
 
    | 관심사                    | 검사 명령                                                                                                                                                                                                                                                        |
    | :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | TypeScript·React·DS 코드  | `npm run lint` (`oxlint`, `hy-ds-guard --platform web`, `hy-ds-css ... --check`), `npm run typecheck`, `npm run validate:public-copy`, `npm run test:unit`, `npm run test:integration`                                                                           |
+   | TypeScript·React·DS 코드  | `npm run lint` (`oxlint`, `hy-ds-guard --platform web`, `hy-ds-css ... --check`), `npm run typecheck`, `npm run test:unit`, `npm run test:integration`                                                                                                           |
    | 디자인 시스템 CSS 목록    | `npm run ds:css` (`src/app/design-system.txt` 재생성 후 `npm run lint`로 동기화 확인)                                                                                                                                                                            |
-   | 콘텐츠·분류·구조·코퍼스   | `npm run validate:config-contracts`, `npm run validate:content-structure`, `npm run test:contracts`                                                                                                                                                              |
-   | 초안 차단·저장소 경계     | `npm run validate:draft-guard:strict`, `npm run validate:boundary`                                                                                                                                                                                               |
+   | 콘텐츠·분류·구조·코퍼스   | `npm run validate:config-contracts`, `npm run test:contracts`                                                                                                                                                                                                    |
+   | 초안 차단·저장소 경계     | `npm run validate:config-contracts`, `npm run validate:boundary`                                                                                                                                                                                                 |
    | Pages workflow 계약       | `npm run test:workflows`                                                                                                                                                                                                                                         |
    | 미디어·정적 SEO/검색 생성 | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                                                                                                                                           |
    | 정적 빌드·내보내기 감사   | `npm run build`, `npm run verify:export`                                                                                                                                                                                                                         |
@@ -87,17 +87,17 @@ Environment:
 
    `--range`는 커밋마다의 상태 이동과 이미 커밋한 증거 행을 본다. CI가 PR에서 같은 검사를 하며, 푸시한 이력은 고칠 수 없으므로 먼저 실행한다.
 
-3. 콘텐츠나 공개 표면이 바뀌면 `validate:config-contracts`, `validate:draft-guard:strict`,
-   `validate:content-structure`, `validate:boundary`, `test:contracts`를 함께 실행한다. 발행 PR은 이 다섯 검사가 기본이다.
+3. 콘텐츠나 공개 표면이 바뀌면 `validate:config-contracts`,
+   `validate:boundary`, `test:contracts`를 함께 실행한다. 발행 PR은 이 세 검사가 기본이다.
    실패하면 병합을 멈추고 소유자에게 넘긴다.
 4. 생성물(`src/generated/image-manifest.json`, `src/generated/story-manifest.json`, `public/search-index.{ko,en}.json`, 정적 RSS·사이트맵)만 단독 갱신할 때는 `npm run prebuild`를, `src/app/design-system.txt`는 `npm run ds:css`를 실행한다. 정적 빌드를 함께 수행할 때는 `npm run build`가 `prebuild`를 1회 자동 실행하므로 중복 호출 없이 `npm run build` → `npm run verify:export`로 고정점을 확인한다. 생성 결과를 손으로 고치지 않는다.
 5. 위험이 요구하면 composed 검사를 고른다. 실패한 단계와 로그를 기록한다.
 
-   | 검사                    | 포함 내용                                                                                                                                                                                            |
-   | :---------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | `npm run verify:export` | `./out/` `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크, KO/EN 검색·RSS 격리, JSON-LD, 경계 감사                                                                                               |
-   | `npm run test:e2e`      | `./out/` Playwright 병렬 반응형(`375/768/1440px`)·기능·피드·404·`@axe-core/playwright` WCAG AA 검증                                                                                                  |
-   | `npm run quality:gate`  | `lint`, `format:check`, `typecheck`, `validate:public-copy`, `validate:content-structure`, `test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`, `verify:export`, `test:e2e` |
+   | 검사                    | 포함 내용                                                                                                                                                                                        |
+   | :---------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `npm run verify:export` | `./out/` `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크, KO/EN 검색·RSS 격리, JSON-LD, 경계 감사                                                                                           |
+   | `npm run test:e2e`      | `./out/` Playwright 병렬 반응형(`375/768/1440px`)·기능·피드·404·`@axe-core/playwright` WCAG AA 검증                                                                                              |
+   | `npm run quality:gate`  | `lint`, `format:check`, `typecheck`, `validate:boundary`, `validate:config-contracts`, `test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`, `verify:export`, `test:e2e` |
 
 6. 포맷과 Git diff를 확인한다. `git diff --check`는 Oxfmt가 보지 않는 파일의 공백과 충돌 표시를 본다.
 

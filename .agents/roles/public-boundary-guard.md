@@ -1,10 +1,10 @@
 ---
 title: "public-boundary-guard — Public Boundary Guard"
-version: "0.2.1"
+version: "0.2.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "GOV-ROLE-PUBLIC-BOUNDARY-GUARD"
 scope:
   subject: "workspace"
@@ -134,8 +134,6 @@ stop at a [Hard Stop](#hard-stops) and return the
 
 ```bash
 npm run validate:config-contracts
-npm run validate:public-copy
-npm run validate:draft-guard:strict
 npm run validate:boundary
 npm run verify:export
 ```

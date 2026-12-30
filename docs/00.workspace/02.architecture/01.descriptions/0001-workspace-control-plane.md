@@ -1,6 +1,6 @@
 ---
 title: "Workspace Control Plane and Repository Topology"
-version: "1.0.2"
+version: "1.0.3"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -49,12 +49,12 @@ each linked owner under Stage 00 and `.agents/governance/`.
 
 #### 이해관계자와 관심사
 
-| Stakeholder                  | Primary Concerns                                                                            | Control-Plane Surface                                          |
-| :--------------------------- | :------------------------------------------------------------------------------------------ | :------------------------------------------------------------- |
-| Repository operator          | Safe public delivery, explicit approval over merges/releases/secrets, zero private leakage  | `docs/00.workspace/`, branch protection, PR merge & release UI |
-| Site implementers & QA       | Clear root boundaries, predictable SDLC gates, fast feedback without noisy full-suite runs  | `src/`, `config/`, `scripts/`, `tests/`, `docs/03.specs/`      |
-| Content & publication review | Strict separation between site code and `blog-data` publications, schema/public-copy safety | `content/`, `public/images/content/`, `config/taxonomy/`       |
-| Governance & runtime owners  | Single source of truth per layer, reproducible projections, deterministic validators        | `docs/99.templates/`, `.agents/`, `scripts/validation/`        |
+| Stakeholder                  | Primary Concerns                                                                           | Control-Plane Surface                                          |
+| :--------------------------- | :----------------------------------------------------------------------------------------- | :------------------------------------------------------------- |
+| Repository operator          | Safe public delivery, explicit approval over merges/releases/secrets, zero private leakage | `docs/00.workspace/`, branch protection, PR merge & release UI |
+| Site implementers & QA       | Clear root boundaries, predictable SDLC gates, fast feedback without noisy full-suite runs | `src/`, `config/`, `scripts/`, `tests/`, `docs/03.specs/`      |
+| Content & publication review | Strict separation between site code and `blog-data` publications, schema safety            | `content/`, `public/images/content/`, `config/taxonomy/`       |
+| Governance & runtime owners  | Single source of truth per layer, reproducible projections, deterministic validators       | `docs/99.templates/`, `.agents/`, `scripts/validation/`        |
 
 #### 제어 평면 및 시스템 경계
 
@@ -137,7 +137,7 @@ build ingests Markdown files under it as published content.
 - **Single authority per layer**: Shared meanings live in one root; copies in
   another root are either generated projections or disallowed drift.
 - **Public boundary isolation**: Drafts, personal paths, secrets, and separated
-  `hy-business.web` roots are blocked by `validate:draft-guard:strict`,
+  `hy-business.web` roots are blocked by `validate:config-contracts`,
   `validate:boundary`, and `verify:export`.
 - **No silent authority escalation**: Reading a policy, Skill, or `.workspace/`
   file never grants merge, release, deployment, or secret-handling approval.
