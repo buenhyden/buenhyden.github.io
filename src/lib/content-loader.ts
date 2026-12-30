@@ -370,36 +370,6 @@ function readJsonFile<T>(filePath: string): T {
   return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
 }
 
-export function loadSiteConfig(repoRoot?: string): Record<string, unknown> {
-  return readJsonFile(
-    path.join(resolveRepoRoot(repoRoot), "config", "site", "site.config.json"),
-  );
-}
-
-export function loadNavigationConfig(
-  repoRoot?: string,
-): Record<string, unknown> {
-  return readJsonFile(
-    path.join(
-      resolveRepoRoot(repoRoot),
-      "config",
-      "site",
-      "navigation.config.json",
-    ),
-  );
-}
-
-export function loadAuthorConfig(repoRoot?: string): Record<string, unknown> {
-  return readJsonFile(
-    path.join(
-      resolveRepoRoot(repoRoot),
-      "config",
-      "site",
-      "author.config.json",
-    ),
-  );
-}
-
 export function loadTopicsAndFacets(
   repoRoot?: string,
 ): Record<string, unknown> {
@@ -422,25 +392,6 @@ export function loadRenderingProfiles(
       "config",
       "taxonomy",
       "rendering-profiles.json",
-    ),
-  );
-}
-
-export function loadTagRegistry(repoRoot?: string): {
-  version: string;
-  tags: Array<{
-    id: string;
-    status: "active" | "deprecated";
-    labels?: Partial<LocalizedText>;
-    aliases?: string[];
-  }>;
-} {
-  return readJsonFile(
-    path.join(
-      resolveRepoRoot(repoRoot),
-      "config",
-      "taxonomy",
-      "tag-registry.json",
     ),
   );
 }
@@ -1726,13 +1677,6 @@ export async function loadAllContent(options?: {
     loadLocaleContent("en", options),
   ]);
   return { ko, en };
-}
-
-export async function getLegacyProjectRedirects(
-  repoRoot?: string,
-): Promise<LegacyRedirectRecord[]> {
-  const { ko, en } = await loadAllContent({ repoRoot });
-  return [...ko.legacyRedirects, ...en.legacyRedirects];
 }
 
 /**
