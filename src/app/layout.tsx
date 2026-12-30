@@ -62,6 +62,12 @@ const THEME_INIT_SCRIPT = createThemeBootstrapScript({
 /** Tells `BlogShell` whether the reader has moved the page, also before its code arrives. */
 const READER_MOVED_SCRIPT = `["wheel","touchmove","keydown","pointerdown"].forEach(function(type){addEventListener(type,function(){window.__readerMoved=true},{once:true,passive:true,capture:true})})`;
 
+/**
+ * The exported archive page shows every entry. `globals.css` hides the page under this mark until `ArchiveHubView`
+ * has applied the filter of the address, so that the list does not change and move in front of the reader.
+ */
+const ARCHIVE_FILTER_SCRIPT = `if(/\\/archive\\/?$/.test(location.pathname)&&/[?&](tab|topic|facet|tag|sort|view|q|page)=/.test(location.search))document.documentElement.setAttribute("data-archive-filter","")`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -101,6 +107,7 @@ export default function RootLayout({
         <link rel="stylesheet" href={LATIN_MONO_CDN_STYLESHEET_URL} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: READER_MOVED_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: ARCHIVE_FILTER_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-accent-soft selection:text-ink">
         {children}

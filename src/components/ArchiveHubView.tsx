@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { ArrowLeft, NotebookPen } from "lucide-react";
 import {
   ActionButton,
@@ -69,6 +69,11 @@ export function ArchiveHubView({
     q: "",
     page: 1,
   });
+
+  // After the effect of the hook above, which applies the filter of the address before the next paint.
+  useEffect(() => {
+    document.documentElement.removeAttribute("data-archive-filter");
+  }, []);
 
   const activeTopic: "all" | TopicId = TOPIC_IDS.includes(
     state.topic as TopicId,
