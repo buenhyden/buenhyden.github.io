@@ -1,6 +1,6 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.4.3"
+version: "1.4.4"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -65,7 +65,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 | 영역                                                | 전담 소유자(자동화)                                          | 사람·에이전트 리뷰어의 역할                               |
 | :-------------------------------------------------- | :----------------------------------------------------------- | :-------------------------------------------------------- |
-| 코드 포맷팅·줄바꿈·임포트 정렬                      | Oxfmt (`.husky/pre-commit`, `ci.yml` 변경 파일 검사)         | **수동 지적 금지** — 자동 게이트 통과 여부만 확인         |
+| 코드·문서 포맷팅과 줄바꿈                           | Oxfmt (`.husky/pre-commit`, `ci.yml`의 `format:check`)       | **수동 지적 금지** — 자동 게이트 통과 여부만 확인         |
 | 문법·훅 규칙·미사용 변수·Next.js 정적 린트          | Oxlint (`.husky/pre-commit` staged, `ci.yml` `code`)         | **수동 지적 금지** — 규칙 예외 주석의 타당성만 검토       |
 | 타입 안전성                                         | `tsc --noEmit` (`ci.yml` `code`)                             | `any`/단언 남용 여부와 도메인 경계 타입 설계만 검토       |
 | 커밋 메시지 및 PR 제목 형식(`<= 75`자)              | Commitlint (`.husky/commit-msg`, `ci.yml` PR 제목·범위)      | 변경 의도가 제목·본문에 명확히 드러나는지 확인            |

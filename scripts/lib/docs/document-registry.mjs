@@ -584,15 +584,6 @@ function validateCanonicalTemplate({
       ),
     );
   }
-  if (!text.endsWith("\n")) {
-    findings.push(
-      templateFinding(
-        "STAGE99_TEMPLATE_NEWLINE",
-        path,
-        "Canonical templates require one final newline.",
-      ),
-    );
-  }
   findings.push(
     ...(profile.format === "markdown"
       ? validateMarkdownTemplate({

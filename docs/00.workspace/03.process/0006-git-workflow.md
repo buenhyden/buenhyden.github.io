@@ -1,6 +1,6 @@
 ---
 title: "Git 작업 Runbook"
-version: "3.8.1"
+version: "3.8.2"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "devops-engineer"
@@ -86,7 +86,7 @@ git diff --cached --check
 lint가 실패하면 우회하지 않고 해당 경로를 고친 뒤, diff를 검토하고 다시 stage한다.
 
 ```bash
-npx oxfmt <paths>
+npm run format
 npm run lint:fix
 git diff -- <paths>
 ```

@@ -1,6 +1,6 @@
 ---
 title: "검증 Runbook"
-version: "2.7.1"
+version: "2.8.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
@@ -93,16 +93,16 @@ Environment:
 4. 생성물(`src/generated/image-manifest.json`, `src/generated/story-manifest.json`, `public/search-index.{ko,en}.json`, 정적 RSS·사이트맵)만 단독 갱신할 때는 `npm run prebuild`를, `src/app/design-system.txt`는 `npm run ds:css`를 실행한다. 정적 빌드를 함께 수행할 때는 `npm run build`가 `prebuild`를 1회 자동 실행하므로 중복 호출 없이 `npm run build` → `npm run verify:export`로 고정점을 확인한다. 생성 결과를 손으로 고치지 않는다.
 5. 위험이 요구하면 composed 검사를 고른다. 실패한 단계와 로그를 기록한다.
 
-   | 검사                    | 포함 내용                                                                                                                                                                            |
-   | :---------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | `npm run verify:export` | `./out/` `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크, KO/EN 검색·RSS 격리, JSON-LD, 경계 감사                                                                               |
-   | `npm run test:e2e`      | `./out/` Playwright 병렬 반응형(`375/768/1440px`)·기능·피드·404·`@axe-core/playwright` WCAG AA 검증                                                                                  |
-   | `npm run quality:gate`  | `lint`, `typecheck`, `validate:public-copy`, `validate:content-structure`, `test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`, `verify:export`, `test:e2e` |
+   | 검사                    | 포함 내용                                                                                                                                                                                            |
+   | :---------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `npm run verify:export` | `./out/` `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크, KO/EN 검색·RSS 격리, JSON-LD, 경계 감사                                                                                               |
+   | `npm run test:e2e`      | `./out/` Playwright 병렬 반응형(`375/768/1440px`)·기능·피드·404·`@axe-core/playwright` WCAG AA 검증                                                                                                  |
+   | `npm run quality:gate`  | `lint`, `format:check`, `typecheck`, `validate:public-copy`, `validate:content-structure`, `test:unit`, `test:integration`, `test:contracts`, `test:workflows`, `build`, `verify:export`, `test:e2e` |
 
-6. 포맷과 Git diff를 확인한다.
+6. 포맷과 Git diff를 확인한다. `git diff --check`는 Oxfmt가 보지 않는 파일의 공백과 충돌 표시를 본다.
 
    ```bash
-   npx oxfmt --check <paths>
+   npm run format:check
    git diff --check
    git diff --cached --check
    ```

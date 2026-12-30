@@ -107,19 +107,9 @@ jobs:
         shell: bash
         run: npm run validate:boundary
 
-      - name: Check formatting of PR changed files
+      - name: Check formatting
         shell: bash
-        env:
-          BASE_SHA: ${{ needs.changes.outputs.base_sha }}
-        run: |
-          set -euo pipefail
-          if [[ ! "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
-            exit 0
-          fi
-          mapfile -d '' changed < <(git diff --name-only --diff-filter=ACMR -z "${BASE_SHA}...HEAD")
-          if (( ${#changed[@]} > 0 )); then
-            npx --no-install oxfmt --check --no-error-on-unmatched-pattern "${changed[@]}"
-          fi
+        run: npm run format:check
 
       - name: Validate PR title
         if: github.event_name == 'pull_request'
