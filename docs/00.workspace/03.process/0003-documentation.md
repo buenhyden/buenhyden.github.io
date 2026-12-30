@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.3.0"
+version: "3.4.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -141,6 +141,36 @@ Stages 02 and 03 are temporary, so a durable document links only to their stage
 root, `README.md` or `AGENTS.md`, without an anchor.
 `scripts/validation/validate-cross-links.mjs` refuses other links into them.
 
+###### Diagram Rules
+
+Add a diagram only where it answers a question that the text or a table does
+not. A small diagram that needs no drawing stays a fenced `mermaid` block. A
+drawn diagram has this form, and its Mermaid text is the only source:
+
+```text
+<!-- DIAGRAM:START id="<kebab-id>" type="<tree|pipeline|state|...>"
+mermaid:
+<Mermaid text with at most nine nodes, each written as id["Name<br/>detail"]>
+-->
+
+![<what the diagram shows>](<relative path>/assets/<kebab-id>.svg)
+
+<!-- DIAGRAM:END -->
+```
+
+- The SVG lies in the `assets/` folder of the stage that holds the document: a
+  document in `docs/00.workspace/` uses `docs/00.workspace/assets/`, one in
+  `docs/02.architecture/` uses `docs/02.architecture/assets/`. `public/` is
+  published with the site and takes only `.avif` and `.webp` images, so a
+  document diagram never goes there.
+- One SVG serves both themes through `prefers-color-scheme`, uses the colors of
+  the blog theme, loads nothing from outside and stays under 32 KiB.
+- A change to a route, workflow, content field or document state that a diagram
+  shows updates the Mermaid text and the SVG in the same change. The
+  [diagram skill](../../../.agents/skills/diagram-patterns/SKILL.md) holds the steps.
+- `validate-document-diagrams.mjs` compares the words of both and refuses a
+  missing, unused or oversized SVG. It does not compare arrows; the reviewer does.
+
 ###### Korean Writing Rules
 
 Korean prose follows the National Institute of Korean Language norms
@@ -188,6 +218,7 @@ node scripts/validation/validate-cross-links.mjs
 node scripts/validation/validate-document-index-parity.mjs --requirement-directory docs/01.requirements
 node scripts/validation/validate-document-index-parity.mjs --architecture-description-directory docs/00.workspace/02.architecture/01.descriptions
 node scripts/validation/validate-document-index-parity.mjs --adr-directory docs/00.workspace/02.architecture/02.decisions
+node scripts/validation/validate-document-diagrams.mjs
 npx prettier --check docs
 ```
 

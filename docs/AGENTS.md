@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — docs"
-version: "1.1.0"
+version: "1.2.0"
 type: "common/agents-entry"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 scope:
   subject: "workspace"
   layer: "agent"
@@ -71,6 +71,7 @@ Skills:
 ##### Execution
 
 - Each stage has its own entry; read it before working there: [01.requirements](01.requirements/AGENTS.md), [02.architecture](02.architecture/AGENTS.md), [03.specs](03.specs/AGENTS.md), [05.operations](05.operations/AGENTS.md), [90.references](90.references/AGENTS.md) and [99.templates](99.templates/AGENTS.md). `00.workspace` holds the shared work policies and has no stage entry.
+- A change to a route, workflow, content field or document state also updates the diagram that shows it; follow the [Diagram Rules](00.workspace/03.process/0003-documentation.md#diagram-rules).
 - Work inside the approved scope. The owning Task records execution, evidence
   and criterion decisions.
 
@@ -114,6 +115,7 @@ node scripts/validation/validate-document-profiles.mjs --check
 node scripts/validation/audit-package-coherence.mjs --check
 node scripts/validation/audit-lifecycle-transitions.mjs --staged
 node scripts/validation/validate-cross-links.mjs
+node scripts/validation/validate-document-diagrams.mjs
 node scripts/validation/validate-repository-boundary.mjs
 ```
 
