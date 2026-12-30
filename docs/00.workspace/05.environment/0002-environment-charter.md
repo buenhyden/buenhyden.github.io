@@ -1,10 +1,10 @@
 ---
 title: "실행 환경 정책"
-version: "2.5.0"
+version: "2.5.1"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-ENV-0002"
 scope:
   subject: "workspace"
@@ -31,7 +31,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 
 ### 입력과 전제
 
-- 실행 기준의 원천은 `.nvmrc`, `.node-version`, 루트 `package.json`과 `package-lock.json`, `.npmrc`,
+- 실행 기준의 원천은 `.nvmrc`, 루트 `package.json`과 `package-lock.json`, `.npmrc`,
   `.github/workflows/`다.
 - Node 기준, 패키지 스크립트, workflow가 바뀌면 이 표와 설정 파일, CI를 같은 변경에서 함께 검토한다.
 
@@ -50,7 +50,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 
 | 구성 요소       | 기준                                                                                                | 기준 원천과 강제 수단                                                        |
 | :-------------- | :-------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
-| Node.js         | `26` (`.nvmrc`, `.node-version`)                                                                    | `package.json#engines.node`, `tests/contracts/runtime-pins.contract.test.ts` |
+| Node.js         | `26` (`.nvmrc`)                                                                                     | `package.json#engines.node`, `tests/contracts/runtime-pins.contract.test.ts` |
 | Python          | 쓰지 않는다. 쓰게 되면 lint와 포맷은 Ruff, 타입 검사는 ty만 쓴다                                    | 코드 검토                                                                    |
 | 패키지 관리자   | lockfile을 쓰는 `npm` 11, CI는 `npm ci`                                                             | `package.json#packageManager`, `package-lock.json`                           |
 | ECMAScript      | `ES2025`                                                                                            | `tsconfig.json`의 `target`과 `lib`, `.oxlintrc.json`의 `env`                 |
@@ -62,7 +62,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)                                                                 | `.github/workflows/*.yml`의 `runs-on`                                        |
 
 Node, ECMAScript 판본의 숫자는 고정 파일과 이 표에만 적는다. 판본을 올릴 때는 `.nvmrc`,
-`.node-version`, `package.json#engines.node`(Node), `tsconfig.json`과
+`package.json#engines.node`(Node), `tsconfig.json`과
 `.oxlintrc.json`(ECMAScript)를 이 표와 한 변경에서 고친다. 서로 어긋나면
 `npm run test:contracts`가 실패한다.
 

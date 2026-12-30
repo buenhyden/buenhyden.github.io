@@ -11,7 +11,6 @@ describe("Runtime version pins", () => {
     const node = read(".nvmrc").trim();
     // .codex/hook-runner.sh looks up a bare major.
     expect(node).toMatch(/^\d+$/);
-    expect(read(".node-version").trim()).toBe(node);
     expect(CHARTER).toContain(`| \`${node}\` (\`.nvmrc\``);
 
     const { engines, packageManager } = JSON.parse(read("package.json"));
