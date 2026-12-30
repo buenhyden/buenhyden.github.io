@@ -397,8 +397,9 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   );
   assert.equal(
     ci.split("BASE_SHA: ${{ needs.changes.outputs.base_sha }}").length - 1,
-    3,
+    2,
   );
+  assert.match(ci, /npm run format:check/);
   assert.match(
     ci,
     /HEAD_REPO: \$\{\{ github\.event\.pull_request\.head\.repo\.full_name \}\}/,
