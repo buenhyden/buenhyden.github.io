@@ -285,18 +285,18 @@ function BlogShellInner({
     });
   }, []);
 
-  // Active topics with published entries come first; empty shelves sit below as upcoming.
+  // Active topics with published entries come first; empty shelves sit below separately.
   const activeTopicIds = useMemo(
     () => TOPIC_IDS.filter((id) => topicCounts[id] > 0),
     [topicCounts],
   );
-  const upcomingTopicIds = useMemo(
+  const emptyTopicIds = useMemo(
     () => TOPIC_IDS.filter((id) => !topicCounts[id]),
     [topicCounts],
   );
   const orderedTopicIds = useMemo(
-    () => [...activeTopicIds, ...upcomingTopicIds],
-    [activeTopicIds, upcomingTopicIds],
+    () => [...activeTopicIds, ...emptyTopicIds],
+    [activeTopicIds, emptyTopicIds],
   );
 
   const umbrellaGroups = useMemo<NavGroup[]>(() => {
@@ -328,10 +328,8 @@ function BlogShellInner({
             : undefined,
         items: activeTopicIds.map((id) => toTopicNavItem(id, false)),
         secondaryHeading:
-          upcomingTopicIds.length > 0
-            ? dict.nav.archiveUpcomingHeading
-            : undefined,
-        secondaryItems: upcomingTopicIds.map((id) => toTopicNavItem(id, true)),
+          emptyTopicIds.length > 0 ? dict.nav.archiveEmptyHeading : undefined,
+        secondaryItems: emptyTopicIds.map((id) => toTopicNavItem(id, true)),
       },
       {
         id: "about",
@@ -370,7 +368,7 @@ function BlogShellInner({
         ],
       },
     ];
-  }, [dict, locale, pathname, topicCounts, activeTopicIds, upcomingTopicIds]);
+  }, [dict, locale, pathname, topicCounts, activeTopicIds, emptyTopicIds]);
 
   const { matches, similar } = useMemo(
     () =>

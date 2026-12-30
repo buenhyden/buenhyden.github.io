@@ -370,15 +370,9 @@ export function ArchiveHubView({
         ).length === 0 &&
           (isEmptyTopic ? (
             <EmptyStatePanel
-              title={dict.archive.emptyTopicTitleTemplate.replace(
-                "{topic}",
-                dict.topics[activeTopic].label,
-              )}
+              title={dict.archive.emptyTopicTitle}
               titleAs="h2"
-              description={dict.archive.emptyTopicDescTemplate.replace(
-                "{subtitle}",
-                dict.topics[activeTopic].subtitle,
-              )}
+              description={dict.archive.emptyTopicDesc}
               icon={<NotebookPen aria-hidden="true" className="h-5 w-5" />}
               secondaryAction={
                 <ActionButton asChild variant="secondary" size="md">

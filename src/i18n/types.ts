@@ -12,7 +12,7 @@ export interface BlogDictionary {
     archiveAllLabel: string;
     archiveAllSubtitle: string;
     archiveSectionHeading: string;
-    archiveUpcomingHeading: string;
+    archiveEmptyHeading: string;
     aboutGroup: string;
     aboutHomeLabel: string;
     aboutHomeSubtitle: string;
@@ -99,10 +99,8 @@ export interface BlogDictionary {
     resetFilters: string;
     emptyTitle: string;
     emptyDesc: string;
-    /** Replaces `{topic}` with the localized topic label. */
-    emptyTopicTitleTemplate: string;
-    /** Replaces `{subtitle}` with the localized topic subtitle. */
-    emptyTopicDescTemplate: string;
+    emptyTopicTitle: string;
+    emptyTopicDesc: string;
     emptyTopicSuggestionsLabel: string;
     browseSeriesCta: string;
     countLabel: CountLabel;

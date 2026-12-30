@@ -228,11 +228,7 @@ export function HomeLandingView({
             </header>
             <div className="grid grid-cols-1 gap-6 max-md:*:nth-[n+4]:hidden md:grid-cols-2 lg:grid-cols-3">
               {picked.map((entry) => (
-                <EntryCard
-                  key={entry.slug}
-                  {...cardOf(entry)}
-                  showFallbackMedia={false}
-                />
+                <EntryCard key={entry.slug} {...cardOf(entry)} />
               ))}
             </div>
           </section>
