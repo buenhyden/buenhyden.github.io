@@ -37,7 +37,6 @@ import { TOPIC_BANNER_IDS, TOPIC_IDS } from "@/lib/topics";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 import { EntryCard } from "./EntryCard";
 import { SeriesIntro } from "./SeriesIntro";
-import { LinkChip } from "./SurfacePrimitives";
 
 const PAGE_SIZE = 9;
 const RESULTS_ID = "archive-results";
@@ -369,57 +368,40 @@ export function ArchiveHubView({
             : tags
         ).length === 0 &&
           (isEmptyTopic ? (
-            <EmptyStatePanel
-              title={dict.archive.emptyTopicTitle}
-              titleAs="h2"
-              description={dict.archive.emptyTopicDesc}
-              icon={<NotebookPen aria-hidden="true" className="h-5 w-5" />}
-              secondaryAction={
-                <ActionButton asChild variant="secondary" size="md">
-                  <Link
-                    href={`/${locale}/archive/`}
-                    prefetch={false}
-                    onClick={followLink}
-                  >
-                    {dict.home.viewAllArchive}
-                  </Link>
-                </ActionButton>
-              }
-              suggestionsSlot={
-                (activeTopics.length > 0 || allReadableSeries.length > 0) && (
-                  <div className="space-y-2.5 text-center" onClick={followLink}>
-                    <p className="text-xs font-medium text-ink-muted">
-                      {dict.archive.emptyTopicSuggestionsLabel}
-                    </p>
-                    <div className="flex flex-wrap items-center justify-center gap-2">
-                      {activeTopics.map(({ id, label, count }) => (
-                        <LinkChip
-                          key={id}
-                          href={`/${locale}/archive/?topic=${id}`}
-                          prefetch={false}
-                          categoryTone={id}
-                          pill
-                        >
-                          <span>{label}</span>
-                          <span className="font-mono text-ink-muted tabular-nums">
-                            {count}
-                          </span>
-                        </LinkChip>
-                      ))}
-                      {allReadableSeries.length > 0 && (
-                        <LinkChip
-                          href={`/${locale}/archive/?tab=series`}
-                          prefetch={false}
-                          pill
-                        >
-                          {dict.archive.browseSeriesCta}
-                        </LinkChip>
-                      )}
-                    </div>
-                  </div>
-                )
-              }
-            />
+            <div onClick={followLink}>
+              <EmptyStatePanel
+                title={dict.archive.emptyTopicTitle}
+                titleAs="h2"
+                description={dict.archive.emptyTopicDesc}
+                icon={<NotebookPen aria-hidden="true" className="h-5 w-5" />}
+                secondaryAction={
+                  <ActionButton asChild variant="secondary" size="md">
+                    <Link href={`/${locale}/archive/`} prefetch={false}>
+                      {dict.home.viewAllArchive}
+                    </Link>
+                  </ActionButton>
+                }
+                suggestionsHeading={dict.archive.emptyTopicSuggestionsLabel}
+                suggestions={[
+                  ...activeTopics.map(({ id, label, count }) => ({
+                    id,
+                    label,
+                    count,
+                    href: `/${locale}/archive/?topic=${id}`,
+                    categoryTone: id,
+                  })),
+                  ...(allReadableSeries.length > 0
+                    ? [
+                        {
+                          id: "series",
+                          label: dict.archive.browseSeriesCta,
+                          href: `/${locale}/archive/?tab=series`,
+                        },
+                      ]
+                    : []),
+                ]}
+              />
+            </div>
           ) : (
             <EmptyStatePanel
               title={dict.archive.emptyTitle}

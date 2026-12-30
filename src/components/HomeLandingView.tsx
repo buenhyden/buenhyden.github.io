@@ -7,6 +7,7 @@ import {
   AppLink as Link,
   OverlappingDeck,
   PortalWindowCarousel,
+  SectionHeader,
   WindowParallaxHero,
   type PortalWindowCardItem,
 } from "@buenhyden/design-system";
@@ -35,14 +36,6 @@ const MIN_TOPICS = 3;
 
 /** The parts of a series that its card shows. */
 const HOME_PARTS = 3;
-
-/** A heading with the link to the whole list beside it. */
-const HEADING_ROW =
-  "mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2";
-const SECTION_HEADING = "font-heading text-2xl font-semibold text-ink";
-const SECTION_SUBTITLE = "mt-1 text-sm text-ink-secondary";
-const ALL_LINK =
-  "inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink";
 
 export interface HomeLandingViewProps {
   locale: LocaleCode;
@@ -158,9 +151,7 @@ export function HomeLandingView({
         {/* 1. Topics, from the third one with entries on */}
         {portalItems.length >= MIN_TOPICS && (
           <div className="mb-16">
-            <h2 className={`mb-6 ${SECTION_HEADING}`}>
-              {dict.home.portalsHeading}
-            </h2>
+            <SectionHeader title={dict.home.portalsHeading} />
             <PortalWindowCarousel
               ariaLabel={dict.home.portalsHeading}
               carouselLabel={dict.home.carouselLabel}
@@ -174,12 +165,11 @@ export function HomeLandingView({
         {/* 2. Featured entry */}
         {featured && (
           <section aria-labelledby="home-featured-heading" className="mb-16">
-            <header className="mb-6">
-              <h2 id="home-featured-heading" className={SECTION_HEADING}>
-                {dict.home.featuredHeading}
-              </h2>
-              <p className={SECTION_SUBTITLE}>{dict.home.featuredSubtitle}</p>
-            </header>
+            <SectionHeader
+              id="home-featured-heading"
+              title={dict.home.featuredHeading}
+              subtitle={dict.home.featuredSubtitle}
+            />
             <FeaturedEntryCard {...cardOf(featured)} />
           </section>
         )}
@@ -187,12 +177,11 @@ export function HomeLandingView({
         {/* 3. Series */}
         {seriesWithParts.length > 0 && (
           <section aria-labelledby="home-series-heading" className="mb-16">
-            <header className="mb-6">
-              <h2 id="home-series-heading" className={SECTION_HEADING}>
-                {dict.home.seriesHeading}
-              </h2>
-              <p className={SECTION_SUBTITLE}>{dict.home.seriesSubtitle}</p>
-            </header>
+            <SectionHeader
+              id="home-series-heading"
+              title={dict.home.seriesHeading}
+              subtitle={dict.home.seriesSubtitle}
+            />
             <div
               className={`grid grid-cols-1 gap-6 ${seriesWithParts.length > 1 ? "lg:grid-cols-2" : ""}`}
             >
@@ -214,18 +203,15 @@ export function HomeLandingView({
         {/* 4. Picked entries: three on a phone, all six from `md` */}
         {picked.length > 0 && (
           <section aria-labelledby="home-picked-heading" className="mb-16">
-            <header className={HEADING_ROW}>
-              <div>
-                <h2 id="home-picked-heading" className={SECTION_HEADING}>
-                  {dict.home.pickedHeading}
-                </h2>
-                <p className={SECTION_SUBTITLE}>{dict.home.pickedSubtitle}</p>
-              </div>
-              <Link href={`/${locale}/archive/`} className={ALL_LINK}>
-                <span>{dict.home.viewAllArchive}</span>
-                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </Link>
-            </header>
+            <SectionHeader
+              id="home-picked-heading"
+              title={dict.home.pickedHeading}
+              subtitle={dict.home.pickedSubtitle}
+              action={{
+                label: dict.home.viewAllArchive,
+                href: `/${locale}/archive/`,
+              }}
+            />
             <div className="grid grid-cols-1 gap-6 max-md:*:nth-[n+4]:hidden md:grid-cols-2 lg:grid-cols-3">
               {picked.map((entry) => (
                 <EntryCard key={entry.slug} {...cardOf(entry)} />
@@ -235,24 +221,17 @@ export function HomeLandingView({
         )}
 
         {/* 5. Profile. Hairline rule separates the reading archive from author projects. */}
-        <section
-          aria-labelledby="home-projects-heading"
-          className="mt-16 border-t border-rim pt-16"
-        >
-          <header className={HEADING_ROW}>
-            <div>
-              <h2 id="home-projects-heading" className={SECTION_HEADING}>
-                {dict.home.featuredProjectsHeading}
-              </h2>
-              <p className={SECTION_SUBTITLE}>
-                {dict.home.featuredProjectsSubtitle}
-              </p>
-            </div>
-            <Link href={`/${locale}/pages/projects/`} className={ALL_LINK}>
-              <span>{dict.home.viewAllProjects}</span>
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-            </Link>
-          </header>
+        <section aria-labelledby="home-projects-heading">
+          <SectionHeader
+            divider
+            id="home-projects-heading"
+            title={dict.home.featuredProjectsHeading}
+            subtitle={dict.home.featuredProjectsSubtitle}
+            action={{
+              label: dict.home.viewAllProjects,
+              href: `/${locale}/pages/projects/`,
+            }}
+          />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {featuredProjects.map((proj) => (

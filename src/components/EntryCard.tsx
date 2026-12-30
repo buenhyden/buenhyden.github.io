@@ -3,7 +3,9 @@
 import React from "react";
 import {
   ArchiveCard,
+  MetaChip,
   SharedElement,
+  UnifiedArchiveCard,
   useDesignSystemTheme,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
@@ -14,7 +16,6 @@ import type {
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
 import { TOPIC_PHOTO_IDS } from "@/lib/topics";
-import { MetaChip } from "./SurfacePrimitives";
 
 /** What a card reads, so that a page can leave out the bodies of other entries. */
 export type CardEntry = Pick<
@@ -33,28 +34,43 @@ export interface EntryCardProps {
   part?: string;
 }
 
+/** The cover of the entry by day and night, or the photos of its topic. */
+function photosOf({ cover, topic }: CardEntry, manifest: ImageManifest) {
+  if (cover) {
+    // `/images/content/<slug>/cover.webp` stands in the manifest as `content/<slug>/cover`, with its smaller sizes.
+    const id = cover.replace(/^\/images\/|\.\w+$/g, "");
+    const photo: ReturnType<typeof toVariant> = toVariant(manifest[id]) ?? {
+      src: cover,
+      webpSrcSet: undefined,
+      avifSrcSet: undefined,
+      blurDataURL: null,
+    };
+    return { day: photo, night: photo };
+  }
+  const { day, night } = TOPIC_PHOTO_IDS[topic];
+  return { day: toVariant(manifest[day]), night: toVariant(manifest[night]) };
+}
+
 /** The picture says no more than the title, so it has no text for a screen reader. */
 function EntryPicture({
   entry,
   manifest,
-  sizes = "(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 360px",
-}: Pick<EntryCardProps, "entry" | "manifest"> & { sizes?: string }) {
+}: Pick<EntryCardProps, "entry" | "manifest">) {
+  const sizes = "(max-width: 768px) 92vw, 520px";
   const { theme } = useDesignSystemTheme();
-  const { day, night } = TOPIC_PHOTO_IDS[entry.topic];
-  const photo = entry.cover
-    ? undefined
-    : toVariant(manifest[theme === "dark" ? night : day]);
+  const { day, night } = photosOf(entry, manifest);
+  const photo = theme === "dark" ? night : day;
   return (
     <picture>
-      {photo && (
-        <>
-          <source type="image/avif" srcSet={photo.avifSrcSet} sizes={sizes} />
-          <source type="image/webp" srcSet={photo.webpSrcSet} sizes={sizes} />
-        </>
+      {photo?.avifSrcSet && (
+        <source type="image/avif" srcSet={photo.avifSrcSet} sizes={sizes} />
+      )}
+      {photo?.webpSrcSet && (
+        <source type="image/webp" srcSet={photo.webpSrcSet} sizes={sizes} />
       )}
       {/* The export has no image server, so `next/image` would add nothing. */}
       <img
-        src={entry.cover || photo?.src}
+        src={photo?.src}
         alt=""
         loading="lazy"
         decoding="async"
@@ -79,45 +95,26 @@ export function EntryCard({
   layout = "grid",
   titleAs,
 }: EntryCardProps & { layout?: "grid" | "list"; titleAs?: "h2" | "h3" }) {
-  const isGrid = layout === "grid";
-  const href = `/${locale}/entries/${entry.slug}/?from=${from}`;
-  const dateLabel = entry.date.slice(0, 10);
-  const durationLabel = `${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`;
-
+  const { day, night } = photosOf(entry, manifest);
   return (
-    <ArchiveCard.Root layout={layout} categoryTone={entry.topic}>
-      <SharedElement id={entry.slug} part="image">
-        <ArchiveCard.ParallaxMedia overlay={part && <PartBadge part={part} />}>
-          <EntryPicture entry={entry} manifest={manifest} />
-        </ArchiveCard.ParallaxMedia>
-      </SharedElement>
-      <ArchiveCard.Body>
-        <ArchiveCard.Header>
-          <span className="font-semibold text-ink-secondary">
-            {dict.topics[entry.topic].label}
-          </span>
-          {entry.numberCode && (
-            <span className="font-mono tabular-nums">{entry.numberCode}</span>
-          )}
-          {!isGrid && <span className="tabular-nums">{dateLabel}</span>}
-          {!isGrid && <span>{durationLabel}</span>}
-        </ArchiveCard.Header>
-        <SharedElement id={entry.slug} part="title">
-          <ArchiveCard.Title as={titleAs} href={href}>
-            {entry.title}
-          </ArchiveCard.Title>
-        </SharedElement>
-        <ArchiveCard.Excerpt>{entry.description}</ArchiveCard.Excerpt>
-      </ArchiveCard.Body>
-      {isGrid && (
-        <ArchiveCard.Footer>
-          <ArchiveCard.Metrics>
-            <span>{dateLabel}</span>
-            <span>{durationLabel}</span>
-          </ArchiveCard.Metrics>
-        </ArchiveCard.Footer>
-      )}
-    </ArchiveCard.Root>
+    <UnifiedArchiveCard
+      href={`/${locale}/entries/${entry.slug}/?from=${from}`}
+      title={entry.title}
+      titleAs={titleAs}
+      excerpt={entry.description}
+      layout={layout}
+      categoryTone={entry.topic}
+      kickerLabel={dict.topics[entry.topic].label}
+      codeLabel={entry.numberCode}
+      dateLabel={entry.date.slice(0, 10)}
+      durationLabel={`${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`}
+      dayThumbVariant={day}
+      nightThumbVariant={night}
+      dayThumbAlt=""
+      thumbnailOverlay={part && <PartBadge part={part} />}
+      transitionId={entry.slug}
+      readLabel=""
+    />
   );
 }
 
@@ -140,11 +137,7 @@ export function FeaturedEntryCard({
           overlay={part && <PartBadge part={part} />}
           className="md:col-span-5 md:aspect-auto md:h-full md:border-r md:border-b-0"
         >
-          <EntryPicture
-            entry={entry}
-            manifest={manifest}
-            sizes="(max-width: 768px) 92vw, 520px"
-          />
+          <EntryPicture entry={entry} manifest={manifest} />
         </ArchiveCard.ParallaxMedia>
       </SharedElement>
       <ArchiveCard.Body className="md:col-span-7 md:p-8">
