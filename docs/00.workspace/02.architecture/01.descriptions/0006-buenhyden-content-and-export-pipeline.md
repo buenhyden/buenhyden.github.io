@@ -1,10 +1,10 @@
 ---
 title: "buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline"
-version: "1.1.1"
+version: "1.1.2"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-AD-0006"
 layer: "architecture"
 scope:
@@ -111,8 +111,8 @@ Key boundaries:
 
 | Stage / Module                                           | Inputs                                                         | Outputs / Guarantees                                                                                                                                                                               |
 | :------------------------------------------------------- | :------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `config/site/*.config.json` & `config/taxonomy/*.json`   | Operator & publication config                                  | Typed SSOT for site metadata, navigation, author links, 6 topics/facets, DRP profiles, tag registry                                                                                                |
-| `config/schemas/*.schema.json` (10 schemas)              | JSON Schema contracts                                          | Enforced by `scripts/validate/validate-config-contracts.mjs` (Ajv)                                                                                                                                 |
+| `config/site/*.config.json` & `config/taxonomy/*.json`   | Operator & publication config                                  | Typed SSOT for the site name, comments, author links, 6 topics/facets, DRP profiles, tag registry                                                                                                  |
+| `config/schemas/*.schema.json` (9 schemas)               | JSON Schema contracts                                          | Enforced by `scripts/validate/validate-config-contracts.mjs` (Ajv)                                                                                                                                 |
 | `scripts/media/build-content-media.mjs`                  | `public/images/**`, story image layers                         | Deterministic `src/generated/image-manifest.json` and `src/generated/story-manifest.json`                                                                                                          |
 | `scripts/content/generate-static-seo-and-search.mjs`     | `content/**`, `config/**`, `src/generated/image-manifest.json` | Locale-partitioned `public/search-index.{ko,en}.json`, `rss.{ko,en}.xml`, `feed.xml`, `sitemap.xml`, `robots.txt`                                                                                  |
 | `src/lib/content-loader.ts` & `src/lib/site-data.ts`     | `content/**`, `config/**`, generated manifests                 | Locale-partitioned entry/topic/series/profile bundles, DRP enforcement, Shiki + KaTeX sanitized HTML, bidirectional backlinks (`entries <-> projects <-> skills <-> experiences`)                  |

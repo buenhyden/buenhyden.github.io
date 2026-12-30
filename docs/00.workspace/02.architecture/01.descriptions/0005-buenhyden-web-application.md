@@ -1,10 +1,10 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.1.3"
+version: "1.1.4"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-AD-0005"
 layer: "architecture"
 scope:
@@ -72,7 +72,7 @@ and lazy ads, Giscus comments, travel maps, and story scroll scenes).
 ```mermaid
 flowchart TB
   DS["@buenhyden/design-tokens + @buenhyden/design-system"] --> CSS["src/app/globals.css + @source ./design-system.txt"]
-  SiteCfg["config/site/{site,navigation,author}.config.json"] --> AppShell["RootLayout + [locale]/layout + BlogShell"]
+  SiteCfg["config/site/{site,author}.config.json"] --> AppShell["RootLayout + [locale]/layout + BlogShell"]
   Data["Build-Time Site Data (src/lib/site-data.ts + src/i18n/)"] --> Pages["App Router Static Routes (src/app/[locale]/**)"]
   CSS --> AppShell
   AppShell --> Pages

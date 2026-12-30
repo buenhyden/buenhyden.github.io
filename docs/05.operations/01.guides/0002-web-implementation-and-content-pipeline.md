@@ -1,10 +1,10 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.10.10"
+version: "1.10.11"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "GDE-0002"
 layer: "operations"
 scope:
@@ -92,7 +92,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
    - `public/images/{parallax,thumbnails,content,external,og}/`의 경량 `.avif`/`.webp` 자산을 스캔해 `src/generated/image-manifest.json`을 생성합니다.
    - `aspect`, `src`, `fallbackSrc`, `webpSrcSet`, `avifSrcSet`, `blurDataURL`, `hasAlpha`를 계산해 컴포넌트가 일관된 반응형 미디어 속성을 전달하도록 합니다.
 2. **설정·분류·콘텐츠 계약 검증 (`npm run validate:config-contracts` -> `scripts/validate/validate-config-contracts.mjs`)**:
-   - `config/site/{site,navigation,author}.config.json`, `config/taxonomy/{topics-and-facets,rendering-profiles,tag-registry}.json` 및 `content/` 프런트매터를 `config/schemas/*.schema.json`(AJV)으로 검증합니다.
+   - `config/site/{site,author}.config.json`, `config/taxonomy/{topics-and-facets,rendering-profiles,tag-registry}.json` 및 `content/` 프런트매터를 `config/schemas/*.schema.json`(AJV)으로 검증합니다.
    - 스키마 불일치, 미등록 태그, `draft: true` 게시 시도 시 `next build` 전에 즉시 실패합니다.
 3. **정적 SEO·피드·검색 색인 생성 (`npm run generate:seo-search` -> `scripts/content/generate-static-seo-and-search.mjs`)**:
    - `trailingSlash: true` 정적 내보내기와 충돌하는 동적 `route.ts` 대신 순수 정적 파일을 `public/`에 생성합니다.

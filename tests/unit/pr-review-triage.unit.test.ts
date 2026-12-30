@@ -48,7 +48,7 @@ describe("PR Review Triage & CI Path Classifier", () => {
     ["package-lock.json", ["app_code", "content_config", "site"]],
     ["content/entries/sample/index.md", ["content_config"]],
     ["config/taxonomy/tag-registry.json", ["content_config"]],
-    // The public copy scan in the code job reads config/site.
+    // The site code reads config/site.
     ["config/site/site.config.json", ["app_code", "content_config", "site"]],
     [".github/scripts/validate-pages-workflow.mjs", ["app_code", "workflows"]],
     [".github/workflows/ci.yml", ["pins", "site", "workflows"]],
