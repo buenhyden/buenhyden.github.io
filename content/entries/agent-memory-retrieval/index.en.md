@@ -3,14 +3,16 @@ type: content/entry
 status: active
 locale: en
 slug: agent-memory-retrieval
-title: "How AI Agents Retrieve and Revalidate Past Memories"
-description: "A retrieval procedure for finding relevant memories within a finite context and checking them against current sources."
-date: "2026-10-13 00:00:00"
+title: How AI Agents Retrieve and Revalidate Past Memories
+description: A retrieval procedure for finding relevant memories within a finite context and checking them against current sources.
+date: "2026-10-13"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
-numberCode: "TECH-02"
+numberCode: TECH-02
 featuredOnHome: false
+cover: /images/content/agent-memory-retrieval/cover.webp
 content_kind: tutorial
 content_subkind: how-to
 techDomain: ai-agent
@@ -34,6 +36,7 @@ toc: true
 comments: true
 url: /en/entries/agent-memory-retrieval/
 ---
+
 # How AI Agents Retrieve and Revalidate Past Memories
 
 When an agent starts including every previous conversation and work record in its input, it can spend its token budget while the evidence needed now becomes harder to find. To retrieve relevant memories without treating their wording as current fact, handle retrieval and verification as separate steps.

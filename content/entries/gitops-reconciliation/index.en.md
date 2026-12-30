@@ -6,11 +6,12 @@ slug: gitops-reconciliation
 title: When the State in Git Diverges from the Cluster
 description: Separates what automated sync, selfHeal, and prune each control, and what to verify separately during progressive delivery and rollbacks.
 date: "2026-12-29"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-09
+cover: /images/content/gitops-reconciliation/cover.webp
 content_kind: reference
 content_subkind: concept-reference
 techDomain: infra
