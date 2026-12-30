@@ -6,11 +6,12 @@ slug: transaction-boundaries
 title: How Much Belongs in One Transaction?
 description: Separates changes that must succeed together from side effects outside the database.
 date: "2026-12-25"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-07
+cover: /images/content/transaction-boundaries/cover.webp
 content_kind: reference
 content_subkind: concept-reference
 techDomain: architecture

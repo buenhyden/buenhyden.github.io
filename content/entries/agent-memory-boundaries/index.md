@@ -3,14 +3,16 @@ type: content/entry
 status: active
 locale: ko
 slug: agent-memory-boundaries
-title: "AI 에이전트 메모리에서 과거 기록과 현재 사실을 구분하는 법"
-description: "긴 작업을 재개할 때 에이전트의 요약과 기록을 현재 근거·권한과 구분하는 설계 기준."
-date: "2026-10-13 00:00:00"
+title: AI 에이전트 메모리에서 과거 기록과 현재 사실을 구분하는 법
+description: 긴 작업을 재개할 때 에이전트의 요약과 기록을 현재 근거·권한과 구분하는 설계 기준.
+date: "2026-10-13"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
-numberCode: "TECH-01"
+numberCode: TECH-01
 featuredOnHome: true
+cover: /images/content/agent-memory-boundaries/cover.webp
 content_kind: report
 content_subkind: design-analysis
 techDomain: ai-agent
@@ -34,6 +36,7 @@ toc: true
 comments: true
 url: /entries/agent-memory-boundaries/
 ---
+
 # AI 에이전트 메모리에서 과거 기록과 현재 사실을 구분하는 법
 
 긴 작업을 다시 시작한 에이전트가 이전 실행의 요약에서 “검증 완료”를 읽었다고 하자. 그 기록은 당시 무슨 일이 있었는지를 알려주지만, 지금 파일이 같은지 또는 같은 검증이 통과하는지는 알려주지 않는다. 재개 시점의 질문은 **무엇을 기억할지보다 어떤 기억을 현재 판단에 사용할 수 있는지**다.

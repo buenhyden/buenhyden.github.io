@@ -6,11 +6,12 @@ slug: sli-slo-and-error-budgets
 title: What to Define Before Setting a 99.9% Target
 description: Defines success criteria, valid requests, and measurement windows before calculating an error budget.
 date: "2026-12-29"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-10
+cover: /images/content/sli-slo-and-error-budgets/cover.webp
 content_kind: reference
 content_subkind: concept-reference
 techDomain: infra
