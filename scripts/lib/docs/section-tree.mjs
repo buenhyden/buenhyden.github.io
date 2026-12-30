@@ -126,13 +126,6 @@ function requiresContent(node) {
   return node.requiredness !== "optional" || node.empty_policy === "forbidden";
 }
 
-function bodyLines(parsed, from, to) {
-  const all = parsed.body.split("\n");
-  const start = from - parsed.bodyStartLine + 1;
-  const end = Number.isFinite(to) ? to - parsed.bodyStartLine : all.length;
-  return all.slice(start, end);
-}
-
 /**
  * Check a parsed document's H2 and H3 headings against a section tree.
  * `parsed.headings` already excludes headings inside fences and comments.
@@ -254,38 +247,4 @@ export function validateSectionTree(
       );
   }
   return findings;
-}
-
-/**
- * The lines of the section at a heading path, such as
- * ["Verification Evidence", "Results"]; null when absent. Fenced and commented
- * headings do not count, because `parsed.headings` excludes them.
- */
-export function sectionLinesAtPath(parsed, titles) {
-  const headings = parsed.headings.filter(
-    ({ level }) => level >= 2 && level <= 3,
-  );
-  let scopeStart = 0;
-  let scopeEnd = headings.length;
-  let found = null;
-  for (const [depth, title] of titles.entries()) {
-    const level = depth + 2;
-    let match = -1;
-    for (let index = scopeStart; index < scopeEnd; index += 1) {
-      if (headings[index].level === level && headings[index].text === title) {
-        match = index;
-        break;
-      }
-    }
-    if (match === -1) return null;
-    let end = match + 1;
-    while (end < scopeEnd && headings[end].level > level) end += 1;
-    found = {
-      from: headings[match].line,
-      to: headings[end]?.line ?? Number.POSITIVE_INFINITY,
-    };
-    scopeStart = match + 1;
-    scopeEnd = end;
-  }
-  return found ? bodyLines(parsed, found.from, found.to) : null;
 }
