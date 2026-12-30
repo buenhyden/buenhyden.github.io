@@ -65,6 +65,7 @@ export function buildLocalizedMetadata(input: {
   ogImage?: string;
   ogType?: "website" | "article";
   publishedTime?: string;
+  modifiedTime?: string;
   tags?: readonly string[];
 }): Metadata {
   const siteConfig = getCachedSiteConfig();
@@ -102,6 +103,7 @@ export function buildLocalizedMetadata(input: {
       locale: input.locale === "en" ? "en_US" : "ko_KR",
       type: input.ogType ?? "website",
       ...(input.publishedTime ? { publishedTime: input.publishedTime } : {}),
+      ...(input.modifiedTime ? { modifiedTime: input.modifiedTime } : {}),
       ...(input.tags && input.tags.length > 0 ? { tags: [...input.tags] } : {}),
       images: [
         {

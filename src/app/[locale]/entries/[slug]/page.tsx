@@ -60,6 +60,7 @@ export async function generateMetadata({
     ogImage,
     ogType: "article",
     publishedTime: entry.date,
+    modifiedTime: entry.updated,
     tags: entry.tags,
   });
 }
@@ -115,6 +116,7 @@ export default async function EntryPage({
     title: entry.title,
     description: entry.description,
     datePublished: entry.date,
+    dateModified: entry.updated,
     tags: entry.tags,
     topic: entry.topic,
     imageUrl: ogImage,
