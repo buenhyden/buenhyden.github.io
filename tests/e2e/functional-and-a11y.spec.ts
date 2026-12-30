@@ -894,7 +894,9 @@ test.describe("Functional flows", () => {
     await expect(page.locator("h1")).toHaveText("기술");
 
     // Without the code of the site nothing applies the filter, and the page still shows.
-    await page.route("**/_next/static/**/*.js", (route) => route.abort());
+    await page.route("**/_next/static/**/*.js", (route) =>
+      route.fulfill({ contentType: "text/javascript", body: "" }),
+    );
     await page.goto("/ko/archive/?topic=tech", {
       waitUntil: "domcontentloaded",
     });
