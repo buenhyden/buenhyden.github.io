@@ -69,7 +69,7 @@ export const koDictionary: BlogDictionary = {
     featuredHeading: "대표 글",
     featuredSubtitle: "지금 먼저 읽어볼 만한 기록",
     pickedHeading: "골라 읽는 기록",
-    pickedSubtitle: "최근에 정리한 기술·설계 기록",
+    pickedSubtitle: "최근에 정리한 기록",
     profileGuide: "기록을 쓴 사람이 궁금하다면",
     viewAllArchive: "전체 기록 보기",
     seriesHeading: "연재 시리즈",
