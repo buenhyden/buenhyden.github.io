@@ -1,10 +1,10 @@
 ---
 title: "사이트 코드"
-version: "2.2.0"
+version: "2.2.1"
 type: "common/readme"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-23"
+updated: "2026-12-30"
 scope:
   subject: "pages"
   layer: "product"
@@ -65,7 +65,6 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ```bash
 npm run lint
 npm run typecheck
-npm run validate:public-copy
 npm run test:contracts
 npm run test:unit
 npm run test:integration

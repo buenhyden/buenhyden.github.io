@@ -73,7 +73,7 @@ export function safePath(value) {
     typeof value !== "string" ||
     !value ||
     path.posix.isAbsolute(value) ||
-    // eslint-disable-next-line no-control-regex -- reject control characters in declared file paths
+    // oxlint-disable-next-line no-control-regex -- reject control characters in declared file paths
     /[\\:%\x00-\x1f\x7f]/u.test(value)
   )
     return false;

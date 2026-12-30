@@ -1,10 +1,10 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.4.2"
+version: "1.4.4"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-28"
+updated: "2026-12-30"
 artifact_id: "GDE-0003"
 layer: "operations"
 scope:
@@ -55,7 +55,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | Step | Action                                                                                                     | Expected Result                                                                                                          | On Failure                                                                  |
 | ---- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
 | 1    | 하나의 명확한 목적으로 `feature/*`(기준 `dev`) 또는 `hotfix/*`(기준 `main`) 브랜치를 만들고 변경을 나눈다. | 비생성 diff가 권장 상한(`<= 500`줄, `XS~M`) 안에 머물고 관련 없는 파일이 섞이지 않는다.                                  | 서로 다른 관심사를 별도 커밋·PR로 분리한다.                                 |
-| 2    | 커밋 전 로컬 훅(`.husky/pre-commit`, `.husky/commit-msg`)과 변경 표면에 맞는 최소 검증을 실행한다.         | Prettier, staged ESLint, 문서 수명주기·리비전 감사, Commitlint(`<= 75`자)와 범위별 테스트가 종료 코드 `0`이다.           | 오류를 수정한 뒤 다시 커밋하며 `--no-verify`는 사용하지 않는다.             |
+| 2    | 커밋 전 로컬 훅(`.husky/pre-commit`, `.husky/commit-msg`)과 변경 표면에 맞는 최소 검증을 실행한다.         | Oxfmt, staged Oxlint, 문서 수명주기·리비전 감사, Commitlint(`<= 75`자)와 범위별 테스트가 종료 코드 `0`이다.              | 오류를 수정한 뒤 다시 커밋하며 `--no-verify`는 사용하지 않는다.             |
 | 3    | PR 제목을 Conventional Commits(`<= 75`자)로 작성하고 `.github/pull_request_template.md`의 항목을 채운다.   | 위험 등급, 리뷰 기록(Low는 자가 점검), 의미적 체크리스트와 실제 실행한 검증 결과가 기록된다.                             | PR 제목 길이나 형식을 보정하고 누락된 검증·리스크 메모를 보완한다.          |
 | 4    | CI의 `Classify changes and target tier` 요약과 자동 라벨(`labeler.yml`)을 확인한다.                        | Diff 크기(`XS~XL`), 최소 위험 등급, 권장 리뷰 초점, `publication/*` 경로 게이트와 필수 CI 체크(`ci`, `validate`)가 뜬다. | `publication/*` 허용 경로 위반이나 PR 제목 Commitlint 실패를 즉시 수정한다. |
 | 5    | 위험 등급에 맞춰 자동 검증 외의 의미적 리뷰(자가 점검 / 읽기 전용 에이전트 / 운영자 정밀 검토)를 수행한다. | `CRITICAL`·`HIGH` 결함이 모두 해소되고 모든 리뷰 스레드가 해결(`resolved`)되며, Medium과 High의 리뷰 기록이 댓글에 있다. | 수정 커밋을 추가하고 해당 diff만 재검토한 뒤 CI 녹색을 다시 확인한다.       |
@@ -65,8 +65,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 | 영역                                                | 전담 소유자(자동화)                                          | 사람·에이전트 리뷰어의 역할                               |
 | :-------------------------------------------------- | :----------------------------------------------------------- | :-------------------------------------------------------- |
-| 코드 포맷팅·줄바꿈·임포트 정렬                      | Prettier (`.husky/pre-commit`, `ci.yml` 변경 파일 검사)      | **수동 지적 금지** — 자동 게이트 통과 여부만 확인         |
-| 문법·훅 규칙·미사용 변수·Next.js 정적 린트          | ESLint (`.husky/pre-commit` staged, `ci.yml` `code`)         | **수동 지적 금지** — 규칙 예외 주석의 타당성만 검토       |
+| 코드·문서 포맷팅과 줄바꿈                           | Oxfmt (`.husky/pre-commit`, `ci.yml`의 `format:check`)       | **수동 지적 금지** — 자동 게이트 통과 여부만 확인         |
+| 문법·훅 규칙·미사용 변수·Next.js 정적 린트          | Oxlint (`.husky/pre-commit` staged, `ci.yml` `code`)         | **수동 지적 금지** — 규칙 예외 주석의 타당성만 검토       |
 | 타입 안전성                                         | `tsc --noEmit` (`ci.yml` `code`)                             | `any`/단언 남용 여부와 도메인 경계 타입 설계만 검토       |
 | 커밋 메시지 및 PR 제목 형식(`<= 75`자)              | Commitlint (`.husky/commit-msg`, `ci.yml` PR 제목·범위)      | 변경 의도가 제목·본문에 명확히 드러나는지 확인            |
 | 공개 경계·초안 차단·`publication/*` 허용 경로       | `validate:boundary`, `pr-review-triage.mjs`, `verify:export` | 비공개 맥락·민감 문맥·번역 누락 여부 최종 확인            |

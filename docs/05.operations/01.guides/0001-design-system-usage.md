@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.17.1"
+version: "1.17.2"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -125,7 +125,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ###### 5. 구현 규칙 검사 (`hy-ds-guard`)
 
-`npm run lint`는 `@buenhyden/design-system/eslint-plugin`을 포함한 ESLint, `hy-ds-guard --platform web`, `hy-ds-css src/app/design-system.txt src --check`를 순서대로 실행합니다. 이 검사기는 직접 만든 컨트롤, 고정 색상, `w-[37px]` 같은 임의 크기 값, 다른 UI 키트를 거부하며, 패키지 컴포넌트 import가 바뀌었을 때 `npm run ds:css` 재생성을 요구합니다. 위반이 나오면 예외를 만들지 말고 패키지의 컴포넌트나 토큰 유틸리티(`max-w-reading`, `min-h-page`, `min-h-ad-slot` 등)로 바꿉니다. 검사기가 보지 않는 명암비는 E2E의 axe 검사가 정해진 경로에서 확인합니다.
+`npm run lint`는 `@buenhyden/design-system/eslint-plugin`을 포함한 Oxlint, `hy-ds-guard --platform web`, `hy-ds-css src/app/design-system.txt src --check`를 순서대로 실행합니다. 이 검사기는 직접 만든 컨트롤, 고정 색상, `w-[37px]` 같은 임의 크기 값, 다른 UI 키트를 거부하며, 패키지 컴포넌트 import가 바뀌었을 때 `npm run ds:css` 재생성을 요구합니다. 위반이 나오면 예외를 만들지 말고 패키지의 컴포넌트나 토큰 유틸리티(`max-w-reading`, `min-h-page`, `min-h-ad-slot` 등)로 바꿉니다. 검사기가 보지 않는 명암비는 E2E의 axe 검사가 정해진 경로에서 확인합니다.
 
 사이트가 직접 넣는 작은 글자는 `text-ink`, `text-ink-secondary`, `text-ink-muted`를 씁니다. 강조색과 분류색은 라이트 모드에서 4.5:1에 못 미치는 값이 있어 아이콘, 테두리, 옅은 배경에만 씁니다.
 

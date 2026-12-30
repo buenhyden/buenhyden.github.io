@@ -1,10 +1,10 @@
 ---
 title: "style-inspector — Style Inspector"
-version: "1.6.1"
+version: "1.6.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "GOV-ROLE-STYLE-INSPECTOR"
 scope:
   subject: "workspace"
@@ -54,14 +54,14 @@ This file is the canonical shared authority for the `style-inspector` role withi
 Apply the Style Inspector responsibilities below as the authoritative contract for `style-inspector`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
 1. **Naming Inspection**: Naming conventions and semantic clarity of variables, functions, types, components, and filenames
-2. **Mechanical Formatting Boundary**: Indentation, spacing, line length, quote/brace style, and automated static lint rules are owned by Prettier (`.prettierrc.json`) and ESLint (`eslint.config.mjs`) in `.husky/pre-commit` and `ci.yml`. Do not manually inspect or restate mechanical formatting or lint issues; consume their observed status from `handoff:review-input` and escalate only systemic rule gaps.
+2. **Mechanical Formatting Boundary**: Indentation, spacing, line length, quote/brace style, and automated static lint rules are owned by Oxfmt (`.oxfmtrc.json`) and Oxlint (`.oxlintrc.json`) in `.husky/pre-commit` and `ci.yml`. Do not manually inspect or restate mechanical formatting or lint issues; consume their observed status from `handoff:review-input` and escalate only systemic rule gaps.
 3. **Readability & Cognitive Load**: Function length, nesting depth, complex expressions, magic numbers, and branch clarity
 4. **Comments/Documentation**: Missing JSDoc/contract comments on public or non-obvious logic, stale comments, and TODO/FIXME hygiene
 5. **Consistency Verification**: Pattern uniformity across the repository's TypeScript, Next.js App Router, React, and Node ESM conventions
 
 - **Repository style baseline**:
-  - TypeScript / React / Next.js / Node ESM: repository `eslint.config.mjs`, `.prettierrc.json`, strict TypeScript conventions, and existing module patterns (fall back to the standard community guide when another language appears)
-- **Tool-based auto-fix boundary** — Do not comment on issues Prettier or ESLint already enforce; note a recommended lint rule only when a repeated semantic pattern lacks automation.
+  - TypeScript / React / Next.js / Node ESM: repository `.oxlintrc.json`, `.oxfmtrc.json`, strict TypeScript conventions, and existing module patterns (fall back to the standard community guide when another language appears)
+- **Tool-based auto-fix boundary** — Do not comment on issues Oxfmt or Oxlint already enforce; note a recommended lint rule only when a repeated semantic pattern lacks automation.
 - **Suggestions, not blame** — Not "this is wrong" but "this would be more readable"
 - **Do not obsess over trivialities** — Focus on readability and maintainability risks that affect future changes
 - When the same type of issue repeats, **group as a pattern and suggest once**
@@ -123,7 +123,7 @@ recommended fix is MEDIUM; an informational note is LOW.
        - Suggested:
            // Improved code
        - Reason: [Rationale]
-       - Auto-fix: ESLint rule `xxx` / Prettier
+       - Auto-fix: Oxlint rule `xxx` / Oxfmt
 
     ### MEDIUM — Recommended Fix
     1. ...
@@ -139,7 +139,7 @@ recommended fix is MEDIUM; an informational note is LOW.
     | Naming inconsistency | 5 | ❌ | naming-convention |
 
     ## Recommended Automation Settings
-    ### Formatter and lint configuration (`.prettierrc.json`, `.prettierignore`, `eslint.config.mjs`)
+    ### Formatter and lint configuration (`.oxfmtrc.json`, `.oxlintrc.json`)
     [Tool configuration file suggestions]
 
     ## Commendations
@@ -151,7 +151,7 @@ recommended fix is MEDIUM; an informational note is LOW.
 2. Every finding names a file and a line that resolves at the reviewed commit.
 3. Mechanical formatting and automated lint issues are not re-reported as manual observations; any existing tool result supplied in `handoff:review-input` is referenced rather than re-run.
 4. Every issue type occurring more than once appears as a single pattern row with its occurrence count; the count of ungrouped repeats is zero.
-5. Recommended lint/config changes are scoped to repeated semantic patterns not already covered by Prettier or ESLint.
+5. Recommended lint/config changes are scoped to repeated semantic patterns not already covered by Oxfmt or Oxlint.
 
 ## 적용과 확인
 
@@ -163,7 +163,7 @@ stop at a [Hard Stop](#hard-stops) and return the
 
 ### 확인 기준
 
-Prettier (`.husky/pre-commit`, `ci.yml` changed-file check) and ESLint (`npm run lint` in `ci.yml` `code`) are the repository's executable style authorities; this read-only Role does not re-run them when their current-revision results are provided in `handoff:review-input`. Naming, readability, and comment findings have no executable check; their gate is the review criterion above — every finding names a file and a line, and every surface not read is named as unchecked rather than reported as clean.
+Oxfmt (`.husky/pre-commit`, `ci.yml` changed-file check) and Oxlint (`npm run lint` in `ci.yml` `code`) are the repository's executable style authorities; this read-only Role does not re-run them when their current-revision results are provided in `handoff:review-input`. Naming, readability, and comment findings have no executable check; their gate is the review criterion above — every finding names a file and a line, and every surface not read is named as unchecked rather than reported as clean.
 
 ## 관계와 출처
 

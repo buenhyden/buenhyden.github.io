@@ -23,20 +23,14 @@ describe("Runtime version pins", () => {
     expect(major(packageManager)).toBe(major(engines.npm));
   });
 
-  it("names one Python minor", () => {
-    const python = read(".python-version").trim();
-    expect(python).toMatch(/^3\.\d+$/);
-    expect(CHARTER).toContain(`| \`${python}\`,`);
-  });
-
   it("compiles and lints against one ECMAScript version", () => {
     const { target, lib } = JSON.parse(read("tsconfig.json")).compilerOptions;
     expect(target).toMatch(/^ES20\d\d$/);
     expect(lib.filter((name: string) => /^es/i.test(name))).toEqual([
       target.toLowerCase(),
     ]);
-    expect(read("eslint.config.mjs")).toContain(
-      `ecmaVersion: ${target.slice(2)}`,
+    expect(JSON.parse(read(".oxlintrc.json")).env[target.toLowerCase()]).toBe(
+      true,
     );
     expect(CHARTER).toContain(`\`${target}\``);
   });

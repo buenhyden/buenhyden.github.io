@@ -114,9 +114,6 @@ function committedGitignoreMatches(repoRoot, candidatePaths) {
 // still never see a document: the target list could not contain one.
 const FORMAT_EXTENSIONS = Object.freeze({
   markdown: [".md"],
-  yaml: [".yaml", ".yml"],
-  graphql: [".graphql"],
-  proto: [".proto"],
   toml: [".toml"],
 });
 
@@ -390,10 +387,7 @@ function artifactIdIn(blob, filePath, registry, compiledMatchers, parsed) {
       compiledMatchers,
     ).profile;
     if (profile?.identity?.no_reuse !== true) return null;
-    const marker =
-      format === "proto"
-        ? /^\/\/ Artifact-Id: (.+)\r?$/u
-        : /^# Artifact-Id: (.+)\r?$/u;
+    const marker = /^# Artifact-Id: (.+)\r?$/u;
     value = marker.exec(blob.toString("utf8").split("\n", 1)[0])?.[1];
   }
   if (typeof value !== "string") return null;

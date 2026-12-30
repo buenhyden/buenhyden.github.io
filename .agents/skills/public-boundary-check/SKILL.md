@@ -3,11 +3,11 @@ name: "public-boundary-check"
 description: "Read-only check that a change is safe to make public: refuses drafts, private paths, personal addresses, secret-like values and terms that belong only to the source repository, in posts, code, configuration and documents. Runs the repository's boundary checks plus a search of the changed files and reports findings with redacted evidence. Does not fix, merge or release."
 metadata:
   title: "Public Boundary Check"
-  version: "0.1.5"
+  version: "0.1.6"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2026-12-30"
   artifact_id: "GOV-SKILL-PUBLIC-BOUNDARY-CHECK"
 ---
 
@@ -57,7 +57,7 @@ Every changed file is either reviewed below or reported under Not Checked.
 - `npm run validate:boundary` — repository boundary validator (`validate-repository-boundary.mjs`, indexed in [scripts/README.md](../../../scripts/README.md))
   (forbids tracked paths of the business and source repositories, and source-only terms in governance
   text; it does not read posts, code or configuration, and it does not look for local absolute paths).
-- `npm run validate:draft-guard:strict` — refuses any `draft: true` file under `content/`.
+- `npm run validate:config-contracts` — refuses any file under `content/` that does not say `draft: false`.
 - After a build, `npm run verify:export` — verifies zero broken links, zero raw `mailto:` on About, zero cross-locale leakage, and zero business/dev artifacts in `out/`.
 
 3\. Search the changed files for what the checks do not cover:
@@ -119,7 +119,6 @@ The change owner fixes the findings; the reviewer reruns this check on the new r
 
 ```bash
 npm run validate:config-contracts
-npm run validate:draft-guard:strict
 npm run validate:boundary
 npm run verify:export
 ```

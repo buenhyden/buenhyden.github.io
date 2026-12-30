@@ -75,21 +75,18 @@ const excludedNames = new Set([
   "auth.json",
   "settings.local.json",
   "package-lock.json",
-  "pnpm-lock.yaml",
 ]);
 const sourceExtensions = new Set([
   ".md",
   ".toml",
   ".json",
   ".yml",
-  ".yaml",
   ".html",
   ".mjs",
   ".js",
   ".ts",
   ".tsx",
   ".jsx",
-  ".py",
   ".sh",
 ]);
 const isFile = (target) => {
@@ -647,7 +644,7 @@ const hashCommentTexts = (text) =>
     .map((line) => line.trimStart())
     .filter((line) => line.startsWith("#"))
     .map((line) => line.slice(1));
-function parsedCodeAndYamlSources(sources, ts, yaml) {
+function parsedCodeAndYamlSources(sources, parse, yaml) {
   const selected = sources.filter((source) =>
     /\.(?:mjs|js|ts|tsx|jsx|ya?ml)$/u.test(source),
   );
@@ -666,42 +663,16 @@ function parsedCodeAndYamlSources(sources, ts, yaml) {
         output.set(name, stringValues(document));
         continue;
       }
-      const parsed = ts.createSourceFile(
-        name,
-        text,
-        ts.ScriptTarget.Latest,
-        true,
-      );
-      if (parsed.parseDiagnostics.length)
-        throw new Error("Invalid source syntax");
-      const ranges = new Map();
-      const jsxText = [];
-      function collect(node) {
-        if (ts.isJsxText(node)) jsxText.push([node.pos, node.end]);
-        const comments = [
-          ...(ts.getLeadingCommentRanges(text, node.pos) ?? []),
-          ...(ts.getTrailingCommentRanges(text, node.end) ?? []),
-        ];
-        for (const range of comments) ranges.set(range.pos, range);
-        for (const child of node.getChildren(parsed)) collect(child);
-      }
-      collect(parsed);
+      const { comments } = parse(text, {
+        sourceType: "unambiguous",
+        plugins: [
+          ...(/\.tsx?$/u.test(name) ? ["typescript"] : []),
+          ...(name.endsWith(".ts") ? [] : ["jsx"]),
+        ],
+      });
       output.set(
         name,
-        [...ranges.values()]
-          .filter(
-            (range) =>
-              !jsxText.some(
-                ([start, end]) => range.pos >= start && range.pos < end,
-              ),
-          )
-          .sort((a, b) => a.pos - b.pos)
-          .map(({ pos, end, kind }) =>
-            text.slice(
-              pos + 2,
-              kind === ts.SyntaxKind.MultiLineCommentTrivia ? end - 2 : end,
-            ),
-          ),
+        comments.map(({ value }) => value),
       );
     } catch {
       errors.push(`${name}: unable to parse authored source`);
@@ -729,17 +700,16 @@ function authoredSourceTexts(source, parsed, toml) {
   }
   if (/\.(?:mjs|js|ts|tsx|jsx|ya?ml)$/u.test(source))
     return parsed.get(name) ?? [];
-  if ([".py", ".sh"].includes(path.extname(source)))
-    return hashCommentTexts(raw);
+  if (path.extname(source) === ".sh") return hashCommentTexts(raw);
   return [raw];
 }
 
 function boundHistoricalLinkError() {
   return undefined;
 }
-function validateAuthoredSources(parseFragment, ts, yaml, toml) {
+function validateAuthoredSources(parseFragment, parse, yaml, toml) {
   const sources = candidateFiles();
-  const parsed = parsedCodeAndYamlSources(sources, ts, yaml);
+  const parsed = parsedCodeAndYamlSources(sources, parse, yaml);
   for (const source of sources)
     for (const sourceText of authoredSourceTexts(source, parsed, toml)) {
       const sourceRelative = rel(source);
@@ -894,10 +864,10 @@ async function main() {
   const { parseFragment } = await import(
     pathToFileURL(require.resolve("parse5")).href
   );
-  const ts = require("typescript");
+  const { parse } = require("@babel/parser");
   const yaml = require("js-yaml");
   const toml = require("@ltd/j-toml");
-  validateAuthoredSources(parseFragment, ts, yaml, toml);
+  validateAuthoredSources(parseFragment, parse, yaml, toml);
   if (errors.length) {
     process.stderr.write(
       `Cross-link validation failed:\n${errors.map((item) => `- ${item}`).join("\n")}\n`,

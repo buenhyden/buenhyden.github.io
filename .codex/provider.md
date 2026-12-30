@@ -1,10 +1,10 @@
 ---
 title: "Codex Provider Notes"
-version: "2.21.0"
+version: "2.22.0"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "GOV-PROVIDER-CODEX"
 scope:
   subject: "workspace"
@@ -97,7 +97,8 @@ Agent and Hook detail stays in their existing READMEs.
   registry. The coverage matrix is a category summary, not a second event list.
 - Common quality policy owns allow semantics and proportional gates. A hook allow
   result does not bypass Codex sandboxing, approval or operator controls.
-  Full document/build checks are not attached to every edit.
+  Full document/build checks are not attached to every edit;
+  `post-edit-check` reads only the edited files.
 - Use the runtime and checks that Quality Policy selects. Do not read
   global credentials, personal configuration or private plugin state for a
   path migration. Codex has no project-level read deny list, so `.env` files

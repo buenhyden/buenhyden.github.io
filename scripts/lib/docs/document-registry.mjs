@@ -98,9 +98,8 @@ function listFiles(root) {
   return files;
 }
 
-function artifactMarker(profile, artifactId) {
-  const prefix = profile.format === "proto" ? "//" : "#";
-  return `${prefix} Artifact-Id: ${artifactId}`;
+function artifactMarker(artifactId) {
+  return `# Artifact-Id: ${artifactId}`;
 }
 
 function matchesPropertyRule(value, rule, documentVersionPattern) {
@@ -510,8 +509,7 @@ function validateMarkdownTemplate({
 function validateArtifactTemplate({ profile, path, text }) {
   const findings = [];
   const artifactLine = text.replaceAll("\r\n", "\n").split("\n")[0];
-  const prefix =
-    profile.format === "proto" ? "// Artifact-Id: " : "# Artifact-Id: ";
+  const prefix = "# Artifact-Id: ";
   const artifactId = artifactLine?.startsWith(prefix)
     ? artifactLine.slice(prefix.length)
     : null;
@@ -519,8 +517,7 @@ function validateArtifactTemplate({ profile, path, text }) {
     profile.identity.mode === "stable" ? "__ARTIFACT_ID__" : null;
   if (
     artifactId !== expectedIdentity ||
-    (artifactId !== null &&
-      artifactLine !== artifactMarker(profile, artifactId))
+    (artifactId !== null && artifactLine !== artifactMarker(artifactId))
   ) {
     findings.push(
       templateFinding(
@@ -542,19 +539,6 @@ function validateArtifactTemplate({ profile, path, text }) {
         "Native templates permit only __UPPER_SNAKE_CASE__ placeholders.",
       ),
     );
-  }
-  if (profile.format === "yaml") {
-    try {
-      yaml.load(text, { schema: yaml.JSON_SCHEMA });
-    } catch {
-      findings.push(
-        templateFinding(
-          "STAGE99_TEMPLATE_FORMAT",
-          path,
-          "YAML artifact template must parse.",
-        ),
-      );
-    }
   }
   return findings;
 }
@@ -581,15 +565,6 @@ function validateCanonicalTemplate({
         "STAGE99_TEMPLATE_TARGET",
         path,
         "Canonical templates must not contain Target markers.",
-      ),
-    );
-  }
-  if (!text.endsWith("\n")) {
-    findings.push(
-      templateFinding(
-        "STAGE99_TEMPLATE_NEWLINE",
-        path,
-        "Canonical templates require one final newline.",
       ),
     );
   }

@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.5.1"
+version: "2.5.2"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
@@ -242,7 +242,7 @@ Requirement mapping:
 | REQ-0006-FR-0005        | observed | `src/app/layout.tsx`, `src/i18n/{ko,en}.ts`, `tests/e2e/{static-export,functional-and-a11y}.spec.ts`                                                      |
 | REQ-0006-FR-0006        | observed | `package.json`, `src/app/layout.tsx`, `scripts/audit/verify-static-export.mjs`                                                                            |
 | REQ-0006-FR-0007        | observed | `scripts/validation/validate-repository-boundary.mjs`, `scripts/audit/verify-static-export.mjs`                                                           |
-| REQ-0006-FR-0008        | observed | `scripts/validate/validate-config-contracts.mjs`, `scripts/validate/content/validate-draft-guard.mjs`                                                     |
+| REQ-0006-FR-0008        | observed | `scripts/validate/validate-config-contracts.mjs`                                                                                                          |
 | REQ-0006-FR-0009        | observed | `src/lib/content-loader.ts`, `src/lib/safe-json-ld.ts`, `tests/integration/markdown-pipeline.integration.test.ts`, `tests/unit/safe-json-ld.unit.test.ts` |
 | REQ-0006-FR-0010        | observed | `src/lib/seo.ts`, `scripts/audit/verify-static-export.mjs`                                                                                                |
 | REQ-0006-FR-0011        | observed | `src/app/[locale]/pages/{about,projects,skills}/`, `src/app/[locale]/privacy/page.tsx`                                                                    |

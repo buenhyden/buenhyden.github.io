@@ -1,10 +1,10 @@
 ---
 title: "publication-reviewer — Publication Pull Request Reviewer"
-version: "1.4.1"
+version: "1.4.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "GOV-ROLE-PUBLICATION-REVIEWER"
 scope:
   subject: "workspace"
@@ -147,8 +147,6 @@ stop at a [Hard Stop](#hard-stops) and return the
 
 ```bash
 npm run validate:config-contracts
-npm run validate:content-structure
-npm run validate:draft-guard:strict
 npm run validate:boundary
 npm run test:contracts
 npm run build

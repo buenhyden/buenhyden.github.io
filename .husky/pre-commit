@@ -21,10 +21,10 @@ fi
 # Vitest suites run once in PR CI rather than repeating on every local commit.
 git diff --cached --name-only --diff-filter=ACMR -z >"$STAGED"
 [ -s "$STAGED" ] || exit 0
-xargs -0 node ./node_modules/prettier/bin/prettier.cjs --check --ignore-unknown <"$STAGED"
+xargs -0 node ./node_modules/oxfmt/bin/oxfmt --check --no-error-on-unmatched-pattern <"$STAGED"
 if tr "\\000" "\\n" <"$STAGED" | grep -Eq "\\.(m?js|cjs|ts|tsx)$"; then
   tr "\\000" "\\n" <"$STAGED" | grep -E "\\.(m?js|cjs|ts|tsx)$" |
-    tr "\\n" "\\000" | xargs -0 node ./node_modules/eslint/bin/eslint.js --no-warn-ignored
+    tr "\\n" "\\000" | xargs -0 node ./node_modules/oxlint/bin/oxlint --no-error-on-unmatched-pattern
 fi
 if tr "\\000" "\\n" <"$STAGED" | grep -Eq "^(docs/|\\.agents/|\\.claude/|\\.codex/|AGENTS\\.md|[a-z]+/AGENTS\\.md)"; then
   node scripts/validation/audit-lifecycle-transitions.mjs --staged

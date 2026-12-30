@@ -1,6 +1,6 @@
 ---
 title: "Git 작업 Runbook"
-version: "3.8.0"
+version: "3.8.2"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "devops-engineer"
@@ -44,7 +44,7 @@ Authority:
 
 Environment:
 
-- hook은 `.husky/`의 `pre-commit`(staged 포맷·ESLint·문서 수명주기/판본), `commit-msg`(Commitlint), `pre-merge-commit`, `pre-push`(글로벌 훅 + 로컬 `main`/`dev` 직접 푸시 차단)가 소유한다.
+- hook은 `.husky/`의 `pre-commit`(staged 포맷·Oxlint·문서 수명주기/판본), `commit-msg`(Commitlint), `pre-merge-commit`, `pre-push`(글로벌 훅 + 로컬 `main`/`dev` 직접 푸시 차단)가 소유한다.
 - 설치 점검은 `git config --show-origin --get core.hooksPath`와 `.husky/_/pre-commit`의
   존재를 함께 확인한다. hook이 시작하지 못하면 우회하지 않고 환경을 복구한 뒤 다시 확인한다.
 - 러너·시크릿 경계는 [환경 정책](../05.environment/0002-environment-charter.md#러너-및-시크릿-경계), CI 검사 배치는
@@ -86,7 +86,7 @@ git diff --cached --check
 lint가 실패하면 우회하지 않고 해당 경로를 고친 뒤, diff를 검토하고 다시 stage한다.
 
 ```bash
-npx prettier --write <paths>
+npm run format
 npm run lint:fix
 git diff -- <paths>
 ```

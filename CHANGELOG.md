@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.24.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.23.3...buenhyden.github.io-v0.24.0) (2026-12-30)
+
+
+### Features
+
+* **agents:** check each edited file with oxfmt and oxlint ([14b2001](https://github.com/buenhyden/buenhyden.github.io/commit/14b200116ec5a390bae07eedfa2b672125df1f6f))
+* **agents:** check edited files and run each check once ([c4777bd](https://github.com/buenhyden/buenhyden.github.io/commit/c4777bd594c600eb0bb543610aa9afdee126b093))
+
+
+### Bug Fixes
+
+* **agents:** keep the reason of a refused call and ignore nested settings ([4b8c139](https://github.com/buenhyden/buenhyden.github.io/commit/4b8c1396a7b96c3965c8448c72721261f06f2f14))
+* **blog:** never run code from the front matter of a post ([071d5af](https://github.com/buenhyden/buenhyden.github.io/commit/071d5af62484cdf9614e9cd1112636e8f1f223d1))
+
 ## [0.23.3](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.23.2...buenhyden.github.io-v0.23.3) (2026-12-30)
 
 

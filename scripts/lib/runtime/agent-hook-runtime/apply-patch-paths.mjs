@@ -29,7 +29,7 @@ const FILE_DIRECTIVES = Object.freeze({
 function isPlainPath(value) {
   return (
     value !== "" &&
-    // eslint-disable-next-line no-control-regex
+    // oxlint-disable-next-line no-control-regex
     !/[\u0000-\u001F\u007F]/u.test(value) &&
     !/^["']|["']$/u.test(value)
   );

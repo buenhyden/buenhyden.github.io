@@ -1,10 +1,10 @@
 ---
 title: "Runtime Coverage Matrix"
-version: "2.1.0"
+version: "2.2.0"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "GOV-PROVIDER-RUNTIME-COVERAGE-MATRIX"
 scope:
   subject: "workspace"
@@ -71,7 +71,9 @@ known Antigravity gaps.
 
 #### Automatic Capabilities
 
-All three providers adopt the same shared capability set. Capability names,
+All three providers adopt the same shared capability set, except
+`post-edit-check`: Antigravity's PostToolUse returns no context to the agent, so
+its edits are checked at the commit hook and in CI. Capability names,
 per-provider events, exact matchers, and blocking authority are owned by
 [`hook-capability-registry.json`](hook-capability-registry.json) and bound in
 `.claude/settings.json`, `.codex/hooks.json` and `.agents/hooks.json`. Read the

@@ -1,10 +1,10 @@
 ---
 title: "devops-engineer — DevOps Engineer"
-version: "1.3.2"
+version: "1.3.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-28"
+updated: "2026-12-30"
 artifact_id: "GOV-ROLE-DEVOPS-ENGINEER"
 scope:
   subject: "workspace"
@@ -69,7 +69,7 @@ Apply the DevOps Engineer responsibilities below as the authoritative contract f
 4.  **MONITOR**: Establish SLIs/SLOs and alerting hooks defined in the Spec.
 
 - **CI/CD**: The composed local gate is `npm run quality:gate` (`lint`,
-  `typecheck`, `validate:public-copy`, `validate:content-structure`, `test:unit`,
+  `typecheck`, `test:unit`,
   `test:integration`, `test:contracts`, `test:workflows`, `build`,
   `verify:export`, `test:e2e`).
   The pre-commit hook is a separate read-only staged gate. On GitHub-hosted

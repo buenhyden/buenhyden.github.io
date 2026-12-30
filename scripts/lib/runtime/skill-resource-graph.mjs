@@ -12,7 +12,7 @@ import {
 import { WEB_ROOT } from "../workspace/repository-layout.mjs";
 
 const require = createRequire(join(WEB_ROOT, "package.json"));
-const ts = require("typescript");
+const { parse } = require("@babel/parser");
 const bundles = ["scripts", "references", "assets"];
 const commonRoots = [
   ".agents/governance/",
@@ -43,61 +43,62 @@ function documentReferences(text, entrypoint) {
 
 function scriptReferences(text, file, unresolved) {
   const paths = [];
-  const source = ts.createSourceFile(
-    file,
-    text,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.JS,
-  );
-  if (source.parseDiagnostics.length)
+  let source;
+  try {
+    source = parse(text, {
+      sourceType: "unambiguous",
+      allowReturnOutsideFunction: true,
+      errorRecovery: true,
+    });
+  } catch {
+    // Unrecoverable syntax; reported below.
+  }
+  if (!source || source.errors.length)
     unresolved("Script syntax prevents static dependency inspection.");
+  const literal = (node) =>
+    node?.type === "StringLiteral"
+      ? node.value
+      : node?.type === "TemplateLiteral" && !node.expressions.length
+        ? node.quasis[0].value.cooked
+        : undefined;
   const addLiteral = (node, resourceUrl = false) => {
-    if (
-      node &&
-      (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
-    ) {
-      if (resourceUrl || /^(?:\.|\/|[A-Za-z]:|file:)/iu.test(node.text))
-        paths.push(node.text);
-    } else
+    const value = literal(node);
+    if (value === undefined)
       unresolved(
         "A dynamic dependency cannot be resolved statically; use a bounded literal path.",
       );
+    else if (resourceUrl || /^(?:\.|\/|[A-Za-z]:|file:)/iu.test(value))
+      paths.push(value);
   };
   const visit = (node) => {
-    if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) {
-      if (node.moduleSpecifier) addLiteral(node.moduleSpecifier);
-    } else if (
-      ts.isCallExpression(node) &&
-      (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-        (ts.isIdentifier(node.expression) &&
-          node.expression.text === "require"))
-    ) {
-      const argument = node.arguments[0];
-      const commonJs =
-        ts.isIdentifier(node.expression) && node.expression.text === "require";
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (typeof node?.type !== "string") return;
+    const { callee, arguments: args } = node;
+    if (/^(?:Import|Export(?:Named|All))Declaration$/u.test(node.type)) {
+      if (node.source) addLiteral(node.source);
+    } else if (node.type === "CallExpression" && callee.type === "Import") {
+      addLiteral(args[0]);
+    } else if (node.type === "CallExpression" && callee.name === "require") {
       if (
-        commonJs &&
-        argument &&
-        ts.isStringLiteral(argument) &&
-        argument.text.startsWith(".") &&
-        !extname(argument.text)
+        args[0]?.type === "StringLiteral" &&
+        args[0].value.startsWith(".") &&
+        !extname(args[0].value)
       ) {
         unresolved(
           "CommonJS resources need explicit filenames; extension and directory inference are unsupported.",
         );
-      } else addLiteral(argument);
+      } else addLiteral(args[0]);
     } else if (
-      ts.isNewExpression(node) &&
-      ts.isIdentifier(node.expression) &&
-      node.expression.text === "URL" &&
-      node.arguments?.[1]?.getText(source) === "import.meta.url"
+      node.type === "NewExpression" &&
+      callee.name === "URL" &&
+      args[1] &&
+      text.slice(args[1].start, args[1].end) === "import.meta.url"
     ) {
-      addLiteral(node.arguments[0], true);
+      addLiteral(args[0], true);
     }
-    ts.forEachChild(node, visit);
+    Object.values(node).forEach(visit);
   };
-  visit(source);
+  visit(source?.program);
   for (const match of text.matchAll(
     /^\s*\/\/\s*skill-resource:\s*(\S+)\s*$/gmu,
   ))
@@ -235,7 +236,7 @@ export async function validateSkillResourceGraph({ repoRoot, skillRoot }) {
       if (!target) continue;
       if (
         isAbsolute(target) ||
-        // eslint-disable-next-line no-control-regex -- reject control bytes in untrusted paths
+        // oxlint-disable-next-line no-control-regex -- reject control bytes in untrusted paths
         /[\\\x00-\x1f]|%[0-9a-f]{2}|^[a-z][a-z0-9+.-]*:/iu.test(target)
       ) {
         add(

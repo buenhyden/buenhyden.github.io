@@ -29,12 +29,8 @@ describe("PR Review Triage & CI Path Classifier", () => {
     [".agents/roles/model-routing-registry.json", ["app_code", "docs_gov"]],
     // A content check runs on the real content when it changes.
     [
-      "scripts/validate/content/validate-draft-guard.mjs",
+      "scripts/validate/validate-config-contracts.mjs",
       ["app_code", "content_config", "site"],
-    ],
-    [
-      "scripts/lib/docs/yaml-frontmatter.mjs",
-      ["app_code", "content_config", "docs_gov"],
     ],
     // Validators and hook code are code as well as governance.
     ["scripts/validation/validate-agent-imports.mjs", ["app_code", "docs_gov"]],
@@ -67,9 +63,8 @@ describe("PR Review Triage & CI Path Classifier", () => {
     // The runtime pin contract compares these files.
     [".nvmrc", ["app_code", "pins", "site"]],
     [".node-version", ["app_code", "pins", "site"]],
-    [".python-version", ["app_code", "pins", "site"]],
     ["tsconfig.json", ["app_code", "pins", "site"]],
-    ["eslint.config.mjs", ["app_code", "pins", "site"]],
+    [".oxlintrc.json", ["app_code", "pins", "site"]],
     [".github/workflows/labeler.yml", ["pins", "workflows"]],
     [
       "docs/00.workspace/05.environment/0002-environment-charter.md",
@@ -302,7 +297,7 @@ describe("PR Review Triage & CI Path Classifier", () => {
       "CLAUDE.md",
       "RTK.md",
       "scripts/setup/materialize-agent-provider-adapters.mjs",
-      "scripts/validate/content/validate-draft-guard.mjs",
+      "scripts/validate/validate-config-contracts.mjs",
       "scripts/validation/validate-repository-boundary.mjs",
       "scripts/audit/verify-static-export.mjs",
     ]) {
