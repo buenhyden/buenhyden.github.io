@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.22.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.21.0...buenhyden.github.io-v0.22.0) (2026-12-30)
+
+
+### Features
+
+* **blog:** polish UI/DS compliance and add workspace architecture docs ([819e29f](https://github.com/buenhyden/buenhyden.github.io/commit/819e29f1c356add7f1c8477d0438fd4ce0fd8227))
+* **blog:** refine UI, DS compliance, and add workspace architecture docs ([4f5e859](https://github.com/buenhyden/buenhyden.github.io/commit/4f5e859b36ab5a0f111f64a73985a5dca3845669))
+* **blog:** update the design system to 3.18.0 ([5110ff5](https://github.com/buenhyden/buenhyden.github.io/commit/5110ff5a5c62fe1b7c2bf642074759dad047c153))
+* **blog:** update the design system to 3.18.0 ([914d22b](https://github.com/buenhyden/buenhyden.github.io/commit/914d22b46cb26b6f9ab90f9c0b29ba2c71175d5f)), refs [#325](https://github.com/buenhyden/buenhyden.github.io/issues/325)
+
+
+### Bug Fixes
+
+* **blog:** make the map link of a travel entry 44px high on touch screens ([550fe20](https://github.com/buenhyden/buenhyden.github.io/commit/550fe2041052b06041e7db3900a63518dad9241d))
+* **blog:** make the map link of a travel entry 44px high on touch screens ([c6b7676](https://github.com/buenhyden/buenhyden.github.io/commit/c6b767669ace96ce49074bb2d47997afbc4649b3))
+* **blog:** restore home topic photos, default meta, and empty shelf copy ([352fb0a](https://github.com/buenhyden/buenhyden.github.io/commit/352fb0abc13176bcde4196c54251678050d8f2ff))
+* **blog:** restore home topic photos, default meta, and empty shelf copy ([d965e67](https://github.com/buenhyden/buenhyden.github.io/commit/d965e678ce3ee2e6dcbf3dc2068bd152be1f1f93))
+* **blog:** show the topic photo on entry cards without a cover ([7c94f5c](https://github.com/buenhyden/buenhyden.github.io/commit/7c94f5c2484fe3eeb1ea1e5bd14ffed56400f573))
+* **blog:** show the topic photo on entry cards without a cover ([ee4375e](https://github.com/buenhyden/buenhyden.github.io/commit/ee4375e13399a3819eef490d82c0e97946614ef0))
+
 ## [0.21.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.20.0...buenhyden.github.io-v0.21.0) (2026-12-29)
 
 
