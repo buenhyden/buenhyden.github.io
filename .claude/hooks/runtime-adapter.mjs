@@ -59,6 +59,14 @@ function translatePayload(payload, handler) {
       tool_input: payload.tool_input,
     };
   }
+  if (handler === "post-edit-check") {
+    // Only the path: the check reads the file itself, not the edit's text.
+    return {
+      cwd: payload.cwd,
+      tool_name: payload.tool_name,
+      tool_input: { file_path: payload.tool_input?.file_path },
+    };
+  }
   if (handler === "session-context") {
     // source (startup, resume, clear, compact) selects the recovery line.
     return { session_id: payload.session_id, source: payload.source };
@@ -182,7 +190,15 @@ function failureMessage(code) {
     return "Malformed security-sensitive hook input was rejected.";
   if (code === "CLAUDE_ADAPTER_TIMEOUT")
     return `The governed hook runtime timed out before judging this request (${code}). The machine is busy: retry the same call when the load drops, not another route.`;
-  return `The governed hook runtime could not validate this request (${code}).`;
+  return `The governed hook runtime could not validate this request (${code}).${recovery(code)}`;
+}
+
+// Every tool is refused while the runtime cannot load, so only the operator can
+// undo the edit that broke it.
+function recovery(code) {
+  return code === "HOOK_RUNTIME_FAILURE"
+    ? " If a hook runtime file was just edited, that edit broke it: ask the operator to run `git restore <that file>` in a terminal."
+    : "";
 }
 
 function emitFailure({ binding, code, event }) {
@@ -219,7 +235,7 @@ function emitFailure({ binding, code, event }) {
     return;
   }
   if (binding !== undefined) {
-    const unavailable = `The governed hook runtime was unavailable (${code}); this event was not blocked.`;
+    const unavailable = `The governed hook runtime was unavailable (${code}); this event was not blocked.${recovery(code)}`;
     process.stdout.write(
       `${JSON.stringify(
         ADVISORY_CONTEXT_EVENTS.has(event)
@@ -358,9 +374,12 @@ async function main() {
         repoRoot: path.resolve(adapterDir, "../.."),
       }),
     });
-    binding = contract.bindings.claude.find(
+    const bound = contract.bindings.claude.filter(
       (candidate) => candidate.event === event,
     );
+    binding =
+      bound.find((candidate) => candidate.capability === capability) ??
+      bound[0];
   } catch {
     emitFailure({
       code: "CLAUDE_HOOK_REGISTRY_INVALID",

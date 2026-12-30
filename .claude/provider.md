@@ -1,6 +1,6 @@
 ---
 title: "Claude Provider Notes"
-version: "1.19.1"
+version: "1.20.0"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -168,7 +168,7 @@ Skill folders. Fresh provider observations and required trust remain separate.
   entry in the same change.
 - Keep the proportional quality boundaries owned by
   [Quality Policy](../docs/00.workspace/04.quality/0002-quality.md). Do not bind full document or build
-  suites to every edit.
+  suites to every edit; `post-edit-check` reads only the edited file.
 - Treat the [Harness Policy](../.agents/governance/harness.md) as the shared harness
   contract; Claude files only bind it to native runtime surfaces.
 - Route memory lifecycle to

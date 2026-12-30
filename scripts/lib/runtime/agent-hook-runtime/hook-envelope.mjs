@@ -27,6 +27,7 @@ import {
   supersedeCurrentRequest,
 } from "../request-brief.mjs";
 import { classifyWritePolicy } from "./path-policy.mjs";
+import { postEditFindings } from "./post-edit-check.mjs";
 import { extractShellWriteTargets } from "./shell-write-targets.mjs";
 
 // These access classes narrow what a Role may write. Removal, opaque-launcher
@@ -266,7 +267,7 @@ export const PROVIDER_EVENTS = HOOK_CAPABILITY_CONTRACT.events;
 const EVENT_CAPABILITY_BINDINGS = new Map(
   HOOK_CAPABILITY_CONTRACT.providers.flatMap((provider) =>
     HOOK_CAPABILITY_CONTRACT.bindings[provider].map((binding) => [
-      `${provider}:${binding.event}`,
+      `${provider}:${binding.event}:${binding.capability}`,
       binding,
     ]),
   ),
@@ -277,8 +278,10 @@ const EVENT_CAPABILITY_BINDINGS = new Map(
 // unrecognized pair answers true, because a failure this runtime cannot classify
 // must not be reported as harmless on a path that might have been blocking.
 export function isBlockingProviderEvent(provider, event) {
-  const binding = EVENT_CAPABILITY_BINDINGS.get(`${provider}:${event}`);
-  return binding === undefined ? true : binding.blocking === true;
+  const bindings = (HOOK_CAPABILITY_CONTRACT.bindings[provider] ?? []).filter(
+    (binding) => binding.event === event,
+  );
+  return bindings.length === 0 || bindings.some(({ blocking }) => blocking);
 }
 
 export function listProviderEventCapabilityPairs(provider) {
@@ -315,8 +318,7 @@ function validateProviderEvent(provider, event) {
 }
 
 function capabilityBinding(provider, event, capability) {
-  const binding = EVENT_CAPABILITY_BINDINGS.get(`${provider}:${event}`);
-  return binding?.capability === capability ? binding : undefined;
+  return EVENT_CAPABILITY_BINDINGS.get(`${provider}:${event}:${capability}`);
 }
 
 // The Role name a provider reports for the calling subagent, when it reports
@@ -798,6 +800,31 @@ const CAPABILITY_POLICY_HANDLERS = Object.freeze({
   "prompt-capture": captureHandler("prompt"),
   "turn-capture": captureHandler("stop"),
   "tool-capture": captureHandler("tool-result"),
+  "post-edit-check": Object.freeze({
+    normalize({ envelope, payload }) {
+      envelope.cwd = typeof payload.cwd === "string" ? payload.cwd : undefined;
+      envelope.paths = nativeWritePaths(payload);
+    },
+    evaluate({ envelope, workspaceRoot }) {
+      const context = postEditFindings({
+        cwd: envelope.cwd,
+        paths: envelope.paths,
+        workspaceRoot,
+      });
+      return context
+        ? {
+            outcome: "advisory-context",
+            code: "POST_EDIT_FINDINGS",
+            message: "Oxfmt or Oxlint reports the edited file.",
+            context,
+          }
+        : {
+            outcome: "allow",
+            code: "POST_EDIT_CLEAN",
+            message: "The edited file has no finding.",
+          };
+    },
+  }),
   "compaction-recovery": Object.freeze({
     normalize() {},
     evaluate() {
