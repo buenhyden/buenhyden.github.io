@@ -1,6 +1,6 @@
 ---
 title: "검증 Runbook"
-version: "2.7.0"
+version: "2.7.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
@@ -70,7 +70,7 @@ Environment:
 
    | 관심사                    | 검사 명령                                                                                                                                                                                                                                                        |
    | :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | TypeScript·React·DS 코드  | `npm run lint` (`eslint .`, `hy-ds-guard --platform web`, `hy-ds-css ... --check`), `npm run typecheck`, `npm run validate:public-copy`, `npm run test:unit`, `npm run test:integration`                                                                         |
+   | TypeScript·React·DS 코드  | `npm run lint` (`oxlint`, `hy-ds-guard --platform web`, `hy-ds-css ... --check`), `npm run typecheck`, `npm run validate:public-copy`, `npm run test:unit`, `npm run test:integration`                                                                           |
    | 디자인 시스템 CSS 목록    | `npm run ds:css` (`src/app/design-system.txt` 재생성 후 `npm run lint`로 동기화 확인)                                                                                                                                                                            |
    | 콘텐츠·분류·구조·코퍼스   | `npm run validate:config-contracts`, `npm run validate:content-structure`, `npm run test:contracts`                                                                                                                                                              |
    | 초안 차단·저장소 경계     | `npm run validate:draft-guard:strict`, `npm run validate:boundary`                                                                                                                                                                                               |
@@ -102,7 +102,7 @@ Environment:
 6. 포맷과 Git diff를 확인한다.
 
    ```bash
-   npx prettier --check <paths>
+   npx oxfmt --check <paths>
    git diff --check
    git diff --cached --check
    ```

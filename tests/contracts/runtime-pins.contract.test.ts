@@ -35,8 +35,8 @@ describe("Runtime version pins", () => {
     expect(lib.filter((name: string) => /^es/i.test(name))).toEqual([
       target.toLowerCase(),
     ]);
-    expect(read("eslint.config.mjs")).toContain(
-      `ecmaVersion: ${target.slice(2)}`,
+    expect(JSON.parse(read(".oxlintrc.json")).env[target.toLowerCase()]).toBe(
+      true,
     );
     expect(CHARTER).toContain(`\`${target}\``);
   });

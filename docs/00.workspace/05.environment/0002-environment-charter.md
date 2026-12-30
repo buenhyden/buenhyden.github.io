@@ -1,6 +1,6 @@
 ---
 title: "실행 환경 정책"
-version: "2.3.3"
+version: "2.4.0"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
@@ -48,22 +48,22 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | ENV-5   | CI 실행                             | GitHub 호스트 러너만 사용한다(필수).                         | workflow의 `runs-on`, `test:workflows`                                   | workflow 정의와 실행 기록    |
 | ENV-6   | 비밀값                              | GitHub Environment나 추적되지 않는 로컬 파일에만 둔다(필수). | `.gitignore`, 코드 검토                                                  | `gh secret list`의 이름 목록 |
 
-| 구성 요소       | 기준                                                                                                 | 기준 원천과 강제 수단                                                        |
-| :-------------- | :--------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
-| Node.js         | `26` (`.nvmrc`, `.node-version`)                                                                     | `package.json#engines.node`, `tests/contracts/runtime-pins.contract.test.ts` |
-| Python          | `3.14`, 로컬 보조 스크립트용. 사이트와 CI는 쓰지 않는다                                              | `.python-version`                                                            |
-| 패키지 관리자   | lockfile을 쓰는 `npm` 11, CI는 `npm ci`                                                              | `package.json#packageManager`, `package-lock.json`                           |
-| ECMAScript      | `ES2025`                                                                                             | `tsconfig.json`의 `target`과 `lib`, `eslint.config.mjs`의 `ecmaVersion`      |
-| 프레임워크      | Next.js `16.x`, TypeScript `6.0.x`                                                                   | `package.json`, `tsconfig.json`, `next.config.ts`                            |
-| 단위 테스트     | Vitest `5.x`                                                                                         | `package.json`, `vitest.config.ts`                                           |
-| 브라우저 테스트 | Playwright `1.x` lockfile 고정판                                                                     | `package-lock.json`, `playwright.config.ts`                                  |
-| lint와 포맷     | ESLint `10.x` (`@buenhyden/design-system/eslint-plugin`), `hy-ds-guard`, `hy-ds-css`, Prettier `3.x` | `eslint.config.mjs`, `package.json`, `.prettierrc.json`, `.prettierignore`   |
-| 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.19.1, `@buenhyden/design-tokens` 3.19.1                 | `package.json`, `package-lock.json`, `.npmrc`, `src/app/design-system.txt`   |
-| CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)                                                                  | `.github/workflows/*.yml`의 `runs-on`                                        |
+| 구성 요소       | 기준                                                                                                | 기준 원천과 강제 수단                                                        |
+| :-------------- | :-------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
+| Node.js         | `26` (`.nvmrc`, `.node-version`)                                                                    | `package.json#engines.node`, `tests/contracts/runtime-pins.contract.test.ts` |
+| Python          | `3.14`, 로컬 보조 스크립트용. 사이트와 CI는 쓰지 않는다                                             | `.python-version`                                                            |
+| 패키지 관리자   | lockfile을 쓰는 `npm` 11, CI는 `npm ci`                                                             | `package.json#packageManager`, `package-lock.json`                           |
+| ECMAScript      | `ES2025`                                                                                            | `tsconfig.json`의 `target`과 `lib`, `.oxlintrc.json`의 `env`                 |
+| 프레임워크      | Next.js `16.x`, TypeScript `7.1.x`                                                                  | `package.json`, `tsconfig.json`, `next.config.ts`                            |
+| 단위 테스트     | Vitest `5.x`                                                                                        | `package.json`, `vitest.config.ts`                                           |
+| 브라우저 테스트 | Playwright `1.x` lockfile 고정판                                                                    | `package-lock.json`, `playwright.config.ts`                                  |
+| lint와 포맷     | Oxlint `1.x` (`@buenhyden/design-system/eslint-plugin`), `hy-ds-guard`, `hy-ds-css`, Oxfmt `0.85.0` | `.oxlintrc.json`, `.oxfmtrc.json`, `package.json`                            |
+| 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.19.1, `@buenhyden/design-tokens` 3.19.1                | `package.json`, `package-lock.json`, `.npmrc`, `src/app/design-system.txt`   |
+| CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)                                                                 | `.github/workflows/*.yml`의 `runs-on`                                        |
 
 Node, Python, ECMAScript 판본의 숫자는 고정 파일과 이 표에만 적는다. 판본을 올릴 때는 `.nvmrc`,
 `.node-version`, `package.json#engines.node`(Node), `.python-version`(Python), `tsconfig.json`과
-`eslint.config.mjs`(ECMAScript)를 이 표와 한 변경에서 고친다. 서로 어긋나면
+`.oxlintrc.json`(ECMAScript)를 이 표와 한 변경에서 고친다. 서로 어긋나면
 `npm run test:contracts`가 실패한다.
 
 #### AI Agent 샌드박스 및 권한 경계
