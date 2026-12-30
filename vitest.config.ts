@@ -24,16 +24,5 @@ export default defineConfig({
     ],
     exclude: ["tests/e2e/**"],
     globals: true,
-    coverage: {
-      provider: "v8",
-      clean: false,
-      reporter: ["text", "json", "html"],
-      include: [
-        "src/lib/**/*.{ts,tsx}",
-        "src/i18n/**/*.{ts,tsx}",
-        "src/components/**/*.{ts,tsx}",
-      ],
-      exclude: ["src/**/*.d.ts", "src/generated/**"],
-    },
   },
 });

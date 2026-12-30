@@ -1,10 +1,10 @@
 ---
 title: "style-inspector — Style Inspector"
-version: "1.6.2"
+version: "1.6.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "GOV-ROLE-STYLE-INSPECTOR"
 scope:
   subject: "workspace"
@@ -163,7 +163,7 @@ stop at a [Hard Stop](#hard-stops) and return the
 
 ### 확인 기준
 
-Oxfmt (`.husky/pre-commit`, `ci.yml` changed-file check) and Oxlint (`npm run lint` in `ci.yml` `code`) are the repository's executable style authorities; this read-only Role does not re-run them when their current-revision results are provided in `handoff:review-input`. Naming, readability, and comment findings have no executable check; their gate is the review criterion above — every finding names a file and a line, and every surface not read is named as unchecked rather than reported as clean.
+Oxfmt (`.husky/pre-commit`, `npm run format:check` in `ci.yml`) and Oxlint (`npm run lint` in `ci.yml` `code`) are the repository's executable style authorities; this read-only Role does not re-run them when their current-revision results are provided in `handoff:review-input`. Naming, readability, and comment findings have no executable check; their gate is the review criterion above — every finding names a file and a line, and every surface not read is named as unchecked rather than reported as clean.
 
 ## 관계와 출처
 
