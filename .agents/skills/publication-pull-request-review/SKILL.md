@@ -3,11 +3,11 @@ name: "publication-pull-request-review"
 description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets and the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the content contract, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
 metadata:
   title: "Publication Pull Request Review"
-  version: "1.7.7"
+  version: "1.8.0"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2026-12-30"
   artifact_id: "GOV-SKILL-PUBLICATION-PULL-REQUEST-REVIEW"
 ---
 
@@ -57,6 +57,11 @@ a blocker: code changes belong in a separate code pull request.
 For each added or changed post folder, the Korean copy (`index.md`, or `_index.md` for a
 collection) and the English copy (`index.en.md` or `_index.en.md`) are both present at the head.
 A deletion removes both copies. Every asset a copy references resolves at the head.
+
+A `cover` is the same in both copies, and its files are in the pull request. Open the picture:
+words in it are a blocker, because one picture serves both languages. The pull request names its
+origin, as the root `DESIGN.md` asks. Warn when its subject is lost in the card, by day
+or by night, or in the wide crop of a shared link.
 
 3\. No draft:
 
