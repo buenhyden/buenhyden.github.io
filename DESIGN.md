@@ -70,6 +70,7 @@ floating navigation, command palette, and footer chrome are consumed from the
 
 - Only lightweight locally converted `.avif` / `.webp` derivatives live under `public/images/{parallax,thumbnails,content,external,og}/`, indexed into `src/generated/image-manifest.json` by `scripts/media/build-content-media.mjs`. The story pictures (`public/images/parallax/story/`) have their own `src/generated/story-manifest.json`, so that other pages do not carry it.
 - An entry card (`src/components/EntryCard.tsx`) uses `ArchiveCard` directly (without a routine trailing arrow). It shows the `cover` of the entry, or the day/night photo of its topic when unset. A part of a series carries its place, such as `1/4`, on the picture.
+- The site owner generated the pictures under `parallax/` and `thumbnails/` (owner's statement, 2026-12-30). A picture from anyone else needs its source and licence recorded here before it is published.
 - Zero raw master files, zero Git LFS dependencies, and zero broken `<img>` tags in static output.
 
 ## 6. Visual Reader Postures (`DRP`) & CLS Container Guards

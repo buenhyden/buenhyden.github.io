@@ -35,6 +35,14 @@ export function resolveOgImageUrl(options: {
   return entry?.src ?? "/images/parallax/home/layer-0-light-1600w.webp";
 }
 
+/** Every picture under `/images/parallax/` is 16:9 and carries its width in its name. */
+export function ogImageSize(url: string): { width?: number; height?: number } {
+  const match = /^\/images\/parallax\/.*-(\d+)w\.\w+$/.exec(url);
+  if (!match) return {};
+  const width = Number(match[1]);
+  return { width, height: Math.round((width * 9) / 16) };
+}
+
 export function buildLocalizedMetadata(input: {
   locale: LocaleCode;
   title: string;
@@ -98,8 +106,7 @@ export function buildLocalizedMetadata(input: {
       images: [
         {
           url: ogImageUrl,
-          width: 1200,
-          height: 630,
+          ...ogImageSize(ogImageUrl),
           alt: input.title,
         },
       ],
