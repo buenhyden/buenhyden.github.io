@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * Checks the diagram blocks of docs/: the Mermaid text in the comment is the
- * source, and the SVG beside it must show the same words in both themes.
+ * source, and the SVG beside it must show the same words and join the same
+ * boxes in both themes.
  *
- * ponytail: compares words, not arrows. An edge that is moved without a label
- * change passes, so the reviewer still compares the arrows with the source.
+ * ponytail: does not check which line a label stands beside; the reviewer does.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -36,6 +36,150 @@ function mermaidWords(source) {
   return { words, nodes };
 }
 
+/** The arrows of the Mermaid text, as `Draft --> Review` or `-.->` if dashed. */
+function mermaidEdges(source, problems) {
+  const names = new Map();
+  const edges = [];
+  for (const line of source.split("\n")) {
+    if (/^\s*subgraph\b/.test(line)) continue;
+    const bare = line.replace(/(\w+)\["([^"]+)"\]/g, (_, id, label) => {
+      const name = label.split(/<br\s*\/?>/)[0].trim();
+      if ([...names].some(([other, used]) => used === name && other !== id))
+        problems.push(`two nodes have the name "${name}"`);
+      names.set(id, name);
+      return id;
+    });
+    const edge =
+      /^\s*(\w+)\s*(==>|-->|-\.->)\s*(?:\|[^|]*\|\s*)?(\w+)\s*$/.exec(bare);
+    if (edge) edges.push(edge.slice(1));
+    else if (/--|==|-\.|~~/.test(bare))
+      problems.push(`write one arrow per line: "${line.trim()}"`);
+  }
+  return new Set(
+    edges.map(
+      ([from, arrow, to]) =>
+        `${names.get(from) ?? from} ${arrow === "-.->" ? arrow : "-->"} ${names.get(to) ?? to}`,
+    ),
+  );
+}
+
+/** The points of a path made of straight lines and rounded corners, or null. */
+function pathPoints(d) {
+  const points = [];
+  let [x, y] = [0, 0];
+  const rest = d.replace(/([MLHVQ])([\d\s.,-]+)/g, (_, command, text) => {
+    const n = text
+      .trim()
+      .split(/[\s,]+/)
+      .map(Number);
+    if (command === "H") [x] = n;
+    else if (command === "V") [y] = n;
+    else [x, y] = n.slice(-2);
+    points.push([x, y]);
+    return "";
+  });
+  return rest.trim() || points.length < 2 ? null : points;
+}
+
+const near = (value, low, high) =>
+  value >= Math.min(low, high) - 1 && value <= Math.max(low, high) + 1;
+const isOnLine = ([x, y], points) =>
+  points
+    .slice(1)
+    .some(
+      ([x2, y2], i) =>
+        (points[i][0] === x2 || points[i][1] === y2) &&
+        near(x, points[i][0], x2) &&
+        near(y, points[i][1], y2),
+    );
+
+/**
+ * The arrows of the SVG, read from where its lines end. A line without an
+ * arrowhead is part of a tree: it leaves the highest box, and a branch starts
+ * where it touches another line.
+ */
+function drawnEdges(svg, problems) {
+  const attribute = (tag, name) =>
+    new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1] ?? "";
+  const has = (tag, name) =>
+    attribute(tag, "class").split(/\s+/).includes(name);
+  const tags = (name) =>
+    [...svg.matchAll(new RegExp(`<${name}\\b[^>]*>`, "g"))].map(([tag]) => tag);
+
+  const texts = [...svg.matchAll(/(<text\b[^>]*>)([^<]*)<\/text>/g)].map(
+    ([, tag, text]) => ({
+      x: Number(attribute(tag, "x")),
+      y: Number(attribute(tag, "y")),
+      text: decode(text),
+    }),
+  );
+  const boxes = tags("rect")
+    .filter((tag) => has(tag, "node"))
+    .map((tag) => {
+      const [x, y, w, h] = ["x", "y", "width", "height"].map((name) =>
+        Number(attribute(tag, name)),
+      );
+      const [first] = texts
+        .filter((t) => t.x > x && t.x < x + w && t.y > y && t.y < y + h)
+        .sort((a, b) => a.y - b.y);
+      return { x, y, w, h, name: first?.text ?? "a box without a name" };
+    });
+  const boxAt = ([x, y]) =>
+    boxes.find(
+      (b) =>
+        near(x, b.x, b.x + b.w) &&
+        near(y, b.y, b.y + b.h) &&
+        !(x > b.x + 1 && x < b.x + b.w - 1 && y > b.y + 1 && y < b.y + b.h - 1),
+    );
+
+  const edges = new Set();
+  const add = (from, to, dashed) =>
+    edges.add(`${from.name} ${dashed ? "-.->" : "-->"} ${to.name}`);
+  const trees = [];
+  for (const tag of tags("path").filter((item) => has(item, "edge"))) {
+    const d = attribute(tag, "d");
+    const points = pathPoints(d);
+    const dashed = has(tag, "dash");
+    if (!points || attribute(tag, "marker-start"))
+      problems.push(`cannot read the line "${d}"`);
+    else if (attribute(tag, "marker-end")) {
+      const [from, to] = [boxAt(points[0]), boxAt(points.at(-1))];
+      if (from && to) add(from, to, dashed);
+      else problems.push(`the arrow "${d}" does not join two boxes`);
+    } else {
+      const line = { d, points, dashed, ends: [points[0], points.at(-1)] };
+      const touches = (other) =>
+        line.ends.some((end) => isOnLine(end, other.points)) ||
+        other.ends.some((end) => isOnLine(end, line.points));
+      const joined = trees.filter((tree) => tree.some(touches));
+      for (const tree of joined) trees.splice(trees.indexOf(tree), 1);
+      trees.push([...joined.flat(), line]);
+    }
+  }
+  for (const tree of trees) {
+    for (const { d, ends } of tree)
+      for (const end of ends)
+        if (
+          !boxAt(end) &&
+          !tree.some((other) => other.d !== d && isOnLine(end, other.points))
+        )
+          problems.push(`the line "${d}" has a loose end`);
+    const [top, ...below] = [
+      ...new Set(tree.flatMap(({ ends }) => ends.map(boxAt)).filter(Boolean)),
+    ].sort((a, b) => a.y - b.y);
+    if (below.length === 0 || below[0].y === top.y)
+      problems.push(`the line "${tree[0].d}" does not show where it starts`);
+    else
+      for (const box of below)
+        add(
+          top,
+          box,
+          tree.some(({ dashed }) => dashed),
+        );
+  }
+  return edges;
+}
+
 /** What is wrong with the SVG of one block. */
 export function diagramProblems({ mermaid, svg }) {
   const problems = [];
@@ -53,6 +197,13 @@ export function diagramProblems({ mermaid, svg }) {
     if (!drawn.has(word)) problems.push(`the SVG does not show "${word}"`);
   for (const word of drawn)
     if (!words.has(word)) problems.push(`the Mermaid text has no "${word}"`);
+
+  const wanted = mermaidEdges(mermaid, problems);
+  const joined = drawnEdges(svg, problems);
+  for (const edge of wanted)
+    if (!joined.has(edge)) problems.push(`the SVG does not draw "${edge}"`);
+  for (const edge of joined)
+    if (!wanted.has(edge)) problems.push(`the Mermaid text has no "${edge}"`);
 
   if (Buffer.byteLength(svg) > MAX_SVG_BYTES)
     problems.push(`the SVG is over ${MAX_SVG_BYTES} bytes`);

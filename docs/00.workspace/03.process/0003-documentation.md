@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.4.1"
+version: "3.5.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -168,8 +168,9 @@ mermaid:
 - A change to a route, workflow, content field or document state that a diagram
   shows updates the Mermaid text and the SVG in the same change. The
   [diagram skill](../../../.agents/skills/diagram-patterns/SKILL.md) holds the steps.
-- `validate-document-diagrams.mjs` compares the words of both and refuses a
-  missing, unused or oversized SVG. It does not compare arrows; the reviewer does.
+- `validate-document-diagrams.mjs` compares the words and the arrows of both and
+  refuses a missing, unused or oversized SVG. It does not check which line a
+  label stands beside; the reviewer does.
 
 ###### Korean Writing Rules
 
