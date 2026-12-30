@@ -1,6 +1,6 @@
 ---
 title: "Registry-Enforced Single-Form Document Governance Without an Archive Stage"
-version: "1.0.0"
+version: "1.0.1"
 type: "governance/workspace-architecture-decision"
 status: "accepted"
 owner: "architect"
@@ -10,6 +10,7 @@ layer: "architecture"
 scope:
   subject: "workspace"
   layer: "workspace"
+adoption: "Operator approval for workspace architecture decisions in PR #324 (2026-12-30)"
 ---
 
 # Registry-Enforced Single-Form Document Governance Without an Archive Stage

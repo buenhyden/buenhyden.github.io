@@ -1,6 +1,6 @@
 ---
 title: "Registry-Driven Document Governance Architecture"
-version: "1.0.0"
+version: "1.0.1"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -10,6 +10,7 @@ layer: "architecture"
 scope:
   subject: "workspace"
   layer: "workspace"
+adoption: "Operator approval for workspace architecture baseline in PR #324 (2026-12-30)"
 ---
 
 # Registry-Driven Document Governance Architecture
