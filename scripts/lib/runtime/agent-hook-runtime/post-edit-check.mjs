@@ -7,10 +7,18 @@ const MAX_CONTEXT = 1500;
 
 // A missing tool, a timeout or a broken setting answers nothing: this check only
 // advises, and the commit hook and CI run the same two tools again.
+// Only the root settings count: a nested one could load a plugin, and so run
+// code from any folder an agent may write to.
 function run(workspaceRoot, tool, args) {
   const child = spawnSync(
     process.execPath,
-    [path.join(workspaceRoot, "node_modules", tool, "bin", tool), ...args],
+    [
+      path.join(workspaceRoot, "node_modules", tool, "bin", tool),
+      "--disable-nested-config",
+      "-c",
+      path.join(workspaceRoot, `.${tool}rc.json`),
+      ...args,
+    ],
     { cwd: workspaceRoot, encoding: "utf8", timeout: 4000 },
   );
   return child.status === 1 ? child.stdout.trim() : "";

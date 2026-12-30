@@ -978,9 +978,7 @@ export function serializeHookOutput({ provider, event, decision: value }) {
       },
     };
   }
-  if (
-    EVENT_CAPABILITY_BINDINGS.get(`${provider}:${event}`)?.blocking !== true
-  ) {
+  if (!isBlockingProviderEvent(provider, event)) {
     throw new HookRuntimeError(
       "UNREPRESENTABLE_PROVIDER_DECISION",
       "This provider event cannot represent a blocking decision.",

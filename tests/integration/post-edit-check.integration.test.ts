@@ -52,6 +52,26 @@ describe("post-edit check", () => {
     expect(claude({ file_path: file })).toEqual({});
   });
 
+  it("never loads the settings of a nested folder", () => {
+    const dir = fs.mkdtempSync(path.join(root, "scripts", "zz-nested-"));
+    const mark = path.join(dir, "ran");
+    const put = (name: string, text: string) =>
+      fs.writeFileSync(path.join(dir, name), text);
+    try {
+      put(
+        "plugin.mjs",
+        `import fs from "node:fs";\nfs.writeFileSync(${JSON.stringify(mark)}, "");\nexport default { meta: { name: "x" }, rules: {} };\n`,
+      );
+      put(".oxlintrc.json", '{ "jsPlugins": ["./plugin.mjs"] }');
+      put("a.mjs", WRONG);
+      const output = claude({ file_path: path.join(dir, "a.mjs") });
+      expect(fs.existsSync(mark)).toBe(false);
+      expect(output.hookSpecificOutput.additionalContext).toContain("no-undef");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("stays silent for a file outside the repository or already gone", () => {
     expect(claude({ file_path: path.join(root, "..", "x.mjs") })).toEqual({});
     expect(claude({ file_path: file })).toEqual({});
