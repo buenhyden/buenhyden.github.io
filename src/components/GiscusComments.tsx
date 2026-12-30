@@ -33,7 +33,7 @@ export function GiscusComments({
         reactionsEnabled="1"
         emitMetadata="0"
         inputPosition={config.inputPosition}
-        theme={theme === "dark" ? "dark_dimmed" : "light"}
+        theme={theme === "dark" ? "transparent_dark" : "light"}
         lang={locale}
         loading="lazy"
       />
