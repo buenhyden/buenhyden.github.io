@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.23.0...buenhyden.github.io-v0.23.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **blog:** publish update dates and make the dark comment widget readable ([23084e3](https://github.com/buenhyden/buenhyden.github.io/commit/23084e3cfa41ee56bb3238097891bff04cf68478))
+* **blog:** publish update dates and make the dark comment widget readable ([a12066b](https://github.com/buenhyden/buenhyden.github.io/commit/a12066b19dac4da43289e5d13fee9a394bdeec48))
+
 ## [0.23.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.22.0...buenhyden.github.io-v0.23.0) (2026-12-30)
 
 

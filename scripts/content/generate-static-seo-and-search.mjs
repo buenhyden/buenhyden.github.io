@@ -116,7 +116,7 @@ export function buildRssXml(bundle, feedFilename) {
   ].join("\n");
 }
 
-function buildSitemapXml({ ko, en }) {
+export function buildSitemapXml({ ko, en }) {
   /** @type {Array<{ loc: string; lastmod?: string; alternates?: Array<{ hreflang: string; href: string }> }>} */
   const urls = [];
   const seen = new Set();
@@ -167,7 +167,7 @@ function buildSitemapXml({ ko, en }) {
       if (hasTranslatedCounterpart("entry", entry.slug, "en", REPO_ROOT)) {
         alts.push({ hreflang: "en", href: `${SITE_ORIGIN}/en/entries/${entry.slug}/` });
       }
-      pushUrl(entry.url, toIsoDate(entry.date), alts);
+      pushUrl(entry.url, toIsoDate(entry.updated ?? entry.date), alts);
     }
 
     for (const project of bundle.projects) {
@@ -178,7 +178,7 @@ function buildSitemapXml({ ko, en }) {
       if (hasTranslatedCounterpart("project", project.slug, "en", REPO_ROOT)) {
         alts.push({ hreflang: "en", href: `${SITE_ORIGIN}/en/pages/projects/${project.slug}/` });
       }
-      pushUrl(project.url, toIsoDate(project.date), alts);
+      pushUrl(project.url, toIsoDate(project.updated ?? project.date), alts);
     }
 
     for (const skill of bundle.skills) {
@@ -189,7 +189,7 @@ function buildSitemapXml({ ko, en }) {
       if (hasTranslatedCounterpart("skill", skill.slug, "en", REPO_ROOT)) {
         alts.push({ hreflang: "en", href: `${SITE_ORIGIN}/en/pages/skills/${skill.slug}/` });
       }
-      pushUrl(skill.url, toIsoDate(skill.date), alts);
+      pushUrl(skill.url, toIsoDate(skill.updated ?? skill.date), alts);
     }
   }
 
