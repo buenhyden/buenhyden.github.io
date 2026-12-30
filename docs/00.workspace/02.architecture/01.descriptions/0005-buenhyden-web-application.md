@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.0.1"
+version: "1.0.2"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -130,7 +130,7 @@ Key boundaries:
 | Layer                          | Key Modules                                                                                           | Responsibility                                                                                       |
 | :----------------------------- | :---------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
 | Shell, navigation & search     | `BlogShell.tsx`, `src/lib/client-search.ts`, `src/lib/topics.ts`                                      | Top floating navigation, archive popover/mobile drawer, theme & locale switch, `⌘K` synonym search   |
-| Landing, archive & cards       | `HomeLandingView.tsx`, `ArchiveHubView.tsx`, `EntryCard.tsx`, `ProjectCard.tsx`, `SeriesIntro.tsx`    | Editorial rhythm, coverless text-first cards, empty-shelf hierarchy, URL-synced filtering & paging   |
+| Landing, archive & cards       | `HomeLandingView.tsx`, `ArchiveHubView.tsx`, `EntryCard.tsx`, `ProjectCard.tsx`, `SeriesIntro.tsx`    | Editorial rhythm, topic fallback/cover cards, empty-shelf hierarchy, URL-synced filtering & paging   |
 | Reader & interactive embeds    | `EntryReaderView.tsx`, `RelatedLinks.tsx`, `TravelMaps.tsx`, `GiscusComments.tsx`, `JsonLdScript.tsx` | DRP section layout, bidirectional backlinks, SVG travel route maps, Discussions, escaped JSON-LD     |
 | Local surface wrappers & story | `SurfacePrimitives.tsx`, `StoryView.tsx`, `AdConsent.tsx`, `EditorialAdSlot.tsx`, `NotFoundView.tsx`  | Consolidated surface panels/chips/headers, scroll story, consent state, reserved-height ad container |
 | Domain view-model helpers      | `src/lib/{archive,count-text,home,image-variant,paging,period,series,streams,topics}.ts`              | Pure sorting, filtering, pagination, responsive image selection, and localized count formatting      |
