@@ -1,8 +1,8 @@
 ---
 title: "Registry-Enforced Single-Form Document Governance Without an Archive Stage"
-version: "0.1.0"
+version: "1.0.0"
 type: "governance/workspace-architecture-decision"
-status: "proposed"
+status: "accepted"
 owner: "architect"
 updated: "2026-12-30"
 artifact_id: "WS-ADR-0002"

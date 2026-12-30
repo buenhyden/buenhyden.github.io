@@ -1,8 +1,8 @@
 ---
 title: "buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline"
-version: "0.1.0"
+version: "1.0.0"
 type: "governance/workspace-architecture-description"
-status: "draft"
+status: "active"
 owner: "architect"
 updated: "2026-12-30"
 artifact_id: "WS-AD-0006"

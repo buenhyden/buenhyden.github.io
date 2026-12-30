@@ -1,6 +1,6 @@
 ---
 title: "작업 시스템 아키텍처 설명 색인"
-version: "2.2.0"
+version: "2.3.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -38,22 +38,22 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Paths
 
-현재 이 폴더에는 검토 중인 아키텍처 설명 문서 6편(`WS-AD-0001`~`0006`)이 있습니다.
+현재 이 폴더에는 활성 아키텍처 설명 문서 6편(`WS-AD-0001`~`0006`)이 있습니다.
 
 Active Documents:
 
-해당 문서가 없습니다.
+| Path                                                                                           | Purpose                                                                                                                         |
+| :--------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
+| [0001-workspace-control-plane.md](0001-workspace-control-plane.md)                             | WS-AD-0001 — 작업 시스템 제어 평면과 저장소 구조 — active — 6계층 소유권, 이중 유입 레인, 루트 경계                             |
+| [0002-agent-runtime-and-hooks.md](0002-agent-runtime-and-hooks.md)                             | WS-AD-0002 — 멀티 공급자 에이전트 런타임과 Hook 구조 — active — `.agents/` 원본, 3공급자 투영, 공용 훅                          |
+| [0003-document-governance-and-registry.md](0003-document-governance-and-registry.md)           | WS-AD-0003 — 레지스트리 기반 문서 거버넌스 구조 — active — Stage 99 계약, 검증 파이프라인, 은퇴 모델                            |
+| [0004-git-ci-and-release-delivery.md](0004-git-ci-and-release-delivery.md)                     | WS-AD-0004 — 축약 GitFlow·티어드 CI·릴리스 배포 구조 — active — Husky, 비중복 CI, Pages, Release Please                         |
+| [0005-buenhyden-web-application.md](0005-buenhyden-web-application.md)                         | WS-AD-0005 — `buenhyden.github.io` 웹 앱·라우팅·디자인 시스템 구조 — active — App Router, KO/EN, `hy-ds-css`, UI 섬             |
+| [0006-buenhyden-content-and-export-pipeline.md](0006-buenhyden-content-and-export-pipeline.md) | WS-AD-0006 — `buenhyden.github.io` 콘텐츠·미디어·SEO·정적 내보내기 파이프라인 — active — prebuild, 로더, postbuild, export 감사 |
 
 Review Documents:
 
-| Path                                                                                           | Purpose                                                                                                                        |
-| :--------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| [0001-workspace-control-plane.md](0001-workspace-control-plane.md)                             | WS-AD-0001 — 작업 시스템 제어 평면과 저장소 구조 — draft — 6계층 소유권, 이중 유입 레인, 루트 경계                             |
-| [0002-agent-runtime-and-hooks.md](0002-agent-runtime-and-hooks.md)                             | WS-AD-0002 — 멀티 공급자 에이전트 런타임과 Hook 구조 — draft — `.agents/` 원본, 3공급자 투영, 공용 훅                          |
-| [0003-document-governance-and-registry.md](0003-document-governance-and-registry.md)           | WS-AD-0003 — 레지스트리 기반 문서 거버넌스 구조 — draft — Stage 99 계약, 검증 파이프라인, 은퇴 모델                            |
-| [0004-git-ci-and-release-delivery.md](0004-git-ci-and-release-delivery.md)                     | WS-AD-0004 — 축약 GitFlow·티어드 CI·릴리스 배포 구조 — draft — Husky, 비중복 CI, Pages, Release Please                         |
-| [0005-buenhyden-web-application.md](0005-buenhyden-web-application.md)                         | WS-AD-0005 — `buenhyden.github.io` 웹 앱·라우팅·디자인 시스템 구조 — draft — App Router, KO/EN, `hy-ds-css`, UI 섬             |
-| [0006-buenhyden-content-and-export-pipeline.md](0006-buenhyden-content-and-export-pipeline.md) | WS-AD-0006 — `buenhyden.github.io` 콘텐츠·미디어·SEO·정적 내보내기 파이프라인 — draft — prebuild, 로더, postbuild, export 감사 |
+해당 문서가 없습니다.
 
 ##### Owners
 
