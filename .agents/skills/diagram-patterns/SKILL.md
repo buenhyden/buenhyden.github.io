@@ -3,7 +3,7 @@ name: "diagram-patterns"
 description: "Guidance for choosing and writing diagrams that clarify technical documents without adding noise. Use when a document needs a diagram or an existing diagram is reviewed."
 metadata:
   title: "Diagram Patterns"
-  version: "1.6.0"
+  version: "1.7.0"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -71,8 +71,21 @@ To add or change one:
 2. Draw the SVG from it with the `diagram-design` skill where it is installed,
    or by hand from an existing SVG. Keep the same words, one accent node and
    the class colors below.
-3. Look at the SVG in the light and the dark theme, compare its arrows with the
-   Mermaid text, then run `node scripts/validation/validate-document-diagrams.mjs`.
+3. Look at the SVG in the light and the dark theme and check that each label
+   stands beside its own line, then run
+   `node scripts/validation/validate-document-diagrams.mjs`.
+
+The check reads the arrows from the drawing, so the SVG and the Mermaid text keep
+these forms:
+
+- One arrow per Mermaid line, `==>` or `-->`, and `-.->` for a dashed line.
+- A box is a `rect` with the class `node`, and no two boxes have the same name.
+- A line is a `path` with the class `edge`, plus `dash` if dashed, made of `M`,
+  `L`, `H`, `V` and `Q` in capitals. It ends on the border of a box, and an
+  arrowhead is its `marker-end`.
+- In a tree the lines have no arrowhead. The highest box is the parent, and a
+  branch starts or ends where it meets another line; lines that only cross do
+  not join.
 
 | Part            | Theme token       | Light     | Dark      |
 | :-------------- | :---------------- | :-------- | :-------- |
