@@ -142,8 +142,8 @@ test("no repository secret may be used, and NODE_AUTH_TOKEN is only the run's ow
   );
   // The token must not reach other steps through job env or a second name.
   assertRejects(
-    "          BLOG_ENV: production\n",
-    "          BLOG_ENV: production\n          GH_TOKEN: ${{ github.token }}\n",
+    "          NODE_ENV: production\n",
+    "          NODE_ENV: production\n          GH_TOKEN: ${{ github.token }}\n",
     "install step only",
   );
   const moved = workflow
