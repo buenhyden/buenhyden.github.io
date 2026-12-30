@@ -72,6 +72,17 @@ describe("post-edit check", () => {
     }
   });
 
+  it("stays silent for a file that Git ignores", () => {
+    const scratch = path.join(root, ".workspace", "zz-[무시]-fixture.mjs");
+    fs.mkdirSync(path.dirname(scratch), { recursive: true });
+    try {
+      fs.writeFileSync(scratch, WRONG);
+      expect(claude({ file_path: scratch })).toEqual({});
+    } finally {
+      fs.rmSync(scratch, { force: true });
+    }
+  });
+
   it("stays silent for a file outside the repository or already gone", () => {
     expect(claude({ file_path: path.join(root, "..", "x.mjs") })).toEqual({});
     expect(claude({ file_path: file })).toEqual({});

@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { statSync } from "node:fs";
 import path from "node:path";
+import { sanitizedGitEnv } from "../../git/git-env.mjs";
 
 const CODE = /\.(?:[cm]?[jt]s|[jt]sx)$/u;
 const MAX_CONTEXT = 1500;
@@ -24,9 +25,22 @@ function run(workspaceRoot, tool, args) {
   return child.status === 1 ? child.stdout.trim() : "";
 }
 
+// Both tools check an ignored file when it is named. If Git cannot answer, the
+// file is checked.
+function ignoredByGit(workspaceRoot, files) {
+  const child = spawnSync("git", ["check-ignore", "-z", "--stdin"], {
+    cwd: workspaceRoot,
+    encoding: "utf8",
+    env: sanitizedGitEnv(),
+    input: files.join("\0"),
+    timeout: 1500,
+  });
+  return new Set((child.stdout ?? "").split("\0"));
+}
+
 /** What Oxfmt and Oxlint say about the files one edit wrote, or an empty string. */
 export function postEditFindings({ cwd, paths, workspaceRoot }) {
-  const files = paths
+  const edited = paths
     .filter((file) => typeof file === "string")
     .map((file) =>
       path.relative(workspaceRoot, path.resolve(cwd ?? workspaceRoot, file)),
@@ -41,6 +55,9 @@ export function postEditFindings({ cwd, paths, workspaceRoot }) {
         })?.isFile(),
     )
     .map((file) => `./${file.replaceAll("\\", "/")}`);
+  if (edited.length === 0) return "";
+  const ignored = ignoredByGit(workspaceRoot, edited);
+  const files = edited.filter((file) => !ignored.has(file));
   if (files.length === 0) return "";
   const quiet = "--no-error-on-unmatched-pattern";
   const findings = [];
