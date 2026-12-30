@@ -236,7 +236,7 @@ export async function validateSkillResourceGraph({ repoRoot, skillRoot }) {
       if (!target) continue;
       if (
         isAbsolute(target) ||
-        // eslint-disable-next-line no-control-regex -- reject control bytes in untrusted paths
+        // oxlint-disable-next-line no-control-regex -- reject control bytes in untrusted paths
         /[\\\x00-\x1f]|%[0-9a-f]{2}|^[a-z][a-z0-9+.-]*:/iu.test(target)
       ) {
         add(
