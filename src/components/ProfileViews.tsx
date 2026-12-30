@@ -8,16 +8,20 @@ import {
   ArchiveCard,
   ArticleProse,
   ChronicleTimeline,
+  CompanionPanel,
   ContactChannelsCard,
   EmptyStatePanel,
   ExternalLinksBar,
   FilterChipBar,
+  MetaChip,
   OverlappingDeck,
   PaginationNav,
+  RelatedLinkList,
   SearchFilterInput,
   SectionJump,
   SectionSubNav,
   SubpageParallaxStage,
+  SurfacePanel,
   useUrlSyncedFacetState,
   type ContactChannelItem,
   type ExternalLinkItem,
@@ -35,9 +39,8 @@ import { countText } from "@/lib/count-text";
 import { toVariant } from "@/lib/image-variant";
 import { pageOf } from "@/lib/paging";
 import { byLatestEnd, endYear, groupByEndYear } from "@/lib/period";
+import { relatedItems } from "@/lib/related-items";
 import { ProjectCard } from "./ProjectCard";
-import { RelatedLinks } from "./RelatedLinks";
-import { MetaChip, SurfacePanel } from "./SurfacePrimitives";
 
 const PROJECTS_PER_PAGE = 6;
 const PROJECT_RESULTS_ID = "project-results";
@@ -662,36 +665,36 @@ export function ProjectDetailView({
               </SurfacePanel>
             )}
 
-            <SurfacePanel className="space-y-4 text-xs">
-              <div>
-                <p className="text-xs font-semibold text-ink">
-                  {dict.about.stackLabel}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <MetaChip key={tech}>{tech}</MetaChip>
-                  ))}
-                </div>
-              </div>
-
-              {project.backlinks.skills.length > 0 && (
-                <div className="border-t border-rim pt-3 space-y-2">
-                  <p className="text-xs text-ink-muted">
-                    {dict.reader.relatedSkills}
-                  </p>
-                  <RelatedLinks items={project.backlinks.skills} wrap />
-                </div>
-              )}
-
-              {project.backlinks.entries.length > 0 && (
-                <div className="border-t border-rim pt-3 space-y-2">
-                  <p className="text-xs text-ink-muted">
-                    {dict.about.evidenceEntries}
-                  </p>
-                  <RelatedLinks items={project.backlinks.entries} />
-                </div>
-              )}
-            </SurfacePanel>
+            <CompanionPanel
+              title={dict.about.stackLabel}
+              sections={[
+                {
+                  heading: dict.reader.relatedSkills,
+                  content: project.backlinks.skills.length > 0 && (
+                    <RelatedLinkList
+                      items={relatedItems(project.backlinks.skills)}
+                      layout="wrap"
+                    />
+                  ),
+                },
+                {
+                  heading: dict.about.evidenceEntries,
+                  content: project.backlinks.entries.length > 0 && (
+                    <RelatedLinkList
+                      items={relatedItems(project.backlinks.entries)}
+                    />
+                  ),
+                },
+              ]}
+            >
+              <ul className="flex flex-wrap gap-1.5">
+                {project.stack.map((tech) => (
+                  <MetaChip key={tech} as="li">
+                    {tech}
+                  </MetaChip>
+                ))}
+              </ul>
+            </CompanionPanel>
           </aside>
         </div>
       </OverlappingDeck>
@@ -857,27 +860,26 @@ export function SkillDetailView({
           </div>
 
           <aside className="min-w-0 space-y-5 lg:col-span-4">
-            <SurfacePanel className="space-y-4 text-xs">
-              {skill.backlinks.projects.length > 0 && (
-                <div className="space-y-2">
-                  <p className="text-xs font-semibold text-ink">
-                    {dict.about.evidenceProjects} (
-                    {skill.backlinks.projects.length})
-                  </p>
-                  <RelatedLinks items={skill.backlinks.projects} />
-                </div>
-              )}
-
-              {skill.backlinks.entries.length > 0 && (
-                <div className="border-t border-rim pt-3 space-y-2">
-                  <p className="text-xs font-semibold text-ink">
-                    {dict.about.evidenceEntries} (
-                    {skill.backlinks.entries.length})
-                  </p>
-                  <RelatedLinks items={skill.backlinks.entries} />
-                </div>
-              )}
-            </SurfacePanel>
+            <CompanionPanel
+              sections={[
+                {
+                  heading: `${dict.about.evidenceProjects} (${skill.backlinks.projects.length})`,
+                  content: skill.backlinks.projects.length > 0 && (
+                    <RelatedLinkList
+                      items={relatedItems(skill.backlinks.projects)}
+                    />
+                  ),
+                },
+                {
+                  heading: `${dict.about.evidenceEntries} (${skill.backlinks.entries.length})`,
+                  content: skill.backlinks.entries.length > 0 && (
+                    <RelatedLinkList
+                      items={relatedItems(skill.backlinks.entries)}
+                    />
+                  ),
+                },
+              ]}
+            />
           </aside>
         </div>
       </OverlappingDeck>

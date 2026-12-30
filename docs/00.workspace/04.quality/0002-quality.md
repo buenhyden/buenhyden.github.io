@@ -1,6 +1,6 @@
 ---
 title: "Quality and Verification Policy"
-version: "3.7.0"
+version: "3.8.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -142,15 +142,15 @@ change.
 
 ##### Check Classification and Inventory
 
-| Class                                    | Checks                                                                                                                                                                                                                                               |
-| :--------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Static                                   | `lint` (`eslint .`, `hy-ds-guard`, `hy-ds-css --check`), `format:check`, `typecheck`                                                                                                                                                                 |
-| Unit, integration, contract and workflow | `test:unit`, `test:integration`, `test:contracts`, `test:workflows`                                                                                                                                                                                  |
-| Content, copy and boundary               | `validate:config-contracts`, `validate:content-structure`, `validate:public-copy`, `validate:draft-guard:strict`, `validate:boundary`                                                                                                                |
-| Prebuild and generated artifacts         | `prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`), `ds:css` (`hy-ds-css src/app/design-system.txt src`)                                                                                                                 |
-| Build and export audit                   | `build`, `verify:export` (`scripts/audit/verify-static-export.mjs`)                                                                                                                                                                                  |
-| Browser E2E                              | `test:e2e` (`playwright test` on `./out/`)                                                                                                                                                                                                           |
-| Governance documents                     | `scripts/validation/validate-document-profiles.mjs`, `validate-cross-links.mjs`, `validate-document-index-parity.mjs`, `audit-lifecycle-transitions.mjs`, `audit-metadata-revision.mjs`, `audit-package-coherence.mjs`, `validate-agent-imports.mjs` |
+| Class                                    | Checks                                                                                                                                                                                                                                                                                 |
+| :--------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Static                                   | `lint` (`eslint .`, `hy-ds-guard`, `hy-ds-css --check`), `format:check`, `typecheck`                                                                                                                                                                                                   |
+| Unit, integration, contract and workflow | `test:unit`, `test:integration`, `test:contracts`, `test:workflows`                                                                                                                                                                                                                    |
+| Content, copy and boundary               | `validate:config-contracts`, `validate:content-structure`, `validate:public-copy`, `validate:draft-guard:strict`, `validate:boundary`                                                                                                                                                  |
+| Prebuild and generated artifacts         | `prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`), `ds:css` (`hy-ds-css src/app/design-system.txt src`)                                                                                                                                                   |
+| Build and export audit                   | `build`, `verify:export` (`scripts/audit/verify-static-export.mjs`)                                                                                                                                                                                                                    |
+| Browser E2E                              | `test:e2e` (`playwright test` on `./out/`)                                                                                                                                                                                                                                             |
+| Governance documents                     | `scripts/validation/validate-document-profiles.mjs`, `validate-cross-links.mjs`, `validate-document-index-parity.mjs`, `validate-document-diagrams.mjs`, `audit-lifecycle-transitions.mjs`, `audit-metadata-revision.mjs`, `audit-package-coherence.mjs`, `validate-agent-imports.mjs` |
 
 ##### CI Gate Placement
 

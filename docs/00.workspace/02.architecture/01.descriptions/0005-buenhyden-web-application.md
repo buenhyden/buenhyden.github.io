@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.0.2"
+version: "1.1.1"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -60,7 +60,7 @@ requirement traceability live in [Stage 02](../../../02.architecture/README.md).
 | Readers (KO & EN)        | Fast cold load, light/dark symmetry, keyboard/screen-reader accessibility, accurate `⌘K` search & print | `src/app/[locale]/**`, `BlogShell`, `ArchiveHubView`, `EntryReaderView`               |
 | `frontend-implementer`   | Design-system compliance, zero duplicate utility CSS, clear component composition, localized copy SSOT  | `src/app/globals.css`, `src/components/**`, `src/i18n/{ko,en,types}.ts`               |
 | `qa-engineer` & a11y     | Responsive parity (`375/768/1440px`), WCAG 2.1 AA contrast & semantics, zero CLS or console errors      | `tests/unit/*.unit.test.tsx`, `tests/e2e/{static-export,functional-and-a11y}.spec.ts` |
-| Design-system maintainer | Clean separation between upstream primitives and local site wrappers tracked via upstream issues        | `src/components/SurfacePrimitives.tsx`, `eslint.config.mjs`, `hy-ds-guard`            |
+| Design-system maintainer | Boxes, chips and headings come from the package; a gap is an upstream issue, not a local wrapper        | `src/components/**`, `eslint.config.mjs`, `hy-ds-guard`                               |
 
 #### 제어 평면 및 시스템 경계
 
@@ -102,17 +102,40 @@ Key boundaries:
   `config/site/site.config.json`) and optional lazy-loaded AdSense containers
   (`AdConsent` + `EditorialAdSlot` with reserved `min-height` to prevent CLS).
 - **Design-system compliance boundary**: Local components consume upstream
-  tokens and primitives first; local surface wrappers live centrally in
-  `src/components/SurfacePrimitives.tsx` (tracked against upstream
-  `buenhyden/hy.design-system` enhancement issues) instead of ad-hoc overrides.
+  tokens and primitives; boxes, chips, related links and section headings are
+  package components, and a missing part becomes an upstream
+  `buenhyden/hy.design-system` issue instead of an ad-hoc override.
 
 #### 구성 요소와 인터페이스
 
 ##### Route Topology (`src/app/`)
 
+<!-- DIAGRAM:START id="site-routing-map" type="tree"
+mermaid:
+flowchart TB
+  root["Root<br/>/"] ==> home["Localized home<br/>/ko/ and /en/"]
+  home ==> archive["Archive<br/>/archive/"]
+  home ==> about["Profile and career<br/>/pages/about/"]
+  home ==> projects["Projects<br/>/pages/projects/"]
+  home ==> skills["Skills<br/>/pages/skills/"]
+  home ==> more["Story and privacy<br/>/story/, /privacy/"]
+  archive ==> entry["Entry<br/>/entries/[slug]/"]
+  subgraph outside["Outside this repository"]
+    business["Business site<br/>separate repository"]
+  end
+-->
+
+![Site tree: the root address opens the Korean home, the localized home leads to the archive, profile, projects, skills, story and privacy pages, the archive leads to entries, and the business site stays outside this repository](../../assets/site-routing-map.svg)
+
+<!-- DIAGRAM:END -->
+
+The map answers where a reader can go and what this repository serves. Each
+page below the root exists once per locale. The business site has no route, link
+or asset here, so the map shows it without an edge.
+
 | Route Path                                     | Entry File                                                    | Purpose & Primary View                                                                                                                   |
 | :--------------------------------------------- | :------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                                            | `src/app/page.tsx`                                            | Root locale entry redirecting to default `/ko/`                                                                                          |
+| `/`                                            | `src/app/page.tsx`                                            | Root address that renders the Korean home itself, without a redirect                                                                     |
 | `/[locale]/`                                   | `src/app/[locale]/page.tsx`                                   | Editorial home: 2.5D mountain ridge parallax hero, 6 topic shelves, featured entry, series, curated list, 4 projects (`HomeLandingView`) |
 | `/[locale]/archive/`                           | `src/app/[locale]/archive/page.tsx`                           | URL-synced archive hub filtering by view, topic, series, tag, query, and pagination (`ArchiveHubView`, `SeriesIntro`)                    |
 | `/[locale]/entries/[slug]/`                    | `src/app/[locale]/entries/[slug]/page.tsx`                    | DRP-governed article reader with TOC, code/math prose, travel maps, related backlinks, and Giscus (`EntryReaderView`)                    |
@@ -127,14 +150,14 @@ Key boundaries:
 
 ##### Component & Library Layers (`src/components/`, `src/lib/`, `src/i18n/`)
 
-| Layer                          | Key Modules                                                                                           | Responsibility                                                                                       |
-| :----------------------------- | :---------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
-| Shell, navigation & search     | `BlogShell.tsx`, `src/lib/client-search.ts`, `src/lib/topics.ts`                                      | Top floating navigation, archive popover/mobile drawer, theme & locale switch, `⌘K` synonym search   |
-| Landing, archive & cards       | `HomeLandingView.tsx`, `ArchiveHubView.tsx`, `EntryCard.tsx`, `ProjectCard.tsx`, `SeriesIntro.tsx`    | Editorial rhythm, topic fallback/cover cards, empty-shelf hierarchy, URL-synced filtering & paging   |
-| Reader & interactive embeds    | `EntryReaderView.tsx`, `RelatedLinks.tsx`, `TravelMaps.tsx`, `GiscusComments.tsx`, `JsonLdScript.tsx` | DRP section layout, bidirectional backlinks, SVG travel route maps, Discussions, escaped JSON-LD     |
-| Local surface wrappers & story | `SurfacePrimitives.tsx`, `StoryView.tsx`, `AdConsent.tsx`, `EditorialAdSlot.tsx`, `NotFoundView.tsx`  | Consolidated surface panels/chips/headers, scroll story, consent state, reserved-height ad container |
-| Domain view-model helpers      | `src/lib/{archive,count-text,home,image-variant,paging,period,series,streams,topics}.ts`              | Pure sorting, filtering, pagination, responsive image selection, and localized count formatting      |
-| Styling & typography contract  | `src/app/globals.css`, `src/app/design-system.txt`, `src/app/layout.tsx`                              | Design-token theme CSS, Tailwind v4 `@source` tree-shaking, before-paint theme bootstrap, web fonts  |
+| Layer                         | Key Modules                                                                                        | Responsibility                                                                                      |
+| :---------------------------- | :------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
+| Shell, navigation & search    | `BlogShell.tsx`, `src/lib/client-search.ts`, `src/lib/topics.ts`                                   | Top floating navigation, archive popover/mobile drawer, theme & locale switch, `⌘K` synonym search  |
+| Landing, archive & cards      | `HomeLandingView.tsx`, `ArchiveHubView.tsx`, `EntryCard.tsx`, `ProjectCard.tsx`, `SeriesIntro.tsx` | Editorial rhythm, topic fallback/cover cards, empty-shelf hierarchy, URL-synced filtering & paging  |
+| Reader & interactive embeds   | `EntryReaderView.tsx`, `TravelMaps.tsx`, `GiscusComments.tsx`, `JsonLdScript.tsx`                  | DRP section layout, bidirectional backlinks, SVG travel route maps, Discussions, escaped JSON-LD    |
+| Story, consent & ads          | `StoryView.tsx`, `AdConsent.tsx`, `EditorialAdSlot.tsx`, `NotFoundView.tsx`                        | Scroll story, consent state, reserved-height ad container                                           |
+| Domain view-model helpers     | `src/lib/{archive,count-text,home,image-variant,paging,period,series,streams,topics}.ts`           | Pure sorting, filtering, pagination, responsive image selection, and localized count formatting     |
+| Styling & typography contract | `src/app/globals.css`, `src/app/design-system.txt`, `src/app/layout.tsx`                           | Design-token theme CSS, Tailwind v4 `@source` tree-shaking, before-paint theme bootstrap, web fonts |
 
 #### 실행·수명주기 관점
 

@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useId, useSyncExternalStore } from "react";
-import { CheckboxField } from "@buenhyden/design-system";
-import { SurfacePanel } from "./SurfacePrimitives";
+import { CheckboxField, SurfacePanel } from "@buenhyden/design-system";
 
 export const ADSENSE_CLIENT_ID =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || "";

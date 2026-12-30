@@ -1,8 +1,58 @@
 {
   "version": "4.0.0",
   "locale": "en",
-  "documentCount": 40,
+  "documentCount": 42,
   "documents": [
+    {
+      "id": "entry:big-o-is-not-worst-case",
+      "kind": "entry",
+      "locale": "en",
+      "slug": "big-o-is-not-worst-case",
+      "url": "/en/entries/big-o-is-not-worst-case/",
+      "title": "Big O Does Not Mean Worst Case",
+      "summary": "Separates the cost you look at from the bound you put on it, and checks asymptotic notation with insertion sort and a growing array.",
+      "topic": "learning",
+      "date": "2026-12-30",
+      "tags": [
+        "algorithms",
+        "complexity",
+        "mental-model"
+      ],
+      "headings": [
+        "The Question",
+        "Two Separate Choices",
+        "Checking with Insertion Sort",
+        "Average Is Not Amortized",
+        "Use and Limits",
+        "Questions to Try Again",
+        "References"
+      ],
+      "body": "Big O Does Not Mean Worst Case The Question When you first learn about complexity, it is easy to memorize pairs: worst case is O, best case is Ω, average case is Θ. Then the sentence \"the worst-case cost of insertion sort is Θ(n²)\" looks wrong. The sentence is right. The memorized pairs are wrong. Two Separate Choices A statement about complexity makes two different choices. Which cost to look at. There are many inputs of size n. The slowest one gives the worst case and the fastest one gives the best case. An expected value over an assumed distribution of inputs gives the average case. Which bound to put on that cost. For large enough n and up to a constant factor, O bounds it from above, Ω bounds it from below, and Θ does both. The first choice fixes one function of n. The second describes how large that function is. That is why any of the three notations can be used with any of the costs. Checking with Insertion Sort I counted comparisons in an insertion sort that takes items from the front and moves each one into place. n Already sorted Reversed 10 9 45 100 99 4,950 1,000 999 499,500 The sorted array is the best case with n-1 comparisons. The reversed array is the worst case with n(n-1)/2. The best-case cost is Θ(n). It is both O(n) and Ω(n). The worst-case cost is Θ(n²). It is both O(n²) and Ω(n²). \"Insertion sort is O(n²)\" is also true. It says that no input needs more than a constant multiple of n². But O is only an upper bound, so O(n³) would not be false either. To say that the growth rate is exactly that, use Θ. Average Is Not Amortized Take an array that doubles its size when an append finds no room. Starting with an empty array of capacity 1, I appended 1,000 items and counted how many items each resize copied. All resizes together copied 1,023 items, about 1.02 per append. The slowest single append copied 512 items. The total cost of the most expensive sequence of operations, divided by their number, is the amortized cost. For append it is Θ(1), because however many items you append, the total copied stays below twice their number. Unlike the average case, it assumes no probability for the inputs. Whatever order the 1,000 items come in, the total is the same. A constant amortized cost does not mean that every append is fast. The one that copies 512 items really happens. Where a limit on response time matters, the amortized cost alone is not enough to choose by. Use and Limits When I write down a complexity, I check these in order. What counts as one step: a comparison, a copy, or a memory access? Which cost is meant: worst, average, best, or amortized? Is only the upper bound known, or both sides? Asymptotic notation describes only the shape as n grows. For small inputs, constants and caches can matter more, so real speed has to be measured. Questions to Try Again What are the best-case and worst-case costs of binary search in a sorted array, each written with Θ? If the array grows by 100 slots instead of doubling, how does the amortized cost of append change? References Introduction to Algorithms, Fourth Edition · MIT Press"
+    },
+    {
+      "id": "entry:keeping-symbols-readable",
+      "kind": "entry",
+      "locale": "en",
+      "slug": "keeping-symbols-readable",
+      "url": "/en/entries/keeping-symbols-readable/",
+      "title": "The Notes I Made Safe and Unreadable",
+      "summary": "A build log about a tool that turns outside reports into Markdown notes, how its safe symbols spoiled the text, and how I fixed it.",
+      "topic": "making",
+      "date": "2026-12-30",
+      "tags": [
+        "obsidian",
+        "data-ingestion",
+        "knowledge-management"
+      ],
+      "headings": [
+        "What I Wanted to Build",
+        "First Attempt: Character Codes for Every Symbol",
+        "The Fix: Only Where a Symbol Acts",
+        "What the Tests Missed",
+        "What Remains"
+      ],
+      "body": "The Notes I Made Safe and Unreadable What I Wanted to Build Some reports are made for me several times a day. The originals are Google Docs, and I wanted to read them as Markdown notes in Obsidian. So I built a small tool that fetches each document and saves it as a note. The first version was ready on December 25, 2026, and it began to receive real reports on the 28th. What worried me was the symbols in the text. The reports contain headlines and quotes from outside articles. Two brackets in a row can become a link to a note, and two braces can become template syntax. Text written by someone else should not act as syntax inside my notes. First Attempt: Character Codes for Every Symbol At first I replaced every symbol that might be risky with an HTML character code. [ was saved as &#91;, and _ as &#95;. They turn back into the original symbols when the note is rendered, so I saw no problem. Reading the notes showed otherwise. In the editor, [속보], the Korean label for breaking news, appeared as &#91;속보&#93;. I counted 142 notes I had already received and found 3,140 of these codes, of 14 kinds. In 28 places bold text did not close properly, so the asterisks stayed visible. The notes were stored safely, and I could not read them. The Fix: Only Where a Symbol Acts A symbol is not risky in itself. Its position makes it syntax. The tilde in 10~20 is just a character, while two in a row, ~~, start a strikethrough. The underscore in run_id can stay as it is, because it stands inside a word. So I turned the rule around. Only a symbol in a position where it would act as syntax gets a backslash, and everything else stays as written. Where two brackets in a row would become a link to a note, a backslash goes in front of each. Original As first saved After the fix [단독] &#91;단독&#93; [단독] run_id run&#95;id run_id 10~20 10&#126;20 10~20 The bold text needed a separate fix. When bold text ends in a symbol and a letter follows directly, an invisible joining character goes inside the asterisks. After changing the rule, I used it to remake the notes this tool had already received. What the Tests Missed All automated tests passed. I still picked one note from each of the six kinds of report and compared it with its original document. All 1,005 paragraphs were there and in order. The comparison found a different problem. Three article addresses had stayed plain text instead of becoming links. Across all notes there were seven, in five notes. Two newspapers put their article numbers into the address under the names code and key, and my tool took these for credentials and blocked the links. I did not remove the rule that blocks them. The exception covers only addresses with exactly the form of these two newspapers' articles, where the values are numbers in the expected pattern. Any other address that uses the same names still does not become a link. What Remains The comparison covered only the text and its order. I did not compare white space, markup or heading levels, and I looked at only one note on screen. When a report arrives in a new form, a symbol may act as syntax in yet another position. If I build a similar tool again, I will change the order. Before deciding on a safety rule, I will carry one real document all the way through and read the result first."
+    },
     {
       "id": "entry:gitops-reconciliation",
       "kind": "entry",
@@ -171,7 +221,7 @@
       "title": "Building LLM Evaluations with Three Types of Graders and a Regression Set",
       "summary": "Criteria for measuring systems with variable LLM outputs through code-based graders, model judgments, human evaluation, and regression tests.",
       "topic": "tech",
-      "date": "2026-10-21 00:00:00",
+      "date": "2026-10-21",
       "tags": [
         "llm",
         "evaluation",
@@ -201,7 +251,7 @@
       "title": "Dividing Responsibility for Tool Connections in MCP",
       "summary": "A model tool-use example that explains the responsibilities of MCP hosts, clients, and servers across the data and transport layers.",
       "topic": "tech",
-      "date": "2026-10-21 00:00:00",
+      "date": "2026-10-21",
       "tags": [
         "mcp",
         "llm",
@@ -233,7 +283,7 @@
       "title": "Distinguishing Past Records from Current Facts in AI Agent Memory",
       "summary": "Design criteria for distinguishing an agent's summaries and records from current evidence and authority when resuming a long task.",
       "topic": "tech",
-      "date": "2026-10-13 00:00:00",
+      "date": "2026-10-13",
       "tags": [
         "ai-agent",
         "memory",
@@ -258,7 +308,7 @@
       "title": "How AI Agents Retrieve and Revalidate Past Memories",
       "summary": "A retrieval procedure for finding relevant memories within a finite context and checking them against current sources.",
       "topic": "tech",
-      "date": "2026-10-13 00:00:00",
+      "date": "2026-10-13",
       "tags": [
         "ai-agent",
         "memory",

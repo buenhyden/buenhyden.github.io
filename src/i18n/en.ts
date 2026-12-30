@@ -69,7 +69,7 @@ export const enDictionary: BlogDictionary = {
     featuredHeading: "Featured entry",
     featuredSubtitle: "A good place to start",
     pickedHeading: "Selected entries",
-    pickedSubtitle: "Recent engineering and design notes",
+    pickedSubtitle: "Recent notes",
     profileGuide: "More about the author",
     viewAllArchive: "See all entries",
     seriesHeading: "Reading series",

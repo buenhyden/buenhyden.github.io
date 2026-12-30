@@ -2,6 +2,7 @@
 import React from "react";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { EntryCard, FeaturedEntryCard } from "@/components/EntryCard";
 import { HomeLandingView } from "@/components/HomeLandingView";
 import { storyScenes } from "@/components/StoryView";
 import manifest from "@/generated/image-manifest.json";
@@ -223,6 +224,29 @@ describe("the home page", () => {
     expect(fallbackPhoto.innerHTML).toContain("/images/thumbnails/tech-dial-");
     expect(explicitCover.innerHTML).not.toContain("/images/thumbnails/");
     expect(explicitCover.innerHTML).toContain("/images/content/c.webp");
+  });
+
+  it("offers the smaller sizes of a cover that the manifest knows", () => {
+    const base = "/images/content/c/cover";
+    const props = {
+      locale: "ko" as const,
+      dict: koDictionary,
+      entry: entry("c", "tech", { cover: `${base}.webp` }),
+      from: "all",
+      manifest: {
+        ...manifest,
+        "content/c/cover": {
+          src: `${base}-1440w.webp`,
+          webpSrcSet: `${base}-480w.webp 480w`,
+          avifSrcSet: `${base}-480w.avif 480w`,
+        },
+      } as unknown as ImageManifest,
+    };
+    for (const Card of [EntryCard, FeaturedEntryCard]) {
+      const { container } = render(<Card {...props} />);
+      expect(container.innerHTML).toContain(`${base}-480w.avif 480w`);
+      cleanup();
+    }
   });
 });
 

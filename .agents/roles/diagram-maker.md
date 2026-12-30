@@ -1,10 +1,10 @@
 ---
 title: "diagram-maker — Diagram Maker"
-version: "1.3.1"
+version: "1.4.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "GOV-ROLE-DIAGRAM-MAKER"
 scope:
   subject: "workspace"
@@ -97,7 +97,7 @@ land under `docs/**` only when the document owner merges them into their draft.
 Required fields per diagram:
 
 - the reader question the diagram answers
-- the Mermaid block, fenced as `mermaid`
+- the Mermaid block, fenced as `mermaid`, or in a `DIAGRAM` comment when the diagram is drawn as an SVG
 - the target document and the section the block belongs in
 - a short explanation of what the diagram proves
 - the source document or code path each label came from
@@ -129,8 +129,9 @@ stop at a [Hard Stop](#hard-stops) and return the
 
 ### 확인 기준
 
-No repository command renders or checks a Mermaid block, so the gate here is the
-review criterion rather than a script: the technical reviewer confirms every label
+`validate-document-diagrams.mjs` compares the words and arrows of a drawn diagram
+with its Mermaid text. No repository command renders a Mermaid block, so the gate
+for that is the review criterion: the technical reviewer confirms every label
 against the source it came from, and a block that fails to render is returned as a
 HIGH finding of the [Change Review Contract](../prompts/review-change.md) instead of being merged into the document.
 
