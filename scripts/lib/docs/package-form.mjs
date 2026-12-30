@@ -19,11 +19,6 @@ function legacyFormAt(registry, filePath) {
     : null;
 }
 
-/** True when the file belongs to a package that keeps the earlier form. */
-export function usesLegacyPackageForm(registry, filePath) {
-  return legacyFormAt(registry, filePath) !== null;
-}
-
 // Tables the current form added; the earlier form never had them.
 const CURRENT_FORM_TABLES = ["spec_checks", "plan_checks"];
 
