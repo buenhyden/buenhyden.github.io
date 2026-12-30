@@ -6,11 +6,12 @@ slug: sql-index-design
 title: Look at the Query Before Choosing an Index Order
 description: Compares index candidates by their equality conditions, sort order, rows returned, and write cost.
 date: "2026-12-24"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-06
+cover: /images/content/sql-index-design/cover.webp
 content_kind: reference
 content_subkind: concept-reference
 techDomain: architecture

@@ -4,8 +4,8 @@ status: active
 locale: ko
 slug: ai-agent-engineering
 topic: tech
-title: "AI 에이전트 시스템 설계 노트"
-description: "에이전트 메모리 경계, 조회와 재검증, 다층 채점기 기반 LLM 평가, MCP 도구 연결 구조를 하나의 흐름으로 정리한 시리즈."
+title: AI 에이전트 시스템 설계 노트
+description: 에이전트 메모리 경계, 조회와 재검증, 다층 채점기 기반 LLM 평가, MCP 도구 연결 구조를 하나의 흐름으로 정리한 시리즈.
 draft: false
 totalParts: 4
 dayAssetId: "13"

@@ -6,11 +6,12 @@ slug: sli-slo-and-error-budgets
 title: 99.9%라는 목표 앞에 먼저 정할 것
 description: 성공 조건·유효 요청·측정 창을 정한 뒤 오류 예산을 계산합니다.
 date: "2026-12-29"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-10
+cover: /images/content/sli-slo-and-error-budgets/cover.webp
 content_kind: reference
 content_subkind: concept-reference
 techDomain: infra
