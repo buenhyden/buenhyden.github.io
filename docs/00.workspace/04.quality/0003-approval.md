@@ -1,10 +1,10 @@
 ---
 title: "Approval and Protected Action Policy"
-version: "2.5.3"
+version: "2.6.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-24"
+updated: "2026-12-30"
 artifact_id: "WS-QUA-0003"
 scope:
   subject: "workspace"
@@ -58,23 +58,19 @@ protected action it did not name.
 
 ###### Site changes
 
-A site change, including redesign, moves through two pull-request boundaries:
-first `feature/* -> dev` (gated by the Fast Integration Tier), then `dev -> main`
-(gated by the Release/Promotion Tier including static export and Playwright E2E).
-Its Spec is approved before implementation when the [SDLC](../03.process/0001-sdlc.md)
-requires a Spec, and the operator approves the merge into `main` after required
-checks and risk-graded review are recorded. An urgent `hotfix/*` targets `main`
-directly with operator approval and is back-merged into `dev`.
+A site change, including redesign, follows the condensed GitFlow branches in
+[Git policy](../03.process/0004-git.md#branch-roles) (`feature/* -> dev -> main`,
+or urgent `hotfix/* -> main` with back-merge to `dev`). Its Spec is approved
+before implementation when the [SDLC](../03.process/0001-sdlc.md) requires a
+Spec, and the operator approves the merge into `main` after required checks and
+risk-graded review are recorded.
 
 ###### Publication pull requests
 
-A publication pull request comes from `blog-data`, the private writing
-repository, and changes only `content/**` with the post assets it names under
-`public/images/content/` and `config/taxonomy/**`.
-
-A page under `content/pages/` that has no source in `blog-data` is edited here
-instead, on a `publication/<slug>` branch from `main`. That pull request follows
-the same path limits, reviews and operator merge.
+A publication pull request arrives from `blog-data` (or is opened here on a
+`publication/<slug>` branch from `main` for a `content/pages/` page with no
+source there) within the allowed publication paths owned by
+[Workspace policy](../01.project/0001-workspace.md#프로젝트-정체성과-목적).
 
 Before merge:
 
@@ -153,10 +149,12 @@ the pull request before the action is reported as done.
 
 ### 관련 문서
 
-- [Workspace policy](../01.project/0001-workspace.md)
-- [Quality Policy](0002-quality.md)
-- [Git policy](../03.process/0004-git.md)
-- [Agent Operation Policy](../../../.agents/governance/agent-operation.md)
+- `requires`: [Workspace policy](../01.project/0001-workspace.md) — owns dual intake lanes and allowed publication paths.
+- `requires`: [Quality Policy](0002-quality.md) — owns risk-graded review levels and required checks.
+- `requires`: [Git policy](../03.process/0004-git.md) — owns branch roles, protection settings, and Release Please flow.
+- `requires`: [Agent Operation Policy](../../../.agents/governance/agent-operation.md) — owns delegation and handoff boundaries.
+- `related`: [Workspace Control Plane](../02.architecture/01.descriptions/0001-workspace-control-plane.md) — structural topology of intake and approval boundaries.
+- `related`: [Condensed GitFlow, Tiered CI, and Release Delivery Architecture](../02.architecture/01.descriptions/0004-git-ci-and-release-delivery.md) — enforcement surface for protected merges and deploys.
 
 ### 외부 근거
 

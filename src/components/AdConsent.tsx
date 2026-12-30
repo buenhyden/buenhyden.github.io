@@ -2,6 +2,7 @@
 
 import React, { useId, useSyncExternalStore } from "react";
 import { CheckboxField } from "@buenhyden/design-system";
+import { SurfacePanel } from "./SurfacePrimitives";
 
 export const ADSENSE_CLIENT_ID =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || "";
@@ -79,11 +80,11 @@ export function AdConsentControl({
   if (!ADSENSE_CLIENT_ID) return null;
 
   return (
-    <div
+    <SurfacePanel
       role="group"
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-hint`}
-      className="rounded-xl border border-rim bg-canvas-subtle/50 p-4 sm:p-5"
+      radius="xl"
     >
       <h3
         id={`${id}-title`}
@@ -104,6 +105,6 @@ export function AdConsentControl({
         onChange={saveConsent}
         label={label}
       />
-    </div>
+    </SurfacePanel>
   );
 }

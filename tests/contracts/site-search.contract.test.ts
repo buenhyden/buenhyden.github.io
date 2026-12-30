@@ -66,6 +66,8 @@ const JUDGED: [kind: string, query: string, good: string[]][] = [
       "skill:infra-and-platform",
     ],
   ],
+  ["synonym", "transaction", ["entry:transaction-boundaries"]],
+  ["synonym", "schema", ["entry:schema-evolution-compatibility"]],
 ];
 const UNKNOWN = [
   "블록체인",

@@ -1,10 +1,10 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.2.0"
+version: "3.3.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "WS-PRC-0003"
 scope:
   subject: "workspace"
@@ -72,11 +72,14 @@ difference is an exception only with its condition, owner, check and end.
 
 ##### Identity and Path Rules
 
-Workspace descriptions and decisions live in
-`docs/00.workspace/02.architecture/` and are persistent. Site descriptions and
-decisions live in `docs/02.architecture/`; they are temporary development
-artifacts whose durable outcome moves to `PRODUCT.md`, `DESIGN.md`, Stage 05 or
-Stage 00 before the document is removed.
+Workspace control-plane descriptions, persistent implemented baseline
+architectures for `buenhyden.github.io`, and enduring workspace decisions live
+in `docs/00.workspace/02.architecture/` (`WS-AD-####`, `WS-ADR-####`). Site
+descriptions and decisions for in-flight development and requirement
+traceability live in `docs/02.architecture/` (`PROD-AD-####`, `PROD-ADR-####`);
+they are temporary development artifacts whose durable outcome moves to
+`PRODUCT.md`, `DESIGN.md`, Stage 05, or Stage 00 before the document is
+removed.
 
 | Folder                                          | Profile (`type`)                                | `artifact_id`   |
 | :---------------------------------------------- | :---------------------------------------------- | :-------------- |
@@ -183,6 +186,8 @@ Follow the [authoring workflow](#상태-전이-및-승인-절차) with the
 node scripts/validation/validate-document-profiles.mjs --check
 node scripts/validation/validate-cross-links.mjs
 node scripts/validation/validate-document-index-parity.mjs --requirement-directory docs/01.requirements
+node scripts/validation/validate-document-index-parity.mjs --architecture-description-directory docs/00.workspace/02.architecture/01.descriptions
+node scripts/validation/validate-document-index-parity.mjs --adr-directory docs/00.workspace/02.architecture/02.decisions
 npx prettier --check docs
 ```
 
@@ -190,10 +195,12 @@ npx prettier --check docs
 
 ### 관련 문서
 
-- [Document Lifecycle Policy](0002-document-lifecycle.md)
-- [SDLC](0001-sdlc.md)
-- [Stage 99](../../99.templates/README.md)
-- [Quality Policy](../04.quality/0002-quality.md)
+- `requires`: [Document Lifecycle Policy](0002-document-lifecycle.md) — owns creation, transition graphs, completion, and retirement.
+- `requires`: [SDLC](0001-sdlc.md) — owns stage-to-phase boundaries and durable-meaning promotion rules.
+- `requires`: [Stage 99](../../99.templates/README.md) — owns machine-readable Registry profiles, schemas, and templates.
+- `requires`: [Quality Policy](../04.quality/0002-quality.md) — owns review evidence grades and CI gate placement.
+- `related`: [Registry-Driven Document Governance Architecture](../02.architecture/01.descriptions/0003-document-governance-and-registry.md) — architectural view of document governance and validators.
+- `related`: [Registry-Enforced Single-Form Document Governance Without an Archive Stage](../02.architecture/02.decisions/0002-registry-enforced-governance-without-archive.md) — ADR explaining single-form enforcement and archive removal.
 
 ### 외부 근거
 

@@ -1,10 +1,10 @@
 ---
 title: "Quality and Verification Policy"
-version: "3.6.2"
+version: "3.7.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-28"
+updated: "2026-12-30"
 artifact_id: "WS-QUA-0002"
 scope:
   subject: "workspace"
@@ -50,11 +50,14 @@ The inputs are the changed paths, the root `package.json` scripts,
   never logged or committed.
 - Changed behavior gets regression evidence at the lowest effective layer:
   unit, then integration, then browser.
-- Generated artifacts (`src/generated/image-manifest.json`, static RSS/sitemap,
-  and `public/search-index.{ko,en}.json`) reach a deterministic fixed point; a
-  check never rewrites a tracked output.
-- Formatting and lint rules are owned by `.prettierrc.json`, `.prettierignore`
-  and `eslint.config.mjs`; this policy restates none of them.
+- Generated artifacts (`src/generated/image-manifest.json`,
+  `src/generated/story-manifest.json`, `src/app/design-system.txt`, static
+  RSS/sitemap, and `public/search-index.{ko,en}.json`) reach a deterministic
+  fixed point; a check never rewrites a tracked output.
+- Formatting, lint, and design-system guard rules are owned by
+  `.prettierrc.json`, `.prettierignore`, `eslint.config.mjs` (including
+  `@buenhyden/design-system/eslint-plugin`), `hy-ds-guard`, and
+  `hy-ds-css --check`; this policy restates none of them.
 - The public boundary holds on every build: no draft, private reference,
   secret or unpublished path reaches the static export.
 - Accessibility, responsive layout and theme behavior are checked in the
@@ -141,10 +144,10 @@ change.
 
 | Class                                    | Checks                                                                                                                                                                                                                                               |
 | :--------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Static                                   | `lint`, `format:check`, `typecheck`                                                                                                                                                                                                                  |
+| Static                                   | `lint` (`eslint .`, `hy-ds-guard`, `hy-ds-css --check`), `format:check`, `typecheck`                                                                                                                                                                 |
 | Unit, integration, contract and workflow | `test:unit`, `test:integration`, `test:contracts`, `test:workflows`                                                                                                                                                                                  |
 | Content, copy and boundary               | `validate:config-contracts`, `validate:content-structure`, `validate:public-copy`, `validate:draft-guard:strict`, `validate:boundary`                                                                                                                |
-| Prebuild artifacts                       | `prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                                                                                                                                       |
+| Prebuild and generated artifacts         | `prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`), `ds:css` (`hy-ds-css src/app/design-system.txt src`)                                                                                                                 |
 | Build and export audit                   | `build`, `verify:export` (`scripts/audit/verify-static-export.mjs`)                                                                                                                                                                                  |
 | Browser E2E                              | `test:e2e` (`playwright test` on `./out/`)                                                                                                                                                                                                           |
 | Governance documents                     | `scripts/validation/validate-document-profiles.mjs`, `validate-cross-links.mjs`, `validate-document-index-parity.mjs`, `audit-lifecycle-transitions.mjs`, `audit-metadata-revision.mjs`, `audit-package-coherence.mjs`, `validate-agent-imports.mjs` |
@@ -179,18 +182,17 @@ Jobs cache npm downloads only: a cache written by one pull
 request cannot be read by the next, so build and browser caches cost more time
 than they save.
 
-All jobs run on GitHub-hosted runners. The final `ci` aggregator job requires
-`changes == 'success'` with an `app_code` answer from the classifier,
-`commit_and_boundary == 'success'`, and every tiered
-job to be `'success'` or `'skipped'`, providing the required status check `ci`
-on `dev` and pairing with `validate` on `main` (see
+Hosted-runner, read-only fork PR, and `github-pages` environment boundaries are
+owned by [Environment Policy](../05.environment/0002-environment-charter.md#러너-및-시크릿-경계).
+The final `ci` aggregator job requires `changes == 'success'` with an
+`app_code` answer from the classifier, `commit_and_boundary == 'success'`, and
+every tiered job to be `'success'` or `'skipped'`, providing the required
+status check `ci` on `dev` and pairing with `validate` on `main` (see
 [Branch Protection Rules](../03.process/0004-git.md#branch-protection-rules)).
-Description edits rerun the checks because a run that skips `ci` blocks the merge,
-even after `ci` passed on the same commit. Reviews and later results therefore go
-into pull request comments, which start no workflow.
-A pull request from a stranger runs with a read-only token and no secrets; the
-deployment job alone uses the `github-pages` environment. A local PASS and a
-hosted PASS check different inputs and are not interchangeable.
+Description edits rerun the checks because a run that skips `ci` blocks the
+merge, even after `ci` passed on the same commit. Reviews and later results
+therefore go into pull request comments, which start no workflow. A local PASS
+and a hosted PASS check different inputs and are not interchangeable.
 
 ###### Check-to-contract map
 
@@ -254,11 +256,13 @@ request.
 
 ### 관련 문서
 
-- [Validation runbook](0001-validation.md)
-- [Approval Policy](0003-approval.md)
-- [SDLC](../03.process/0001-sdlc.md)
-- [Git policy](../03.process/0004-git.md)
-- [Environment policy](../05.environment/0002-environment-charter.md)
+- `operates`: [Validation runbook](0001-validation.md) — exact local verification commands and order.
+- `requires`: [Approval Policy](0003-approval.md) — approval classes, publication PR review roles, and acceptance boundary.
+- `requires`: [SDLC](../03.process/0001-sdlc.md) — phase gates, change types, and Task evidence format.
+- `requires`: [Git policy](../03.process/0004-git.md) — branch roles, protection checks, and merge rules.
+- `requires`: [Environment policy](../05.environment/0002-environment-charter.md) — runtime pins, hosted runners, and secret boundaries.
+- `related`: [Condensed GitFlow, Tiered CI, and Release Delivery Architecture](../02.architecture/01.descriptions/0004-git-ci-and-release-delivery.md) — architectural view of CI tiers and delivery gates.
+- `related`: [Dual-Lane Repository Intake and Non-Duplicating Tiered CI](../02.architecture/02.decisions/0003-dual-lane-intake-and-tiered-ci.md) — ADR recording non-duplicating tier placement.
 
 ### 외부 근거
 

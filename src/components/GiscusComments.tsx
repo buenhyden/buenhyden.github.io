@@ -4,28 +4,40 @@ import React from "react";
 import Giscus from "@giscus/react";
 import { useDesignSystemTheme } from "@buenhyden/design-system";
 import type { LocaleCode } from "@/lib/content-loader";
+import type { GiscusConfig } from "@/lib/site-data";
+import { SurfacePanel } from "./SurfacePrimitives";
 
-export function GiscusComments({ locale }: { locale: LocaleCode }) {
+export function GiscusComments({
+  locale,
+  label,
+  config,
+}: {
+  locale: LocaleCode;
+  label: string;
+  config: GiscusConfig;
+}) {
   const { theme } = useDesignSystemTheme();
   return (
-    <section
-      aria-label={locale === "en" ? "Comments" : "댓글"}
+    <SurfacePanel
+      as="section"
+      aria-label={label}
       data-ds-no-print="true"
-      className="mt-12 rounded-2xl border border-rim bg-canvas-subtle/40 p-5 sm:p-7"
+      padding="lg"
+      className="mt-12"
     >
       <Giscus
-        repo="buenhyden/buenhyden.github.io"
-        repoId="R_kgDONsSnFQ"
-        category="General"
-        categoryId="DIC_kwDONsSnFc4CmK-R"
-        mapping="pathname"
+        repo={config.repo}
+        repoId={config.repoId}
+        category={config.category}
+        categoryId={config.categoryId}
+        mapping={config.mapping}
         reactionsEnabled="1"
         emitMetadata="0"
-        inputPosition="bottom"
+        inputPosition={config.inputPosition}
         theme={theme === "dark" ? "dark_dimmed" : "light"}
         lang={locale}
         loading="lazy"
       />
-    </section>
+    </SurfacePanel>
   );
 }

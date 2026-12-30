@@ -4,6 +4,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { BlogShell } from "@/components/BlogShell";
 import {
   computeTopicCounts,
+  getAuthorGithubUrl,
   getCachedLocaleBundle,
   isValidLocale,
 } from "@/lib/site-data";
@@ -30,8 +31,15 @@ export default async function LocaleLayout({
   ]);
   const topicCounts = computeTopicCounts(bundle.entries);
 
+  const githubUrl = getAuthorGithubUrl();
+
   return (
-    <BlogShell locale={locale} dict={dict} topicCounts={topicCounts}>
+    <BlogShell
+      locale={locale}
+      dict={dict}
+      topicCounts={topicCounts}
+      githubUrl={githubUrl}
+    >
       {children}
     </BlogShell>
   );

@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useMemo } from "react";
-import Link from "next/link";
 import { ArrowLeft, NotebookPen } from "lucide-react";
 import {
   ActionButton,
+  AppLink as Link,
   EmptyStatePanel,
   FilterChipBar,
   OverlappingDeck,
@@ -33,27 +33,11 @@ import { countText } from "@/lib/count-text";
 import { toVariant } from "@/lib/image-variant";
 import { pageOf } from "@/lib/paging";
 import { partLabel, readableSeries } from "@/lib/series";
+import { TOPIC_BANNER_IDS, TOPIC_IDS } from "@/lib/topics";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 import { EntryCard } from "./EntryCard";
 import { SeriesIntro } from "./SeriesIntro";
-
-const TOPIC_IDS: readonly TopicId[] = [
-  "daily",
-  "travel",
-  "learning",
-  "tech",
-  "making",
-  "culture",
-];
-
-const TOPIC_STAGE_ASSETS: Record<TopicId, { day: string; night: string }> = {
-  daily: { day: "07", night: "08" },
-  travel: { day: "09", night: "10" },
-  learning: { day: "11", night: "12" },
-  tech: { day: "13", night: "14" },
-  making: { day: "35", night: "36" },
-  culture: { day: "37", night: "38" },
-};
+import { LinkChip } from "./SurfacePrimitives";
 
 const PAGE_SIZE = 9;
 const RESULTS_ID = "archive-results";
@@ -113,10 +97,22 @@ export function ArchiveHubView({
           topicEntries,
           topicFilters[activeTopic],
         );
+  const allReadableSeries = useMemo(
+    () => readableSeries(series, entries),
+    [series, entries],
+  );
+  const activeTopics = useMemo(
+    () =>
+      TOPIC_IDS.flatMap((id) => {
+        const count = entries.filter((e) => e.topic === id).length;
+        return count > 0 ? [{ id, label: dict.topics[id].label, count }] : [];
+      }),
+    [entries, dict.topics],
+  );
   const facet = facetOptions.some(({ id }) => id === state.facet)
     ? state.facet
     : "all";
-  const shownSeries = readableSeries(series, entries).filter(
+  const shownSeries = allReadableSeries.filter(
     (item) => activeTopic === "all" || item.topic === activeTopic,
   );
   const tags = tagCounts(topicEntries);
@@ -149,7 +145,7 @@ export function ArchiveHubView({
   const stagePair =
     activeTopic === "all"
       ? { day: "01", night: "02" }
-      : TOPIC_STAGE_ASSETS[activeTopic];
+      : TOPIC_BANNER_IDS[activeTopic];
 
   const total = {
     entries: countText(filteredEntries.length, dict.archive.countLabel),
@@ -237,11 +233,12 @@ export function ArchiveHubView({
                   updateFacets({ topic, facet: "all", tag: "all" });
                   focusResults();
                 }}
-                options={TOPIC_IDS.flatMap((id) => {
-                  const count = entries.filter((e) => e.topic === id).length;
-                  const { label } = dict.topics[id];
-                  return count ? [{ id, label, count, categoryTone: id }] : [];
-                })}
+                options={activeTopics.map(({ id, label, count }) => ({
+                  id,
+                  label,
+                  count,
+                  categoryTone: id,
+                }))}
               />
             ) : (
               tab === "entries" &&
@@ -387,6 +384,40 @@ export function ArchiveHubView({
                     {dict.home.viewAllArchive}
                   </Link>
                 </ActionButton>
+              }
+              suggestionsSlot={
+                (activeTopics.length > 0 || allReadableSeries.length > 0) && (
+                  <div className="space-y-2.5 text-center" onClick={followLink}>
+                    <p className="text-xs font-medium text-ink-muted">
+                      {dict.archive.emptyTopicSuggestionsLabel}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      {activeTopics.map(({ id, label, count }) => (
+                        <LinkChip
+                          key={id}
+                          href={`/${locale}/archive/?topic=${id}`}
+                          prefetch={false}
+                          categoryTone={id}
+                          pill
+                        >
+                          <span>{label}</span>
+                          <span className="font-mono text-ink-muted tabular-nums">
+                            {count}
+                          </span>
+                        </LinkChip>
+                      ))}
+                      {allReadableSeries.length > 0 && (
+                        <LinkChip
+                          href={`/${locale}/archive/?tab=series`}
+                          prefetch={false}
+                          pill
+                        >
+                          {dict.archive.browseSeriesCta}
+                        </LinkChip>
+                      )}
+                    </div>
+                  </div>
+                )
               }
             />
           ) : (

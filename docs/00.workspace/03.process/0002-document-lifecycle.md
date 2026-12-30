@@ -1,10 +1,10 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.3.1"
+version: "4.3.2"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-24"
+updated: "2026-12-30"
 artifact_id: "WS-PRC-0002"
 scope:
   subject: "workspace"
@@ -110,9 +110,8 @@ waive a required criterion, and missing evidence or a failed required check
 blocks closeout. A checkbox is a drafting aid, not a completion record.
 
 The final Task, with the highest Task ordinal in the package, owns the
-promotion receipt. Each durable meaning names a current owner, and only
-execution-only material uses the `none` disposition. Cancellation needs a
-recorded decision row and must not leave a required criterion uncovered.
+promotion receipt defined in [SDLC](0001-sdlc.md#working-rules). Cancellation
+needs a recorded decision row and must not leave a required criterion uncovered.
 
 ##### Task execution source
 
@@ -183,6 +182,8 @@ node scripts/validation/validate-document-profiles.mjs --check
 - `requires`: [Documentation policy](0003-documentation.md) — owns identifiers and stage ownership.
 - `requires`: [SDLC](0001-sdlc.md) — owns phase gates, the promotion receipt and cancellation decisions.
 - `requires`: [Document Registry](../../99.templates/registry.json) — the machine-readable authority for profile shapes and lifecycle graphs.
+- `related`: [Registry-Driven Document Governance Architecture](../02.architecture/01.descriptions/0003-document-governance-and-registry.md) — component view of the Stage 99 validation and retirement pipeline.
+- `related`: [Registry-Enforced Single-Form Document Governance Without an Archive Stage](../02.architecture/02.decisions/0002-registry-enforced-governance-without-archive.md) — ADR recording single-form and Git-history-only retirement rationale.
 
 ### 외부 근거
 

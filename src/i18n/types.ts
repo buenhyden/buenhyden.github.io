@@ -12,6 +12,7 @@ export interface BlogDictionary {
     archiveAllLabel: string;
     archiveAllSubtitle: string;
     archiveSectionHeading: string;
+    archiveEmptyHeading: string;
     aboutGroup: string;
     aboutHomeLabel: string;
     aboutHomeSubtitle: string;
@@ -44,20 +45,26 @@ export interface BlogDictionary {
     heroDayAlt: string;
     heroNightAlt: string;
     featuredHeading: string;
+    featuredSubtitle: string;
     pickedHeading: string;
+    pickedSubtitle: string;
     profileGuide: string;
     viewAllArchive: string;
     seriesHeading: string;
+    seriesSubtitle: string;
     /** Follows the number directly, so it carries its own space. */
     seriesPartsSuffix: string;
     seriesStart: string;
     seriesContents: string;
     seriesRoute: string;
     featuredProjectsHeading: string;
+    featuredProjectsSubtitle: string;
     viewAllProjects: string;
     portalsHeading: string;
     /** What a screen reader calls this kind of region. */
     carouselLabel: string;
+    carouselPrevLabel: string;
+    carouselNextLabel: string;
   };
   story: {
     title: string;
@@ -94,6 +101,8 @@ export interface BlogDictionary {
     emptyDesc: string;
     emptyTopicTitle: string;
     emptyTopicDesc: string;
+    emptyTopicSuggestionsLabel: string;
+    browseSeriesCta: string;
     countLabel: CountLabel;
     prevPage: string;
     nextPage: string;
@@ -101,7 +110,8 @@ export interface BlogDictionary {
   };
   reader: {
     backToAll: string;
-    backToTopicPrefix: string;
+    /** Replaces `{topic}` with the localized topic label. */
+    backToTopicTemplate: string;
     tocTitle: string;
     expandTocPrefix: string;
     collapseToc: string;
@@ -120,6 +130,12 @@ export interface BlogDictionary {
     relatedProjects: string;
     relatedSkills: string;
     relatedExperiences: string;
+    metaPublishedLabel: string;
+    metaFormatLabel: string;
+    metaDomainLabel: string;
+    metaSeriesLabel: string;
+    commentsLabel: string;
+    routeMapTitle: string;
     copyLink: string;
     copiedLink: string;
     copyFailed: string;
@@ -206,17 +222,20 @@ export interface BlogDictionary {
     removeRecentSuffix: string;
     closeLabel: string;
     resetLabel: string;
-    noResultsPrefix: string;
+    /** Replaces `{query}` with the entered query. */
+    noResultsTemplate: string;
     noResultsHint: string;
     loadingLabel: string;
     errorTitle: string;
     retryLabel: string;
-    resultsPrefix: string;
+    resultsCountPrefix: string;
+    resultsCountLabel: CountLabel;
     similarPrefix: string;
     footerHint: string;
   };
   footer: {
     ethosLines: readonly string[];
+    rssLabel: string;
     sitemapArchiveHeading: string;
     sitemapAboutHeading: string;
     privacyTrigger: string;

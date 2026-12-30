@@ -62,7 +62,7 @@ test.describe("Functional flows", () => {
     await page.keyboard.press("Control+k");
     const modal = page.getByRole("dialog");
     await expect(modal.getByRole("status")).toHaveText(
-      "검색을 불러오지 못했습니다",
+      "검색 데이터를 불러오지 못했습니다",
     );
     await page.unroute(index);
     // The file of an older deployment is not an empty result either.
@@ -73,7 +73,7 @@ test.describe("Functional flows", () => {
     );
     await modal.getByRole("button", { name: "다시 시도" }).click();
     await expect(modal.getByRole("status")).toHaveText(
-      "검색을 불러오지 못했습니다",
+      "검색 데이터를 불러오지 못했습니다",
     );
     await page.unroute(index);
     await modal.getByRole("button", { name: "다시 시도" }).click();
@@ -111,7 +111,7 @@ test.describe("Functional flows", () => {
     {
       path: "/",
       query: "인댁스",
-      note: "꼭 맞는 결과가 없어 비슷한 결과를 보여 드립니다: 인덱스",
+      note: "정확히 일치하는 글이 없어 비슷한 결과를 보여줍니다: 인덱스",
       found: "인덱스",
       tab: "기록",
       width: 390,
@@ -120,7 +120,7 @@ test.describe("Functional flows", () => {
     {
       path: "/en/",
       query: "docekr",
-      note: "No exact match. Showing similar results for: docker",
+      note: "No exact match — similar results for: docker",
       found: "docker",
       tab: "Projects",
       width: 1440,
@@ -150,7 +150,7 @@ test.describe("Functional flows", () => {
       );
       const count = await options.count();
       await expect(modal.getByRole("status")).toHaveText(
-        new RegExp(` ${count}$`),
+        new RegExp(locale === "ko" ? `결과 ${count}건$` : `${count} results?$`),
       );
 
       const { violations } = await new AxeBuilder({ page })
@@ -542,7 +542,7 @@ test.describe("Functional flows", () => {
         "Sort order",
         "Layout view",
         "Clear search",
-        "Featured Promotion Slot",
+        "Recommendations & ads",
       ],
       texts: ["Tags"],
     },
@@ -550,7 +550,7 @@ test.describe("Functional flows", () => {
     { path: "pages/projects/hy-home-docker/", texts: ["Stack"] },
     {
       path: "entries/mcp-architecture-host-client-server/",
-      names: ["Previous and Next Navigation"],
+      names: ["Previous and next entries"],
     },
   ] as {
     path: string;
@@ -805,7 +805,7 @@ test.describe("Functional flows", () => {
   }) => {
     for (const [locale, reveal, label] of [
       ["ko", "이메일 주소 보기", "이메일"],
-      ["en", "Reveal Email Address", "Email"],
+      ["en", "Reveal email address", "Email"],
     ]) {
       await page.goto(`/${locale}/pages/about/`, {
         waitUntil: "networkidle",
@@ -850,6 +850,58 @@ test.describe("Functional flows", () => {
       "페이지를 찾을 수 없습니다",
     );
   });
+
+  for (const [locale, heading, activeTopic, seriesLabel] of [
+    ["ko", "아직 글이 없습니다", /^기술/, "연재 시리즈 보기"],
+    ["en", "No entries yet", /^Tech/, "Browse series"],
+  ] as const) {
+    test(`an empty topic shelf in /${locale}/ states it has no entries and links to active content`, async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}/archive/?topic=daily`, {
+        waitUntil: "networkidle",
+      });
+      await expect(
+        page.getByRole("heading", { level: 2, name: heading }),
+      ).toBeVisible();
+      await expect(
+        page.locator("#main-content").getByRole("searchbox"),
+      ).toHaveCount(0);
+      await expect(
+        page.getByRole("link", { name: seriesLabel }),
+      ).toHaveAttribute("href", `/${locale}/archive/?tab=series`);
+      const activeLink = page
+        .locator("#main-content")
+        .getByRole("link", { name: activeTopic });
+      await expect(activeLink).toHaveAttribute(
+        "href",
+        `/${locale}/archive/?topic=tech`,
+      );
+      await activeLink.click();
+      await expect(page).toHaveURL(
+        new RegExp(`/${locale}/archive/\\?topic=tech$`),
+      );
+      await expect(page.locator("#archive-results")).not.toHaveClass(/sr-only/);
+    });
+  }
+
+  test("the archive menu separates active topics from empty shelves", async ({
+    page,
+  }) => {
+    await page.goto("/ko/", { waitUntil: "networkidle" });
+    await page
+      .locator("[data-ds-floating-nav]")
+      .getByRole("button", { name: "기록" })
+      .click();
+    const menu = page.locator("[popover]:popover-open");
+    const activeHeading = menu.getByText("주제별 서재", { exact: true });
+    const emptyHeading = menu.getByText("글이 없는 서재", { exact: true });
+    await expect(activeHeading).toBeVisible();
+    await expect(emptyHeading).toBeVisible();
+    const activeBox = await activeHeading.boundingBox();
+    const emptyBox = await emptyHeading.boundingBox();
+    expect(activeBox!.y).toBeLessThan(emptyBox!.y);
+  });
 });
 
 base(
@@ -877,6 +929,8 @@ base.describe("WCAG 2.1 A/AA", () => {
     "/en/",
     "/ko/archive/",
     "/ko/archive/?topic=tech",
+    "/ko/archive/?topic=daily",
+    "/en/archive/?topic=daily",
     "/ko/archive/?tab=series",
     "/ko/archive/?tab=tags",
     "/ko/entries/mcp-architecture-host-client-server/",
