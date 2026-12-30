@@ -3,11 +3,11 @@ name: "code-reviewer"
 description: "Full pipeline for automated code review. An agent team collaborates to systematically review 4 domains: style, security, performance, and architecture. Use this skill for any code review task including 'review this code', 'look at this code', 'code inspection', 'PR review', 'code quality analysis', 'security review', 'performance review', 'architecture review', 'code style check', etc. Also supports requests for specific domains only. Do NOT use for a publication pull request (use publication-pull-request-review). Note: actual CI/CD integration, auto-fix, and Git commit/merge operations are outside the scope of this skill."
 metadata:
   title: "Code Reviewer — Automated Code Review Pipeline"
-  version: "1.10.7"
+  version: "1.10.8"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2026-12-30"
   artifact_id: "GOV-SKILL-CODE-REVIEWER"
 ---
 
@@ -96,13 +96,13 @@ Execution Mode:
 
 Agent Composition:
 
-| Agent                 | File                                     | Role                                                                                                       |
-| --------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| style-inspector       | `.agents/roles/style-inspector.md`       | Semantic naming, readability, comments, pattern consistency (formatting/lint delegated to Prettier/ESLint) |
-| security-analyst      | `.agents/roles/security-analyst.md`      | Vulnerabilities, injection, authentication, data exposure                                                  |
-| performance-analyst   | `.agents/roles/performance-analyst.md`   | Complexity, memory, concurrency, queries                                                                   |
-| architecture-reviewer | `.agents/roles/architecture-reviewer.md` | Design patterns, SOLID, dependencies, coupling                                                             |
-| review-synthesizer    | `.agents/roles/review-synthesizer.md`    | Priority synthesis, conflict resolution, final verdict                                                     |
+| Agent                 | File                                     | Role                                                                                                    |
+| --------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| style-inspector       | `.agents/roles/style-inspector.md`       | Semantic naming, readability, comments, pattern consistency (formatting/lint delegated to Oxfmt/Oxlint) |
+| security-analyst      | `.agents/roles/security-analyst.md`      | Vulnerabilities, injection, authentication, data exposure                                               |
+| performance-analyst   | `.agents/roles/performance-analyst.md`   | Complexity, memory, concurrency, queries                                                                |
+| architecture-reviewer | `.agents/roles/architecture-reviewer.md` | Design patterns, SOLID, dependencies, coupling                                                          |
+| review-synthesizer    | `.agents/roles/review-synthesizer.md`    | Priority synthesis, conflict resolution, final verdict                                                  |
 
 Workflow:
 
@@ -170,7 +170,7 @@ Normal Flow:
 **Prompt**: "Do a full code review of this Next.js static blog PR" + changed files (`src/lib/content-loader.ts`, `src/components/EntryReaderView.tsx`)
 **Expected Result**:
 
-- Style: Semantic naming, cognitive complexity, comment accuracy, TypeScript/Next.js pattern consistency (no manual Prettier/ESLint overlap)
+- Style: Semantic naming, cognitive complexity, comment accuracy, TypeScript/Next.js pattern consistency (no manual Oxfmt/Oxlint overlap)
 - Security: `rehype-sanitize` XSS boundaries, `safe-json-ld.ts` escaping, URL protocol allowlists, public-boundary leakage
 - Performance: Static export bundle weight, CLS-safe media/ad containers, unnecessary client-side hydration or re-renders
 - Architecture: Static export (`output: 'export'`) invariants, `ko`/`en` locale isolation, `@buenhyden/design-system` boundaries

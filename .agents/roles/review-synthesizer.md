@@ -1,10 +1,10 @@
 ---
 title: "review-synthesizer — Review Synthesizer"
-version: "1.5.1"
+version: "1.5.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "GOV-ROLE-REVIEW-SYNTHESIZER"
 scope:
   subject: "workspace"
@@ -125,7 +125,7 @@ Role could not order without re-judging it is escalated instead.
     ## Per-Domain Summary
     | Domain | Score | Key Findings | Automatable |
     |--------|-------|-------------|-------------|
-    | Style | A/B/C/D | | ESLint, Prettier |
+    | Style | A/B/C/D | | Oxlint, Oxfmt |
     | Security | A/B/C/D | | Semgrep, Snyk |
     | Performance | A/B/C/D | | Profiler |
     | Architecture | A/B/C/D | | SonarQube |

@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.1.1"
+version: "1.1.2"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -60,7 +60,7 @@ requirement traceability live in [Stage 02](../../../02.architecture/README.md).
 | Readers (KO & EN)        | Fast cold load, light/dark symmetry, keyboard/screen-reader accessibility, accurate `⌘K` search & print | `src/app/[locale]/**`, `BlogShell`, `ArchiveHubView`, `EntryReaderView`               |
 | `frontend-implementer`   | Design-system compliance, zero duplicate utility CSS, clear component composition, localized copy SSOT  | `src/app/globals.css`, `src/components/**`, `src/i18n/{ko,en,types}.ts`               |
 | `qa-engineer` & a11y     | Responsive parity (`375/768/1440px`), WCAG 2.1 AA contrast & semantics, zero CLS or console errors      | `tests/unit/*.unit.test.tsx`, `tests/e2e/{static-export,functional-and-a11y}.spec.ts` |
-| Design-system maintainer | Boxes, chips and headings come from the package; a gap is an upstream issue, not a local wrapper        | `src/components/**`, `eslint.config.mjs`, `hy-ds-guard`                               |
+| Design-system maintainer | Boxes, chips and headings come from the package; a gap is an upstream issue, not a local wrapper        | `src/components/**`, `.oxlintrc.json`, `hy-ds-guard`                                  |
 
 #### 제어 평면 및 시스템 경계
 
@@ -85,7 +85,7 @@ flowchart TB
   Islands --> Story["StoryView (2.5D Scroll Parallax + story-manifest.json)"]
 
   Pages --> Fallback["Unknown / Retired URL -> src/app/not-found.tsx (out/404.html)"]
-  CSS -.->|Enforced by| Guards["npm run lint (eslint DS plugin + hy-ds-guard + hy-ds-css --check)"]
+  CSS -.->|Enforced by| Guards["npm run lint (oxlint DS plugin + hy-ds-guard + hy-ds-css --check)"]
 ```
 
 Diagram review note: syntax/source reviewed against `next.config.ts`,
@@ -179,7 +179,7 @@ or asset here, so the map shows it without an edge.
 #### 품질 속성 및 제약
 
 - **Design-system governance**: Enforced statically via `npm run lint`
-  (`eslint .` with `@buenhyden/design-system/eslint-plugin`,
+  (`oxlint` with `@buenhyden/design-system/eslint-plugin`,
   `hy-ds-guard --platform web`, and `hy-ds-css src/app/design-system.txt src --check`).
 - **Accessibility (WCAG 2.1 AA)**: Verified across `375px`, `768px`, and
   `1440px` viewports in light and dark modes by Playwright +
@@ -228,4 +228,4 @@ npm run test:e2e
 ### 외부 근거
 
 No external standard overrides this application architecture; runtime invariants
-are verified by `tests/unit/`, `tests/e2e/`, and `eslint.config.mjs`.
+are verified by `tests/unit/`, `tests/e2e/`, and `.oxlintrc.json`.

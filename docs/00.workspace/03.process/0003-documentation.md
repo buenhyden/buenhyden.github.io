@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.5.0"
+version: "3.5.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -220,7 +220,7 @@ node scripts/validation/validate-document-index-parity.mjs --requirement-directo
 node scripts/validation/validate-document-index-parity.mjs --architecture-description-directory docs/00.workspace/02.architecture/01.descriptions
 node scripts/validation/validate-document-index-parity.mjs --adr-directory docs/00.workspace/02.architecture/02.decisions
 node scripts/validation/validate-document-diagrams.mjs
-npx prettier --check docs
+npx oxfmt --check docs
 ```
 
 ## 관계와 출처

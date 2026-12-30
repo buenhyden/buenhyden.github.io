@@ -1,6 +1,6 @@
 ---
 title: "Condensed GitFlow, Tiered CI, and Release Delivery Architecture"
-version: "1.0.1"
+version: "1.0.2"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -104,7 +104,7 @@ Key trust and execution boundaries:
 
 | Component                                       | Trigger / Scope                                          | Unique Responsibility                                                                                                                                              |
 | :---------------------------------------------- | :------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.husky/pre-commit`                             | Local commit (`npm run prepare` via `install-husky.mjs`) | Staged hygiene: global secret hook, Prettier check, staged ESLint, staged lifecycle & metadata-revision audits                                                     |
+| `.husky/pre-commit`                             | Local commit (`npm run prepare` via `install-husky.mjs`) | Staged hygiene: global secret hook, Oxfmt check, staged Oxlint, staged lifecycle & metadata-revision audits                                                        |
 | `.husky/commit-msg`                             | Local commit                                             | Conventional Commit validation (`<=75` chars) via `commitlint.config.ts` and `scripts/lib/git/commit-message-contract.mjs`                                         |
 | `.husky/pre-merge-commit` & `pre-push`          | Local merge / push                                       | Merge hygiene, global secret hook chain, and local refusal of direct pushes to `main` or `dev`                                                                     |
 | `scripts/lib/git/pr-review-triage.mjs`          | `ci.yml` `changes` job                                   | Classifies changed paths into CI tiers, computes diff size (`XS–XL`) & minimum Risk Tier, enforces `publication/*` paths                                           |

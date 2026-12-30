@@ -45,7 +45,7 @@ const RUNTIME_PIN_PATHS = [
   ".node-version",
   ".python-version",
   "tsconfig.json",
-  "eslint.config.mjs",
+  ".oxlintrc.json",
   ".github/workflows/",
   "docs/00.workspace/05.environment/0002-environment-charter.md",
 ];

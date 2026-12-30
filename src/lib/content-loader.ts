@@ -37,7 +37,12 @@ import { yearSectionId } from "./period.ts";
 export type LocaleCode = "ko" | "en";
 
 export type TopicId =
-  "daily" | "travel" | "learning" | "tech" | "making" | "culture";
+  | "daily"
+  | "travel"
+  | "learning"
+  | "tech"
+  | "making"
+  | "culture";
 
 export type ReaderProfileId =
   | "essay"
@@ -1286,7 +1291,8 @@ async function readStaticPageIfExists(
     url: canonicalUrl,
     sourcePath: rel,
     antiHarvestContact: data.antiHarvestContact as
-      AntiHarvestContactFlags | undefined,
+      | AntiHarvestContactFlags
+      | undefined,
     rendered,
   };
   return { page, data };
