@@ -28,7 +28,7 @@ const DEPENDABOT =
   "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>";
 const botPattern = new RegExp(patternSource.replace("__MAX__", "200"), "u");
 const stripPattern = new RegExp(
-  // eslint-disable-next-line no-control-regex -- Preserve the original Python whitespace boundary, including U+001C–U+001F.
+  // oxlint-disable-next-line no-control-regex -- Preserve the original Python whitespace boundary, including U+001C–U+001F.
   "^[\\t-\\r\\x1c-\\x1f \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]+|[\\t-\\r\\x1c-\\x1f \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]+$",
   "gu",
 );

@@ -526,7 +526,7 @@ export function sanitizeAllowedUrl(
   if (!trimmed) return null;
 
   // Reject control characters or whitespace-smuggled schemes (e.g., "java\tscript:")
-  // eslint-disable-next-line no-control-regex
+  // oxlint-disable-next-line no-control-regex
   const compact = trimmed.replace(/[\u0000-\u0020]+/g, "");
   if (!compact) return null;
 
