@@ -47,6 +47,44 @@ describe("hook refusal messages", () => {
     expect(classifyCommandPolicy("git status").outcome).toBe("allow");
   });
 
+  it.each(["claude", "codex"])(
+    "hands %s the policy message of a refused call",
+    (provider) => {
+      const refuse = (event: string, capability: string) => {
+        const child = spawnSync(
+          process.execPath,
+          [
+            path.join(repoRoot, "scripts/ops/agent-hook-runtime.mjs"),
+            ...["--provider", provider, "--event", event],
+            ...["--capability", capability, "--workspace-root", repoRoot],
+          ],
+          {
+            encoding: "utf8",
+            input: JSON.stringify({
+              cwd: repoRoot,
+              tool_name: "Bash",
+              tool_input: { command: "git push origin main" },
+            }),
+          },
+        );
+        return JSON.parse(child.stdout || "{}").hookSpecificOutput;
+      };
+
+      expect(refuse("PreToolUse", "pre-edit-authority")).toMatchObject({
+        permissionDecision: "deny",
+        permissionDecisionReason: expect.stringContaining("protected Git"),
+      });
+      expect(refuse("PermissionRequest", "permission-authority")).toMatchObject(
+        {
+          decision: {
+            behavior: "deny",
+            message: expect.stringContaining("protected Git"),
+          },
+        },
+      );
+    },
+  );
+
   it("shows the Claude adapter's failure code to the agent and still denies", () => {
     const output = runAdapter(
       ["PreToolUse", "pre-edit-authority"],

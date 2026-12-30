@@ -1,10 +1,10 @@
 ---
 title: "사이트 자동화"
-version: "3.1.3"
+version: "3.1.4"
 type: "common/service-readme"
 status: "active"
 owner: "backend-implementer"
-updated: "2026-12-28"
+updated: "2026-12-30"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -81,13 +81,10 @@ Local Constraints:
 
 ```bash
 npm run typecheck
-npm run validate:public-copy
-npm run validate:content-structure
 npm run test:unit
 npm run test:integration
 npm run test:contracts
 npm run validate:config-contracts
-npm run validate:draft-guard:strict
 npm run verify:export
 ```
 

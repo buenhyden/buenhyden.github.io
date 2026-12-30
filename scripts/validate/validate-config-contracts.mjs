@@ -7,7 +7,8 @@
  * 2. `config/taxonomy/{topics-and-facets,rendering-profiles,tag-registry}.json` against `config/schemas/*.schema.json`.
  * 3. Every Markdown frontmatter under `content/` against its canonical content schema
  *    (`content-entry`, `content-project`, `content-skill`, `content-page`) plus zero broken
- *    legacy `<img>` / `images/` references in `content/entries/`.
+ *    legacy `<img>` / `images/` references in `content/entries/`. Each file says `draft: false`,
+ *    because a draft never enters this repository, and `content/` holds only its four folders.
  * 4. Client bundle isolation: verifies no `'use client'` file under `src/` imports raw
  *    `config/taxonomy/` or `config/schemas/`.
  */
@@ -77,6 +78,15 @@ function formatAjvErrors(errors = []) {
   return errors.map((e) => `${e.instancePath || "/"} ${e.message}`).join("; ");
 }
 
+const CONTENT_ROOTS = new Set([
+  "entries",
+  "topics",
+  "series",
+  "pages",
+  "_index.md",
+  "_index.en.md",
+]);
+
 /** What is wrong with the `facet` of an entry, or null. */
 export function facetProblem({ topic, facet }, { facets }) {
   if (facet === undefined) return null;
@@ -142,8 +152,14 @@ export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
   }
 
   // 3. Validate all Markdown frontmatter under content/
-  const { default: matter } = await import("gray-matter");
+  const { parseFrontMatter } = await import("../../src/lib/front-matter.ts");
   const mdFiles = walkFiles(contentDir, (f) => f.endsWith(".md"));
+
+  for (const name of fs.existsSync(contentDir)
+    ? fs.readdirSync(contentDir)
+    : [])
+    if (!CONTENT_ROOTS.has(name))
+      errors.push(`content/${name}: outside the content folders`);
 
   const taxonomy = JSON.parse(
     fs.readFileSync(
@@ -158,9 +174,15 @@ export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
   for (const filePath of mdFiles) {
     const rel = path.relative(repoRoot, filePath).replaceAll("\\", "/");
     const raw = fs.readFileSync(filePath, "utf8");
-    const parsed = matter(raw);
+    const parsed = parseFrontMatter(raw);
     const data = parsed.data ?? {};
     const expectedLocale = filePath.endsWith(".en.md") ? "en" : "ko";
+
+    if (data.draft !== false) {
+      errors.push(
+        `${rel}: must say "draft: false"; a draft never enters this repository`,
+      );
+    }
 
     if (data.locale !== expectedLocale) {
       errors.push(

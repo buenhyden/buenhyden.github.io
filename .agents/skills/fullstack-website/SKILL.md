@@ -3,11 +3,11 @@ name: "fullstack-website"
 description: "Harness that plans and implements a feature or redesign of this static blog through product, UX, architecture, implementation, QA and release lanes. Use for feature delivery; to review existing code use code-reviewer, and for tests alone use test-automation."
 metadata:
   title: "Fullstack Website — Development Harness"
-  version: "1.9.6"
+  version: "1.9.7"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2026-12-30"
   artifact_id: "GOV-SKILL-FULLSTACK-WEBSITE"
 ---
 
@@ -93,7 +93,7 @@ Workflow:
 3. **Architecture**: define components, routes, data flow, static export constraints, and rollback notes.
 4. **API Contract**: define backend/API or fixture boundary, error model, and security constraints.
 5. **Implementation**: `frontend-implementation` and `backend-implementation` apply the smallest approved patch under web implementation gates.
-6. **Test**: `qa-verification` runs the relevant lint, typecheck, public-copy, unit, integration, browser, build, and export checks; `qa-acceptance` accepts or rejects that evidence independently.
+6. **Test**: `qa-verification` runs the relevant lint, typecheck, unit, integration, browser, build, and export checks; `qa-acceptance` accepts or rejects that evidence independently.
 7. **Deploy and Rollback**: prepare release notes and rollback evidence without external deployment unless approved.
 8. **Review**: capture QA and security findings before completion.
 
@@ -168,7 +168,6 @@ the [site automation scripts](../../../scripts/README.md), or `config/**`:
 ```bash
 npm run typecheck
 npm run lint
-npm run validate:public-copy
 npm run test:contracts
 npm run test:unit
 npm run test:integration

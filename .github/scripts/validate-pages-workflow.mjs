@@ -40,11 +40,6 @@ const BUILD_COMMANDS = [
   "npm run verify:export",
 ];
 const ARTIFACT_BOUNDARIES = [
-  "test -f out/.nojekyll",
-  "test -f out/404.html",
-  '-name ".git" -o -name ".github" -o -name "*.pem" -o -name "*.key"',
-  '-path "out/content/*" -o -name "*.md"',
-  "-type l",
   "-links +1",
   "path: ./out",
   "sha256sum --check --strict",

@@ -17,7 +17,7 @@ export const ADAPTER_TRANSPORT_TIMEOUT_MS = 10_000;
 // context once compaction completes. One owner keeps the serializer and the
 // adapter that validates its output in agreement.
 export const ADVISORY_CONTEXT_EVENTS = Object.freeze(
-  new Set(["SessionStart", "PreToolUse", "UserPromptSubmit"]),
+  new Set(["SessionStart", "PreToolUse", "UserPromptSubmit", "PostToolUse"]),
 );
 
 export const HOOK_CAPABILITY_REGISTRY_PATH =
@@ -180,7 +180,7 @@ export function validateHookCapabilityRegistry({ registry }) {
   }
 
   const eventsByProvider = new Map(
-    PROVIDER_NAMES.map((provider) => [provider, new Set()]),
+    PROVIDER_NAMES.map((provider) => [provider, new Map()]),
   );
   for (const [capability, contract] of Object.entries(registry.capabilities)) {
     const path = `${HOOK_CAPABILITY_REGISTRY_PATH}#capabilities.${capability}`;
@@ -314,15 +314,24 @@ export function validateHookCapabilityRegistry({ registry }) {
         typeof binding.event === "string" &&
         EVENT_PATTERN.test(binding.event)
       ) {
-        if (eventsByProvider.get(provider).has(binding.event)) {
+        // A failure is judged by its event alone, so an event that can deny
+        // stays with one capability; others may share theirs.
+        const seen = eventsByProvider.get(provider);
+        if (
+          seen.has(binding.event) &&
+          (contract.blocking === true || seen.get(binding.event))
+        ) {
           findings.push(
             finding(
               `${bindingPath}.event`,
-              "Each provider native event must bind to only one shared capability.",
+              "A provider event with a blocking capability must bind to that one only.",
             ),
           );
         }
-        eventsByProvider.get(provider).add(binding.event);
+        seen.set(
+          binding.event,
+          contract.blocking === true || seen.get(binding.event) === true,
+        );
       }
     }
   }
@@ -370,7 +379,7 @@ export function compileHookCapabilityRegistry({ registry }) {
     events: Object.fromEntries(
       PROVIDER_NAMES.map((provider) => [
         provider,
-        bindings[provider].map(({ event }) => event),
+        [...new Set(bindings[provider].map(({ event }) => event))],
       ]),
     ),
   });

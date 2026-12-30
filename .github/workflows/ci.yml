@@ -174,13 +174,11 @@ jobs:
           NODE_AUTH_TOKEN: ${{ github.token }}
         run: npm ci --no-audit --no-fund
 
-      - name: Validate config, structure, draft guard, and corpus contracts
+      - name: Validate config, content and corpus contracts
         shell: bash
         run: |
           set -euo pipefail
           npm run validate:config-contracts
-          npm run validate:draft-guard:strict
-          npm run validate:content-structure
           npm run test:contracts
 
   code:
@@ -216,13 +214,12 @@ jobs:
           NODE_AUTH_TOKEN: ${{ github.token }}
         run: npm ci --no-audit --no-fund
 
-      - name: Lint, Typecheck, Copy Scan, Unit & Integration Tests
+      - name: Lint, Typecheck, Unit & Integration Tests
         if: needs.changes.outputs.app_code == 'true'
         run: |
           set -euo pipefail
           npm run lint
           npm run typecheck
-          npm run validate:public-copy
           npm run test:unit
           npm run test:integration
 

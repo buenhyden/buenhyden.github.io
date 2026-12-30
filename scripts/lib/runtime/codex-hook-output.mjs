@@ -37,7 +37,9 @@ export function parseCodexHookOutput(event, bytes) {
       keys(detail.decision, ["behavior", "message"]) &&
       detail.decision.behavior === "deny" &&
       text(detail.decision.message);
-  } else if (event === "SessionStart" || event === "UserPromptSubmit") {
+  } else if (
+    ["SessionStart", "UserPromptSubmit", "PostToolUse"].includes(event)
+  ) {
     valid ||=
       keys(output, ["systemMessage", "hookSpecificOutput"]) &&
       text(output.systemMessage) &&

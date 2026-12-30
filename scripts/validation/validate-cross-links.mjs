@@ -75,21 +75,18 @@ const excludedNames = new Set([
   "auth.json",
   "settings.local.json",
   "package-lock.json",
-  "pnpm-lock.yaml",
 ]);
 const sourceExtensions = new Set([
   ".md",
   ".toml",
   ".json",
   ".yml",
-  ".yaml",
   ".html",
   ".mjs",
   ".js",
   ".ts",
   ".tsx",
   ".jsx",
-  ".py",
   ".sh",
 ]);
 const isFile = (target) => {
@@ -703,8 +700,7 @@ function authoredSourceTexts(source, parsed, toml) {
   }
   if (/\.(?:mjs|js|ts|tsx|jsx|ya?ml)$/u.test(source))
     return parsed.get(name) ?? [];
-  if ([".py", ".sh"].includes(path.extname(source)))
-    return hashCommentTexts(raw);
+  if (path.extname(source) === ".sh") return hashCommentTexts(raw);
   return [raw];
 }
 

@@ -1,10 +1,10 @@
 ---
 title: "Agent Harness and Automation Policy"
-version: "2.2.1"
+version: "2.3.0"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "GOV-POL-HARNESS"
 scope:
   subject: "workspace"
@@ -176,8 +176,10 @@ tests, and thin callers.
 
 The native Hook capability set is owned solely by
 [hook-capability-registry.json](hook-capability-registry.json).
-Focused changed-scope verification and composed integration gates are explicit
-commands; they are not automatic per-edit Hooks.
+After an edit, `post-edit-check` runs Oxfmt and Oxlint on the edited files only and
+reports what they find. It never blocks and never rewrites a file; the commit
+hook and CI still decide. Every other focused check and the composed
+integration gates are explicit commands, not per-edit Hooks.
 
 Hooks that run in this repository:
 

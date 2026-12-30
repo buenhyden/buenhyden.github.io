@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline"
-version: "1.1.0"
+version: "1.1.1"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -54,12 +54,12 @@ GitHub Pages deployment are owned by
 
 #### 이해관계자와 관심사
 
-| Stakeholder           | Primary Concerns                                                                                 | Pipeline Surface                                                                         |
-| :-------------------- | :----------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
-| `backend-implementer` | Deterministic prebuild/postbuild fixed points, safe Markdown sanitization, clean backlink graphs | `scripts/{media,content,validate}/`, `src/lib/{content-loader,site-data,seo}.ts`         |
-| Publication reviewers | Zero draft leakage, schema/tag conformance, strict KO/EN corpus and feed isolation               | `validate:config-contracts`, `validate:draft-guard:strict`, `validate:content-structure` |
-| Security & boundary   | Sanitized HTML/JSON-LD, zero private paths or `hy-business.web` artifacts in `./out/`            | `rehype-sanitize`, `safe-json-ld.ts`, `validate:boundary`, `verify:export`               |
-| `devops-engineer`     | Single-build reproducibility, export tree equivalence, zero broken links or zero-byte images     | `npm run build`, `verify:export`, `compare-export-trees.mjs`                             |
+| Stakeholder           | Primary Concerns                                                                                 | Pipeline Surface                                                                 |
+| :-------------------- | :----------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
+| `backend-implementer` | Deterministic prebuild/postbuild fixed points, safe Markdown sanitization, clean backlink graphs | `scripts/{media,content,validate}/`, `src/lib/{content-loader,site-data,seo}.ts` |
+| Publication reviewers | Zero draft leakage, schema/tag conformance, strict KO/EN corpus and feed isolation               | `validate:config-contracts`, `test:contracts`                                    |
+| Security & boundary   | Sanitized HTML/JSON-LD, zero private paths or `hy-business.web` artifacts in `./out/`            | `rehype-sanitize`, `safe-json-ld.ts`, `validate:boundary`, `verify:export`       |
+| `devops-engineer`     | Single-build reproducibility, export tree equivalence, zero broken links or zero-byte images     | `npm run build`, `verify:export`, `compare-export-trees.mjs`                     |
 
 #### 제어 평면 및 시스템 경계
 
@@ -109,18 +109,18 @@ Key boundaries:
 
 #### 구성 요소와 인터페이스
 
-| Stage / Module                                                            | Inputs                                                         | Outputs / Guarantees                                                                                                                                                                               |
-| :------------------------------------------------------------------------ | :------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `config/site/*.config.json` & `config/taxonomy/*.json`                    | Operator & publication config                                  | Typed SSOT for site metadata, navigation, author links, 6 topics/facets, DRP profiles, tag registry                                                                                                |
-| `config/schemas/*.schema.json` (10 schemas)                               | JSON Schema contracts                                          | Enforced by `scripts/validate/validate-config-contracts.mjs` (Ajv)                                                                                                                                 |
-| `scripts/media/build-content-media.mjs`                                   | `public/images/**`, story image layers                         | Deterministic `src/generated/image-manifest.json` and `src/generated/story-manifest.json`                                                                                                          |
-| `scripts/content/generate-static-seo-and-search.mjs`                      | `content/**`, `config/**`, `src/generated/image-manifest.json` | Locale-partitioned `public/search-index.{ko,en}.json`, `rss.{ko,en}.xml`, `feed.xml`, `sitemap.xml`, `robots.txt`                                                                                  |
-| `src/lib/content-loader.ts` & `src/lib/site-data.ts`                      | `content/**`, `config/**`, generated manifests                 | Locale-partitioned entry/topic/series/profile bundles, DRP enforcement, Shiki + KaTeX sanitized HTML, bidirectional backlinks (`entries <-> projects <-> skills <-> experiences`)                  |
-| `src/lib/seo.ts` & `src/lib/safe-json-ld.ts`                              | Locale bundles & `config/site/`                                | Canonical URLs, `hreflang` alternates, OpenGraph/Twitter metadata, XSS-safe JSON-LD                                                                                                                |
-| `scripts/content/set-export-html-lang.mjs` (`postbuild`)                  | `./out/en/**/*.html`                                           | Rewrites `<html lang="ko">` to `<html lang="en">` on every exported English HTML document                                                                                                          |
-| `scripts/validate/content/{validate-structure,validate-draft-guard}.mjs`  | `content/**`, `config/**`                                      | Structural completeness, bilingual pairing checks, and strict refusal of `draft: true`                                                                                                             |
-| `scripts/validate/export/{validate-public-copy,compare-export-trees}.mjs` | `src/`, `config/`, `./out/`                                    | Public-copy leak guard and deterministic export-tree equivalence comparison                                                                                                                        |
-| `scripts/audit/verify-static-export.mjs`                                  | `./out/`                                                       | Verifies `.nojekyll`, `404.html`, non-zero real image dimensions, zero broken internal links, KO/EN search/RSS isolation, JSON-LD safety, zero raw `mailto:` on About, zero business/dev artifacts |
+| Stage / Module                                           | Inputs                                                         | Outputs / Guarantees                                                                                                                                                                               |
+| :------------------------------------------------------- | :------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `config/site/*.config.json` & `config/taxonomy/*.json`   | Operator & publication config                                  | Typed SSOT for site metadata, navigation, author links, 6 topics/facets, DRP profiles, tag registry                                                                                                |
+| `config/schemas/*.schema.json` (10 schemas)              | JSON Schema contracts                                          | Enforced by `scripts/validate/validate-config-contracts.mjs` (Ajv)                                                                                                                                 |
+| `scripts/media/build-content-media.mjs`                  | `public/images/**`, story image layers                         | Deterministic `src/generated/image-manifest.json` and `src/generated/story-manifest.json`                                                                                                          |
+| `scripts/content/generate-static-seo-and-search.mjs`     | `content/**`, `config/**`, `src/generated/image-manifest.json` | Locale-partitioned `public/search-index.{ko,en}.json`, `rss.{ko,en}.xml`, `feed.xml`, `sitemap.xml`, `robots.txt`                                                                                  |
+| `src/lib/content-loader.ts` & `src/lib/site-data.ts`     | `content/**`, `config/**`, generated manifests                 | Locale-partitioned entry/topic/series/profile bundles, DRP enforcement, Shiki + KaTeX sanitized HTML, bidirectional backlinks (`entries <-> projects <-> skills <-> experiences`)                  |
+| `src/lib/seo.ts` & `src/lib/safe-json-ld.ts`             | Locale bundles & `config/site/`                                | Canonical URLs, `hreflang` alternates, OpenGraph/Twitter metadata, XSS-safe JSON-LD                                                                                                                |
+| `scripts/content/set-export-html-lang.mjs` (`postbuild`) | `./out/en/**/*.html`                                           | Rewrites `<html lang="ko">` to `<html lang="en">` on every exported English HTML document                                                                                                          |
+| `scripts/validate/validate-config-contracts.mjs`         | `content/**`, `config/**`                                      | Schemas, content folders, locale names and refusal of every file that is not `draft: false`                                                                                                        |
+| `scripts/validate/export/compare-export-trees.mjs`       | `./out/`                                                       | Deterministic export-tree equivalence comparison                                                                                                                                                   |
+| `scripts/audit/verify-static-export.mjs`                 | `./out/`                                                       | Verifies `.nojekyll`, `404.html`, non-zero real image dimensions, zero broken internal links, KO/EN search/RSS isolation, JSON-LD safety, zero raw `mailto:` on About, zero business/dev artifacts |
 
 ##### Content Classification
 
@@ -201,7 +201,7 @@ than `.avif` or `.webp` and a file over the size budget. Site code takes the
   are generated into separate files and verified by `verify:export` and
   `tests/contracts/site-search.contract.test.ts` so no cross-locale entries leak.
 - **Public boundary enforcement**: `validate:boundary`,
-  `validate:draft-guard:strict`, `validate:public-copy`, and `verify:export`
+  `validate:config-contracts`, and `verify:export`
   enforce zero leakage of drafts, private paths, secrets, or separated
   `hy-business.web` roots.
 
@@ -218,8 +218,6 @@ Operational step-by-step procedures live in
 
 ```bash
 npm run validate:config-contracts
-npm run validate:draft-guard:strict
-npm run validate:content-structure
 npm run test:contracts
 npm run test:integration
 npm run build

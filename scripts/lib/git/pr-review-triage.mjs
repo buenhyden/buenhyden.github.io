@@ -25,17 +25,14 @@ const GOVERNANCE_CODE_PREFIXES = [
 // Code whose change can also break the content contracts.
 const CODE_AND_CONTENT_PATHS = new Set([
   "src/lib/content-loader.ts",
+  "src/lib/front-matter.ts",
   "vitest.config.ts",
   "package.json",
   "package-lock.json",
 ]);
 
 // Checks that read the real content, and the libraries they import.
-const CONTENT_CHECK_PATHS = [
-  "scripts/validate/",
-  "scripts/lib/workspace/",
-  "scripts/lib/docs/yaml-frontmatter.mjs",
-];
+const CONTENT_CHECK_PATHS = ["scripts/validate/", "scripts/lib/workspace/"];
 
 // runtime-pins.contract.test.ts compares these. They select the contract tests
 // only; whether the site must be built is decided by the other flags.
@@ -43,7 +40,6 @@ const RUNTIME_PIN_PATHS = [
   "package.json",
   ".nvmrc",
   ".node-version",
-  ".python-version",
   "tsconfig.json",
   ".oxlintrc.json",
   ".github/workflows/",
@@ -97,6 +93,7 @@ export const HIGH_RISK_EXACT_PATHS = new Set([
   "CLAUDE.md",
   "RTK.md",
   "src/lib/content-loader.ts",
+  "src/lib/front-matter.ts",
   "src/lib/safe-json-ld.ts",
   "src/lib/seo.ts",
   "next.config.ts",
@@ -105,7 +102,7 @@ export const HIGH_RISK_EXACT_PATHS = new Set([
   ".npmrc",
   ".nvmrc",
   "scripts/audit/verify-static-export.mjs",
-  "scripts/validate/content/validate-draft-guard.mjs",
+  "scripts/validate/validate-config-contracts.mjs",
   "scripts/validation/validate-repository-boundary.mjs",
 ]);
 

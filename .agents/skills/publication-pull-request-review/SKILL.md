@@ -3,7 +3,7 @@ name: "publication-pull-request-review"
 description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets and the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the content contract, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
 metadata:
   title: "Publication Pull Request Review"
-  version: "1.8.0"
+  version: "1.8.1"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -77,10 +77,10 @@ the path, line and redacted evidence, never the value.
 5\. Content contract:
 
 Run the checks below on the head checkout and record their exits. `validate:config-contracts` checks
-posts and taxonomy against `config/schemas/*.schema.json`; `npm run validate:content-structure` and
-`npm run test:contracts` check the post structure and both language copies; `validate:draft-guard:strict` and
+posts and taxonomy against `config/schemas/*.schema.json`, the content folders and that no post is a draft;
+`npm run test:contracts` checks tags, series and both language copies;
 `npm run validate:boundary` (indexed in [scripts/README.md](../../../scripts/README.md))
-verify zero drafts and no tracked path from the source or business repository. When CI
+verifies no tracked path from the source or business repository. When CI
 already ran them on the same head revision, quote the CI result instead of rerunning.
 
 6\. Verdict:
@@ -117,8 +117,6 @@ The human who owns the merge decides it. Related documents:
 ```bash
 git diff --name-status <base>...<head>
 npm run validate:config-contracts
-npm run validate:draft-guard:strict
-npm run validate:content-structure
 npm run validate:boundary
 npm run test:contracts
 npm run build

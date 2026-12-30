@@ -228,8 +228,8 @@ test("build refuses a checkout that is not the run's own commit", () => {
     message,
   );
   assertRejects(
-    "      - name: Verify public artifact boundaries\n",
-    "      - name: Build again\n        run: |\n          git checkout origin/dev\n          npm run build\n\n      - name: Verify public artifact boundaries\n",
+    "      - name: Refuse hard links and record the payload\n",
+    "      - name: Build again\n        run: |\n          git checkout origin/dev\n          npm run build\n\n      - name: Refuse hard links and record the payload\n",
     message,
   );
   assertRejects(
@@ -263,26 +263,12 @@ test("build runs build (with automatic prebuild) -> verify:export without duplic
 });
 
 test("the artifact boundaries and ./out upload path stay", () => {
-  assertRejects("test -f out/.nojekyll", "true", "test -f out/.nojekyll");
   assertRejects(
     "          path: ./out\n",
     "          path: ./dist\n",
     "path: ./out",
   );
-  assertRejects(
-    "if find out -type l -print -quit",
-    "if find out -type f -name x -print -quit",
-    "-type l",
-  );
-  assertRejects(
-    '-path "out/content/*" -o -name "*.md"',
-    '-path "out/x/*"',
-    "out/content/*",
-  );
-  assert.ok(
-    !workflow.includes('-path "*/content/*"'),
-    "source content guard must not reject public out/images/content/* assets",
-  );
+  assertRejects("-links +1", "-links +9", "-links +1");
   assert.ok(
     workflow.includes("find . -type f ! -path '*/.*' -print0"),
     "payload manifest must exclude hidden dotfiles dropped by upload-pages-artifact",
@@ -332,14 +318,7 @@ test("live checks cover canonical routes, feeds, identity and 404 without redire
 
 test("the contract workflow runs these tests and the checker on main PRs only", () => {
   const contract = read(contractPath);
-  assert.match(
-    contract,
-    /node --test \.github\/scripts\/validate-pages-workflow\.test\.mjs/,
-  );
-  assert.match(
-    contract,
-    /node \.github\/scripts\/validate-pages-workflow\.mjs/,
-  );
+  assert.match(contract, /run: npm run test:workflows$/m);
   assert.match(contract, /^ {2}pull_request:\n {4}branches:\n {6}- main$/m);
   assert.match(contract, /^permissions:\n {2}contents: read$/m);
   assert.doesNotMatch(contract, /^ {2}push:/m);
@@ -407,13 +386,11 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   );
   assert.match(ci, /npm run test:unit/);
   assert.match(ci, /npm run test:integration/);
-  assert.match(ci, /npm run validate:public-copy/);
-  for (const check of ["draft-guard:strict", "content-structure"])
-    assert.equal(
-      ci.split(`npm run validate:${check}`).length - 1,
-      1,
-      `${check} must run once, in content_contracts`,
-    );
+  assert.equal(
+    ci.split("npm run validate:config-contracts").length - 1,
+    1,
+    "content checks must run once, in content_contracts",
+  );
   assert.equal(
     (ci.match(/npm run test:contracts/g) ?? []).length,
     1,

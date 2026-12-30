@@ -7,6 +7,7 @@ import {
   compareExportTrees,
   publicIdentity,
 } from "../../scripts/validate/export/compare-export-trees.mjs";
+import { validateConfigContracts } from "../../scripts/validate/validate-config-contracts.mjs";
 
 const tempDirs: string[] = [];
 
@@ -81,40 +82,23 @@ describe("compare-export-trees.mjs", () => {
   });
 });
 
-describe("validate-structure.mjs CLI", () => {
-  it("passes on canonical storage roots and fails when retired folders hold files", () => {
-    const validContent = makeTempDir("content-valid-");
-    fs.mkdirSync(path.join(validContent, "entries"), { recursive: true });
-    fs.mkdirSync(path.join(validContent, "topics"), { recursive: true });
-    fs.mkdirSync(path.join(validContent, "pages"), { recursive: true });
+describe("validate-config-contracts.mjs", () => {
+  it("refuses a draft and anything outside the content folders", async () => {
+    const repoRoot = makeTempDir("content-contracts-");
+    for (const dir of ["config", "content"])
+      fs.cpSync(dir, path.join(repoRoot, dir), { recursive: true });
+    expect((await validateConfigContracts({ repoRoot })).errors).toEqual([]);
 
-    const out = execFileSync(
-      process.execPath,
-      [
-        path.resolve("scripts/validate/content/validate-structure.mjs"),
-        validContent,
-      ],
-      { encoding: "utf8" },
-    );
-    expect(out).toContain("PASSED");
-
-    const invalidContent = makeTempDir("content-invalid-");
-    fs.mkdirSync(path.join(invalidContent, "collections"), { recursive: true });
+    const home = path.join(repoRoot, "content", "_index.md");
     fs.writeFileSync(
-      path.join(invalidContent, "collections", "legacy.md"),
-      "# legacy",
+      home,
+      fs.readFileSync(home, "utf8").replace("draft: false", "draft: true"),
     );
-
-    expect(() =>
-      execFileSync(
-        process.execPath,
-        [
-          path.resolve("scripts/validate/content/validate-structure.mjs"),
-          invalidContent,
-        ],
-        { encoding: "utf8", stdio: "pipe" },
-      ),
-    ).toThrow();
+    fs.mkdirSync(path.join(repoRoot, "content", "posts"));
+    expect((await validateConfigContracts({ repoRoot })).errors).toEqual([
+      "content/posts: outside the content folders",
+      expect.stringMatching(/^content\/_index\.md: must say "draft: false"/),
+    ]);
   });
 });
 

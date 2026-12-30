@@ -3,11 +3,11 @@ name: "static-export-verification"
 description: "Verify the static export of the site before a release: build it, then check routes, internal links, both languages and, when two builds are compared, that the exports are equal. Uses the repository's own build and verify commands and reports their exits. Records the source revision; the deploy workflow checks the build identity. Does not deploy, change content or run the full quality gate."
 metadata:
   title: "Static Export Verification"
-  version: "0.1.8"
+  version: "0.1.9"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-28"
+  updated: "2026-12-30"
   artifact_id: "GOV-SKILL-STATIC-EXPORT-VERIFICATION"
 ---
 
@@ -55,8 +55,7 @@ npm run build
 
 `npm run build` runs `prebuild`, writes the export to `out/`, then `postbuild`
 (the [language step](../../../scripts/README.md)) sets `lang="en"` on the English pages, so do not call
-`next build` directly. `build:ci` runs that language step itself but skips
-`prebuild`, so it can export stale search, feed and sitemap files. A failure stops the procedure.
+`next build` directly. A failure stops the procedure.
 
 2\. Build identity:
 

@@ -419,7 +419,9 @@ export async function validateRuntimeManifestSurfaces({ repoRoot }) {
       }
       const actualEvents = Object.keys(hooks);
       const expectedBindings = hookContract?.bindings[provider] ?? [];
-      const expectedEvents = expectedBindings.map(({ event }) => event);
+      const expectedEvents = [
+        ...new Set(expectedBindings.map(({ event }) => event)),
+      ];
       if (
         hookContract !== undefined &&
         JSON.stringify([...actualEvents].sort()) !==
@@ -503,9 +505,13 @@ export async function validateRuntimeManifestSurfaces({ repoRoot }) {
               }
               // The registry owns each binding's native timeout; a provider
               // file that omits or changes it drifts from that owner.
-              const owned = expectedBindings.find(
-                (binding) => binding.event === event,
-              );
+              const named = String(hook?.command).split(" ").at(-1);
+              const owned =
+                expectedBindings.find(
+                  (binding) =>
+                    binding.event === event && binding.capability === named,
+                ) ??
+                expectedBindings.find((binding) => binding.event === event);
               // Only observation runs in the background, where the provider
               // ignores a decision; a decision or context hook must be awaited.
               // Antigravity runs every hook synchronously and has no async field.
