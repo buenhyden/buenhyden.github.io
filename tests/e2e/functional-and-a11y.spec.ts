@@ -885,6 +885,29 @@ test.describe("Functional flows", () => {
     });
   }
 
+  test("a filtered archive address hides the unfiltered page until the filter applies", async ({
+    page,
+  }) => {
+    const mark = page.locator("html[data-archive-filter]");
+    await page.goto("/ko/archive/?topic=tech");
+    await expect(mark).toHaveCount(0);
+    await expect(page.locator("h1")).toHaveText("기술");
+
+    // Without the code of the site nothing applies the filter, and the page still shows.
+    await page.route("**/_next/static/**/*.js", (route) =>
+      route.fulfill({ contentType: "text/javascript", body: "" }),
+    );
+    await page.goto("/ko/archive/?topic=tech", {
+      waitUntil: "domcontentloaded",
+    });
+    await expect(mark).toHaveCount(1);
+    await expect(page.locator("h1")).toBeHidden();
+    await expect(page.locator("h1")).toBeVisible();
+
+    await page.goto("/ko/archive/", { waitUntil: "domcontentloaded" });
+    await expect(mark).toHaveCount(0);
+  });
+
   test("the archive menu separates active topics from empty shelves", async ({
     page,
   }) => {
