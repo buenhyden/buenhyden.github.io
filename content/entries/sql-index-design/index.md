@@ -6,11 +6,12 @@ slug: sql-index-design
 title: 인덱스 순서를 정하기 전에 쿼리부터 본다
 description: 동등 조건·정렬·반환 행과 쓰기 비용을 함께 보고 인덱스 후보를 비교합니다.
 date: "2026-12-24"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-06
+cover: /images/content/sql-index-design/cover.webp
 content_kind: reference
 content_subkind: concept-reference
 techDomain: architecture

@@ -3,14 +3,16 @@ type: content/entry
 status: active
 locale: en
 slug: agent-memory-boundaries
-title: "Distinguishing Past Records from Current Facts in AI Agent Memory"
-description: "Design criteria for distinguishing an agent's summaries and records from current evidence and authority when resuming a long task."
-date: "2026-10-13 00:00:00"
+title: Distinguishing Past Records from Current Facts in AI Agent Memory
+description: Design criteria for distinguishing an agent's summaries and records from current evidence and authority when resuming a long task.
+date: "2026-10-13"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
-numberCode: "TECH-01"
+numberCode: TECH-01
 featuredOnHome: true
+cover: /images/content/agent-memory-boundaries/cover.webp
 content_kind: report
 content_subkind: design-analysis
 techDomain: ai-agent
@@ -34,6 +36,7 @@ toc: true
 comments: true
 url: /en/entries/agent-memory-boundaries/
 ---
+
 # Distinguishing Past Records from Current Facts in AI Agent Memory
 
 Suppose an agent resuming a long task reads “verification complete” in a summary of an earlier run. That record describes what happened at the time, but it does not establish whether the files are the same now or whether the same checks pass. When resuming, the question is **which memories can support the current decision, rather than what to remember**.

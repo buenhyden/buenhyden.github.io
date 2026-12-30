@@ -6,11 +6,12 @@ slug: schema-evolution-compatibility
 title: Changing One Field Does Not Change Every Consumer at Once
 description: Explains the directions of schema compatibility and why past data and application meaning need separate checks.
 date: "2026-12-25"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-08
+cover: /images/content/schema-evolution-compatibility/cover.webp
 content_kind: reference
 content_subkind: concept-reference
 techDomain: architecture

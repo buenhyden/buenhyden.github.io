@@ -6,11 +6,12 @@ slug: gitops-reconciliation
 title: Git에 적은 상태와 클러스터가 어긋났을 때
 description: 동기화·selfHeal·prune 설정이 각각 맡는 일과, 점진적 배포와 되돌리기에서 따로 확인할 것을 구분합니다.
 date: "2026-12-29"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-09
+cover: /images/content/gitops-reconciliation/cover.webp
 content_kind: reference
 content_subkind: concept-reference
 techDomain: infra

@@ -3,14 +3,16 @@ type: content/entry
 status: active
 locale: en
 slug: llm-evaluation-graders-regression
-title: "Building LLM Evaluations with Three Types of Graders and a Regression Set"
-description: "Criteria for measuring systems with variable LLM outputs through code-based graders, model judgments, human evaluation, and regression tests."
-date: "2026-10-21 00:00:00"
+title: Building LLM Evaluations with Three Types of Graders and a Regression Set
+description: Criteria for measuring systems with variable LLM outputs through code-based graders, model judgments, human evaluation, and regression tests.
+date: "2026-10-21"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
-numberCode: "TECH-03"
+numberCode: TECH-03
 featuredOnHome: true
+cover: /images/content/llm-evaluation-graders-regression/cover.webp
 content_kind: report
 content_subkind: design-analysis
 techDomain: ai-agent
@@ -34,6 +36,7 @@ toc: true
 comments: true
 url: /en/entries/llm-evaluation-graders-regression/
 ---
+
 # Building LLM Evaluations with Three Types of Graders and a Regression Set
 
 Suppose you change one line in a prompt and the answer looks better in a demonstration. A single demonstration cannot establish whether the change is an improvement: the same input can produce different outputs across runs. This article explains how evaluations, or evals, turn judgments about an LLM system's quality into **repeatable measurements**.
@@ -42,13 +45,13 @@ Suppose you change one line in a prompt and the answer looks better in a demonst
 
 [Anthropic's article on agent evaluations](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) distinguishes the following components.
 
-| Component | Meaning |
-| :-- | :-- |
-| Task | One test with an input and success criteria |
-| Trial | One attempt at a task; run several because outputs vary |
-| Grader | Logic that assigns a score to one aspect of an output; a task can have several graders |
-| Transcript | The complete record of outputs, tool calls, and intermediate results during a trial |
-| Outcome | The final state of the environment after the trial |
+| Component  | Meaning                                                                                |
+| :--------- | :------------------------------------------------------------------------------------- |
+| Task       | One test with an input and success criteria                                            |
+| Trial      | One attempt at a task; run several because outputs vary                                |
+| Grader     | Logic that assigns a score to one aspect of an output; a task can have several graders |
+| Transcript | The complete record of outputs, tool calls, and intermediate results during a trial    |
+| Outcome    | The final state of the environment after the trial                                     |
 
 The distinction between an outcome and a transcript matters. An agent saying “I made the reservation” is part of the transcript; whether a reservation actually exists is the outcome. Grade primarily on outcomes, while also evaluating process-related requirements where appropriate, such as safety and suitable tool use. Avoid requiring one particular path so that a correct solution reached through another path is not penalized.
 
@@ -70,12 +73,12 @@ An LLM-as-a-judge evaluation uses another model call to grade an output against 
 
 The paper also describes three biases and limitations in reasoning. Among the responses below, reversing the comparison order and supplying reference answers are proposals from the paper; the others are commonly used practical approaches.
 
-| Bias or limitation | Response |
-| :-- | :-- |
-| Position bias: judgments change with the order of compared answers | Judge in both orders and accept only consistent judgments |
-| Verbosity bias: longer answers receive more favorable judgments | Include concision in the rubric or control answer length |
-| Self-enhancement bias: a judge may favor answers it generated itself (the paper could not determine whether this occurs, given limited data) | Use a different model from the one being evaluated |
-| Reasoning limitations: errors when judging mathematics or code correctness | Supply a reference answer or use deterministic checks instead |
+| Bias or limitation                                                                                                                           | Response                                                      |
+| :------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------ |
+| Position bias: judgments change with the order of compared answers                                                                           | Judge in both orders and accept only consistent judgments     |
+| Verbosity bias: longer answers receive more favorable judgments                                                                              | Include concision in the rubric or control answer length      |
+| Self-enhancement bias: a judge may favor answers it generated itself (the paper could not determine whether this occurs, given limited data) | Use a different model from the one being evaluated            |
+| Reasoning limitations: errors when judging mathematics or code correctness                                                                   | Supply a reference answer or use deterministic checks instead |
 
 Anthropic's evaluation article recommends splitting a rubric into separate criteria, using a separate judge call for each criterion, and allowing an “unable to judge” result when information is insufficient. In [Anthropic's multi-agent research case study](https://www.anthropic.com/engineering/multi-agent-research-system), a rubric covering factual accuracy, citation accuracy, completeness, source quality, and tool efficiency produced both a score from 0.0 to 1.0 and a pass/fail judgment. Judges are also nondeterministic, so some evaluations use agreement among several judges. In that research case study, however, a single call with one prompt best matched human judgment.
 
@@ -95,10 +98,10 @@ The same evaluation article distinguishes two metrics. Pass@k is the probability
 
 Evaluations serve two different purposes.
 
-| Type | Question | Expected pass rate |
-| :-- | :-- | :-- |
-| Capability evaluation | What can the system do well? | Starts low enough to leave room for improvement |
-| Regression evaluation | Can the system still do what it previously could? | Close to 100% |
+| Type                  | Question                                          | Expected pass rate                              |
+| :-------------------- | :------------------------------------------------ | :---------------------------------------------- |
+| Capability evaluation | What can the system do well?                      | Starts low enough to leave room for improvement |
+| Regression evaluation | Can the system still do what it previously could? | Close to 100%                                   |
 
 Move tasks with high capability-evaluation pass rates into the regression set. Code is not the only source of regressions in an LLM system: prompt wording, model-version changes, tool descriptions, search indexes, and provider model updates can all change the output. If the model version is not pinned, regressions can occur without a code change, so record the model identifier in use (the author's opinion).
 

@@ -3,14 +3,16 @@ type: content/entry
 status: active
 locale: ko
 slug: agent-memory-retrieval
-title: "AI 에이전트가 과거 기억을 조회하고 재검증하는 순서"
-description: "유한한 컨텍스트에서 필요한 기억만 찾고 현재 원본과 대조하는 조회 절차."
-date: "2026-10-13 00:00:00"
+title: AI 에이전트가 과거 기억을 조회하고 재검증하는 순서
+description: 유한한 컨텍스트에서 필요한 기억만 찾고 현재 원본과 대조하는 조회 절차.
+date: "2026-10-13"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
-numberCode: "TECH-02"
+numberCode: TECH-02
 featuredOnHome: false
+cover: /images/content/agent-memory-retrieval/cover.webp
 content_kind: tutorial
 content_subkind: how-to
 techDomain: ai-agent
@@ -34,6 +36,7 @@ toc: true
 comments: true
 url: /entries/agent-memory-retrieval/
 ---
+
 # AI 에이전트가 과거 기억을 조회하고 재검증하는 순서
 
 에이전트가 이전 대화나 작업 기록을 모두 입력에 싣기 시작하면 토큰 예산을 쓰는 동안 지금 필요한 근거가 묻힐 수 있다. 필요한 기억을 찾되, 찾은 문장을 그대로 현재의 사실로 채택하지 않으려면 조회와 검증을 별도 단계로 다뤄야 한다.

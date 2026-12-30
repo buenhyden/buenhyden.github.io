@@ -6,11 +6,12 @@ slug: http-idempotency-and-retries
 title: 타임아웃 뒤에 같은 요청을 다시 보내도 될까
 description: HTTP 멱등성과 애플리케이션의 중복 처리 계약을 구분합니다.
 date: "2026-10-23"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 topic: tech
 profile: tech-spec
 numberCode: TECH-05
+cover: /images/content/http-idempotency-and-retries/cover.webp
 content_kind: reference
 content_subkind: concept-reference
 techDomain: architecture

@@ -4,8 +4,8 @@ status: active
 locale: en
 slug: ai-agent-engineering
 topic: tech
-title: "AI Agent Systems Architecture Notes"
-description: "A structured series on agent memory boundaries, retrieval and revalidation, multi-grader LLM evaluation, and MCP tool-connection responsibilities."
+title: AI Agent Systems Architecture Notes
+description: A structured series on agent memory boundaries, retrieval and revalidation, multi-grader LLM evaluation, and MCP tool-connection responsibilities.
 draft: false
 totalParts: 4
 dayAssetId: "13"
