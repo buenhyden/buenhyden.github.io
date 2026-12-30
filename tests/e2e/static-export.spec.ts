@@ -98,7 +98,7 @@ for (const vp of VIEWPORTS) {
         "대표 글",
         "연재 시리즈",
         "골라 읽는 기록",
-        "대표 프로젝트 4선",
+        "대표 프로젝트",
       ]);
       expect(landingChecks.topicCardOverflow).toBeLessThanOrEqual(1);
       expect(landingChecks.planes).toEqual([true, true, true]);

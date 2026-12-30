@@ -1,10 +1,10 @@
 ---
 title: "아키텍처 안내"
-version: "2.2.0"
+version: "2.3.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 layer: "architecture"
 scope:
   subject: "workspace"
@@ -27,8 +27,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 지속적인 제품 의미는 이 단계가 소유하지 않습니다. 제품 목적과 공개 문구는 [PRODUCT.md](../../PRODUCT.md),
 시각 체계와 컴포넌트는 [DESIGN.md](../../DESIGN.md), 사이트·분류·스키마 계약은 `config/{site,taxonomy,schemas}/`, 배포와 운영 절차는
-[운영 단계](../05.operations/README.md)가 소유합니다. 작업 시스템 구조는
-[워크스페이스 구조](../00.workspace/02.architecture/README.md)가 설명합니다.
+[운영 단계](../05.operations/README.md)가 소유합니다. 작업 시스템과 구현 완료된 `buenhyden.github.io` 웹 애플리케이션의
+지속 기준선 아키텍처는 [워크스페이스 구조](../00.workspace/02.architecture/README.md)(`WS-AD-0001`~`0006`)가 소유합니다.
 
 ## 내용 계약
 

@@ -1,6 +1,6 @@
 ---
 title: "실행 환경 정책"
-version: "2.2.18"
+version: "2.3.0"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
@@ -48,18 +48,18 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | ENV-5   | CI 실행                             | GitHub 호스트 러너만 사용한다(필수).                         | workflow의 `runs-on`, `test:workflows`                                   | workflow 정의와 실행 기록    |
 | ENV-6   | 비밀값                              | GitHub Environment나 추적되지 않는 로컬 파일에만 둔다(필수). | `.gitignore`, 코드 검토                                                  | `gh secret list`의 이름 목록 |
 
-| 구성 요소       | 기준                                                    | 기준 원천과 강제 수단                                                        |
-| :-------------- | :------------------------------------------------------ | :--------------------------------------------------------------------------- |
-| Node.js         | `26` (`.nvmrc`, `.node-version`)                        | `package.json#engines.node`, `tests/contracts/runtime-pins.contract.test.ts` |
-| Python          | `3.14`, 로컬 보조 스크립트용. 사이트와 CI는 쓰지 않는다 | `.python-version`                                                            |
-| 패키지 관리자   | lockfile을 쓰는 `npm` 11, CI는 `npm ci`                 | `package.json#packageManager`, `package-lock.json`                           |
-| ECMAScript      | `ES2025`                                                | `tsconfig.json`의 `target`과 `lib`, `eslint.config.mjs`의 `ecmaVersion`      |
-| 프레임워크      | Next.js `16.x`, TypeScript `6.0.x`                      | `package.json`, `tsconfig.json`, `next.config.ts`                            |
-| 단위 테스트     | Vitest `5.x`                                            | `package.json`, `vitest.config.ts`                                           |
-| 브라우저 테스트 | Playwright `1.x` lockfile 고정판                        | `package-lock.json`, `playwright.config.ts`                                  |
-| lint와 포맷     | ESLint `10.x`, Prettier `3.x`                           | `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`                   |
-| 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.16.4       | `package.json`, `package-lock.json`, `.npmrc`                                |
-| CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)                     | `.github/workflows/*.yml`의 `runs-on`                                        |
+| 구성 요소       | 기준                                                                                                 | 기준 원천과 강제 수단                                                        |
+| :-------------- | :--------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
+| Node.js         | `26` (`.nvmrc`, `.node-version`)                                                                     | `package.json#engines.node`, `tests/contracts/runtime-pins.contract.test.ts` |
+| Python          | `3.14`, 로컬 보조 스크립트용. 사이트와 CI는 쓰지 않는다                                              | `.python-version`                                                            |
+| 패키지 관리자   | lockfile을 쓰는 `npm` 11, CI는 `npm ci`                                                              | `package.json#packageManager`, `package-lock.json`                           |
+| ECMAScript      | `ES2025`                                                                                             | `tsconfig.json`의 `target`과 `lib`, `eslint.config.mjs`의 `ecmaVersion`      |
+| 프레임워크      | Next.js `16.x`, TypeScript `6.0.x`                                                                   | `package.json`, `tsconfig.json`, `next.config.ts`                            |
+| 단위 테스트     | Vitest `5.x`                                                                                         | `package.json`, `vitest.config.ts`                                           |
+| 브라우저 테스트 | Playwright `1.x` lockfile 고정판                                                                     | `package-lock.json`, `playwright.config.ts`                                  |
+| lint와 포맷     | ESLint `10.x` (`@buenhyden/design-system/eslint-plugin`), `hy-ds-guard`, `hy-ds-css`, Prettier `3.x` | `eslint.config.mjs`, `package.json`, `.prettierrc.json`, `.prettierignore`   |
+| 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.16.4, `@buenhyden/design-tokens` 3.16.4                 | `package.json`, `package-lock.json`, `.npmrc`, `src/app/design-system.txt`   |
+| CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)                                                                  | `.github/workflows/*.yml`의 `runs-on`                                        |
 
 Node, Python, ECMAScript 판본의 숫자는 고정 파일과 이 표에만 적는다. 판본을 올릴 때는 `.nvmrc`,
 `.node-version`, `package.json#engines.node`(Node), `.python-version`(Python), `tsconfig.json`과
@@ -68,10 +68,15 @@ Node, Python, ECMAScript 판본의 숫자는 고정 파일과 이 표에만 적�
 
 #### AI Agent 샌드박스 및 권한 경계
 
+지원 공급자는 Claude, Codex, Antigravity 세 가지다([구조 정책](../03.process/0005-architecture.md)).
 읽기 전용 Role은 Claude에서 `Read`, `Glob`, `Grep` 도구만 노출한다. Codex 하위 에이전트는 부모 세션의
-권한을 물려받으므로 읽기 전용 검토는 읽기 전용 부모 세션에서 시작한다. 역할 이름이나 생성된 manifest는
-실제 쓰기 거절의 증거가 아니다. 경계를 확인했으면 실제 공급자, 버전, 도구, 결과를 소유 Task에 기록하고,
-확인하지 않은 범위(전체 파일 시스템, 네트워크, Hook 강제)로 넓히지 않는다.
+권한을 물려받으므로 읽기 전용 검토는 읽기 전용 부모 세션에서 시작한다. Antigravity는 `.agents/hooks.json`과
+`.agents/agents/`를 발견하고 `scripts/ops/antigravity-hook.mjs`로 공용 훅 코어에 연결하지만, 훅 호출에
+역할 식별자를 전달하지 않으므로 경로 제한 쓰기 역할도 읽기 전용 투영으로 생성된다
+([Harness Policy](../../../.agents/governance/harness.md#supported-surfaces)).
+역할 이름이나 생성된 manifest는 실제 쓰기 거절의 증거가 아니다. 경계를 확인했으면 실제 공급자, 버전,
+도구, 결과를 소유 Task에 기록하고, 확인하지 않은 범위(전체 파일 시스템, 네트워크, Hook 강제)로 넓히지
+않는다.
 
 에이전트는 공급자 CLI를 병렬 작업자로 띄우지 않으며 모델 작업은 현재 세션의 하위 에이전트로 위임한다
 ([Agent Operation Policy](../../../.agents/governance/agent-operation.md)).
@@ -118,8 +123,10 @@ node scripts/validation/validate-document-profiles.mjs --check
 - `requires`: [품질 정책](../04.quality/0002-quality.md) — 검증 경계와 CI 검사 배치.
 - `requires`: [검증 Runbook](../04.quality/0001-validation.md) — 정합성 확인 순서와 명령.
 - `requires`: [Git 정책](../03.process/0004-git.md#github-governance) — 호스트 러너와 원격 경계.
+- `related`: [멀티 공급자 에이전트 런타임 아키텍처](../02.architecture/01.descriptions/0002-agent-runtime-and-hooks.md) — Claude·Codex·Antigravity 투영과 훅 전송 구조.
+- `related`: [Git·티어드 CI·릴리스 배포 아키텍처](../02.architecture/01.descriptions/0004-git-ci-and-release-delivery.md) — 호스트 러너 기반 CI·Pages 실행 구조.
 
 ### 외부 근거
 
-- [About GitHub-hosted runners](https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners)
+- [About GitHub-hosted runners](https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners)
 - [Managing environments for deployment](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment)

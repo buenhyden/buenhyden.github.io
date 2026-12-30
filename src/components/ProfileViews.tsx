@@ -5,6 +5,7 @@ import { ArrowLeft, Lock, Mail } from "lucide-react";
 import {
   ActionButton,
   AppLink as Link,
+  ArchiveCard,
   ArticleProse,
   ChronicleTimeline,
   ContactChannelsCard,
@@ -36,14 +37,11 @@ import { pageOf } from "@/lib/paging";
 import { byLatestEnd, endYear, groupByEndYear } from "@/lib/period";
 import { ProjectCard } from "./ProjectCard";
 import { RelatedLinks } from "./RelatedLinks";
+import { MetaChip, SurfacePanel } from "./SurfacePrimitives";
 
 const PROJECTS_PER_PAGE = 6;
 const PROJECT_RESULTS_ID = "project-results";
 const TRACKS = ["career", "personal", "study"] as const;
-
-/** The name of a tool or a language. */
-const TECH_CHIP =
-  "rounded-md border border-rim bg-surface px-2.5 py-1 font-mono text-xs text-ink-secondary";
 
 const trackLabel = (dict: BlogDictionary, track: LoadedExperience["track"]) =>
   ({
@@ -101,6 +99,7 @@ export function AboutView({
   manifest,
   page,
   emailParts,
+  githubUrl = "https://github.com/buenhyden",
   experiences,
 }: {
   locale: LocaleCode;
@@ -108,6 +107,7 @@ export function AboutView({
   manifest: ImageManifest;
   page: LoadedStaticPage;
   emailParts: { user: string; domain: string; tld: string };
+  githubUrl?: string;
   experiences: LoadedExperience[];
 }) {
   // Only the work marks the way: the about page shows no dates of the studies.
@@ -125,8 +125,8 @@ export function AboutView({
       id: "github",
       icon: "github",
       label: "GitHub",
-      displayValue: "github.com/buenhyden",
-      href: "https://github.com/buenhyden",
+      displayValue: githubUrl.replace(/^https?:\/\//, ""),
+      href: githubUrl,
       external: true,
     },
     ...(emailRevealed
@@ -172,7 +172,7 @@ export function AboutView({
               >
                 <h2
                   id="turning-points-heading"
-                  className="mb-5 font-serif text-2xl font-semibold text-ink"
+                  className="mb-5 font-heading text-2xl font-semibold text-ink"
                 >
                   {dict.about.turningPointsHeading}
                 </h2>
@@ -312,7 +312,7 @@ export function ExperiencesView({
                 count: items.length,
               }))}
             />
-            <div className="hidden rounded-2xl border border-rim bg-canvas-subtle/50 p-5 lg:block">
+            <SurfacePanel className="hidden lg:block">
               <p className="mb-2 px-2 text-sm font-semibold text-ink">
                 {dict.about.careerCounts}
               </p>
@@ -326,7 +326,7 @@ export function ExperiencesView({
                   </div>
                 ))}
               </dl>
-            </div>
+            </SurfacePanel>
           </aside>
 
           <ChronicleTimeline
@@ -653,22 +653,23 @@ export function ProjectDetailView({
                 links={externalItems}
               />
             ) : (
-              <div className="flex items-start gap-2.5 rounded-2xl border border-rim bg-canvas-subtle/50 p-4 text-xs text-ink-secondary">
+              <SurfacePanel
+                padding="sm"
+                className="flex items-start gap-2.5 text-xs text-ink-secondary"
+              >
                 <Lock className="mt-0.5 h-4 w-4 shrink-0 text-category" />
                 <p className="leading-relaxed">{dict.about.privateNotice}</p>
-              </div>
+              </SurfacePanel>
             )}
 
-            <div className="rounded-2xl border border-rim bg-canvas-subtle/50 p-5 text-xs space-y-4">
+            <SurfacePanel className="space-y-4 text-xs">
               <div>
                 <p className="text-xs font-semibold text-ink">
                   {dict.about.stackLabel}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
-                    <span key={tech} className={TECH_CHIP}>
-                      {tech}
-                    </span>
+                    <MetaChip key={tech}>{tech}</MetaChip>
                   ))}
                 </div>
               </div>
@@ -690,7 +691,7 @@ export function ProjectDetailView({
                   <RelatedLinks items={project.backlinks.entries} />
                 </div>
               )}
-            </div>
+            </SurfacePanel>
           </aside>
         </div>
       </OverlappingDeck>
@@ -728,40 +729,47 @@ export function SkillsHubView({
         <ProfileSubNavBar locale={locale} dict={dict} active="skills" />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {skills.map((skill) => (
-            <Link
-              key={skill.slug}
-              href={`/${locale}/pages/skills/${skill.slug}/`}
-              className="group flex flex-col justify-between rounded-2xl border border-rim bg-canvas-subtle/50 p-6 transition-colors hover:border-accent"
-            >
-              <div>
-                <p className="font-mono text-xs text-ink">{skill.code}</p>
-                <h2 className="mt-2 font-serif text-xl font-semibold text-ink underline-offset-4 group-hover:underline">
-                  {skill.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                  {skill.description}
-                </p>
-                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-secondary tabular-nums">
-                  <span>
-                    {dict.about.evidenceProjects}{" "}
-                    {skill.backlinks.projects.length}
-                  </span>
-                  <span>
-                    {dict.about.evidenceEntries}{" "}
-                    {skill.backlinks.entries.length}
-                  </span>
-                </p>
-              </div>
-              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rim pt-3">
-                {skill.tiers.production.slice(0, 4).map((tool) => (
-                  <span key={tool} className={TECH_CHIP}>
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </Link>
-          ))}
+          {skills.map((skill) => {
+            const tools = skill.tiers.production.slice(0, 4);
+            return (
+              <ArchiveCard.Root key={skill.slug} categoryTone="learning">
+                <ArchiveCard.Body className="flex flex-col">
+                  <ArchiveCard.Header>
+                    <span className="font-mono text-ink">{skill.code}</span>
+                  </ArchiveCard.Header>
+                  <ArchiveCard.Title
+                    as="h2"
+                    href={`/${locale}/pages/skills/${skill.slug}/`}
+                    className="text-xl"
+                  >
+                    {skill.title}
+                  </ArchiveCard.Title>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                    {skill.description}
+                  </p>
+                  <ArchiveCard.Metrics className="mt-3">
+                    <span>
+                      {dict.about.evidenceProjects}{" "}
+                      {skill.backlinks.projects.length}
+                    </span>
+                    <span>
+                      {dict.about.evidenceEntries}{" "}
+                      {skill.backlinks.entries.length}
+                    </span>
+                  </ArchiveCard.Metrics>
+                </ArchiveCard.Body>
+                {tools.length > 0 && (
+                  <ArchiveCard.Footer>
+                    <ArchiveCard.Metrics className="font-mono">
+                      {tools.map((tool) => (
+                        <span key={tool}>{tool}</span>
+                      ))}
+                    </ArchiveCard.Metrics>
+                  </ArchiveCard.Footer>
+                )}
+              </ArchiveCard.Root>
+            );
+          })}
         </div>
       </OverlappingDeck>
     </div>
@@ -828,19 +836,16 @@ export function SkillDetailView({
             {/* 3-Tier Contextual Stack (no proficiency bars/percentages) */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {tierGroups.map((tier) => (
-                <div
-                  key={tier.key}
-                  className="rounded-2xl border border-rim bg-canvas-subtle/50 p-4"
-                >
+                <SurfacePanel key={tier.key} padding="sm">
                   <p className="text-xs font-semibold text-ink">{tier.label}</p>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {tier.items.map((tool) => (
-                      <li key={tool} className={TECH_CHIP}>
+                      <MetaChip key={tool} as="li">
                         {tool}
-                      </li>
+                      </MetaChip>
                     ))}
                   </ul>
-                </div>
+                </SurfacePanel>
               ))}
             </div>
 
@@ -852,7 +857,7 @@ export function SkillDetailView({
           </div>
 
           <aside className="min-w-0 space-y-5 lg:col-span-4">
-            <div className="rounded-2xl border border-rim bg-canvas-subtle/50 p-5 text-xs space-y-4">
+            <SurfacePanel className="space-y-4 text-xs">
               {skill.backlinks.projects.length > 0 && (
                 <div className="space-y-2">
                   <p className="text-xs font-semibold text-ink">
@@ -872,7 +877,7 @@ export function SkillDetailView({
                   <RelatedLinks items={skill.backlinks.entries} />
                 </div>
               )}
-            </div>
+            </SurfacePanel>
           </aside>
         </div>
       </OverlappingDeck>

@@ -20,6 +20,27 @@ import {
   type TopicId,
 } from "./content-loader";
 
+export interface GiscusConfig {
+  repo: `${string}/${string}`;
+  repoId: string;
+  category: string;
+  categoryId: string;
+  mapping: "pathname" | "url" | "title" | "og:title" | "specific" | "number";
+  inputPosition: "top" | "bottom";
+}
+
+export interface SiteConfig {
+  brand: {
+    label: string;
+    tagline: Record<LocaleCode, string>;
+  };
+  title: Record<LocaleCode, string>;
+  description: Record<LocaleCode, string>;
+  integrations: {
+    giscus: GiscusConfig;
+  };
+}
+
 export interface AuthorConfig {
   handle: string;
   displayName: Record<LocaleCode, string>;
@@ -71,6 +92,16 @@ export function getTopicFilters(
   );
 }
 
+export const getCachedSiteConfig = cache((): SiteConfig => {
+  const filePath = path.join(
+    process.cwd(),
+    "config",
+    "site",
+    "site.config.json",
+  );
+  return JSON.parse(fs.readFileSync(filePath, "utf8")) as SiteConfig;
+});
+
 export const getCachedAuthorConfig = cache((): AuthorConfig => {
   const filePath = path.join(
     process.cwd(),
@@ -80,6 +111,14 @@ export const getCachedAuthorConfig = cache((): AuthorConfig => {
   );
   return JSON.parse(fs.readFileSync(filePath, "utf8")) as AuthorConfig;
 });
+
+export function getAuthorGithubUrl(): string {
+  const author = getCachedAuthorConfig();
+  return (
+    author.social.find((item) => item.id === "github")?.url ??
+    "https://github.com/buenhyden"
+  );
+}
 
 export function computeTopicCounts(
   entries: readonly LoadedEntry[],

@@ -1,10 +1,10 @@
 ---
 title: "작업 시스템 구조 안내"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -17,8 +17,9 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ### 목적과 독자
 
-개발, 검증, 문서 권위, 에이전트 작업환경으로 이루어진 작업 시스템의 구조 설명과 지속적인 결정을 안내합니다.
-사이트 구조는 [Stage 02](../../02.architecture/README.md)가 소유합니다.
+개발, 검증, 문서 권위, 에이전트 작업환경으로 이루어진 작업 시스템과 구현 완료된 `buenhyden.github.io`
+웹 애플리케이션의 지속적인 기준선 구조 설명 및 결정을 안내합니다.
+진행 중인 사이트 변경 설계와 `REQ-0006` 추적·제품 결정은 [Stage 02](../../02.architecture/README.md)가 소유합니다.
 
 ### 책임과 적용 범위
 
@@ -37,10 +38,10 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Paths
 
-| Path                                            | Purpose                                          |
-| :---------------------------------------------- | :----------------------------------------------- |
-| [01.descriptions/](./01.descriptions/README.md) | 작업 시스템 아키텍처 설명의 색인(현재 문서 없음) |
-| [02.decisions/](./02.decisions/README.md)       | 작업 시스템 결정의 색인(현재 문서 없음)          |
+| Path                                            | Purpose                                                                                                   |
+| :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
+| [01.descriptions/](./01.descriptions/README.md) | 작업 시스템(`WS-AD-0001`~`0004`) 및 구현된 `buenhyden.github.io` 웹 기준선(`WS-AD-0005`~`0006`) 설명 색인 |
+| [02.decisions/](./02.decisions/README.md)       | 작업 시스템 아키텍처 결정(`WS-ADR-0001`~`0003`)의 색인                                                    |
 
 ##### Owners
 
@@ -61,7 +62,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ### 확인 기준
 
 `node scripts/validation/validate-document-profiles.mjs --check`와
-`node scripts/validation/validate-document-index-parity.mjs`가 하위 폴더별 디렉터리 인자(`--adr-directory` 등)를 받아 형식, 식별자, 색인 정합성을 검사합니다.
+`node scripts/validation/validate-document-index-parity.mjs`가 하위 폴더별 디렉터리 인자(`--architecture-description-directory`, `--adr-directory`)를 받아 형식, 식별자, 색인 정합성을 검사합니다.
 
 ## 관계와 출처
 

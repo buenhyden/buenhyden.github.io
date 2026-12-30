@@ -57,6 +57,12 @@ export const SEARCH_SYNONYMS: readonly (readonly string[])[] = [
   ["django", "장고"],
   ["react", "리액트"],
   ["typescript", "타입스크립트"],
+  ["database", "db", "데이터베이스"],
+  ["transaction", "트랜잭션"],
+  ["schema", "스키마"],
+  ["gitops", "깃옵스"],
+  ["postgresql", "postgres", "포스트그레스"],
+  ["terraform", "테라폼"],
 ];
 
 /** Prepares a loaded index, or returns null when it is not the one of this version and language. */

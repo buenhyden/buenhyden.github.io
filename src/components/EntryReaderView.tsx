@@ -24,28 +24,21 @@ import type {
   ImageManifest,
   LoadedEntry,
   LocaleCode,
-  TopicId,
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
 import type { SeriesPart } from "@/lib/series";
 import { resolveContextualStream, type StreamEntryStub } from "@/lib/streams";
+import { TOPIC_BANNER_IDS } from "@/lib/topics";
+import type { GiscusConfig } from "@/lib/site-data";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 import { EntryCard, type CardEntry } from "./EntryCard";
 import { GiscusComments } from "./GiscusComments";
 import { RelatedLinks } from "./RelatedLinks";
+import { LinkChip, SurfacePanel } from "./SurfacePrimitives";
 
 const LazyTravelMaps = dynamic(() => import("./TravelMaps"), { ssr: false });
 
 const FONT_SIZE_KEY = "buenhyden-reader-font-size";
-
-const TOPIC_BANNER_IDS: Record<TopicId, { day: string; night: string }> = {
-  daily: { day: "07", night: "08" },
-  travel: { day: "09", night: "10" },
-  learning: { day: "11", night: "12" },
-  tech: { day: "13", night: "14" },
-  making: { day: "35", night: "36" },
-  culture: { day: "37", night: "38" },
-};
 
 export type RelatedEntry = CardEntry & { part?: string };
 
@@ -59,6 +52,8 @@ export interface EntryReaderViewProps {
   series: { title: string; parts: SeriesPart[] } | null;
   /** Entries of the same topic, with their place in a series. */
   related: RelatedEntry[];
+  /** Giscus comment config loaded from `config/site/site.config.json`. */
+  giscus?: GiscusConfig;
 }
 
 /**
@@ -84,6 +79,7 @@ export function EntryReaderView({
   streamEntries,
   series,
   related,
+  giscus,
 }: EntryReaderViewProps) {
   const [fromParam, setFromParam] = useState<string | null>(null);
   const [fontSize, setFontSize] = useState<ReaderSize>("md");
@@ -150,7 +146,7 @@ export function EntryReaderView({
   const backLabel =
     streamContext.streamMode === "all"
       ? dict.reader.backToAll
-      : `${topicLabel} ${dict.reader.backToTopicPrefix}`;
+      : dict.reader.backToTopicTemplate.replace("{topic}", topicLabel);
 
   const showToc =
     entry.toc &&
@@ -229,12 +225,11 @@ export function EntryReaderView({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Primary Reading Column */}
           <div className="min-w-0 lg:col-span-8" data-reader-size={fontSize}>
-            {/* Lazy SVG TravelMaps ONLY when waypoints exist */}
+            {/* Lazy RouteMap ONLY when waypoints exist */}
             {entry.waypoints && entry.waypoints.length > 0 && (
               <LazyTravelMaps
                 waypoints={entry.waypoints}
-                locale={locale}
-                title={entry.title}
+                title={`${dict.reader.routeMapTitle}: ${entry.title}`}
               />
             )}
 
@@ -257,13 +252,13 @@ export function EntryReaderView({
             {entry.tags.length > 0 && (
               <div className="mt-10 flex flex-wrap gap-2 border-t border-rim pt-6">
                 {entry.tags.map((tag) => (
-                  <Link
+                  <LinkChip
                     key={tag}
                     href={`/${locale}/archive/?tag=${encodeURIComponent(tag)}`}
-                    className="inline-flex min-h-9 items-center rounded-lg border border-rim bg-canvas-subtle/60 px-3 py-1 text-xs text-ink-secondary transition-colors hover:border-category hover:text-ink pointer-coarse:min-h-11"
+                    categoryTone={entry.topic}
                   >
                     #{tag}
-                  </Link>
+                  </LinkChip>
                 ))}
               </div>
             )}
@@ -320,7 +315,7 @@ export function EntryReaderView({
               <section aria-labelledby="same-topic-heading" className="mt-10">
                 <h2
                   id="same-topic-heading"
-                  className="mb-5 font-serif text-xl font-semibold text-ink"
+                  className="mb-5 font-heading text-xl font-semibold text-ink"
                 >
                   {dict.reader.sameTopicHeading}
                 </h2>
@@ -355,7 +350,13 @@ export function EntryReaderView({
             </div>
 
             {/* Optional Giscus Comments */}
-            {entry.comments && <GiscusComments locale={locale} />}
+            {entry.comments && giscus && (
+              <GiscusComments
+                locale={locale}
+                label={dict.reader.commentsLabel}
+                config={giscus}
+              />
+            )}
           </div>
 
           {/* Right Companion Rail (`>= 12px` WCAG AA slips) */}
@@ -370,24 +371,24 @@ export function EntryReaderView({
               rows={[
                 {
                   id: "date",
-                  label: locale === "en" ? "Published" : "발행일",
+                  label: dict.reader.metaPublishedLabel,
                   value: entry.date.slice(0, 10),
                   mono: true,
                 },
                 {
                   id: "profile",
-                  label: locale === "en" ? "Profile (DRP)" : "프로필 (DRP)",
+                  label: dict.reader.metaFormatLabel,
                   value: entry.profile,
                   mono: true,
                 },
                 {
                   id: "domain",
-                  label: locale === "en" ? "Domain" : "도메인",
+                  label: dict.reader.metaDomainLabel,
                   value: entry.techDomain,
                 },
                 {
                   id: "series",
-                  label: locale === "en" ? "Series" : "시리즈",
+                  label: dict.reader.metaSeriesLabel,
                   value: series
                     ? `${series.title} (${series.parts.findIndex((part) => part.slug === entry.slug) + 1}/${series.parts.length})`
                     : undefined,
@@ -411,7 +412,7 @@ export function EntryReaderView({
 
             {/* Bidirectional Backlinks (`entries <-> projects <-> skills <-> experiences`) */}
             {hasBacklinks && (
-              <div className="rounded-2xl border border-rim bg-canvas-subtle/50 p-5 text-xs space-y-4">
+              <SurfacePanel className="space-y-4 text-xs">
                 <p className="text-xs font-semibold text-ink">
                   {dict.reader.backlinksHeading}
                 </p>
@@ -442,7 +443,7 @@ export function EntryReaderView({
                     <RelatedLinks items={entry.backlinks.experiences} />
                   </div>
                 )}
-              </div>
+              </SurfacePanel>
             )}
           </aside>
         </div>

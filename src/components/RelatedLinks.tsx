@@ -2,7 +2,10 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { AppLink as Link } from "@buenhyden/design-system";
 
-/** The boxed links to related work: one per line, or side by side with `wrap`. */
+/**
+ * The boxed links to related work: one per line, or side by side with `wrap`.
+ * Upstream replacement tracked in buenhyden/hy.design-system#227 (`RelatedLinkList`).
+ */
 export function RelatedLinks({
   items,
   wrap = false,

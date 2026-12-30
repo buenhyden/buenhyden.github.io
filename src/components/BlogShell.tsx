@@ -48,24 +48,20 @@ import {
   searchSite,
   type SiteSearch,
 } from "@/lib/client-search";
+import { countText } from "@/lib/count-text";
+import { TOPIC_IDS } from "@/lib/topics";
 import { AdConsentControl } from "./AdConsent";
+import { SurfacePanel } from "./SurfacePrimitives";
 
 const THEME_STORAGE_KEY = "buenhyden-spatial-theme";
 const LOCALE_STORAGE_KEY = "buenhyden-locale";
 const RECENT_SEARCHES_KEY = "buenhyden-recent-searches";
-const TOPIC_IDS: readonly TopicId[] = [
-  "daily",
-  "travel",
-  "learning",
-  "tech",
-  "making",
-  "culture",
-];
 
 export interface BlogShellProps {
   locale: LocaleCode;
   dict: BlogDictionary;
   topicCounts: Record<TopicId, number>;
+  githubUrl?: string;
   children: React.ReactNode;
 }
 
@@ -77,6 +73,7 @@ interface NavItem {
   active?: boolean;
   count?: number;
   categoryTone?: string;
+  muted?: boolean;
 }
 
 interface NavGroup {
@@ -86,6 +83,8 @@ interface NavGroup {
   featuredItem?: NavItem;
   sectionHeading?: string;
   items: readonly NavItem[];
+  secondaryHeading?: string;
+  secondaryItems?: readonly NavItem[];
 }
 
 function renderNavItem(item: NavItem) {
@@ -97,6 +96,7 @@ function renderNavItem(item: NavItem) {
       description={item.subtitle}
       count={item.count}
       categoryTone={item.categoryTone}
+      className={item.muted ? "text-ink-secondary" : undefined}
     >
       {item.label}
     </FloatingNavMenuItem>
@@ -193,6 +193,7 @@ function BlogShellInner({
   locale,
   dict,
   topicCounts,
+  githubUrl = "https://github.com/buenhyden",
   children,
 }: BlogShellProps) {
   const router = useRouter();
@@ -284,16 +285,31 @@ function BlogShellInner({
     });
   }, []);
 
-  // The topics with entries first; both parts keep their order.
-  const topicIds = useMemo(
-    () => [
-      ...TOPIC_IDS.filter((id) => topicCounts[id] > 0),
-      ...TOPIC_IDS.filter((id) => !topicCounts[id]),
-    ],
+  // Active topics with published entries come first; empty shelves sit below as upcoming.
+  const activeTopicIds = useMemo(
+    () => TOPIC_IDS.filter((id) => topicCounts[id] > 0),
     [topicCounts],
+  );
+  const upcomingTopicIds = useMemo(
+    () => TOPIC_IDS.filter((id) => !topicCounts[id]),
+    [topicCounts],
+  );
+  const orderedTopicIds = useMemo(
+    () => [...activeTopicIds, ...upcomingTopicIds],
+    [activeTopicIds, upcomingTopicIds],
   );
 
   const umbrellaGroups = useMemo<NavGroup[]>(() => {
+    const toTopicNavItem = (topicId: TopicId, muted: boolean): NavItem => ({
+      id: `topic-${topicId}`,
+      label: dict.topics[topicId].label,
+      subtitle: dict.topics[topicId].subtitle,
+      href: `/${locale}/archive/?topic=${topicId}`,
+      count: topicCounts[topicId] || undefined,
+      categoryTone: topicId,
+      muted,
+    });
+
     return [
       {
         id: "archive",
@@ -306,16 +322,16 @@ function BlogShellInner({
           href: `/${locale}/archive/`,
           active: pathname === `/${locale}/archive/`,
         },
-        sectionHeading: dict.nav.archiveSectionHeading,
-        items: topicIds.map((topicId) => ({
-          id: `topic-${topicId}`,
-          label: dict.topics[topicId].label,
-          subtitle: dict.topics[topicId].subtitle,
-          href: `/${locale}/archive/?topic=${topicId}`,
-          // A row of zeros would draw the eye to the empty topics.
-          count: topicCounts[topicId] || undefined,
-          categoryTone: topicId,
-        })),
+        sectionHeading:
+          activeTopicIds.length > 0
+            ? dict.nav.archiveSectionHeading
+            : undefined,
+        items: activeTopicIds.map((id) => toTopicNavItem(id, false)),
+        secondaryHeading:
+          upcomingTopicIds.length > 0
+            ? dict.nav.archiveUpcomingHeading
+            : undefined,
+        secondaryItems: upcomingTopicIds.map((id) => toTopicNavItem(id, true)),
       },
       {
         id: "about",
@@ -354,7 +370,7 @@ function BlogShellInner({
         ],
       },
     ];
-  }, [dict, locale, pathname, topicCounts, topicIds]);
+  }, [dict, locale, pathname, topicCounts, activeTopicIds, upcomingTopicIds]);
 
   const { matches, similar } = useMemo(
     () =>
@@ -390,6 +406,12 @@ function BlogShellInner({
     [matches, dict.topics],
   );
 
+  const formatSearchCount = useCallback(
+    (count: number) =>
+      `${dict.search.resultsCountPrefix}${countText(count, dict.search.resultsCountLabel)}`,
+    [dict.search.resultsCountLabel, dict.search.resultsCountPrefix],
+  );
+
   const handleSelectSearchItem = useCallback(
     (item: CommandPaletteItem) => {
       if (searchQuery.trim()) {
@@ -414,6 +436,12 @@ function BlogShellInner({
         <FloatingNavMenuHeading>{group.sectionHeading}</FloatingNavMenuHeading>
       )}
       {group.items.map(renderNavItem)}
+      {group.secondaryHeading && (
+        <FloatingNavMenuHeading className="mt-1 border-t border-rim pt-2">
+          {group.secondaryHeading}
+        </FloatingNavMenuHeading>
+      )}
+      {group.secondaryItems?.map(renderNavItem)}
     </FloatingNavMenuGroup>
   ));
   const localeSwitcherProps = {
@@ -459,14 +487,19 @@ function BlogShellInner({
           closeLabel={dict.nav.closeMenuLabel}
         >
           {navLinks}
-          <section className="space-y-2 rounded-xl border border-rim bg-canvas-subtle/50 p-3">
+          <SurfacePanel
+            as="section"
+            padding="sm"
+            radius="xl"
+            className="space-y-2"
+          >
             <p className="text-xs font-semibold text-ink">
               {dict.nav.localeSectionLabel}
             </p>
             <FloatingNavClosesPanel>
               <LocaleSwitcher variant="segmented" {...localeSwitcherProps} />
             </FloatingNavClosesPanel>
-          </section>
+          </SurfacePanel>
         </FloatingNavMobileDialog>
       </FloatingNavUtilityZone>
       {/\/entries\/[^/]+/.test(pathname) && <FloatingNavReadingHairline />}
@@ -484,13 +517,13 @@ function BlogShellInner({
             {
               id: "github",
               label: "GitHub",
-              href: "https://github.com/buenhyden",
+              href: githubUrl,
               icon: "github",
               external: true,
             },
             {
               id: "rss",
-              label: locale === "en" ? "RSS (EN)" : "RSS (KO)",
+              label: dict.footer.rssLabel,
               href: locale === "en" ? "/rss.en.xml" : "/rss.ko.xml",
               icon: "rss",
             },
@@ -508,7 +541,7 @@ function BlogShellInner({
               emphasized: true,
               spanTwoColumns: true,
             },
-            ...topicIds.map((id) => ({
+            ...orderedTopicIds.map((id) => ({
               label: dict.topics[id].label,
               href: `/${locale}/archive/?topic=${id}`,
             })),
@@ -562,17 +595,14 @@ function BlogShellInner({
         >
           <div className="space-y-4">
             {dict.footer.privacySections.map((section) => (
-              <section
-                key={section.title}
-                className="rounded-xl border border-rim bg-canvas-subtle/50 p-4 sm:p-5"
-              >
+              <SurfacePanel key={section.title} as="section" radius="xl">
                 <h3 className="break-keep text-sm font-semibold text-ink">
                   {section.title}
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
                   {section.body}
                 </p>
-              </section>
+              </SurfacePanel>
             ))}
             <AdConsentControl
               title={dict.footer.adConsentTitle}
@@ -595,7 +625,7 @@ function BlogShellInner({
       lang={locale}
       data-locale={locale}
       data-skin="blog"
-      className="min-h-screen bg-canvas text-ink"
+      className="min-h-screen"
     >
       <DualModeFilmFilterDefs />
       <CanonicalShell
@@ -644,7 +674,9 @@ function BlogShellInner({
             // ignore
           }
         }}
-        noResultsTitle={(q) => `${dict.search.noResultsPrefix} "${q}"`}
+        noResultsTitle={(q) =>
+          dict.search.noResultsTemplate.replace("{query}", q)
+        }
         noResultsHint={dict.search.noResultsHint}
         status={
           searchIndex?.locale === locale
@@ -657,14 +689,14 @@ function BlogShellInner({
         errorTitle={dict.search.errorTitle}
         retryLabel={dict.search.retryLabel}
         onRetry={() => setIndexFailed(false)}
-        resultsLabel={(count) => `${dict.search.resultsPrefix} ${count}`}
+        resultsLabel={formatSearchCount}
         resultsNote={
           similar.length > 0
             ? `${dict.search.similarPrefix} ${similar.slice(0, 3).join(", ")}${similar.length > 3 ? " …" : ""}`
             : undefined
         }
         footerLeftHint={dict.search.footerHint}
-        footerRightSummary={`${dict.search.resultsPrefix} ${searchItems.length}`}
+        footerRightSummary={formatSearchCount(searchItems.length)}
         ariaLabel={dict.nav.searchLabel}
         inputAriaLabel={dict.nav.searchPlaceholder}
         closeLabel={dict.search.closeLabel}

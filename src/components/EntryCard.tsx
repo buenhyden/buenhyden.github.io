@@ -4,7 +4,6 @@ import React from "react";
 import {
   ArchiveCard,
   SharedElement,
-  UnifiedArchiveCard,
   useDesignSystemTheme,
 } from "@buenhyden/design-system";
 import type { BlogDictionary } from "@/i18n/types";
@@ -12,19 +11,10 @@ import type {
   ImageManifest,
   LoadedEntry,
   LocaleCode,
-  TopicId,
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
-
-/** The day and night photo of each topic, as in the reading list of the design system. */
-const TOPIC_PHOTO_IDS: Record<TopicId, { day: string; night: string }> = {
-  daily: { day: "23", night: "24" },
-  travel: { day: "25", night: "26" },
-  learning: { day: "27", night: "28" },
-  tech: { day: "29", night: "30" },
-  making: { day: "31", night: "32" },
-  culture: { day: "33", night: "34" },
-};
+import { TOPIC_PHOTO_IDS } from "@/lib/topics";
+import { MetaChip } from "./SurfacePrimitives";
 
 /** What a card reads, so that a page can leave out the bodies of other entries. */
 export type CardEntry = Pick<
@@ -75,9 +65,7 @@ function EntryPicture({
 }
 
 const PartBadge = ({ part }: { part: string }) => (
-  <span className="rounded-full border border-rim bg-surface px-2.5 py-1 font-mono text-xs text-ink tabular-nums">
-    {part}
-  </span>
+  <MetaChip variant="overlay">{part}</MetaChip>
 );
 
 /** The card of an entry in every list. */
@@ -90,25 +78,62 @@ export function EntryCard({
   part,
   layout = "grid",
   titleAs,
-}: EntryCardProps & { layout?: "grid" | "list"; titleAs?: "h2" | "h3" }) {
+  showFallbackMedia = true,
+}: EntryCardProps & {
+  layout?: "grid" | "list";
+  titleAs?: "h2" | "h3";
+  /** When false, entries without an explicit cover render as text-first editorial cards. */
+  showFallbackMedia?: boolean;
+}) {
+  const isGrid = layout === "grid";
+  const showMedia = Boolean(entry.cover) || showFallbackMedia;
+  const href = `/${locale}/entries/${entry.slug}/?from=${from}`;
+  const dateLabel = entry.date.slice(0, 10);
+  const durationLabel = `${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`;
+
   return (
-    <UnifiedArchiveCard
-      transitionId={entry.slug}
-      href={`/${locale}/entries/${entry.slug}/?from=${from}`}
-      title={entry.title}
-      titleAs={titleAs}
-      excerpt={entry.description}
-      layout={layout}
-      categoryTone={entry.topic}
-      kickerLabel={dict.topics[entry.topic].label}
-      codeLabel={entry.numberCode}
-      dateLabel={entry.date.slice(0, 10)}
-      durationLabel={`${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`}
-      abstractVisual={<EntryPicture entry={entry} manifest={manifest} />}
-      thumbnailOverlay={part && <PartBadge part={part} />}
-      // The title is the link. Without a label the card shows only its arrow.
-      readLabel=""
-    />
+    <ArchiveCard.Root layout={layout} categoryTone={entry.topic}>
+      {showMedia && (
+        <SharedElement id={entry.slug} part="image">
+          <ArchiveCard.ParallaxMedia
+            overlay={part && <PartBadge part={part} />}
+          >
+            <EntryPicture entry={entry} manifest={manifest} />
+          </ArchiveCard.ParallaxMedia>
+        </SharedElement>
+      )}
+      <ArchiveCard.Body>
+        <ArchiveCard.Header>
+          <span className="font-semibold text-ink-secondary">
+            {dict.topics[entry.topic].label}
+          </span>
+          {entry.numberCode && (
+            <span className="font-mono tabular-nums">{entry.numberCode}</span>
+          )}
+          {!showMedia && part && (
+            <span className="font-mono text-ink tabular-nums">{part}</span>
+          )}
+          {!isGrid && <span className="tabular-nums">{dateLabel}</span>}
+          {!isGrid && <span>{durationLabel}</span>}
+        </ArchiveCard.Header>
+        <SharedElement id={entry.slug} part="title">
+          <ArchiveCard.Title as={titleAs} href={href}>
+            {entry.title}
+          </ArchiveCard.Title>
+        </SharedElement>
+        <ArchiveCard.Excerpt className={showMedia ? undefined : "line-clamp-3"}>
+          {entry.description}
+        </ArchiveCard.Excerpt>
+      </ArchiveCard.Body>
+      {isGrid && (
+        <ArchiveCard.Footer>
+          <ArchiveCard.Metrics>
+            <span>{dateLabel}</span>
+            <span>{durationLabel}</span>
+          </ArchiveCard.Metrics>
+        </ArchiveCard.Footer>
+      )}
+    </ArchiveCard.Root>
   );
 }
 
@@ -143,6 +168,9 @@ export function FeaturedEntryCard({
           <span className="font-semibold text-ink-secondary">
             {dict.topics[entry.topic].label}
           </span>
+          {entry.numberCode && (
+            <span className="font-mono tabular-nums">{entry.numberCode}</span>
+          )}
           <span className="tabular-nums">{entry.date.slice(0, 10)}</span>
           <span>
             {entry.rendered.readingMinutes}
