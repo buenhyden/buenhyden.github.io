@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline"
-version: "1.0.1"
+version: "1.1.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -122,6 +122,27 @@ Key boundaries:
 | `scripts/validate/export/{validate-public-copy,compare-export-trees}.mjs` | `src/`, `config/`, `./out/`                                    | Public-copy leak guard and deterministic export-tree equivalence comparison                                                                                                                        |
 | `scripts/audit/verify-static-export.mjs`                                  | `./out/`                                                       | Verifies `.nojekyll`, `404.html`, non-zero real image dimensions, zero broken internal links, KO/EN search/RSS isolation, JSON-LD safety, zero raw `mailto:` on About, zero business/dev artifacts |
 
+##### Content Classification
+
+<!-- DIAGRAM:START id="content-classification" type="tree"
+mermaid:
+flowchart TB
+  entry["Entry<br/>content/entries/"] ==>|REQUIRED| topic["Topic<br/>one of six"]
+  entry -.-> series["Series<br/>series, seriesPart"]
+  entry -.-> tags["Tags<br/>tag-registry.json"]
+  entry -.-> related["Related pages<br/>projects, skills, career"]
+  topic ==> facet["Facet<br/>facet or techDomain"]
+  topic ==> profile["Rendering profile<br/>default per topic"]
+-->
+
+![Classification tree: an entry has one required topic that opens its facet and rendering profile, and optional series, tags and related pages](../../assets/content-classification.svg)
+
+<!-- DIAGRAM:END -->
+
+Only the topic is required. It decides which facet values and rendering profiles
+an entry may use; the rest is optional and drawn with dashed lines. A related page
+links back to the entry, because the loader fills both directions.
+
 #### 실행·수명주기 관점
 
 1. **Prebuild (`npm run prebuild`)**: Runs `build:media` ->
@@ -138,6 +159,35 @@ Key boundaries:
 4. **Release rebuild & deploy**: `pages-build-deploy.yml` executes one clean
    `npm run build` -> `npm run verify:export` -> SHA-256 artifact audit ->
    GitHub Pages deploy -> live `smoke_post_deploy`.
+
+<!-- DIAGRAM:START id="content-delivery-pipeline" type="pipeline"
+mermaid:
+flowchart LR
+  author["Publication PR<br/>posts, taxonomy, images"] ==> contracts["Content checks<br/>schema, drafts, structure"]
+  author ==> browser["Browser tests<br/>light, dark, WCAG AA"]
+  subgraph ci["ci.yml"]
+    contracts & browser
+  end
+  contracts ==> merge["Operator merge<br/>into main"]
+  browser ==> merge
+  merge ==> prebuild["Prebuild<br/>images, schema, feeds"]
+  prebuild ==> export["Static export<br/>next build, postbuild"]
+  export ==> audit["Export audit<br/>verify:export, SHA-256"]
+  audit ==> deploy["Pages deploy<br/>github-pages"]
+  deploy ==> smoke["Live check<br/>routes, source SHA"]
+  subgraph pages["pages-build-deploy.yml"]
+    prebuild & export & audit & deploy & smoke
+  end
+-->
+
+![Pipeline: a publication pull request passes the content checks and the browser tests, the operator merges it into main, and the production workflow builds, audits, deploys and checks the live site](../../assets/content-delivery-pipeline.svg)
+
+<!-- DIAGRAM:END -->
+
+The two checks run side by side in `ci.yml` and both must pass; the lower row is
+`pages-build-deploy.yml` after the merge. The image step refuses a format other
+than `.avif` or `.webp` and a file over the size budget. Site code takes the
+`dev` branch first, as [WS-AD-0004](0004-git-ci-and-release-delivery.md) shows.
 
 #### 품질 속성 및 제약
 

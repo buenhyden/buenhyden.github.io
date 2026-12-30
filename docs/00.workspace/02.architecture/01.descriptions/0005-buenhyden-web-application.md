@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.0.2"
+version: "1.1.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -110,9 +110,32 @@ Key boundaries:
 
 ##### Route Topology (`src/app/`)
 
+<!-- DIAGRAM:START id="site-routing-map" type="tree"
+mermaid:
+flowchart TB
+  root["Root<br/>/"] ==> home["Localized home<br/>/ko/ and /en/"]
+  home ==> archive["Archive<br/>/archive/"]
+  home ==> about["Profile and career<br/>/pages/about/"]
+  home ==> projects["Projects<br/>/pages/projects/"]
+  home ==> skills["Skills<br/>/pages/skills/"]
+  home ==> more["Story and privacy<br/>/story/, /privacy/"]
+  archive ==> entry["Entry<br/>/entries/[slug]/"]
+  subgraph outside["Outside this repository"]
+    business["Business site<br/>separate repository"]
+  end
+-->
+
+![Site tree: the root address opens the Korean home, the localized home leads to the archive, profile, projects, skills, story and privacy pages, the archive leads to entries, and the business site stays outside this repository](../../assets/site-routing-map.svg)
+
+<!-- DIAGRAM:END -->
+
+The map answers where a reader can go and what this repository serves. Each
+page below the root exists once per locale. The business site has no route, link
+or asset here, so the map shows it without an edge.
+
 | Route Path                                     | Entry File                                                    | Purpose & Primary View                                                                                                                   |
 | :--------------------------------------------- | :------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                                            | `src/app/page.tsx`                                            | Root locale entry redirecting to default `/ko/`                                                                                          |
+| `/`                                            | `src/app/page.tsx`                                            | Root address that renders the Korean home itself, without a redirect                                                                     |
 | `/[locale]/`                                   | `src/app/[locale]/page.tsx`                                   | Editorial home: 2.5D mountain ridge parallax hero, 6 topic shelves, featured entry, series, curated list, 4 projects (`HomeLandingView`) |
 | `/[locale]/archive/`                           | `src/app/[locale]/archive/page.tsx`                           | URL-synced archive hub filtering by view, topic, series, tag, query, and pagination (`ArchiveHubView`, `SeriesIntro`)                    |
 | `/[locale]/entries/[slug]/`                    | `src/app/[locale]/entries/[slug]/page.tsx`                    | DRP-governed article reader with TOC, code/math prose, travel maps, related backlinks, and Giscus (`EntryReaderView`)                    |

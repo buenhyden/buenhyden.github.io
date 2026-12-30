@@ -3,11 +3,11 @@ name: "diagram-patterns"
 description: "Guidance for choosing and writing diagrams that clarify technical documents without adding noise. Use when a document needs a diagram or an existing diagram is reviewed."
 metadata:
   title: "Diagram Patterns"
-  version: "1.5.2"
+  version: "1.6.0"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2026-12-30"
   artifact_id: "GOV-SKILL-DIAGRAM-PATTERNS"
 ---
 
@@ -60,6 +60,29 @@ flowchart LR
 Approved handoff does not itself execute publication. Label each edge with its
 real event, preserve actor ownership and show the failure route. Link the
 surrounding document to the actual source owner selected for that task.
+
+#### Drawn Diagrams
+
+A drawn diagram follows the
+[Diagram Rules](../../../docs/00.workspace/03.process/0003-documentation.md#diagram-rules).
+To add or change one:
+
+1. Write or change the Mermaid text in the `DIAGRAM` comment first.
+2. Draw the SVG from it with the `diagram-design` skill where it is installed,
+   or by hand from an existing SVG. Keep the same words, one accent node and
+   the class colors below.
+3. Look at the SVG in the light and the dark theme, compare its arrows with the
+   Mermaid text, then run `node scripts/validation/validate-document-diagrams.mjs`.
+
+| Part            | Theme token       | Light     | Dark      |
+| :-------------- | :---------------- | :-------- | :-------- |
+| Background      | `canvas`          | `#FAF8F5` | `#0B0F17` |
+| Node            | `surface`         | `#FFFDFA` | `#151D2C` |
+| Node border     | `control-border`  | `#78716C` | `#76879F` |
+| Name            | `ink`             | `#1C1917` | `#E2E8F0` |
+| Detail and edge | `ink-secondary`   | `#57534E` | `#A0AFC2` |
+| Edge label      | `ink-muted`       | `#665F5A` | `#8697AE` |
+| Accent node     | `accent` (border) | `#846646` | `#93B2D6` |
 
 ### Failure Handling
 
