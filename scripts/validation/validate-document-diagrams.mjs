@@ -92,11 +92,10 @@ export function auditDiagrams(root = process.cwd()) {
       if (used.has(id))
         findings.push(`${at}: the id is also in ${used.get(id)}`);
       used.set(id, name);
-      if (
-        path.basename(target) !== `${id}.svg` ||
-        path.basename(path.dirname(target)) !== "assets"
-      )
-        findings.push(`${at}: the image must be assets/${id}.svg`);
+      // Each stage keeps its own pictures.
+      const own = `${name.split("/").slice(0, 2).join("/")}/assets/${id}.svg`;
+      if (target !== path.resolve(root, own))
+        findings.push(`${at}: the image must be ${own}`);
       else if (!fs.existsSync(target))
         findings.push(`${at}: ${link} does not exist`);
       else

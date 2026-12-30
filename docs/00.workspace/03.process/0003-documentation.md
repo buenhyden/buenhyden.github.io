@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.4.0"
+version: "3.4.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -158,9 +158,11 @@ mermaid:
 <!-- DIAGRAM:END -->
 ```
 
-- The SVG lies in the `assets/` folder of its stage, such as
-  `docs/00.workspace/assets/`. `public/` is published with the site and takes
-  only `.avif` and `.webp` images, so a document diagram never goes there.
+- The SVG lies in the `assets/` folder of the stage that holds the document: a
+  document in `docs/00.workspace/` uses `docs/00.workspace/assets/`, one in
+  `docs/02.architecture/` uses `docs/02.architecture/assets/`. `public/` is
+  published with the site and takes only `.avif` and `.webp` images, so a
+  document diagram never goes there.
 - One SVG serves both themes through `prefers-color-scheme`, uses the colors of
   the blog theme, loads nothing from outside and stays under 32 KiB.
 - A change to a route, workflow, content field or document state that a diagram
