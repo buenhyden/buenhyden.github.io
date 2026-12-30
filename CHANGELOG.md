@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.23.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.22.0...buenhyden.github.io-v0.23.0) (2026-12-30)
+
+
+### Features
+
+* **blog:** use the standard surfaces of design system 3.19.0 ([77595ff](https://github.com/buenhyden/buenhyden.github.io/commit/77595ffa4cf90015a375c68a6f94c42a710224ea))
+* **blog:** use the standard surfaces of design system 3.19.0 ([d21e87a](https://github.com/buenhyden/buenhyden.github.io/commit/d21e87a43393385130207486628e96a248d55c7f))
+* **content:** publish 10 bilingual entries ([bf86cd1](https://github.com/buenhyden/buenhyden.github.io/commit/bf86cd184c9404f470a88ef443793ee99c38f169))
+* **content:** publish 10 bilingual entries ([a0263b2](https://github.com/buenhyden/buenhyden.github.io/commit/a0263b2d88bf24f4b7f8bd56ba5cc1d50cc63059))
+* **content:** publish 2 bilingual entries ([7e7bbef](https://github.com/buenhyden/buenhyden.github.io/commit/7e7bbef1080a9cb2eae224773a17928a2969241c))
+* **content:** publish 2 bilingual entries ([aa5c0d5](https://github.com/buenhyden/buenhyden.github.io/commit/aa5c0d57aa160bbbafba151a0a4a95921f16175f))
+
+
+### Bug Fixes
+
+* **blog:** state the real size of the share image ([0eab1e4](https://github.com/buenhyden/buenhyden.github.io/commit/0eab1e411276bed76775236e6a4f2df622989775))
+* **blog:** state the real size of the share image ([1f643c4](https://github.com/buenhyden/buenhyden.github.io/commit/1f643c453c673af4b1c2a5a7f6c21885feac50c8))
+
 ## [0.22.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.21.0...buenhyden.github.io-v0.22.0) (2026-12-30)
 
 
