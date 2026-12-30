@@ -1,4 +1,4 @@
-import { lstatSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -788,14 +788,6 @@ const CAPABILITY_POLICY_HANDLERS = Object.freeze({
           FOLDER_RULES_LINE,
           ...(["compact", "resume"].includes(envelope.source)
             ? [COMPACTION_RECOVERY_LINE]
-            : []),
-          // Optional local tool; the graph is context, never evidence.
-          ...(statSync(path.join(REPO_ROOT, "graphify-out/graph.json"), {
-            throwIfNoEntry: false,
-          })?.isFile()
-            ? [
-                "graphify: Knowledge graph exists. Read graphify-out/GRAPH_REPORT.md for god nodes and community structure before searching raw files.",
-              ]
             : []),
           // A failed or stale scheduled analysis is shown until a run succeeds.
           ...analysisNoticeLines(workspaceRoot),

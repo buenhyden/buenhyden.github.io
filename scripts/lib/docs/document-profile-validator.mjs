@@ -55,10 +55,6 @@ function templateProfileMarker(text) {
 
 function formatForPath(templatePath) {
   if (templatePath.endsWith(".md")) return "markdown";
-  if (templatePath.endsWith(".yaml") || templatePath.endsWith(".yml"))
-    return "yaml";
-  if (templatePath.endsWith(".graphql")) return "graphql";
-  if (templatePath.endsWith(".proto")) return "proto";
   if (templatePath.endsWith(".toml")) return "toml";
   return null;
 }

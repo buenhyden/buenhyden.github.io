@@ -43,7 +43,6 @@ const RUNTIME_PIN_PATHS = [
   "package.json",
   ".nvmrc",
   ".node-version",
-  ".python-version",
   "tsconfig.json",
   ".oxlintrc.json",
   ".github/workflows/",

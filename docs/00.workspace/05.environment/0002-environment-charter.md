@@ -1,6 +1,6 @@
 ---
 title: "실행 환경 정책"
-version: "2.4.0"
+version: "2.5.0"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
@@ -31,7 +31,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 
 ### 입력과 전제
 
-- 실행 기준의 원천은 `.nvmrc`, `.node-version`, `.python-version`, 루트 `package.json`과 `package-lock.json`, `.npmrc`,
+- 실행 기준의 원천은 `.nvmrc`, `.node-version`, 루트 `package.json`과 `package-lock.json`, `.npmrc`,
   `.github/workflows/`다.
 - Node 기준, 패키지 스크립트, workflow가 바뀌면 이 표와 설정 파일, CI를 같은 변경에서 함께 검토한다.
 
@@ -51,7 +51,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | 구성 요소       | 기준                                                                                                | 기준 원천과 강제 수단                                                        |
 | :-------------- | :-------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
 | Node.js         | `26` (`.nvmrc`, `.node-version`)                                                                    | `package.json#engines.node`, `tests/contracts/runtime-pins.contract.test.ts` |
-| Python          | `3.14`, 로컬 보조 스크립트용. 사이트와 CI는 쓰지 않는다                                             | `.python-version`                                                            |
+| Python          | 쓰지 않는다. 쓰게 되면 lint와 포맷은 Ruff, 타입 검사는 ty만 쓴다                                    | 코드 검토                                                                    |
 | 패키지 관리자   | lockfile을 쓰는 `npm` 11, CI는 `npm ci`                                                             | `package.json#packageManager`, `package-lock.json`                           |
 | ECMAScript      | `ES2025`                                                                                            | `tsconfig.json`의 `target`과 `lib`, `.oxlintrc.json`의 `env`                 |
 | 프레임워크      | Next.js `16.x`, TypeScript `7.1.x`                                                                  | `package.json`, `tsconfig.json`, `next.config.ts`                            |
@@ -61,10 +61,14 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | 디자인 시스템   | GitHub Packages `@buenhyden/design-system` 3.19.1, `@buenhyden/design-tokens` 3.19.1                | `package.json`, `package-lock.json`, `.npmrc`, `src/app/design-system.txt`   |
 | CI 실행 환경    | GitHub 호스트 러너(`ubuntu-latest`)                                                                 | `.github/workflows/*.yml`의 `runs-on`                                        |
 
-Node, Python, ECMAScript 판본의 숫자는 고정 파일과 이 표에만 적는다. 판본을 올릴 때는 `.nvmrc`,
-`.node-version`, `package.json#engines.node`(Node), `.python-version`(Python), `tsconfig.json`과
+Node, ECMAScript 판본의 숫자는 고정 파일과 이 표에만 적는다. 판본을 올릴 때는 `.nvmrc`,
+`.node-version`, `package.json#engines.node`(Node), `tsconfig.json`과
 `.oxlintrc.json`(ECMAScript)를 이 표와 한 변경에서 고친다. 서로 어긋나면
 `npm run test:contracts`가 실패한다.
+
+Python 파일을 처음 추가하는 변경은 `.python-version`과 `pyproject.toml`을 함께 넣고, 커밋 훅과 CI에
+`ruff check`, `ruff format --check`, `ty check`를 연결한다. Black, isort, Flake8, Pylint, mypy, Pyright는
+쓰지 않는다.
 
 #### AI Agent 샌드박스 및 권한 경계
 

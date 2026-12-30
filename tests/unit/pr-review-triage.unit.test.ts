@@ -67,7 +67,6 @@ describe("PR Review Triage & CI Path Classifier", () => {
     // The runtime pin contract compares these files.
     [".nvmrc", ["app_code", "pins", "site"]],
     [".node-version", ["app_code", "pins", "site"]],
-    [".python-version", ["app_code", "pins", "site"]],
     ["tsconfig.json", ["app_code", "pins", "site"]],
     [".oxlintrc.json", ["app_code", "pins", "site"]],
     [".github/workflows/labeler.yml", ["pins", "workflows"]],

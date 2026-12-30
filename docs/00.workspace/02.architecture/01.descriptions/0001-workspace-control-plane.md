@@ -1,6 +1,6 @@
 ---
 title: "Workspace Control Plane and Repository Topology"
-version: "1.0.1"
+version: "1.0.2"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -143,7 +143,7 @@ build ingests Markdown files under it as published content.
   file never grants merge, release, deployment, or secret-handling approval.
 - **Cross-platform reproducibility**: No personal absolute paths may be
   hardcoded in shared docs, scripts, or workflows; runtime pins stay locked to
-  `.nvmrc`, `.node-version`, `.python-version`, and `package-lock.json`.
+  `.nvmrc`, `.node-version`, and `package-lock.json`.
 
 ## 적용과 확인
 
