@@ -78,30 +78,19 @@ export function EntryCard({
   part,
   layout = "grid",
   titleAs,
-  showFallbackMedia = true,
-}: EntryCardProps & {
-  layout?: "grid" | "list";
-  titleAs?: "h2" | "h3";
-  /** When false, entries without an explicit cover render as text-first editorial cards. */
-  showFallbackMedia?: boolean;
-}) {
+}: EntryCardProps & { layout?: "grid" | "list"; titleAs?: "h2" | "h3" }) {
   const isGrid = layout === "grid";
-  const showMedia = Boolean(entry.cover) || showFallbackMedia;
   const href = `/${locale}/entries/${entry.slug}/?from=${from}`;
   const dateLabel = entry.date.slice(0, 10);
   const durationLabel = `${entry.rendered.readingMinutes}${dict.reader.readingTimeSuffix}`;
 
   return (
     <ArchiveCard.Root layout={layout} categoryTone={entry.topic}>
-      {showMedia && (
-        <SharedElement id={entry.slug} part="image">
-          <ArchiveCard.ParallaxMedia
-            overlay={part && <PartBadge part={part} />}
-          >
-            <EntryPicture entry={entry} manifest={manifest} />
-          </ArchiveCard.ParallaxMedia>
-        </SharedElement>
-      )}
+      <SharedElement id={entry.slug} part="image">
+        <ArchiveCard.ParallaxMedia overlay={part && <PartBadge part={part} />}>
+          <EntryPicture entry={entry} manifest={manifest} />
+        </ArchiveCard.ParallaxMedia>
+      </SharedElement>
       <ArchiveCard.Body>
         <ArchiveCard.Header>
           <span className="font-semibold text-ink-secondary">
@@ -109,9 +98,6 @@ export function EntryCard({
           </span>
           {entry.numberCode && (
             <span className="font-mono tabular-nums">{entry.numberCode}</span>
-          )}
-          {!showMedia && part && (
-            <span className="font-mono text-ink tabular-nums">{part}</span>
           )}
           {!isGrid && <span className="tabular-nums">{dateLabel}</span>}
           {!isGrid && <span>{durationLabel}</span>}
@@ -121,9 +107,7 @@ export function EntryCard({
             {entry.title}
           </ArchiveCard.Title>
         </SharedElement>
-        <ArchiveCard.Excerpt className={showMedia ? undefined : "line-clamp-3"}>
-          {entry.description}
-        </ArchiveCard.Excerpt>
+        <ArchiveCard.Excerpt>{entry.description}</ArchiveCard.Excerpt>
       </ArchiveCard.Body>
       {isGrid && (
         <ArchiveCard.Footer>

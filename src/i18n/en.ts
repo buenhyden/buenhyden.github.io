@@ -11,7 +11,7 @@ export const enDictionary: BlogDictionary = {
     archiveAllLabel: "All entries",
     archiveAllSubtitle: "All published entries and series",
     archiveSectionHeading: "Topic shelves",
-    archiveUpcomingHeading: "Upcoming shelves",
+    archiveEmptyHeading: "Empty shelves",
     aboutGroup: "About",
     aboutHomeLabel: "Profile",
     aboutHomeSubtitle: "Author background and contact channels",
@@ -149,9 +149,9 @@ export const enDictionary: BlogDictionary = {
     viewLabel: "Layout view",
     listView: "List",
     resetFilters: "Reset filters",
-    emptyTopicTitleTemplate: "No {topic} entries yet",
-    emptyTopicDescTemplate:
-      "{subtitle}. The first entry is on its way — explore what is published so far.",
+    emptyTopicTitle: "No entries yet",
+    emptyTopicDesc:
+      "The first entry will appear here. Until then, browse the others.",
     emptyTopicSuggestionsLabel: "Available to read now",
     browseSeriesCta: "Browse series",
     emptyTitle: "No matching entries found",

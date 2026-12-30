@@ -203,7 +203,7 @@ describe("the home page", () => {
     expect(hasColumns([one, list("b", ["t3", "t4"])])).toBe(true);
   });
 
-  it("shows the topic photo on the featured card, and only explicit covers on picked cards", () => {
+  it("shows the topic photo when an entry has no cover, and the explicit cover when set", () => {
     open([
       entry("a", "tech"),
       entry("b", "tech"),
@@ -218,10 +218,11 @@ describe("the home page", () => {
     const picked = screen.getByRole("region", {
       name: koDictionary.home.pickedHeading,
     });
-    const [textFirst, picture] = within(picked).getAllByRole("article");
-    expect(textFirst.innerHTML).not.toContain("/images/thumbnails/");
-    expect(picture.innerHTML).not.toContain("/images/thumbnails/");
-    expect(picture.innerHTML).toContain("/images/content/c.webp");
+    const [fallbackPhoto, explicitCover] =
+      within(picked).getAllByRole("article");
+    expect(fallbackPhoto.innerHTML).toContain("/images/thumbnails/tech-dial-");
+    expect(explicitCover.innerHTML).not.toContain("/images/thumbnails/");
+    expect(explicitCover.innerHTML).toContain("/images/content/c.webp");
   });
 });
 

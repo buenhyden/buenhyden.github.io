@@ -11,7 +11,7 @@ export const koDictionary: BlogDictionary = {
     archiveAllLabel: "모든 기록",
     archiveAllSubtitle: "발행된 모든 글과 연재 시리즈",
     archiveSectionHeading: "주제별 서재",
-    archiveUpcomingHeading: "준비 중인 서재",
+    archiveEmptyHeading: "글이 없는 서재",
     aboutGroup: "소개",
     aboutHomeLabel: "프로필",
     aboutHomeSubtitle: "기록자 소개와 연락 채널",
@@ -150,9 +150,9 @@ export const koDictionary: BlogDictionary = {
     resetFilters: "필터 초기화",
     emptyTitle: "조건에 맞는 기록이 없습니다",
     emptyDesc: "선택한 주제나 키워드 조건을 넓혀 다시 확인해 보세요.",
-    emptyTopicTitleTemplate: "{topic} 서재는 준비 중입니다",
-    emptyTopicDescTemplate:
-      "{subtitle} — 첫 글을 준비하고 있습니다. 그동안 지금 읽을 수 있는 기록을 둘러보세요.",
+    emptyTopicTitle: "아직 글이 없습니다",
+    emptyTopicDesc:
+      "첫 글이 올라오면 이곳에 표시됩니다. 그동안 다른 기록을 둘러보세요.",
     emptyTopicSuggestionsLabel: "지금 읽을 수 있는 기록",
     browseSeriesCta: "연재 시리즈 보기",
     countLabel: ["편의 기록", "편의 기록"],

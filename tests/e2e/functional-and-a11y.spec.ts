@@ -852,10 +852,10 @@ test.describe("Functional flows", () => {
   });
 
   for (const [locale, heading, activeTopic, seriesLabel] of [
-    ["ko", "일상 서재는 준비 중입니다", /^기술/, "연재 시리즈 보기"],
-    ["en", "No Daily entries yet", /^Tech/, "Browse series"],
+    ["ko", "아직 글이 없습니다", /^기술/, "연재 시리즈 보기"],
+    ["en", "No entries yet", /^Tech/, "Browse series"],
   ] as const) {
-    test(`an empty topic shelf in /${locale}/ explains its focus and links to active content`, async ({
+    test(`an empty topic shelf in /${locale}/ states it has no entries and links to active content`, async ({
       page,
     }) => {
       await page.goto(`/${locale}/archive/?topic=daily`, {
@@ -885,7 +885,7 @@ test.describe("Functional flows", () => {
     });
   }
 
-  test("the archive menu separates active topics from upcoming shelves", async ({
+  test("the archive menu separates active topics from empty shelves", async ({
     page,
   }) => {
     await page.goto("/ko/", { waitUntil: "networkidle" });
@@ -895,12 +895,12 @@ test.describe("Functional flows", () => {
       .click();
     const menu = page.locator("[popover]:popover-open");
     const activeHeading = menu.getByText("주제별 서재", { exact: true });
-    const upcomingHeading = menu.getByText("준비 중인 서재", { exact: true });
+    const emptyHeading = menu.getByText("글이 없는 서재", { exact: true });
     await expect(activeHeading).toBeVisible();
-    await expect(upcomingHeading).toBeVisible();
+    await expect(emptyHeading).toBeVisible();
     const activeBox = await activeHeading.boundingBox();
-    const upcomingBox = await upcomingHeading.boundingBox();
-    expect(activeBox!.y).toBeLessThan(upcomingBox!.y);
+    const emptyBox = await emptyHeading.boundingBox();
+    expect(activeBox!.y).toBeLessThan(emptyBox!.y);
   });
 });
 
