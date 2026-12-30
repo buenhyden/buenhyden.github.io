@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.3](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.23.2...buenhyden.github.io-v0.23.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* **blog:** keep a filtered archive address from shifting ([1123f15](https://github.com/buenhyden/buenhyden.github.io/commit/1123f15276c828b0532b1b630e47b3398c93033d))
+* **blog:** keep a filtered archive address from shifting ([0fa0fad](https://github.com/buenhyden/buenhyden.github.io/commit/0fa0fad6b040a8e7d0bfa3925c648782ece90f92))
+
 ## [0.23.2](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.23.1...buenhyden.github.io-v0.23.2) (2026-12-30)
 
 
