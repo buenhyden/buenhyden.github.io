@@ -1,17 +1,17 @@
 ---
-title: "작업환경 아키텍처 결정 색인"
-version: "1.1.0"
+title: "작업 시스템 아키텍처 결정 색인"
+version: "1.3.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 scope:
   subject: "workspace"
   layer: "workspace"
 adoption: "Operator request to follow the common document contract (2026-12-23)"
 ---
 
-# 작업환경 아키텍처 결정 색인
+# 작업 시스템 아키텍처 결정 색인
 
 ## 문서 개요
 
@@ -38,11 +38,15 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Paths
 
-현재 이 폴더에는 결정 문서가 없습니다. 첫 결정은 `WS-ADR-0001`로 시작합니다.
+현재 이 폴더에는 수락된 작업 시스템 아키텍처 결정 문서 3편(`WS-ADR-0001`~`0003`)이 있습니다.
 
 Active Documents:
 
-해당 문서가 없습니다.
+| Path                                                                                                         | Purpose                                                                                                         |
+| :----------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
+| [0001-provider-neutral-agent-authority.md](0001-provider-neutral-agent-authority.md)                         | WS-ADR-0001 — 공급자 중립 에이전트 권위와 생성 투영 — accepted — `.agents/` 단일 원본과 3공급자 투영 분리       |
+| [0002-registry-enforced-governance-without-archive.md](0002-registry-enforced-governance-without-archive.md) | WS-ADR-0002 — 아카이브 단계 없는 레지스트리 단일 형식 거버넌스 — accepted — Stage 99 단일 형식과 Git 이력 보존  |
+| [0003-dual-lane-intake-and-tiered-ci.md](0003-dual-lane-intake-and-tiered-ci.md)                             | WS-ADR-0003 — 이중 변경 레인과 비중복 티어드 CI — accepted — 사이트/발행 PR 경로 분리와 단계별 단일 책임 게이트 |
 
 Review Documents:
 
@@ -55,11 +59,11 @@ Retired Documents:
 ##### Owners
 
 사이트 기능과 배포 구조의 결정은 [Stage 02](../../../02.architecture/README.md)가 소유합니다.
-작업환경 결정은 Registry의 `governance/workspace-architecture-decision` 프로필(`WS-ADR-####`, 허용 상태:
+작업 시스템 결정은 Registry의 `governance/workspace-architecture-decision` 프로필(`WS-ADR-####`, 허용 상태:
 `proposed`, `accepted`, `rejected`, `superseded`, `retired`)을 따릅니다.
 
 - [문서 레지스트리](../../../99.templates/registry.json)
-- [작업환경 결정 템플릿](../../../99.templates/02.templates/00.workspace/ws-architecture-decision.template.md)
+- [작업 시스템 결정 템플릿](../../../99.templates/02.templates/00.workspace/ws-architecture-decision.template.md)
 
 ## 적용과 확인
 
@@ -74,8 +78,8 @@ node scripts/validation/validate-document-index-parity.mjs --adr-directory docs/
 node scripts/validation/validate-cross-links.mjs
 ```
 
-- [작업환경 아키텍처](../README.md)
-- [작업환경 아키텍처 설명](../01.descriptions/README.md)
+- [작업 시스템 구조](../README.md)
+- [작업 시스템 아키텍처 설명](../01.descriptions/README.md)
 
 ### 확인 기준
 

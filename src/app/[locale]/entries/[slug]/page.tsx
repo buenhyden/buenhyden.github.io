@@ -16,6 +16,7 @@ import { buildLocalizedMetadata, resolveOgImageUrl } from "@/lib/seo";
 import {
   getCachedImageManifest,
   getCachedLocaleBundle,
+  getCachedSiteConfig,
   isValidLocale,
 } from "@/lib/site-data";
 import { partLabel, seriesOfEntry } from "@/lib/series";
@@ -79,6 +80,7 @@ export default async function EntryPage({
   if (!entry) notFound();
 
   const manifest = getCachedImageManifest();
+  const giscus = getCachedSiteConfig().integrations.giscus;
   const ogImage = resolveOgImageUrl({ cover: entry.cover, topic: entry.topic });
 
   const streamEntries: StreamEntryStub[] = bundle.entries.map((e) => ({
@@ -137,6 +139,7 @@ export default async function EntryPage({
         streamEntries={streamEntries}
         series={seriesOfEntry(entry.slug, bundle.series, bundle.entries)}
         related={related}
+        giscus={giscus}
       />
     </>
   );

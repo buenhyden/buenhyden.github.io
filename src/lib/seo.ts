@@ -11,17 +11,10 @@ import {
   type TopicId,
 } from "./content-loader";
 import { SITE_ORIGIN } from "./safe-json-ld";
+import { getCachedSiteConfig } from "./site-data";
+import { TOPIC_BANNER_IDS } from "./topics";
 
 export const SITE_METADATA_BASE = new URL(SITE_ORIGIN);
-
-const TOPIC_OG_ASSET_ID: Record<TopicId, string> = {
-  daily: "07",
-  travel: "09",
-  learning: "11",
-  tech: "13",
-  making: "35",
-  culture: "37",
-};
 
 export function resolveOgImageUrl(options: {
   cover?: string;
@@ -37,7 +30,7 @@ export function resolveOgImageUrl(options: {
   const manifest = loadImageManifest();
   const assetId =
     options.pageAssetId ??
-    (options.topic ? TOPIC_OG_ASSET_ID[options.topic] : "01");
+    (options.topic ? TOPIC_BANNER_IDS[options.topic].day : "01");
   const entry = manifest[assetId] ?? manifest["01"];
   return entry?.src ?? "/images/parallax/home/layer-0-light-1600w.webp";
 }
@@ -66,10 +59,8 @@ export function buildLocalizedMetadata(input: {
   publishedTime?: string;
   tags?: readonly string[];
 }): Metadata {
-  const siteName =
-    input.locale === "en"
-      ? "buenhyden · The Greatest Risk is Comfort"
-      : "buenhyden · 안주하지 않는 학습과 일상의 기록";
+  const siteConfig = getCachedSiteConfig();
+  const siteName = `${siteConfig.brand.label} · ${siteConfig.title[input.locale]}`;
 
   const languages: Record<string, string> = {};
   if (input.counterpartCheck) {

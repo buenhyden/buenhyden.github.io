@@ -1,3 +1,4 @@
+import designSystem from "@buenhyden/design-system/eslint-plugin";
 import js from "@eslint/js";
 import nextPlugin from "@next/eslint-plugin-next";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -93,6 +94,10 @@ export default tseslint.config(
         },
       ],
     },
+  },
+  {
+    ...designSystem.configs.web,
+    files: ["src/**/*.{js,jsx,ts,tsx}"],
   },
   {
     files: ["src/**/*.{js,jsx,ts,tsx}"],

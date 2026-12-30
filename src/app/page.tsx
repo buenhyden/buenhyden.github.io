@@ -8,6 +8,7 @@ import { buildPersonJsonLd } from "@/lib/safe-json-ld";
 import { buildLocalizedMetadata, resolveOgImageUrl } from "@/lib/seo";
 import {
   computeTopicCounts,
+  getAuthorGithubUrl,
   getCachedImageManifest,
   getCachedLocaleBundle,
 } from "@/lib/site-data";
@@ -36,8 +37,15 @@ export default async function RootHomePage() {
     .filter((p) => typeof p.featuredRank === "number")
     .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
 
+  const githubUrl = getAuthorGithubUrl();
+
   return (
-    <BlogShell locale="ko" dict={dict} topicCounts={topicCounts}>
+    <BlogShell
+      locale="ko"
+      dict={dict}
+      topicCounts={topicCounts}
+      githubUrl={githubUrl}
+    >
       <JsonLdScript data={buildPersonJsonLd("ko")} />
       <HomeLandingView
         locale="ko"

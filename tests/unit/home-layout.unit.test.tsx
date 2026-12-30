@@ -203,17 +203,23 @@ describe("the home page", () => {
     expect(hasColumns([one, list("b", ["t3", "t4"])])).toBe(true);
   });
 
-  it("shows the photos of the topic, or the picture of the entry when it has one", () => {
+  it("shows the topic photo on the featured card, and only explicit covers on picked cards", () => {
     open([
       entry("a", "tech"),
       entry("b", "tech"),
       entry("c", "tech", { cover: "/images/content/c.webp" }),
     ]);
+    const featured = screen.getByRole("region", {
+      name: koDictionary.home.featuredHeading,
+    });
+    expect(within(featured).getByRole("article").innerHTML).toContain(
+      "/images/thumbnails/tech-dial-",
+    );
     const picked = screen.getByRole("region", {
       name: koDictionary.home.pickedHeading,
     });
-    const [photo, picture] = within(picked).getAllByRole("article");
-    expect(photo.innerHTML).toContain("/images/thumbnails/tech-dial-");
+    const [textFirst, picture] = within(picked).getAllByRole("article");
+    expect(textFirst.innerHTML).not.toContain("/images/thumbnails/");
     expect(picture.innerHTML).not.toContain("/images/thumbnails/");
     expect(picture.innerHTML).toContain("/images/content/c.webp");
   });

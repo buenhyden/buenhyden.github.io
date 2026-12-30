@@ -1,10 +1,10 @@
 ---
 title: "Workspace Purpose and Boundary Policy"
-version: "3.2.1"
+version: "3.3.0"
 type: "governance/workspace-project"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-30"
 artifact_id: "WS-PRJ-0001"
 scope:
   subject: "workspace"
@@ -50,7 +50,7 @@ have different authors, reviewers and checks.
 
 | Lane                     | What changes                                                                                                                                                            | Record and review                                                                                                      |
 | :----------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
-| Site change              | `src/`, `config/{site,schemas,templates}/`, `public/images/`, `scripts/`, `tests/`, `docs/`, agent and CI files                                                         | The [SDLC](../03.process/0001-sdlc.md): Requirement, Spec, Plan and Task as the change needs; reviewed and merged here |
+| Site change              | `src/`, `config/{site,schemas,templates}/`, `public/` (except `public/images/content/`), `scripts/`, `tests/`, `docs/`, agent and CI files                              | The [SDLC](../03.process/0001-sdlc.md): Requirement, Spec, Plan and Task as the change needs; reviewed and merged here |
 | Publication pull request | `content/**`, post assets under `public/images/content/`, and `config/taxonomy/**`, opened from the private writing repository, or here for a page with no source there | Reviewed by the publication Roles and merged here; it is not an SDLC change and opens no Spec package                  |
 
 Redesign is a site change: it follows the same SDLC, with `PRODUCT.md` and
@@ -89,10 +89,10 @@ exclusively to `hy-business.web` and are blocked by the public boundary check.
 
 | Root                      | Owns                                                                                                                                                 |
 | :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/`                    | The Next.js App Router application: routes, components, loader, SEO, and rendering                                                                   |
+| `src/`                    | The Next.js App Router application: routes, components, loader, SEO, rendering, and `src/app/design-system.txt`                                      |
 | `config/`                 | Typed site JSON (`config/site/`), taxonomy & DRP (`config/taxonomy/`), JSON schemas (`config/schemas/`), and content templates (`config/templates/`) |
 | `content/`                | Published bilingual entries, topics, series, and profile pages only                                                                                  |
-| `public/images/`          | Optimized `.avif`/`.webp` public images (`parallax`, `thumbnails`, `content`, `external`, `og`)                                                      |
+| `public/`                 | Public static assets: `images/` (`parallax`, `thumbnails`, `content`, `external`, `og`), `root-files/`, and generated search/RSS/sitemap artifacts   |
 | `scripts/`                | Prebuild media/SEO/search generators, export audit, validation, and agent runtime scripts                                                            |
 | `tests/`                  | Contract (`tests/contracts`), unit (`tests/unit`), integration (`tests/integration`), and Playwright static-export E2E (`tests/e2e`) tests           |
 | `docs/`                   | SDLC records and these work policies                                                                                                                 |
@@ -130,13 +130,16 @@ or the pull request.
 
 ### 관련 문서
 
-- [Workspace glossary](0002-workspace-glossary.md)
-- [SDLC](../03.process/0001-sdlc.md)
-- [Approval Policy](../04.quality/0003-approval.md)
-- [Quality Policy](../04.quality/0002-quality.md)
-- [Scopes](../../../.agents/governance/scopes.md)
-- [`PRODUCT.md`](../../../PRODUCT.md)
-- [`DESIGN.md`](../../../DESIGN.md)
+- `requires`: [Workspace glossary](0002-workspace-glossary.md) — domain-specific vocabulary for this repository.
+- `requires`: [SDLC](../03.process/0001-sdlc.md) — site-change phases, records, and promotion targets.
+- `requires`: [Approval Policy](../04.quality/0003-approval.md) — approval classes and publication PR merge rules.
+- `requires`: [Quality Policy](../04.quality/0002-quality.md) — public-boundary checks and CI gate placement.
+- `requires`: [Scopes](../../../.agents/governance/scopes.md) — write ownership and publication Roles for `content/`.
+- `related`: [Workspace Control Plane](../02.architecture/01.descriptions/0001-workspace-control-plane.md) — structural topology of the six layers and intake lanes.
+- `related`: [buenhyden.github.io Web Application Architecture](../02.architecture/01.descriptions/0005-buenhyden-web-application.md) — persistent frontend, routing, and design-system architecture.
+- `related`: [buenhyden.github.io Content and Export Pipeline](../02.architecture/01.descriptions/0006-buenhyden-content-and-export-pipeline.md) — persistent build-time content, media, SEO, and static export pipeline.
+- `related`: [`PRODUCT.md`](../../../PRODUCT.md) — durable product purpose, routes, and SEO/AdSense contracts.
+- `related`: [`DESIGN.md`](../../../DESIGN.md) — durable visual, typography, parallax, and design-system contract.
 
 ### 외부 근거
 

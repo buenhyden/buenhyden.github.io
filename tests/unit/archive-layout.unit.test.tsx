@@ -151,9 +151,13 @@ describe("the archive", () => {
   });
 
   it("says that a topic has no entry yet, without a filter to reset", () => {
+    const expectedTitle = koDictionary.archive.emptyTopicTitleTemplate.replace(
+      "{topic}",
+      koDictionary.topics.daily.label,
+    );
     for (const search of ["?topic=daily", "?tab=series&topic=daily"]) {
       open(search);
-      expect(titles()).toEqual([koDictionary.archive.emptyTopicTitle]);
+      expect(titles()).toEqual([expectedTitle]);
       expect(screen.queryByRole("button", { name: "필터 초기화" })).toBeNull();
       // Nothing to choose, search or sort, but the count stays for the focus.
       expect(screen.queryByRole("searchbox")).toBeNull();
@@ -164,6 +168,18 @@ describe("the archive", () => {
           .getByRole("link", { name: koDictionary.home.viewAllArchive })
           .getAttribute("href"),
       ).toMatch(/^\/ko\/archive\/?$/);
+      expect(
+        screen
+          .getByRole("link", {
+            name: new RegExp(`^${koDictionary.topics.tech.label}`),
+          })
+          .getAttribute("href"),
+      ).toBe("/ko/archive/?topic=tech");
+      expect(
+        screen
+          .getByRole("link", { name: koDictionary.archive.browseSeriesCta })
+          .getAttribute("href"),
+      ).toBe("/ko/archive/?tab=series");
       cleanup();
     }
   });

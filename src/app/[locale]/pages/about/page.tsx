@@ -7,6 +7,7 @@ import { AboutView } from "@/components/ProfileViews";
 import { buildBreadcrumbJsonLd, buildPersonJsonLd } from "@/lib/safe-json-ld";
 import { buildLocalizedMetadata, resolveOgImageUrl } from "@/lib/seo";
 import {
+  getAuthorGithubUrl,
   getCachedAuthorConfig,
   getCachedImageManifest,
   getCachedLocaleBundle,
@@ -75,6 +76,7 @@ export default async function AboutPage({
         manifest={manifest}
         page={bundle.about}
         emailParts={author.antiHarvesting.emailParts}
+        githubUrl={getAuthorGithubUrl()}
         // The page data must not carry the dates of the studies either.
         experiences={bundle.experiences.filter(
           ({ track }) => track === "career",

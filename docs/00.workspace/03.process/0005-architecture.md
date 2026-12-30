@@ -1,10 +1,10 @@
 ---
 title: "Agent Governance Architecture Policy"
-version: "2.1.0"
+version: "2.2.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-18"
+updated: "2026-12-30"
 artifact_id: "WS-PRC-0005"
 scope:
   subject: "workspace"
@@ -88,9 +88,11 @@ Design Rules:
 3. Each artifact has one semantic owner and one executable owner.
 4. Generated outputs name their source and are reproducible.
 5. A cross-provider change needs parity evidence for every supported provider.
-6. Long-lived structure belongs to Architecture Descriptions and ADRs: workspace
-   development and verification under `docs/00.workspace/02.architecture/`,
-   site structure and delivery under `docs/02.architecture/`.
+6. Long-lived structure belongs to Architecture Descriptions and ADRs:
+   workspace systems and the implemented `buenhyden.github.io` baseline under
+   `docs/00.workspace/02.architecture/` (`WS-AD-####`, `WS-ADR-####`), and
+   in-flight site development design or product decisions under
+   `docs/02.architecture/` (`PROD-AD-####`, `PROD-ADR-####`).
 7. ADR supersession and retirement follow the
    [lifecycle policy](0002-document-lifecycle.md#retirement).
 8. Change-local design belongs in a Spec; the design system stays in
@@ -137,6 +139,11 @@ node scripts/validation/validate-document-profiles.mjs --check
 - `requires`: [공통 에이전트 거버넌스](../../../.agents/README.md) — shared agent entry and routing hub.
 - `requires`: [Agent Harness and Automation Policy](../../../.agents/governance/harness.md) — harness lifecycle and focused tests.
 - `defines`: [작업 시스템 구조 안내](../02.architecture/README.md) — workspace architecture descriptions and ADRs.
+- `related`: [Workspace Control Plane](../02.architecture/01.descriptions/0001-workspace-control-plane.md) — structural topology of the six-layer control plane.
+- `related`: [Multi-Provider Agent Runtime and Hook Architecture](../02.architecture/01.descriptions/0002-agent-runtime-and-hooks.md) — structural view of `.agents/` and the three provider projections.
+- `related`: [Provider-Neutral Agent Authority with Generated Native Projections](../02.architecture/02.decisions/0001-provider-neutral-agent-authority.md) — ADR recording generated projection authority.
+- `related`: [buenhyden.github.io Web Application Architecture](../02.architecture/01.descriptions/0005-buenhyden-web-application.md) — persistent baseline frontend, routing, and design-system architecture.
+- `related`: [buenhyden.github.io Content and Export Pipeline](../02.architecture/01.descriptions/0006-buenhyden-content-and-export-pipeline.md) — persistent baseline build-time content, media, SEO, and export pipeline.
 - `related`: [아키텍처 안내](../../02.architecture/README.md) — site architecture router.
 - `related`: [문서 템플릿 안내](../../99.templates/README.md) — Stage 99 profiles and templates.
 

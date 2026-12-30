@@ -1,10 +1,10 @@
 ---
 title: "검증 Runbook"
-version: "2.6.0"
+version: "2.7.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-25"
+updated: "2026-12-30"
 artifact_id: "WS-QUA-0001"
 scope:
   subject: "workspace"
@@ -52,9 +52,9 @@ Environment:
 
 ##### Unverified Conditions
 
-로컬 PASS는 GitHub 호스트 CI의 결과, Pages 배포, 실제 사이트 상태를 증명하지 않는다. 공급자의 native
-Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰한 명령, 종료 코드, 실행하지 않은 이유를
-소유 Task나 PR에 남기며, 확인하지 못한 항목은 제한으로 기록한다.
+로컬 PASS는 호스트 CI, Pages 배포, 실제 사이트 상태, 공급자의 native Hook 시행과 Skill 로딩을 증명하지
+않는다([품질 정책](0002-quality.md#evidence-rules), [환경 정책](../05.environment/0002-environment-charter.md#미지원미관측-경계)).
+관찰한 명령, 종료 코드, 실행하지 않은 이유를 소유 Task나 PR에 남기며, 확인하지 못한 항목은 제한으로 기록한다.
 
 #### 단계별 검증 매트릭스
 
@@ -70,7 +70,8 @@ Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰�
 
    | 관심사                    | 검사 명령                                                                                                                                                                                                                                                        |
    | :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | TypeScript·React 코드     | `npm run lint`, `npm run typecheck`, `npm run validate:public-copy`, `npm run test:unit`, `npm run test:integration`                                                                                                                                             |
+   | TypeScript·React·DS 코드  | `npm run lint` (`eslint .`, `hy-ds-guard --platform web`, `hy-ds-css ... --check`), `npm run typecheck`, `npm run validate:public-copy`, `npm run test:unit`, `npm run test:integration`                                                                         |
+   | 디자인 시스템 CSS 목록    | `npm run ds:css` (`src/app/design-system.txt` 재생성 후 `npm run lint`로 동기화 확인)                                                                                                                                                                            |
    | 콘텐츠·분류·구조·코퍼스   | `npm run validate:config-contracts`, `npm run validate:content-structure`, `npm run test:contracts`                                                                                                                                                              |
    | 초안 차단·저장소 경계     | `npm run validate:draft-guard:strict`, `npm run validate:boundary`                                                                                                                                                                                               |
    | Pages workflow 계약       | `npm run test:workflows`                                                                                                                                                                                                                                         |
@@ -89,7 +90,7 @@ Hook 시행과 Skill 로딩도 정적 검사로 증명되지 않는다. 관찰�
 3. 콘텐츠나 공개 표면이 바뀌면 `validate:config-contracts`, `validate:draft-guard:strict`,
    `validate:content-structure`, `validate:boundary`, `test:contracts`를 함께 실행한다. 발행 PR은 이 다섯 검사가 기본이다.
    실패하면 병합을 멈추고 소유자에게 넘긴다.
-4. 생성물(`src/generated/image-manifest.json`, `public/search-index.{ko,en}.json`, 정적 RSS·사이트맵)만 단독 갱신할 때는 `npm run prebuild`를 실행하고, 정적 빌드를 함께 수행할 때는 `npm run build`가 `prebuild`를 1회 자동 실행하므로 중복 호출 없이 `npm run build` → `npm run verify:export`로 고정점을 확인한다. 생성 결과를 손으로 고치지 않는다.
+4. 생성물(`src/generated/image-manifest.json`, `src/generated/story-manifest.json`, `public/search-index.{ko,en}.json`, 정적 RSS·사이트맵)만 단독 갱신할 때는 `npm run prebuild`를, `src/app/design-system.txt`는 `npm run ds:css`를 실행한다. 정적 빌드를 함께 수행할 때는 `npm run build`가 `prebuild`를 1회 자동 실행하므로 중복 호출 없이 `npm run build` → `npm run verify:export`로 고정점을 확인한다. 생성 결과를 손으로 고치지 않는다.
 5. 위험이 요구하면 composed 검사를 고른다. 실패한 단계와 로그를 기록한다.
 
    | 검사                    | 포함 내용                                                                                                                                                                            |
@@ -144,10 +145,11 @@ PASS로 읽지 않는다.
 
 ### 관련 문서
 
-- [품질 정책](0002-quality.md)
-- [승인 정책](0003-approval.md)
-- [환경 정책](../05.environment/0002-environment-charter.md)
-- [Git 작업 Runbook](../03.process/0006-git-workflow.md)
+- `requires`: [품질 정책](0002-quality.md) — 위험별 검사 선택, 리뷰 등급, CI 검사 배치, 증거 규칙.
+- `requires`: [승인 정책](0003-approval.md) — 설치, 병합, 배포, 보호 행위의 승인 경계.
+- `requires`: [환경 정책](../05.environment/0002-environment-charter.md) — Node·도구 판본과 미관측 경계.
+- `related`: [Git 작업 Runbook](../03.process/0006-git-workflow.md) — 커밋 전후 Git·PR 절차.
+- `related`: [Git·티어드 CI·릴리스 배포 아키텍처](../02.architecture/01.descriptions/0004-git-ci-and-release-delivery.md) — CI 단계별 검증 구조.
 
 ### 외부 근거
 

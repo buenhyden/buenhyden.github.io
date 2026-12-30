@@ -271,7 +271,10 @@ describe("the skill cards", () => {
       backlinks: { projects: [{}, {}], entries: [{}, {}, {}] },
     };
     render(<SkillsHubView {...common} skills={[skill] as never} />);
-    const card = screen.getByRole("link", { name: /기술.*설명/ });
+    const card = screen.getByRole("article");
+    expect(
+      within(card).getByRole("link", { name: "기술" }).getAttribute("href"),
+    ).toBe("/ko/pages/skills/ai/");
     expect(card.textContent).toContain(`${about.evidenceProjects} 2`);
     expect(card.textContent).toContain(`${about.evidenceEntries} 3`);
   });
