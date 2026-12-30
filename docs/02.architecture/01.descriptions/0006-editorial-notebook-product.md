@@ -1,6 +1,6 @@
 ---
 title: "Editorial Notebook Product Architecture"
-version: "2.5.0"
+version: "2.5.1"
 type: "sdlc/product-architecture-description"
 status: "active"
 owner: "architect"
@@ -157,8 +157,7 @@ flowchart TB
 
 Interfaces:
 
-Detailed route tables, component/design-system layers (`SurfacePrimitives.tsx`,
-`hy-ds-css` `@source "./design-system.txt"`), and build/export script contracts
+Detailed route tables, component/design-system layers (`hy-ds-css` `@source "./design-system.txt"`), and build/export script contracts
 (`build-content-media.mjs` -> `image-manifest.json` & `story-manifest.json`,
 `set-export-html-lang.mjs`, `verify-static-export.mjs`) are owned by
 [WS-AD-0005](../../00.workspace/02.architecture/01.descriptions/0005-buenhyden-web-application.md)

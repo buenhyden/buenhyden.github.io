@@ -2,10 +2,9 @@
 
 import React from "react";
 import Giscus from "@giscus/react";
-import { useDesignSystemTheme } from "@buenhyden/design-system";
+import { SurfacePanel, useDesignSystemTheme } from "@buenhyden/design-system";
 import type { LocaleCode } from "@/lib/content-loader";
 import type { GiscusConfig } from "@/lib/site-data";
-import { SurfacePanel } from "./SurfacePrimitives";
 
 export function GiscusComments({
   locale,

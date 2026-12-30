@@ -7,12 +7,15 @@ import { ArrowLeft } from "lucide-react";
 import {
   AppLink as Link,
   ArticleProse,
+  CompanionPanel,
   EditorialCallout,
+  LinkChip,
   MetadataSlipCard,
   OverlappingDeck,
   PrevNextBridge,
   READER_SIZES,
   ReadingToolbar,
+  RelatedLinkList,
   ScalableToc,
   SeriesDigestBox,
   SubpageParallaxStage,
@@ -26,6 +29,7 @@ import type {
   LocaleCode,
 } from "@/lib/content-loader";
 import { toVariant } from "@/lib/image-variant";
+import { relatedItems } from "@/lib/related-items";
 import type { SeriesPart } from "@/lib/series";
 import { resolveContextualStream, type StreamEntryStub } from "@/lib/streams";
 import { TOPIC_BANNER_IDS } from "@/lib/topics";
@@ -33,8 +37,6 @@ import type { GiscusConfig } from "@/lib/site-data";
 import { BlogEditorialAdSlot } from "./EditorialAdSlot";
 import { EntryCard, type CardEntry } from "./EntryCard";
 import { GiscusComments } from "./GiscusComments";
-import { RelatedLinks } from "./RelatedLinks";
-import { LinkChip, SurfacePanel } from "./SurfacePrimitives";
 
 const LazyTravelMaps = dynamic(() => import("./TravelMaps"), { ssr: false });
 
@@ -157,11 +159,6 @@ export function EntryReaderView({
   const { html, firstSectionEnd } = entry.rendered;
   const start = entry.topicBlock ? html.slice(0, firstSectionEnd) : html;
   const rest = html.slice(start.length);
-
-  const hasBacklinks =
-    entry.backlinks.projects.length > 0 ||
-    entry.backlinks.skills.length > 0 ||
-    entry.backlinks.experiences.length > 0;
 
   return (
     <article
@@ -411,40 +408,39 @@ export function EntryReaderView({
             )}
 
             {/* Bidirectional Backlinks (`entries <-> projects <-> skills <-> experiences`) */}
-            {hasBacklinks && (
-              <SurfacePanel className="space-y-4 text-xs">
-                <p className="text-xs font-semibold text-ink">
-                  {dict.reader.backlinksHeading}
-                </p>
-
-                {entry.backlinks.projects.length > 0 && (
-                  <div className="space-y-2 border-t border-rim pt-3">
-                    <p className="text-xs text-ink-muted">
-                      {dict.reader.relatedProjects}
-                    </p>
-                    <RelatedLinks items={entry.backlinks.projects} />
-                  </div>
-                )}
-
-                {entry.backlinks.skills.length > 0 && (
-                  <div className="space-y-2 border-t border-rim pt-3">
-                    <p className="text-xs text-ink-muted">
-                      {dict.reader.relatedSkills}
-                    </p>
-                    <RelatedLinks items={entry.backlinks.skills} wrap />
-                  </div>
-                )}
-
-                {entry.backlinks.experiences.length > 0 && (
-                  <div className="space-y-2 border-t border-rim pt-3">
-                    <p className="text-xs text-ink-muted">
-                      {dict.reader.relatedExperiences}
-                    </p>
-                    <RelatedLinks items={entry.backlinks.experiences} />
-                  </div>
-                )}
-              </SurfacePanel>
-            )}
+            <CompanionPanel
+              title={dict.reader.backlinksHeading}
+              sections={[
+                {
+                  heading: dict.reader.relatedProjects,
+                  content: entry.backlinks.projects.length > 0 && (
+                    <RelatedLinkList
+                      items={relatedItems(entry.backlinks.projects)}
+                      categoryTone={entry.topic}
+                    />
+                  ),
+                },
+                {
+                  heading: dict.reader.relatedSkills,
+                  content: entry.backlinks.skills.length > 0 && (
+                    <RelatedLinkList
+                      items={relatedItems(entry.backlinks.skills)}
+                      layout="wrap"
+                      categoryTone={entry.topic}
+                    />
+                  ),
+                },
+                {
+                  heading: dict.reader.relatedExperiences,
+                  content: entry.backlinks.experiences.length > 0 && (
+                    <RelatedLinkList
+                      items={relatedItems(entry.backlinks.experiences)}
+                      categoryTone={entry.topic}
+                    />
+                  ),
+                },
+              ]}
+            />
           </aside>
         </div>
       </OverlappingDeck>

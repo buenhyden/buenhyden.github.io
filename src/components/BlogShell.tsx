@@ -33,6 +33,7 @@ import {
   SiteFooterRoot,
   SiteFooterSitemapGroup,
   SiteFooterTopButton,
+  SurfacePanel,
   WebThemeProvider,
   useDesignSystemTheme,
   useSearchShortcut,
@@ -51,7 +52,6 @@ import {
 import { countText } from "@/lib/count-text";
 import { TOPIC_IDS } from "@/lib/topics";
 import { AdConsentControl } from "./AdConsent";
-import { SurfacePanel } from "./SurfacePrimitives";
 
 const THEME_STORAGE_KEY = "buenhyden-spatial-theme";
 const LOCALE_STORAGE_KEY = "buenhyden-locale";
@@ -96,7 +96,7 @@ function renderNavItem(item: NavItem) {
       description={item.subtitle}
       count={item.count}
       categoryTone={item.categoryTone}
-      className={item.muted ? "text-ink-secondary" : undefined}
+      muted={item.muted}
     >
       {item.label}
     </FloatingNavMenuItem>
@@ -435,7 +435,7 @@ function BlogShellInner({
       )}
       {group.items.map(renderNavItem)}
       {group.secondaryHeading && (
-        <FloatingNavMenuHeading className="mt-1 border-t border-rim pt-2">
+        <FloatingNavMenuHeading separated>
           {group.secondaryHeading}
         </FloatingNavMenuHeading>
       )}
