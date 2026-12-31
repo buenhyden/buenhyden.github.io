@@ -1,6 +1,6 @@
 ---
 title: "devops-implementer — DevOps & SRE"
-version: "1.4.2"
+version: "1.4.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -124,7 +124,7 @@ carrying the release evidence, the preview gate result, and the rollback notes;
 no external deployment happens under it without explicit approval.
 
 **Required inputs**: Architecture Description (`docs/00.workspace/02.architecture/01.descriptions/`, or `docs/02.architecture/01.descriptions/` for a design not implemented yet), bundle-local PLAN (`docs/03.specs/**/plan.md`).
-**Conditional inputs**: ADR (`docs/02.architecture/02.decisions/`), OPER (`docs/05.operations/02.policies/`), RUNBOOK (`docs/05.operations/03.runbooks/`).
+**Conditional inputs**: ADR (`docs/00.workspace/02.architecture/02.decisions/`, or `docs/02.architecture/02.decisions/` for a design not implemented yet), OPER (`docs/05.operations/02.policies/`), RUNBOOK (`docs/05.operations/03.runbooks/`).
 **Output alignment**: Deploy flow, secrets management, environment config, rollback procedure.
 
 #### Success Metrics

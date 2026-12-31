@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline"
-version: "1.1.3"
+version: "1.1.4"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -36,7 +36,9 @@ This document owns the persistent implemented build-time pipeline across
 design-system composition are owned by
 [WS-AD-0005](0005-buenhyden-web-application.md); CI/CD workflow staging and
 GitHub Pages deployment are owned by
-[WS-AD-0004](0004-git-ci-and-release-delivery.md).
+[WS-AD-0004](0004-git-ci-and-release-delivery.md). The structure answers
+`REQ-0006-FR-0001`, `REQ-0006-FR-0007` to `REQ-0006-FR-0010`,
+`REQ-0006-IF-0001` and `REQ-0006-IF-0004`.
 
 ## 내용 계약
 

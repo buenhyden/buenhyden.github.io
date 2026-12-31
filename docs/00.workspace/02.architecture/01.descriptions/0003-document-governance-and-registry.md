@@ -1,10 +1,10 @@
 ---
 title: "Registry-Driven Document Governance Architecture"
-version: "1.0.1"
+version: "1.1.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-AD-0003"
 layer: "architecture"
 scope:
@@ -121,7 +121,9 @@ Key boundaries:
    `WS-AD`, `proposed` for `WS-ADR`).
 2. **Maintenance**: Meaning changes on approved/active documents transition
    through `in-review` and bump `version`, `updated`, and affected `README.md`
-   indexes in the same change.
+   indexes in the same change. A baseline description that received an
+   [architecture promotion](../../03.process/0002-document-lifecycle.md#architecture-promotion)
+   keeps its state once the comparison review passed.
 3. **Package execution truth**: Inside Stage 03, only Tasks author execution
    state and evidence rows; Spec and Plan author approval and work units only.
    Package progress is derived dynamically by `audit-package-coherence.mjs` and

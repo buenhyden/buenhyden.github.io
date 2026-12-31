@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.5.0"
+version: "4.5.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -67,7 +67,9 @@ establishes no approval.
 Metadata follows the profile's transition graph. A change of meaning to an
 approved Spec, Plan or Requirement, or to an active Architecture Description,
 Guide, Runbook or Policy, returns it to `in-review` and needs a new approval.
-Wording and format fixes keep the current state. Update `version`, `updated`
+Wording and format fixes keep the current state, and so does a baseline
+description that received an [architecture promotion](#architecture-promotion)
+once its comparison review passed. Update `version`, `updated`
 and the affected stage README in the same change.
 
 An approved Spec or Plan returns to `in-review` in this order:
@@ -172,28 +174,79 @@ SPEC-0002, on 2026-12-16.
 ##### Architecture promotion
 
 `docs/02.architecture/` holds only designs that are not implemented yet;
-`docs/00.workspace/02.architecture/` holds only the structure that exists. A
-design moves when the Spec that implements it closes, and that Spec does not
-close before it. A partly implemented design moves in part and keeps the rest; a
-dropped design is removed, leaving at most its rejected choice.
+`docs/00.workspace/02.architecture/` holds only the structure that exists. The
+code and the settings show whether a design is implemented, not its status.
 
-A statement moves only when all three answers are yes: the current code or
-settings confirm it, a reader who does not know it would make a wrong change,
-and no other durable document or executable source already states it. Check it
-against the implementation, never against the document's status.
+A design moves before the Spec that implements it closes.
 
-| Content in `docs/02.architecture/`                                       | Where it goes                                                                                        |
-| :----------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
-| Components, boundaries, dependency directions, main flows                | The baseline description (`WS-AD-####`) of that subject; edit it instead of adding another           |
-| A decision in force                                                      | One row of the description's `Decisions in force` table, together with the exceptions the code makes |
-| A decision whose reason does not fit one row and that is hard to reverse | A new `WS-ADR-####`                                                                                  |
-| Product purpose, visual rules, site or taxonomy values, operating steps  | `PRODUCT.md`, `DESIGN.md`, `config/{site,taxonomy,schemas}/` or `docs/05.operations/`                |
-| Requirement mapping, review history, work records, superseded text       | Nowhere; Git history keeps them                                                                      |
+- A partly implemented design moves in part. The rest stays, an approved clause
+  that is not implemented included, and the design's first section names the part
+  of the baseline it will change.
+- A withdrawn design does not move. Only a choice that is likely to be proposed
+  again stays, as a rejected choice in the baseline description.
+- For work without a Spec package, the pull request body takes the place of the
+  Promotion Map and the promotion receipt.
 
-The move, the repointed consumers, the `Retired Documents` row and the deletion
-are one pull request, so no fact has two owners. Someone other than its author
-compares the removed bodies with the new text before the merge. A `PROD-`
-number is never used again.
+The site has its own baseline descriptions (`WS-AD-####`), apart from those of
+the workspace. When one grows too large to read, split it by component and keep
+one as the map of the whole.
+
+| Content of the design                                                                                                                                                                 | Where it goes                                                                                                                   |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------ |
+| Components, boundaries, dependencies, main flows                                                                                                                                      | Baseline description                                                                                                            |
+| Invariants, trust boundaries, what happens when an outside service fails or refuses, the repository that is the source, accepted risks, code that removes traces of an earlier design | Baseline description                                                                                                            |
+| A quality goal                                                                                                                                                                        | The goal to the Requirement; how the structure meets it to the quality section of the baseline description                      |
+| Constraints such as licence, host or budget, and the owner or operator of each part                                                                                                   | Scope and preconditions of the baseline description                                                                             |
+| A rule that operators or many files follow today                                                                                                                                      | The policy that owns the control (Stage 05 or `docs/00.workspace/`), with its reason and rejected choices                       |
+| Any other decision in force                                                                                                                                                           | A row of the baseline description or a `WS-ADR-####`, as below                                                                  |
+| The requirements this structure answers                                                                                                                                               | Their numbers in the scope of the baseline description                                                                          |
+| Procedures, checks, setting values                                                                                                                                                    | Stage 05 or the settings file that runs them                                                                                    |
+| Promised behavior, interfaces, data and content formats                                                                                                                               | The Requirement or the contract file (`PRODUCT.md`, `DESIGN.md`, `config/{site,taxonomy,schemas}/`), also in another repository |
+| A feature that is switched off on purpose                                                                                                                                             | The decision's row, with the condition to switch it on                                                                          |
+| Requirement mapping, review history, work records, superseded text                                                                                                                    | Nowhere; Git history keeps them                                                                                                 |
+
+A decision goes to the first place that fits:
+
+1. The policy that owns the control it sets, with the reason and the rejected
+   choices.
+2. A `WS-ADR-####`, when it is hard to reverse, binds several components,
+   protects a trust boundary or has parts that depend on each other.
+3. One row in the `Decisions in force` table of the baseline description: the
+   choice, the reason, the rejected choice and when to look at it again.
+
+A statement moves only when all three answers are yes; a rejected choice needs
+only the last two:
+
+1. Does it match the implementation? An exception in the code moves with its
+   principle.
+2. Does it limit later changes, or would someone who does not know it make a
+   wrong one?
+3. Is it missing from the current documents?
+
+The order is fixed:
+
+1. List the content with the table above in the Promotion Map, the deletion of
+   the design included.
+2. Compare each statement with the implementation; where they differ, settle
+   first which one is right.
+3. Write it anew in the form of the receiving document, by a Role that may write
+   there. A new `WS-ADR-####` is committed as `proposed` and accepted in a later
+   commit, on the operator's instruction, before the pull request merges. A
+   `PROD-` number is never used again.
+4. Repoint every consumer: documents, code and comments, tests, settings and path
+   lists, a check that reads the design first of all. The text of a closed Spec
+   or Task, an incident or the changelog stays; only its link becomes a number or
+   a current path.
+5. Someone who did not write the new text compares it with the design.
+6. Delete the design and update the index, as [Retirement](#retirement) says.
+7. Record the design's path and commit, the new documents, and what did not move
+   and why in the promotion receipt.
+
+One pull request carries all of it. Only when the consumers do not fit, split it:
+move the meaning, set the design to `superseded` and stop editing it, then
+repoint the consumers, then delete and record. The design must be on `dev` or
+`main` before it is deleted. Approval of the plan that names a deletion is
+approval of that deletion.
 
 #### 예외 처리 및 만료 규칙
 

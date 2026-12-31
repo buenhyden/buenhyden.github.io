@@ -1,6 +1,6 @@
 ---
 title: "아키텍처 결정 색인"
-version: "3.0.0"
+version: "3.0.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -58,8 +58,8 @@ Retired Documents:
 | :------------ | :------------------- | :------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
 | PROD-ADR-0102 | retired (2026-12-18) | `hy-business.web` (별도 비공개 저장소) | 선택형 반응 API(`api/`)를 `hy-business.web`으로 분리 이관함에 따라 이 저장소에서 종료됨 (`git-history-only`)                              |
 | PROD-ADR-0006 | retired (2026-12-31) | 없음                                   | 코딩 테스트 영역을 끝낸 기록. 다루던 폴더와 주소가 모두 없어져 옮긴 내용이 없음 (`git-history-only`)                                      |
-| PROD-ADR-0067 | retired (2026-12-31) | `WS-AD-0004`                           | 승인된 커밋에서 다시 빌드하고 이전 결과물을 배포하지 않는다는 결정 (`git-history-only`)                                                   |
-| PROD-ADR-0081 | retired (2026-12-31) | `WS-AD-0005`                           | 주제를 글 주소에 넣지 않고 없어진 주소는 404로 둔다는 결정. 지금과 다른 `/posts/` 주소와 렌더링 설명은 옮기지 않음 (`git-history-only`)   |
+| PROD-ADR-0067 | retired (2026-12-31) | `WS-ADR-0004`                          | 승인된 커밋에서 다시 빌드하고 이전 결과물을 배포하지 않는다는 결정 (`git-history-only`)                                                   |
+| PROD-ADR-0081 | retired (2026-12-31) | `WS-ADR-0005`                          | 주제를 글 주소에 넣지 않고 없어진 주소는 404로 둔다는 결정. 지금과 다른 `/posts/` 주소와 렌더링 설명은 옮기지 않음 (`git-history-only`)   |
 | PROD-ADR-0103 | retired (2026-12-18) | `hy-business.web` (별도 비공개 저장소) | 사업 사이트(`business-content/`, `config/business/`)를 `hy-business.web`으로 분리 이관함에 따라 이 저장소에서 종료됨 (`git-history-only`) |
 
 ##### Owners
