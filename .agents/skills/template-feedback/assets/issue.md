@@ -1,8 +1,8 @@
 ---
 title: "Issue Form: template-feedback"
-version: "0.1.0"
+version: "0.1.1"
 type: "governance/skill-reference"
-status: "draft"
+status: "active"
 owner: "doc-governor"
 updated: "2026-12-31"
 skill: "template-feedback"

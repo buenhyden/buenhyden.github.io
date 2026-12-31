@@ -1,6 +1,6 @@
 ---
 title: "Skill 라이브러리"
-version: "2.7.2"
+version: "2.7.3"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -77,7 +77,7 @@ Skill 본문의 승인·수용·증거·Task 같은 거버넌스 용어는
 | [test-design-patterns/](./test-design-patterns/)                       | 개발·QA·보안 지원     |
 | [vulnerability-patterns/](./vulnerability-patterns/)                   | 개발·QA·보안 지원     |
 
-초안(draft) Skill은 `template-feedback` 하나입니다.
+초안(draft) Skill은 현재 없습니다.
 
 평가의 대표 PASS 범위는 [평가 증거](../evaluations/README.md)와 그 결과 소유자가
 독립적으로 관리하며, 이 구성원 목록 전체가 평가됐다는 뜻이 아닙니다.
