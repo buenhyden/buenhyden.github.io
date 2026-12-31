@@ -1,10 +1,10 @@
 ---
 title: "Multi-Provider Agent Runtime and Hook Architecture"
-version: "1.0.1"
+version: "1.0.2"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-AD-0002"
 layer: "architecture"
 scope:
@@ -104,15 +104,15 @@ Key boundaries:
 
 #### 구성 요소와 인터페이스
 
-| Component                                                        | Responsibility                                                                               | Input / Output Interface                                              |
-| :--------------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
-| `.agents/{governance,roles,skills,knowledge,prompts,config}/`    | Canonical policies, role contracts, skills, vocabulary, prompt contracts, runtime registries | Authored Markdown & JSON; consumed by sessions and materializers      |
-| `scripts/setup/materialize-agent-provider-adapters.mjs`          | Generates `.claude/`, `.codex/`, `.agents/hooks.json`, and `.agents/agents/` from registries | CLI `--provider <claude\|codex\|antigravity>` and `--check` mode      |
-| `scripts/setup/materialize-skill-provider-links.mjs`             | Maintains `.claude/skills/*` symlinks to canonical `.agents/skills/*`                        | CLI `--check` parity verification                                     |
-| `scripts/ops/agent-hook-runtime.mjs` + `scripts/lib/runtime/`    | Shared hook engine: shell-call refusals, pre-edit write authority, session context, capture  | JSON hook stdin (`<= HOOK_INPUT_MAX_BYTES`, 1 MiB) -> hook decision   |
-| `scripts/ops/antigravity-hook.mjs`                               | Antigravity transport converting non-zero/timeout failures into explicit deny payloads       | Invoked from `.agents/` as `node ../scripts/ops/antigravity-hook.mjs` |
-| `scripts/ops/{admit-brief,session-capture,workspace-memory}.mjs` | Manual/hook helpers for brief admission, session capture, and non-authoritative memory       | Invoked by operators or observation hooks; never grants approval      |
-| `scripts/validation/validate-agent-imports.mjs`                  | Verifies layout, provider parity, timeout alignment, nested `AGENTS.md`/`CLAUDE.md` shims    | Deterministic exit 0/non-zero static gate                             |
+| Component                                                                          | Responsibility                                                                                                     | Input / Output Interface                                              |
+| :--------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
+| `.agents/{governance,roles,skills,knowledge,prompts,config}/`                      | Canonical policies, role contracts, skills, vocabulary, prompt contracts, runtime registries                       | Authored Markdown & JSON; consumed by sessions and materializers      |
+| `scripts/setup/materialize-agent-provider-adapters.mjs`                            | Generates `.claude/`, `.codex/`, `.agents/hooks.json`, and `.agents/agents/` from registries                       | CLI `--provider <claude\|codex\|antigravity>` and `--check` mode      |
+| `scripts/setup/materialize-skill-provider-links.mjs`                               | Maintains `.claude/skills/*` symlinks to canonical `.agents/skills/*`                                              | CLI `--check` parity verification                                     |
+| `scripts/ops/agent-hook-runtime.mjs` + `scripts/lib/runtime/`                      | Shared hook engine: shell-call refusals, pre-edit write authority, session context, capture                        | JSON hook stdin (`<= HOOK_INPUT_MAX_BYTES`, 1 MiB) -> hook decision   |
+| `scripts/ops/antigravity-hook.mjs`                                                 | Antigravity transport converting non-zero/timeout failures into explicit deny payloads                             | Invoked from `.agents/` as `node ../scripts/ops/antigravity-hook.mjs` |
+| `scripts/ops/{admit-brief,session-capture,template-feedback,workspace-memory}.mjs` | Manual/hook helpers for brief admission, session capture, the weekly template report, and non-authoritative memory | Invoked by operators or observation hooks; never grants approval      |
+| `scripts/validation/validate-agent-imports.mjs`                                    | Verifies layout, provider parity, timeout alignment, nested `AGENTS.md`/`CLAUDE.md` shims                          | Deterministic exit 0/non-zero static gate                             |
 
 Delivery contract per capability in `hook-capability-registry.json`:
 
