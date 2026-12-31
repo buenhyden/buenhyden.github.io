@@ -1,8 +1,8 @@
 ---
 title: "문서 절차의 빈칸 정리 계획"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/plan"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-31"
 artifact_id: "SPEC-0015-PLAN-0001"
@@ -11,6 +11,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
+adoption: "Approved by the operator on 2026-12-31: SPEC-0015의 Spec과 Plan을 승인된 것으로 기록하고 로컬 브랜치에서 고치고 커밋"
 ---
 
 # 문서 절차의 빈칸 정리 계획

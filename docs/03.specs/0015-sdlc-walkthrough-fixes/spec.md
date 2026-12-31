@@ -1,8 +1,8 @@
 ---
 title: "문서 절차의 빈칸 정리"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/spec"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-31"
 artifact_id: "SPEC-0015"
@@ -10,6 +10,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
+adoption: "Approved by the operator on 2026-12-31: SPEC-0015의 Spec과 Plan을 승인된 것으로 기록하고 로컬 브랜치에서 고치고 커밋"
 ---
 
 # 문서 절차의 빈칸 정리
@@ -117,7 +118,7 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 
 ### 확인 기준
 
-필수 기준 다섯 개의 증거가 Task에 있고 운영자가 수용해야 완료입니다. 이 문서의 `draft` 상태는 아무 작업도 승인하지 않습니다.
+필수 기준 다섯 개의 증거가 Task에 있고 운영자가 수용해야 완료입니다. 이 문서의 승인은 푸시, PR, 병합을 승인하지 않습니다.
 
 ## 관계와 출처
 

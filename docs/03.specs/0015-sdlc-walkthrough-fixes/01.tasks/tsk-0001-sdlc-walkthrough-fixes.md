@@ -1,17 +1,18 @@
 ---
 title: "문서 절차의 빈칸 정리 실행"
-version: "0.1.0"
+version: "0.2.0"
 type: "sdlc/task"
-status: "draft"
+status: "ready"
 owner: "doc-governor"
 updated: "2026-12-31"
 artifact_id: "SPEC-0015-TSK-0001"
 parent_ids: ["SPEC-0015-PLAN-0001"]
 layer: "specs"
-lifecycle: "draft"
+lifecycle: "active"
 scope:
   subject: "workspace"
   layer: "workspace"
+adoption: "Approved by the operator on 2026-12-31: SPEC-0015의 Spec과 Plan을 승인된 것으로 기록하고 로컬 브랜치에서 고치고 커밋"
 ---
 
 # 문서 절차의 빈칸 정리 실행
@@ -31,7 +32,7 @@ SPEC-0015의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 ### 입력과 전제
 
 - 기준 커밋: `70778ec234` (`dev`)
-- 승인: 운영자의 2026-12-31 지시로 이 묶음의 초안만 씁니다. Spec과 Plan의 승인, 구현, 푸시와 PR은 아직 받지 않았습니다.
+- 승인: 운영자의 2026-12-31 지시 "SPEC-0015의 Spec과 Plan을 승인된 것으로 기록하고, 그 내용대로 로컬 브랜치 docs/sdlc-walkthrough-fixes에서 고치고 커밋". 푸시와 PR은 포함하지 않습니다.
 
 ### 본문과 규칙
 
@@ -49,7 +50,7 @@ SPEC-0015의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Blockers and Decisions
 
-Spec과 Plan의 승인을 기다립니다. 승인을 받으면 시작합니다.
+2026-12-31에 운영자가 Spec과 Plan을 승인했습니다. 막는 것은 없습니다.
 
 #### Verification Evidence
 
@@ -93,7 +94,7 @@ Spec과 Plan의 승인을 기다립니다. 승인을 받으면 시작합니다.
 
 ##### Next Owner
 
-운영자가 Spec과 Plan을 승인하면 `doc-governor`가 첫 작업 단위를 시작합니다.
+`doc-governor`가 첫 작업 단위를 시작합니다.
 
 ## 적용과 확인
 
