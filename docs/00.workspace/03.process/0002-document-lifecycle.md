@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.8.0"
+version: "4.9.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -101,6 +101,10 @@ flowchart LR
 ![State diagram: a change of meaning moves an approved document to in-review and blocks its open work; when the review ends the document is approved again and the work resumes or, after a refusal, may be cancelled](../02.architecture/03.diagrams/approved-document-revision.svg)
 
 <!-- DIAGRAM:END -->
+
+A `design.md` takes the same way when a border, an interface or a `DEC` decision
+changes before the work is done, and its Spec goes with it. A small difference
+from the design is written only in the Task.
 
 The upper row is the document and the lower row its open work. They change
 together: work stops when the review starts and resumes only after it ends, with
@@ -245,7 +249,7 @@ The order is fixed:
 2. Compare each statement with the implementation; where they differ, settle
    first which one is right.
 3. Write it anew in the form of the receiving document, by a Role that may write
-   there. A new `WS-ADR-####` is committed as `proposed` and accepted in a later
+   there. A new `WS-ADR-####` is committed as `draft` and set to `active` in a later
    commit, on the operator's instruction, before the pull request merges.
 4. Repoint every consumer: documents, code and comments, tests, settings and path
    lists, a check that reads the design first of all. The text of a closed Spec

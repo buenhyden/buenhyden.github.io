@@ -1,10 +1,10 @@
 ---
 title: "감사 참조 색인"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 layer: "references"
 scope:
   subject: "workspace"
@@ -65,7 +65,7 @@ Active Documents:
 
 ### 확인 기준
 
-패키지 프로필의 상태는 `draft`, `in-review`, `published`, `superseded`, `retired`입니다.
+패키지 프로필의 상태는 `draft`, `in-review`, `published`, `superseded`입니다.
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check

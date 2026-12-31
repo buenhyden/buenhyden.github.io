@@ -1,6 +1,6 @@
 ---
 title: "사고 기록 색인"
-version: "2.2.0"
+version: "2.3.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -49,8 +49,8 @@ Retired Documents:
 
 ##### Owners
 
-Incident는 `inc-<year>-####`, Postmortem은 `inc-<year>-####-PM` ID를 가집니다. 번호는 해마다 `0001`에서 시작합니다. Incident는 `detected`, `investigating`,
-`mitigated`, `resolved` 상태를, Postmortem은 `draft`, `in-review`, `published` 상태를 씁니다. 시간은 UTC 오프셋을 가진
+Incident는 `inc-<year>-####`, Postmortem은 `inc-<year>-####-PM` ID를 가집니다. 번호는 해마다 `0001`에서 시작합니다. Incident는 `open`, `investigating`,
+`mitigated`, `resolved`, `closed` 상태를, Postmortem은 `draft`, `in-review`, `published`, `superseded` 상태를 씁니다. 시간은 UTC 오프셋을 가진
 ISO 8601로 적고, 모르는 원인은 모른다고 남깁니다.
 
 - [사고 템플릿](../../99.templates/02.templates/05.operations/incident.template.md)
@@ -68,7 +68,7 @@ ISO 8601로 적고, 모르는 원인은 모른다고 남깁니다.
 
 ### 확인 기준
 
-사고와 사후 분석은 `resolved`와 `published`가 되고 조치가 닫힌 뒤 한 묶음으로 단계를 떠납니다.
+사고는 회복되면 `resolved`, 사후 분석이 `published`가 되고 조치가 모두 닫히면 `closed`입니다. 그 뒤 한 묶음으로 단계를 떠납니다.
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check

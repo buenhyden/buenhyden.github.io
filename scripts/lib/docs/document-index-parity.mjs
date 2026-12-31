@@ -15,7 +15,7 @@ const registry = JSON.parse(
 // status as its own part, the parts separated by ` — `. A status cell of an older table
 // still matches.
 const statusPattern =
-  /(?:\||—)\s*(draft|review|in-review|approved|active|completed|blocked|cancelled|proposed|accepted|superseded|rejected|deprecated|retired|ready|in-progress|detected|investigating|open|mitigated|resolved)\s*(?:\||—)/iu;
+  /(?:\||—)\s*(draft|review|in-review|approved|active|completed|blocked|cancelled|proposed|accepted|superseded|rejected|deprecated|retired|ready|in-progress|investigating|open|mitigated|resolved|closed|published)\s*(?:\||—)/iu;
 const wikiTargetPattern = /\[\[([^\]#]+?\.md)(?:\\?\|[^\]]*)?\]\]/u;
 const markdownTargetPattern = /(?<!!)\[[^\]]+\]\(([^)]+?\.md)\)/u;
 const identifierPattern =

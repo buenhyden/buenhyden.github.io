@@ -192,6 +192,40 @@ describe("lifecycle steps of a commit range", { timeout: 30_000 }, () => {
     expect(reasons(base)).toContain("sdlc/task status (none) is not allowed");
   });
 
+  it("decides a state removed since by the graph of its own commit", () => {
+    const task = registry.profiles.find((p: any) => p.id === "sdlc/task");
+    const file = path.join(root, "docs/99.templates/registry.json");
+    mkdirSync(path.dirname(file), { recursive: true });
+    const earlier = {
+      ...task,
+      lifecycle: {
+        ...task.lifecycle,
+        allowed: [...task.lifecycle.allowed, "waiting"],
+        transitions: [
+          ...task.lifecycle.transitions,
+          { from: "waiting", to: "ready" },
+        ],
+      },
+    };
+    writeFileSync(file, JSON.stringify({ profiles: [earlier] }));
+    base = commit("waiting");
+    commit("ready");
+    writeFileSync(file, JSON.stringify({ profiles: [task] }));
+    commit("in-progress");
+    expect(reasons(base)).toEqual([]);
+
+    // The earlier graph had no such step, and no graph had the last state.
+    writeFileSync(file, JSON.stringify({ profiles: [earlier] }));
+    base = commit("waiting");
+    commit("completed");
+    expect(reasons(base)).toEqual([
+      "sdlc/task transition waiting -> completed is not permitted",
+    ]);
+    base = git(["rev-parse", "HEAD"]).trim();
+    commit("unknown");
+    expect(reasons(base)).toContain("sdlc/task status unknown is not allowed");
+  });
+
   it("accepts a status that moves into the Execution Items table", () => {
     commit(null, items("completed", "in-progress"));
     commit(null, items("completed", "completed"));

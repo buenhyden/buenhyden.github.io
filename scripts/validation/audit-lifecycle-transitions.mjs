@@ -662,6 +662,16 @@ export function recordedHistories(context, base, { runGit = git } = {}) {
     }
   }
   blobs.prefetch(steps.flatMap(({ before, after }) => [...before, after]));
+  const lifecycleAt = (commit, profileId) => {
+    const registry = blobs.read(`${commit}:${REGISTRY_PATH}`, {
+      allowFailure: true,
+    });
+    return (
+      registry &&
+      JSON.parse(registry).profiles.find(({ id }) => id === profileId)
+        ?.lifecycle
+    );
+  };
   const artifactOf = (text) => /^artifact_id:.*$/mu.exec(text)?.[0];
   const histories = [];
   for (const { path: filePath, before, after, merge, unseen } of steps) {
@@ -681,10 +691,21 @@ export function recordedHistories(context, base, { runGit = git } = {}) {
         (candidate) => candidate && profileIdOf(context, filePath, candidate),
       )
       .find(Boolean);
-    const lifecycle = lifecycles.get(profileId);
-    if (!lifecycle?.allowed?.length) continue;
     const read = (candidate) =>
       stateOf(context, filePath, profileId, candidate);
+    // The current graph decides every state it still has. A step that touches a
+    // state removed since is decided by the graph of the commit that made it.
+    const current = lifecycles.get(profileId);
+    const removedState =
+      current?.allowed?.length &&
+      [text, ...parentTexts].some((candidate) => {
+        const { state } = read(candidate);
+        return state !== "(none)" && !current.allowed.includes(state);
+      });
+    const lifecycle =
+      (removedState && lifecycleAt(after.split(":", 1)[0], profileId)) ||
+      current;
+    if (!lifecycle?.allowed?.length) continue;
     const fork = () => {
       const commit = runGit(["merge-base", "--octopus", ...merge], {
         allowFailure: true,
@@ -696,6 +717,7 @@ export function recordedHistories(context, base, { runGit = git } = {}) {
     histories.push({
       path: filePath,
       profileId,
+      lifecycle,
       ...stepSequence(lifecycle, parentTexts.map(read), read(text), {
         unseen,
         fork: merge ? fork : undefined,

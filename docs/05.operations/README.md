@@ -1,10 +1,10 @@
 ---
 title: "운영 문서 안내"
-version: "2.5.0"
+version: "2.6.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 layer: "operations"
 scope:
   subject: "workspace"
@@ -52,7 +52,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 운영 문서는 네 종류이며 하위 폴더마다 하나의 종류를 소유합니다. Guide(`GDE-####`), Policy(`POL-####`),
 Runbook(`RUN-####`)은 `draft`, `in-review`, `active`, `deprecated`, `superseded`, `retired` 상태를 쓰고,
-Incident는 `detected`, `investigating`, `mitigated`, `resolved`, Postmortem은 `draft`, `in-review`, `published` 상태를 씁니다.
+Incident는 `open`, `investigating`, `mitigated`, `resolved`, `closed`, Postmortem은 `draft`, `in-review`, `published`, `superseded` 상태를 씁니다.
 
 - [템플릿](../99.templates/README.md)
 

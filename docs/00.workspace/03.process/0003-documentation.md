@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.8.0"
+version: "3.9.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -109,8 +109,9 @@ decides what moves where before the package is removed. Stage number 02 and the
 A Requirement owns stakeholder, functional, nonfunctional and interface needs.
 An Architecture Description covers context, boundaries, responsibilities and
 the views a reader needs, following arc42 and C4 in proportion. An ADR records
-one consequential choice and its alternatives; an accepted ADR is superseded by
-a new ADR, never rewritten. A Guide states one reader need, a Policy states
+one consequential choice and its alternatives; an active ADR is superseded by
+a new ADR, never rewritten. A choice that was not taken is a rejected alternative
+of the one that was, not a record of its own. A Guide states one reader need, a Policy states
 obligations and exceptions, and a Runbook owns a repeatable command sequence
 with its stop conditions and recovery. An Incident records observed impact; a
 Postmortem is blameless and gives every action an owner. Stage 90 records are

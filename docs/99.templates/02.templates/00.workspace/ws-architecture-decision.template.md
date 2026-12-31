@@ -2,7 +2,7 @@
 title: "{{TITLE}}"
 version: "0.1.0"
 type: "governance/workspace-architecture-decision"
-status: "proposed"
+status: "draft"
 owner: "{{OWNER}}"
 updated: "2026-11-22"
 artifact_id: "{{ARTIFACT_ID}}"

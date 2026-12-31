@@ -837,8 +837,9 @@ export function validateDocument(input, templateMode) {
   if (
     !templateMode &&
     profile.id === "operation/incident" &&
-    parsed.frontmatter.status === "resolved" &&
-    profile.frontmatter.required_by_status?.resolved?.includes("resolved_at")
+    profile.frontmatter.required_by_status?.[
+      parsed.frontmatter.status
+    ]?.includes("resolved_at")
   ) {
     findings.push(
       ...incidentClosureProblems(parsed).map((message) =>

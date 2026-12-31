@@ -1,6 +1,6 @@
 ---
 title: "Registry-Driven Document Governance Architecture"
-version: "1.2.0"
+version: "1.3.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -99,7 +99,7 @@ Key boundaries:
 1. **Creation**: Author selects the existing owner or resolves one unique
    Registry profile, assigns the next unused ordinal (`max(active, retired) + 1`),
    and starts in a declared `lifecycle.entry` state (for example `draft` for
-   `WS-AD`, `proposed` for `WS-ADR`).
+   `WS-AD` and `WS-ADR`).
 2. **Maintenance**: Meaning changes on approved/active documents transition
    through `in-review` and bump `version`, `updated`, and affected `README.md`
    indexes in the same change. A baseline description that received an

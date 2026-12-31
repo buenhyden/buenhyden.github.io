@@ -7,7 +7,6 @@ owner: "{{OWNER}}"
 updated: "2026-11-22"
 artifact_id: "{{ARTIFACT_ID}}"
 layer: "specs"
-lifecycle: "draft"
 scope:
   subject: "{{SCOPE_SUBJECT}}"
   layer: "{{SCOPE_LAYER}}"
