@@ -1,6 +1,6 @@
 ---
 title: "Workspace Control Plane and Repository Topology"
-version: "1.1.0"
+version: "1.2.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -64,7 +64,7 @@ so no rule is authored in two layers at once:
 | :--------------------- | :----------------------------------------------------------- | :------------------------------------------------------------------------ |
 | `W` Workspace          | Shared work policies, glossary, and workspace architecture   | `docs/00.workspace/`                                                      |
 | `P` Current Product    | Durable site requirements, operations, product & design spec | `docs/01.requirements/`, `docs/05.operations/`, `PRODUCT.md`, `DESIGN.md` |
-| `R` Request and Change | Open change contracts, plans, tasks, and active site design  | `docs/03.specs/`, `docs/02.architecture/`                                 |
+| `R` Request and Change | Open change contracts, plans, tasks, and unbuilt designs     | `docs/03.specs/`                                                          |
 | `A` Actor and Runtime  | Agent entry, roles, skills, prompts, and provider adapters   | `.agents/`, `.claude/`, `.codex/`                                         |
 | `I` Enforcement        | Static validators, hooks, tests, and GitHub Actions CI/CD    | `scripts/`, `tests/`, `.husky/`, `.github/`                               |
 | `T` Document Form      | Profiles, schemas, templates, and stable identifier rules    | `docs/99.templates/`                                                      |
@@ -75,22 +75,22 @@ private products (`hy-business.web` assets such as `business-content/`,
 
 #### 구성 요소와 인터페이스
 
-| Top-Level Root                    | Role in Workspace Topology                                                                            | Owning Entry / Interface                                   |
-| :-------------------------------- | :---------------------------------------------------------------------------------------------------- | :--------------------------------------------------------- |
-| `src/`                            | Next.js App Router static site application and `src/app/design-system.txt` generated stylesheet list  | `src/AGENTS.md` + `CLAUDE.md` shim                         |
-| `config/`                         | Typed site config (`site/`), taxonomy/DRP (`taxonomy/`), JSON schemas (`schemas/`), templates         | Root `AGENTS.md`; validated by `validate:config-contracts` |
-| `content/`                        | Published bilingual Markdown corpus (`entries/`, `topics/`, `series/`, `pages/`); no `AGENTS.md`      | Publication Roles in `.agents/governance/scopes.md`        |
-| `public/`                         | Static public assets (`images/`, `root-files/`, generated search/RSS/sitemap outputs)                 | Root `AGENTS.md`; audited by `verify:export`               |
-| `scripts/`                        | Prebuild media/SEO/search generators, export audit, governance validators, hook runtime, setup        | `scripts/AGENTS.md` + `CLAUDE.md` shim                     |
-| `tests/`                          | Contract, unit, integration, and Playwright static-export E2E suites                                  | `tests/AGENTS.md` + `CLAUDE.md` shim                       |
-| `docs/`                           | Governed workspace policies (00), product requirements/design/specs/ops (01–05), refs (90), form (99) | `docs/AGENTS.md` + per-stage `AGENTS.md`/`CLAUDE.md`       |
-| `.agents/`, `.claude/`, `.codex/` | Canonical agent authority and thin native provider projections                                        | Root `AGENTS.md`, `CLAUDE.md`, `.agents/README.md`         |
-| `.github/`, `.husky/`             | Tiered CI, Pages delivery, Release Please, and local Git hygiene hooks                                | `WS-PRC-0004`, `WS-QUA-0002`                               |
-| `.workspace/` (ignored)           | Untracked local scratch surface; grants no authority and holds no Task evidence or secrets            | `WS-PRJ-0001`, `WS-MNT-0001`                               |
+| Top-Level Root                    | Role in Workspace Topology                                                                                           | Owning Entry / Interface                                   |
+| :-------------------------------- | :------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------- |
+| `src/`                            | Next.js App Router static site application and `src/app/design-system.txt` generated stylesheet list                 | `src/AGENTS.md` + `CLAUDE.md` shim                         |
+| `config/`                         | Typed site config (`site/`), taxonomy/DRP (`taxonomy/`), JSON schemas (`schemas/`), templates                        | Root `AGENTS.md`; validated by `validate:config-contracts` |
+| `content/`                        | Published bilingual Markdown corpus (`entries/`, `topics/`, `series/`, `pages/`); no `AGENTS.md`                     | Publication Roles in `.agents/governance/scopes.md`        |
+| `public/`                         | Static public assets (`images/`, `root-files/`, generated search/RSS/sitemap outputs)                                | Root `AGENTS.md`; audited by `verify:export`               |
+| `scripts/`                        | Prebuild media/SEO/search generators, export audit, governance validators, hook runtime, setup                       | `scripts/AGENTS.md` + `CLAUDE.md` shim                     |
+| `tests/`                          | Contract, unit, integration, and Playwright static-export E2E suites                                                 | `tests/AGENTS.md` + `CLAUDE.md` shim                       |
+| `docs/`                           | Governed workspace policies (00), product requirements (01), specs with designs (03), ops (05), refs (90), form (99) | `docs/AGENTS.md` + per-stage `AGENTS.md`/`CLAUDE.md`       |
+| `.agents/`, `.claude/`, `.codex/` | Canonical agent authority and thin native provider projections                                                       | Root `AGENTS.md`, `CLAUDE.md`, `.agents/README.md`         |
+| `.github/`, `.husky/`             | Tiered CI, Pages delivery, Release Please, and local Git hygiene hooks                                               | `WS-PRC-0004`, `WS-QUA-0002`                               |
+| `.workspace/` (ignored)           | Untracked local scratch surface; grants no authority and holds no Task evidence or secrets                           | `WS-PRJ-0001`, `WS-MNT-0001`                               |
 
 Working roots with dedicated `AGENTS.md` and `@AGENTS.md` `CLAUDE.md` shims are
 `src/`, `scripts/`, `tests/`, `docs/`, and documentation stages `01.requirements`,
-`02.architecture`, `03.specs`, `05.operations`, `90.references`, and
+`03.specs`, `05.operations`, `90.references`, and
 `99.templates`. `content/` intentionally carries no `AGENTS.md` because the site
 build ingests Markdown files under it as published content.
 

@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.9.0"
+version: "4.10.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -27,7 +27,7 @@ supersede or retire documents under `docs/`.
 
 ### 책임과 적용 범위
 
-It applies to governed documents in Stages 01, 02, 03, 05 and 90. Stage 00 and
+It applies to governed documents in Stages 01, 03, 05 and 90. Stage 00 and
 Stage 99 stay in place as policy and shape authorities. A release is not a
 document lifecycle event: tags, GitHub Releases and Pages deployment are owned
 by the [Git policy](0004-git.md#release-tags), and no document state mirrors
@@ -103,8 +103,9 @@ flowchart LR
 <!-- DIAGRAM:END -->
 
 A `design.md` takes the same way when a border, an interface or a `DEC` decision
-changes before the work is done, and its Spec goes with it. A small difference
-from the design is written only in the Task.
+changes before the work is done. Its Spec goes with it, and so does the Plan when
+its work units or checks change. A small difference from the design is written
+only in the Task.
 
 The upper row is the document and the lower row its open work. They change
 together: work stops when the review starts and resumes only after it ends, with
@@ -123,7 +124,7 @@ it with an edit or retires it.
 
 ##### Current form only
 
-Stages 01, 02 and 03 use the form the current Registry binds. A form change
+Stages 01 and 03 use the form the current Registry binds. A form change
 updates its readers and writers in the same change; committed evidence rows are
 never rewritten to match a new form.
 
@@ -192,15 +193,19 @@ builds it; `docs/00.workspace/02.architecture/` holds only the structure that
 exists. The code and the settings show whether a design is implemented, not its
 status.
 
-The operator approves a design with its Spec and before the Plan. No Task starts
+The operator approves a design with its Spec, before approving the Plan. No Task starts
 on a design that is not approved. The outcome moves before the package closes;
 the design stays as it was approved and leaves with the package.
 
-- A partly implemented design moves in part. An approved part that is not built
-  goes into the `design.md` of the package that will build it.
+- A partly implemented design moves in part. Before the package closes, its Spec
+  drops the criteria that were not built and is approved again. A part that is
+  still wanted goes into the `design.md` of the package that will build it, opened
+  as a `draft` when there is none; any other part is withdrawn.
 - Several Specs may use one design. It stays in the package of the first Spec,
   and the others name it by its ID. That package is deleted only after the last
-  of them is implemented.
+  of them is implemented or cancelled. A later Spec that has to change the design
+  after the first package is completed writes the changed design in its own
+  `design.md`.
 - A withdrawn design does not move. Only a choice that is likely to be proposed
   again stays, as a rejected choice in the baseline description.
 - For work without a Spec package, the pull request body takes the place of the

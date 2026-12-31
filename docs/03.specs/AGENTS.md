@@ -1,6 +1,6 @@
 ---
 title: "AGENTS — docs/03.specs"
-version: "1.6.0"
+version: "1.7.0"
 type: "common/agents-entry"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -74,7 +74,7 @@ Skills:
 
 ##### Execution
 
-- Every Spec answers under `Overview` › `Design` whether it needs a design, by the Decision Test of the [architecture policy](../00.workspace/03.process/0005-architecture.md): a link to `design.md` and the decisions it uses, the ID of another package's design, or `None:` with the reason. The operator approves a design with its Spec and before the Plan.
+- Every Spec answers under `Overview` › `Design` whether it needs a design, by the Decision Test of the [architecture policy](../00.workspace/03.process/0005-architecture.md): a link to `design.md` and the decisions it uses, the ID of another package's design, or `None:` with the reason. The operator approves a design with its Spec, before approving the Plan.
 - A new package uses the current form: a Task's Evidence table sits under `Verification Evidence` › `Results` with the columns `Evidence ID | Criteria | Work Unit | Method | Input | Tool and Config | Command | Exit | Result | Location | Required | Resolves`, and criterion decisions go in its Criterion Acceptance table (`Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To`) under `Acceptance Decision` › `Criterion Decisions`.
 - Write `accepted` in a Criterion Acceptance row only on the operator's explicit instruction, and name that instruction in the Decision (Basis in the earlier form). The row is a proposal until the operator merges the pull request that carries it.
 - Task status moves `draft` → `ready` → `in-progress` → `completed`, or `ready` → `completed` when the work finishes in one change; `ready` or `in-progress` may stop at `blocked` and return, and `blocked` may end in `completed`. While an approved Spec or Plan is back in `in-review`, its `ready` and `in-progress` Tasks and items are `blocked`, as the [lifecycle policy](../00.workspace/03.process/0002-document-lifecycle.md#maintenance) sets. `cancelled` needs the Task's recorded cancellation row under `Execution Log` › `Blockers and Decisions`. A multi-item Task keeps its Execution Items table under `Execution Log` › `Work Performed` and no frontmatter status. Record actual commands and results, including failures and checks not run.

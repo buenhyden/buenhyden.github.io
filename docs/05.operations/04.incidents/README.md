@@ -1,6 +1,6 @@
 ---
 title: "사고 기록 색인"
-version: "2.3.0"
+version: "2.4.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -68,7 +68,7 @@ ISO 8601로 적고, 모르는 원인은 모른다고 남깁니다.
 
 ### 확인 기준
 
-사고는 회복되면 `resolved`, 사후 분석이 `published`가 되고 조치가 모두 닫히면 `closed`입니다. 그 뒤 한 묶음으로 단계를 떠납니다.
+사고는 회복되면 `resolved`, 사후 분석이 `published`가 되고 조치가 모두 닫히고 되풀이할 규칙을 정책이나 실행 절차로 옮기면 `closed`입니다. 그 뒤 한 묶음으로 단계를 떠납니다.
 
 ```bash
 node scripts/validation/validate-document-profiles.mjs --check

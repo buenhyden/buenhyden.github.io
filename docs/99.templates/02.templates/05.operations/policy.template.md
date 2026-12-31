@@ -44,7 +44,7 @@ scope:
 
 ##### Requirements
 
-<!-- 작성 안내: 규칙마다 한 행을 쓴다. Requirement에는 허용·금지·필수를 밝히고, Enforcement에는 실제 강제 지점 또는 `수동`, Evidence에는 확인 방법 또는 `none`을 적습니다. 대문자 MUST, SHOULD, MAY를 쓰면 RFC 2119·8174(BCP 14) 사용을 본문에 선언합니다. 낱말의 강도는 권한을 만들지 않습니다. -->
+<!-- 작성 안내: 규칙마다 한 행을 씁니다. Requirement에는 허용·금지·필수를 밝히고, Enforcement에는 실제 강제 지점 또는 `수동`, Evidence에는 확인 방법 또는 `none`을 적습니다. 대문자 MUST, SHOULD, MAY를 쓰면 RFC 2119·8174(BCP 14) 사용을 본문에 선언합니다. 낱말의 강도는 권한을 만들지 않습니다. -->
 
 | Rule ID     | Condition     | Requirement     | Enforcement     | Evidence     |
 | ----------- | ------------- | --------------- | --------------- | ------------ |

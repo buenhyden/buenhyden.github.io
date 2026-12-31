@@ -60,7 +60,7 @@ scope:
 
 ##### Functional Requirements
 
-<!-- 작성 안내: 해결책과 무관한 필요 하나를 전체 번호 `REQ-####-FR-####`로 한 행에 적습니다. 인터페이스는 그것을 소유한 FR이나 NFR을 키로 interface_refs에 적습니다. 해당하는 인터페이스가 없으면 이 선택 항목을 뺀다. 새 IF 번호는 만들지 않습니다. Rationale에는 필요한 이유, Acceptance에는 판정할 수 있는 조건을 적고, Priority는 must, should, could 가운데 하나로 적습니다. 설계와 구현의 세부는 설계와 Spec에 맡깁니다. 종료한 번호는 종료한 날짜와 함께 표 아래에 남깁니다. -->
+<!-- 작성 안내: 해결책과 무관한 필요 하나를 전체 번호 `REQ-####-FR-####`로 한 행에 적습니다. 인터페이스는 그것을 소유한 FR이나 NFR을 키로 interface_refs에 적습니다. 해당하는 인터페이스가 없으면 이 선택 항목을 뺍니다. 새 IF 번호는 만들지 않습니다. Rationale에는 필요한 이유, Acceptance에는 판정할 수 있는 조건을 적고, Priority는 must, should, could 가운데 하나로 적습니다. 설계와 구현의 세부는 설계와 Spec에 맡깁니다. 종료한 번호는 종료한 날짜와 함께 표 아래에 남깁니다. -->
 
 | Requirement ID     | Statement     | Rationale     | Acceptance     | Priority     |
 | ------------------ | ------------- | ------------- | -------------- | ------------ |
