@@ -1,6 +1,6 @@
 ---
 title: "작업 시스템 아키텍처 결정 색인"
-version: "1.4.1"
+version: "1.4.2"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -38,7 +38,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Paths
 
-현재 이 폴더에는 수락된 결정 3편(`WS-ADR-0001`~`0003`)과 수락을 기다리는 결정 2편(`WS-ADR-0004`~`0005`)이 있습니다.
+현재 이 폴더에는 수락된 결정 5편(`WS-ADR-0001`~`0005`)이 있습니다.
 
 Active Documents:
 
@@ -47,13 +47,8 @@ Active Documents:
 | [0001-provider-neutral-agent-authority.md](0001-provider-neutral-agent-authority.md)                         | WS-ADR-0001 — 공급자 중립 에이전트 권위와 생성 투영 — accepted — `.agents/` 단일 원본과 3공급자 투영 분리       |
 | [0002-registry-enforced-governance-without-archive.md](0002-registry-enforced-governance-without-archive.md) | WS-ADR-0002 — 아카이브 단계 없는 레지스트리 단일 형식 거버넌스 — accepted — Stage 99 단일 형식과 Git 이력 보존  |
 | [0003-dual-lane-intake-and-tiered-ci.md](0003-dual-lane-intake-and-tiered-ci.md)                             | WS-ADR-0003 — 이중 변경 레인과 비중복 티어드 CI — accepted — 사이트/발행 PR 경로 분리와 단계별 단일 책임 게이트 |
-
-Review Documents:
-
-| Path                                                                                       | Purpose                                                                                                |
-| :----------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| [0004-deployment-from-the-approved-commit.md](0004-deployment-from-the-approved-commit.md) | WS-ADR-0004 — 승인된 커밋에서 다시 빌드하는 배포 — proposed — 이전 결과물을 배포하지 않는 까닭         |
-| [0005-entry-and-retired-addresses.md](0005-entry-and-retired-addresses.md)                 | WS-ADR-0005 — 글 주소와 없어진 주소 — proposed — 주제를 주소에 넣지 않고 없어진 주소는 404로 두는 까닭 |
+| [0004-deployment-from-the-approved-commit.md](0004-deployment-from-the-approved-commit.md)                   | WS-ADR-0004 — 승인된 커밋에서 다시 빌드하는 배포 — accepted — 이전 결과물을 배포하지 않는 까닭                  |
+| [0005-entry-and-retired-addresses.md](0005-entry-and-retired-addresses.md)                                   | WS-ADR-0005 — 글 주소와 없어진 주소 — accepted — 주제를 주소에 넣지 않고 없어진 주소는 404로 두는 까닭          |
 
 Retired Documents:
 

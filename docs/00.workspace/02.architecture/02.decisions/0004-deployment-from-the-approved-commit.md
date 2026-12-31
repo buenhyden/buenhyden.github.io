@@ -1,8 +1,8 @@
 ---
 title: "Deployment from the Approved Commit"
-version: "0.1.0"
+version: "1.0.0"
 type: "governance/workspace-architecture-decision"
-status: "proposed"
+status: "accepted"
 owner: "architect"
 updated: "2026-12-31"
 artifact_id: "WS-ADR-0004"
@@ -10,6 +10,7 @@ layer: "architecture"
 scope:
   subject: "workspace"
   layer: "workspace"
+adoption: "Operator acceptance of WS-ADR-0004 (2026-12-31)"
 ---
 
 # Deployment from the Approved Commit
