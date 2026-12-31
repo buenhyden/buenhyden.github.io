@@ -1,15 +1,15 @@
 ---
 title: "Kinds of Problems: docs-upkeep"
-version: "0.1.0"
+version: "1.0.0"
 type: "governance/skill-reference"
-status: "draft"
+status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-01"
 skill: "docs-upkeep"
 scope:
   subject: "workspace"
   layer: "agent"
-adoption: "Operator request to add the docs-upkeep Skill (2026-12-31)"
+adoption: "Operator approval to activate the docs-upkeep Skill (2027-01-01)"
 ---
 
 # Kinds of Problems: docs-upkeep
