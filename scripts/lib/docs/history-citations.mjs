@@ -6,8 +6,7 @@
 /** The history owners and the column that names each row's current owner.
  * A README that gains its first retired row is added here; a unit test fails until it is. */
 export const HISTORY_OWNERS = [
-  "docs/02.architecture/01.descriptions/README.md",
-  "docs/02.architecture/02.decisions/README.md",
+  "docs/00.workspace/02.architecture/README.md",
   "docs/03.specs/README.md",
   "docs/05.operations/03.runbooks/README.md",
   "docs/90.references/03.data/README.md",

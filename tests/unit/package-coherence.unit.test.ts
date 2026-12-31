@@ -69,7 +69,9 @@ const coherent = (spec: string, plan: string, tasks: TaskStates[]) =>
 const authorized = (spec: string, plan: string, tasks: TaskStates[]) =>
   !derivePackageExecutionSummary(packageOf(spec, plan, tasks), registry)
     .findings.map(({ reason }: { reason: string }) => reason)
-    .includes("Task execution requires existing Spec and Plan approval");
+    .includes(
+      "Task execution requires existing Spec, design and Plan approval",
+    );
 
 const inReview = [
   ["in-review", "approved"],

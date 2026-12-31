@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.7.0"
+version: "4.12.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -27,7 +27,7 @@ supersede or retire documents under `docs/`.
 
 ### 책임과 적용 범위
 
-It applies to governed documents in Stages 01, 02, 03, 05 and 90. Stage 00 and
+It applies to governed documents in Stages 01, 03, 05 and 90. Stage 00 and
 Stage 99 stay in place as policy and shape authorities. A release is not a
 document lifecycle event: tags, GitHub Releases and Pages deployment are owned
 by the [Git policy](0004-git.md#release-tags), and no document state mirrors
@@ -102,6 +102,11 @@ flowchart LR
 
 <!-- DIAGRAM:END -->
 
+A `design.md` takes the same way when a border, an interface or a `DEC` decision
+changes before the work is done. Its Spec goes with it, and so does the Plan when
+its work units or checks change. A small difference from the design is written
+only in the Task.
+
 The upper row is the document and the lower row its open work. They change
 together: work stops when the review starts and resumes only after it ends, with
 the new wording approved or the earlier wording restored.
@@ -119,7 +124,7 @@ it with an edit or retires it.
 
 ##### Current form only
 
-Stages 01, 02 and 03 use the form the current Registry binds. A form change
+Stages 01 and 03 use the form the current Registry binds. A form change
 updates its readers and writers in the same change; committed evidence rows are
 never rewritten to match a new form.
 
@@ -183,15 +188,26 @@ SPEC-0002, on 2026-12-16.
 
 ##### Architecture promotion
 
-`docs/02.architecture/` holds only designs that are not implemented yet;
-`docs/00.workspace/02.architecture/` holds only the structure that exists. The
-code and the settings show whether a design is implemented, not its status.
+A design that is not implemented yet is the `design.md` of the Spec package that
+builds it; `docs/00.workspace/02.architecture/` holds only the structure that
+exists. The code and the settings show whether a design is implemented, not its
+status.
 
-A design moves before the Spec that implements it closes.
+The operator approves a design with its Spec, before approving the Plan. No Task starts
+on a design that is not approved. The outcome moves before the package closes;
+the design stays as it was approved and leaves with the package.
 
-- A partly implemented design moves in part. The rest stays, an approved clause
-  that is not implemented included, and the design's first section names the part
-  of the baseline it will change.
+- A partly implemented design moves in part. Before the package closes, its Spec
+  drops the criteria that were not built and is approved again. A Task that served
+  only those is cancelled and has no criterion to move. A part that is
+  still wanted goes into the `design.md` of the package that will build it, opened
+  as a `draft` when there is none; any other part is withdrawn.
+- Several Specs may use one design. It stays in the package of the first Spec,
+  and the others name it by its ID. That package is deleted together with the last
+  package that uses the design, or after it. While the design is approved again,
+  every open Spec that uses it waits. A later Spec that has to change the design
+  after the first package is completed writes the changed design in its own
+  `design.md`, and a Spec that follows names that ID.
 - A withdrawn design does not move. Only a choice that is likely to be proposed
   again stays, as a rejected choice in the baseline description.
 - For work without a Spec package, the pull request body takes the place of the
@@ -235,27 +251,23 @@ only the last two:
 
 The order is fixed:
 
-1. List the content with the table above in the Promotion Map, the deletion of
-   the design included.
+1. List every part and decision of the design with the table above in the
+   Promotion Map.
 2. Compare each statement with the implementation; where they differ, settle
    first which one is right.
 3. Write it anew in the form of the receiving document, by a Role that may write
-   there. A new `WS-ADR-####` is committed as `proposed` and accepted in a later
-   commit, on the operator's instruction, before the pull request merges. A
-   `PROD-` number is never used again.
+   there. A new `WS-ADR-####` is committed as `draft` and set to `active` in a later
+   commit, on the operator's instruction, before the pull request merges.
 4. Repoint every consumer: documents, code and comments, tests, settings and path
    lists, a check that reads the design first of all. The text of a closed Spec
    or Task, an incident or the changelog stays; only its link becomes a number or
    a current path.
 5. Someone who did not write the new text compares it with the design.
-6. Delete the design and update the index, as [Retirement](#retirement) says.
-7. Record the design's path and commit, the new documents, and what did not move
-   and why in the promotion receipt.
+6. Record the design's commit, the new documents, and what did not move and why
+   in the promotion receipt.
 
 One pull request carries all of it. Only when the consumers do not fit, split it:
-move the meaning, set the design to `superseded` and stop editing it, then
-repoint the consumers, then delete and record. The design must be on `dev` or
-`main` before it is deleted.
+move the meaning, then repoint the consumers, then record.
 
 #### 예외 처리 및 만료 규칙
 

@@ -125,7 +125,6 @@ const MEDIUM_RISK_PREFIXES = [
   "content/",
   "public/images/content/",
   "tests/",
-  "docs/02.architecture/",
   "docs/03.specs/",
 ];
 
@@ -450,7 +449,6 @@ export function inferReviewTriage({ files, headRef, isPromotion }) {
         file.startsWith("src/lib/") ||
         file.startsWith("config/schemas/") ||
         file.startsWith("docs/00.workspace/") ||
-        file.startsWith("docs/02.architecture/") ||
         file.startsWith("docs/03.specs/"),
     )
   ) {

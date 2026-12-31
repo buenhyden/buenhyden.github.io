@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.7.0"
+version: "3.10.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -60,45 +60,43 @@ difference is an exception only with its condition, owner, check and end.
 
 ##### Stage Ownership
 
-| Stage | Owns                                                                                                                                   | Does not own                                                                                    |
-| :---- | :------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
-| 00    | Repository purpose, local terms, architecture of the workspace and the implemented site, process, quality, environment and maintenance | Site requirements or change contracts                                                           |
-| 01    | Durable, solution-independent site requirements                                                                                        | Executable interfaces                                                                           |
-| 02    | Site architecture descriptions and decisions that are not implemented yet                                                              | Durable rules owned by `PRODUCT.md`, `DESIGN.md`, `config/{site,taxonomy,schemas}/` or Stage 05 |
-| 03    | Open change packages: Spec, Plan and Tasks                                                                                             | Operator education                                                                              |
-| 05    | Site guides, operations policies, runbooks, incidents and postmortems                                                                  | Workspace rules                                                                                 |
-| 90    | Research, audits and reference data                                                                                                    | Normative rules                                                                                 |
-| 99    | Templates, profiles, schemas and lifecycle vocabulary                                                                                  | Project decisions                                                                               |
+| Stage | Owns                                                                                                                                   | Does not own                          |
+| :---- | :------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------ |
+| 00    | Repository purpose, local terms, architecture of the workspace and the implemented site, process, quality, environment and maintenance | Site requirements or change contracts |
+| 01    | Durable, solution-independent site requirements                                                                                        | Executable interfaces                 |
+| 03    | Open change packages: Spec, design, Plan and Tasks                                                                                     | Operator education                    |
+| 05    | Site guides, operations policies, runbooks, incidents and postmortems                                                                  | Workspace rules                       |
+| 90    | Research, audits and reference data                                                                                                    | Normative rules                       |
+| 99    | Templates, profiles, schemas and lifecycle vocabulary                                                                                  | Project decisions                     |
 
 ##### Identity and Path Rules
 
 Workspace control-plane descriptions, persistent implemented baseline
 architectures for `buenhyden.github.io`, and enduring workspace decisions live
-in `docs/00.workspace/02.architecture/` (`WS-AD-####`, `WS-ADR-####`). Site
-designs that are not implemented yet live in `docs/02.architecture/`
-(`PROD-AD-####`, `PROD-ADR-####`); they are temporary, and
+in `docs/00.workspace/02.architecture/` (`WS-AD-####`, `WS-ADR-####`). A design
+that is not implemented yet is the `design.md` of its Spec package, and
 [architecture promotion](0002-document-lifecycle.md#architecture-promotion)
-decides what moves where before the document is removed.
+decides what moves where before the package is removed. Stage number 02 and the
+`PROD-` numbers are retired and never used again.
 
-| Folder                                          | Profile (`type`)                                | `artifact_id`   |
-| :---------------------------------------------- | :---------------------------------------------- | :-------------- |
-| `00.workspace/01.project/`                      | `governance/workspace-project`                  | `WS-PRJ-####`   |
-| `00.workspace/01.project/####-*-glossary.md`    | `governance/workspace-glossary`                 | `WS-PRJ-####`   |
-| `00.workspace/02.architecture/01.descriptions/` | `governance/workspace-architecture-description` | `WS-AD-####`    |
-| `00.workspace/02.architecture/02.decisions/`    | `governance/workspace-architecture-decision`    | `WS-ADR-####`   |
-| `00.workspace/03.process/`                      | `governance/workspace-process-policy`           | `WS-PRC-####`   |
-| `00.workspace/04.quality/`                      | `governance/workspace-quality-standard`         | `WS-QUA-####`   |
-| `00.workspace/05.environment/`                  | `governance/workspace-environment-spec`         | `WS-ENV-####`   |
-| `00.workspace/06.maintenance/`                  | `governance/workspace-maintenance-guide`        | `WS-MNT-####`   |
-| `02.architecture/01.descriptions/`              | `sdlc/product-architecture-description`         | `PROD-AD-####`  |
-| `02.architecture/02.decisions/`                 | `sdlc/product-architecture-decision`            | `PROD-ADR-####` |
+| Folder                                          | Profile (`type`)                                | `artifact_id` |
+| :---------------------------------------------- | :---------------------------------------------- | :------------ |
+| `00.workspace/01.project/`                      | `governance/workspace-project`                  | `WS-PRJ-####` |
+| `00.workspace/01.project/####-*-glossary.md`    | `governance/workspace-glossary`                 | `WS-PRJ-####` |
+| `00.workspace/02.architecture/01.descriptions/` | `governance/workspace-architecture-description` | `WS-AD-####`  |
+| `00.workspace/02.architecture/02.decisions/`    | `governance/workspace-architecture-decision`    | `WS-ADR-####` |
+| `00.workspace/03.process/`                      | `governance/workspace-process-policy`           | `WS-PRC-####` |
+| `00.workspace/04.quality/`                      | `governance/workspace-quality-standard`         | `WS-QUA-####` |
+| `00.workspace/05.environment/`                  | `governance/workspace-environment-spec`         | `WS-ENV-####` |
+| `00.workspace/06.maintenance/`                  | `governance/workspace-maintenance-guide`        | `WS-MNT-####` |
 
 - A document in these folders is named `####-<kebab-slug>.md`, and its ordinal
   is the number of its `artifact_id`.
 - Requirement packages use `REQ-####`, with qualified internal IDs such as
   `REQ-####-FR-####`. Spec packages use `SPEC-####`, with members
-  `SPEC-####-PLAN-####` and `SPEC-####-TSK-####`; Task files are
-  `01.tasks/tsk-####-<slug>.md`.
+  `SPEC-####-DESIGN-0001`, `SPEC-####-PLAN-####` and `SPEC-####-TSK-####`; Task
+  files are `01.tasks/tsk-####-<slug>.md`. A decision of a design is `DEC-####`
+  within its package.
 - Stage 05 uses `GDE-####`, `POL-####`, `RUN-####` and `inc-<year>-####`.
   Stage 90 members use `m####-<slug>.md`.
 - `title` never repeats the identity. `updated` is the only last-changed key.
@@ -111,8 +109,9 @@ decides what moves where before the document is removed.
 A Requirement owns stakeholder, functional, nonfunctional and interface needs.
 An Architecture Description covers context, boundaries, responsibilities and
 the views a reader needs, following arc42 and C4 in proportion. An ADR records
-one consequential choice and its alternatives; an accepted ADR is superseded by
-a new ADR, never rewritten. A Guide states one reader need, a Policy states
+one consequential choice and its alternatives; an active ADR is superseded by
+a new ADR, never rewritten. A choice that was not taken is a rejected alternative
+of the one that was, not a record of its own. A Guide states one reader need, a Policy states
 obligations and exceptions, and a Runbook owns a repeatable command sequence
 with its stop conditions and recovery. An Incident records observed impact; a
 Postmortem is blameless and gives every action an owner. Stage 90 records are
@@ -120,11 +119,17 @@ evidence, not policy.
 
 ##### Language and Link Rules
 
-Every README uses Korean prose. The operations-role documents kept in
-`docs/00.workspace` (WS-QUA-0001, WS-PRC-0006, WS-ENV-0002) and the other
-Stage 05 human documents use Korean. Other documents under `docs/` use English.
-Paths, commands, identifiers, status values and registered headings are literal
-and are not translated.
+One question decides the language of a document: does a person read it to decide
+or to learn, or does an agent read it to follow or to execute?
+
+| Language | Documents                                                                                                                                                                                |
+| :------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Korean   | Every README, Requirements, Specs, designs, Plans and data models, Stage 05, Stage 90, and `01.project` and `02.architecture` of `docs/00.workspace`                                     |
+| English  | The policies in `03.process` to `06.maintenance` of `docs/00.workspace`, Tasks, every `AGENTS.md` and the other documents in `.agents/`; the folder README sums up each policy in Korean |
+
+A document whose language differs changes it with its next change of meaning. A
+fix of a link, a state or the format does not ask for it, and a closed record is
+never translated. A policy is written once, not in two languages.
 
 Links are relative Markdown links that resolve in this repository. Links have
 four types, each written once in the forward direction:
@@ -136,8 +141,8 @@ four types, each written once in the forward direction:
 | Historical | From a current document to a removed document, by ID and owner, never as a link |
 | Navigation | README indexes, related-document lists and stage routers                        |
 
-Stages 02 and 03 are temporary, so a durable document links only to their stage
-root, `README.md` or `AGENTS.md`, without an anchor. Stage 90 evidence may link
+Stage 03 is temporary, so a durable document links only to its stage root,
+`README.md` or `AGENTS.md`, without an anchor. Stage 90 evidence may link
 into them.
 `scripts/validation/validate-cross-links.mjs` refuses other links into them.
 
@@ -158,20 +163,20 @@ mermaid:
 ```
 
 - The SVG of a document in `docs/00.workspace/` lies in
-  `docs/00.workspace/02.architecture/03.diagrams/`, that of a design in
-  `docs/02.architecture/03.diagrams/`. The first diagram creates the folder. No
-  document of another stage holds a drawn diagram, and none goes into `public/`,
-  which is published with the site.
+  `docs/00.workspace/02.architecture/03.diagrams/`. No document of another stage
+  holds a drawn diagram, and none goes into `public/`, which is published with
+  the site. A `design.md` shows a diagram only as a fenced `mermaid` block; the
+  SVG is drawn when the structure moves to the baseline.
 - The `type` says what the diagram shows and so where it stands:
 
-  | `type`         | Shows                                     | Section of a `WS-AD`     | Section of a `PROD-AD`  |
-  | :------------- | :---------------------------------------- | :----------------------- | :---------------------- |
-  | `context`      | The border, its users and outside systems | 제어 평면 및 시스템 경계 | 설계 대상과 제품 경계   |
-  | `architecture` | Components, folders, layers, routes       | 구성 요소와 인터페이스   | 컴포넌트 및 데이터 흐름 |
-  | `process`      | Steps in order, requests, states          | 실행·수명주기 관점       | 컴포넌트 및 데이터 흐름 |
-  | `recovery`     | What fails and how it comes back          | 실행·수명주기 관점       | 배포·운영 토폴로지      |
+  | `type`         | Shows                                     | Section of a `WS-AD`     |
+  | :------------- | :---------------------------------------- | :----------------------- |
+  | `context`      | The border, its users and outside systems | 제어 평면 및 시스템 경계 |
+  | `architecture` | Components, folders, layers, routes       | 구성 요소와 인터페이스   |
+  | `process`      | Steps in order, requests, states          | 실행·수명주기 관점       |
+  | `recovery`     | What fails and how it comes back          | 실행·수명주기 관점       |
 
-- An architecture document holds no fenced `mermaid` block, only the form above.
+- A baseline description holds no fenced `mermaid` block, only the form above.
 - The text comes first and the diagram after it; no heading exists only for a
   diagram. In a policy it stands in the section that states the same rule. A
   decision record holds no diagram: it belongs in the description of the structure.
@@ -188,13 +193,32 @@ mermaid:
   words and the arrows of both, and checks the folder, the section and the list. It
   does not check which line a label stands beside; the reviewer does.
 
+###### Writing Form
+
+| Part                            | Rule                                                                                                                                     |
+| :------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| Registered headings and columns | As registered, never translated                                                                                                          |
+| Headings an author adds         | In the language of the document, at the fourth level or below                                                                            |
+| Sentences                       | Korean ends in `합니다`; a table cell or a short list may be a noun phrase. English uses the present tense, and the imperative for steps |
+| Terms                           | The word of the glossary, and one word for one thing                                                                                     |
+| Paths, commands, IDs and states | In a code span, never translated                                                                                                         |
+| Dates                           | `YYYY-MM-DD`; a time carries its zone                                                                                                    |
+| Quotations                      | In the original language, marked as a quotation                                                                                          |
+| A section that does not apply   | Leave out an optional one; in a required one, say why it does not apply                                                                  |
+
+The guidance in a template is in the language of the document it makes. It starts
+with `작성 안내:` or `Author prompt:`, says what to write, and is deleted with the
+last placeholder.
+
+The `lifecycle` key (`draft`, `active`, `deprecated`) says whether a document is in
+force when its `status` cannot: in a Task and an incident, whose `status` is an
+execution state, and in a runtime file without a `status`. No other document has it.
+
 ###### Korean Writing Rules
 
 Korean prose follows the National Institute of Korean Language norms
 ([한글 맞춤법](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001&regltn_no=182),
 [외래어 표기법](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0003&regltn_no=425)).
-README files use the `합니다` register. A technical term keeps one form across
-the repository; paths, commands and identifiers are code spans.
 
 Outside `docs/`, a file states its rule instead of citing where it was decided:
 it names no Spec, Task or decision ID as rationale.

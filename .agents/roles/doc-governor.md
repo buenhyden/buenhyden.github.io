@@ -1,6 +1,6 @@
 ---
 title: "doc-governor — Document Governor (Metadata Steward)"
-version: "1.6.0"
+version: "1.7.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -67,8 +67,8 @@ Apply the Document Governor (Metadata Steward) responsibilities below as the aut
   chain. Every Task links to its Plan and every Plan to its Spec. A Spec links
   to the approved Requirement it implements when the change serves a durable
   one, as the [SDLC](../../docs/00.workspace/03.process/0001-sdlc.md#working-rules)
-  sets. It names a Stage 02 Architecture Description or ADR by its ID, never by a
-  link, and only when the change has a durable architectural relationship.
+  sets. Every Spec answers whether it needs a design, and a design moves to the
+  baseline before its package closes.
 - **Lean Documentation**: I identify and flag redundant, orphan, or obsolete documents. I maintain the current stage indexes and entrypoint READMEs.
 
 1. **AUDIT**: Scan root shims, `.agents/**`, and active stage indexes for drift.

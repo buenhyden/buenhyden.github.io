@@ -3,11 +3,11 @@ name: "technical-writer"
 description: "Full pipeline for producing technical documentation. An agent team collaborates to cover structure design, body writing, diagrams, technical review, and version management — all in sequence. Use for requests like 'write technical documentation', 'create an API guide', 'write a user manual', 'produce architecture documentation', 'update technical docs', or 'revise and version the guide'. Triggers on: technical docs, API docs, user guides, runbooks, architecture documents."
 metadata:
   title: "Technical Writer — Technical Documentation Pipeline"
-  version: "1.6.6"
+  version: "1.7.0"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2026-12-31"
   artifact_id: "GOV-SKILL-TECHNICAL-WRITER"
 ---
 
@@ -28,7 +28,7 @@ This shared skill contract owns the `technical-writer` procedure. `.claude/skill
 Do not author a new document when the documentation-impact table shows that an
 existing owner already covers the meaning; update that owner instead. Within
 `docs/**`, do not invent a generic fallback path outside the matching owner:
-`docs/00.workspace` (workspace policy), Stage 01, 02, 03, 05 or 90, or
+`docs/00.workspace` (workspace policy), Stage 01, 03, 05 or 90, or
 `docs/99.templates` (templates). The
 [documentation policy](../../../docs/00.workspace/03.process/0003-documentation.md#stage-ownership)
 owns that table. Durable product rules are not left in a temporary `docs/02` or
@@ -183,7 +183,7 @@ Tasks:
 2. Generate a change log entry summarizing what was added, changed, or removed.
 3. Apply only profile-required metadata; never add an unsupported author placeholder.
 4. The controller persists the accepted final document at the router-selected owner. Within `docs/**`,
-   choose the matching Stage 01, 02, 03, 05, or 90 profile; do not invent a
+   choose the matching Stage 01, 03, 05, or 90 profile; do not invent a
    generic fallback path.
 
 Output: the approved canonical target plus `handoff:final-technical-document`

@@ -1,10 +1,10 @@
 ---
 title: "Registry-Enforced Single-Form Document Governance Without an Archive Stage"
-version: "1.0.1"
+version: "1.1.0"
 type: "governance/workspace-architecture-decision"
-status: "accepted"
+status: "active"
 owner: "architect"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-ADR-0002"
 layer: "architecture"
 scope:
@@ -102,7 +102,7 @@ Reasons:
 
 **Negative impacts and trade-offs**:
 
-- Authors must follow profile entry states (`draft` for `WS-AD`, `proposed` for
+- Authors must follow profile entry states (`draft` for `WS-AD` and
   `WS-ADR`), bump `version` and `updated` on every content edit, and update
   stage `README.md` indexes atomically.
 - Form upgrades require migrating live consumers and validators in the same

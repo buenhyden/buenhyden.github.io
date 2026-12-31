@@ -15,7 +15,7 @@ const registry = JSON.parse(
 // status as its own part, the parts separated by ` — `. A status cell of an older table
 // still matches.
 const statusPattern =
-  /(?:\||—)\s*(draft|review|in-review|approved|active|completed|blocked|cancelled|proposed|accepted|superseded|rejected|deprecated|retired|ready|in-progress|detected|investigating|open|mitigated|resolved)\s*(?:\||—)/iu;
+  /(?:\||—)\s*(draft|review|in-review|approved|active|completed|blocked|cancelled|superseded|deprecated|retired|ready|in-progress|investigating|open|mitigated|resolved|closed|published)\s*(?:\||—)/iu;
 const wikiTargetPattern = /\[\[([^\]#]+?\.md)(?:\\?\|[^\]]*)?\]\]/u;
 const markdownTargetPattern = /(?<!!)\[[^\]]+\]\(([^)]+?\.md)\)/u;
 const identifierPattern =
@@ -32,12 +32,11 @@ function registrySections(profileId) {
   );
 }
 
-// Every decision and description here is a product one (the site).
 export const ADR_SECTIONS = registrySections(
-  "sdlc/product-architecture-decision",
+  "governance/workspace-architecture-decision",
 );
 export const ARCHITECTURE_DESCRIPTION_SECTIONS = registrySections(
-  "sdlc/product-architecture-description",
+  "governance/workspace-architecture-description",
 );
 export const REQUIREMENT_SECTIONS = registrySections("sdlc/requirement");
 export const SPEC_SECTIONS = registrySections("sdlc/spec");
@@ -125,16 +124,6 @@ function architecturePrefixes(directory, basePrefix) {
     normalized.endsWith("/docs/00.workspace/02.architecture/01.descriptions")
   )
     return ["AD", "WS-AD"];
-  if (
-    basePrefix === "ADR" &&
-    normalized.endsWith("/docs/02.architecture/02.decisions")
-  )
-    return ["ADR", "PROD-ADR"];
-  if (
-    basePrefix === "AD" &&
-    normalized.endsWith("/docs/02.architecture/01.descriptions")
-  )
-    return ["AD", "PROD-AD"];
   return [basePrefix];
 }
 
@@ -200,7 +189,7 @@ export function validateArchitectureIndex(
       )
     )
       errors.push(
-        `${readme} has a false empty-state claim in ${heading} while proposed documents exist`,
+        `${readme} has a false empty-state claim in ${heading} while documents await review`,
       );
   }
   for (const name of documents) {

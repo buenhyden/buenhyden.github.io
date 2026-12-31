@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — docs/05.operations"
-version: "1.4.0"
+version: "1.5.0"
 type: "common/agents-entry"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-23"
+updated: "2026-12-31"
 scope:
   subject: "workspace"
   layer: "agent"
@@ -73,7 +73,7 @@ Skills:
 
 - Name only commands, workflows and scripts that exist; check `scripts/`, `.github/workflows/` and the root `package.json` before writing one.
 - A guide serves one reader purpose; a runbook is an executable procedure with verification.
-- An incident and its postmortem leave the stage together, only after the incident is `resolved`, the postmortem's corrective actions are closed and any recurring rule has been promoted to a policy or runbook. Resolution alone does not complete the postmortem. A removed document is cited by its ID and current owner, never linked.
+- An incident and its postmortem leave the stage together, only after the incident is `closed`: the postmortem is `published`, its corrective actions are closed and any recurring rule has been promoted to a policy or runbook. Resolution alone does not complete the postmortem. A removed document is cited by its ID and current owner, never linked.
 - Secrets are set only by the operator in an interactive terminal; never write a value into a document.
 
 - Work inside the approved scope. The owning Task records execution, evidence

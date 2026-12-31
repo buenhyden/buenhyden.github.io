@@ -70,15 +70,15 @@ describe("retired document numbers", () => {
 describe("links from durable documents", () => {
   const policy = "docs/00.workspace/03.process/x.md";
 
-  it("refuses a link to a Stage 02 design and allows its index", () => {
+  it("refuses a link to the design of a package and allows the index", () => {
     const codes = (target: string) =>
       referenceDirectionFindings(policy, `[x](${target})`).map(
         ({ code }: { code: string }) => code,
       );
-    expect(codes("../../02.architecture/01.descriptions/0001-a.md")).toEqual([
+    expect(codes("../../03.specs/0001-a/design.md")).toEqual([
       "DOC_REFERENCE_DIRECTION",
     ]);
-    expect(codes("../../02.architecture/README.md")).toEqual([]);
+    expect(codes("../../03.specs/README.md")).toEqual([]);
   });
 
   it("knows no archive stage", () => {

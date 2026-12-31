@@ -400,6 +400,10 @@ export function auditPackageTraceability(
       continue;
     }
     checkArtifactIdentity(plan);
+    const design = pkg.members.find(
+      (member) => member.path === `${pkg.path}/design.md`,
+    );
+    if (design) checkArtifactIdentity(design);
     for (const document of [pkg.spec, plan])
       if (read(document, "promotion", true).present)
         add(document, "Only the final Task may own promotion receipts");

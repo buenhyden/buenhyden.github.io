@@ -18,13 +18,13 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: State one change's behavior contract and acceptance criteria. 실제 독자와 이 문서로 수행할 일을 설명한다. -->
+<!-- 작성 안내: 변경 하나의 동작 계약과 수용 기준을 적습니다. 실제 독자와 이 문서로 수행할 일을 설명합니다. -->
 
 {{PURPOSE_AND_READERS}}
 
 ### 책임과 적용 범위
 
-<!-- 작성 규칙: Owns scope, behavior and the acceptance contract of the change. 적용 대상과 제외 범위를 설명한다. 이 변경이 다루는 동작·입력·출력·경계와 승인된 쓰기 경로, 그대로 두는 동작과 운영 권한을 적는다. -->
+<!-- 작성 안내: 변경의 범위, 동작과 수용 계약을 소유합니다. 적용 대상과 제외 범위를 설명합니다. 이 변경이 다루는 동작·입력·출력·경계와 승인된 쓰기 경로, 그대로 두는 동작과 운영 권한을 적습니다. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -32,45 +32,42 @@ scope:
 
 ### 입력과 전제
 
-<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. -->
+<!-- 작성 안내: 필요한 입력, 권한, 선행 조건을 기록합니다. 해당 없으면 이유를 설명합니다. -->
 
 {{INPUTS_AND_PRECONDITIONS}}
 
 ### 본문과 규칙
 
-<!-- 작성 규칙: 동작·오류 계약 · 입출력 및 인터페이스 · 수용 기준 · 검증 경계. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
+<!-- 작성 안내: 동작·오류 계약 · 입출력 및 인터페이스 · 수용 기준 · 검증 경계. 아래 역할별 본문의 의미와 표 계약을 보존합니다. -->
 
 #### Overview
 
-Persistence: flow-forward-with-history. Promote durable meaning to its current
-owner before closeout; then record the package in the Retired Documents list of
-the stage README and delete its body rather than treating execution evidence as a permanent policy.
+Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 현재 소유 문서로 옮깁니다. 그 뒤 단계 README의
+Retired Documents에 묶음을 적고 본문을 지웁니다.
 
 ##### Goal
 
-<!-- 작성 규칙: State the purpose of this one change and the value it
-     gives. Link each upstream Requirement this Spec makes concrete, by its
-     full qualified ID and current document link; say so when no durable
-     Requirement applies. Name a Stage 02 design by its ID only, because the
-     link check refuses a link to that stage. Cite a superseded or retired
-     document by its ID and current owner in prose. -->
+<!-- 작성 안내: 이 변경의 목적과 주는 가치를 적습니다. 이 Spec이 구체화하는 요구사항을 전체 번호와 현재 문서의 링크로 연결합니다. 해당하는 요구사항이 없으면 없다고 적습니다. 대체되었거나 종료한 문서는 본문에 번호와 현재 소유자로 적습니다. -->
 
 {{GOAL}}
+
+##### Design
+
+<!-- 작성 안내: 설계가 필요한지 답합니다. 필요하면 design.md를 링크하고 쓰는 결정의 번호를 적습니다. 다른 묶음의 설계를 쓰면 그 번호 SPEC-####-DESIGN-0001만 적습니다. 필요 없으면 None:과 이유를 적습니다. 기준은 아키텍처 정책의 Decision Test다. -->
+
+{{DESIGN_ANSWER}}
 
 #### Behavior Contract
 
 ##### Inputs and Outputs
 
-<!-- 작성 규칙: Explain preconditions, inputs, outputs, interfaces and
-     invariants. Keep execution results in the Task. -->
+<!-- 작성 안내: 선행 조건, 입력, 출력, 인터페이스와 불변 조건을 설명합니다. 실행 결과는 Task에 적습니다. -->
 
 {{INPUTS_AND_OUTPUTS}}
 
 ##### Failure Behavior
 
-<!-- 작성 규칙: Name the violation, boundary, cancellation, failure and
-     recovery cases and any human handoff. Each condition that blocks
-     completion belongs here. -->
+<!-- 작성 안내: 위반, 경계, 취소, 실패와 복구의 경우와 사람에게 넘기는 일을 적습니다. 완료를 막는 조건은 모두 여기에 적습니다. -->
 
 {{FAILURE_BEHAVIOR}}
 
@@ -78,10 +75,7 @@ the stage README and delete its body rather than treating execution evidence as 
 
 ##### Criteria
 
-<!-- 작성 규칙: Give each observable criterion the full ID
-     `{{ARTIFACT_ID}}-AC-####` and mark whether it is required. Every required
-     criterion maps to a Plan work unit before implementation; results and
-     acceptance decisions belong in the Task. -->
+<!-- 작성 안내: 관찰할 수 있는 기준마다 전체 번호 `{{ARTIFACT_ID}}-AC-####`를 붙이고 필수인지 표시합니다. 필수 기준은 구현하기 전에 모두 Plan의 작업 단위와 이어집니다. 결과와 수용 결정은 Task에 적습니다. -->
 
 | Criterion                                | Outcome     | Required |
 | ---------------------------------------- | ----------- | -------- |
@@ -89,10 +83,7 @@ the stage README and delete its body rather than treating execution evidence as 
 
 ##### Verification Strategy
 
-<!-- 작성 규칙: One row per check the criteria need: what it alone
-     guarantees, its input, the trust boundary it runs in, when it is required
-     and the evidence it must produce. One check that serves both verification
-     and validation keeps one row and says so in Guarantee. -->
+<!-- 작성 안내: 기준에 필요한 검사 하나를 한 행에 적습니다. 그 검사만 보장하는 것, 입력, 실행하는 신뢰 경계, 필요한 때와 남겨야 할 증거를 적습니다. 검증과 확인을 함께 맡는 검사는 한 행으로 두고 Guarantee에 그렇게 적습니다. -->
 
 | Check ID                              | Guarantee     | Input           | Trust Boundary     | Required When     | Evidence          |
 | ------------------------------------- | ------------- | --------------- | ------------------ | ----------------- | ----------------- |
@@ -102,13 +93,13 @@ the stage README and delete its body rather than treating execution evidence as 
 
 ### 적용 방법
 
-<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. 이 변경의 결과를 읽고 쓰고 검사하는 소비자를 적는다. -->
+<!-- 작성 안내: 실제 적용 순서와 소비자를 설명합니다. 이 변경의 결과를 읽고 쓰고 검사하는 소비자를 적습니다. -->
 
 {{APPLICATION_METHOD}}
 
 ### 확인 기준
 
-<!-- 작성 규칙: 성공·실패 조건과 실제 검증 근거를 기록한다. 문서 lifecycle과 실행·검증·인수를 구분한다. -->
+<!-- 작성 안내: 성공·실패 조건과 실제 검증 근거를 기록합니다. 문서 lifecycle과 실행·검증·인수를 구분합니다. -->
 
 {{VERIFICATION_CRITERIA}}
 
@@ -116,12 +107,12 @@ the stage README and delete its body rather than treating execution evidence as 
 
 ### 관련 문서
 
-<!-- 작성 규칙: 관계는 requires/designs/implements/verifies/operates/defines로 구분하고 실제 상대경로 링크와 관계 이유를 기록한다. 없으면 이유를 설명한다. -->
+<!-- 작성 안내: 관계는 requires/designs/implements/verifies/operates/defines로 구분하고 실제 상대경로 링크와 관계 이유를 기록합니다. 없으면 이유를 설명합니다. -->
 
 {{RELATED_DOCUMENTS}}
 
 ### 외부 근거
 
-<!-- 작성 규칙: 외부 원문 링크와 사용 범위를 기록한다. 외부 근거가 없으면 그 이유를 설명한다. -->
+<!-- 작성 안내: 외부 원문 링크와 사용 범위를 기록합니다. 외부 근거가 없으면 그 이유를 설명합니다. -->
 
 {{EXTERNAL_SOURCES}}

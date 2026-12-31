@@ -1,6 +1,6 @@
 ---
 title: "작업 시스템 아키텍처 설명 색인"
-version: "2.4.0"
+version: "2.5.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -23,8 +23,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ### 책임과 적용 범위
 
-이 경로의 문서와 직접 자식을 안내합니다. 아직 구현하지 않은 사이트 설계는
-[Stage 02](../../../02.architecture/README.md)에 둡니다.
+이 경로의 문서와 직접 자식을 안내합니다. 아직 구현하지 않은 설계는
+그것을 만드는 [변경 묶음](../../../03.specs/README.md)의 `design.md`에 둡니다.
 
 ## 내용 계약
 

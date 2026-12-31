@@ -1,6 +1,6 @@
 ---
 title: "Agent Governance Architecture Policy"
-version: "2.3.0"
+version: "2.4.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -63,8 +63,8 @@ Canonical Boundaries:
   architecture.
 - `.agents/`: agent entry and routing, Roles, Skills, delegation, shared
   vocabulary, prompts and provider contracts.
-- `docs/02.architecture/`: site and delivery designs that are not implemented
-  yet. Durable product rules live in [`PRODUCT.md`](../../../PRODUCT.md),
+- `docs/03.specs/`: the `design.md` of a package holds a structure that is not
+  implemented yet. Durable product rules live in [`PRODUCT.md`](../../../PRODUCT.md),
   [`DESIGN.md`](../../../DESIGN.md), `config/{site,taxonomy,schemas}/` and
   [Stage 05](../../05.operations/README.md).
 - `.claude/` and `.codex/`: native manifests and transport only.
@@ -90,23 +90,34 @@ Design Rules:
 5. A cross-provider change needs parity evidence for every supported provider.
 6. Long-lived structure belongs to Architecture Descriptions and ADRs:
    workspace systems and the implemented `buenhyden.github.io` baseline under
-   `docs/00.workspace/02.architecture/` (`WS-AD-####`, `WS-ADR-####`), and
-   site designs and product decisions that are not implemented yet under
-   `docs/02.architecture/` (`PROD-AD-####`, `PROD-ADR-####`).
+   `docs/00.workspace/02.architecture/` (`WS-AD-####`, `WS-ADR-####`). Workspace
+   and site take the same way: a design first, the baseline once it is built.
 7. ADR supersession and retirement follow the
    [lifecycle policy](0002-document-lifecycle.md#retirement); an implemented
    design follows [architecture promotion](0002-document-lifecycle.md#architecture-promotion).
-8. Change-local design belongs in a Spec; the design system stays in
+8. A design belongs to the package that builds it; the design system stays in
    `DESIGN.md`.
 
 #### 상태 전이 및 승인 절차
 
 Decision Test:
 
-Create or update an ADR when a choice changes several future changes, provider
-support, a trust boundary, data ownership, the delivery topology or an enduring
-compatibility contract. Otherwise record the approach in the active Spec.
-Review architecture changes independently before activation.
+A Spec needs a `design.md` when the change settles at least one of these:
+
+- the border of a component or the owner of an interface;
+- the direction of a dependency;
+- a technology or an outside dependency at a border;
+- a trade-off between approved qualities;
+- a new instruction surface, document kind or stage.
+
+Otherwise the Spec answers `None:` with the reason. Nobody writes a design only
+to fill the form.
+
+A built decision becomes a `WS-ADR-####` when it changes several future changes,
+provider support, a trust boundary, data ownership, the delivery topology or an
+enduring compatibility contract;
+[architecture promotion](0002-document-lifecycle.md#architecture-promotion) names
+the other places. Review architecture changes independently before activation.
 
 #### 예외 처리 및 만료 규칙
 
@@ -145,7 +156,6 @@ node scripts/validation/validate-document-profiles.mjs --check
 - `related`: [Provider-Neutral Agent Authority with Generated Native Projections](../02.architecture/02.decisions/0001-provider-neutral-agent-authority.md) — ADR recording generated projection authority.
 - `related`: [buenhyden.github.io Web Application Architecture](../02.architecture/01.descriptions/0005-buenhyden-web-application.md) — persistent baseline frontend, routing, and design-system architecture.
 - `related`: [buenhyden.github.io Content and Export Pipeline](../02.architecture/01.descriptions/0006-buenhyden-content-and-export-pipeline.md) — persistent baseline build-time content, media, SEO, and export pipeline.
-- `related`: [아키텍처 안내](../../02.architecture/README.md) — site architecture router.
 - `related`: [문서 템플릿 안내](../../99.templates/README.md) — Stage 99 profiles and templates.
 
 ### 외부 근거

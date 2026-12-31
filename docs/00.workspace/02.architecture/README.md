@@ -1,6 +1,6 @@
 ---
 title: "작업 시스템 구조 안내"
-version: "2.3.4"
+version: "2.5.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -19,7 +19,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 개발, 검증, 문서 권위, 에이전트 작업환경으로 이루어진 작업 시스템과 구현 완료된 `buenhyden.github.io`
 웹 애플리케이션의 지속적인 기준선 구조 설명 및 결정을 안내합니다.
-아직 구현하지 않은 사이트 설계만 [Stage 02](../../02.architecture/README.md)에 둡니다. 구현하면
+아직 구현하지 않은 설계는 그것을 만드는 [변경 묶음](../../03.specs/README.md)의 `design.md`에 둡니다. 구현하면
 [수명주기 정책](../03.process/0002-document-lifecycle.md#architecture-promotion)에 따라 이곳의 설명으로 옮깁니다.
 
 ### 책임과 적용 범위
@@ -42,7 +42,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | Path                                            | Purpose                                                                                                   |
 | :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
 | [01.descriptions/](./01.descriptions/README.md) | 작업 시스템(`WS-AD-0001`~`0004`) 및 구현된 `buenhyden.github.io` 웹 기준선(`WS-AD-0005`~`0006`) 설명 색인 |
-| [02.decisions/](./02.decisions/README.md)       | 작업 시스템과 구현된 사이트의 결정(`WS-ADR-0001`~`0005`) 색인                                             |
+| [02.decisions/](./02.decisions/README.md)       | 작업 시스템과 구현된 사이트의 결정(`WS-ADR-0001`~`0006`) 색인                                             |
 | [03.diagrams/](./03.diagrams/)                  | `docs/00.workspace/`의 문서가 보여 주는 다이어그램 SVG                                                    |
 
 Diagrams:
@@ -62,10 +62,22 @@ Diagrams:
 | `content-delivery-pipeline.svg`  | 발행 PR에서 배포 확인까지의 순서         | `WS-AD-0006`  | 실행·수명주기 관점       |
 | `approved-document-revision.svg` | 승인된 문서를 고칠 때 바뀌는 상태        | `WS-PRC-0002` | Maintenance              |
 
+Retired Documents:
+
+구현 전 설계를 따로 두던 단계 02는 2026-12-31에 끝났습니다. 그 단계의 번호는 다시 쓰지 않습니다.
+
+| Artifact ID   | Disposition          | Current Owner                                                               | Notes                                                                                                                                         |
+| :------------ | :------------------- | :-------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| PROD-AD-0006  | retired (2026-12-31) | `WS-AD-0004`, `WS-AD-0005`, `WS-AD-0006`, [PRODUCT.md](../../../PRODUCT.md) | 편집 노트북 제품의 구조. 구현된 구조는 기준선 설명에 이미 있어, 디자인 시스템을 패키지로 받는 까닭만 `WS-AD-0005`로 옮김 (`git-history-only`) |
+| PROD-ADR-0102 | retired (2026-12-18) | `hy-business.web` (별도 비공개 저장소)                                      | 선택형 반응 API(`api/`)를 `hy-business.web`으로 분리 이관함에 따라 이 저장소에서 종료됨 (`git-history-only`)                                  |
+| PROD-ADR-0006 | retired (2026-12-31) | 없음                                                                        | 코딩 테스트 영역을 끝낸 기록. 다루던 폴더와 주소가 모두 없어져 옮긴 내용이 없음 (`git-history-only`)                                          |
+| PROD-ADR-0067 | retired (2026-12-31) | `WS-ADR-0004`                                                               | 승인된 커밋에서 다시 빌드하고 이전 결과물을 배포하지 않는다는 결정 (`git-history-only`)                                                       |
+| PROD-ADR-0081 | retired (2026-12-31) | `WS-ADR-0005`                                                               | 주제를 글 주소에 넣지 않고 없어진 주소는 404로 둔다는 결정. 지금과 다른 `/posts/` 주소와 렌더링 설명은 옮기지 않음 (`git-history-only`)       |
+| PROD-ADR-0103 | retired (2026-12-18) | `hy-business.web` (별도 비공개 저장소)                                      | 사업 사이트(`business-content/`, `config/business/`)를 `hy-business.web`으로 분리 이관함에 따라 이 저장소에서 종료됨 (`git-history-only`)     |
+
 ##### Owners
 
-설명과 결정은 `WS-AD-####`, `WS-ADR-####` 프로필을 쓰며 구현 전 설계([Stage 02](../../02.architecture/README.md)의
-`PROD-AD-####`, `PROD-ADR-####`)와 별도 ID namespace를 가집니다.
+설명과 결정은 `WS-AD-####`, `WS-ADR-####` 번호를 씁니다.
 
 - [워크스페이스 기준 안내](../README.md)
 

@@ -81,7 +81,9 @@ export function collapseStatusReadings(readings) {
  * and three contract formats carry no status at all, so an empty graph means
  * "no lifecycle here", never "no state is legal".
  *
- * @param {{path: string, profileId: string, sequence: string[], created?: boolean}[]} histories
+ * A history may carry its own `lifecycle`, the graph that held when it was made.
+ *
+ * @param {{path: string, profileId: string, sequence: string[], created?: boolean, lifecycle?: object}[]} histories
  * @param {Map<string, {allowed?: string[], entry?: string[], transitions?: {from: string, to: string}[]}>} lifecycles
  * @returns {{path: string, profileId: string, reason: string}[]} findings, in input order
  */
@@ -92,12 +94,12 @@ export function auditLifecycleHistories(histories, lifecycles) {
     profileId,
     sequence,
     created = false,
+    lifecycle = lifecycles.get(profileId),
     executionFindings = [],
   } of histories) {
     findings.push(
       ...executionFindings.map((finding) => ({ ...finding, profileId })),
     );
-    const lifecycle = lifecycles.get(profileId);
     const allowed = lifecycle?.allowed ?? [];
     if (allowed.length === 0) continue;
     const permitted = new Set(

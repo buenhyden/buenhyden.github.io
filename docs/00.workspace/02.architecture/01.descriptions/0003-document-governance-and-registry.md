@@ -1,6 +1,6 @@
 ---
 title: "Registry-Driven Document Governance Architecture"
-version: "1.1.1"
+version: "1.4.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -70,9 +70,9 @@ role-specific subsections under `내용 계약 / 본문과 규칙`.
 Key boundaries:
 
 - **Persistent vs temporary stages**: Stage 00 (`WS-*`), Stage 01 (`REQ-*`),
-  Stage 05 (`GDE/POL/RUN/inc-*`), and Stage 99 are durable. Stage 02 (`PROD-AD/ADR`)
-  and Stage 03 (`SPEC-*`) are temporary development stages; durable documents
-  may link only to their stage root (`README.md` or `AGENTS.md`) without an
+  Stage 05 (`GDE/POL/RUN/inc-*`), and Stage 99 are durable. Stage 03 (`SPEC-*`),
+  with the design of a change that is not implemented yet, is temporary; durable
+  documents may link only to its stage root (`README.md` or `AGENTS.md`) without an
   anchor, enforced by `validate-cross-links.mjs`.
 - **Machine-consumer link guard**: Direct links to the machine Registry JSON are
   restricted to its registered consumers; human and architecture documents route
@@ -83,23 +83,23 @@ Key boundaries:
 
 #### 구성 요소와 인터페이스
 
-| Component                                               | Responsibility                                                                                                               | Primary Consumers / Stage            |
-| :------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------- | :----------------------------------- |
-| `docs/99.templates/01.contracts/`                       | JSON Schemas for Registry, profile policies, frontmatter, common document contract, ownership                                | Registry validation & unit tests     |
-| `docs/99.templates/02.templates/`                       | Canonical scaffolds per profile (`00.workspace`, `01.requirements`, `02.architecture`, `03.specs`, `05.operations`, `90–94`) | Document authors & profile checks    |
-| `scripts/validation/validate-document-profiles.mjs`     | Enforces path matching, frontmatter key order/types, ordinal parity, required sections, language                             | Pre-commit / manual / CI `documents` |
-| `scripts/validation/validate-cross-links.mjs`           | Verifies relative links, anchors, temporary-stage link restrictions, machine-consumer rules                                  | Manual / CI `documents`              |
-| `scripts/validation/validate-document-index-parity.mjs` | Checks stage `README.md` tables against live frontmatter IDs and statuses across 5 directory families                        | Manual / CI `documents`              |
-| `scripts/validation/audit-package-coherence.mjs`        | Enforces Spec/Plan/Task traceability, criterion mapping, promotion receipts, and Task-derived status                         | Manual / CI `documents`              |
-| `scripts/validation/audit-lifecycle-transitions.mjs`    | Checks entry states, transition graphs, forecast immutability, and commit-bound evidence (`--staged`/`--range`)              | `.husky/pre-commit` / CI `documents` |
-| `scripts/validation/audit-metadata-revision.mjs`        | Checks `updated` date freshness, semver monotonicity (`--staged`), and 180-day operations review age                         | `.husky/pre-commit` / manual report  |
+| Component                                               | Responsibility                                                                                                  | Primary Consumers / Stage            |
+| :------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------- | :----------------------------------- |
+| `docs/99.templates/01.contracts/`                       | JSON Schemas for Registry, profile policies, frontmatter, common document contract, ownership                   | Registry validation & unit tests     |
+| `docs/99.templates/02.templates/`                       | Canonical scaffolds per profile (`00.workspace`, `01.requirements`, `03.specs`, `05.operations`, `90–94`)       | Document authors & profile checks    |
+| `scripts/validation/validate-document-profiles.mjs`     | Enforces path matching, frontmatter key order/types, ordinal parity, required sections, language                | Pre-commit / manual / CI `documents` |
+| `scripts/validation/validate-cross-links.mjs`           | Verifies relative links, anchors, temporary-stage link restrictions, machine-consumer rules                     | Manual / CI `documents`              |
+| `scripts/validation/validate-document-index-parity.mjs` | Checks stage `README.md` tables against live frontmatter IDs and statuses across 5 directory families           | Manual / CI `documents`              |
+| `scripts/validation/audit-package-coherence.mjs`        | Enforces Spec/Plan/Task traceability, criterion mapping, promotion receipts, and Task-derived status            | Manual / CI `documents`              |
+| `scripts/validation/audit-lifecycle-transitions.mjs`    | Checks entry states, transition graphs, forecast immutability, and commit-bound evidence (`--staged`/`--range`) | `.husky/pre-commit` / CI `documents` |
+| `scripts/validation/audit-metadata-revision.mjs`        | Checks `updated` date freshness, semver monotonicity (`--staged`), and 180-day operations review age            | `.husky/pre-commit` / manual report  |
 
 #### 실행·수명주기 관점
 
 1. **Creation**: Author selects the existing owner or resolves one unique
    Registry profile, assigns the next unused ordinal (`max(active, retired) + 1`),
    and starts in a declared `lifecycle.entry` state (for example `draft` for
-   `WS-AD`, `proposed` for `WS-ADR`).
+   `WS-AD` and `WS-ADR`).
 2. **Maintenance**: Meaning changes on approved/active documents transition
    through `in-review` and bump `version`, `updated`, and affected `README.md`
    indexes in the same change. A baseline description that received an
@@ -138,7 +138,7 @@ Diagram review note: drawn, and compared with `WS-PRC-0002`, `WS-PRC-0003`, `scr
 
 #### 품질 속성 및 제약
 
-- **Single current form**: Stages 01–03 follow only the current Registry form;
+- **Single current form**: Stages 01 and 03 follow only the current Registry form;
   committed evidence rows are never rewritten to retrofit a newer form.
 - **Identity immutability**: Ordinals are never reused while an active document
   or `Retired Documents` row holds them, and `artifact_id` matches filename

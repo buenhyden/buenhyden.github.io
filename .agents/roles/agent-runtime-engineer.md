@@ -1,10 +1,10 @@
 ---
 title: "agent-runtime-engineer — Agent Runtime Engineer"
-version: "1.4.1"
+version: "1.5.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 artifact_id: "GOV-ROLE-AGENT-RUNTIME-ENGINEER"
 scope:
   subject: "workspace"
@@ -36,7 +36,8 @@ provider-runtime responsibilities.
   `.codex/**` · `.agents/**` · `scripts/{validation,ops,setup}/**` ·
   `scripts/lib/runtime/**`, and the working-root `AGENTS.md` and `CLAUDE.md`
   entries listed in `.agents/governance/runtime-entry.md`; runtime tests stay
-  with `qa-engineer`
+  with `qa-engineer`; plus the execution log and evidence of the Task it
+  executes under `docs/03.specs/**/01.tasks/`
 - **Forbidden Write**: every path outside that set, including `src/**`,
   `config/**`, `docs/05.operations/**`, and `content/**`
 - **Activation**: on a provider adapter, hook binding, native manifest, or

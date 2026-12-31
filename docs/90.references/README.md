@@ -1,10 +1,10 @@
 ---
 title: "참조 자료 안내"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 layer: "references"
 scope:
   subject: "workspace"
@@ -68,7 +68,7 @@ Active Documents:
 ### 확인 기준
 
 참조 자료는 현재 소유자가 인용하는 동안만 유지합니다. 패키지 프로필의 상태는 `draft`, `in-review`, `published`,
-`superseded`, `retired`이며 `published` 이후에는 `superseded`나 `retired`로만 전이합니다.
+`superseded`이며 `published` 이후에는 `superseded`로만 전이합니다. 더 인용하지 않는 자료는 지우고 색인에 종료 행을 남깁니다.
 
 ## 관계와 출처
 

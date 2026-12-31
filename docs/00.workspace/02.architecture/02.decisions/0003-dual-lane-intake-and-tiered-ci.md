@@ -1,10 +1,10 @@
 ---
 title: "Dual-Lane Repository Intake and Non-Duplicating Tiered CI"
-version: "1.0.1"
+version: "1.1.0"
 type: "governance/workspace-architecture-decision"
-status: "accepted"
+status: "active"
 owner: "architect"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-ADR-0003"
 layer: "architecture"
 scope:
