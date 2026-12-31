@@ -1,6 +1,6 @@
 ---
 title: "Workspace Control Plane and Repository Topology"
-version: "1.0.4"
+version: "1.0.5"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -74,28 +74,6 @@ The workspace accepts two strictly separated intake lanes and excludes external
 private products (`hy-business.web` assets such as `business-content/`,
 `config/business/`, and `api/` are forbidden by `validate-repository-boundary.mjs`).
 
-```mermaid
-flowchart LR
-  SiteChange[Site Change Author] --> SDLC["SDLC Lane (feature/* -> dev)"]
-  SDLC --> DevGate{"CI Fast Integration Passes?"}
-  DevGate -->|No| RepairSite[Return to Implementer]
-  RepairSite --> SDLC
-  DevGate -->|Yes| Promote["Promotion PR (dev -> main)"]
-  Promote --> MainGate{"Release CI + Operator Merge?"}
-  MainGate -->|No| HoldMain[Block Merge]
-  MainGate -->|Yes| MainBranch[Protected main]
-
-  BlogData["blog-data / content/pages"] --> PubPR["Publication PR (publication/* -> main)"]
-  PubPR --> PathCheck{"Allowed Content Paths Only?"}
-  PathCheck -->|No| SplitPR[Fail changes Job: Split Site and Content]
-  PathCheck -->|Yes| PubReview{"Read-Only Roles + Boundary CI + Operator Merge?"}
-  PubReview -->|No| HoldPub[Block Publication]
-  PubReview -->|Yes| MainBranch
-```
-
-Diagram review note: syntax/source reviewed against `WS-PRJ-0001`, `WS-PRC-0004`,
-`WS-QUA-0002`, and `scripts/lib/git/pr-review-triage.mjs`.
-
 #### 구성 요소와 인터페이스
 
 | Top-Level Root                    | Role in Workspace Topology                                                                            | Owning Entry / Interface                                   |
@@ -131,6 +109,31 @@ build ingests Markdown files under it as published content.
 4. **End-of-run cleanup**: Ephemeral `.workspace/` artifacts are removed when a
    run finishes; retired Spec packages are deleted after durable meanings are
    promoted to `W`, `P`, or `T` owners.
+
+The two lanes meet only at the operator's merge. A failed integration check returns
+the change to its author, a publication pull request with other paths is split, and a
+failed release check or review leaves the pull request unmerged.
+
+<!-- DIAGRAM:START id="workspace-intake-lanes" type="process"
+mermaid:
+flowchart LR
+  site["Site change<br/>feature/* branch"] ==> integration["Integration checks<br/>ci"]
+  integration -.->|FAIL| site
+  integration ==> dev["dev<br/>integration branch"]
+  dev ==> release["Release checks<br/>ci, validate"]
+  release ==> merge["Operator merge<br/>approved commit"]
+  post["Publication PR<br/>publication/* branch"] ==> paths["Path check<br/>content paths only"]
+  paths -.->|OTHER PATHS| post
+  paths ==> review["Read-only review<br/>roles, boundary CI"]
+  review ==> merge
+  merge ==> main["main<br/>deployed branch"]
+-->
+
+![A site change passes the integration checks into dev and the release checks; a publication pull request passes the path check and a read-only review; the operator merges both into main](../03.diagrams/workspace-intake-lanes.svg)
+
+<!-- DIAGRAM:END -->
+
+Diagram review note: drawn, and compared with `WS-PRJ-0001`, `WS-PRC-0004`, `WS-QUA-0002`, and `scripts/lib/git/pr-review-triage.mjs`.
 
 #### 품질 속성 및 제약
 

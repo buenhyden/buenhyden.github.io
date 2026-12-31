@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline"
-version: "1.1.5"
+version: "1.1.6"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -67,31 +67,29 @@ GitHub Pages deployment are owned by
 
 The build pipeline transforms read-only `content/` and `config/` inputs into
 deterministic generated artifacts and a verified static `./out/` tree in one
-ordered pass:
+ordered pass.
 
-```mermaid
+A failed contract check stops the build before Next.js starts, and a failed export audit
+stops the upload to GitHub Pages.
+
+<!-- DIAGRAM:START id="build-inputs-and-outputs" type="context"
+mermaid:
 flowchart LR
-  Inputs["Read-Only Inputs (content/** + config/{site,taxonomy,schemas}/ + public/images/)"] --> Prebuild["npm run prebuild"]
-  Prebuild --> Media["1. build-content-media.mjs -> src/generated/{image,story}-manifest.json"]
-  Media --> Contracts["2. validate-config-contracts.mjs (Ajv Schemas & Taxonomy)"]
-  Contracts -->|Invalid Schema or Tag| FailPrebuild[Fail Build Before Next.js]
-  Contracts --> Feeds["3. generate-static-seo-and-search.mjs -> public/{robots,sitemap,rss,feed,search-index}"]
+  posts["Posts and pages<br/>content/"] ==> build["Static build<br/>npm run build"]
+  contracts["Site contracts<br/>config/"] ==> build
+  images["Images<br/>public/images/"] ==> build
+  build ==> site["Static site<br/>out/"]
+  build ==> manifests["Manifests<br/>src/generated/"]
+  build ==> feeds["Feeds and search<br/>public/"]
+  site ==> audit["Export audit<br/>verify:export"]
+  audit ==> pages["GitHub Pages<br/>public site"]
+-->
 
-  Feeds --> NextBuild["npm run build (next build --webpack + src/lib/content-loader.ts)"]
-  NextBuild --> Postbuild["npm run postbuild (set-export-html-lang.mjs -> EN html lang=en)"]
-  Postbuild --> OutDir["./out/ Static Export Tree"]
+![The build reads posts, site contracts and images without changing them and writes the static site, manifests and feeds; only the static site goes through the export audit to GitHub Pages](../03.diagrams/build-inputs-and-outputs.svg)
 
-  OutDir --> Audit{"npm run verify:export (Links, Images, Locale Isolation, JSON-LD, Boundary)"}
-  Audit -->|Any Violation| FailExport[Block CI / Pages Artifact Upload]
-  Audit -->|Pass| VerifiedOut["Verified Static Export Ready for E2E or Pages Deploy"]
-```
+<!-- DIAGRAM:END -->
 
-Diagram review note: syntax/source reviewed against `package.json`,
-`scripts/media/build-content-media.mjs`,
-`scripts/validate/validate-config-contracts.mjs`,
-`scripts/content/generate-static-seo-and-search.mjs`,
-`scripts/content/set-export-html-lang.mjs`, and
-`scripts/audit/verify-static-export.mjs`.
+Diagram review note: drawn, and compared with `package.json`, `scripts/media/build-content-media.mjs`, `scripts/validate/validate-config-contracts.mjs`, `scripts/content/generate-static-seo-and-search.mjs`, `scripts/content/set-export-html-lang.mjs`, and `scripts/audit/verify-static-export.mjs`.
 
 Key boundaries:
 

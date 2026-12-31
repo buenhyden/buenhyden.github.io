@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.2.2"
+version: "1.2.3"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -72,29 +72,6 @@ at build time into HTML and hydrated selectively for interactive islands (theme
 toggle, locale switch, `⌘K` search modal, URL-synced archive filters, consent
 and lazy ads, Giscus comments, travel maps, and story scroll scenes).
 
-```mermaid
-flowchart TB
-  DS["@buenhyden/design-tokens + @buenhyden/design-system"] --> CSS["src/app/globals.css + @source ./design-system.txt"]
-  SiteCfg["config/site/{site,author}.config.json"] --> AppShell["RootLayout + [locale]/layout + BlogShell"]
-  Data["Build-Time Site Data (src/lib/site-data.ts + src/i18n/)"] --> Pages["App Router Static Routes (src/app/[locale]/**)"]
-  CSS --> AppShell
-  AppShell --> Pages
-
-  Pages --> Islands["Client Interactive Islands"]
-  Islands --> Search["CommandPaletteModal (⌘K -> /search-index.{locale}.json)"]
-  Islands --> Archive["ArchiveHubView (URL-Synced Topic/Series/Tag/Query Facets)"]
-  Islands --> Reader["EntryReaderView (DRP Sections, KaTeX, Shiki, TravelMaps, Giscus)"]
-  Islands --> Consent["AdConsent + EditorialAdSlot (Lazy IntersectionObserver)"]
-  Islands --> Story["StoryView (2.5D Scroll Parallax + story-manifest.json)"]
-
-  Pages --> Fallback["Unknown / Retired URL -> src/app/not-found.tsx (out/404.html)"]
-  CSS -.->|Enforced by| Guards["npm run lint (oxlint DS plugin + hy-ds-guard + hy-ds-css --check)"]
-```
-
-Diagram review note: syntax/source reviewed against `next.config.ts`,
-`src/app/globals.css`, `src/app/layout.tsx`, `src/app/[locale]/**`, and
-`src/components/**`.
-
 Key boundaries:
 
 - **Strict locale isolation**: Korean (`/ko/`) and English (`/en/`) routes share
@@ -161,6 +138,28 @@ flowchart TB
 | Story, consent & ads          | `StoryView.tsx`, `AdConsent.tsx`, `EditorialAdSlot.tsx`, `NotFoundView.tsx`                        | Scroll story, consent state, reserved-height ad container                                           |
 | Domain view-model helpers     | `src/lib/{archive,count-text,home,image-variant,paging,period,series,streams,topics}.ts`           | Pure sorting, filtering, pagination, responsive image selection, and localized count formatting     |
 | Styling & typography contract | `src/app/globals.css`, `src/app/design-system.txt`, `src/app/layout.tsx`                           | Design-token theme CSS, Tailwind v4 `@source` tree-shaking, before-paint theme bootstrap, web fonts |
+
+Every layer is rendered to HTML at build time, and the browser then hydrates the parts
+that react to the reader. An unknown or retired address gets the static `404.html`.
+
+<!-- DIAGRAM:START id="web-application-layers" type="architecture"
+mermaid:
+flowchart TB
+  system["Design system<br/>tokens, components"] ==> styles["Theme styles<br/>globals.css"]
+  styles ==> shell["App shell<br/>layouts, BlogShell"]
+  settings["Site settings<br/>config/site/"] ==> shell
+  shell ==> pages["Static pages<br/>src/app/[locale]/"]
+  data["Site data<br/>site-data.ts, i18n/"] ==> pages
+  pages ==> search["Search and archive<br/>palette, URL filters"]
+  pages ==> reader["Entry reader<br/>maps, comments"]
+  pages ==> story["Story and ads<br/>scroll scenes, consent"]
+-->
+
+![The design system gives the theme styles, which with the site settings form the app shell; the static pages take the shell and the site data and carry three groups of interactive parts](../03.diagrams/web-application-layers.svg)
+
+<!-- DIAGRAM:END -->
+
+Diagram review note: drawn, and compared with `next.config.ts`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/[locale]/**`, and `src/components/**`.
 
 #### 실행·수명주기 관점
 
