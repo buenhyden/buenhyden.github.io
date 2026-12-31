@@ -1,6 +1,6 @@
 ---
 title: "Workspace Maintenance Policy"
-version: "2.4.0"
+version: "2.4.1"
 type: "governance/workspace-maintenance-guide"
 status: "active"
 owner: "doc-governor"
@@ -99,28 +99,10 @@ Link checks:
 
 What this repository had to correct in its shared folders shows what the
 workspace template should do better. The operator asked for a weekly report on
-2026-12-31. A clone with a recorded report reminds the session at its start once
-seven days have passed; a clone without one stays silent.
-
-1. Run `node scripts/ops/template-feedback.mjs status` for the changes since the
-   last report, and add what cost the sessions time. Leave out what only this
-   repository needs.
-2. Compare each candidate with the newest release of the template and search its
-   open and closed issues. Report only what still holds and is not there; add new
-   evidence to an issue that is.
-3. Only a person the template's owner admitted, or a key the owner issued for
-   nothing but the template's issues, registers an issue. A key stays outside
-   every repository and is never shown. Without that right, give the text to the
-   operator and stop.
-4. Write one issue for each cause: the problem, the evidence, a proposal and what
-   was not checked. Leave out secrets, personal data and internal addresses.
-5. Run `node scripts/ops/template-feedback.mjs record <owner/name>`, also when
-   nothing was found, and tell the operator the issue numbers.
-
-This repository is public and the template need not be. Its name and its content
-never enter a commit, a pull request or an issue here; the record is a local file
-under `.workspace/` that Git ignores. When it is lost, the `record` command
-writes it again.
+2026-12-31 and alone turns it on or off. While it is on, the session start says
+when seven days have passed, and the session runs the
+[template-feedback](../../../.agents/skills/template-feedback/SKILL.md) Skill,
+which owns the procedure. While it is off, nothing is said or registered.
 
 ##### End-of-Run Cleanup
 
