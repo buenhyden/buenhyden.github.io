@@ -1,8 +1,8 @@
 ---
 title: "Design Home and Document Form Execution"
-version: "0.2.0"
+version: "0.3.0"
 type: "sdlc/task"
-status: "ready"
+status: "in-progress"
 owner: "doc-governor"
 updated: "2026-12-31"
 artifact_id: "SPEC-0016-TSK-0001"
@@ -58,6 +58,37 @@ criteria of SPEC-0016.
   design. This package puts `Design` under `Overview`, names such a design by its ID
   only, and writes the unbuilt part into the next package.
 
+- WU-0001 (`f2688bd7c8`): the design template, its profile and the package checks.
+  The Spec of this package got its own `Design` answer, and one sentence of it now
+  says from when the answer is required.
+- WU-0002 (`ab74a4dcce`): `docs/02.architecture/` and its two templates are deleted;
+  its 5 guide files held no design. The 6 retired rows moved to the workspace
+  architecture index. CI checks the indexes of that folder instead.
+- WU-0003 (`39159482fc`, `a523bc1f95`): the states of the Spec's table; 5 decision
+  records moved from `accepted` to `active`. Two commits were enough, because only
+  the decision records had documents to move. The transition check read every commit
+  of a pull request with the last Registry and so refused the move. It now reads a
+  state that the Registry no longer has with the Registry of that commit. This
+  changed `scripts/validation/audit-lifecycle-transitions.mjs` and two files in
+  `scripts/lib/docs/`, which the write scope of WU-0003 does not name; the scope of
+  the Spec does.
+- WU-0004 (`b68edfb5d7`): language, writing form and the `lifecycle` key in the
+  documentation policy; the guidance of 42 templates in one language each; the write
+  scope of two Roles; `WS-ADR-0006` as a `draft`.
+- WU-0005 (`76e70c88cc`, `1036e02091`, `6cf02472c1`): a read-only agent that did not write the
+  rules followed one change with a design and one without, from the current
+  documents alone. It reported 12 findings. The 10 that this change caused are
+  fixed, and its second reading found them fixed and no new contradiction. The
+  sentences changed after that reading, in the last two commits, were not read again. Two findings are older
+  than this change and stay open: the architect Role asks every component for
+  logging, and no document says which Role owns a Plan or a Task.
+- The common standard changed on 2026-12-31 while the work was going on. What
+  changed agrees with the Spec. The lifecycle policy now also says that a design
+  changed during the work is approved again, that every open Spec using it waits, and
+  that its package leaves with the last package that uses it, or after it. The standard names a separate prefix
+  for the guidance of a conditional table and a lifecycle for evaluation records;
+  the Spec has neither, so this package leaves them out.
+
 ##### Blockers and Decisions
 
 The operator approved the Spec and the Plan on 2026-12-31. Nothing blocks the
@@ -67,18 +98,28 @@ work. The common standard is read again before a push.
 
 ##### Results
 
-| Evidence ID                | Criteria          | Work Unit                   | Method    | Input                               | Tool and Config | Command                                              | Exit | Result  | Location  | Required | Resolves |
-| -------------------------- | ----------------- | --------------------------- | --------- | ----------------------------------- | --------------- | ---------------------------------------------------- | ---- | ------- | --------- | -------- | -------- |
-| SPEC-0016-TSK-0001-EV-0001 | SPEC-0016-AC-0001 | SPEC-0016-PLAN-0001-WU-0002 | automated | current documents and checks        | document checks | `npm run validate:docs`, `npm run test:unit`         | none | NOT_RUN | This Task | true     | none     |
-| SPEC-0016-TSK-0001-EV-0002 | SPEC-0016-AC-0002 | SPEC-0016-PLAN-0001-WU-0001 | automated | test documents                      | vitest          | `npm run test:unit`                                  | none | NOT_RUN | This Task | true     | none     |
-| SPEC-0016-TSK-0001-EV-0003 | SPEC-0016-AC-0003 | SPEC-0016-PLAN-0001-WU-0004 | automated | templates                           | vitest          | `npm run test:unit`                                  | none | NOT_RUN | This Task | true     | none     |
-| SPEC-0016-TSK-0001-EV-0004 | SPEC-0016-AC-0004 | SPEC-0016-PLAN-0001-WU-0003 | automated | Registry and current documents      | document checks | `npm run validate:docs`                              | none | NOT_RUN | This Task | true     | none     |
-| SPEC-0016-TSK-0001-EV-0005 | SPEC-0016-AC-0005 | SPEC-0016-PLAN-0001-WU-0004 | automated | policies, Roles and generated files | role checks     | `node scripts/validation/validate-agent-imports.mjs` | none | NOT_RUN | This Task | true     | none     |
-| SPEC-0016-TSK-0001-EV-0006 | SPEC-0016-AC-0006 | SPEC-0016-PLAN-0001-WU-0005 | review    | changed documents only              | read-only agent | follow one change with and one without a design      | none | NOT_RUN | This Task | true     | none     |
+| Evidence ID                | Criteria          | Work Unit                   | Method    | Input                                                                        | Tool and Config         | Command                                                                                                                                                  | Exit | Result  | Location                                                                                | Required | Resolves                   |
+| -------------------------- | ----------------- | --------------------------- | --------- | ---------------------------------------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------- | --------------------------------------------------------------------------------------- | -------- | -------------------------- |
+| SPEC-0016-TSK-0001-EV-0001 | SPEC-0016-AC-0001 | SPEC-0016-PLAN-0001-WU-0002 | automated | current documents and checks                                                 | document checks         | `npm run validate:docs`, `npm run test:unit`                                                                                                             | none | NOT_RUN | This Task                                                                               | true     | none                       |
+| SPEC-0016-TSK-0001-EV-0002 | SPEC-0016-AC-0002 | SPEC-0016-PLAN-0001-WU-0001 | automated | test documents                                                               | vitest                  | `npm run test:unit`                                                                                                                                      | none | NOT_RUN | This Task                                                                               | true     | none                       |
+| SPEC-0016-TSK-0001-EV-0003 | SPEC-0016-AC-0003 | SPEC-0016-PLAN-0001-WU-0004 | automated | templates                                                                    | vitest                  | `npm run test:unit`                                                                                                                                      | none | NOT_RUN | This Task                                                                               | true     | none                       |
+| SPEC-0016-TSK-0001-EV-0004 | SPEC-0016-AC-0004 | SPEC-0016-PLAN-0001-WU-0003 | automated | Registry and current documents                                               | document checks         | `npm run validate:docs`                                                                                                                                  | none | NOT_RUN | This Task                                                                               | true     | none                       |
+| SPEC-0016-TSK-0001-EV-0005 | SPEC-0016-AC-0005 | SPEC-0016-PLAN-0001-WU-0004 | automated | policies, Roles and generated files                                          | role checks             | `node scripts/validation/validate-agent-imports.mjs`                                                                                                     | none | NOT_RUN | This Task                                                                               | true     | none                       |
+| SPEC-0016-TSK-0001-EV-0006 | SPEC-0016-AC-0006 | SPEC-0016-PLAN-0001-WU-0005 | review    | changed documents only                                                       | read-only agent         | follow one change with and one without a design                                                                                                          | none | NOT_RUN | This Task                                                                               | true     | none                       |
+| SPEC-0016-TSK-0001-EV-0007 | SPEC-0016-AC-0001 | SPEC-0016-PLAN-0001-WU-0002 | automated | documents, checks and CI settings, commit `6cf02472c1`                       | document checks, vitest | `npm run validate:docs`, the 10 document commands of CI, `npm run test:unit`, `npm run test:workflows`                                                   | 0    | PASS    | [ci.yml](../../../../.github/workflows/ci.yml)                                          | true     | SPEC-0016-TSK-0001-EV-0001 |
+| SPEC-0016-TSK-0001-EV-0008 | SPEC-0016-AC-0002 | SPEC-0016-PLAN-0001-WU-0001 | automated | test documents, commit `6cf02472c1`                                          | vitest                  | `npm run test:unit`                                                                                                                                      | 0    | PASS    | [spec-design.unit.test.ts](../../../../tests/unit/spec-design.unit.test.ts)             | true     | SPEC-0016-TSK-0001-EV-0002 |
+| SPEC-0016-TSK-0001-EV-0009 | SPEC-0016-AC-0003 | SPEC-0016-PLAN-0001-WU-0004 | automated | templates, commit `6cf02472c1`                                               | vitest                  | `npm run test:unit`                                                                                                                                      | 0    | PASS    | [document-language.unit.test.ts](../../../../tests/unit/document-language.unit.test.ts) | true     | SPEC-0016-TSK-0001-EV-0003 |
+| SPEC-0016-TSK-0001-EV-0010 | SPEC-0016-AC-0004 | SPEC-0016-PLAN-0001-WU-0003 | automated | Registry, documents and every commit since `d10b91db98`, commit `6cf02472c1` | document checks, vitest | `npm run validate:docs`, `npm run test:unit`, `node scripts/validation/audit-lifecycle-transitions.mjs --range d10b91db9866d469b2999c2eaf79d119a8206546` | 0    | PASS    | [lifecycle-states.unit.test.ts](../../../../tests/unit/lifecycle-states.unit.test.ts)   | true     | SPEC-0016-TSK-0001-EV-0004 |
+| SPEC-0016-TSK-0001-EV-0011 | SPEC-0016-AC-0005 | SPEC-0016-PLAN-0001-WU-0004 | automated | policies, Roles and generated files, commit `6cf02472c1`                     | role checks             | `node scripts/validation/validate-agent-imports.mjs`, `npm run test:integration`                                                                         | 0    | PASS    | [validate-agent-imports.mjs](../../../../scripts/validation/validate-agent-imports.mjs) | true     | SPEC-0016-TSK-0001-EV-0005 |
+| SPEC-0016-TSK-0001-EV-0012 | SPEC-0016-AC-0006 | SPEC-0016-PLAN-0001-WU-0005 | review    | changed documents only, commit `76e70c88cc`                                  | read-only agent         | follow one change with and one without a design, twice                                                                                                   | none | PASS    | [Work Performed](#work-performed)                                                       | true     | SPEC-0016-TSK-0001-EV-0006 |
 
 ##### Resolution Links
 
-No check has run yet, so there is no failure to resolve.
+EV-0007 to EV-0012 resolve EV-0001 to EV-0006, which recorded that no check had run.
+The unit and integration tests ran in parallel shards, all with exit 0 (330 unit
+tests, 37 integration tests). Lint, the type check, the format check and the
+contract tests passed on the same commit. The build and the browser tests did not
+run, because no file of the site changed.
 
 #### Acceptance Decision
 
@@ -86,17 +127,17 @@ No check has run yet, so there is no failure to resolve.
 
 | Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner | Reassigned To |
 | ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------- | ------------- |
-| SPEC-0016-AC-0001 | undecided | pending    | SPEC-0016-TSK-0001-EV-0001 | none     | none        | doc-governor  | none          |
-| SPEC-0016-AC-0002 | undecided | pending    | SPEC-0016-TSK-0001-EV-0002 | none     | none        | doc-governor  | none          |
-| SPEC-0016-AC-0003 | undecided | pending    | SPEC-0016-TSK-0001-EV-0003 | none     | none        | doc-governor  | none          |
-| SPEC-0016-AC-0004 | undecided | pending    | SPEC-0016-TSK-0001-EV-0004 | none     | none        | doc-governor  | none          |
-| SPEC-0016-AC-0005 | undecided | pending    | SPEC-0016-TSK-0001-EV-0005 | none     | none        | doc-governor  | none          |
-| SPEC-0016-AC-0006 | undecided | pending    | SPEC-0016-TSK-0001-EV-0006 | none     | none        | doc-governor  | none          |
+| SPEC-0016-AC-0001 | undecided | pending    | SPEC-0016-TSK-0001-EV-0007 | none     | none        | doc-governor  | none          |
+| SPEC-0016-AC-0002 | undecided | pending    | SPEC-0016-TSK-0001-EV-0008 | none     | none        | doc-governor  | none          |
+| SPEC-0016-AC-0003 | undecided | pending    | SPEC-0016-TSK-0001-EV-0009 | none     | none        | doc-governor  | none          |
+| SPEC-0016-AC-0004 | undecided | pending    | SPEC-0016-TSK-0001-EV-0010 | none     | none        | doc-governor  | none          |
+| SPEC-0016-AC-0005 | undecided | pending    | SPEC-0016-TSK-0001-EV-0011 | none     | none        | doc-governor  | none          |
+| SPEC-0016-AC-0006 | undecided | pending    | SPEC-0016-TSK-0001-EV-0012 | none     | none        | doc-governor  | none          |
 
 ##### Remaining Conditions
 
-The work itself, the operator's review of the final diff and the acceptance of
-six criteria. The operator owns the
+The operator's review of the final diff, the acceptance of six criteria, setting
+`WS-ADR-0006` to `active`, and another reading of the common standard before a push. The operator owns the
 approvals; `doc-governor` owns the work.
 
 #### Handoff
