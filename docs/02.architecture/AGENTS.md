@@ -1,6 +1,6 @@
 ---
 title: "AGENTS — docs/02.architecture"
-version: "1.5.1"
+version: "1.6.0"
 type: "common/agents-entry"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -73,7 +73,7 @@ Skills:
 
 ##### Execution
 
-- Design: create a description or ADR only for a change an active Stage 03 Spec carries. Create a new ADR as `proposed` and commit it; accept it in a later commit on the operator's instruction.
+- Design: create a description or ADR only for a change an open Stage 03 Spec carries. Create a new ADR as `proposed` and commit it; accept it in a later commit on the operator's instruction.
 - Promote: before the Spec that implements the design closes, follow [architecture promotion](../00.workspace/03.process/0002-document-lifecycle.md#architecture-promotion); it says what moves, where and in which order.
 - Close: then delete the description or decision body. Cite a removed document or package by its ID and current owner, never as a link. A durable document never links this stage for its meaning.
 - Keep the decision index and description index in step with every status change; an empty index is the normal state when no development is in progress.

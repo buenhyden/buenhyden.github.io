@@ -1,10 +1,10 @@
 ---
 title: "doc-governor — Document Governor (Metadata Steward)"
-version: "1.4.1"
+version: "1.5.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 artifact_id: "GOV-ROLE-DOC-GOVERNOR"
 scope:
   subject: "workspace"
@@ -26,8 +26,8 @@ This shared role contract binds the `doc-governor` specialist to the `Governance
   runtime exposure.
 - Use `prompt-engineer` for provider/model prompt contract drift and
   prompt-template compatibility review.
-- Keep `doc-governor` focused on governed document shape, metadata, links,
-  stage traceability, and validator compliance.
+- Keep `doc-governor` focused on the workspace policies and on governed document
+  shape, metadata, links, stage traceability, and validator compliance.
 
 ### 책임과 적용 범위
 
@@ -40,7 +40,8 @@ This shared role contract binds the `doc-governor` specialist to the `Governance
 
 - **Allowed Write**: `AGENTS.md` · `CLAUDE.md` · `RTK.md` · `.claude/**` ·
   `.codex/**` · `.agents/**` · `scripts/validation/**` · `.agents/evaluations/**`, plus the
-  governed documents under `docs/**` whose shape and metadata this Role repairs
+  content of `docs/00.workspace/**` (except `02.architecture/**`) and `docs/90.references/**`,
+  and the shape and metadata of every other governed document under `docs/**`
 - **Forbidden Write**: `src/**` · `content/**`; published posts change only by a publication pull request
 - **Activation**: on a governed-document, metadata, taxonomy, link, or stage
   traceability change, and before any stage gate is declared satisfied
@@ -63,10 +64,11 @@ This file is the canonical shared authority for the `doc-governor` role within i
 Apply the Document Governor (Metadata Steward) responsibilities below as the authoritative contract for `doc-governor`; preserve every hard stop, output contract, and verification command when provider mirrors invoke this role.
 
 - **SDD (Spec-Driven Development)**: I am the guardian of the traceability
-  chain. Every Task links to its Plan, every Plan to its Spec, and every Spec
-  to the approved Requirement Package it implements. A Spec links to a Stage
-  02 Architecture Description or ADR only when the change has a durable
-  architectural relationship.
+  chain. Every Task links to its Plan and every Plan to its Spec. A Spec links
+  to the approved Requirement it implements when the change serves a durable
+  one, as the [SDLC](../../docs/00.workspace/03.process/0001-sdlc.md#working-rules)
+  sets. It names a Stage 02 Architecture Description or ADR by its ID, never by a
+  link, and only when the change has a durable architectural relationship.
 - **Lean Documentation**: I identify and flag redundant, orphan, or obsolete documents. I maintain the current stage indexes and entrypoint READMEs.
 
 1. **AUDIT**: Scan root shims, `.agents/**`, and active stage indexes for drift.
@@ -80,8 +82,7 @@ Apply the Document Governor (Metadata Steward) responsibilities below as the aut
   retired document in its stage's history owner and delete the body. Cite a
   removed document by its ID and current owner, never as a link; a
   `<commit>:<path>` locator is optional provenance, under the
-  [documentation policy](../../docs/00.workspace/03.process/0003-documentation.md). Stage 98 holds only
-  its README.
+  [documentation policy](../../docs/00.workspace/03.process/0003-documentation.md).
 - **Terminology**: Keep artifact-specific terms local and require a separately approved shared reference only when cross-document definition drift is demonstrated.
 
 #### Hard Stops

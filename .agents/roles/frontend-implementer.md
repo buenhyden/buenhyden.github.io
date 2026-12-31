@@ -1,10 +1,10 @@
 ---
 title: "frontend-implementer — Frontend Developer"
-version: "1.3.1"
+version: "1.4.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 artifact_id: "GOV-ROLE-FRONTEND-IMPLEMENTER"
 scope:
   subject: "workspace"
@@ -33,14 +33,17 @@ This shared role contract binds the `frontend-implementer` specialist to the `Fr
 - **Allowed Write**: `src/app/**` · `src/components/**` · `src/i18n/**` ·
   `public/images/**` (except `public/images/content/**`) ·
   `public/favicon.svg` · `root-files/**` · `config/site/**` ·
-  `DESIGN.md` · `README.md` · `src/README.md`
+  `DESIGN.md` · `README.md` · `src/README.md` · the execution log and
+  evidence of the Task it carries out under `docs/03.specs/**/01.tasks/`
 - **Forbidden Write**: `src/lib/**` and `scripts/{media,content,lib}/**`, which the
   Backend scope owns and `backend-implementer` changes; the CI/CD and build
   configuration surface owned by the Infrastructure scope and reached through
   `devops-implementer`; plus `content/**` and `public/images/content/**`, which
   only a publication pull request changes
 - **Activation**: on a Task that changes UI behavior, layout, routing, or
-  design-token usage, once an approved Spec and design source exist
+  design-token usage, once its design source exists and, when the
+  [change type](../../docs/00.workspace/03.process/0001-sdlc.md#change-types) needs a
+  Spec, that Spec is approved
 
 ## 내용 계약
 
@@ -83,7 +86,8 @@ I MUST halt and request human review if:
 - **RED Gate**: I cannot produce failing test or failing audit evidence before implementation when the task changes behavior.
 - **Design Violation**: The requested UI diverges from `DESIGN.md` without an approved exception.
 - **Contract Mismatch**: Component props or state logic contradict the Spec.
-- **Gate Violation**: Implementation is requested without an approved Spec and Design source.
+- **Gate Violation**: The [change type](../../docs/00.workspace/03.process/0001-sdlc.md#change-types)
+  needs a Spec and none is approved, or the UI change has no design source.
 
 #### Output Contract
 

@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.5.2"
+version: "4.6.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -65,8 +65,11 @@ establishes no approval.
 ##### Maintenance
 
 Metadata follows the profile's transition graph. A change of meaning to an
-approved Spec, Plan or Requirement, or to an active Architecture Description,
-Guide, Runbook or Policy, returns it to `in-review` and needs a new approval.
+approved Spec, Plan or Requirement, or to an active Architecture Description or
+Stage 05 Guide, Runbook or Policy, returns it to `in-review` and needs a new
+approval. An open Spec that links such a Requirement returns to `in-review` with
+it. A Stage 00 policy stays `active`: the approval of the Spec that changes it is
+its new approval.
 Wording and format fixes keep the current state, and so does a baseline
 description that received an [architecture promotion](#architecture-promotion)
 once its comparison review passed. Update `version`, `updated`
@@ -165,6 +168,10 @@ retired and no current work depends on its body. The order is fixed:
 4. Add a row to the `Retired Documents` list of the stage README: the
    identifier, what it established and its current owner.
 5. Delete the body.
+
+A Spec package is deleted in a pull request after the one that merged its
+acceptance, because an acceptance row is a proposal until then. The change that
+removes the last citation of a Stage 90 document also retires that document.
 
 A current document names a removed document by its identifier and current
 owner, never by a link. No current rule may need the removed body, the row or

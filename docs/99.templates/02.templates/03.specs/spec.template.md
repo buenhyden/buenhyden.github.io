@@ -43,16 +43,17 @@ scope:
 #### Overview
 
 Persistence: flow-forward-with-history. Promote durable meaning to its current
-owner before closeout; then record the package in the Retired Package History
-and delete its body rather than treating execution evidence as a permanent policy.
+owner before closeout; then record the package in the Retired Documents list of
+the stage README and delete its body rather than treating execution evidence as a permanent policy.
 
 ##### Goal
 
 <!-- 작성 규칙: State the purpose of this one change and the value it
-     gives. Link each upstream Requirement and architecture constraint this
-     Spec makes concrete, by its full qualified ID and current document link.
-     Only current documents are linked here; cite a superseded or retired one
-     by its ID and current owner in prose. -->
+     gives. Link each upstream Requirement this Spec makes concrete, by its
+     full qualified ID and current document link; say so when no durable
+     Requirement applies. Name a Stage 02 design by its ID only, because the
+     link check refuses a link to that stage. Cite a superseded or retired
+     document by its ID and current owner in prose. -->
 
 {{GOAL}}
 

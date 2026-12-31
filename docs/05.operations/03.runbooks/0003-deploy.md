@@ -1,10 +1,10 @@
 ---
 title: "배포 Runbook"
-version: "2.4.5"
+version: "2.5.0"
 type: "operation/runbook"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-28"
+updated: "2026-12-31"
 artifact_id: "RUN-0003"
 layer: "operations"
 scope:
@@ -96,6 +96,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 #### Escalation
 
 ##### Next Owner
+
+공개 사이트가 열리지 않거나, 잘못된 내용이나 비공개 정보가 공개되었거나, 배포를 되돌려야 하면 사고다. 에이전트는 바로 운영자에게 알리고, 운영자가 사고를 선언하면 `incident-response-commander`가 [사고 기록](../04.incidents/README.md)을 시작한다.
 
 배포 실패나 불확실한 승인은 운영자와 `devops-engineer`에게 비밀 없는 실행 식별자와 오류 요약, 필요한 원격 복구 조건으로 전달한다.
 branch protection 변경, artifact 삭제, 교정 배포는 각각 별도 보호 작업이므로 추가 승인 없이 진행하지 않는다.

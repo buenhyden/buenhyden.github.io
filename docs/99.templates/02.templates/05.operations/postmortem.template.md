@@ -73,11 +73,11 @@ scope:
 
 ##### Prevention
 
-<!-- 작성 규칙: 재발 방지 조치를 한 행씩 기록하고 모든 행에 담당자를 명시한다. Condition에는 완료 조건, Evidence에는 추적 ID 또는 확인한 회귀 증거를 적는다. -->
+<!-- 작성 규칙: 재발 방지 조치를 한 행씩 기록하고 모든 행에 담당자와 기한을 명시한다. Status에는 `open` 또는 `closed`, Condition에는 완료 조건, Evidence에는 추적 ID 또는 확인한 회귀 증거를 적는다. -->
 
-| Action     | Owner     | Condition     | Evidence     |
-| ---------- | --------- | ------------- | ------------ |
-| {{ACTION}} | {{OWNER}} | {{CONDITION}} | {{EVIDENCE}} |
+| Action     | Owner     | Due     | Condition     | Evidence     | Status     |
+| ---------- | --------- | ------- | ------------- | ------------ | ---------- |
+| {{ACTION}} | {{OWNER}} | {{DUE}} | {{CONDITION}} | {{EVIDENCE}} | {{STATUS}} |
 
 ##### Owners and Checks
 

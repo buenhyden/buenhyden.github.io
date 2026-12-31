@@ -4,8 +4,13 @@
  */
 
 /** The history owners and the column that names each row's current owner.
- * This repository has retired nothing yet; its first retirement adds its owner. */
-export const HISTORY_OWNERS = [];
+ * A stage README that gains its first retired list is added here. */
+export const HISTORY_OWNERS = [
+  "docs/02.architecture/01.descriptions/README.md",
+  "docs/02.architecture/02.decisions/README.md",
+  "docs/03.specs/README.md",
+  "docs/05.operations/03.runbooks/README.md",
+].map((file) => ({ file, column: "Current Owner" }));
 
 const cells = (line) =>
   line
