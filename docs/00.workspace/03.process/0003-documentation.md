@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.9.0"
+version: "3.10.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -119,11 +119,17 @@ evidence, not policy.
 
 ##### Language and Link Rules
 
-Every README uses Korean prose. The operations-role documents kept in
-`docs/00.workspace` (WS-QUA-0001, WS-PRC-0006, WS-ENV-0002) and the other
-Stage 05 human documents use Korean. Other documents under `docs/` use English.
-Paths, commands, identifiers, status values and registered headings are literal
-and are not translated.
+One question decides the language of a document: does a person read it to decide
+or to learn, or does an agent read it to follow or to execute?
+
+| Language | Documents                                                                                                                                                                                |
+| :------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Korean   | Every README, Requirements, Specs, designs, Plans and data models, Stage 05, Stage 90, and `01.project` and `02.architecture` of `docs/00.workspace`                                     |
+| English  | The policies in `03.process` to `06.maintenance` of `docs/00.workspace`, Tasks, every `AGENTS.md` and the other documents in `.agents/`; the folder README sums up each policy in Korean |
+
+A document whose language differs changes it with its next change of meaning. A
+fix of a link, a state or the format does not ask for it, and a closed record is
+never translated. A policy is written once, not in two languages.
 
 Links are relative Markdown links that resolve in this repository. Links have
 four types, each written once in the forward direction:
@@ -187,13 +193,32 @@ mermaid:
   words and the arrows of both, and checks the folder, the section and the list. It
   does not check which line a label stands beside; the reviewer does.
 
+###### Writing Form
+
+| Part                            | Rule                                                                                                                                     |
+| :------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| Registered headings and columns | As registered, never translated                                                                                                          |
+| Headings an author adds         | In the language of the document, at the fourth level or below                                                                            |
+| Sentences                       | Korean ends in `합니다`; a table cell or a short list may be a noun phrase. English uses the present tense, and the imperative for steps |
+| Terms                           | The word of the glossary, and one word for one thing                                                                                     |
+| Paths, commands, IDs and states | In a code span, never translated                                                                                                         |
+| Dates                           | `YYYY-MM-DD`; a time carries its zone                                                                                                    |
+| Quotations                      | In the original language, marked as a quotation                                                                                          |
+| A section that does not apply   | Leave out an optional one; in a required one, say why it does not apply                                                                  |
+
+The guidance in a template is in the language of the document it makes. It starts
+with `작성 안내:` or `Author prompt:`, says what to write, and is deleted with the
+last placeholder.
+
+The `lifecycle` key (`draft`, `active`, `deprecated`) says whether a document is in
+force when its `status` cannot: in a Task and an incident, whose `status` is an
+execution state, and in a runtime file without a `status`. No other document has it.
+
 ###### Korean Writing Rules
 
 Korean prose follows the National Institute of Korean Language norms
 ([한글 맞춤법](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001&regltn_no=182),
 [외래어 표기법](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0003&regltn_no=425)).
-README files use the `합니다` register. A technical term keeps one form across
-the repository; paths, commands and identifiers are code spans.
 
 Outside `docs/`, a file states its rule instead of citing where it was decided:
 it names no Spec, Task or decision ID as rationale.

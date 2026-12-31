@@ -1,6 +1,6 @@
 ---
 title: "devops-implementer — DevOps & SRE"
-version: "1.5.0"
+version: "1.6.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -34,7 +34,9 @@ documents are read here and owned by the Operations scope.
 
 - **Allowed Write**: `.github/**` · `*.config.*` · `tsconfig.json` ·
   `package.json` · `package-lock.json` · `.husky/**` · `config/README.md`, and
-  the other tooling files the Scope Matrix gives the Infrastructure scope
+  the other tooling files the Scope Matrix gives the Infrastructure scope; plus
+  the execution log and evidence of the Task it executes under
+  `docs/03.specs/**/01.tasks/`
 - **Forbidden Write**: `scripts/**`, whose folders belong to the Backend, QA and
   Governance scopes; `config/site/**` (Frontend), `config/schemas/**` and
   `config/templates/**` (Metadata); `docs/05.operations/**`, which

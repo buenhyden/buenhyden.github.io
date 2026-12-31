@@ -1,6 +1,6 @@
 ---
 title: "작업 시스템 구조 안내"
-version: "2.4.0"
+version: "2.5.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -42,7 +42,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | Path                                            | Purpose                                                                                                   |
 | :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
 | [01.descriptions/](./01.descriptions/README.md) | 작업 시스템(`WS-AD-0001`~`0004`) 및 구현된 `buenhyden.github.io` 웹 기준선(`WS-AD-0005`~`0006`) 설명 색인 |
-| [02.decisions/](./02.decisions/README.md)       | 작업 시스템과 구현된 사이트의 결정(`WS-ADR-0001`~`0005`) 색인                                             |
+| [02.decisions/](./02.decisions/README.md)       | 작업 시스템과 구현된 사이트의 결정(`WS-ADR-0001`~`0006`) 색인                                             |
 | [03.diagrams/](./03.diagrams/)                  | `docs/00.workspace/`의 문서가 보여 주는 다이어그램 SVG                                                    |
 
 Diagrams:

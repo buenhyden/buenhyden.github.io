@@ -15,13 +15,13 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: Record representative behavior evaluations. 실제 독자와 이 문서로 수행할 일을 설명한다. -->
+<!-- Author prompt: Record representative behavior evaluations. Name the real readers and what they do with this document. -->
 
 {{PURPOSE_AND_READERS}}
 
 ### 책임과 적용 범위
 
-<!-- 작성 규칙: Owns evaluation tasks, scores and results. 적용 대상과 제외 범위를 설명한다. -->
+<!-- Author prompt: Owns evaluation tasks, scores and results. State what it applies to and what it leaves out. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -29,13 +29,13 @@ scope:
 
 ### 입력과 전제
 
-<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. -->
+<!-- Author prompt: Record the inputs, authority and preconditions it needs. When none applies, say why. -->
 
 {{INPUTS_AND_PRECONDITIONS}}
 
 ### 본문과 규칙
 
-<!-- 작성 규칙: 검증할 주장과 대상 · 선택한 기준과 실제 입력 · 실행/관측 결과와 증거 수준 · 한계·후속 조치. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
+<!-- Author prompt: Claim and subject to verify · chosen criteria and actual input · result observed and level of evidence · limits and follow-up. Keep the meaning and table contracts of the role sections below. -->
 
 {{OBSERVED_EVALUATION_PAYLOAD}}
 
@@ -43,13 +43,13 @@ scope:
 
 ### 적용 방법
 
-<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. -->
+<!-- Author prompt: Explain the order in which it is applied and who consumes it. -->
 
 {{APPLICATION_METHOD}}
 
 ### 확인 기준
 
-<!-- 작성 규칙: 성공·실패 조건과 실제 검증 근거를 기록한다. 문서 lifecycle과 실행·검증·인수를 구분한다. -->
+<!-- Author prompt: Record the conditions of success and failure and the evidence of the check. Keep the document lifecycle apart from execution, verification and acceptance. -->
 
 {{VERIFICATION_CRITERIA}}
 
@@ -57,12 +57,12 @@ scope:
 
 ### 관련 문서
 
-<!-- 작성 규칙: 관계는 requires/designs/implements/verifies/operates/defines로 구분하고 실제 상대경로 링크와 관계 이유를 기록한다. 없으면 이유를 설명한다. -->
+<!-- Author prompt: Name each relation as requires, designs, implements, verifies, operates or defines, with a relative link and its reason. When there is none, say why. -->
 
 {{RELATED_DOCUMENTS}}
 
 ### 외부 근거
 
-<!-- 작성 규칙: 외부 원문 링크와 사용 범위를 기록한다. 외부 근거가 없으면 그 이유를 설명한다. -->
+<!-- Author prompt: Link each external source and state what it is used for. When there is no external source, say why. -->
 
 {{EXTERNAL_SOURCES}}

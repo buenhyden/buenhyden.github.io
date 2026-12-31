@@ -15,13 +15,13 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: Expose a shared role to Claude Code. 실제 독자와 이 문서로 수행할 일을 설명한다. -->
+<!-- Author prompt: Expose a shared role to Claude Code. Name the real readers and what they do with this document. -->
 
 {{PURPOSE_AND_READERS}}
 
 ### 책임과 적용 범위
 
-<!-- 작성 규칙: Owns Claude frontmatter and the import of the shared role. 적용 대상과 제외 범위를 설명한다. -->
+<!-- Author prompt: Owns Claude frontmatter and the import of the shared role. State what it applies to and what it leaves out. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -29,15 +29,15 @@ scope:
 
 ### 입력과 전제
 
-<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. -->
+<!-- Author prompt: Record the inputs, authority and preconditions it needs. When none applies, say why. -->
 
 {{INPUTS_AND_PRECONDITIONS}}
 
 ### 본문과 규칙
 
-<!-- 작성 규칙: 원래 형식과 실제 소비자 · 필수 native 필드·기능 · 공통 계약과의 대응 · 생성·파싱·실행 확인. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
+<!-- Author prompt: Native format and its real consumer · required native fields and features · match with the shared contract · check of generation, parsing and execution. Keep the meaning and table contracts of the role sections below. -->
 
-<!-- 읽기 전용 Role은 공급자 생성기가 tools: Read, Glob, Grep와 쓰기·셸·위임 거절을 삽입한다. tools는 이 네이티브 프로필의 선택 필드이며 모든 Role에 정적으로 적용하지 않는다. Hook·프로세스 격리는 별도 환경 경계다. -->
+<!-- Author prompt: For a read-only Role the provider generator inserts tools: Read, Glob, Grep and refuses writes, shell and delegation. The tools field is optional in this native profile and is not applied to every Role. Hooks and process isolation are a separate environment boundary. -->
 
 ```native-payload
 ---
@@ -58,13 +58,13 @@ Read `{{SCOPE_IMPORT}}` from the repository root before acting.
 
 ### 적용 방법
 
-<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. -->
+<!-- Author prompt: Explain the order in which it is applied and who consumes it. -->
 
 {{APPLICATION_METHOD}}
 
 ### 확인 기준
 
-<!-- 작성 규칙: 성공·실패 조건과 실제 검증 근거를 기록한다. 문서 lifecycle과 실행·검증·인수를 구분한다. -->
+<!-- Author prompt: Record the conditions of success and failure and the evidence of the check. Keep the document lifecycle apart from execution, verification and acceptance. -->
 
 {{VERIFICATION_CRITERIA}}
 
@@ -72,12 +72,12 @@ Read `{{SCOPE_IMPORT}}` from the repository root before acting.
 
 ### 관련 문서
 
-<!-- 작성 규칙: 관계는 requires/designs/implements/verifies/operates/defines로 구분하고 실제 상대경로 링크와 관계 이유를 기록한다. 없으면 이유를 설명한다. -->
+<!-- Author prompt: Name each relation as requires, designs, implements, verifies, operates or defines, with a relative link and its reason. When there is none, say why. -->
 
 {{RELATED_DOCUMENTS}}
 
 ### 외부 근거
 
-<!-- 작성 규칙: 외부 원문 링크와 사용 범위를 기록한다. 외부 근거가 없으면 그 이유를 설명한다. -->
+<!-- Author prompt: Link each external source and state what it is used for. When there is no external source, say why. -->
 
 {{EXTERNAL_SOURCES}}

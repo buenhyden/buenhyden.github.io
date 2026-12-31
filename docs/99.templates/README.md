@@ -1,10 +1,10 @@
 ---
 title: "문서 템플릿 안내"
-version: "4.1.0"
+version: "4.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 scope:
   subject: "pages"
   layer: "template"
@@ -64,7 +64,7 @@ TemplateDefinition 레코드를 검증합니다. Spec 템플릿 안의 `contract
 Authoring Workflow:
 
 기존 의미 소유자를 확인한 뒤 Registry에서 대상 프로필과 바인딩된 템플릿을 고릅니다. 자리표시자를 실제 사실로 채우고
-`<!-- 작성 규칙: ... -->` 주석은 작성을 마치면 지웁니다. 상대 링크는 템플릿이 아닌 작성 대상의 위치에서 해석합니다.
+`<!-- 작성 안내: ... -->` 주석(영어 문서는 `<!-- Author prompt: ... -->`)은 작성을 마치면 지웁니다. 상대 링크는 템플릿이 아닌 작성 대상의 위치에서 해석합니다.
 템플릿의 시작 상태와 `version` 기본값은 새 문서의 시작값일 뿐 승인, 실행, 공개의 증거가 아닙니다.
 
 공통 H2는 `문서 개요`, `내용 계약`, `적용과 확인`, `관계와 출처` 순서이며 각 H3는 공통 계약에 고정됩니다.

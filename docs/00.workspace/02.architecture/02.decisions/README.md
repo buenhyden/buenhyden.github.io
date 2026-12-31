@@ -1,6 +1,6 @@
 ---
 title: "작업 시스템 아키텍처 결정 색인"
-version: "1.6.0"
+version: "1.7.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -49,6 +49,12 @@ Active Documents:
 | [0003-dual-lane-intake-and-tiered-ci.md](0003-dual-lane-intake-and-tiered-ci.md)                             | WS-ADR-0003 — 이중 변경 레인과 비중복 티어드 CI — active — 사이트/발행 PR 경로 분리와 단계별 단일 책임 게이트 |
 | [0004-deployment-from-the-approved-commit.md](0004-deployment-from-the-approved-commit.md)                   | WS-ADR-0004 — 승인된 커밋에서 다시 빌드하는 배포 — active — 이전 결과물을 배포하지 않는 까닭                  |
 | [0005-entry-and-retired-addresses.md](0005-entry-and-retired-addresses.md)                                   | WS-ADR-0005 — 글 주소와 없어진 주소 — active — 주제를 주소에 넣지 않고 없어진 주소는 404로 두는 까닭          |
+
+Review Documents:
+
+| Path                                                                     | Purpose                                                                                                |
+| :----------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
+| [0006-design-in-the-spec-package.md](0006-design-in-the-spec-package.md) | WS-ADR-0006 — 설계를 Spec 묶음에 둔다 — draft — 단계 02를 없애고 설계를 묶음의 `design.md`에 두는 까닭 |
 
 Retired Documents:
 

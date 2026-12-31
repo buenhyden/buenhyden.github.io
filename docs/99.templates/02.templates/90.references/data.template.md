@@ -18,13 +18,13 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: Record one data result with its inputs. 실제 독자와 이 문서로 수행할 일을 설명한다. -->
+<!-- 작성 안내: 자료 결과 하나를 입력과 함께 기록합니다. 실제 독자와 이 문서로 수행할 일을 설명합니다. -->
 
 {{PURPOSE_AND_READERS}}
 
 ### 책임과 적용 범위
 
-<!-- 작성 규칙: Owns the result and how it was produced. 적용 대상과 제외 범위를 설명한다. 관측 단위와 범위, 권한의 한계를 적는다. -->
+<!-- 작성 안내: 결과와 그것을 만든 방법을 소유합니다. 적용 대상과 제외 범위를 설명합니다. 관측 단위와 범위, 권한의 한계를 적습니다. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -32,25 +32,25 @@ scope:
 
 ### 입력과 전제
 
-<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. -->
+<!-- 작성 안내: 필요한 입력, 권한, 선행 조건을 기록합니다. 해당 없으면 이유를 설명합니다. -->
 
 {{INPUTS_AND_PRECONDITIONS}}
 
 ### 본문과 규칙
 
-<!-- 작성 규칙: 자료 출처와 획득 범위 · 형식·필드 의미 · 품질·유효성·제약. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
+<!-- 작성 안내: 자료 출처와 획득 범위 · 형식·필드 의미 · 품질·유효성·제약. 아래 역할별 본문의 의미와 표 계약을 보존합니다. -->
 
 #### Provenance
 
 ##### Collection
 
-<!-- 작성 규칙: Record the generator or manual capture method and the source revisions. Refresh generated records by rerunning their generator. -->
+<!-- 작성 안내: 생성기나 수동 수집 방법과 출처의 판본을 기록합니다. 생성한 기록은 생성기를 다시 실행해 갱신합니다. -->
 
 {{COLLECTION}}
 
 ##### Versions and Dates
 
-<!-- 작성 규칙: Record the date of capture, the source versions and the refresh triggers. -->
+<!-- 작성 안내: 수집한 날짜, 출처의 버전과 갱신하는 때를 기록합니다. -->
 
 {{VERSIONS_AND_DATES}}
 
@@ -58,7 +58,7 @@ scope:
 
 ##### Schema and Units
 
-<!-- 작성 규칙: One row per field. Give the output or its location under the table. -->
+<!-- 작성 안내: 필드 하나를 한 행에 적습니다. 표 아래에 결과나 결과의 위치를 적습니다. -->
 
 | Field     | Type     | Unit     | Meaning     | Limits     |
 | --------- | -------- | -------- | ----------- | ---------- |
@@ -66,7 +66,7 @@ scope:
 
 ##### Limits
 
-<!-- 작성 규칙: State repeatable checks, error boundaries and any limit that affects reuse, with the evidence for it. -->
+<!-- 작성 안내: 되풀이할 수 있는 검사, 오차의 범위, 재사용에 영향을 주는 한계를 근거와 함께 적습니다. -->
 
 {{LIMITS}}
 
@@ -74,13 +74,13 @@ scope:
 
 ### 적용 방법
 
-<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. 자료의 의도한 용도와 현재 소비자를 적는다. -->
+<!-- 작성 안내: 실제 적용 순서와 소비자를 설명합니다. 자료의 의도한 용도와 현재 소비자를 적습니다. -->
 
 {{APPLICATION_METHOD}}
 
 ### 확인 기준
 
-<!-- 작성 규칙: 성공·실패 조건과 실제 검증 근거를 기록한다. 문서 lifecycle과 실행·검증·인수를 구분한다. -->
+<!-- 작성 안내: 성공·실패 조건과 실제 검증 근거를 기록합니다. 문서 lifecycle과 실행·검증·인수를 구분합니다. -->
 
 {{VERIFICATION_CRITERIA}}
 
@@ -88,12 +88,12 @@ scope:
 
 ### 관련 문서
 
-<!-- 작성 규칙: 관계는 requires/designs/implements/verifies/operates/defines로 구분하고 실제 상대경로 링크와 관계 이유를 기록한다. 없으면 이유를 설명한다. -->
+<!-- 작성 안내: 관계는 requires/designs/implements/verifies/operates/defines로 구분하고 실제 상대경로 링크와 관계 이유를 기록합니다. 없으면 이유를 설명합니다. -->
 
 {{RELATED_DOCUMENTS}}
 
 ### 외부 근거
 
-<!-- 작성 규칙: 외부 원문 링크와 사용 범위를 기록한다. 외부 근거가 없으면 그 이유를 설명한다. -->
+<!-- 작성 안내: 외부 원문 링크와 사용 범위를 기록합니다. 외부 근거가 없으면 그 이유를 설명합니다. -->
 
 {{EXTERNAL_SOURCES}}
