@@ -1,10 +1,10 @@
 ---
 title: "사이트 자동화"
-version: "3.1.4"
+version: "3.1.6"
 type: "common/service-readme"
 status: "active"
 owner: "backend-implementer"
-updated: "2026-12-30"
+updated: "2026-12-31"
 scope:
   subject: "workspace"
   layer: "workspace"

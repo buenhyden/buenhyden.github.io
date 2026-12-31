@@ -1,10 +1,10 @@
 ---
 title: "diagram-maker — Diagram Maker"
-version: "1.4.1"
+version: "1.4.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "GOV-ROLE-DIAGRAM-MAKER"
 scope:
   subject: "workspace"
@@ -84,7 +84,7 @@ Apply the Diagram Maker responsibilities below as the authoritative contract for
 
 I MUST halt and request human review if:
 
-- The structure to be drawn is not described by a current Stage 02 owner, so the diagram would become the only statement of an undocumented boundary.
+- The structure to be drawn is not described by a current architecture owner (the Stage 00 baseline, or a Stage 02 design), so the diagram would become the only statement of an undocumented boundary.
 - The requested diagram would restate a table or list without adding a spatial or causal relationship a reader cannot get from the text.
 - Source facts disagree between documents and no owner has resolved which is current.
 
@@ -98,7 +98,7 @@ Required fields per diagram:
 
 - the reader question the diagram answers
 - the Mermaid block, fenced as `mermaid`, or in a `DIAGRAM` comment when the diagram is drawn as an SVG
-- the target document and the section the block belongs in
+- the target document, the diagram's `type` and the section the Diagram Rules give it
 - a short explanation of what the diagram proves
 - the source document or code path each label came from
 

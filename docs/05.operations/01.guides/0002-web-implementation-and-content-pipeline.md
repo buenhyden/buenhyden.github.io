@@ -1,6 +1,6 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.10.11"
+version: "1.10.12"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -178,7 +178,7 @@ npm run test:e2e
 
 - `defines`: [PRODUCT.md](../../../PRODUCT.md) — 제품 목적, 공개 라우트, SEO/AEO, AdSense 계약 원본
 - `defines`: [DESIGN.md](../../../DESIGN.md) — 시각 토큰, 타이포그래피, 패럴랙스, CLS 계약 원본
-- `requires`: `PROD-AD-0006` ([Stage 02 아키텍처](../../02.architecture/README.md)) — 컴포넌트·데이터 흐름 및 배포 토폴로지
+- `requires`: [웹 애플리케이션 구조](../../00.workspace/02.architecture/01.descriptions/0005-buenhyden-web-application.md)(`WS-AD-0005`), [콘텐츠·내보내기 파이프라인](../../00.workspace/02.architecture/01.descriptions/0006-buenhyden-content-and-export-pipeline.md)(`WS-AD-0006`) — 컴포넌트와 데이터 흐름
 - `requires`: `REQ-0006` ([Stage 01 요구사항](../../01.requirements/README.md)) — 제품 요구사항 및 수용 기준
 - `requires`: [GDE-0001](./0001-design-system-usage.md) — 디자인 시스템 스타일·프리미티브 소비 가이드
 - `requires`: [POL-0001](../02.policies/0001-public-boundary-and-privacy-policy.md) — 공개 경계·보안·개인정보 운영 정책

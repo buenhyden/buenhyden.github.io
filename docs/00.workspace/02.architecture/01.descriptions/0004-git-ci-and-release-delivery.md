@@ -1,10 +1,10 @@
 ---
 title: "Condensed GitFlow, Tiered CI, and Release Delivery Architecture"
-version: "1.0.2"
+version: "1.1.2"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-AD-0004"
 layer: "architecture"
 scope:
@@ -35,7 +35,8 @@ in [Git and Repository Governance Policy](../../03.process/0004-git.md), gate
 selection in [Quality and Verification Policy](../../04.quality/0002-quality.md),
 approval boundaries in [Approval Policy](../../04.quality/0003-approval.md),
 and host runner/secret constraints in
-[Environment Policy](../../05.environment/0002-environment-charter.md).
+[Environment Policy](../../05.environment/0002-environment-charter.md). The
+structure answers `REQ-0006-NFR-0003`.
 
 ## 내용 계약
 
@@ -63,29 +64,6 @@ and host runner/secret constraints in
 Changes flow through condensed GitFlow (**develop on `feature/*`, integrate on
 `dev`, deploy from `main`**), with direct production exceptions strictly scoped
 to `hotfix/*` and `publication/*` followed by back-sync to `dev`.
-
-```mermaid
-flowchart LR
-  Local["Local Worktree (.husky pre-commit / commit-msg / pre-push)"] --> Feat["PR: feature/* -> dev"]
-  Feat --> FastCI{"ci.yml Fast Integration Tier (ci)"}
-  FastCI -->|Fail| FixDev[Fix on feature/*]
-  FixDev --> Feat
-  FastCI -->|Pass + Review| Dev[Protected dev]
-
-  Dev --> Promo["PR: dev -> main"]
-  Hotfix["PR: hotfix/* or publication/* -> main"] --> ProdCI
-  Promo --> ProdCI{"ci.yml Release/Direct Tier (ci + validate) + Operator Merge"}
-  ProdCI -->|Fail or Unapproved| BlockMain[Block Merge to main]
-  ProdCI -->|Pass + Approved| Main[Protected main]
-
-  Main --> Deploy["pages-build-deploy.yml (Single Build -> SHA-256 Audit -> Pages Deploy -> Live Smoke)"]
-  Main --> Release["release.yml (Tag Untaged Version / Open Version PR -> dev)"]
-  Hotfix -.->|Post-Merge Sync| SyncDev["chore/* PR -> dev"]
-  SyncDev --> Dev
-```
-
-Diagram review note: syntax/source reviewed against `WS-PRC-0004`, `WS-QUA-0002`,
-`.husky/*`, `.github/workflows/{ci,pages-build-deploy,release,validate-pages-contract}.yml`.
 
 Key trust and execution boundaries:
 
@@ -137,6 +115,31 @@ Key trust and execution boundaries:
    `release.yml` cuts the tag and GitHub Release for an untagged version on
    `main` or updates the next version PR against `dev`.
 
+A failed or unapproved pull request is not merged. `main` starts the deployment and
+the release separately, and the version pull request that the release opens goes to
+`dev`.
+
+<!-- DIAGRAM:START id="branch-and-release-flow" type="process"
+mermaid:
+flowchart LR
+  feature["Feature PR<br/>feature/* to dev"] ==> integration["Integration checks<br/>ci"]
+  integration -.->|FAIL| feature
+  integration ==> dev["dev<br/>integration branch"]
+  dev ==> promotion["Promotion PR<br/>dev to main"]
+  promotion ==> checks["Release checks<br/>ci, validate"]
+  direct["Direct PR<br/>hotfix/*, publication/*"] ==> checks
+  direct -.->|SYNC BACK| dev
+  checks ==> main["main<br/>operator merge"]
+  main ==> deploy["Pages deploy<br/>build, audit, live check"]
+  main ==> release["Release<br/>tag or version PR"]
+-->
+
+![Feature work passes the integration checks into dev and is promoted to main; hotfix and publication branches go to main directly and are synced back to dev; main deploys the site and cuts the release](../03.diagrams/branch-and-release-flow.svg)
+
+<!-- DIAGRAM:END -->
+
+Diagram review note: drawn, and compared with `WS-PRC-0004`, `WS-QUA-0002`, `.husky/*`, `.github/workflows/{ci,pages-build-deploy,release,validate-pages-contract}.yml`.
+
 #### 품질 속성 및 제약
 
 - **Zero redundant gate execution**: Each check has one primary stage owner
@@ -180,6 +183,7 @@ node scripts/validation/validate-document-profiles.mjs --check
 - `requires`: [Approval and Protected Action Policy](../../04.quality/0003-approval.md) — owns merge, release, deployment, and protected-state approvals.
 - `requires`: [Environment Policy](../../05.environment/0002-environment-charter.md) — owns Node/runtime pins, hosted runners, and secret boundaries.
 - `designs`: [Dual-Lane Repository Intake and Non-Duplicating Tiered CI](../02.decisions/0003-dual-lane-intake-and-tiered-ci.md) — records why CI tiers avoid duplication across GitFlow stages.
+- `designs`: [Deployment from the Approved Commit](../02.decisions/0004-deployment-from-the-approved-commit.md) — records why a deployment never reuses an earlier artifact.
 - `operates`: [Git Workflow Runbook](../../03.process/0006-git-workflow.md) — provides step-by-step local Git, PR, release, and branch-protection checks.
 - `related`: [Workspace Control Plane and Repository Topology](0001-workspace-control-plane.md) — situates the `I` layer in the six-layer model.
 

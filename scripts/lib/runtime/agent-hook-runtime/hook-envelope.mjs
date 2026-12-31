@@ -16,6 +16,7 @@ import {
 } from "./command-expansion.mjs";
 import { analysisNotice } from "../session-analysis.mjs";
 import { captureEvent, spoolRoot } from "../session-capture.mjs";
+import { templateFeedbackNotice } from "../../../../.agents/skills/template-feedback/scripts/template-feedback.mjs";
 import {
   briefAdmissionState,
   countQuestion,
@@ -674,9 +675,10 @@ function captureHandler(kind) {
   });
 }
 
-function analysisNoticeLines(workspaceRoot) {
+// A notice that cannot be read never stops a session from starting.
+function noticeLines(notice, workspaceRoot) {
   try {
-    const line = analysisNotice(spoolRoot(workspaceRoot));
+    const line = notice(spoolRoot(workspaceRoot));
     return line ? [line] : [];
   } catch {
     return [];
@@ -792,7 +794,8 @@ const CAPABILITY_POLICY_HANDLERS = Object.freeze({
             ? [COMPACTION_RECOVERY_LINE]
             : []),
           // A failed or stale scheduled analysis is shown until a run succeeds.
-          ...analysisNoticeLines(workspaceRoot),
+          ...noticeLines(analysisNotice, workspaceRoot),
+          ...noticeLines(templateFeedbackNotice, workspaceRoot),
         ].join("\n"),
       };
     },

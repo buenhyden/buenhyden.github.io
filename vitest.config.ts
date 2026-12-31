@@ -21,6 +21,8 @@ export default defineConfig({
       "tests/unit/**/*.test.tsx",
       "tests/integration/**/*.test.ts",
       "tests/contracts/**/*.test.ts",
+      // A Skill keeps its helper and the helper's test in its own folder.
+      ".agents/skills/*/scripts/*.test.mjs",
     ],
     exclude: ["tests/e2e/**"],
     globals: true,

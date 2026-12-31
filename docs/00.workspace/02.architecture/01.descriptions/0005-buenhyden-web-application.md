@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.1.4"
+version: "1.2.3"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -35,8 +35,10 @@ Build-time content loading, media manifests, SEO/search generation, and static
 export auditing are owned by
 [WS-AD-0006](0006-buenhyden-content-and-export-pipeline.md). Product intent and
 visual design rules remain owned by [`PRODUCT.md`](../../../../PRODUCT.md) and
-[`DESIGN.md`](../../../../DESIGN.md); in-flight product design changes and
-requirement traceability live in [Stage 02](../../../02.architecture/README.md).
+[`DESIGN.md`](../../../../DESIGN.md); designs that are not implemented yet live
+in [Stage 02](../../../02.architecture/README.md). The structure answers
+`REQ-0006-FR-0002` to `REQ-0006-FR-0006`, `REQ-0006-FR-0011`,
+`REQ-0006-IF-0002`, `REQ-0006-IF-0003` and `REQ-0006-NFR-0001`.
 
 ## 내용 계약
 
@@ -48,8 +50,9 @@ requirement traceability live in [Stage 02](../../../02.architecture/README.md).
 - Visual tokens, themes, motion, typography, and core UI primitives are consumed
   from `@buenhyden/design-system` and `@buenhyden/design-tokens` (operational
   rules in [GDE-0001](../../../05.operations/01.guides/0001-design-system-usage.md)).
-- Site metadata, navigation menus, author links, and Giscus configuration are
-  read from build-time JSON SSOT under `config/site/`.
+- Site metadata, author links, and Giscus configuration are read from build-time
+  JSON SSOT under `config/site/`. `BlogShell.tsx` builds the navigation menus
+  with labels from `src/i18n/`.
 
 ### 본문과 규칙
 
@@ -69,29 +72,6 @@ at build time into HTML and hydrated selectively for interactive islands (theme
 toggle, locale switch, `⌘K` search modal, URL-synced archive filters, consent
 and lazy ads, Giscus comments, travel maps, and story scroll scenes).
 
-```mermaid
-flowchart TB
-  DS["@buenhyden/design-tokens + @buenhyden/design-system"] --> CSS["src/app/globals.css + @source ./design-system.txt"]
-  SiteCfg["config/site/{site,author}.config.json"] --> AppShell["RootLayout + [locale]/layout + BlogShell"]
-  Data["Build-Time Site Data (src/lib/site-data.ts + src/i18n/)"] --> Pages["App Router Static Routes (src/app/[locale]/**)"]
-  CSS --> AppShell
-  AppShell --> Pages
-
-  Pages --> Islands["Client Interactive Islands"]
-  Islands --> Search["CommandPaletteModal (⌘K -> /search-index.{locale}.json)"]
-  Islands --> Archive["ArchiveHubView (URL-Synced Topic/Series/Tag/Query Facets)"]
-  Islands --> Reader["EntryReaderView (DRP Sections, KaTeX, Shiki, TravelMaps, Giscus)"]
-  Islands --> Consent["AdConsent + EditorialAdSlot (Lazy IntersectionObserver)"]
-  Islands --> Story["StoryView (2.5D Scroll Parallax + story-manifest.json)"]
-
-  Pages --> Fallback["Unknown / Retired URL -> src/app/not-found.tsx (out/404.html)"]
-  CSS -.->|Enforced by| Guards["npm run lint (oxlint DS plugin + hy-ds-guard + hy-ds-css --check)"]
-```
-
-Diagram review note: syntax/source reviewed against `next.config.ts`,
-`src/app/globals.css`, `src/app/layout.tsx`, `src/app/[locale]/**`, and
-`src/components/**`.
-
 Key boundaries:
 
 - **Strict locale isolation**: Korean (`/ko/`) and English (`/en/`) routes share
@@ -110,7 +90,11 @@ Key boundaries:
 
 ##### Route Topology (`src/app/`)
 
-<!-- DIAGRAM:START id="site-routing-map" type="tree"
+The map answers where a reader can go and what this repository serves. Each
+page below the root exists once per locale. The business site has no route, link
+or asset here, so the map shows it without an edge.
+
+<!-- DIAGRAM:START id="site-routing-map" type="architecture"
 mermaid:
 flowchart TB
   root["Root<br/>/"] ==> home["Localized home<br/>/ko/ and /en/"]
@@ -125,13 +109,9 @@ flowchart TB
   end
 -->
 
-![Site tree: the root address opens the Korean home, the localized home leads to the archive, profile, projects, skills, story and privacy pages, the archive leads to entries, and the business site stays outside this repository](../../assets/site-routing-map.svg)
+![Site tree: the root address opens the Korean home, the localized home leads to the archive, profile, projects, skills, story and privacy pages, the archive leads to entries, and the business site stays outside this repository](../03.diagrams/site-routing-map.svg)
 
 <!-- DIAGRAM:END -->
-
-The map answers where a reader can go and what this repository serves. Each
-page below the root exists once per locale. The business site has no route, link
-or asset here, so the map shows it without an edge.
 
 | Route Path                                     | Entry File                                                    | Purpose & Primary View                                                                                                                   |
 | :--------------------------------------------- | :------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------- |
@@ -158,6 +138,28 @@ or asset here, so the map shows it without an edge.
 | Story, consent & ads          | `StoryView.tsx`, `AdConsent.tsx`, `EditorialAdSlot.tsx`, `NotFoundView.tsx`                        | Scroll story, consent state, reserved-height ad container                                           |
 | Domain view-model helpers     | `src/lib/{archive,count-text,home,image-variant,paging,period,series,streams,topics}.ts`           | Pure sorting, filtering, pagination, responsive image selection, and localized count formatting     |
 | Styling & typography contract | `src/app/globals.css`, `src/app/design-system.txt`, `src/app/layout.tsx`                           | Design-token theme CSS, Tailwind v4 `@source` tree-shaking, before-paint theme bootstrap, web fonts |
+
+Every layer is rendered to HTML at build time, and the browser then hydrates the parts
+that react to the reader. An unknown or retired address gets the static `404.html`.
+
+<!-- DIAGRAM:START id="web-application-layers" type="architecture"
+mermaid:
+flowchart TB
+  system["Design system<br/>tokens, components"] ==> styles["Theme styles<br/>globals.css"]
+  styles ==> shell["App shell<br/>layouts, BlogShell"]
+  settings["Site settings<br/>config/site/"] ==> shell
+  shell ==> pages["Static pages<br/>src/app/[locale]/"]
+  data["Site data<br/>site-data.ts, i18n/"] ==> pages
+  pages ==> search["Search and archive<br/>palette, URL filters"]
+  pages ==> reader["Entry reader<br/>maps, comments"]
+  pages ==> story["Story and ads<br/>scroll scenes, consent"]
+-->
+
+![The design system gives the theme styles, which with the site settings form the app shell; the static pages take the shell and the site data and carry three groups of interactive parts](../03.diagrams/web-application-layers.svg)
+
+<!-- DIAGRAM:END -->
+
+Diagram review note: drawn, and compared with `next.config.ts`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/[locale]/**`, and `src/components/**`.
 
 #### 실행·수명주기 관점
 
@@ -192,6 +194,12 @@ or asset here, so the map shows it without an edge.
   server/build modules (`src/lib/site-data.ts`) and never enter client JS
   bundles; CSS bundle size stays bounded by `@source "./design-system.txt"`.
 
+##### Decisions in force
+
+| Decision                                                                | Reason                                                                                                                                                                               | Rejected choice                                | Revisit when                                                |
+| :---------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------- | :---------------------------------------------------------- |
+| The design system is installed at an exact version from GitHub Packages | The version in use is explicit and no upstream build output is kept here. In return, a build depends on the registry, a fork cannot install it and Dependabot cannot propose updates | A copy of the built package in this repository | The packages become public, or the registry blocks releases |
+
 ## 적용과 확인
 
 ### 적용 방법
@@ -219,10 +227,11 @@ npm run test:e2e
 - `requires`: [`PRODUCT.md`](../../../../PRODUCT.md) — owns durable product purpose, routes, SEO, and AdSense contracts.
 - `requires`: [`DESIGN.md`](../../../../DESIGN.md) — owns visual identity, typography, 2.5D parallax, and light/dark design contract.
 - `requires`: [Editorial Notebook Product Requirements](../../../01.requirements/0006-full-blog-redesign-ia.md) — owns durable product requirements (`REQ-0006`).
+- `designs`: [Entry and Retired Addresses](../02.decisions/0005-entry-and-retired-addresses.md) — records why the topic is not part of an address and why retired addresses return 404.
 - `operates`: [Design System Usage Guide](../../../05.operations/01.guides/0001-design-system-usage.md) — owns day-to-day `@buenhyden/design-system` adoption and guard checks.
 - `related`: [buenhyden.github.io Build-Time Content, Media, SEO, and Export Pipeline](0006-buenhyden-content-and-export-pipeline.md) — details the build-time data, media, search, and static export pipeline feeding this UI.
 - `related`: [Workspace Control Plane and Repository Topology](0001-workspace-control-plane.md) — situates `src/` and `config/` in the six-layer workspace topology.
-- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — tracks in-flight product architecture views and product ADRs.
+- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — holds designs that are not implemented yet.
 
 ### 외부 근거
 

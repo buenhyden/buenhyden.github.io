@@ -13,7 +13,7 @@ import { WEB_ROOT } from "../workspace/repository-layout.mjs";
 
 const require = createRequire(join(WEB_ROOT, "package.json"));
 const { parse } = require("@babel/parser");
-const bundles = ["scripts", "references", "assets"];
+const bundles = ["scripts", "references", "assets", "examples"];
 const commonRoots = [
   ".agents/governance/",
   ".agents/prompts/",
@@ -32,7 +32,7 @@ function documentReferences(text, entrypoint) {
   for (const match of text.matchAll(/^\s*\[[^\]]+\]:\s*<?([^\s>]+)>?/gmu))
     paths.push(match[1]);
   for (const match of text.matchAll(
-    /`((?:\.\.?\/|scripts\/|references\/|assets\/)[^`\s]+)`/gu,
+    /`((?:\.\.?\/|scripts\/|references\/|assets\/|examples\/)[^`\s]+)`/gu,
   )) {
     // Nested guides can quote repository commands as examples. A local helper
     // there needs a link or an explicit ./ or ../ path, not an ambiguous snippet.
@@ -76,8 +76,8 @@ function scriptReferences(text, file, unresolved) {
     const { callee, arguments: args } = node;
     if (/^(?:Import|Export(?:Named|All))Declaration$/u.test(node.type)) {
       if (node.source) addLiteral(node.source);
-    } else if (node.type === "CallExpression" && callee.type === "Import") {
-      addLiteral(args[0]);
+    } else if (node.type === "ImportExpression") {
+      addLiteral(node.source);
     } else if (node.type === "CallExpression" && callee.name === "require") {
       if (
         args[0]?.type === "StringLiteral" &&
@@ -249,9 +249,8 @@ export async function validateSkillResourceGraph({ repoRoot, skillRoot }) {
       const next = resolve(dirname(file), target);
       if (!inside(root, next)) {
         const repoPath = portable(relative(repository, next));
-        const startsBundle = /^(?:\.\/)?(?:scripts|references|assets)\//u.test(
-          target,
-        );
+        const startsBundle =
+          /^(?:\.\/)?(?:scripts|references|assets|examples)\//u.test(target);
         const common =
           inside(repository, next) &&
           !startsBundle &&

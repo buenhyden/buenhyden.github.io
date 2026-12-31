@@ -1,10 +1,10 @@
 ---
 title: "Agent Governance Architecture Policy"
-version: "2.2.0"
+version: "2.3.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-PRC-0005"
 scope:
   subject: "workspace"
@@ -63,8 +63,8 @@ Canonical Boundaries:
   architecture.
 - `.agents/`: agent entry and routing, Roles, Skills, delegation, shared
   vocabulary, prompts and provider contracts.
-- `docs/02.architecture/`: site structure and delivery interfaces for current
-  development. Durable product rules live in [`PRODUCT.md`](../../../PRODUCT.md),
+- `docs/02.architecture/`: site and delivery designs that are not implemented
+  yet. Durable product rules live in [`PRODUCT.md`](../../../PRODUCT.md),
   [`DESIGN.md`](../../../DESIGN.md), `config/{site,taxonomy,schemas}/` and
   [Stage 05](../../05.operations/README.md).
 - `.claude/` and `.codex/`: native manifests and transport only.
@@ -91,10 +91,11 @@ Design Rules:
 6. Long-lived structure belongs to Architecture Descriptions and ADRs:
    workspace systems and the implemented `buenhyden.github.io` baseline under
    `docs/00.workspace/02.architecture/` (`WS-AD-####`, `WS-ADR-####`), and
-   in-flight site development design or product decisions under
+   site designs and product decisions that are not implemented yet under
    `docs/02.architecture/` (`PROD-AD-####`, `PROD-ADR-####`).
 7. ADR supersession and retirement follow the
-   [lifecycle policy](0002-document-lifecycle.md#retirement).
+   [lifecycle policy](0002-document-lifecycle.md#retirement); an implemented
+   design follows [architecture promotion](0002-document-lifecycle.md#architecture-promotion).
 8. Change-local design belongs in a Spec; the design system stays in
    `DESIGN.md`.
 

@@ -1,10 +1,10 @@
 ---
 title: "Workspace Maintenance Policy"
-version: "2.3.0"
+version: "2.4.1"
 type: "governance/workspace-maintenance-guide"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-MNT-0001"
 scope:
   subject: "workspace"
@@ -95,12 +95,22 @@ Link checks:
    `node scripts/validation/validate-cross-links.mjs`.
 3. Fix the source of a broken link; do not silence it by excluding the path.
 
+##### Template improvements
+
+What this repository had to correct in its shared folders shows what the
+workspace template should do better. The operator asked for a weekly report on
+2026-12-31 and alone turns it on or off. While it is on, the session start says
+when seven days have passed, and the session runs the
+[template-feedback](../../../.agents/skills/template-feedback/SKILL.md) Skill,
+which owns the procedure. While it is off, nothing is said or registered.
+
 ##### End-of-Run Cleanup
 
 At the end of a local run, delete the `.workspace/` material the run created.
 Evidence a Task cites moves to its owner first, sanitized; a file under
 `.workspace/` is never evidence. Remove only paths the run owns; never clean
-another session's files.
+another session's files. `.workspace/template-feedback.json` belongs to no run
+and stays.
 
 #### 장애 복구 및 롤백 절차
 

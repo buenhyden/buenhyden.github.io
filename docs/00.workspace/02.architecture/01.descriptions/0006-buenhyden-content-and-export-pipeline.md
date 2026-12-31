@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline"
-version: "1.1.2"
+version: "1.1.6"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -36,7 +36,9 @@ This document owns the persistent implemented build-time pipeline across
 design-system composition are owned by
 [WS-AD-0005](0005-buenhyden-web-application.md); CI/CD workflow staging and
 GitHub Pages deployment are owned by
-[WS-AD-0004](0004-git-ci-and-release-delivery.md).
+[WS-AD-0004](0004-git-ci-and-release-delivery.md). The structure answers
+`REQ-0006-FR-0001`, `REQ-0006-FR-0007` to `REQ-0006-FR-0010`,
+`REQ-0006-IF-0001` and `REQ-0006-IF-0004`.
 
 ## 내용 계약
 
@@ -65,31 +67,29 @@ GitHub Pages deployment are owned by
 
 The build pipeline transforms read-only `content/` and `config/` inputs into
 deterministic generated artifacts and a verified static `./out/` tree in one
-ordered pass:
+ordered pass.
 
-```mermaid
+A failed contract check stops the build before Next.js starts, and a failed export audit
+stops the upload to GitHub Pages.
+
+<!-- DIAGRAM:START id="build-inputs-and-outputs" type="context"
+mermaid:
 flowchart LR
-  Inputs["Read-Only Inputs (content/** + config/{site,taxonomy,schemas}/ + public/images/)"] --> Prebuild["npm run prebuild"]
-  Prebuild --> Media["1. build-content-media.mjs -> src/generated/{image,story}-manifest.json"]
-  Media --> Contracts["2. validate-config-contracts.mjs (Ajv Schemas & Taxonomy)"]
-  Contracts -->|Invalid Schema or Tag| FailPrebuild[Fail Build Before Next.js]
-  Contracts --> Feeds["3. generate-static-seo-and-search.mjs -> public/{robots,sitemap,rss,feed,search-index}"]
+  posts["Posts and pages<br/>content/"] ==> build["Static build<br/>npm run build"]
+  contracts["Site contracts<br/>config/"] ==> build
+  images["Images<br/>public/images/"] ==> build
+  build ==> site["Static site<br/>out/"]
+  build ==> manifests["Manifests<br/>src/generated/"]
+  build ==> feeds["Feeds and search<br/>public/"]
+  site ==> audit["Export audit<br/>verify:export"]
+  audit ==> pages["GitHub Pages<br/>public site"]
+-->
 
-  Feeds --> NextBuild["npm run build (next build --webpack + src/lib/content-loader.ts)"]
-  NextBuild --> Postbuild["npm run postbuild (set-export-html-lang.mjs -> EN html lang=en)"]
-  Postbuild --> OutDir["./out/ Static Export Tree"]
+![The build reads posts, site contracts and images without changing them and writes the static site, manifests and feeds; only the static site goes through the export audit to GitHub Pages](../03.diagrams/build-inputs-and-outputs.svg)
 
-  OutDir --> Audit{"npm run verify:export (Links, Images, Locale Isolation, JSON-LD, Boundary)"}
-  Audit -->|Any Violation| FailExport[Block CI / Pages Artifact Upload]
-  Audit -->|Pass| VerifiedOut["Verified Static Export Ready for E2E or Pages Deploy"]
-```
+<!-- DIAGRAM:END -->
 
-Diagram review note: syntax/source reviewed against `package.json`,
-`scripts/media/build-content-media.mjs`,
-`scripts/validate/validate-config-contracts.mjs`,
-`scripts/content/generate-static-seo-and-search.mjs`,
-`scripts/content/set-export-html-lang.mjs`, and
-`scripts/audit/verify-static-export.mjs`.
+Diagram review note: drawn, and compared with `package.json`, `scripts/media/build-content-media.mjs`, `scripts/validate/validate-config-contracts.mjs`, `scripts/content/generate-static-seo-and-search.mjs`, `scripts/content/set-export-html-lang.mjs`, and `scripts/audit/verify-static-export.mjs`.
 
 Key boundaries:
 
@@ -124,7 +124,11 @@ Key boundaries:
 
 ##### Content Classification
 
-<!-- DIAGRAM:START id="content-classification" type="tree"
+Only the topic is required. It decides which facet values and rendering profiles
+an entry may use; the rest is optional and drawn with dashed lines. A related page
+links back to the entry, because the loader fills both directions.
+
+<!-- DIAGRAM:START id="content-classification" type="architecture"
 mermaid:
 flowchart TB
   entry["Entry<br/>content/entries/"] ==>|REQUIRED| topic["Topic<br/>one of six"]
@@ -135,13 +139,9 @@ flowchart TB
   topic ==> profile["Rendering profile<br/>default per topic"]
 -->
 
-![Classification tree: an entry has one required topic that opens its facet and rendering profile, and optional series, tags and related pages](../../assets/content-classification.svg)
+![Classification tree: an entry has one required topic that opens its facet and rendering profile, and optional series, tags and related pages](../03.diagrams/content-classification.svg)
 
 <!-- DIAGRAM:END -->
-
-Only the topic is required. It decides which facet values and rendering profiles
-an entry may use; the rest is optional and drawn with dashed lines. A related page
-links back to the entry, because the loader fills both directions.
 
 #### 실행·수명주기 관점
 
@@ -160,7 +160,7 @@ links back to the entry, because the loader fills both directions.
    `npm run build` -> `npm run verify:export` -> SHA-256 artifact audit ->
    GitHub Pages deploy -> live `smoke_post_deploy`.
 
-<!-- DIAGRAM:START id="content-delivery-pipeline" type="pipeline"
+<!-- DIAGRAM:START id="content-delivery-pipeline" type="process"
 mermaid:
 flowchart LR
   author["Publication PR<br/>posts, taxonomy, images"] ==> contracts["Content checks<br/>schema, drafts, structure"]
@@ -180,7 +180,7 @@ flowchart LR
   end
 -->
 
-![Pipeline: a publication pull request passes the content checks and the browser tests, the operator merges it into main, and the production workflow builds, audits, deploys and checks the live site](../../assets/content-delivery-pipeline.svg)
+![Pipeline: a publication pull request passes the content checks and the browser tests, the operator merges it into main, and the production workflow builds, audits, deploys and checks the live site](../03.diagrams/content-delivery-pipeline.svg)
 
 <!-- DIAGRAM:END -->
 
@@ -234,7 +234,7 @@ npm run verify:export
 - `operates`: [Deploy Runbook](../../../05.operations/03.runbooks/0003-deploy.md) — owns Pages deployment and post-deploy verification steps.
 - `related`: [buenhyden.github.io Web Application, Routing, and Design System Architecture](0005-buenhyden-web-application.md) — describes the App Router UI and design-system frontend consuming this pipeline.
 - `related`: [Condensed GitFlow, Tiered CI, and Release Delivery Architecture](0004-git-ci-and-release-delivery.md) — situates build and export checks within CI tiers and Pages delivery.
-- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — tracks in-flight product architecture views and product ADRs.
+- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — holds designs that are not implemented yet.
 
 ### 외부 근거
 

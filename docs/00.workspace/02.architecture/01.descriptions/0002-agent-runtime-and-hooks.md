@@ -1,10 +1,10 @@
 ---
 title: "Multi-Provider Agent Runtime and Hook Architecture"
-version: "1.0.1"
+version: "1.0.4"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-AD-0002"
 layer: "architecture"
 scope:
@@ -60,34 +60,7 @@ and [`.codex/provider.md`](../../../../.codex/provider.md).
 #### 제어 평면 및 시스템 경계
 
 Governance flows strictly in one direction from canonical workspace policies
-and registries into generated provider outputs:
-
-```mermaid
-flowchart LR
-  Source[".agents/ Closed 10-Member Authority + Registries"] --> Mat["Materializers (scripts/setup/materialize-*.mjs)"]
-  Mat --> Claude[".claude/ (settings, agents, skill symlinks)"]
-  Mat --> Codex[".codex/ (config, hooks, agents)"]
-  Mat --> AGY[".agents/hooks.json + .agents/agents/"]
-
-  Claude --> Core["Shared Hook Runtime (scripts/ops/agent-hook-runtime.mjs)"]
-  Codex --> Core
-  AGY --> AGYShim["scripts/ops/antigravity-hook.mjs"]
-  AGYShim --> Core
-
-  Core --> Decision{"Blocking Policy Check"}
-  Decision -->|Violation or Transport Timeout| Deny["Deny / Block (Fail-Closed in Adapter)"]
-  Decision -->|Allowed Write under Working Root| Context["Allow + Advisory AGENTS.md Chain"]
-  Decision -->|Observation Event| Async["Background Capture (Non-Blocking)"]
-
-  Source -.->|Verified by| Validator["validate-agent-imports.mjs"]
-  Claude -.-> Validator
-  Codex -.-> Validator
-  AGY -.-> Validator
-```
-
-Diagram review note: syntax/source reviewed against `.agents/README.md`,
-`.agents/governance/harness.md`, `.agents/governance/runtime-coverage.md`, and
-`scripts/setup/materialize-agent-provider-adapters.mjs`.
+and registries into generated provider outputs.
 
 Key boundaries:
 
@@ -124,6 +97,29 @@ Delivery contract per capability in `hook-capability-registry.json`:
   working-root `AGENTS.md` chains (`WRITE_ALLOWED` advisory context).
 - `observation_async`: registered as background capture only; never blocks or
   restarts a turn.
+
+A generated provider file is not edited by hand: a change starts in the shared source
+and reaches each provider through a generator. The hooks of every provider end in one
+runtime, and `validate-agent-imports.mjs` compares the files with their source.
+
+<!-- DIAGRAM:START id="agent-provider-projections" type="architecture"
+mermaid:
+flowchart TB
+  source["Shared source<br/>.agents/, registries"] ==> generators["Generators<br/>scripts/setup/"]
+  generators ==> claude["Claude files<br/>.claude/"]
+  generators ==> codex["Codex files<br/>.codex/"]
+  generators ==> antigravity["Antigravity files<br/>hooks.json, agents/"]
+  antigravity ==> transport["Antigravity transport<br/>antigravity-hook.mjs"]
+  claude ==> runtime["Hook runtime<br/>agent-hook-runtime.mjs"]
+  codex ==> runtime
+  transport ==> runtime
+-->
+
+![Generators turn the shared source into the files of Claude, Codex and Antigravity; the hooks of all three reach one hook runtime, those of Antigravity through their own transport](../03.diagrams/agent-provider-projections.svg)
+
+<!-- DIAGRAM:END -->
+
+Diagram review note: drawn, and compared with `.agents/README.md`, `.agents/governance/harness.md`, `.agents/governance/runtime-coverage.md`, and `scripts/setup/materialize-agent-provider-adapters.mjs`.
 
 #### 실행·수명주기 관점
 

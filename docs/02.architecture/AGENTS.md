@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — docs/02.architecture"
-version: "1.4.0"
+version: "1.5.1"
 type: "common/agents-entry"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-23"
+updated: "2026-12-31"
 scope:
   subject: "workspace"
   layer: "agent"
@@ -24,7 +24,7 @@ to this stage.
 
 ### 책임과 적용 범위
 
-Temporary product design for the development in progress: Architecture Descriptions (`PROD-AD-####`) and Architecture Decision Records (`PROD-ADR-####`) that live until that development closes. Durable product meaning lives in `PRODUCT.md`, `DESIGN.md`, `config/{site,taxonomy,schemas}/` and `docs/05.operations`, not here.
+Temporary product design that is not implemented yet: Architecture Descriptions (`PROD-AD-####`) and Architecture Decision Records (`PROD-ADR-####`) that live until that development closes. The implemented structure lives in `docs/00.workspace/02.architecture`, and other durable product meaning in `PRODUCT.md`, `DESIGN.md`, `config/{site,taxonomy,schemas}/` and `docs/05.operations`, not here.
 
 Architecture and Documentation scopes, as defined in [Scopes](../../.agents/governance/scopes.md). Work outside it needs its own approval.
 
@@ -74,7 +74,7 @@ Skills:
 ##### Execution
 
 - Design: create a description or ADR only for a change an active Stage 03 Spec carries. Create a new ADR as `proposed` and commit it; accept it in a later commit on the operator's instruction.
-- Promote: when the development closes, move each still-current durable meaning into its owner (`PRODUCT.md`, `DESIGN.md`, `config/{site,taxonomy,schemas}/` or `docs/05.operations`) and repoint every consumer to that owner.
+- Promote: before the Spec that implements the design closes, follow [architecture promotion](../00.workspace/03.process/0002-document-lifecycle.md#architecture-promotion); it says what moves, where and in which order.
 - Close: then delete the description or decision body. Cite a removed document or package by its ID and current owner, never as a link. A durable document never links this stage for its meaning.
 - Keep the decision index and description index in step with every status change; an empty index is the normal state when no development is in progress.
 
