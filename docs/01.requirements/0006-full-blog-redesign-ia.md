@@ -1,10 +1,10 @@
 ---
 title: "Editorial Notebook Product Requirements"
-version: "2.8.4"
+version: "2.8.5"
 type: "sdlc/requirement"
 status: "approved"
 owner: "requirements-author"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "REQ-0006"
 layer: "requirements"
 scope:
@@ -142,7 +142,8 @@ Requirement responsibilities:
 
 - [Product contract](../../PRODUCT.md)
 - [Design contract](../../DESIGN.md)
-- Editorial Notebook product architecture (`PROD-AD-0006`, indexed in [Stage 02](../02.architecture/README.md))
+- [Web application architecture](../00.workspace/02.architecture/01.descriptions/0005-buenhyden-web-application.md) (`WS-AD-0005`)
+- [Content and export pipeline](../00.workspace/02.architecture/01.descriptions/0006-buenhyden-content-and-export-pipeline.md) (`WS-AD-0006`)
 - Renewed Editorial Blog Spec (`SPEC-0003`, completed and retired; indexed in [Stage 03](../03.specs/README.md))
 - [Design system usage guide](../05.operations/01.guides/0001-design-system-usage.md) (`GDE-0001`)
 - [Web implementation and content pipeline guide](../05.operations/01.guides/0002-web-implementation-and-content-pipeline.md) (`GDE-0002`)

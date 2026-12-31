@@ -1,10 +1,10 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.4.0"
+version: "4.5.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-PRC-0002"
 scope:
   subject: "workspace"
@@ -158,7 +158,8 @@ retired and no current work depends on its body. The order is fixed:
 
 1. Move each durable meaning to its current owner.
 2. Point current consumers at that owner.
-3. Set the terminal status the profile allows.
+3. Set the terminal status the profile allows. When the body is deleted in the
+   same change, the row of step 4 records that status instead.
 4. Add a row to the `Retired Documents` list of the stage README: the
    identifier, what it established and its current owner.
 5. Delete the body.
@@ -167,6 +168,32 @@ A current document names a removed document by its identifier and current
 owner, never by a link. No current rule may need the removed body, the row or
 Git history to be understood. The first retirement in this repository was
 SPEC-0002, on 2026-12-16.
+
+##### Architecture promotion
+
+`docs/02.architecture/` holds only designs that are not implemented yet;
+`docs/00.workspace/02.architecture/` holds only the structure that exists. A
+design moves when the Spec that implements it closes, and that Spec does not
+close before it. A partly implemented design moves in part and keeps the rest; a
+dropped design is removed, leaving at most its rejected choice.
+
+A statement moves only when all three answers are yes: the current code or
+settings confirm it, a reader who does not know it would make a wrong change,
+and no other durable document or executable source already states it. Check it
+against the implementation, never against the document's status.
+
+| Content in `docs/02.architecture/`                                       | Where it goes                                                                                        |
+| :----------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| Components, boundaries, dependency directions, main flows                | The baseline description (`WS-AD-####`) of that subject; edit it instead of adding another           |
+| A decision in force                                                      | One row of the description's `Decisions in force` table, together with the exceptions the code makes |
+| A decision whose reason does not fit one row and that is hard to reverse | A new `WS-ADR-####`                                                                                  |
+| Product purpose, visual rules, site or taxonomy values, operating steps  | `PRODUCT.md`, `DESIGN.md`, `config/{site,taxonomy,schemas}/` or `docs/05.operations/`                |
+| Requirement mapping, review history, work records, superseded text       | Nowhere; Git history keeps them                                                                      |
+
+The move, the repointed consumers, the `Retired Documents` row and the deletion
+are one pull request, so no fact has two owners. Someone other than its author
+compares the removed bodies with the new text before the merge. A `PROD-`
+number is never used again.
 
 #### 예외 처리 및 만료 규칙
 

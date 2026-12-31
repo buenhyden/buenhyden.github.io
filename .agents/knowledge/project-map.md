@@ -1,10 +1,10 @@
 ---
 title: "Repository Project Map"
-version: "2.1.2"
+version: "2.1.3"
 type: "governance/knowledge"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "GOV-KNOWLEDGE-PROJECT-MAP"
 scope:
   subject: "workspace"
@@ -111,7 +111,7 @@ to affected rows and downstream summaries.
 | Test suites (`contracts`, `unit`, `integration`, `e2e`) | [`../../tests/README.md`](../../tests/README.md)                                                             | `npm run test`, `npm run test:e2e`        |
 | Publication pull request review                         | [`../../docs/00.workspace/04.quality/0003-approval.md`](../../docs/00.workspace/04.quality/0003-approval.md) | Reading the approval policy               |
 | Durable, solution-independent outcomes                  | [`../../docs/01.requirements/README.md`](../../docs/01.requirements/README.md)                               | Stage 01 index parity                     |
-| Current structure and durable decisions                 | [`../../docs/02.architecture/README.md`](../../docs/02.architecture/README.md)                               | Stage 02 index parity                     |
+| Current structure and durable decisions                 | [`../../docs/00.workspace/02.architecture/README.md`](../../docs/00.workspace/02.architecture/README.md)     | Stage 00 architecture index parity        |
 | Active change contracts and their evidence              | [`../../docs/03.specs/README.md`](../../docs/03.specs/README.md)                                             | Stage 03 index parity                     |
 | Operator guides, policies, runbooks                     | [`../../docs/05.operations/README.md`](../../docs/05.operations/README.md)                                   | Stage 05 index parity                     |
 | Non-authoritative research and audits                   | [`../../docs/90.references/README.md`](../../docs/90.references/README.md)                                   | Reading the reference index               |

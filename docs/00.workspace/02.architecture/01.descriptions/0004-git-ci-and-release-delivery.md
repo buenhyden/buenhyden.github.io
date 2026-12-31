@@ -1,10 +1,10 @@
 ---
 title: "Condensed GitFlow, Tiered CI, and Release Delivery Architecture"
-version: "1.0.2"
+version: "1.1.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-AD-0004"
 layer: "architecture"
 scope:
@@ -153,6 +153,12 @@ Key trust and execution boundaries:
 - **No silent merge bypass**: A skipped, neutral, cancelled, or pending required
   check is never a pass; PR review evidence lives in comments (which do not
   retrigger `ci.yml`) rather than editing PR descriptions after checks pass.
+
+##### Decisions in force
+
+| Decision                                                                                                                                                                          | Reason                                                                                                                                        | Rejected choice                                                                     | Revisit when                                                                                               |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| Every deployment builds again from the exact approved commit. The build stops unless `git rev-parse HEAD` equals `BLOG_SOURCE_SHA`, and only the artifact of that run is deployed | A file name or an earlier successful run does not prove which source an artifact came from. A passed check may be reused; an artifact may not | Building from whatever a branch points at; deploying the artifact of an earlier run | A reviewed contract proves the source, the builder and the bytes of a reused artifact where it is consumed |
 
 ## 적용과 확인
 

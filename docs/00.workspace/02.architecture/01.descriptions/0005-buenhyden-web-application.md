@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.1.4"
+version: "1.2.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -48,8 +48,9 @@ requirement traceability live in [Stage 02](../../../02.architecture/README.md).
 - Visual tokens, themes, motion, typography, and core UI primitives are consumed
   from `@buenhyden/design-system` and `@buenhyden/design-tokens` (operational
   rules in [GDE-0001](../../../05.operations/01.guides/0001-design-system-usage.md)).
-- Site metadata, navigation menus, author links, and Giscus configuration are
-  read from build-time JSON SSOT under `config/site/`.
+- Site metadata, author links, and Giscus configuration are read from build-time
+  JSON SSOT under `config/site/`. `BlogShell.tsx` builds the navigation menus
+  with labels from `src/i18n/`.
 
 ### 본문과 규칙
 
@@ -192,6 +193,15 @@ or asset here, so the map shows it without an edge.
   server/build modules (`src/lib/site-data.ts`) and never enter client JS
   bundles; CSS bundle size stays bounded by `@source "./design-system.txt"`.
 
+##### Decisions in force
+
+| Decision                                                                                                        | Reason                                                                                                                                                                               | Rejected choice                                                                 | Revisit when                                                                          |
+| :-------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------ |
+| An entry address is `/[locale]/entries/[slug]/`; the topic is not part of it                                    | Moving an entry to another topic must not change its address                                                                                                                         | The topic in every entry address; one address space for entries and topic pages | Slugs of one locale can no longer stay unique                                         |
+| A retired address returns the ordinary `404.html`, without a redirect, alias or stub                            | Kept addresses need a registry and pages that nobody maintains, and a static export has no redirect service                                                                          | A redirect or crosswalk for every old address                                   | A named set of addresses is still in use; it is then added as its own reviewed change |
+| Exception: the 14 old project addresses `/[locale]/pages/about-projects/project-1..14/` lead to the new project | Each project page names its old address in `legacySlug`, so the redirect page is generated from content and needs no separate registry; it is `noindex, follow`                      | Dropping them with the other old addresses                                      | The `legacySlug` fields are removed from `content/pages/projects/`                    |
+| The design system is installed at an exact version from GitHub Packages                                         | The version in use is explicit and no upstream build output is kept here. In return, a build depends on the registry, a fork cannot install it and Dependabot cannot propose updates | A copy of the built package in this repository                                  | The packages become public, or the registry blocks releases                           |
+
 ## 적용과 확인
 
 ### 적용 방법
@@ -222,7 +232,7 @@ npm run test:e2e
 - `operates`: [Design System Usage Guide](../../../05.operations/01.guides/0001-design-system-usage.md) — owns day-to-day `@buenhyden/design-system` adoption and guard checks.
 - `related`: [buenhyden.github.io Build-Time Content, Media, SEO, and Export Pipeline](0006-buenhyden-content-and-export-pipeline.md) — details the build-time data, media, search, and static export pipeline feeding this UI.
 - `related`: [Workspace Control Plane and Repository Topology](0001-workspace-control-plane.md) — situates `src/` and `config/` in the six-layer workspace topology.
-- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — tracks in-flight product architecture views and product ADRs.
+- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — holds designs that are not implemented yet.
 
 ### 외부 근거
 

@@ -1,10 +1,10 @@
 ---
 title: "작업 시스템 아키텍처 결정 색인"
-version: "1.3.0"
+version: "1.4.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -58,7 +58,8 @@ Retired Documents:
 
 ##### Owners
 
-사이트 기능과 배포 구조의 결정은 [Stage 02](../../../02.architecture/README.md)가 소유합니다.
+구현된 사이트와 배포의 결정은 [기준선 설명](../01.descriptions/README.md)의 `Decisions in force` 표에 한 줄로 두고,
+아직 구현하지 않은 결정은 [Stage 02](../../../02.architecture/README.md)에 둡니다.
 작업 시스템 결정은 Registry의 `governance/workspace-architecture-decision` 프로필(`WS-ADR-####`, 허용 상태:
 `proposed`, `accepted`, `rejected`, `superseded`, `retired`)을 따릅니다.
 

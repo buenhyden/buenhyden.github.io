@@ -1,10 +1,10 @@
 ---
 title: "작업 시스템 구조 안내"
-version: "2.2.0"
+version: "2.3.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -19,7 +19,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 개발, 검증, 문서 권위, 에이전트 작업환경으로 이루어진 작업 시스템과 구현 완료된 `buenhyden.github.io`
 웹 애플리케이션의 지속적인 기준선 구조 설명 및 결정을 안내합니다.
-진행 중인 사이트 변경 설계와 `REQ-0006` 추적·제품 결정은 [Stage 02](../../02.architecture/README.md)가 소유합니다.
+아직 구현하지 않은 사이트 설계만 [Stage 02](../../02.architecture/README.md)에 둡니다. 구현하면
+[수명주기 정책](../03.process/0002-document-lifecycle.md#architecture-promotion)에 따라 이곳의 설명으로 옮깁니다.
 
 ### 책임과 적용 범위
 
@@ -45,7 +46,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Owners
 
-설명과 결정은 `WS-AD-####`, `WS-ADR-####` 프로필을 쓰며 사이트 구조([Stage 02](../../02.architecture/README.md)의
+설명과 결정은 `WS-AD-####`, `WS-ADR-####` 프로필을 쓰며 구현 전 설계([Stage 02](../../02.architecture/README.md)의
 `PROD-AD-####`, `PROD-ADR-####`)와 별도 ID namespace를 가집니다.
 
 - [워크스페이스 기준 안내](../README.md)
