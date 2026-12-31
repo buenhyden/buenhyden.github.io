@@ -1,10 +1,10 @@
 ---
 title: "Runtime Entry Shim Contract"
-version: "2.10.0"
+version: "2.11.0"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-31"
+updated: "2027-01-01"
 artifact_id: "GOV-PROVIDER-AGENTS-MD"
 scope:
   subject: "workspace"
@@ -38,19 +38,20 @@ The inputs are the entry files and the working roots listed below.
 
 #### Supported Shims
 
-| Runtime     | Root entry                         | Adapter                                                             |
-| :---------- | :--------------------------------- | :------------------------------------------------------------------ |
-| Codex       | `AGENTS.md` (native)               | `.codex/**` and [Codex provider notes](../../.codex/provider.md)    |
-| Claude      | `CLAUDE.md`, importing `AGENTS.md` | `.claude/**` and [Claude provider notes](../../.claude/provider.md) |
-| Antigravity | `.agents/` native discovery        | `.agents/hooks.json` and `.agents/agents/`, generated               |
+| Runtime     | Root entry                         | Adapter                                                                                           |
+| :---------- | :--------------------------------- | :------------------------------------------------------------------------------------------------ |
+| Codex       | `AGENTS.md` (native)               | `.codex/**` and [Codex provider notes](../../.codex/provider.md)                                  |
+| Claude      | `CLAUDE.md`, importing `AGENTS.md` | `.claude/**` and [Claude provider notes](../../.claude/provider.md)                               |
+| Antigravity | `.agents/` native discovery        | `.agents/hooks.json`, `.agents/agents/` (generated), and `.agents/rules/antigravity-workspace.md` |
 
 #### Common Authority and Generated Projections
 
 The real .agents directory owns common source. Besides it, the only provider
-outputs under .agents are Antigravity's generated members, .agents/agents and
-.agents/hooks.json, which the projection generator writes; no other adapter copy
-lives there, and native execution stays in each provider root and the shared
-script core. Only .agents/skills has a documented native Codex discovery meaning.
+surfaces under .agents are Antigravity's native members: generated `.agents/agents`
+and `.agents/hooks.json`, plus `.agents/rules/antigravity-workspace.md` for
+Antigravity native rule discovery; no other adapter copy lives there, and native
+execution stays in each provider root and the shared script core. Only
+`.agents/skills` has a documented native Codex discovery meaning.
 
 #### Loading Contract
 

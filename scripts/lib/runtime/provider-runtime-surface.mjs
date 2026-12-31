@@ -34,6 +34,7 @@ export const PROVIDER_RUNTIME_MANIFEST_MEMBERS = Object.freeze({
   antigravity: Object.freeze([
     "AGENTS.md",
     ".agents/hooks.json",
+    ".agents/rules/antigravity-workspace.md",
     "scripts/ops/antigravity-hook.mjs",
   ]),
 });
@@ -77,9 +78,10 @@ export async function validateSharedAuthoritySurface({ repoRoot }) {
     ["knowledge", "directory"],
     ["prompts", "directory"],
     ["evaluations", "directory"],
-    // Antigravity native discovery: workspace hooks and role projections (Q13).
+    // Antigravity native discovery: workspace hooks, role projections, and rules.
     ["hooks.json", "file"],
     ["agents", "directory"],
+    ["rules", "directory"],
     // Shared-memory contract and this workspace's runtime profile (A04A, D16).
     ["config", "directory"],
   ]);

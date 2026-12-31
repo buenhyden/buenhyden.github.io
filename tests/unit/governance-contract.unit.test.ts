@@ -135,4 +135,20 @@ describe("Governance contracts", () => {
     expect(scoped.dropped).toEqual(["Preflight", "Purpose"]);
     expect(scoped.sections.required).toEqual(["Boundaries", "Trigger"]);
   });
+
+  it("keeps AI-consumed shared memory contract and Antigravity rule pure English and bounded", () => {
+    const memoryContract = readFileSync(
+      ".agents/config/shared-memory-contract.json",
+      "utf8",
+    );
+    expect(() => JSON.parse(memoryContract)).not.toThrow();
+    expect(memoryContract).not.toMatch(/[가-힣]/u);
+
+    const antigravityRule = readFileSync(
+      ".agents/rules/antigravity-workspace.md",
+      "utf8",
+    );
+    expect(antigravityRule).not.toMatch(/[가-힣]/u);
+    expect(Buffer.byteLength(antigravityRule, "utf8")).toBeLessThan(24_000);
+  });
 });

@@ -1,6 +1,6 @@
 ---
 title: "Multi-Provider Agent Runtime and Hook Architecture"
-version: "1.1.0"
+version: "1.1.1"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -64,9 +64,9 @@ and registries into generated provider outputs.
 
 Key boundaries:
 
-- **Closed common root**: `.agents/` permits exactly 10 real members (`README.md`,
+- **Closed common root**: `.agents/` permits exactly 11 real members (`README.md`,
   `governance`, `roles`, `skills`, `knowledge`, `prompts`, `evaluations`,
-  `hooks.json`, `agents`, `config`) and no symlinks. `validate-agent-imports.mjs`
+  `hooks.json`, `agents`, `rules`, `config`) and no symlinks. `validate-agent-imports.mjs`
   rejects extra or missing members (`SHARED_AUTHORITY_LAYOUT`).
 - **Supported provider set**: Claude, Codex, and Antigravity only. Gemini CLI is
   not supported; adding another provider requires an ADR, contract, registry
