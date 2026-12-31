@@ -1,6 +1,6 @@
 ---
 title: "Issue Form: template-feedback"
-version: "0.1.2"
+version: "0.1.3"
 type: "governance/skill-reference"
 status: "active"
 owner: "doc-governor"
@@ -47,11 +47,12 @@ adoption: "Operator approval of the template-feedback Skill (2026-12-31)"
 
 ## 근거
 
-<확인한 판과 날짜, 재현한 방법과 결과. 이 저장소가 고친 방법이 있으면 배운 것>
+<확인한 판과 날짜, 재현한 방법과 결과. 실행한 것과 읽기만 한 것을 나눠 적음. 이 저장소가 고친 방법이 있으면 배운 것>
 
 ## 제안
 
 - <바꿀 것. 작은 방법이 있으면 그것부터>
+- <이 문제를 미리 잡았을 검사>
 
 ## 확인하지 않은 것
 
