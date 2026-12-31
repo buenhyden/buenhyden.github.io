@@ -76,8 +76,8 @@ function scriptReferences(text, file, unresolved) {
     const { callee, arguments: args } = node;
     if (/^(?:Import|Export(?:Named|All))Declaration$/u.test(node.type)) {
       if (node.source) addLiteral(node.source);
-    } else if (node.type === "CallExpression" && callee.type === "Import") {
-      addLiteral(args[0]);
+    } else if (node.type === "ImportExpression") {
+      addLiteral(node.source);
     } else if (node.type === "CallExpression" && callee.name === "require") {
       if (
         args[0]?.type === "StringLiteral" &&
