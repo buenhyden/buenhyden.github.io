@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.25.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.24.1...buenhyden.github.io-v0.25.0) (2026-12-31)
+
+
+### Features
+
+* **agents:** activate the template-feedback Skill ([aab7467](https://github.com/buenhyden/buenhyden.github.io/commit/aab7467b418f28bdfe9cbce53da0d71170b0e75f))
+* **agents:** make the template report a Skill with a switch ([9820fa0](https://github.com/buenhyden/buenhyden.github.io/commit/9820fa09e9d8b2dd9feff006b3bace3aa15b7250))
+* **agents:** make the template report a Skill with a switch ([3feb590](https://github.com/buenhyden/buenhyden.github.io/commit/3feb5909521838fb1bf555255a2126ac24270dd8))
+* **agents:** remind sessions to report template improvements ([b00e824](https://github.com/buenhyden/buenhyden.github.io/commit/b00e8240fc9187a8dff93594969c2b2a04100468))
+* **agents:** remind sessions to report template improvements ([6fa9747](https://github.com/buenhyden/buenhyden.github.io/commit/6fa97471d12f1a45a6518bb5e1e0bbd5928670e4))
+
 ## [0.24.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.24.0...buenhyden.github.io-v0.24.1) (2026-12-31)
 
 
