@@ -302,7 +302,7 @@ export function auditDiagrams(root = process.cwd()) {
       const list = path.join(root, home, "README.md");
       if (
         !fs.existsSync(list) ||
-        !fs.readFileSync(list, "utf8").includes(`03.diagrams/${id}.svg`)
+        !fs.readFileSync(list, "utf8").includes(`\`${id}.svg\``)
       )
         findings.push(`${at}: ${home}/README.md does not list it`);
       if (target !== path.resolve(root, own))

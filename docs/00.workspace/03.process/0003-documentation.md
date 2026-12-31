@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.6.2"
+version: "3.6.3"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -143,9 +143,7 @@ root, `README.md` or `AGENTS.md`, without an anchor.
 ###### Diagram Rules
 
 Add a diagram only where it answers a question that the text or a table does
-not. A drawn diagram has this form, and its Mermaid text is the only source. The
-fenced `mermaid` blocks that architecture documents still hold take this form when
-the diagram next changes; no new one is added there:
+not. A diagram has this form, and its Mermaid text is the only source:
 
 ```text
 <!-- DIAGRAM:START id="<kebab-id>" type="<context|architecture|process|recovery>"
@@ -172,6 +170,8 @@ mermaid:
   | `process`      | Steps in order, requests, states          | 실행·수명주기 관점       | 컴포넌트 및 데이터 흐름 |
   | `recovery`     | What fails and how it comes back          | 실행·수명주기 관점       | 배포·운영 토폴로지      |
 
+- An architecture document gets no new fenced `mermaid` block. The ones it still
+  holds take the form above when the diagram next changes.
 - The text comes first and the diagram after it; no heading exists only for a
   diagram. In a policy it stands in the section that states the same rule. A
   decision record holds no diagram: it belongs in the description of the structure.

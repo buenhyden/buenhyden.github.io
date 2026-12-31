@@ -107,7 +107,7 @@ describe("Document diagrams", () => {
         mkdirSync(join(home, folder), { recursive: true });
       const picture = join(home, "03.diagrams", "flow.svg");
       writeFileSync(picture, drawing);
-      writeFileSync(join(home, "README.md"), "[flow](./03.diagrams/flow.svg)");
+      writeFileSync(join(home, "README.md"), "| `flow.svg` |");
 
       expect(findings(flow + block("process"))).toEqual([]);
       expect(findings(flow + block("context"))).toEqual([

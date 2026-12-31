@@ -1,6 +1,6 @@
 ---
 title: "작업 시스템 구조 안내"
-version: "2.3.2"
+version: "2.3.3"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -43,17 +43,18 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
 | [01.descriptions/](./01.descriptions/README.md) | 작업 시스템(`WS-AD-0001`~`0004`) 및 구현된 `buenhyden.github.io` 웹 기준선(`WS-AD-0005`~`0006`) 설명 색인 |
 | [02.decisions/](./02.decisions/README.md)       | 작업 시스템과 구현된 사이트의 결정(`WS-ADR-0001`~`0005`) 색인                                             |
+| [03.diagrams/](./03.diagrams/)                  | `docs/00.workspace/`의 문서가 보여 주는 다이어그램 SVG                                                    |
 
 Diagrams:
 
 그림의 원본은 각 문서의 Mermaid 주석이고, 자리와 모양은 [문서 정책](../03.process/0003-documentation.md#diagram-rules)이 정합니다.
 
-| Diagram                                                                    | 보여 주는 것                         | 문서                                                                          | 절                     |
-| :------------------------------------------------------------------------- | :----------------------------------- | :---------------------------------------------------------------------------- | :--------------------- |
-| [site-routing-map](./03.diagrams/site-routing-map.svg)                     | 사이트의 주소와 이어지는 길          | [WS-AD-0005](./01.descriptions/0005-buenhyden-web-application.md)             | 구성 요소와 인터페이스 |
-| [content-classification](./03.diagrams/content-classification.svg)         | 글의 주제, 갈래, 시리즈, 태그의 관계 | [WS-AD-0006](./01.descriptions/0006-buenhyden-content-and-export-pipeline.md) | 구성 요소와 인터페이스 |
-| [content-delivery-pipeline](./03.diagrams/content-delivery-pipeline.svg)   | 발행 PR에서 배포 확인까지의 순서     | [WS-AD-0006](./01.descriptions/0006-buenhyden-content-and-export-pipeline.md) | 실행·수명주기 관점     |
-| [approved-document-revision](./03.diagrams/approved-document-revision.svg) | 승인된 문서를 고칠 때 바뀌는 상태    | [WS-PRC-0002](../03.process/0002-document-lifecycle.md)                       | Maintenance            |
+| Diagram                          | 보여 주는 것                         | 문서          | 절                     |
+| :------------------------------- | :----------------------------------- | :------------ | :--------------------- |
+| `site-routing-map.svg`           | 사이트의 주소와 이어지는 길          | `WS-AD-0005`  | 구성 요소와 인터페이스 |
+| `content-classification.svg`     | 글의 주제, 갈래, 시리즈, 태그의 관계 | `WS-AD-0006`  | 구성 요소와 인터페이스 |
+| `content-delivery-pipeline.svg`  | 발행 PR에서 배포 확인까지의 순서     | `WS-AD-0006`  | 실행·수명주기 관점     |
+| `approved-document-revision.svg` | 승인된 문서를 고칠 때 바뀌는 상태    | `WS-PRC-0002` | Maintenance            |
 
 ##### Owners
 
