@@ -1,6 +1,6 @@
 ---
 title: "워크스페이스 공통 업무 기준 안내"
-version: "1.3.2"
+version: "1.4.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -58,7 +58,7 @@ Active Documents:
 | :------------- | :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
 | W 워크스페이스 | 공통 업무 기준                            | 이 폴더                                                                                                                          |
 | P 현재 제품    | 지속 요구, 운영 절차, 제품·디자인 기준    | [요구](../01.requirements/README.md), [운영](../05.operations/README.md), [PRODUCT](../../PRODUCT.md), [DESIGN](../../DESIGN.md) |
-| R 요청·변경    | 범위, 수용 기준, 작업, 증거, 개발 중 구조 | [변경 패키지](../03.specs/README.md), [개발 중 구조](../02.architecture/README.md)                                               |
+| R 요청·변경    | 범위, 수용 기준, 작업, 증거, 개발 중 구조 | [변경 패키지](../03.specs/README.md). 개발 중 구조는 그 패키지의 `design.md`                                                     |
 | A 실행자       | 진입, 역할, 위임, 컨텍스트                | [에이전트 라우터](../../.agents/README.md), `.claude/`, `.codex/`                                                                |
 | I 실행 강제    | 검사기, Hook, CI, 시험                    | `scripts/`, `tests/`, `.github/`                                                                                                 |
 | T 작성 형식    | 프로필, 스키마, 템플릿, 안정 식별자       | [Registry와 템플릿](../99.templates/README.md)                                                                                   |

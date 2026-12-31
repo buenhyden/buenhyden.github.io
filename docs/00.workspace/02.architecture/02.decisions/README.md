@@ -1,6 +1,6 @@
 ---
 title: "작업 시스템 아키텍처 결정 색인"
-version: "1.4.2"
+version: "1.5.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -58,7 +58,7 @@ Retired Documents:
 
 어느 결정을 이곳에 두고 어느 결정을 [기준선 설명](../01.descriptions/README.md)의 한 줄로 둘지는
 [수명주기 정책](../../03.process/0002-document-lifecycle.md#architecture-promotion)이 정합니다. 아직 구현하지 않은 결정은
-[Stage 02](../../../02.architecture/README.md)에 둡니다. 이곳의 결정은 Registry의 `governance/workspace-architecture-decision` 프로필(`WS-ADR-####`, 허용 상태:
+그것을 만드는 [변경 묶음](../../../03.specs/README.md)의 `design.md`에 둡니다. 이곳의 결정은 Registry의 `governance/workspace-architecture-decision` 프로필(`WS-ADR-####`, 허용 상태:
 `proposed`, `accepted`, `rejected`, `superseded`, `retired`)을 따릅니다.
 
 - [문서 레지스트리](../../../99.templates/registry.json)

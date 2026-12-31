@@ -1,10 +1,10 @@
 ---
 title: "템플릿 자원 안내"
-version: "3.1.1"
+version: "3.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 scope:
   subject: "pages"
   layer: "template"
@@ -41,7 +41,6 @@ adoption: "Operator design request, 2026-11-20; execution and acceptance remain 
 | :---------------------------------------------- | :------------------------------------------------------------------ |
 | [00.workspace/](./00.workspace/)                | 워크스페이스 정책·구조·환경·유지보수·품질 문서와 용어집             |
 | [01.requirements/](./01.requirements/)          | Requirement Package                                                 |
-| [02.architecture/](./02.architecture/)          | 아키텍처 설명과 ADR                                                 |
 | [03.specs/](./03.specs/)                        | Spec·Plan·Task와 인터페이스 계약                                    |
 | [05.operations/](./05.operations/)              | Guide·Policy·Runbook·Incident·Postmortem                            |
 | [90.references/](./90.references/)              | 감사·자료·연구 패키지와 구성원                                      |

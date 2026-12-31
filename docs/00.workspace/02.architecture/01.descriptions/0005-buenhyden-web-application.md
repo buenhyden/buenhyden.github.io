@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.2.3"
+version: "1.3.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -35,8 +35,8 @@ Build-time content loading, media manifests, SEO/search generation, and static
 export auditing are owned by
 [WS-AD-0006](0006-buenhyden-content-and-export-pipeline.md). Product intent and
 visual design rules remain owned by [`PRODUCT.md`](../../../../PRODUCT.md) and
-[`DESIGN.md`](../../../../DESIGN.md); designs that are not implemented yet live
-in [Stage 02](../../../02.architecture/README.md). The structure answers
+[`DESIGN.md`](../../../../DESIGN.md); a design that is not implemented yet
+lives in the `design.md` of its [Spec package](../../../03.specs/README.md). The structure answers
 `REQ-0006-FR-0002` to `REQ-0006-FR-0006`, `REQ-0006-FR-0011`,
 `REQ-0006-IF-0002`, `REQ-0006-IF-0003` and `REQ-0006-NFR-0001`.
 
@@ -231,7 +231,6 @@ npm run test:e2e
 - `operates`: [Design System Usage Guide](../../../05.operations/01.guides/0001-design-system-usage.md) — owns day-to-day `@buenhyden/design-system` adoption and guard checks.
 - `related`: [buenhyden.github.io Build-Time Content, Media, SEO, and Export Pipeline](0006-buenhyden-content-and-export-pipeline.md) — details the build-time data, media, search, and static export pipeline feeding this UI.
 - `related`: [Workspace Control Plane and Repository Topology](0001-workspace-control-plane.md) — situates `src/` and `config/` in the six-layer workspace topology.
-- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — holds designs that are not implemented yet.
 
 ### 외부 근거
 

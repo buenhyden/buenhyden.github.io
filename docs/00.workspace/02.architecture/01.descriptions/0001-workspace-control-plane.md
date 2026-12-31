@@ -1,6 +1,6 @@
 ---
 title: "Workspace Control Plane and Repository Topology"
-version: "1.0.5"
+version: "1.1.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -29,9 +29,8 @@ policies, repository roots, or delivery boundaries.
 
 This document owns the persistent structural view of the repository control
 plane across `docs/00.workspace/`, working roots, and intake lanes. Product
-application routes and UI rendering belong to
-[Stage 02](../../../02.architecture/README.md), [`PRODUCT.md`](../../../../PRODUCT.md),
-and [`DESIGN.md`](../../../../DESIGN.md). Normative policy rules stay with
+application routes and UI rendering belong to `WS-AD-0005`,
+[`PRODUCT.md`](../../../../PRODUCT.md) and [`DESIGN.md`](../../../../DESIGN.md). Normative policy rules stay with
 each linked owner under Stage 00 and `.agents/governance/`.
 
 ## 내용 계약
@@ -178,7 +177,6 @@ choice spans multiple future changes.
 - `related`: [Condensed GitFlow, Tiered CI, and Release Delivery Architecture](0004-git-ci-and-release-delivery.md) — details the `I`-layer Git and CI/CD topology.
 - `related`: [buenhyden.github.io Web Application, Routing, and Design System Architecture](0005-buenhyden-web-application.md) — details the implemented `src/` frontend and design-system baseline.
 - `related`: [buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline](0006-buenhyden-content-and-export-pipeline.md) — details the implemented `content/`/`config/`/`scripts/` build and static export pipeline.
-- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — product-layer site architecture router.
 
 ### 외부 근거
 

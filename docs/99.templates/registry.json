@@ -386,7 +386,7 @@
         "purpose": "State how one workspace asset is retained, checked and recovered.",
         "responsibility": "Owns retention, periodic checks, recovery and stop conditions of its assets.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -586,7 +586,7 @@
         "purpose": "Specify the supported environments and execution boundaries of the workspace.",
         "responsibility": "Owns the OS and toolchain matrix, agent sandbox, runner and secret boundaries.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -785,7 +785,7 @@
         "purpose": "State the quality attributes, risks and verification gates of the workspace.",
         "responsibility": "Owns quality attributes, the stage verification matrix and failure handling.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -984,7 +984,7 @@
         "purpose": "State the rules and procedure of one workspace process.",
         "responsibility": "Owns the normative rules, state transitions and exceptions of its process.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -1183,7 +1183,7 @@
         "purpose": "State the identity, purpose and boundaries of the workspace.",
         "responsibility": "Owns the workspace identity, supported scope and directory responsibilities.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -1780,7 +1780,7 @@
         "purpose": "Define the terms local to this workspace.",
         "responsibility": "Owns local term definitions and their boundary with the shared Repository Vocabulary.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -5463,208 +5463,6 @@
       }
     },
     {
-      "id": "sdlc/product-architecture-decision",
-      "priority": 550,
-      "enforcement": "semantic-enforced",
-      "format": "markdown",
-      "match": {
-        "path_regexes": [
-          "^docs/02\\.architecture/02\\.decisions/(?!README\\.md$)[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*\\.md$"
-        ],
-        "frontmatter_types": [],
-        "readme_profiles": []
-      },
-      "frontmatter": {
-        "required": [
-          "title",
-          "version",
-          "type",
-          "status",
-          "owner",
-          "updated",
-          "artifact_id",
-          "layer"
-        ],
-        "optional": ["supersedes", "superseded_by", "target_persistent_owner"],
-        "forbidden": ["stage"],
-        "order": [
-          "title",
-          "version",
-          "type",
-          "status",
-          "owner",
-          "updated",
-          "artifact_id",
-          "layer",
-          "supersedes",
-          "superseded_by",
-          "target_persistent_owner"
-        ],
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "proposed",
-              "accepted",
-              "rejected",
-              "superseded",
-              "retired"
-            ]
-          },
-          "artifact_id": {
-            "type": "string"
-          },
-          "supersedes": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {
-              "type": "string"
-            }
-          },
-          "superseded_by": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {
-              "type": "string"
-            }
-          },
-          "version": {
-            "type": "string",
-            "format": "semver",
-            "default": "0.1.0"
-          },
-          "type": {
-            "type": "string",
-            "enum": ["sdlc/product-architecture-decision"]
-          },
-          "owner": {
-            "type": "string"
-          },
-          "updated": {
-            "type": "string",
-            "format": "date"
-          },
-          "layer": {
-            "type": "string",
-            "enum": ["architecture"]
-          },
-          "target_persistent_owner": {
-            "type": "string"
-          }
-        },
-        "mode": "document"
-      },
-      "sections": {
-        "required": [
-          "개발 맥락과 제약",
-          "검토한 기술 대안",
-          "선택과 근거",
-          "운영 영향 및 이관 대상"
-        ],
-        "optional": [],
-        "forbidden": [],
-        "h2": "unbounded"
-      },
-      "lifecycle": {
-        "allowed": [
-          "proposed",
-          "accepted",
-          "rejected",
-          "superseded",
-          "retired"
-        ],
-        "entry": ["proposed"],
-        "transitions": [
-          {
-            "from": "proposed",
-            "to": "accepted"
-          },
-          {
-            "from": "proposed",
-            "to": "rejected"
-          },
-          {
-            "from": "accepted",
-            "to": "superseded"
-          },
-          {
-            "from": "accepted",
-            "to": "retired"
-          }
-        ],
-        "semantics": {
-          "approved": ["accepted"],
-          "implementing": [],
-          "terminal": ["rejected", "superseded", "retired"],
-          "completed": []
-        },
-        "index_sections": {
-          "Active Documents": ["accepted"],
-          "Review Documents": ["proposed"],
-          "Completed Documents": []
-        }
-      },
-      "identity": {
-        "mode": "stable",
-        "artifact_pattern": "^PROD-ADR-[0-9]{4}$",
-        "path_ordinal_parity": true,
-        "no_reuse": true
-      },
-      "template": "docs/99.templates/02.templates/02.architecture/product-architecture-decision.template.md",
-      "retention": {
-        "mode": "git-history-only",
-        "unit": "document",
-        "dispositions": {
-          "rejected": "retired",
-          "superseded": "superseded",
-          "retired": "retired"
-        }
-      },
-      "language": {
-        "prose": "en"
-      },
-      "definition": {
-        "role": "Product Architecture Decision",
-        "purpose": "Record one temporary development decision and where its outcome is promoted.",
-        "responsibility": "Owns the development context, options, choice and operating impact of one decision.",
-        "non_goals": [
-          "Persistent operating rules, which docs/05.operations or docs/00.workspace own after promotion."
-        ],
-        "policy_refs": [
-          "docs/00.workspace/03.process/0003-documentation.md",
-          "docs/00.workspace/03.process/0002-document-lifecycle.md"
-        ],
-        "vocabulary_refs": ["TERM-SUPERSESSION", "TERM-APPROVAL"],
-        "applicability": "New docs/02.architecture/02.decisions/ documents. Documents that existed before A02B keep their earlier profile.",
-        "relationships": [
-          "promotion: its durable outcome moves to docs/00.workspace, docs/05.operations, docs/01.requirements or a product contract file, as the Architecture promotion table of the lifecycle policy says",
-          "reference: persistent documents must not link to it"
-        ],
-        "consumer_paths": [
-          "docs/99.templates/registry.json",
-          "scripts/validation/validate-document-profiles.mjs",
-          "docs/99.templates/02.templates/02.architecture/product-architecture-decision.template.md"
-        ]
-      },
-      "common_document": {
-        "kind": "architecture-decision",
-        "output": "document",
-        "lifecycle_source": "status",
-        "lifecycle_map": {
-          "proposed": "draft",
-          "accepted": "active",
-          "rejected": null,
-          "superseded": "deprecated",
-          "retired": null
-        }
-      }
-    },
-    {
       "id": "governance/workspace-architecture-decision",
       "priority": 550,
       "enforcement": "semantic-enforced",
@@ -5831,7 +5629,7 @@
         "purpose": "Record one persistent workspace governance decision and its consequences.",
         "responsibility": "Owns the context, options, choice and consequences of one workspace decision.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -5854,215 +5652,6 @@
           "proposed": "draft",
           "accepted": "active",
           "rejected": null,
-          "superseded": "deprecated",
-          "retired": null
-        }
-      }
-    },
-    {
-      "id": "sdlc/product-architecture-description",
-      "priority": 550,
-      "enforcement": "semantic-enforced",
-      "format": "markdown",
-      "match": {
-        "path_regexes": [
-          "^docs/02\\.architecture/01\\.descriptions/(?!README\\.md$)[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*\\.md$"
-        ],
-        "frontmatter_types": [],
-        "readme_profiles": []
-      },
-      "frontmatter": {
-        "required": [
-          "title",
-          "version",
-          "type",
-          "status",
-          "owner",
-          "updated",
-          "artifact_id",
-          "layer"
-        ],
-        "optional": ["supersedes", "superseded_by", "target_persistent_owner"],
-        "forbidden": ["stage"],
-        "order": [
-          "title",
-          "version",
-          "type",
-          "status",
-          "owner",
-          "updated",
-          "artifact_id",
-          "layer",
-          "supersedes",
-          "superseded_by",
-          "target_persistent_owner"
-        ],
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string",
-            "enum": ["draft", "in-review", "active", "superseded", "retired"]
-          },
-          "artifact_id": {
-            "type": "string"
-          },
-          "version": {
-            "type": "string",
-            "format": "semver",
-            "default": "0.1.0"
-          },
-          "type": {
-            "type": "string",
-            "enum": ["sdlc/product-architecture-description"]
-          },
-          "owner": {
-            "type": "string"
-          },
-          "updated": {
-            "type": "string",
-            "format": "date"
-          },
-          "layer": {
-            "type": "string",
-            "enum": ["architecture"]
-          },
-          "supersedes": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {
-              "type": "string"
-            }
-          },
-          "superseded_by": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {
-              "type": "string"
-            }
-          },
-          "target_persistent_owner": {
-            "type": "string"
-          }
-        },
-        "mode": "document"
-      },
-      "sections": {
-        "required": [
-          "설계 대상과 제품 경계",
-          "컴포넌트 및 데이터 흐름",
-          "배포·운영 토폴로지",
-          "지속 운영 문서 승격 계획"
-        ],
-        "optional": [],
-        "forbidden": [],
-        "h2": "unbounded"
-      },
-      "lifecycle": {
-        "allowed": ["draft", "in-review", "active", "superseded", "retired"],
-        "entry": ["draft"],
-        "transitions": [
-          {
-            "from": "draft",
-            "to": "in-review"
-          },
-          {
-            "from": "in-review",
-            "to": "active"
-          },
-          {
-            "from": "in-review",
-            "to": "draft"
-          },
-          {
-            "from": "draft",
-            "to": "active"
-          },
-          {
-            "from": "draft",
-            "to": "retired"
-          },
-          {
-            "from": "in-review",
-            "to": "retired"
-          },
-          {
-            "from": "active",
-            "to": "superseded"
-          },
-          {
-            "from": "active",
-            "to": "retired"
-          },
-          {
-            "from": "active",
-            "to": "in-review"
-          }
-        ],
-        "semantics": {
-          "approved": ["active"],
-          "implementing": [],
-          "terminal": ["superseded", "retired"],
-          "completed": []
-        },
-        "index_sections": {
-          "Active Documents": ["active"],
-          "Review Documents": ["draft", "in-review"],
-          "Completed Documents": []
-        }
-      },
-      "identity": {
-        "mode": "stable",
-        "artifact_pattern": "^PROD-AD-[0-9]{4}$",
-        "path_ordinal_parity": true,
-        "no_reuse": true
-      },
-      "template": "docs/99.templates/02.templates/02.architecture/product-architecture-description.template.md",
-      "retention": {
-        "mode": "git-history-only",
-        "unit": "document",
-        "dispositions": {
-          "superseded": "superseded",
-          "retired": "retired"
-        }
-      },
-      "language": {
-        "prose": "en"
-      },
-      "definition": {
-        "role": "Product Architecture Description",
-        "purpose": "Describe the temporary design of one product, service or infrastructure change.",
-        "responsibility": "Owns the design boundary, components, topology and promotion plan until the change ships.",
-        "non_goals": [
-          "Persistent operating rules, which docs/05.operations or docs/00.workspace own after promotion."
-        ],
-        "policy_refs": [
-          "docs/00.workspace/03.process/0003-documentation.md",
-          "docs/00.workspace/03.process/0002-document-lifecycle.md"
-        ],
-        "vocabulary_refs": ["TERM-CONTRACT", "TERM-CANONICAL"],
-        "applicability": "New docs/02.architecture/01.descriptions/ documents. Documents that existed before A02B keep their earlier profile.",
-        "relationships": [
-          "promotion: its durable outcome moves to docs/00.workspace, docs/05.operations, docs/01.requirements or a product contract file, as the Architecture promotion table of the lifecycle policy says",
-          "reference: persistent documents must not link to it"
-        ],
-        "consumer_paths": [
-          "docs/99.templates/registry.json",
-          "scripts/validation/validate-document-profiles.mjs",
-          "docs/99.templates/02.templates/02.architecture/product-architecture-description.template.md"
-        ]
-      },
-      "common_document": {
-        "kind": "architecture-description",
-        "output": "document",
-        "lifecycle_source": "status",
-        "lifecycle_map": {
-          "draft": "draft",
-          "in-review": "draft",
-          "active": "active",
           "superseded": "deprecated",
           "retired": null
         }
@@ -6243,7 +5832,7 @@
         "purpose": "Describe the persistent structure of the workspace control plane.",
         "responsibility": "Owns the stakeholders, boundaries, components and quality attributes of the workspace system.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -13064,7 +12653,6 @@
         ".agents/",
         "docs/00.workspace/",
         "docs/01.requirements/",
-        "docs/02.architecture/",
         "docs/05.operations/",
         "docs/99.templates/",
         "DESIGN.md",

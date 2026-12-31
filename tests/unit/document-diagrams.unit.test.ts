@@ -87,7 +87,7 @@ describe("Document diagrams", () => {
 
   it("keeps the picture, its section and the list where the rules put them", () => {
     const root = mkdtempSync(join(tmpdir(), "diagrams-"));
-    const home = join(root, "docs", "02.architecture");
+    const home = join(root, "docs", "00.workspace", "02.architecture");
     const drawing = svg().replace(
       ' role="img"',
       ` data-mermaid="${mermaidDigest(mermaid)}" role="img"`,
@@ -101,7 +101,7 @@ describe("Document diagrams", () => {
       rmSync(file);
       return found.map((line) => line.replace(/^\S+#flow: /, ""));
     };
-    const flow = "#### 컴포넌트 및 데이터 흐름\n\nThe text.\n\n";
+    const flow = "#### 실행·수명주기 관점\n\nThe text.\n\n";
     try {
       for (const folder of ["01.descriptions", "02.decisions", "03.diagrams"])
         mkdirSync(join(home, folder), { recursive: true });
@@ -111,25 +111,25 @@ describe("Document diagrams", () => {
 
       expect(findings(flow + block("process"))).toEqual([]);
       expect(findings(flow + block("context"))).toEqual([
-        'a diagram of type context belongs in "설계 대상과 제품 경계"',
+        'a diagram of type context belongs in "제어 평면 및 시스템 경계"',
       ]);
       expect(findings(flow + block("tree"))).toEqual([
         "the type must be one of context, architecture, process, recovery",
       ]);
       expect(
-        findings("#### 컴포넌트 및 데이터 흐름\n\n" + block("process")),
+        findings("#### 실행·수명주기 관점\n\n" + block("process")),
       ).toEqual(["the text comes before the diagram"]);
       expect(findings(flow + block("process"), "02.decisions")).toEqual([
         "a decision record holds no diagram",
       ]);
       expect(findings(flow + block("process", "assets/flow.svg"))).toEqual([
-        "the image must be docs/02.architecture/03.diagrams/flow.svg",
+        "the image must be docs/00.workspace/02.architecture/03.diagrams/flow.svg",
       ]);
 
       expect(
         findings(`${flow}${block("process")}\n\`\`\`mermaid\nx\n\`\`\`\n`),
       ).toEqual([
-        "docs/02.architecture/01.descriptions/a.md: draw the mermaid block as a diagram",
+        "docs/00.workspace/02.architecture/01.descriptions/a.md: draw the mermaid block as a diagram",
       ]);
 
       writeFileSync(picture, svg());
@@ -139,10 +139,10 @@ describe("Document diagrams", () => {
       writeFileSync(picture, drawing);
       writeFileSync(join(home, "README.md"), "");
       expect(findings(flow + block("process"))).toEqual([
-        "docs/02.architecture/README.md does not list it",
+        "docs/00.workspace/02.architecture/README.md does not list it",
       ]);
       expect(findings("")).toEqual([
-        "docs/02.architecture/03.diagrams/flow.svg: no document uses it",
+        "docs/00.workspace/02.architecture/03.diagrams/flow.svg: no document uses it",
       ]);
     } finally {
       rmSync(root, { recursive: true, force: true });

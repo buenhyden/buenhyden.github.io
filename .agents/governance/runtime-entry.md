@@ -1,10 +1,10 @@
 ---
 title: "Runtime Entry Shim Contract"
-version: "2.9.0"
+version: "2.10.0"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-23"
+updated: "2026-12-31"
 artifact_id: "GOV-PROVIDER-AGENTS-MD"
 scope:
   subject: "workspace"
@@ -72,7 +72,7 @@ each other.
 
 Working roots with an `AGENTS.md`: `src/` (the site's code), `scripts/`, `tests/` and
 `docs/`, and the documentation stages `docs/01.requirements/`,
-`docs/02.architecture/`, `docs/03.specs/`, `docs/05.operations/`,
+`docs/03.specs/`, `docs/05.operations/`,
 `docs/90.references/` and `docs/99.templates/`.
 
 `content/` has no `AGENTS.md`: the site build reads every Markdown file under it

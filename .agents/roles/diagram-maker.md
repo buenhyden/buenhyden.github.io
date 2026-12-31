@@ -1,6 +1,6 @@
 ---
 title: "diagram-maker — Diagram Maker"
-version: "1.4.3"
+version: "1.5.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -84,7 +84,7 @@ Apply the Diagram Maker responsibilities below as the authoritative contract for
 
 I MUST halt and request human review if:
 
-- The structure to be drawn is not described by a current architecture owner (the Stage 00 baseline, or a Stage 02 design), so the diagram would become the only statement of an undocumented boundary.
+- The structure to be drawn is not described by a current architecture owner (the Stage 00 baseline, or the `design.md` of a package), so the diagram would become the only statement of an undocumented boundary.
 - The requested diagram would restate a table or list without adding a spatial or causal relationship a reader cannot get from the text.
 - Source facts disagree between documents and no owner has resolved which is current.
 

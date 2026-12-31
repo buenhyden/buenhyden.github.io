@@ -1,6 +1,6 @@
 ---
 title: "Registry-Driven Document Governance Architecture"
-version: "1.1.1"
+version: "1.2.0"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -70,9 +70,9 @@ role-specific subsections under `내용 계약 / 본문과 규칙`.
 Key boundaries:
 
 - **Persistent vs temporary stages**: Stage 00 (`WS-*`), Stage 01 (`REQ-*`),
-  Stage 05 (`GDE/POL/RUN/inc-*`), and Stage 99 are durable. Stage 02 (`PROD-AD/ADR`)
-  and Stage 03 (`SPEC-*`) are temporary development stages; durable documents
-  may link only to their stage root (`README.md` or `AGENTS.md`) without an
+  Stage 05 (`GDE/POL/RUN/inc-*`), and Stage 99 are durable. Stage 03 (`SPEC-*`),
+  with the design of a change that is not implemented yet, is temporary; durable
+  documents may link only to its stage root (`README.md` or `AGENTS.md`) without an
   anchor, enforced by `validate-cross-links.mjs`.
 - **Machine-consumer link guard**: Direct links to the machine Registry JSON are
   restricted to its registered consumers; human and architecture documents route

@@ -2,8 +2,8 @@
  * Reference-direction boundary (document lifecycle policy, A02B).
  *
  * A persistent document (docs/00.workspace, docs/05.operations, .agents) never
- * links to a real file in docs/02.architecture; its README and AGENTS/CLAUDE
- * entry files stay linkable for navigation.
+ * links to a file of a change package in docs/03.specs, a design included; its
+ * README and AGENTS/CLAUDE entry files stay linkable for navigation.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -14,7 +14,7 @@ const PERSISTENT_ROOTS = [
   "docs/05.operations/",
   ".agents/",
 ];
-const FORBIDDEN_TARGET_ROOT = "docs/02.architecture/";
+const FORBIDDEN_TARGET_ROOT = "docs/03.specs/";
 const NAVIGATION_FILE = /(?:^|\/)(?:README|AGENTS|CLAUDE)\.md$/u;
 
 const finding = (code, file, message) => ({ code, path: file, message });

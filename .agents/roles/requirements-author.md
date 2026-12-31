@@ -1,6 +1,6 @@
 ---
 title: "requirements-author — Product Requirements Author"
-version: "0.9.0"
+version: "0.10.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -41,7 +41,7 @@ root `PRODUCT.md` is the product context they are read against.
 - **Tasks**: Use when a requirement, acceptance outcome, or scope boundary must be written or revised before design begins.
 
 - **Allowed Write**: `docs/01.requirements/**` · `PRODUCT.md`
-- **Forbidden Write**: every other path, and in particular `docs/02.architecture/**` and `docs/03.specs/**`
+- **Forbidden Write**: every other path, and in particular `docs/00.workspace/02.architecture/**` and `docs/03.specs/**`
 - **Activation**: before design or specification opens, or when an approved requirement changes
 
 ## 내용 계약

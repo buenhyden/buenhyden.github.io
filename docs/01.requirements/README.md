@@ -1,10 +1,10 @@
 ---
 title: "지속적인 요구사항"
-version: "2.3.0"
+version: "2.4.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 layer: "requirements"
 scope:
   subject: "workspace"
@@ -24,7 +24,7 @@ Requirement Package는 문제, 목표, 이해관계자, 기능, 비기능, 외�
 
 ### 책임과 적용 범위
 
-이 경로의 문서와 직접 자식을 안내합니다. 해결책 설계는 요구사항에 쓰지 않고 Stage 02와 Stage 03으로 넘깁니다.
+이 경로의 문서와 직접 자식을 안내합니다. 해결책 설계는 요구사항에 쓰지 않고 Stage 03의 `design.md`로 넘깁니다.
 제품 목적과 디자인 체계는 [PRODUCT](../../PRODUCT.md)와 [DESIGN](../../DESIGN.md)이 소유합니다.
 
 ## 내용 계약
@@ -72,7 +72,7 @@ node scripts/validation/validate-document-index-parity.mjs --requirement-directo
 node scripts/validation/validate-document-profiles.mjs --check
 ```
 
-- [아키텍처](../02.architecture/README.md)
+- [구조와 결정](../00.workspace/02.architecture/README.md)
 - [명세](../03.specs/README.md)
 
 ### 확인 기준

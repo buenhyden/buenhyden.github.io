@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.26.0"
+version: "2.27.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -68,7 +68,7 @@ Retired Documents:
 
 ##### Owners
 
-패키지는 `spec.md`, `plan.md`, `01.tasks/` 구성원으로 이루어집니다. Spec과 Plan의 상태는 승인과 유효성만 나타내고,
+패키지는 `spec.md`, 필요할 때의 `design.md`, `plan.md`, `01.tasks/`로 이루어집니다. Spec, 설계, Plan의 상태는 승인과 유효성만 나타내고,
 진행, 차단, 완료는 Task에서 읽습니다.
 
 - [문서 정책](../00.workspace/03.process/0003-documentation.md)
@@ -81,11 +81,11 @@ Retired Documents:
 
 ### 적용 방법
 
-관찰 가능한 동작과 수용 기준은 Spec, 실행 순서, 위험, 복구, 검사는 Plan, 실제 실행과 증거는 Task에 씁니다.
+관찰 가능한 동작과 수용 기준은 Spec, 구조와 그 이유는 설계, 실행 순서, 위험, 복구, 검사는 Plan, 실제 실행과 증거는 Task에 씁니다.
 재설계는 검증할 수 있는 크기의 패키지로 나누고 각 Spec이 바꾸는 `DESIGN.md` 절과 브라우저 검사를 적습니다.
 
 - [요구사항](../01.requirements/README.md)
-- [아키텍처](../02.architecture/README.md)
+- [구조와 결정](../00.workspace/02.architecture/README.md)
 - [검증 실행 절차](../00.workspace/04.quality/0001-validation.md)
 
 ### 확인 기준

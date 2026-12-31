@@ -32,12 +32,11 @@ function registrySections(profileId) {
   );
 }
 
-// Every decision and description here is a product one (the site).
 export const ADR_SECTIONS = registrySections(
-  "sdlc/product-architecture-decision",
+  "governance/workspace-architecture-decision",
 );
 export const ARCHITECTURE_DESCRIPTION_SECTIONS = registrySections(
-  "sdlc/product-architecture-description",
+  "governance/workspace-architecture-description",
 );
 export const REQUIREMENT_SECTIONS = registrySections("sdlc/requirement");
 export const SPEC_SECTIONS = registrySections("sdlc/spec");
@@ -125,16 +124,6 @@ function architecturePrefixes(directory, basePrefix) {
     normalized.endsWith("/docs/00.workspace/02.architecture/01.descriptions")
   )
     return ["AD", "WS-AD"];
-  if (
-    basePrefix === "ADR" &&
-    normalized.endsWith("/docs/02.architecture/02.decisions")
-  )
-    return ["ADR", "PROD-ADR"];
-  if (
-    basePrefix === "AD" &&
-    normalized.endsWith("/docs/02.architecture/01.descriptions")
-  )
-    return ["AD", "PROD-AD"];
   return [basePrefix];
 }
 

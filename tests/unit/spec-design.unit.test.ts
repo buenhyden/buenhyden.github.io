@@ -157,7 +157,7 @@ describe("the design template", () => {
     expect(
       findings(filled.replace("#### Structure\n\n예시 문장입니다.\n\n", "")),
     ).not.toEqual([]);
-    expect(expectedArtifactId({ path: sourcePath, registry })).toBe(
+    expect(expectedArtifactId({ path: sourcePath, registry } as never)).toBe(
       "SPEC-0099-DESIGN-0001",
     );
   });

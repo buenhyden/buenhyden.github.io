@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.7.0"
+version: "4.8.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -183,15 +183,20 @@ SPEC-0002, on 2026-12-16.
 
 ##### Architecture promotion
 
-`docs/02.architecture/` holds only designs that are not implemented yet;
-`docs/00.workspace/02.architecture/` holds only the structure that exists. The
-code and the settings show whether a design is implemented, not its status.
+A design that is not implemented yet is the `design.md` of the Spec package that
+builds it; `docs/00.workspace/02.architecture/` holds only the structure that
+exists. The code and the settings show whether a design is implemented, not its
+status.
 
-A design moves before the Spec that implements it closes.
+The operator approves a design with its Spec and before the Plan. No Task starts
+on a design that is not approved. The outcome moves before the package closes;
+the design stays as it was approved and leaves with the package.
 
-- A partly implemented design moves in part. The rest stays, an approved clause
-  that is not implemented included, and the design's first section names the part
-  of the baseline it will change.
+- A partly implemented design moves in part. An approved part that is not built
+  goes into the `design.md` of the package that will build it.
+- Several Specs may use one design. It stays in the package of the first Spec,
+  and the others name it by its ID. That package is deleted only after the last
+  of them is implemented.
 - A withdrawn design does not move. Only a choice that is likely to be proposed
   again stays, as a rejected choice in the baseline description.
 - For work without a Spec package, the pull request body takes the place of the
@@ -235,27 +240,23 @@ only the last two:
 
 The order is fixed:
 
-1. List the content with the table above in the Promotion Map, the deletion of
-   the design included.
+1. List every part and decision of the design with the table above in the
+   Promotion Map.
 2. Compare each statement with the implementation; where they differ, settle
    first which one is right.
 3. Write it anew in the form of the receiving document, by a Role that may write
    there. A new `WS-ADR-####` is committed as `proposed` and accepted in a later
-   commit, on the operator's instruction, before the pull request merges. A
-   `PROD-` number is never used again.
+   commit, on the operator's instruction, before the pull request merges.
 4. Repoint every consumer: documents, code and comments, tests, settings and path
    lists, a check that reads the design first of all. The text of a closed Spec
    or Task, an incident or the changelog stays; only its link becomes a number or
    a current path.
 5. Someone who did not write the new text compares it with the design.
-6. Delete the design and update the index, as [Retirement](#retirement) says.
-7. Record the design's path and commit, the new documents, and what did not move
-   and why in the promotion receipt.
+6. Record the design's commit, the new documents, and what did not move and why
+   in the promotion receipt.
 
 One pull request carries all of it. Only when the consumers do not fit, split it:
-move the meaning, set the design to `superseded` and stop editing it, then
-repoint the consumers, then delete and record. The design must be on `dev` or
-`main` before it is deleted.
+move the meaning, then repoint the consumers, then record.
 
 #### 예외 처리 및 만료 규칙
 

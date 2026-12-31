@@ -447,12 +447,11 @@ const machineDocumentConsumers = {
     "scripts/validation/validate-cross-links.mjs",
   ]),
 };
-// Stage 02 (current-development product design) and Stage 03 (change packages)
-// are temporary. A durable document does not depend on their content: only the
-// stage root, its README or AGENTS without an anchor is navigation. Stage 02
-// links within itself; a Stage 03 package links within itself, and the stage
-// router lists its packages. Stage 90 holds evidence, not durable rules.
-const TEMPORARY_STAGES = new Set(["02.architecture", "03.specs"]);
+// Stage 03 (change packages with their designs) is temporary. A durable document
+// does not depend on its content: only the stage root, its README or AGENTS
+// without an anchor is navigation. A package links within itself, and the stage
+// router lists the packages. Stage 90 holds evidence, not durable rules.
+const TEMPORARY_STAGES = new Set(["03.specs"]);
 const STAGE_ENTRY_FILES = new Set(["README.md", "AGENTS.md"]);
 function temporaryArtifactLinkError(source, target, hasAnchor) {
   const t = rel(target).split("/");
@@ -465,11 +464,10 @@ function temporaryArtifactLinkError(source, target, hasAnchor) {
   const s = rel(source).split("/");
   if (s[0] === "docs" && s[1] === "90.references") return null;
   if (s[0] === "docs" && s[1] === t[1]) {
-    if (t[1] === "02.architecture") return null;
     if (s.length === 3 && STAGE_ENTRY_FILES.has(s[2])) return null;
     if (s.length > 3 && s[2] === t[2]) return null;
   }
-  return "depends on temporary Stage 02/03 content; cite its durable owner, or link the stage root without an anchor";
+  return "depends on temporary Stage 03 content; cite its durable owner, or link the stage root without an anchor";
 }
 
 function stageDocumentLinkError(source, target, link = "") {

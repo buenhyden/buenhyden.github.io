@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.7.0"
+version: "3.8.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -60,45 +60,43 @@ difference is an exception only with its condition, owner, check and end.
 
 ##### Stage Ownership
 
-| Stage | Owns                                                                                                                                   | Does not own                                                                                    |
-| :---- | :------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
-| 00    | Repository purpose, local terms, architecture of the workspace and the implemented site, process, quality, environment and maintenance | Site requirements or change contracts                                                           |
-| 01    | Durable, solution-independent site requirements                                                                                        | Executable interfaces                                                                           |
-| 02    | Site architecture descriptions and decisions that are not implemented yet                                                              | Durable rules owned by `PRODUCT.md`, `DESIGN.md`, `config/{site,taxonomy,schemas}/` or Stage 05 |
-| 03    | Open change packages: Spec, Plan and Tasks                                                                                             | Operator education                                                                              |
-| 05    | Site guides, operations policies, runbooks, incidents and postmortems                                                                  | Workspace rules                                                                                 |
-| 90    | Research, audits and reference data                                                                                                    | Normative rules                                                                                 |
-| 99    | Templates, profiles, schemas and lifecycle vocabulary                                                                                  | Project decisions                                                                               |
+| Stage | Owns                                                                                                                                   | Does not own                          |
+| :---- | :------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------ |
+| 00    | Repository purpose, local terms, architecture of the workspace and the implemented site, process, quality, environment and maintenance | Site requirements or change contracts |
+| 01    | Durable, solution-independent site requirements                                                                                        | Executable interfaces                 |
+| 03    | Open change packages: Spec, design, Plan and Tasks                                                                                     | Operator education                    |
+| 05    | Site guides, operations policies, runbooks, incidents and postmortems                                                                  | Workspace rules                       |
+| 90    | Research, audits and reference data                                                                                                    | Normative rules                       |
+| 99    | Templates, profiles, schemas and lifecycle vocabulary                                                                                  | Project decisions                     |
 
 ##### Identity and Path Rules
 
 Workspace control-plane descriptions, persistent implemented baseline
 architectures for `buenhyden.github.io`, and enduring workspace decisions live
-in `docs/00.workspace/02.architecture/` (`WS-AD-####`, `WS-ADR-####`). Site
-designs that are not implemented yet live in `docs/02.architecture/`
-(`PROD-AD-####`, `PROD-ADR-####`); they are temporary, and
+in `docs/00.workspace/02.architecture/` (`WS-AD-####`, `WS-ADR-####`). A design
+that is not implemented yet is the `design.md` of its Spec package, and
 [architecture promotion](0002-document-lifecycle.md#architecture-promotion)
-decides what moves where before the document is removed.
+decides what moves where before the package is removed. Stage number 02 and the
+`PROD-` numbers are retired and never used again.
 
-| Folder                                          | Profile (`type`)                                | `artifact_id`   |
-| :---------------------------------------------- | :---------------------------------------------- | :-------------- |
-| `00.workspace/01.project/`                      | `governance/workspace-project`                  | `WS-PRJ-####`   |
-| `00.workspace/01.project/####-*-glossary.md`    | `governance/workspace-glossary`                 | `WS-PRJ-####`   |
-| `00.workspace/02.architecture/01.descriptions/` | `governance/workspace-architecture-description` | `WS-AD-####`    |
-| `00.workspace/02.architecture/02.decisions/`    | `governance/workspace-architecture-decision`    | `WS-ADR-####`   |
-| `00.workspace/03.process/`                      | `governance/workspace-process-policy`           | `WS-PRC-####`   |
-| `00.workspace/04.quality/`                      | `governance/workspace-quality-standard`         | `WS-QUA-####`   |
-| `00.workspace/05.environment/`                  | `governance/workspace-environment-spec`         | `WS-ENV-####`   |
-| `00.workspace/06.maintenance/`                  | `governance/workspace-maintenance-guide`        | `WS-MNT-####`   |
-| `02.architecture/01.descriptions/`              | `sdlc/product-architecture-description`         | `PROD-AD-####`  |
-| `02.architecture/02.decisions/`                 | `sdlc/product-architecture-decision`            | `PROD-ADR-####` |
+| Folder                                          | Profile (`type`)                                | `artifact_id` |
+| :---------------------------------------------- | :---------------------------------------------- | :------------ |
+| `00.workspace/01.project/`                      | `governance/workspace-project`                  | `WS-PRJ-####` |
+| `00.workspace/01.project/####-*-glossary.md`    | `governance/workspace-glossary`                 | `WS-PRJ-####` |
+| `00.workspace/02.architecture/01.descriptions/` | `governance/workspace-architecture-description` | `WS-AD-####`  |
+| `00.workspace/02.architecture/02.decisions/`    | `governance/workspace-architecture-decision`    | `WS-ADR-####` |
+| `00.workspace/03.process/`                      | `governance/workspace-process-policy`           | `WS-PRC-####` |
+| `00.workspace/04.quality/`                      | `governance/workspace-quality-standard`         | `WS-QUA-####` |
+| `00.workspace/05.environment/`                  | `governance/workspace-environment-spec`         | `WS-ENV-####` |
+| `00.workspace/06.maintenance/`                  | `governance/workspace-maintenance-guide`        | `WS-MNT-####` |
 
 - A document in these folders is named `####-<kebab-slug>.md`, and its ordinal
   is the number of its `artifact_id`.
 - Requirement packages use `REQ-####`, with qualified internal IDs such as
   `REQ-####-FR-####`. Spec packages use `SPEC-####`, with members
-  `SPEC-####-PLAN-####` and `SPEC-####-TSK-####`; Task files are
-  `01.tasks/tsk-####-<slug>.md`.
+  `SPEC-####-DESIGN-0001`, `SPEC-####-PLAN-####` and `SPEC-####-TSK-####`; Task
+  files are `01.tasks/tsk-####-<slug>.md`. A decision of a design is `DEC-####`
+  within its package.
 - Stage 05 uses `GDE-####`, `POL-####`, `RUN-####` and `inc-<year>-####`.
   Stage 90 members use `m####-<slug>.md`.
 - `title` never repeats the identity. `updated` is the only last-changed key.
@@ -136,8 +134,8 @@ four types, each written once in the forward direction:
 | Historical | From a current document to a removed document, by ID and owner, never as a link |
 | Navigation | README indexes, related-document lists and stage routers                        |
 
-Stages 02 and 03 are temporary, so a durable document links only to their stage
-root, `README.md` or `AGENTS.md`, without an anchor. Stage 90 evidence may link
+Stage 03 is temporary, so a durable document links only to its stage root,
+`README.md` or `AGENTS.md`, without an anchor. Stage 90 evidence may link
 into them.
 `scripts/validation/validate-cross-links.mjs` refuses other links into them.
 
@@ -158,20 +156,20 @@ mermaid:
 ```
 
 - The SVG of a document in `docs/00.workspace/` lies in
-  `docs/00.workspace/02.architecture/03.diagrams/`, that of a design in
-  `docs/02.architecture/03.diagrams/`. The first diagram creates the folder. No
-  document of another stage holds a drawn diagram, and none goes into `public/`,
-  which is published with the site.
+  `docs/00.workspace/02.architecture/03.diagrams/`. No document of another stage
+  holds a drawn diagram, and none goes into `public/`, which is published with
+  the site. A `design.md` shows a diagram only as a fenced `mermaid` block; the
+  SVG is drawn when the structure moves to the baseline.
 - The `type` says what the diagram shows and so where it stands:
 
-  | `type`         | Shows                                     | Section of a `WS-AD`     | Section of a `PROD-AD`  |
-  | :------------- | :---------------------------------------- | :----------------------- | :---------------------- |
-  | `context`      | The border, its users and outside systems | 제어 평면 및 시스템 경계 | 설계 대상과 제품 경계   |
-  | `architecture` | Components, folders, layers, routes       | 구성 요소와 인터페이스   | 컴포넌트 및 데이터 흐름 |
-  | `process`      | Steps in order, requests, states          | 실행·수명주기 관점       | 컴포넌트 및 데이터 흐름 |
-  | `recovery`     | What fails and how it comes back          | 실행·수명주기 관점       | 배포·운영 토폴로지      |
+  | `type`         | Shows                                     | Section of a `WS-AD`     |
+  | :------------- | :---------------------------------------- | :----------------------- |
+  | `context`      | The border, its users and outside systems | 제어 평면 및 시스템 경계 |
+  | `architecture` | Components, folders, layers, routes       | 구성 요소와 인터페이스   |
+  | `process`      | Steps in order, requests, states          | 실행·수명주기 관점       |
+  | `recovery`     | What fails and how it comes back          | 실행·수명주기 관점       |
 
-- An architecture document holds no fenced `mermaid` block, only the form above.
+- A baseline description holds no fenced `mermaid` block, only the form above.
 - The text comes first and the diagram after it; no heading exists only for a
   diagram. In a policy it stands in the section that states the same rule. A
   decision record holds no diagram: it belongs in the description of the structure.

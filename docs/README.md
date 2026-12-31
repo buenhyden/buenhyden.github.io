@@ -1,10 +1,10 @@
 ---
 title: "거버넌스 문서"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -42,8 +42,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 | :---------------------------------------------- | :-------------------------------------------------------- |
 | [00.workspace/](./00.workspace/README.md)       | 사람·에이전트 공통 업무 기준(SDLC, 승인, Git, 문서, 품질) |
 | [01.requirements/](./01.requirements/README.md) | 사이트의 지속적인 요구사항                                |
-| [02.architecture/](./02.architecture/README.md) | 진행 중인 개발의 구조와 설계 결정                         |
-| [03.specs/](./03.specs/README.md)               | 변경 명세, 계획, 작업 증거                                |
+| [03.specs/](./03.specs/README.md)               | 변경 명세, 구현 전 설계, 계획, 작업 증거                  |
 | [05.operations/](./05.operations/README.md)     | 사람이 사용하는 운영 안내, 정책, 실행 절차, 사고 기록     |
 | [90.references/](./90.references/README.md)     | 연구, 감사, 조회 자료                                     |
 | [99.templates/](./99.templates/README.md)       | 형식 레지스트리와 템플릿                                  |

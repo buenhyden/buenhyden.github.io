@@ -135,7 +135,6 @@ function semanticClassForPath(filePath) {
   }
   if (/^\.(?:agents|claude|codex)\//u.test(filePath)) return "agent-governance";
   if (filePath.startsWith("docs/01.requirements/")) return "requirement";
-  if (filePath.startsWith("docs/02.architecture/")) return "architecture";
   if (filePath.startsWith("docs/03.specs/")) return "specification";
   if (filePath.startsWith("docs/05.operations/04.incidents/"))
     return "incident";
