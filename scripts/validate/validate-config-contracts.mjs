@@ -3,7 +3,7 @@
  * Build-time contract validator (`scripts/validate/validate-config-contracts.mjs`).
  *
  * Validates during `prebuild`:
- * 1. `config/site/{site,navigation,author}.config.json` against `config/schemas/*.schema.json`.
+ * 1. `config/site/{site,author}.config.json` against `config/schemas/*.schema.json`.
  * 2. `config/taxonomy/{topics-and-facets,rendering-profiles,tag-registry}.json` against `config/schemas/*.schema.json`.
  * 3. Every Markdown frontmatter under `content/` against its canonical content schema
  *    (`content-entry`, `content-project`, `content-skill`, `content-page`) plus zero broken
@@ -124,7 +124,6 @@ export async function validateConfigContracts({ repoRoot = REPO_ROOT } = {}) {
   // 2. Validate config/site/* and config/taxonomy/*
   const configPairs = [
     ["config/site/site.config.json", "site-config.schema.json"],
-    ["config/site/navigation.config.json", "navigation-config.schema.json"],
     ["config/site/author.config.json", "author-config.schema.json"],
     ["config/taxonomy/topics-and-facets.json", "topics-and-facets.schema.json"],
     [

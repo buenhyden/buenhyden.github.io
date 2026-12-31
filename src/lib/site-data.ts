@@ -32,24 +32,15 @@ export interface GiscusConfig {
 export interface SiteConfig {
   brand: {
     label: string;
-    tagline: Record<LocaleCode, string>;
   };
   title: Record<LocaleCode, string>;
-  description: Record<LocaleCode, string>;
   integrations: {
     giscus: GiscusConfig;
   };
 }
 
 export interface AuthorConfig {
-  handle: string;
-  displayName: Record<LocaleCode, string>;
-  role: Record<LocaleCode, string>;
-  bio: Record<LocaleCode, string>;
   antiHarvesting: {
-    obfuscatedEmail: boolean;
-    requireInteraction: boolean;
-    hideRawMailtoInHtml: boolean;
     emailParts: {
       user: string;
       domain: string;
@@ -58,9 +49,7 @@ export interface AuthorConfig {
   };
   social: Array<{
     id: string;
-    label: Record<LocaleCode, string>;
     url: string;
-    public: boolean;
   }>;
 }
 

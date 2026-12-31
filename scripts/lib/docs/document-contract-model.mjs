@@ -20,8 +20,6 @@ export const DOCUMENT_CONTRACTS_ROOT = join(
 );
 
 export const REGISTRY_SCHEMA_VERSIONS = Object.freeze(["1.0.0", "2.0.0"]);
-export const REGISTRY_SCHEMA_VERSION = REGISTRY_SCHEMA_VERSIONS[0];
-
 // Repository evidence is serialized with ECMAScript UTF-16 code-unit order.
 // Keep this locale-independent so every producer and validator agrees byte-for-byte.
 export function compareRepositoryPaths(left, right) {
@@ -309,14 +307,6 @@ const isValidClassificationProfileContract = (profile) => {
     profile.match.readme_profiles.length === 0
   );
 };
-
-export function authorizesOpaqueFrontmatter(profile) {
-  return (
-    isPlainObject(profile) &&
-    Object.hasOwn(profile, "inventory_frontmatter") &&
-    isValidClassificationProfileContract(profile)
-  );
-}
 
 // `structured-prefix-opaque-tail` is unreachable. It authorized one document
 // class, byte-preserved archive sources, and required a specific validator to
@@ -754,61 +744,6 @@ export function validateRegistryFamily(
       );
     }
   }
-  return sortFindings(findings);
-}
-
-export function validateRegistrySet(registries, trackedPaths = null) {
-  const families = Array.isArray(registries) ? registries : [];
-  const findings = [];
-
-  for (const [index, registry] of families.entries()) {
-    const sourcePath = registry?.registry_id || `registry[${index}]`;
-    findings.push(
-      ...validateRegistryFamily(registry, sourcePath, trackedPaths),
-    );
-  }
-
-  const registryIds = new Set();
-  for (const [index, registry] of families.entries()) {
-    const sourcePath = registry?.registry_id || `registry[${index}]`;
-    if (registryIds.has(registry?.registry_id)) {
-      findings.push(
-        finding(
-          "DCCP_REGISTRY_ID",
-          sourcePath,
-          `Duplicate registry id: ${registry.registry_id}`,
-        ),
-      );
-    }
-    registryIds.add(registry?.registry_id);
-  }
-
-  const profileOwners = new Set();
-  for (const [index, registry] of families.entries()) {
-    const sourcePath = registry?.registry_id || `registry[${index}]`;
-    const familyProfileIds = new Set();
-    for (const profile of Array.isArray(registry?.profiles)
-      ? registry.profiles
-      : []) {
-      if (!isNonEmptyString(profile?.id)) {
-        continue;
-      }
-      if (!familyProfileIds.has(profile.id) && profileOwners.has(profile.id)) {
-        findings.push(
-          finding(
-            "DCCP_PROFILE_DUPLICATE",
-            sourcePath,
-            `Duplicate profile id: ${profile.id}`,
-          ),
-        );
-      }
-      familyProfileIds.add(profile.id);
-    }
-    for (const profileId of familyProfileIds) {
-      profileOwners.add(profileId);
-    }
-  }
-
   return sortFindings(findings);
 }
 

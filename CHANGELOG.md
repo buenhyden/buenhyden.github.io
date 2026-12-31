@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.24.1](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.24.0...buenhyden.github.io-v0.24.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **agents:** skip files that Git ignores in the post-edit check ([6166b7b](https://github.com/buenhyden/buenhyden.github.io/commit/6166b7b6cf7cb6d1995e288a6e70d25569c102ee))
+* **agents:** skip files that Git ignores in the post-edit check ([6b6346b](https://github.com/buenhyden/buenhyden.github.io/commit/6b6346b1840ff2694900790f112feabc2d3c26f1))
+* **deps:** update js-yaml to 3.15.3 for a security advisory ([afd48a4](https://github.com/buenhyden/buenhyden.github.io/commit/afd48a4d4c89472f170845f65eb5401d65356693))
+* **deps:** update ws to 8.23.4 for two security advisories ([e218129](https://github.com/buenhyden/buenhyden.github.io/commit/e218129dfb8a773573cad061f93b80979632cada))
+* **deps:** update ws to 8.23.4 for two security advisories ([4db8f03](https://github.com/buenhyden/buenhyden.github.io/commit/4db8f03c92de7ae5c556a8cb099937eb6f83fbd1))
+
 ## [0.24.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.23.3...buenhyden.github.io-v0.24.0) (2026-12-30)
 
 

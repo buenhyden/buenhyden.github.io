@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io"
-version: "3.3.4"
+version: "3.3.5"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
@@ -73,7 +73,7 @@ Playwright 정적 내보내기 E2E 검증에는 Chromium이 필요합니다. 비
 | [next.config.ts](./next.config.ts)                         | 정적 내보내기(`output: "export"`, `trailingSlash: true`) 설정                                                                    |
 | [postcss.config.mjs](./postcss.config.mjs)                 | Tailwind CSS v4 PostCSS 설정                                                                                                     |
 | [tsconfig.json](./tsconfig.json)                           | TypeScript 경로·검사 설정                                                                                                        |
-| [vitest.config.ts](./vitest.config.ts)                     | 계약·단위·통합 테스트 발견·커버리지 설정                                                                                         |
+| [vitest.config.ts](./vitest.config.ts)                     | 계약·단위·통합 테스트 발견 설정                                                                                                  |
 | [playwright.config.ts](./playwright.config.ts)             | `./out` 정적 내보내기 브라우저 테스트 설정                                                                                       |
 | [.oxlintrc.json](./.oxlintrc.json)                         | Oxlint 규칙                                                                                                                      |
 | [commitlint.config.ts](./commitlint.config.ts)             | Conventional Commits 메시지 규칙                                                                                                 |
@@ -127,16 +127,16 @@ npm run dev
 
 자주 쓰는 명령:
 
-| 목적                      | 명령                                                                                                                                                 |
-| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Git 훅 등록(크로스플랫폼) | `npm run prepare`                                                                                                                                    |
-| 빌드 전 생성·검증         | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                                                               |
-| 개발·정적 빌드            | `npm run dev`, `npm run build`(자동 `prebuild` 포함)                                                                                                 |
-| 정적 코드 검사            | `npm run lint`, `npm run format:check`, `npm run typecheck`                                                                                          |
-| 단위·통합·계약·워크플로   | `npm run test:unit`, `npm run test:integration`, `npm run test:contracts`, `npm run test:workflows`                                                  |
-| 공개 경계·초안·문구·구조  | `npm run validate:config-contracts`, `npm run validate:boundary`, `npm run validate:config-contracts`, `npm run validate:docs`, `npm run audit:deps` |
-| 정적 내보내기 감사·E2E    | `npm run verify:export`, `npm run test:e2e`                                                                                                          |
-| 종합 품질 관문            | `npm run quality:gate`                                                                                                                               |
+| 목적                      | 명령                                                                                                            |
+| :------------------------ | :-------------------------------------------------------------------------------------------------------------- |
+| Git 훅 등록(크로스플랫폼) | `npm run prepare`                                                                                               |
+| 빌드 전 생성·검증         | `npm run prebuild` (`build:media`, `validate:config-contracts`, `generate:seo-search`)                          |
+| 개발·정적 빌드            | `npm run dev`, `npm run build`(자동 `prebuild` 포함)                                                            |
+| 정적 코드 검사            | `npm run lint`, `npm run format:check`, `npm run typecheck`                                                     |
+| 단위·통합·계약·워크플로   | `npm run test:unit`, `npm run test:integration`, `npm run test:contracts`, `npm run test:workflows`             |
+| 공개 경계·초안·구조       | `npm run validate:config-contracts`, `npm run validate:boundary`, `npm run validate:docs`, `npm run audit:deps` |
+| 정적 내보내기 감사·E2E    | `npm run verify:export`, `npm run test:e2e`                                                                     |
+| 종합 품질 관문            | `npm run quality:gate`                                                                                          |
 
 ### 확인 기준
 

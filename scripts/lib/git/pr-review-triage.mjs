@@ -39,7 +39,6 @@ const CONTENT_CHECK_PATHS = ["scripts/validate/", "scripts/lib/workspace/"];
 const RUNTIME_PIN_PATHS = [
   "package.json",
   ".nvmrc",
-  ".node-version",
   "tsconfig.json",
   ".oxlintrc.json",
   ".github/workflows/",

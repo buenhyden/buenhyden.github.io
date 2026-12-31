@@ -48,7 +48,7 @@ describe("PR Review Triage & CI Path Classifier", () => {
     ["package-lock.json", ["app_code", "content_config", "site"]],
     ["content/entries/sample/index.md", ["content_config"]],
     ["config/taxonomy/tag-registry.json", ["content_config"]],
-    // The public copy scan in the code job reads config/site.
+    // The site code reads config/site.
     ["config/site/site.config.json", ["app_code", "content_config", "site"]],
     [".github/scripts/validate-pages-workflow.mjs", ["app_code", "workflows"]],
     [".github/workflows/ci.yml", ["pins", "site", "workflows"]],
@@ -62,7 +62,6 @@ describe("PR Review Triage & CI Path Classifier", () => {
     ],
     // The runtime pin contract compares these files.
     [".nvmrc", ["app_code", "pins", "site"]],
-    [".node-version", ["app_code", "pins", "site"]],
     ["tsconfig.json", ["app_code", "pins", "site"]],
     [".oxlintrc.json", ["app_code", "pins", "site"]],
     [".github/workflows/labeler.yml", ["pins", "workflows"]],
