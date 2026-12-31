@@ -1,17 +1,18 @@
 ---
 title: "Design Home and Document Form Execution"
-version: "0.1.0"
+version: "0.2.0"
 type: "sdlc/task"
-status: "draft"
+status: "ready"
 owner: "doc-governor"
 updated: "2026-12-31"
 artifact_id: "SPEC-0016-TSK-0001"
 parent_ids: ["SPEC-0016-PLAN-0001"]
 layer: "specs"
-lifecycle: "draft"
+lifecycle: "active"
 scope:
   subject: "workspace"
   layer: "workspace"
+adoption: "Approved by the operator on 2026-12-31: SPEC-0016의 Spec과 Plan을 승인된 것으로 기록하고, Plan에 적힌 파일 삭제를 포함해 그 내용대로 로컬 브랜치 docs/design-home에서 고치고 커밋"
 ---
 
 # Design Home and Document Form Execution
@@ -33,8 +34,8 @@ deployment are outside it.
 ### 입력과 전제
 
 - Base commit: `d10b91db98` (`dev`)
-- Approval so far: the operator asked for this draft on 2026-12-31. The Spec and
-  the Plan are not approved yet.
+- Approval: the operator's instruction of 2026-12-31, "SPEC-0016의 Spec과 Plan을 승인된 것으로 기록하고, Plan에 적힌 파일 삭제를 포함해 그 내용대로 로컬 브랜치 docs/design-home에서 고치고 커밋". It includes the
+  deletions the Plan names. It does not include a push or a pull request.
 
 ### 본문과 규칙
 
@@ -51,11 +52,16 @@ criteria of SPEC-0016.
   `docs/02.architecture/`, 38 other files that name the folder or its numbers,
   451 guidance comments in 46 template files, 5 decision records in `accepted`,
   and 17 documents whose language will change.
-- No policy, template, Role or check has changed.
+- Before the first unit the common standard was read again. Its text had not
+  changed. Three questions about it are open: the heading level of `Design`, how a
+  Spec names a design of another package, and what happens to the unbuilt part of a
+  design. This package puts `Design` under `Overview`, names such a design by its ID
+  only, and writes the unbuilt part into the next package.
 
 ##### Blockers and Decisions
 
-Waiting for the operator's approval of the Spec and the Plan.
+The operator approved the Spec and the Plan on 2026-12-31. Nothing blocks the
+work. The common standard is read again before a push.
 
 #### Verification Evidence
 
@@ -89,8 +95,8 @@ No check has run yet, so there is no failure to resolve.
 
 ##### Remaining Conditions
 
-The approval of the Spec and the Plan, the work itself, the operator's review of
-the final diff and the acceptance of six criteria. The operator owns the
+The work itself, the operator's review of the final diff and the acceptance of
+six criteria. The operator owns the
 approvals; `doc-governor` owns the work.
 
 #### Handoff
@@ -102,8 +108,8 @@ when the work is complete.
 
 ##### Next Owner
 
-The operator reviews the Spec and the Plan. After approval `doc-governor` checks
-that the common standard has not changed and starts the first work unit.
+`doc-governor` carries out the work units and shows the operator the changed
+rules before a push.
 
 ## 적용과 확인
 

@@ -1,8 +1,8 @@
 ---
 title: "설계의 자리와 문서 형식 통일 계획"
-version: "0.1.0"
+version: "1.0.0"
 type: "sdlc/plan"
-status: "draft"
+status: "approved"
 owner: "architect"
 updated: "2026-12-31"
 artifact_id: "SPEC-0016-PLAN-0001"
@@ -11,6 +11,7 @@ layer: "specs"
 scope:
   subject: "workspace"
   layer: "workspace"
+adoption: "Approved by the operator on 2026-12-31: SPEC-0016의 Spec과 Plan을 승인된 것으로 기록하고, Plan에 적힌 파일 삭제를 포함해 그 내용대로 로컬 브랜치 docs/design-home에서 고치고 커밋"
 ---
 
 # 설계의 자리와 문서 형식 통일 계획
