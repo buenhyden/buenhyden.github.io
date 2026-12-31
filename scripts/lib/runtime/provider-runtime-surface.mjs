@@ -1,34 +1,12 @@
 import { lstat, readdir, realpath } from "node:fs/promises";
 import { isAbsolute, join, relative, sep } from "node:path";
-import { sanitizedGitEnv } from "../git/git-env.mjs";
-import { parseCodexHookOutput } from "./codex-hook-output.mjs";
 
 export const PROVIDER_NAMES = Object.freeze(["claude", "codex", "antigravity"]);
 
 export function codexWindowsHookCommand(event, capability) {
   if (!/^[A-Za-z]+$/u.test(event) || !/^[a-z]+(?:-[a-z]+)*$/u.test(capability))
     throw new Error("Invalid Codex event or capability");
-  const source = `import {execFileSync,spawnSync} from 'node:child_process';
-import {realpathSync} from 'node:fs';
-import path from 'node:path';
-const env=(${sanitizedGitEnv.toString()})();
-try {
-const root=realpathSync.native(execFileSync('git',['rev-parse','--show-toplevel'],{env,encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:1500}).trim());
-if(env.CODEX_PROJECT_DIR!==undefined&&realpathSync.native(env.CODEX_PROJECT_DIR)!==root)throw new Error('CODEX_PROJECT_DIR_MISMATCH');
-const child=spawnSync(process.execPath,[path.join(root,'.codex/hook-runner.mjs'),'${event}','${capability}'],{env,stdio:['inherit','pipe','pipe'],timeout:12000,killSignal:'SIGKILL'});
-if(child.error||child.status!==0)throw new Error('CODEX_HOOK_BOOTSTRAP_FAILURE');
-const output=(${parseCodexHookOutput.toString()})('${event}',child.stdout);
-process.stdout.write(JSON.stringify(output)+'\\n');
-let code='CODEX_HOOK_OK';
-try{const candidate=JSON.parse(child.stderr.toString('utf8').trim().split(/\\r?\\n/u)[0]).code;if(/^[A-Z][A-Z0-9_]{1,127}$/u.test(candidate))code=candidate;}catch{}
-process.stderr.write(JSON.stringify({code,provider:'codex',event:'${event}',capability:'${capability}',redaction_status:'applied'})+'\\n');
-} catch {
-process.stderr.write(JSON.stringify({code:'CODEX_HOOK_BOOTSTRAP_FAILURE',provider:'codex',event:'${event}',capability:'${capability}',redaction_status:'applied'})+'\\n');
-if('${event}'==='PermissionRequest')process.stdout.write(JSON.stringify({hookSpecificOutput:{hookEventName:'PermissionRequest',decision:{behavior:'deny',message:'Repository permission hook failed.'}}})+'\\n');
-else process.exitCode='${event}'==='PreToolUse'?2:1;
-}`;
-  // Encoding keeps parent shells from expanding the trusted bootstrap's variables or quotes.
-  return `node --input-type=module -e "await import('data:text/javascript;base64,${Buffer.from(source).toString("base64")}')"`;
+  return `node .codex/hook-runner.mjs ${event} ${capability}`;
 }
 
 export const PROVIDER_ADAPTER_ROOTS = Object.freeze({

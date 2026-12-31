@@ -1,10 +1,10 @@
 ---
 title: "Codex Provider Notes"
-version: "2.22.0"
+version: "2.23.0"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-30"
+updated: "2027-01-01"
 artifact_id: "GOV-PROVIDER-CODEX"
 scope:
   subject: "workspace"
@@ -217,10 +217,14 @@ when it has no session shell, and through the session shell otherwise
 checked 2026-10-14). `cmd.exe` does not expand `$(git rev-parse --show-toplevel)`,
 so the POSIX `command` exits 127 there and the hook decides nothing, which is
 consistent with the forced removal that ran unrefused. Each hook therefore
-carries a `commandWindows` override: an inline Node program that resolves the
-physical repository root and runs `.codex/hook-runner.mjs <event> <capability>`.
-The live refusal recorded above (2026-10-14) used an earlier override that ran
-`hook-runner.sh` through bash, so it is not evidence for the Node transport.
+carries a `commandWindows` override that invokes the external runner directly:
+`node .codex/hook-runner.mjs <event> <capability>`. `.codex/hook-runner.mjs`
+sanitizes the Git environment, derives the physical repository root from its own
+location, verifies `CODEX_PROJECT_DIR`, enforces reentry and timeout bounds,
+validates stdout against the closed Codex hook output contract, and emits
+structured fail-closed diagnostics. The live refusal recorded above (2026-10-14)
+used an earlier override that ran `hook-runner.sh` through bash, so it is not
+evidence for the Node transport.
 
 Decided 2026-11-05 on the operator's instruction (inc-2026-0002 follow-ups):
 

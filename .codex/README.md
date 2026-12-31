@@ -1,10 +1,10 @@
 ---
 title: "Codex 런타임 어댑터"
-version: "1.3.2"
+version: "1.3.3"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-28"
+updated: "2027-01-01"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -31,8 +31,9 @@ Codex 네이티브 설정과 Hook 전송이 [공통 라우터](../.agents/README
 ### 입력과 전제
 
 Codex가 신뢰된 프로젝트에서 읽는 네이티브 설정입니다. `config.toml`은 요청 시 승인,
-작업공간 쓰기와 네트워크 차단을 정합니다. Windows의 `commandWindows`는 Node에서
-Git 환경을 정리하고 실제 루트를 구해 `hook-runner.mjs`를 실행합니다. POSIX의 `hook-runner.sh`는
+작업공간 쓰기와 네트워크 차단을 정합니다. Windows의 `commandWindows`는
+`node .codex/hook-runner.mjs`를 직접 호출하며, 전송기가 Git 환경을 정리하고 실제 루트를
+확인해 공유 코어를 실행합니다. POSIX의 `hook-runner.sh`는
 bash·GNU `timeout`·Node를 사용합니다. 두 전송기는 같은 공유 코어와 출력 검증기를
 사용합니다. Node.js 기준은 [환경 헌장](../docs/00.workspace/05.environment/0002-environment-charter.md)이
 소유합니다.
