@@ -1,6 +1,6 @@
 ---
 title: "Registry-Driven Document Governance Architecture"
-version: "1.1.0"
+version: "1.1.1"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -67,25 +67,6 @@ Registry profile by path regex, inherits the four-part common envelope
 (`문서 개요`, `내용 계약`, `적용과 확인`, `관계와 출처`), and declares its
 role-specific subsections under `내용 계약 / 본문과 규칙`.
 
-```mermaid
-flowchart LR
-  Author[Author / Agent] --> Form["Stage 99 Profile + Template"]
-  Form --> Draft["New Document (Profile Entry State)"]
-  Draft --> Gates{"Profile + Cross-Link + Index + Coherence + Lifecycle Gates?"}
-  Gates -->|Fail| FixDoc[Fix Metadata, Links, or State]
-  FixDoc --> Draft
-  Gates -->|Pass| Active["Active / Approved Governed State"]
-  Active --> RetireCheck{"Completed, Superseded, or Retired?"}
-  RetireCheck -->|No| Active
-  RetireCheck -->|Yes| Promote["1. Promote Durable Meaning & Repoint Consumers"]
-  Promote --> Row["2. Add Retired Documents Row in Stage README"]
-  Row --> Delete["3. Delete Body (Git History Only)"]
-```
-
-Diagram review note: syntax/source reviewed against `WS-PRC-0002`, `WS-PRC-0003`,
-`scripts/validation/validate-document-profiles.mjs`, and
-`scripts/validation/audit-lifecycle-transitions.mjs`.
-
 Key boundaries:
 
 - **Persistent vs temporary stages**: Stage 00 (`WS-*`), Stage 01 (`REQ-*`),
@@ -132,6 +113,28 @@ Key boundaries:
    or Spec package, every durable meaning moves to its current owner, consumers
    are repointed, a row is recorded in the stage `README.md`'s `Retired Documents`
    table, and the body is deleted so Git history holds provenance only.
+
+The checks show that a document has the right form; they do not replace the approval
+that brings it into force. A document is retired when it is completed, superseded or no
+longer needed, and its body goes last.
+
+<!-- DIAGRAM:START id="document-lifecycle" type="process"
+mermaid:
+flowchart LR
+  form["Profile and template<br/>Stage 99"] ==> draft["New document<br/>entry state"]
+  draft ==> checks["Document checks<br/>profile, links, state"]
+  checks -.->|FAIL| draft
+  checks ==> force["In force<br/>active or approved"]
+  force ==>|RETIRED| promote["Move the meaning<br/>to its current owner"]
+  promote ==> row["Record a row<br/>Retired Documents"]
+  row ==> remove["Delete the body<br/>Git keeps the history"]
+-->
+
+![A document starts from a profile and template, passes the document checks and comes into force; when it retires its meaning moves to the current owner, a row records it and the body is deleted](../03.diagrams/document-lifecycle.svg)
+
+<!-- DIAGRAM:END -->
+
+Diagram review note: drawn, and compared with `WS-PRC-0002`, `WS-PRC-0003`, `scripts/validation/validate-document-profiles.mjs`, and `scripts/validation/audit-lifecycle-transitions.mjs`.
 
 #### 품질 속성 및 제약
 

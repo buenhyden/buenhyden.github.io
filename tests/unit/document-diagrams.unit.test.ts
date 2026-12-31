@@ -126,6 +126,12 @@ describe("Document diagrams", () => {
         "the image must be docs/02.architecture/03.diagrams/flow.svg",
       ]);
 
+      expect(
+        findings(`${flow}${block("process")}\n\`\`\`mermaid\nx\n\`\`\`\n`),
+      ).toEqual([
+        "docs/02.architecture/01.descriptions/a.md: draw the mermaid block as a diagram",
+      ]);
+
       writeFileSync(picture, svg());
       expect(findings(flow + block("process"))).toEqual([
         `the SVG needs data-mermaid="${mermaidDigest(mermaid)}"`,

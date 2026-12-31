@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.6.3"
+version: "3.6.4"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -170,8 +170,7 @@ mermaid:
   | `process`      | Steps in order, requests, states          | 실행·수명주기 관점       | 컴포넌트 및 데이터 흐름 |
   | `recovery`     | What fails and how it comes back          | 실행·수명주기 관점       | 배포·운영 토폴로지      |
 
-- An architecture document gets no new fenced `mermaid` block. The ones it still
-  holds take the form above when the diagram next changes.
+- An architecture document holds no fenced `mermaid` block, only the form above.
 - The text comes first and the diagram after it; no heading exists only for a
   diagram. In a policy it stands in the section that states the same rule. A
   decision record holds no diagram: it belongs in the description of the structure.

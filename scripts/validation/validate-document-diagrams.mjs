@@ -276,10 +276,10 @@ export function auditDiagrams(root = process.cwd()) {
 
   for (const file of files.filter((name) => name.endsWith(".md"))) {
     const name = path.relative(root, file).replaceAll("\\", "/");
-    const text = fs
-      .readFileSync(file, "utf8")
-      .replaceAll("\r\n", "\n")
-      .replace(/^```[\s\S]*?^```$/gm, "");
+    const raw = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+    if (name.includes("/02.architecture/") && /^```mermaid$/m.test(raw))
+      findings.push(`${name}: draw the mermaid block as a diagram`);
+    const text = raw.replace(/^```[\s\S]*?^```$/gm, "");
     const blocks = [...text.matchAll(BLOCK)];
     if (blocks.length !== text.split(/^<!-- DIAGRAM:START/m).length - 1)
       findings.push(`${name}: a diagram block does not follow the form`);

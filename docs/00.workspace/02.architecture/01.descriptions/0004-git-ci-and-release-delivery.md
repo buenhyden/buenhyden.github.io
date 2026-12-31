@@ -1,6 +1,6 @@
 ---
 title: "Condensed GitFlow, Tiered CI, and Release Delivery Architecture"
-version: "1.1.1"
+version: "1.1.2"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -65,29 +65,6 @@ Changes flow through condensed GitFlow (**develop on `feature/*`, integrate on
 `dev`, deploy from `main`**), with direct production exceptions strictly scoped
 to `hotfix/*` and `publication/*` followed by back-sync to `dev`.
 
-```mermaid
-flowchart LR
-  Local["Local Worktree (.husky pre-commit / commit-msg / pre-push)"] --> Feat["PR: feature/* -> dev"]
-  Feat --> FastCI{"ci.yml Fast Integration Tier (ci)"}
-  FastCI -->|Fail| FixDev[Fix on feature/*]
-  FixDev --> Feat
-  FastCI -->|Pass + Review| Dev[Protected dev]
-
-  Dev --> Promo["PR: dev -> main"]
-  Hotfix["PR: hotfix/* or publication/* -> main"] --> ProdCI
-  Promo --> ProdCI{"ci.yml Release/Direct Tier (ci + validate) + Operator Merge"}
-  ProdCI -->|Fail or Unapproved| BlockMain[Block Merge to main]
-  ProdCI -->|Pass + Approved| Main[Protected main]
-
-  Main --> Deploy["pages-build-deploy.yml (Single Build -> SHA-256 Audit -> Pages Deploy -> Live Smoke)"]
-  Main --> Release["release.yml (Tag Untaged Version / Open Version PR -> dev)"]
-  Hotfix -.->|Post-Merge Sync| SyncDev["chore/* PR -> dev"]
-  SyncDev --> Dev
-```
-
-Diagram review note: syntax/source reviewed against `WS-PRC-0004`, `WS-QUA-0002`,
-`.husky/*`, `.github/workflows/{ci,pages-build-deploy,release,validate-pages-contract}.yml`.
-
 Key trust and execution boundaries:
 
 - **GitHub-hosted runners only**: Every workflow runs on `ubuntu-latest` with
@@ -137,6 +114,31 @@ Key trust and execution boundaries:
    `pages-build-deploy.yml` without cancelling an in-flight deployment, while
    `release.yml` cuts the tag and GitHub Release for an untagged version on
    `main` or updates the next version PR against `dev`.
+
+A failed or unapproved pull request is not merged. `main` starts the deployment and
+the release separately, and the version pull request that the release opens goes to
+`dev`.
+
+<!-- DIAGRAM:START id="branch-and-release-flow" type="process"
+mermaid:
+flowchart LR
+  feature["Feature PR<br/>feature/* to dev"] ==> integration["Integration checks<br/>ci"]
+  integration -.->|FAIL| feature
+  integration ==> dev["dev<br/>integration branch"]
+  dev ==> promotion["Promotion PR<br/>dev to main"]
+  promotion ==> checks["Release checks<br/>ci, validate"]
+  direct["Direct PR<br/>hotfix/*, publication/*"] ==> checks
+  direct -.->|SYNC BACK| dev
+  checks ==> main["main<br/>operator merge"]
+  main ==> deploy["Pages deploy<br/>build, audit, live check"]
+  main ==> release["Release<br/>tag or version PR"]
+-->
+
+![Feature work passes the integration checks into dev and is promoted to main; hotfix and publication branches go to main directly and are synced back to dev; main deploys the site and cuts the release](../03.diagrams/branch-and-release-flow.svg)
+
+<!-- DIAGRAM:END -->
+
+Diagram review note: drawn, and compared with `WS-PRC-0004`, `WS-QUA-0002`, `.husky/*`, `.github/workflows/{ci,pages-build-deploy,release,validate-pages-contract}.yml`.
 
 #### 품질 속성 및 제약
 
