@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.2.1"
+version: "1.2.2"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -113,7 +113,11 @@ Key boundaries:
 
 ##### Route Topology (`src/app/`)
 
-<!-- DIAGRAM:START id="site-routing-map" type="tree"
+The map answers where a reader can go and what this repository serves. Each
+page below the root exists once per locale. The business site has no route, link
+or asset here, so the map shows it without an edge.
+
+<!-- DIAGRAM:START id="site-routing-map" type="architecture"
 mermaid:
 flowchart TB
   root["Root<br/>/"] ==> home["Localized home<br/>/ko/ and /en/"]
@@ -128,13 +132,9 @@ flowchart TB
   end
 -->
 
-![Site tree: the root address opens the Korean home, the localized home leads to the archive, profile, projects, skills, story and privacy pages, the archive leads to entries, and the business site stays outside this repository](../../assets/site-routing-map.svg)
+![Site tree: the root address opens the Korean home, the localized home leads to the archive, profile, projects, skills, story and privacy pages, the archive leads to entries, and the business site stays outside this repository](../03.diagrams/site-routing-map.svg)
 
 <!-- DIAGRAM:END -->
-
-The map answers where a reader can go and what this repository serves. Each
-page below the root exists once per locale. The business site has no route, link
-or asset here, so the map shows it without an edge.
 
 | Route Path                                     | Entry File                                                    | Purpose & Primary View                                                                                                                   |
 | :--------------------------------------------- | :------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------- |

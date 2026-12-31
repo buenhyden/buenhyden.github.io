@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   auditDiagrams,
   diagramProblems,
+  mermaidDigest,
 } from "../../scripts/validation/validate-document-diagrams.mjs";
 
 const mermaid = 'flowchart LR\n  a["Draft<br/>Spec"] ==>|SEND| b["Review"]';
@@ -84,22 +85,58 @@ describe("Document diagrams", () => {
     );
   });
 
-  it("keeps the picture in the stage of its document", () => {
+  it("keeps the picture, its section and the list where the rules put them", () => {
     const root = mkdtempSync(join(tmpdir(), "diagrams-"));
+    const home = join(root, "docs", "02.architecture");
+    const drawing = svg().replace(
+      ' role="img"',
+      ` data-mermaid="${mermaidDigest(mermaid)}" role="img"`,
+    );
+    const block = (type: string, link = "../03.diagrams/flow.svg") =>
+      `<!-- DIAGRAM:START id="flow" type="${type}"\nmermaid:\n${mermaid}\n-->\n\n![Flow](${link})\n\n<!-- DIAGRAM:END -->\n`;
+    const findings = (text: string, folder = "01.descriptions") => {
+      const file = join(home, folder, "a.md");
+      writeFileSync(file, text);
+      const found = auditDiagrams(root).findings;
+      rmSync(file);
+      return found.map((line) => line.replace(/^\S+#flow: /, ""));
+    };
+    const flow = "#### 컴포넌트 및 데이터 흐름\n\nThe text.\n\n";
     try {
-      const block = (link: string) =>
-        `<!-- DIAGRAM:START id="flow" type="state"\nmermaid:\n${mermaid}\n-->\n\n![Flow](${link})\n\n<!-- DIAGRAM:END -->\n`;
-      const stage = join(root, "docs", "02.architecture");
-      mkdirSync(join(stage, "assets"), { recursive: true });
-      writeFileSync(join(stage, "assets", "flow.svg"), svg());
-      writeFileSync(join(stage, "a.md"), block("assets/flow.svg"));
-      expect(auditDiagrams(root).findings).toEqual([]);
-      writeFileSync(
-        join(stage, "a.md"),
-        block("../00.workspace/assets/flow.svg"),
-      );
-      expect(auditDiagrams(root).findings).toEqual([
-        "docs/02.architecture/a.md#flow: the image must be docs/02.architecture/assets/flow.svg",
+      for (const folder of ["01.descriptions", "02.decisions", "03.diagrams"])
+        mkdirSync(join(home, folder), { recursive: true });
+      const picture = join(home, "03.diagrams", "flow.svg");
+      writeFileSync(picture, drawing);
+      writeFileSync(join(home, "README.md"), "[flow](./03.diagrams/flow.svg)");
+
+      expect(findings(flow + block("process"))).toEqual([]);
+      expect(findings(flow + block("context"))).toEqual([
+        'a diagram of type context belongs in "설계 대상과 제품 경계"',
+      ]);
+      expect(findings(flow + block("tree"))).toEqual([
+        "the type must be one of context, architecture, process, recovery",
+      ]);
+      expect(
+        findings("#### 컴포넌트 및 데이터 흐름\n\n" + block("process")),
+      ).toEqual(["the text comes before the diagram"]);
+      expect(findings(flow + block("process"), "02.decisions")).toEqual([
+        "a decision record holds no diagram",
+      ]);
+      expect(findings(flow + block("process", "assets/flow.svg"))).toEqual([
+        "the image must be docs/02.architecture/03.diagrams/flow.svg",
+      ]);
+
+      writeFileSync(picture, svg());
+      expect(findings(flow + block("process"))).toEqual([
+        `the SVG needs data-mermaid="${mermaidDigest(mermaid)}"`,
+      ]);
+      writeFileSync(picture, drawing);
+      writeFileSync(join(home, "README.md"), "");
+      expect(findings(flow + block("process"))).toEqual([
+        "docs/02.architecture/README.md does not list it",
+      ]);
+      expect(findings("")).toEqual([
+        "docs/02.architecture/03.diagrams/flow.svg: no document uses it",
       ]);
     } finally {
       rmSync(root, { recursive: true, force: true });

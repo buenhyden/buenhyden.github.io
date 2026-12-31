@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.5.1"
+version: "4.5.2"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -85,7 +85,7 @@ An approved Spec or Plan returns to `in-review` in this order:
    or cancel the Task. Cancelling moves its required criteria to another Task of
    the package, so a package's only Task needs a new one first.
 
-<!-- DIAGRAM:START id="approved-document-revision" type="state"
+<!-- DIAGRAM:START id="approved-document-revision" type="process"
 mermaid:
 flowchart LR
   approved["approved<br/>Spec or Plan"] ==>|NEW MEANING| review["in-review<br/>awaits approval"]
@@ -95,7 +95,7 @@ flowchart LR
   blocked -.->|IF REFUSED| cancelled["cancelled<br/>criteria moved first"]
 -->
 
-![State diagram: a change of meaning moves an approved document to in-review and blocks its open work; when the review ends the document is approved again and the work resumes or, after a refusal, may be cancelled](../assets/approved-document-revision.svg)
+![State diagram: a change of meaning moves an approved document to in-review and blocks its open work; when the review ends the document is approved again and the work resumes or, after a refusal, may be cancelled](../02.architecture/03.diagrams/approved-document-revision.svg)
 
 <!-- DIAGRAM:END -->
 

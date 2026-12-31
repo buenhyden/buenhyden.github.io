@@ -3,11 +3,11 @@ name: "diagram-patterns"
 description: "Guidance for choosing and writing diagrams that clarify technical documents without adding noise. Use when a document needs a diagram or an existing diagram is reviewed."
 metadata:
   title: "Diagram Patterns"
-  version: "1.7.0"
+  version: "1.7.1"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-30"
+  updated: "2026-12-31"
   artifact_id: "GOV-SKILL-DIAGRAM-PATTERNS"
 ---
 
@@ -67,13 +67,16 @@ A drawn diagram follows the
 [Diagram Rules](../../../docs/00.workspace/03.process/0003-documentation.md#diagram-rules).
 To add or change one:
 
-1. Write or change the Mermaid text in the `DIAGRAM` comment first.
+1. Pick the `type` for what the diagram shows; the rules name its section. Write or
+   change the Mermaid text in the `DIAGRAM` comment first, below the text it shows.
 2. Draw the SVG from it with the `diagram-design` skill where it is installed,
    or by hand from an existing SVG. Keep the same words, one accent node and
    the class colors below.
 3. Look at the SVG in the light and the dark theme and check that each label
-   stands beside its own line, then run
-   `node scripts/validation/validate-document-diagrams.mjs`.
+   stands beside its own line. Add the diagram to the list in the README of the
+   architecture folder.
+4. Run `node scripts/validation/validate-document-diagrams.mjs` and copy the
+   `data-mermaid` value it prints into the SVG.
 
 The check reads the arrows from the drawing, so the SVG and the Mermaid text keep
 these forms:

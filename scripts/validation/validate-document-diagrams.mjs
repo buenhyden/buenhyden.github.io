@@ -6,6 +6,7 @@
  *
  * ponytail: does not check which line a label stands beside; the reviewer does.
  */
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -14,6 +15,50 @@ const MAX_NODES = 9;
 const MAX_SVG_BYTES = 32 * 1024;
 const BLOCK =
   /<!-- DIAGRAM:START id="([a-z0-9]+(?:-[a-z0-9]+)*)" type="([a-z-]+)"\nmermaid:\n([\s\S]*?)\n-->\s*!\[([^\]]+)\]\(([^)\s]+)\)\s*<!-- DIAGRAM:END -->/g;
+
+// The area of a document decides the folder of its pictures.
+const HOMES = {
+  "docs/00.workspace/": "docs/00.workspace/02.architecture",
+  "docs/02.architecture/": "docs/02.architecture",
+};
+// The type of a diagram decides its section; the headings are those of the
+// architecture description templates.
+const SECTIONS = {
+  "docs/00.workspace/02.architecture/01.descriptions/": {
+    context: "제어 평면 및 시스템 경계",
+    architecture: "구성 요소와 인터페이스",
+    process: "실행·수명주기 관점",
+    recovery: "실행·수명주기 관점",
+  },
+  "docs/02.architecture/01.descriptions/": {
+    context: "설계 대상과 제품 경계",
+    architecture: "컴포넌트 및 데이터 흐름",
+    process: "컴포넌트 및 데이터 흐름",
+    recovery: "배포·운영 토폴로지",
+  },
+};
+const TYPES = ["context", "architecture", "process", "recovery"];
+const under = (table, name) =>
+  table[Object.keys(table).find((prefix) => name.startsWith(prefix))];
+
+export const mermaidDigest = (mermaid) =>
+  `sha256:${createHash("sha256").update(mermaid).digest("hex")}`;
+
+/** What is wrong with the place of one block in its document. */
+function placeProblems({ name, type, before }) {
+  const problems = [];
+  if (!TYPES.includes(type))
+    problems.push(`the type must be one of ${TYPES.join(", ")}`);
+  if (name.includes("/02.decisions/"))
+    problems.push("a decision record holds no diagram");
+  const section = under(SECTIONS, name)?.[type];
+  const heading = [...before.matchAll(/^#### (.+)$/gm)].at(-1)?.[1];
+  if (section && heading !== section)
+    problems.push(`a diagram of type ${type} belongs in "${section}"`);
+  if (/(?:^|\n)#+ [^\n]*\s*$/.test(before))
+    problems.push("the text comes before the diagram");
+  return problems;
+}
 
 const decode = (text) =>
   text
@@ -223,6 +268,7 @@ export function diagramProblems({ mermaid, svg }) {
 export function auditDiagrams(root = process.cwd()) {
   const findings = [];
   const used = new Map();
+  const pictures = new Set();
   const docs = path.join(root, "docs");
   const files = fs
     .readdirSync(docs, { recursive: true })
@@ -237,31 +283,46 @@ export function auditDiagrams(root = process.cwd()) {
     const blocks = [...text.matchAll(BLOCK)];
     if (blocks.length !== text.split(/^<!-- DIAGRAM:START/m).length - 1)
       findings.push(`${name}: a diagram block does not follow the form`);
-    for (const [, id, , mermaid, , link] of blocks) {
+    for (const { index, 1: id, 2: type, 3: mermaid, 5: link } of blocks) {
       const at = `${name}#${id}`;
       const target = path.resolve(path.dirname(file), link);
       if (used.has(id))
         findings.push(`${at}: the id is also in ${used.get(id)}`);
       used.set(id, name);
-      // Each stage keeps its own pictures.
-      const own = `${name.split("/").slice(0, 2).join("/")}/assets/${id}.svg`;
+      const home = under(HOMES, name);
+      if (!home) {
+        findings.push(`${at}: a document of this stage holds no diagram`);
+        continue;
+      }
+      const before = text.slice(0, index);
+      for (const problem of placeProblems({ name, type, before }))
+        findings.push(`${at}: ${problem}`);
+      const own = `${home}/03.diagrams/${id}.svg`;
+      pictures.add(own);
+      const list = path.join(root, home, "README.md");
+      if (
+        !fs.existsSync(list) ||
+        !fs.readFileSync(list, "utf8").includes(`03.diagrams/${id}.svg`)
+      )
+        findings.push(`${at}: ${home}/README.md does not list it`);
       if (target !== path.resolve(root, own))
         findings.push(`${at}: the image must be ${own}`);
       else if (!fs.existsSync(target))
         findings.push(`${at}: ${link} does not exist`);
-      else
-        for (const problem of diagramProblems({
-          mermaid,
-          svg: fs.readFileSync(target, "utf8"),
-        }))
+      else {
+        const svg = fs.readFileSync(target, "utf8");
+        const digest = mermaidDigest(mermaid);
+        if (!svg.includes(`data-mermaid="${digest}"`))
+          findings.push(`${at}: the SVG needs data-mermaid="${digest}"`);
+        for (const problem of diagramProblems({ mermaid, svg }))
           findings.push(`${at}: ${problem}`);
+      }
     }
   }
-  for (const file of files.filter((name) => name.endsWith(".svg")))
-    if (!used.has(path.basename(file, ".svg")))
-      findings.push(
-        `${path.relative(root, file).replaceAll("\\", "/")}: no document uses it`,
-      );
+  for (const file of files.filter((name) => name.endsWith(".svg"))) {
+    const name = path.relative(root, file).replaceAll("\\", "/");
+    if (!pictures.has(name)) findings.push(`${name}: no document uses it`);
+  }
   return { findings, count: used.size };
 }
 
