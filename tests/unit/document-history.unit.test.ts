@@ -24,13 +24,20 @@ describe("retired document numbers", () => {
   });
 
   it("misses no README whose retired list has rows", () => {
+    // A table counts even when the sentence of the empty list stays above it.
+    const hasRows = (text: string) =>
+      /^\|/mu.test(/^Retired Documents:\n([^#]*)/mu.exec(text)?.[1] ?? "");
+    expect(hasRows("Retired Documents:\n\n없습니다.\n\n| ID |\n")).toBe(true);
+    expect(hasRows("Retired Documents:\n\n없습니다.\n\n#### x\n| ID |\n")).toBe(
+      false,
+    );
     const lists = execFileSync("git", ["ls-files", "docs/*README.md"], {
       encoding: "utf8",
     })
       .trim()
       .split("\n")
       .filter((file) =>
-        /^Retired Documents:\n\n\|/mu.test(readFileSync(file, "utf8")),
+        hasRows(readFileSync(file, "utf8").replaceAll("\r\n", "\n")),
       );
     expect(HISTORY_OWNERS.map(({ file }) => file).sort()).toEqual(lists.sort());
   });
