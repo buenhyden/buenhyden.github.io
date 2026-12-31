@@ -17,7 +17,7 @@ const APPROVED = ["draft", "in-review", "approved", "cancelled", "superseded"];
 const STATES: Record<string, string[]> = {
   "governance/workspace-process-policy": POLICY,
   "governance/workspace-architecture-description": POLICY,
-  "governance/workspace-architecture-decision": [...POLICY, "accepted"],
+  "governance/workspace-architecture-decision": POLICY,
   "sdlc/spec": APPROVED,
   "sdlc/design": APPROVED,
   "sdlc/plan": APPROVED,
@@ -49,9 +49,7 @@ describe("document states", () => {
     for (const state of seen)
       for (const { from, to } of profile.lifecycle.transitions)
         if (from === state) seen.add(to);
-    expect([...seen].sort()).toEqual(
-      states.filter((state) => state !== "accepted").sort(),
-    );
+    expect([...seen].sort()).toEqual([...states].sort());
     // The template starts in an entry state.
     const status = /^status: "(.+)"$/mu.exec(
       readFileSync(profile.template, "utf8"),
