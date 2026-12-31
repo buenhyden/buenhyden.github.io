@@ -858,7 +858,7 @@ test.describe("Functional flows", () => {
     test(`an empty topic shelf in /${locale}/ states it has no entries and links to active content`, async ({
       page,
     }) => {
-      await page.goto(`/${locale}/archive/?topic=daily`, {
+      await page.goto(`/${locale}/archive/?topic=travel`, {
         waitUntil: "networkidle",
       });
       await expect(
