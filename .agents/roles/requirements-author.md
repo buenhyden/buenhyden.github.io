@@ -1,6 +1,6 @@
 ---
 title: "requirements-author — Product Requirements Author"
-version: "0.8.0"
+version: "0.9.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -137,9 +137,9 @@ git status --porcelain
 node scripts/validation/validate-document-profiles.mjs --check
 ```
 
-Design review by `architect` accepts the requirement as buildable without asking
-what an outcome meant. That acceptance is the gate; no command can judge whether
-an acceptance outcome is checkable.
+Design review by `architect` confirms that the requirement can be built without
+asking what an outcome meant; no command can judge whether an acceptance outcome
+is checkable. The operator approves the requirement.
 
 ## 관계와 출처
 

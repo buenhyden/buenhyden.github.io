@@ -1,6 +1,6 @@
 ---
 title: "문서 절차의 빈칸 정리 실행"
-version: "0.4.0"
+version: "0.5.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "doc-governor"
@@ -55,6 +55,10 @@ SPEC-0015의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
   - 그 밖에: 수용 행을 담은 PR의 등급, 삭제의 승인, 작은 제품 변경과 요구사항, 수용하는 사람, 사후 분석을 만드는 시점과 게시한 뒤의 수정, 종료 행의 위치, 조사 자료의 인용입니다.
   - 고치지 않은 것 1: 검증, Git 절차, 환경 문서의 소유자가 `devops-engineer`인 것은 내용의 책임자를 뜻하므로 두었습니다. `doc-governor` 역할에 소유자와 합의해 쓴다고 적었습니다.
   - 고치지 않은 것 2: 앞머리의 `lifecycle` 칸을 설명하는 문서가 없습니다. 모든 양식에 걸친 일이라 이 묶음에서 다루지 않습니다. 소유자는 `doc-governor`입니다.
+- 두 번째 다시 따라가기(커밋 `171f8ac83d`): 새 읽기 전용 에이전트가 14가지 질문의 답을 문서만으로 찾았습니다. 12개는 답이 하나였고 막는 것은 없었습니다.
+  - 글을 되돌리는 예외가 승인, Git, 프로젝트 문서에 없던 것과, 요구사항의 관문을 `architect`의 "acceptance"라고 한 문장을 고쳤습니다.
+  - 번호 검사에서 빠졌다고 한 두 색인은 종료 목록이 비어 있습니다. 첫 행이 생기면 테스트가 실패하므로 그대로 두었습니다.
+  - 고치지 않은 것 3: `devops-implementer`와 `agent-runtime-engineer`도 Task에 기록해야 하지만 쓰기 범위에 없습니다. AC-0004가 다른 쓰기 범위를 넓히지 않으므로 운영자가 정합니다.
 
 ##### Blockers and Decisions
 
@@ -72,7 +76,7 @@ SPEC-0015의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 | SPEC-0015-TSK-0001-EV-0004 | SPEC-0015-AC-0004 | SPEC-0015-PLAN-0001-WU-0003 | automated | 역할 문서와 생성한 파일 | 저장소의 역할 검사 | `node scripts/validation/validate-agent-imports.mjs`, `npm run test:integration` | none | NOT_RUN | 이 Task  | true     | none     |
 | SPEC-0015-TSK-0001-EV-0005 | SPEC-0015-AC-0005 | SPEC-0015-PLAN-0001-WU-0004 | review    | 고친 문서만             | 읽기 전용 에이전트 | 여섯 가지 일을 다시 따라가기                                                     | none | NOT_RUN | 이 Task  | true     | none     |
 
-아직 아무 검사도 실행하지 않았습니다.
+2026-12-31에 로컬(Windows 11, Node.js 26.15.1)에서 실행했습니다. `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run test:workflows`, `npm run test:contracts`(44개)도 통과했습니다.
 
 ##### Resolution Links
 
@@ -92,7 +96,7 @@ SPEC-0015의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Remaining Conditions
 
-검사 다섯 개와 기준 다섯 개가 모두 남아 있습니다. 소유자는 `doc-governor`입니다.
+운영자의 최종 diff 검토(SPEC-0015-CHK-0005)와 기준 다섯 개의 수용이 남아 있습니다. 소유자는 운영자입니다.
 
 #### Handoff
 
@@ -102,7 +106,7 @@ SPEC-0015의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Next Owner
 
-`doc-governor`가 첫 작업 단위를 시작합니다.
+운영자가 최종 diff를 검토하고 기준을 수용하면 `doc-governor`가 승격 기록을 채우고 이 Task를 완료합니다.
 
 ## 적용과 확인
 

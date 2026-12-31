@@ -4,7 +4,7 @@
  */
 
 /** The history owners and the column that names each row's current owner.
- * A stage README that gains its first retired list is added here. */
+ * A README that gains its first retired row is added here; a unit test fails until it is. */
 export const HISTORY_OWNERS = [
   "docs/02.architecture/01.descriptions/README.md",
   "docs/02.architecture/02.decisions/README.md",

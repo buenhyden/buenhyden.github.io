@@ -1,6 +1,6 @@
 ---
 title: "Approval and Protected Action Policy"
-version: "2.7.0"
+version: "2.8.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -69,7 +69,7 @@ risk-graded review are recorded.
 
 A publication pull request arrives from `blog-data` (or is opened here on a
 `publication/<slug>` branch from `main` for a `content/pages/` page with no
-source there) within the allowed publication paths owned by
+source there or to revert a published post) within the allowed publication paths owned by
 [Workspace policy](../01.project/0001-workspace.md#프로젝트-정체성과-목적).
 
 Before merge:
