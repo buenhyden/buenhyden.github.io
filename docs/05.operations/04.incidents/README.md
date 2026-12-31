@@ -1,10 +1,10 @@
 ---
 title: "사고 기록 색인"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 layer: "operations"
 scope:
   subject: "workspace"
@@ -43,13 +43,13 @@ Active Documents:
 
 현재 열린 사고 묶음은 없습니다.
 
-Completed Documents:
+Retired Documents:
 
 종료된 사고 묶음은 없습니다.
 
 ##### Owners
 
-Incident는 `inc-<year>-####`, Postmortem은 `inc-<year>-####-PM` ID를 가집니다. Incident는 `detected`, `investigating`,
+Incident는 `inc-<year>-####`, Postmortem은 `inc-<year>-####-PM` ID를 가집니다. 번호는 해마다 `0001`에서 시작합니다. Incident는 `detected`, `investigating`,
 `mitigated`, `resolved` 상태를, Postmortem은 `draft`, `in-review`, `published` 상태를 씁니다. 시간은 UTC 오프셋을 가진
 ISO 8601로 적고, 모르는 원인은 모른다고 남깁니다.
 
@@ -60,7 +60,7 @@ ISO 8601로 적고, 모르는 원인은 모른다고 남깁니다.
 
 ### 적용 방법
 
-사고가 생기면 영향, 심각도, 탐지, 대응 역할, 완화를 `incident.md`에 기록합니다. 안정화 뒤 비난 없는 원인 분석과
+운영자가 사고를 선언하면 `incident.md`와 `draft` 상태의 `postmortem.md`를 함께 만듭니다. 영향, 심각도, 탐지, 대응 역할, 완화는 `incident.md`에 기록합니다. 안정화 뒤 비난 없는 원인 분석과
 담당자, 기한, 검증 기준을 가진 조치를 `postmortem.md`에 기록합니다.
 
 - [운영 루트](../README.md)

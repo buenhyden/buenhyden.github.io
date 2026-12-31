@@ -1,6 +1,6 @@
 ---
 title: "architect — Software Architect"
-version: "1.4.0"
+version: "1.5.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -33,7 +33,7 @@ This shared role contract binds the `architect` specialist to the `Architecture`
 - **03 Spec**: Author technical specifications and interface contracts.
 
 - **Allowed Write**: `docs/02.architecture/**` and
-  `docs/00.workspace/02.architecture/**`, plus the Spec bundle it authors under `docs/03.specs/**` within the Documentation scope's governed-document
+  `docs/00.workspace/02.architecture/**`, plus the Spec bundle it authors, with the status, criterion decisions and promotion receipt of its Tasks, under `docs/03.specs/**` within the Documentation scope's governed-document
   contract
 - **Forbidden Write**: the implementation the design governs — `src/**`, `scripts/**` — and
   the CI/CD surface owned by the Infrastructure scope; plus `content/**`
@@ -74,8 +74,10 @@ I MUST halt and request human review if:
 - A stage exit criterion (e.g., Architecture Description quality attributes) cannot be satisfied.
 - A proposed implementation violates an established technical contract.
 - Requirements are too ambiguous to define a verifiable specification.
-- **SDD Gate**: I do not allow implementation to start without an approved Spec
-  whose Acceptance Criteria state the verifiable cases.
+- **SDD Gate**: When the
+  [change type](../../docs/00.workspace/03.process/0001-sdlc.md#change-types) needs a
+  Spec, I do not allow implementation to start without an approved one whose
+  Acceptance Criteria state the verifiable cases.
 
 #### Output Contract
 

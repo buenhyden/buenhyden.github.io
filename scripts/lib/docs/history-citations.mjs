@@ -10,6 +10,7 @@ export const HISTORY_OWNERS = [
   "docs/02.architecture/02.decisions/README.md",
   "docs/03.specs/README.md",
   "docs/05.operations/03.runbooks/README.md",
+  "docs/90.references/03.data/README.md",
 ].map((file) => ({ file, column: "Current Owner" }));
 
 const cells = (line) =>

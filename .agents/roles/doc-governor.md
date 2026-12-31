@@ -1,6 +1,6 @@
 ---
 title: "doc-governor — Document Governor (Metadata Steward)"
-version: "1.5.0"
+version: "1.6.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -41,7 +41,7 @@ This shared role contract binds the `doc-governor` specialist to the `Governance
 - **Allowed Write**: `AGENTS.md` · `CLAUDE.md` · `RTK.md` · `.claude/**` ·
   `.codex/**` · `.agents/**` · `scripts/validation/**` · `.agents/evaluations/**`, plus the
   content of `docs/00.workspace/**` (except `02.architecture/**`) and `docs/90.references/**`,
-  and the shape and metadata of every other governed document under `docs/**`
+  agreed with the owner each document names, and the shape and metadata of every other governed document under `docs/**`
 - **Forbidden Write**: `src/**` · `content/**`; published posts change only by a publication pull request
 - **Activation**: on a governed-document, metadata, taxonomy, link, or stage
   traceability change, and before any stage gate is declared satisfied

@@ -415,7 +415,8 @@ export function retiredIdentityHolders({
     const text = readFileSync(join(repoRoot, file), "utf8");
     for (const { id } of historyRows(text, column)) {
       // The first cell may be padded, quoted in backticks or linked.
-      const identity = /\b((?:(?:WS|PROD)-)?[A-Z]+-\d{4})\b/u.exec(id)?.[1];
+      const identity =
+        /\b((?:(?:WS|PROD)-)?[A-Z]+-\d{4}|inc-\d{4}-\d{4})\b/u.exec(id)?.[1];
       if (identity && !holders.has(identity)) holders.set(identity, file);
     }
   }

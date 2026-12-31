@@ -1,4 +1,7 @@
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { HISTORY_OWNERS } from "../../scripts/lib/docs/history-citations.mjs";
 import { referenceDirectionFindings } from "../../scripts/lib/docs/reference-direction.mjs";
@@ -17,6 +20,31 @@ describe("retired document numbers", () => {
     expect(retiredHolders.has("PROD-AD-0006")).toBe(true);
     expect(retiredHolders.has("PROD-ADR-0067")).toBe(true);
     expect(retiredHolders.has("RUN-0023")).toBe(true);
+    expect(retiredHolders.has("DATA-0001")).toBe(true);
+  });
+
+  it("misses no README whose retired list has rows", () => {
+    const lists = execFileSync("git", ["ls-files", "docs/*README.md"], {
+      encoding: "utf8",
+    })
+      .trim()
+      .split("\n")
+      .filter((file) =>
+        /^Retired Documents:\n\n\|/mu.test(readFileSync(file, "utf8")),
+      );
+    expect(HISTORY_OWNERS.map(({ file }) => file).sort()).toEqual(lists.sort());
+  });
+
+  it("reads the number of a retired incident", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "history-"));
+    writeFileSync(
+      join(repoRoot, "README.md"),
+      "| ID | Current Owner |\n| --- | --- |\n| inc-2026-0001 | x |\n",
+    );
+    const owners = [{ file: "README.md", column: "Current Owner" }];
+    expect([...retiredIdentityHolders({ repoRoot, owners }).keys()]).toEqual([
+      "inc-2026-0001",
+    ]);
   });
 
   it("refuses a new document that takes a retired number", () => {
