@@ -3,11 +3,11 @@ name: "diagram-patterns"
 description: "Guidance for choosing and writing diagrams that clarify technical documents without adding noise. Use when a document needs a diagram or an existing diagram is reviewed."
 metadata:
   title: "Diagram Patterns"
-  version: "1.7.1"
+  version: "1.7.2"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-31"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-DIAGRAM-PATTERNS"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `diagram-patterns` procedure. `.claude/skills/diagram-patterns` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `diagram-patterns` procedure. `.claude/skills/diagram-patterns` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/diagram-patterns/SKILL.md`

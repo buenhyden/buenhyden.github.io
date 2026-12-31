@@ -3,11 +3,11 @@ name: "public-boundary-check"
 description: "Read-only check that a change is safe to make public: refuses drafts, private paths, personal addresses, secret-like values and terms that belong only to the source repository, in posts, code, configuration and documents. Runs the repository's boundary checks plus a search of the changed files and reports findings with redacted evidence. Does not fix, merge or release."
 metadata:
   title: "Public Boundary Check"
-  version: "0.1.6"
+  version: "0.1.7"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-30"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-PUBLIC-BOUNDARY-CHECK"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `public-boundary-check` procedure. `.claude/skills/public-boundary-check` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `public-boundary-check` procedure. `.claude/skills/public-boundary-check` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: [public-boundary-guard](../../roles/public-boundary-guard.md), and
   [publication-reviewer](../../roles/publication-reviewer.md) for its boundary step.

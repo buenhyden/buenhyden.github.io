@@ -3,11 +3,11 @@ name: "api-doc-standards"
 description: "Standards for documenting request and response contracts, auth, errors, and examples in technical docs. Use when writing or reviewing API reference or endpoint documentation."
 metadata:
   title: "API Documentation Standards"
-  version: "1.6.7"
+  version: "1.6.8"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-26"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-API-DOC-STANDARDS"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `api-doc-standards` procedure. `.claude/skills/api-doc-standards` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `api-doc-standards` procedure. `.claude/skills/api-doc-standards` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/api-doc-standards/SKILL.md`

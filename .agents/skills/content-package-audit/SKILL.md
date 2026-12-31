@@ -3,11 +3,11 @@ name: "content-package-audit"
 description: "Audit the content package (published posts, config/taxonomy dictionary, tag registry and rendering profile) against the site types and components that read it, then propose scope-approved patches to docs/99.templates. Use when they disagree - a LoadedEntry field the site reads that posts never carry, a static route that no component renders, a taxonomy term the site cannot label, or a rendering profile key no reader uses. It audits and patches Stage 99 contracts; it does not change posts or site code."
 metadata:
   title: "Content Package Audit Skill"
-  version: "1.9.4"
+  version: "1.9.5"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-CONTENT-PACKAGE-AUDIT"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `content-package-audit` procedure. `.claude/skills/content-package-audit` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `content-package-audit` procedure. `.claude/skills/content-package-audit` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/content-package-audit/SKILL.md`

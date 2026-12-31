@@ -3,11 +3,11 @@ name: "test-automation"
 description: "A test automation pipeline in which qa-engineer owns strategy, implementation, focused execution, integration and boundary checks, and risk-based coverage analysis while qa-reviewer provides an independent read-only review. Use this skill for requests like 'automate tests', 'write test code', 'create unit tests', 'write integration tests', 'analyze test coverage', 'create a test strategy', 'define the test commands CI should run', and 'design test pyramid'. CI workflow edits belong to devops-implementer; E2E/UI browser execution and load-test execution remain outside this skill."
 metadata:
   title: "Test Automation — Test Automation Pipeline"
-  version: "2.8.0"
+  version: "2.8.1"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-31"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-TEST-AUTOMATION"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `test-automation` procedure. `.claude/skills/test-automation` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `test-automation` procedure. `.claude/skills/test-automation` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/test-automation/SKILL.md`

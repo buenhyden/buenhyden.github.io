@@ -3,7 +3,7 @@ name: "docs-upkeep"
 description: "Survey the documents of a repository against its code and against each other, then correct, complete, split, merge or retire them. Use this Skill whenever the user asks to review, clean up, update, shorten or reorganise documents or a docs, wiki or vault folder; when documents may be bloated, outdated, thin, duplicated, contradictory or behind the implementation; after a larger change, release or migration; or when somebody followed a document and got stuck, even if they name only one file."
 metadata:
   title: "Docs Upkeep"
-  version: "1.0.0"
+  version: "1.0.1"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `docs-upkeep` procedure. `.claude/skills/docs-upkeep` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `docs-upkeep` procedure. `.claude/skills/docs-upkeep` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 A document is worth keeping while somebody can act on it and be right. This Skill finds
 the ones that fail that, decides what each needs, and does it, so that every fact stands

@@ -36,7 +36,8 @@ for (const file of files) {
   // CHANGELOG.md is the release history and keeps its past wording.
   if (!GOVERNANCE.test(file) || file === "CHANGELOG.md") continue;
   if (!fs.existsSync(file)) continue;
-  if (fs.lstatSync(file).isSymbolicLink()) continue;
+  const stat = fs.lstatSync(file);
+  if (stat.isSymbolicLink() || !stat.isFile()) continue;
   fs.readFileSync(file, "utf8")
     .split("\n")
     .forEach((line, index) => {

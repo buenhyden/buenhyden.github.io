@@ -3,11 +3,11 @@ name: "template-feedback"
 description: "Weekly report of what this repository had to correct in the workspace files it shares with its template, registered as issues in the template's repository when something new is found. Use when the session start says template feedback is due, or when the operator asks to report template improvements or to turn that report on or off. Not for problems of the product itself or of another dependency."
 metadata:
   title: "Template Feedback"
-  version: "0.2.0"
+  version: "0.2.1"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-31"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-TEMPLATE-FEEDBACK"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `template-feedback` procedure. `.claude/skills/template-feedback` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `template-feedback` procedure. `.claude/skills/template-feedback` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 What a repository corrects in the files it received or borrowed from its template
 goes back to the template, so that the next project does not meet the same problem.

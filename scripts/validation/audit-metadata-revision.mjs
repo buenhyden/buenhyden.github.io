@@ -54,6 +54,7 @@ function governed(candidate) {
   return (
     candidate.endsWith(".md") &&
     !candidate.startsWith(TEMPLATE_SCAFFOLD_ROOT) &&
+    !candidate.startsWith(".claude/skills/") &&
     GOVERNED_PATHSPEC.some(
       (root) => candidate === root || candidate.startsWith(`${root}/`),
     )

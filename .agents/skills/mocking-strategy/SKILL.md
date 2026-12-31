@@ -3,11 +3,11 @@ name: "mocking-strategy"
 description: "Guidance for choosing real integrations, fakes, and mocks in the local test pyramid. Use when choosing between real dependencies, fakes and mocks for a test."
 metadata:
   title: "Mocking Strategy"
-  version: "1.6.0"
+  version: "1.6.1"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-31"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-MOCKING-STRATEGY"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `mocking-strategy` procedure. `.claude/skills/mocking-strategy` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `mocking-strategy` procedure. `.claude/skills/mocking-strategy` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/mocking-strategy/SKILL.md`

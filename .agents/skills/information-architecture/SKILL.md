@@ -3,11 +3,11 @@ name: "information-architecture"
 description: "Structure guidance for knowledge systems, docs navigation, categorization, and findability. Use when organizing navigation, categories or document structure."
 metadata:
   title: "Information Architecture"
-  version: "1.5.3"
+  version: "1.5.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-INFORMATION-ARCHITECTURE"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `information-architecture` procedure. `.claude/skills/information-architecture` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `information-architecture` procedure. `.claude/skills/information-architecture` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/information-architecture/SKILL.md`

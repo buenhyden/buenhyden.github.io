@@ -3,11 +3,11 @@ name: "publication-pull-request-review"
 description: "Read-only review of an incoming publication pull request: the pull request that brings published posts, their assets and the content package files under config/taxonomy. Checks allowed paths, both language copies, no draft, the public boundary and the content contract, then returns PASS or FAIL for the human merge. Does not merge, write posts or review code pull requests."
 metadata:
   title: "Publication Pull Request Review"
-  version: "1.8.1"
+  version: "1.8.2"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-30"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-PUBLICATION-PULL-REQUEST-REVIEW"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `publication-pull-request-review` procedure. `.claude/skills/publication-pull-request-review` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `publication-pull-request-review` procedure. `.claude/skills/publication-pull-request-review` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: [publication-reviewer](../../roles/publication-reviewer.md).
 - **Paths**: `.agents/skills/publication-pull-request-review/SKILL.md`
