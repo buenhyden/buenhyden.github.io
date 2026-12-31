@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.10.0"
+version: "4.11.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -198,14 +198,15 @@ on a design that is not approved. The outcome moves before the package closes;
 the design stays as it was approved and leaves with the package.
 
 - A partly implemented design moves in part. Before the package closes, its Spec
-  drops the criteria that were not built and is approved again. A part that is
+  drops the criteria that were not built and is approved again. A Task that served
+  only those is cancelled and has no criterion to move. A part that is
   still wanted goes into the `design.md` of the package that will build it, opened
   as a `draft` when there is none; any other part is withdrawn.
 - Several Specs may use one design. It stays in the package of the first Spec,
   and the others name it by its ID. That package is deleted only after the last
   of them is implemented or cancelled. A later Spec that has to change the design
   after the first package is completed writes the changed design in its own
-  `design.md`.
+  `design.md`, and a Spec that follows names that ID.
 - A withdrawn design does not move. Only a choice that is likely to be proposed
   again stays, as a rejected choice in the baseline description.
 - For work without a Spec package, the pull request body takes the place of the
