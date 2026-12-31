@@ -1,10 +1,10 @@
 ---
 title: "Skill 라이브러리"
-version: "2.7.1"
+version: "2.7.3"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -68,6 +68,7 @@ Skill 본문의 승인·수용·증거·Task 같은 거버넌스 용어는
 | [code-example-patterns/](./code-example-patterns/)                     | 문서·운영 지원        |
 | [diagram-patterns/](./diagram-patterns/)                               | 문서·운영 지원        |
 | [information-architecture/](./information-architecture/)               | 문서·운영 지원        |
+| [template-feedback/](./template-feedback/)                             | 문서·운영 지원        |
 | [context-handoff-validation/](./context-handoff-validation/)           | 개발·QA·보안 지원     |
 | [api-security-checklist/](./api-security-checklist/)                   | 개발·QA·보안 지원     |
 | [component-patterns/](./component-patterns/)                           | 개발·QA·보안 지원     |

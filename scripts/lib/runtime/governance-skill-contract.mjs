@@ -26,6 +26,7 @@ export const GOVERNANCE_SKILL_BUNDLE_DIRECTORIES = Object.freeze([
   "scripts",
   "references",
   "assets",
+  "examples",
 ]);
 
 const finding = (code, message) => ({ code, message });

@@ -16,7 +16,7 @@ import {
 } from "./command-expansion.mjs";
 import { analysisNotice } from "../session-analysis.mjs";
 import { captureEvent, spoolRoot } from "../session-capture.mjs";
-import { templateFeedbackNotice } from "../template-feedback.mjs";
+import { templateFeedbackNotice } from "../../../../.agents/skills/template-feedback/scripts/template-feedback.mjs";
 import {
   briefAdmissionState,
   countQuestion,
