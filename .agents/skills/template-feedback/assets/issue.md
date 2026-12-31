@@ -1,6 +1,6 @@
 ---
 title: "Issue Form: template-feedback"
-version: "0.1.1"
+version: "0.1.2"
 type: "governance/skill-reference"
 status: "active"
 owner: "doc-governor"
@@ -9,6 +9,7 @@ skill: "template-feedback"
 scope:
   subject: "workspace"
   layer: "agent"
+adoption: "Operator approval of the template-feedback Skill (2026-12-31)"
 ---
 
 # Issue Form: template-feedback
