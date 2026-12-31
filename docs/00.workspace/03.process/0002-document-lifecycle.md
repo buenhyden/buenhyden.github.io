@@ -1,6 +1,6 @@
 ---
 title: "Document Lifecycle Policy"
-version: "4.11.0"
+version: "4.12.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -203,8 +203,9 @@ the design stays as it was approved and leaves with the package.
   still wanted goes into the `design.md` of the package that will build it, opened
   as a `draft` when there is none; any other part is withdrawn.
 - Several Specs may use one design. It stays in the package of the first Spec,
-  and the others name it by its ID. That package is deleted only after the last
-  of them is implemented or cancelled. A later Spec that has to change the design
+  and the others name it by its ID. That package is deleted together with the last
+  package that uses the design, or after it. While the design is approved again,
+  every open Spec that uses it waits. A later Spec that has to change the design
   after the first package is completed writes the changed design in its own
   `design.md`, and a Spec that follows names that ID.
 - A withdrawn design does not move. Only a choice that is likely to be proposed

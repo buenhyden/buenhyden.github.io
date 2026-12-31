@@ -1,6 +1,6 @@
 ---
 title: "설계를 Spec 묶음에 둔다"
-version: "0.1.0"
+version: "0.2.0"
 type: "governance/workspace-architecture-decision"
 status: "draft"
 owner: "architect"
@@ -56,7 +56,7 @@ scope:
 #### 긍정적·부정적 영향 및 후속 조치
 
 - 설계를 승인하고 지우는 일이 한 묶음에서 끝납니다.
-- 여러 Spec이 쓰는 설계는 첫 묶음에 남습니다. 그 묶음은 마지막 Spec이 구현될 때까지 지우지 못합니다.
+- 여러 Spec이 쓰는 설계는 첫 묶음에 남습니다. 그 묶음은 그 설계를 쓰는 마지막 묶음과 함께, 또는 그 뒤에 지웁니다.
 - 구현한 결과를 현재 구조 문서로 옮기지 않으면 묶음과 함께 사라집니다. Plan의 Promotion Map이 옮길 것을 정합니다.
 - 여러 해에 걸쳐 여러 묶음이 함께 고치는 설계가 생기면 이 결정을 다시 봅니다.
 
