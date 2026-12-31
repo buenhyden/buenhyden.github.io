@@ -1,6 +1,6 @@
 ---
 title: "문서 절차의 빈칸 정리 실행"
-version: "0.5.0"
+version: "0.6.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "doc-governor"
@@ -59,6 +59,9 @@ SPEC-0015의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
   - 글을 되돌리는 예외가 승인, Git, 프로젝트 문서에 없던 것과, 요구사항의 관문을 `architect`의 "acceptance"라고 한 문장을 고쳤습니다.
   - 번호 검사에서 빠졌다고 한 두 색인은 종료 목록이 비어 있습니다. 첫 행이 생기면 테스트가 실패하므로 그대로 두었습니다.
   - 고치지 않은 것 3: `devops-implementer`와 `agent-runtime-engineer`도 Task에 기록해야 하지만 쓰기 범위에 없습니다. AC-0004가 다른 쓰기 범위를 넓히지 않으므로 운영자가 정합니다.
+- 좁은 재확인(커밋 `92acef47b9`): 새 읽기 전용 에이전트에게 글 되돌리기와 번호 검사만 다시 물었습니다. 용어집과 승인 표에 되돌리기가 없던 것, 되돌려도 Git 이력에 남는다는 안내가 없던 것, 빈 목록의 문장 아래에 표를 붙이면 테스트가 놓치던 것을 고쳤습니다. 이 마지막 네 곳은 고친 뒤 다른 에이전트가 다시 읽지 않았습니다. 다음 번호를 정하는 법이 없다는 지적은 수명주기 정책의 Creation에 있어 받지 않았습니다.
+- PR #383의 CI가 역할 안내의 링크 하나를 거부했습니다. `npm run validate:docs`에 링크 검사가 없어 로컬에서 놓쳤습니다. 단계 안내로 링크하고 배포 절차는 번호로 적었습니다.
+- PR #383에 올린 증거 행 다섯 개는 Location이 파일이나 절로 이어지지 않아 묶음 검사가 거부했습니다. 커밋한 행은 고칠 수 없으므로 그 커밋(`b92afc4179`) 앞에서 새 브랜치 `docs/sdlc-rules`를 만들어 증거를 다시 적었습니다. 검사 결과가 달라진 것은 없습니다.
 
 ##### Blockers and Decisions
 
@@ -68,19 +71,26 @@ SPEC-0015의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Results
 
-| Evidence ID                | Criteria          | Work Unit                   | Method    | Input                   | Tool and Config    | Command                                                                          | Exit | Result  | Location | Required | Resolves |
-| -------------------------- | ----------------- | --------------------------- | --------- | ----------------------- | ------------------ | -------------------------------------------------------------------------------- | ---- | ------- | -------- | -------- | -------- |
-| SPEC-0015-TSK-0001-EV-0001 | SPEC-0015-AC-0001 | SPEC-0015-PLAN-0001-WU-0002 | automated | 고친 문서               | 저장소의 문서 검사 | `npm run validate:docs`                                                          | none | NOT_RUN | 이 Task  | true     | none     |
-| SPEC-0015-TSK-0001-EV-0002 | SPEC-0015-AC-0002 | SPEC-0015-PLAN-0001-WU-0001 | automated | 시험용 문서와 지금 문서 | vitest             | `npm run test:unit`                                                              | none | NOT_RUN | 이 Task  | true     | none     |
-| SPEC-0015-TSK-0001-EV-0003 | SPEC-0015-AC-0003 | SPEC-0015-PLAN-0001-WU-0001 | automated | 시험용 문서             | vitest             | `npm run test:unit`                                                              | none | NOT_RUN | 이 Task  | true     | none     |
-| SPEC-0015-TSK-0001-EV-0004 | SPEC-0015-AC-0004 | SPEC-0015-PLAN-0001-WU-0003 | automated | 역할 문서와 생성한 파일 | 저장소의 역할 검사 | `node scripts/validation/validate-agent-imports.mjs`, `npm run test:integration` | none | NOT_RUN | 이 Task  | true     | none     |
-| SPEC-0015-TSK-0001-EV-0005 | SPEC-0015-AC-0005 | SPEC-0015-PLAN-0001-WU-0004 | review    | 고친 문서만             | 읽기 전용 에이전트 | 여섯 가지 일을 다시 따라가기                                                     | none | NOT_RUN | 이 Task  | true     | none     |
+| Evidence ID                | Criteria          | Work Unit                   | Method    | Input                                      | Tool and Config    | Command                                                                          | Exit | Result  | Location                                                                                        | Required | Resolves                   |
+| -------------------------- | ----------------- | --------------------------- | --------- | ------------------------------------------ | ------------------ | -------------------------------------------------------------------------------- | ---- | ------- | ----------------------------------------------------------------------------------------------- | -------- | -------------------------- |
+| SPEC-0015-TSK-0001-EV-0001 | SPEC-0015-AC-0001 | SPEC-0015-PLAN-0001-WU-0002 | automated | 고친 문서                                  | 저장소의 문서 검사 | `npm run validate:docs`                                                          | none | NOT_RUN | 이 Task                                                                                         | true     | none                       |
+| SPEC-0015-TSK-0001-EV-0002 | SPEC-0015-AC-0002 | SPEC-0015-PLAN-0001-WU-0001 | automated | 시험용 문서와 지금 문서                    | vitest             | `npm run test:unit`                                                              | none | NOT_RUN | 이 Task                                                                                         | true     | none                       |
+| SPEC-0015-TSK-0001-EV-0003 | SPEC-0015-AC-0003 | SPEC-0015-PLAN-0001-WU-0001 | automated | 시험용 문서                                | vitest             | `npm run test:unit`                                                              | none | NOT_RUN | 이 Task                                                                                         | true     | none                       |
+| SPEC-0015-TSK-0001-EV-0004 | SPEC-0015-AC-0004 | SPEC-0015-PLAN-0001-WU-0003 | automated | 역할 문서와 생성한 파일                    | 저장소의 역할 검사 | `node scripts/validation/validate-agent-imports.mjs`, `npm run test:integration` | none | NOT_RUN | 이 Task                                                                                         | true     | none                       |
+| SPEC-0015-TSK-0001-EV-0005 | SPEC-0015-AC-0005 | SPEC-0015-PLAN-0001-WU-0004 | review    | 고친 문서만                                | 읽기 전용 에이전트 | 여섯 가지 일을 다시 따라가기                                                     | none | NOT_RUN | 이 Task                                                                                         | true     | none                       |
+| SPEC-0015-TSK-0001-EV-0006 | SPEC-0015-AC-0001 | SPEC-0015-PLAN-0001-WU-0003 | automated | 고친 문서, 커밋 `e6f7b210fa`               | 저장소의 링크 검사 | `node scripts/validation/validate-cross-links.mjs`                               | 1    | FAIL    | [validate-cross-links.mjs](../../../../scripts/validation/validate-cross-links.mjs)             | true     | none                       |
+| SPEC-0015-TSK-0001-EV-0007 | SPEC-0015-AC-0001 | SPEC-0015-PLAN-0001-WU-0003 | automated | 고친 문서, 커밋 `325ce6bda7`               | 저장소의 링크 검사 | `node scripts/validation/validate-cross-links.mjs`                               | 0    | PASS    | [validate-cross-links.mjs](../../../../scripts/validation/validate-cross-links.mjs)             | true     | SPEC-0015-TSK-0001-EV-0006 |
+| SPEC-0015-TSK-0001-EV-0008 | SPEC-0015-AC-0001 | SPEC-0015-PLAN-0001-WU-0002 | automated | 고친 문서, 커밋 `325ce6bda7`               | 저장소의 문서 검사 | `npm run validate:docs`                                                          | 0    | PASS    | [validate-document-profiles.mjs](../../../../scripts/validation/validate-document-profiles.mjs) | true     | SPEC-0015-TSK-0001-EV-0001 |
+| SPEC-0015-TSK-0001-EV-0009 | SPEC-0015-AC-0002 | SPEC-0015-PLAN-0001-WU-0001 | automated | 시험용 문서와 지금 문서, 커밋 `325ce6bda7` | vitest             | `npm run test:unit`                                                              | 0    | PASS    | [document-history.unit.test.ts](../../../../tests/unit/document-history.unit.test.ts)           | true     | SPEC-0015-TSK-0001-EV-0002 |
+| SPEC-0015-TSK-0001-EV-0010 | SPEC-0015-AC-0003 | SPEC-0015-PLAN-0001-WU-0001 | automated | 시험용 문서, 커밋 `325ce6bda7`             | vitest             | `npm run test:unit`                                                              | 0    | PASS    | [document-history.unit.test.ts](../../../../tests/unit/document-history.unit.test.ts)           | true     | SPEC-0015-TSK-0001-EV-0003 |
+| SPEC-0015-TSK-0001-EV-0011 | SPEC-0015-AC-0004 | SPEC-0015-PLAN-0001-WU-0003 | automated | 역할 문서와 생성한 파일, 커밋 `325ce6bda7` | 저장소의 역할 검사 | `node scripts/validation/validate-agent-imports.mjs`, `npm run test:integration` | 0    | PASS    | [validate-agent-imports.mjs](../../../../scripts/validation/validate-agent-imports.mjs)         | true     | SPEC-0015-TSK-0001-EV-0004 |
+| SPEC-0015-TSK-0001-EV-0012 | SPEC-0015-AC-0005 | SPEC-0015-PLAN-0001-WU-0004 | review    | 고친 문서만, 커밋 `171f8ac83d`             | 읽기 전용 에이전트 | 여섯 가지 일을 다시 따라가기                                                     | none | PASS    | [Work Performed](#work-performed)                                                               | true     | SPEC-0015-TSK-0001-EV-0005 |
 
 2026-12-31에 로컬(Windows 11, Node.js 26.15.1)에서 실행했습니다. `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run test:workflows`, `npm run test:contracts`(44개)도 통과했습니다.
 
 ##### Resolution Links
 
-실패한 행이 없어 연결할 것이 없습니다.
+EV-0001부터 EV-0005까지는 초안 때의 `NOT_RUN` 행이며 EV-0008부터 EV-0012까지가 차례로 해결합니다. 링크 검사의 실패 EV-0006은 링크를 고친 뒤의 EV-0007이 해결합니다. 단위 테스트는 245개, 통합 테스트는 37개가 통과했고, 번호와 보관 단계의 테스트는 고치기 전에 실패하는 것을 확인했습니다.
 
 #### Acceptance Decision
 
@@ -88,11 +98,11 @@ SPEC-0015의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 | Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner | Reassigned To |
 | ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------- | ------------- |
-| SPEC-0015-AC-0001 | undecided | pending    | SPEC-0015-TSK-0001-EV-0001 | none     | none        | doc-governor  | none          |
-| SPEC-0015-AC-0002 | undecided | pending    | SPEC-0015-TSK-0001-EV-0002 | none     | none        | doc-governor  | none          |
-| SPEC-0015-AC-0003 | undecided | pending    | SPEC-0015-TSK-0001-EV-0003 | none     | none        | doc-governor  | none          |
-| SPEC-0015-AC-0004 | undecided | pending    | SPEC-0015-TSK-0001-EV-0004 | none     | none        | doc-governor  | none          |
-| SPEC-0015-AC-0005 | undecided | pending    | SPEC-0015-TSK-0001-EV-0005 | none     | none        | doc-governor  | none          |
+| SPEC-0015-AC-0001 | undecided | pending    | SPEC-0015-TSK-0001-EV-0008 | none     | none        | doc-governor  | none          |
+| SPEC-0015-AC-0002 | undecided | pending    | SPEC-0015-TSK-0001-EV-0009 | none     | none        | doc-governor  | none          |
+| SPEC-0015-AC-0003 | undecided | pending    | SPEC-0015-TSK-0001-EV-0010 | none     | none        | doc-governor  | none          |
+| SPEC-0015-AC-0004 | undecided | pending    | SPEC-0015-TSK-0001-EV-0011 | none     | none        | doc-governor  | none          |
+| SPEC-0015-AC-0005 | undecided | pending    | SPEC-0015-TSK-0001-EV-0012 | none     | none        | doc-governor  | none          |
 
 ##### Remaining Conditions
 
