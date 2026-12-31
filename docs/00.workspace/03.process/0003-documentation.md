@@ -1,10 +1,10 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.5.2"
+version: "3.6.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-PRC-0003"
 scope:
   subject: "workspace"
@@ -60,26 +60,25 @@ difference is an exception only with its condition, owner, check and end.
 
 ##### Stage Ownership
 
-| Stage | Owns                                                                                                   | Does not own                                                                                    |
-| :---- | :----------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
-| 00    | Repository purpose, local terms, workspace architecture, process, quality, environment and maintenance | Site requirements or change contracts                                                           |
-| 01    | Durable, solution-independent site requirements                                                        | Executable interfaces                                                                           |
-| 02    | Site architecture descriptions and decisions for current development                                   | Durable rules owned by `PRODUCT.md`, `DESIGN.md`, `config/{site,taxonomy,schemas}/` or Stage 05 |
-| 03    | Open change packages: Spec, Plan and Tasks                                                             | Operator education                                                                              |
-| 05    | Site guides, operations policies, runbooks, incidents and postmortems                                  | Workspace rules                                                                                 |
-| 90    | Research, audits and reference data                                                                    | Normative rules                                                                                 |
-| 99    | Templates, profiles, schemas and lifecycle vocabulary                                                  | Project decisions                                                                               |
+| Stage | Owns                                                                                                                                   | Does not own                                                                                    |
+| :---- | :------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
+| 00    | Repository purpose, local terms, architecture of the workspace and the implemented site, process, quality, environment and maintenance | Site requirements or change contracts                                                           |
+| 01    | Durable, solution-independent site requirements                                                                                        | Executable interfaces                                                                           |
+| 02    | Site architecture descriptions and decisions that are not implemented yet                                                              | Durable rules owned by `PRODUCT.md`, `DESIGN.md`, `config/{site,taxonomy,schemas}/` or Stage 05 |
+| 03    | Open change packages: Spec, Plan and Tasks                                                                                             | Operator education                                                                              |
+| 05    | Site guides, operations policies, runbooks, incidents and postmortems                                                                  | Workspace rules                                                                                 |
+| 90    | Research, audits and reference data                                                                                                    | Normative rules                                                                                 |
+| 99    | Templates, profiles, schemas and lifecycle vocabulary                                                                                  | Project decisions                                                                               |
 
 ##### Identity and Path Rules
 
 Workspace control-plane descriptions, persistent implemented baseline
 architectures for `buenhyden.github.io`, and enduring workspace decisions live
 in `docs/00.workspace/02.architecture/` (`WS-AD-####`, `WS-ADR-####`). Site
-descriptions and decisions for in-flight development and requirement
-traceability live in `docs/02.architecture/` (`PROD-AD-####`, `PROD-ADR-####`);
-they are temporary development artifacts whose durable outcome moves to
-`PRODUCT.md`, `DESIGN.md`, Stage 05, or Stage 00 before the document is
-removed.
+designs that are not implemented yet live in `docs/02.architecture/`
+(`PROD-AD-####`, `PROD-ADR-####`); they are temporary, and
+[architecture promotion](0002-document-lifecycle.md#architecture-promotion)
+decides what moves where before the document is removed.
 
 | Folder                                          | Profile (`type`)                                | `artifact_id`   |
 | :---------------------------------------------- | :---------------------------------------------- | :-------------- |

@@ -1,10 +1,10 @@
 ---
 title: "아키텍처 설명 색인"
-version: "2.2.0"
+version: "3.0.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 layer: "architecture"
 scope:
   subject: "workspace"
@@ -38,17 +38,21 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Paths
 
-현재 이 폴더에는 설명 문서가 하나 있습니다. 번호는 원본 저장소에서 옮겨 올 때의 것을 그대로 씁니다.
+구현하지 않은 설계가 없어 현재 설명 문서가 없습니다. 이 상태가 정상입니다.
 
 Active Documents:
 
-| Path                                                                     | Purpose                                                                              |
-| :----------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
-| [0006-editorial-notebook-product.md](0006-editorial-notebook-product.md) | PROD-AD-0006 — 편집 노트북 제품 — active — 정적 웹 제품의 경계, C4 뷰, REQ-0006 추적 |
+해당 문서가 없습니다.
 
 Review Documents:
 
 해당 문서가 없습니다.
+
+Retired Documents:
+
+| Artifact ID  | Disposition          | Current Owner                                                               | Notes                                                                                                                                         |
+| :----------- | :------------------- | :-------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| PROD-AD-0006 | retired (2026-12-31) | `WS-AD-0004`, `WS-AD-0005`, `WS-AD-0006`, [PRODUCT.md](../../../PRODUCT.md) | 편집 노트북 제품의 구조. 구현된 구조는 기준선 설명에 이미 있어, 디자인 시스템을 패키지로 받는 까닭만 `WS-AD-0005`로 옮김 (`git-history-only`) |
 
 ##### Owners
 
