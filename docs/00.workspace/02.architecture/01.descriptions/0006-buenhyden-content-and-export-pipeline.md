@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline"
-version: "1.1.4"
+version: "1.1.5"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -126,7 +126,11 @@ Key boundaries:
 
 ##### Content Classification
 
-<!-- DIAGRAM:START id="content-classification" type="tree"
+Only the topic is required. It decides which facet values and rendering profiles
+an entry may use; the rest is optional and drawn with dashed lines. A related page
+links back to the entry, because the loader fills both directions.
+
+<!-- DIAGRAM:START id="content-classification" type="architecture"
 mermaid:
 flowchart TB
   entry["Entry<br/>content/entries/"] ==>|REQUIRED| topic["Topic<br/>one of six"]
@@ -137,13 +141,9 @@ flowchart TB
   topic ==> profile["Rendering profile<br/>default per topic"]
 -->
 
-![Classification tree: an entry has one required topic that opens its facet and rendering profile, and optional series, tags and related pages](../../assets/content-classification.svg)
+![Classification tree: an entry has one required topic that opens its facet and rendering profile, and optional series, tags and related pages](../03.diagrams/content-classification.svg)
 
 <!-- DIAGRAM:END -->
-
-Only the topic is required. It decides which facet values and rendering profiles
-an entry may use; the rest is optional and drawn with dashed lines. A related page
-links back to the entry, because the loader fills both directions.
 
 #### 실행·수명주기 관점
 
@@ -162,7 +162,7 @@ links back to the entry, because the loader fills both directions.
    `npm run build` -> `npm run verify:export` -> SHA-256 artifact audit ->
    GitHub Pages deploy -> live `smoke_post_deploy`.
 
-<!-- DIAGRAM:START id="content-delivery-pipeline" type="pipeline"
+<!-- DIAGRAM:START id="content-delivery-pipeline" type="process"
 mermaid:
 flowchart LR
   author["Publication PR<br/>posts, taxonomy, images"] ==> contracts["Content checks<br/>schema, drafts, structure"]
@@ -182,7 +182,7 @@ flowchart LR
   end
 -->
 
-![Pipeline: a publication pull request passes the content checks and the browser tests, the operator merges it into main, and the production workflow builds, audits, deploys and checks the live site](../../assets/content-delivery-pipeline.svg)
+![Pipeline: a publication pull request passes the content checks and the browser tests, the operator merges it into main, and the production workflow builds, audits, deploys and checks the live site](../03.diagrams/content-delivery-pipeline.svg)
 
 <!-- DIAGRAM:END -->
 

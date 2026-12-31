@@ -1,6 +1,6 @@
 ---
 title: "diagram-maker — Diagram Maker"
-version: "1.4.2"
+version: "1.4.3"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -98,7 +98,7 @@ Required fields per diagram:
 
 - the reader question the diagram answers
 - the Mermaid block, fenced as `mermaid`, or in a `DIAGRAM` comment when the diagram is drawn as an SVG
-- the target document and the section the block belongs in
+- the target document, the diagram's `type` and the section the Diagram Rules give it
 - a short explanation of what the diagram proves
 - the source document or code path each label came from
 

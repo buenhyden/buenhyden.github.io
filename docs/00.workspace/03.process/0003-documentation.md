@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.6.1"
+version: "3.6.3"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -143,33 +143,50 @@ root, `README.md` or `AGENTS.md`, without an anchor.
 ###### Diagram Rules
 
 Add a diagram only where it answers a question that the text or a table does
-not. A small diagram that needs no drawing stays a fenced `mermaid` block. A
-drawn diagram has this form, and its Mermaid text is the only source:
+not. A diagram has this form, and its Mermaid text is the only source:
 
 ```text
-<!-- DIAGRAM:START id="<kebab-id>" type="<tree|pipeline|state|...>"
+<!-- DIAGRAM:START id="<kebab-id>" type="<context|architecture|process|recovery>"
 mermaid:
 <Mermaid text with at most nine nodes, each written as id["Name<br/>detail"]>
 -->
 
-![<what the diagram shows>](<relative path>/assets/<kebab-id>.svg)
+![<what the diagram shows>](<relative path>/03.diagrams/<kebab-id>.svg)
 
 <!-- DIAGRAM:END -->
 ```
 
-- The SVG lies in the `assets/` folder of the stage that holds the document: a
-  document in `docs/00.workspace/` uses `docs/00.workspace/assets/`, one in
-  `docs/02.architecture/` uses `docs/02.architecture/assets/`. `public/` is
-  published with the site and takes only `.avif` and `.webp` images, so a
-  document diagram never goes there.
+- The SVG of a document in `docs/00.workspace/` lies in
+  `docs/00.workspace/02.architecture/03.diagrams/`, that of a design in
+  `docs/02.architecture/03.diagrams/`. The first diagram creates the folder. No
+  document of another stage holds a drawn diagram, and none goes into `public/`,
+  which is published with the site.
+- The `type` says what the diagram shows and so where it stands:
+
+  | `type`         | Shows                                     | Section of a `WS-AD`     | Section of a `PROD-AD`  |
+  | :------------- | :---------------------------------------- | :----------------------- | :---------------------- |
+  | `context`      | The border, its users and outside systems | 제어 평면 및 시스템 경계 | 설계 대상과 제품 경계   |
+  | `architecture` | Components, folders, layers, routes       | 구성 요소와 인터페이스   | 컴포넌트 및 데이터 흐름 |
+  | `process`      | Steps in order, requests, states          | 실행·수명주기 관점       | 컴포넌트 및 데이터 흐름 |
+  | `recovery`     | What fails and how it comes back          | 실행·수명주기 관점       | 배포·운영 토폴로지      |
+
+- An architecture document gets no new fenced `mermaid` block. The ones it still
+  holds take the form above when the diagram next changes.
+- The text comes first and the diagram after it; no heading exists only for a
+  diagram. In a policy it stands in the section that states the same rule. A
+  decision record holds no diagram: it belongs in the description of the structure.
+- The owner of the document owns its diagram. The README of the architecture folder
+  lists every diagram with the document and section that show it. Where the text and
+  a diagram differ, the text holds.
 - One SVG serves both themes through `prefers-color-scheme`, uses the colors of
   the blog theme, loads nothing from outside and stays under 32 KiB.
 - A change to a route, workflow, content field or document state that a diagram
   shows updates the Mermaid text and the SVG in the same change. The
   [diagram skill](../../../.agents/skills/diagram-patterns/SKILL.md) holds the steps.
-- `validate-document-diagrams.mjs` compares the words and the arrows of both and
-  refuses a missing, unused or oversized SVG. It does not check which line a
-  label stands beside; the reviewer does.
+- The SVG names its source in `data-mermaid`, the SHA-256 of the Mermaid text.
+  `validate-document-diagrams.mjs` prints the value when it differs, compares the
+  words and the arrows of both, and checks the folder, the section and the list. It
+  does not check which line a label stands beside; the reviewer does.
 
 ###### Korean Writing Rules
 
