@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.25.0"
+version: "2.26.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -39,6 +39,12 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 #### Current Contents
 
 ##### Paths
+
+Active Packages:
+
+| Path                                                                         | Purpose                                                                                           |
+| :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
+| [0016-design-home-and-document-form/](./0016-design-home-and-document-form/) | SPEC-0016 — 구현 전 설계를 묶음의 design.md로 옮기고, 문서의 언어와 형식, 상태를 하나로 맞춥니다. |
 
 Retired Documents:
 
