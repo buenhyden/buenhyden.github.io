@@ -1,6 +1,6 @@
 ---
 title: "Agent Scope and Ownership Policy"
-version: "5.2.0"
+version: "5.3.0"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -68,7 +68,7 @@ Product primary for what a page must do. `PRODUCT.md` is Product-primary.
 every Markdown file under it as a published post. Published posts, their assets
 under `public/images/content/`, and `config/taxonomy/**` arrive together by a
 publication pull request; no Role here writes them, except the revert the
-[deploy runbook](../../docs/05.operations/03.runbooks/0003-deploy.md#recovery-or-forward-repair)
+deploy runbook (`RUN-0003`) of [Stage 05](../../docs/05.operations/README.md)
 describes. `publication-reviewer`,
 `content-package-auditor` and `public-boundary-guard` review such a pull
 request read-only, and a person merges it.
