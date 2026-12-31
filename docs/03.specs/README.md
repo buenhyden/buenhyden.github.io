@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.22.0"
+version: "2.23.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -39,6 +39,12 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 #### Current Contents
 
 ##### Paths
+
+Active Packages:
+
+| Path                                                           | Purpose                                                                      |
+| :------------------------------------------------------------- | :--------------------------------------------------------------------------- |
+| [0015-sdlc-walkthrough-fixes/](./0015-sdlc-walkthrough-fixes/) | SPEC-0015 — 문서만 읽고 일을 따라갈 때 멈추거나 추측해야 하는 곳을 없앱니다. |
 
 Retired Documents:
 
