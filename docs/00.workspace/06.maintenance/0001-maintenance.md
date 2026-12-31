@@ -1,10 +1,10 @@
 ---
 title: "Workspace Maintenance Policy"
-version: "2.3.0"
+version: "2.4.0"
 type: "governance/workspace-maintenance-guide"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "WS-MNT-0001"
 scope:
   subject: "workspace"
@@ -95,12 +95,40 @@ Link checks:
    `node scripts/validation/validate-cross-links.mjs`.
 3. Fix the source of a broken link; do not silence it by excluding the path.
 
+##### Template improvements
+
+What this repository had to correct in its shared folders shows what the
+workspace template should do better. The operator asked for a weekly report on
+2026-12-31. A clone with a recorded report reminds the session at its start once
+seven days have passed; a clone without one stays silent.
+
+1. Run `node scripts/ops/template-feedback.mjs status` for the changes since the
+   last report, and add what cost the sessions time. Leave out what only this
+   repository needs.
+2. Compare each candidate with the newest release of the template and search its
+   open and closed issues. Report only what still holds and is not there; add new
+   evidence to an issue that is.
+3. Only a person the template's owner admitted, or a key the owner issued for
+   nothing but the template's issues, registers an issue. A key stays outside
+   every repository and is never shown. Without that right, give the text to the
+   operator and stop.
+4. Write one issue for each cause: the problem, the evidence, a proposal and what
+   was not checked. Leave out secrets, personal data and internal addresses.
+5. Run `node scripts/ops/template-feedback.mjs record <owner/name>`, also when
+   nothing was found, and tell the operator the issue numbers.
+
+This repository is public and the template need not be. Its name and its content
+never enter a commit, a pull request or an issue here; the record is a local file
+under `.workspace/` that Git ignores. When it is lost, the `record` command
+writes it again.
+
 ##### End-of-Run Cleanup
 
 At the end of a local run, delete the `.workspace/` material the run created.
 Evidence a Task cites moves to its owner first, sanitized; a file under
 `.workspace/` is never evidence. Remove only paths the run owns; never clean
-another session's files.
+another session's files. `.workspace/template-feedback.json` belongs to no run
+and stays.
 
 #### 장애 복구 및 롤백 절차
 
