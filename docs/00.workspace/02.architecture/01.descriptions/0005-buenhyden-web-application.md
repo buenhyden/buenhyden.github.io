@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Web Application, Routing, and Design System Architecture"
-version: "1.1.4"
+version: "1.2.1"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -35,8 +35,10 @@ Build-time content loading, media manifests, SEO/search generation, and static
 export auditing are owned by
 [WS-AD-0006](0006-buenhyden-content-and-export-pipeline.md). Product intent and
 visual design rules remain owned by [`PRODUCT.md`](../../../../PRODUCT.md) and
-[`DESIGN.md`](../../../../DESIGN.md); in-flight product design changes and
-requirement traceability live in [Stage 02](../../../02.architecture/README.md).
+[`DESIGN.md`](../../../../DESIGN.md); designs that are not implemented yet live
+in [Stage 02](../../../02.architecture/README.md). The structure answers
+`REQ-0006-FR-0002` to `REQ-0006-FR-0006`, `REQ-0006-FR-0011`,
+`REQ-0006-IF-0002`, `REQ-0006-IF-0003` and `REQ-0006-NFR-0001`.
 
 ## 내용 계약
 
@@ -48,8 +50,9 @@ requirement traceability live in [Stage 02](../../../02.architecture/README.md).
 - Visual tokens, themes, motion, typography, and core UI primitives are consumed
   from `@buenhyden/design-system` and `@buenhyden/design-tokens` (operational
   rules in [GDE-0001](../../../05.operations/01.guides/0001-design-system-usage.md)).
-- Site metadata, navigation menus, author links, and Giscus configuration are
-  read from build-time JSON SSOT under `config/site/`.
+- Site metadata, author links, and Giscus configuration are read from build-time
+  JSON SSOT under `config/site/`. `BlogShell.tsx` builds the navigation menus
+  with labels from `src/i18n/`.
 
 ### 본문과 규칙
 
@@ -192,6 +195,12 @@ or asset here, so the map shows it without an edge.
   server/build modules (`src/lib/site-data.ts`) and never enter client JS
   bundles; CSS bundle size stays bounded by `@source "./design-system.txt"`.
 
+##### Decisions in force
+
+| Decision                                                                | Reason                                                                                                                                                                               | Rejected choice                                | Revisit when                                                |
+| :---------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------- | :---------------------------------------------------------- |
+| The design system is installed at an exact version from GitHub Packages | The version in use is explicit and no upstream build output is kept here. In return, a build depends on the registry, a fork cannot install it and Dependabot cannot propose updates | A copy of the built package in this repository | The packages become public, or the registry blocks releases |
+
 ## 적용과 확인
 
 ### 적용 방법
@@ -219,10 +228,11 @@ npm run test:e2e
 - `requires`: [`PRODUCT.md`](../../../../PRODUCT.md) — owns durable product purpose, routes, SEO, and AdSense contracts.
 - `requires`: [`DESIGN.md`](../../../../DESIGN.md) — owns visual identity, typography, 2.5D parallax, and light/dark design contract.
 - `requires`: [Editorial Notebook Product Requirements](../../../01.requirements/0006-full-blog-redesign-ia.md) — owns durable product requirements (`REQ-0006`).
+- `designs`: [Entry and Retired Addresses](../02.decisions/0005-entry-and-retired-addresses.md) — records why the topic is not part of an address and why retired addresses return 404.
 - `operates`: [Design System Usage Guide](../../../05.operations/01.guides/0001-design-system-usage.md) — owns day-to-day `@buenhyden/design-system` adoption and guard checks.
 - `related`: [buenhyden.github.io Build-Time Content, Media, SEO, and Export Pipeline](0006-buenhyden-content-and-export-pipeline.md) — details the build-time data, media, search, and static export pipeline feeding this UI.
 - `related`: [Workspace Control Plane and Repository Topology](0001-workspace-control-plane.md) — situates `src/` and `config/` in the six-layer workspace topology.
-- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — tracks in-flight product architecture views and product ADRs.
+- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — holds designs that are not implemented yet.
 
 ### 외부 근거
 

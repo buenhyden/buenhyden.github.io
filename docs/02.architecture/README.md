@@ -1,10 +1,10 @@
 ---
 title: "아키텍처 안내"
-version: "2.3.0"
+version: "3.0.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 layer: "architecture"
 scope:
   subject: "workspace"
@@ -18,7 +18,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ### 목적과 독자
 
-현재 진행 중인 사이트 개발(기능 추가와 재설계)의 일시적인 구조 설계를 두는 Stage 02 진입점입니다.
+아직 구현하지 않은 사이트 개발(기능 추가와 재설계)의 구조 설계를 임시로 두는 Stage 02 진입점입니다.
 아키텍처 설명(`PROD-AD-####`)은 그 개발이 바꾸는 경계, 책임, 데이터 흐름, 품질을, ADR(`PROD-ADR-####`)은
 대안 비교가 필요한 선택을 개발이 끝날 때까지 기록합니다.
 독자는 진행 중인 설계를 확인하려는 사람과 `architect`, `architecture-reviewer`, `doc-governor` 역할입니다.
@@ -44,17 +44,17 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 Active Documents:
 
-| Path                                            | Purpose                                                               |
-| :---------------------------------------------- | :-------------------------------------------------------------------- |
-| [01.descriptions/](./01.descriptions/README.md) | 제품 아키텍처 설명(`PROD-AD-0006`)                                    |
-| [02.decisions/](./02.decisions/README.md)       | 제품 아키텍처 결정(`PROD-ADR-0006`, `PROD-ADR-0067`, `PROD-ADR-0081`) |
+| Path                                            | Purpose                               |
+| :---------------------------------------------- | :------------------------------------ |
+| [01.descriptions/](./01.descriptions/README.md) | 구현 전 제품 아키텍처 설명(현재 없음) |
+| [02.decisions/](./02.decisions/README.md)       | 구현 전 제품 아키텍처 결정(현재 없음) |
 
 진행 중인 설계가 없으면 하위 색인의 표는 비어 있으며 그 상태가 정상입니다.
 
 ##### Owners
 
-설계는 Stage 01 요구사항과 진행 중인 Stage 03 Spec을 입력으로 받습니다. 개발이 끝나면 지속 의미를 위 소유자로 옮기고
-소비자를 그 소유자로 바꾼 뒤 문서를 제거합니다.
+설계는 Stage 01 요구사항과 진행 중인 Stage 03 Spec을 입력으로 받습니다. 구현하면 수명주기 정책의
+[Architecture promotion](../00.workspace/03.process/0002-document-lifecycle.md#architecture-promotion)에 따라 옮기고 문서를 제거합니다.
 
 - [문서 정책](../00.workspace/03.process/0003-documentation.md)
 - [수명주기 정책](../00.workspace/03.process/0002-document-lifecycle.md)

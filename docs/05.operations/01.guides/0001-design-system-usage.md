@@ -1,6 +1,6 @@
 ---
 title: "디자인 시스템 활용 및 운영 가이드"
-version: "1.17.3"
+version: "1.17.4"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
@@ -244,7 +244,7 @@ npm run test:e2e
 ### 관련 문서
 
 - `defines`: [DESIGN.md](../../../DESIGN.md) — 시각 토큰, 타이포그래피, 3-평면 패럴랙스, CLS 계약 원본
-- `requires`: `PROD-AD-0006` ([Stage 02 아키텍처](../../02.architecture/README.md)) — 디자인 시스템을 포함한 제품 아키텍처
+- `requires`: [웹 애플리케이션 구조](../../00.workspace/02.architecture/01.descriptions/0005-buenhyden-web-application.md)(`WS-AD-0005`) — 디자인 시스템의 경계와 패키지로 받는 까닭
 - `operates`: [배포 Runbook](../03.runbooks/0003-deploy.md) — `./out` 빌드·감사·배포 및 라이브 스모크 절차
 - `requires`: [승인 정책](../../00.workspace/04.quality/0003-approval.md) — `dev`/`main` 병합, 배포, 보호 설정 승인 경계
 - `verifies`: [검증 Runbook](../../00.workspace/04.quality/0001-validation.md) — 변경 표면별 로컬 검증 명령

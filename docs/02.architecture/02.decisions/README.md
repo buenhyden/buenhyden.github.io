@@ -1,10 +1,10 @@
 ---
 title: "아키텍처 결정 색인"
-version: "2.3.0"
+version: "3.0.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 layer: "architecture"
 scope:
   subject: "workspace"
@@ -38,15 +38,11 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Paths
 
-현재 이 폴더에는 활성 결정 문서가 세 개 있습니다. 사업 사이트·API 분리로 종료된 결정은 아래 `Retired Documents`에 기록합니다.
+구현하지 않은 결정이 없어 현재 결정 문서가 없습니다. 이 상태가 정상입니다. 종료된 결정은 아래 `Retired Documents`에 기록합니다.
 
 Active Documents:
 
-| Path                                                                                               | Purpose                                              |
-| :------------------------------------------------------------------------------------------------- | :--------------------------------------------------- |
-| [0006-coding-test-surface-retirement.md](0006-coding-test-surface-retirement.md)                   | PROD-ADR-0006 — 코딩 테스트 영역 종료 — accepted     |
-| [0067-rebuild-release-provenance-verification.md](0067-rebuild-release-provenance-verification.md) | PROD-ADR-0067 — 재빌드 릴리스 출처 검증 — accepted   |
-| [0081-current-site-identity-and-rendering.md](0081-current-site-identity-and-rendering.md)         | PROD-ADR-0081 — 현재 SITE 식별자와 렌더링 — accepted |
+해당 문서가 없습니다.
 
 Review Documents:
 
@@ -61,6 +57,9 @@ Retired Documents:
 | Artifact ID   | Disposition          | Current Owner                          | Notes                                                                                                                                     |
 | :------------ | :------------------- | :------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
 | PROD-ADR-0102 | retired (2026-12-18) | `hy-business.web` (별도 비공개 저장소) | 선택형 반응 API(`api/`)를 `hy-business.web`으로 분리 이관함에 따라 이 저장소에서 종료됨 (`git-history-only`)                              |
+| PROD-ADR-0006 | retired (2026-12-31) | 없음                                   | 코딩 테스트 영역을 끝낸 기록. 다루던 폴더와 주소가 모두 없어져 옮긴 내용이 없음 (`git-history-only`)                                      |
+| PROD-ADR-0067 | retired (2026-12-31) | `WS-ADR-0004`                          | 승인된 커밋에서 다시 빌드하고 이전 결과물을 배포하지 않는다는 결정 (`git-history-only`)                                                   |
+| PROD-ADR-0081 | retired (2026-12-31) | `WS-ADR-0005`                          | 주제를 글 주소에 넣지 않고 없어진 주소는 404로 둔다는 결정. 지금과 다른 `/posts/` 주소와 렌더링 설명은 옮기지 않음 (`git-history-only`)   |
 | PROD-ADR-0103 | retired (2026-12-18) | `hy-business.web` (별도 비공개 저장소) | 사업 사이트(`business-content/`, `config/business/`)를 `hy-business.web`으로 분리 이관함에 따라 이 저장소에서 종료됨 (`git-history-only`) |
 
 ##### Owners

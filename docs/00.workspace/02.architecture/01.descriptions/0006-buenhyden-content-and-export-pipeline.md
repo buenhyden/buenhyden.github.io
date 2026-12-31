@@ -1,6 +1,6 @@
 ---
 title: "buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline"
-version: "1.1.2"
+version: "1.1.4"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
@@ -36,7 +36,9 @@ This document owns the persistent implemented build-time pipeline across
 design-system composition are owned by
 [WS-AD-0005](0005-buenhyden-web-application.md); CI/CD workflow staging and
 GitHub Pages deployment are owned by
-[WS-AD-0004](0004-git-ci-and-release-delivery.md).
+[WS-AD-0004](0004-git-ci-and-release-delivery.md). The structure answers
+`REQ-0006-FR-0001`, `REQ-0006-FR-0007` to `REQ-0006-FR-0010`,
+`REQ-0006-IF-0001` and `REQ-0006-IF-0004`.
 
 ## 내용 계약
 
@@ -234,7 +236,7 @@ npm run verify:export
 - `operates`: [Deploy Runbook](../../../05.operations/03.runbooks/0003-deploy.md) — owns Pages deployment and post-deploy verification steps.
 - `related`: [buenhyden.github.io Web Application, Routing, and Design System Architecture](0005-buenhyden-web-application.md) — describes the App Router UI and design-system frontend consuming this pipeline.
 - `related`: [Condensed GitFlow, Tiered CI, and Release Delivery Architecture](0004-git-ci-and-release-delivery.md) — situates build and export checks within CI tiers and Pages delivery.
-- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — tracks in-flight product architecture views and product ADRs.
+- `related`: [Stage 02 Site Architecture](../../../02.architecture/README.md) — holds designs that are not implemented yet.
 
 ### 외부 근거
 

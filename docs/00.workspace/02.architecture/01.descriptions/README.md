@@ -1,10 +1,10 @@
 ---
 title: "작업 시스템 아키텍처 설명 색인"
-version: "2.3.0"
+version: "2.4.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2026-12-31"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -23,8 +23,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ### 책임과 적용 범위
 
-이 경로의 문서와 직접 자식을 안내합니다. 진행 중인 사이트 변경 설계와 요구사항 추적은
-[Stage 02](../../../02.architecture/README.md)가 소유합니다.
+이 경로의 문서와 직접 자식을 안내합니다. 아직 구현하지 않은 사이트 설계는
+[Stage 02](../../../02.architecture/README.md)에 둡니다.
 
 ## 내용 계약
 

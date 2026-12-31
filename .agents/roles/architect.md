@@ -1,10 +1,10 @@
 ---
 title: "architect — Software Architect"
-version: "1.2.1"
+version: "1.3.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 artifact_id: "GOV-ROLE-ARCHITECT"
 scope:
   subject: "workspace"
@@ -32,8 +32,8 @@ This shared role contract binds the `architect` specialist to the `Architecture`
 - **02 ADR**: Record durable architectural trade-offs and decisions.
 - **03 Spec**: Author technical specifications and interface contracts.
 
-- **Allowed Write**: `docs/02.architecture/**`, plus the Spec bundle it authors
-  under `docs/03.specs/**` within the Documentation scope's governed-document
+- **Allowed Write**: `docs/02.architecture/**` and
+  `docs/00.workspace/02.architecture/**`, plus the Spec bundle it authors under `docs/03.specs/**` within the Documentation scope's governed-document
   contract
 - **Forbidden Write**: the implementation the design governs — `src/**`, `scripts/**` — and
   the CI/CD surface owned by the Infrastructure scope; plus `content/**`
@@ -81,11 +81,13 @@ I MUST halt and request human review if:
 Governed documents, each at its stable path and each following the Stage 99
 profile that owns its shape. The profile is not restated here.
 
-- **Architecture Description** — `docs/02.architecture/01.descriptions/<####-slug>.md`,
+- **Architecture Description** — `docs/02.architecture/01.descriptions/<####-slug>.md`
+  for a design, `docs/00.workspace/02.architecture/01.descriptions/` once it is implemented,
   using the Architecture Description profile. It carries the system boundaries,
   the quality attributes, and the bounded contexts, each traced to an approved
   Requirement Package requirement.
-- **Architecture decision record** — `docs/02.architecture/02.decisions/<####-slug>.md`,
+- **Architecture decision record** — `docs/02.architecture/02.decisions/<####-slug>.md`
+  for a design, `docs/00.workspace/02.architecture/02.decisions/` once it is implemented,
   using the Architecture Decision profile. One durable trade-off per record,
   with the alternatives considered and the consequence accepted.
 - **Spec** — `docs/03.specs/<####-slug>/spec.md`, which owns the Behavior
