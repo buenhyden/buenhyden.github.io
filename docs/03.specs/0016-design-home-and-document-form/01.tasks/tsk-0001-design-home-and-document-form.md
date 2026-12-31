@@ -1,6 +1,6 @@
 ---
 title: "Design Home and Document Form Execution"
-version: "0.3.0"
+version: "0.3.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "doc-governor"
@@ -69,7 +69,7 @@ criteria of SPEC-0016.
   the decision records had documents to move. The transition check read every commit
   of a pull request with the last Registry and so refused the move. It now reads a
   state that the Registry no longer has with the Registry of that commit. This
-  changed `scripts/validation/audit-lifecycle-transitions.mjs` and two files in
+  changed `scripts/validation/audit-lifecycle-transitions.mjs` and three files in
   `scripts/lib/docs/`, which the write scope of WU-0003 does not name; the scope of
   the Spec does.
 - WU-0004 (`b68edfb5d7`): language, writing form and the `lifecycle` key in the
