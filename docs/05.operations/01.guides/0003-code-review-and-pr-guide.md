@@ -1,10 +1,10 @@
 ---
 title: "코드 리뷰 및 PR 운영 가이드"
-version: "1.4.4"
+version: "1.5.0"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-30"
+updated: "2026-12-31"
 artifact_id: "GDE-0003"
 layer: "operations"
 scope:
@@ -76,11 +76,11 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 `scripts/lib/git/pr-review-triage.mjs`가 변경 경로와 브랜치에서 최소 위험 등급을 자동 산출하며, 작성자는 영향 범위에 따라 등급을 올릴 수 있습니다. 고위험 경로의 원본은 이 스크립트의 목록이며 라벨 설정은 단위 테스트로 일치를 확인합니다. Low는 PR 본문에 "자가 점검"만 적습니다. Medium과 High는 리뷰어, 리뷰한 커밋, 남은 지적을 `gh pr comment <n> --body-file <파일>`로 PR 댓글에 남깁니다. 본문을 고치면 CI가 다시 돌지만 댓글은 CI를 실행하지 않습니다. 병합 직전의 확인은 [Git 작업 절차](../../00.workspace/03.process/0006-git-workflow.md)를 따릅니다.
 
-| 등급       | 자동 매칭 주요 경로 / 조건                                                                                                                             | 필수 리뷰 수준 (`WS-QUA-0002` 연계)                                                              |
-| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
-| **Low**    | 일반 문서(`docs/05.operations/`, `README.md`, 템플릿 등), 단순 문구·오타                                                                               | 자동 게이트(`documents`, `commit_and_boundary`) + 작성자 간략 자가 점검                          |
-| **Medium** | `src/` 일반 UI·로직, `scripts/`, `config/`, `content/`, `tests/`, `docs/{02.architecture,03.specs}/`, `dev -> main` 승격                               | 자동 게이트 + PR 템플릿 의미적 체크리스트 자가 점검 + 새 컨텍스트의 읽기 전용 에이전트 리뷰 1회  |
-| **High**   | `scripts/lib/git/pr-review-triage.mjs`의 `HIGH_RISK_*` 목록(CI·Hook·에이전트 설정, Stage 00 정책, 신뢰 경계 코드, 의존성), `hotfix/*`, `publication/*` | 자동 게이트 + 4-도메인 정밀 리뷰(보안·아키텍처·성능·가독성) + 운영자 최종 diff 및 반례 직접 검토 |
+| 등급       | 자동 매칭 주요 경로 / 조건                                                                                                                                                                                       | 필수 리뷰 수준 (`WS-QUA-0002` 연계)                                                              |
+| :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| **Low**    | 일반 문서(`docs/05.operations/`, `README.md`, 템플릿 등), 단순 문구·오타                                                                                                                                         | 자동 게이트(`documents`, `commit_and_boundary`) + 작성자 간략 자가 점검                          |
+| **Medium** | `src/` 일반 UI·로직, `scripts/`, `config/`, `content/`, `tests/`, `docs/{02.architecture,03.specs}/`, `dev -> main` 승격                                                                                         | 자동 게이트 + PR 템플릿 의미적 체크리스트 자가 점검 + 새 컨텍스트의 읽기 전용 에이전트 리뷰 1회  |
+| **High**   | `scripts/lib/git/pr-review-triage.mjs`의 `HIGH_RISK_*` 목록(CI·Hook·에이전트 설정, Stage 00 정책, 신뢰 경계 코드, 의존성), `hotfix/*`, `publication/*`. Task에 `accepted` 행을 넣는 PR은 자동 등급이 낮아도 High | 자동 게이트 + 4-도메인 정밀 리뷰(보안·아키텍처·성능·가독성) + 운영자 최종 diff 및 반례 직접 검토 |
 
 ###### 3. PR 크기 가이드 및 예외
 

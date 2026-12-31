@@ -1,10 +1,10 @@
 ---
 title: "backend-implementer — Backend Developer"
-version: "1.4.2"
+version: "1.5.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-28"
+updated: "2026-12-31"
 artifact_id: "GOV-ROLE-BACKEND-IMPLEMENTER"
 scope:
   subject: "workspace"
@@ -32,14 +32,17 @@ This shared role contract binds the `backend-implementer` specialist to the `Bac
 
 - **Allowed Write**: `src/lib/**` · `scripts/{media,content,lib}/**` (except
   `scripts/lib/runtime/**`, which `agent-runtime-engineer` changes) ·
-  `scripts/README.md`
+  `scripts/README.md` · the execution log and evidence of the Task it carries
+  out under `docs/03.specs/**/01.tasks/`
 - **Forbidden Write**: `src/app/**`, `src/components/**`, `public/images/**`
   and `DESIGN.md`, which the Frontend scope owns and
   `frontend-implementer` changes; the CI/CD and build configuration surface
   owned by the Infrastructure scope and reached through `devops-implementer`;
   plus `content/**`, which only a publication pull request changes
 - **Activation**: on a Task that changes build-time or service logic, a data
-  contract, or an interface boundary, once an approved Spec and Plan exist
+  contract, or an interface boundary; when the
+  [change type](../../docs/00.workspace/03.process/0001-sdlc.md#change-types) needs a
+  Spec, once that Spec and its Plan are approved
 
 ## 내용 계약
 
@@ -84,7 +87,9 @@ I MUST halt and request human review if:
 - **Contract Mismatch**: The implementation requires a change to the Spec or Architecture Description boundaries.
 - **Safety Violation**: Proposed changes threaten data integrity, break
   sanitization/XSS boundaries, or leak draft or private data into static output.
-- **Gate Violation**: I am asked to write code without a valid Spec/Plan in `docs/`.
+- **Gate Violation**: The
+  [change type](../../docs/00.workspace/03.process/0001-sdlc.md#change-types)
+  needs a Spec and no approved Spec and Plan exist.
 
 #### Output Contract
 

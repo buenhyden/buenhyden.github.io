@@ -29,7 +29,7 @@ import { selectDocumentClosure } from "../lib/qa/document-closure.mjs";
 import { parseRepositoryIdentity } from "../lib/docs/document-link-targets.mjs";
 import { packageValidation } from "./audit-package-coherence.mjs";
 import { trackedGovernanceOwnershipFindings } from "../lib/docs/governance-ownership.mjs";
-import { trackedArchiveBoundaryFindings } from "../lib/docs/archive-boundary.mjs";
+import { trackedReferenceDirectionFindings } from "../lib/docs/reference-direction.mjs";
 
 const REGISTRY_PATH = DOCUMENT_REGISTRY_PATH;
 const FEDERATED_REGISTRY_PATHS = [EXTERNAL_REGISTRY_PATHS[0], REGISTRY_PATH];
@@ -415,7 +415,8 @@ export function retiredIdentityHolders({
     const text = readFileSync(join(repoRoot, file), "utf8");
     for (const { id } of historyRows(text, column)) {
       // The first cell may be padded, quoted in backticks or linked.
-      const identity = /\b((?:(?:WS|PROD)-)?[A-Z]+-\d{4})\b/u.exec(id)?.[1];
+      const identity =
+        /\b((?:(?:WS|PROD)-)?[A-Z]+-\d{4}|inc-\d{4}-\d{4})\b/u.exec(id)?.[1];
       if (identity && !holders.has(identity)) holders.set(identity, file);
     }
   }
@@ -687,14 +688,14 @@ export function documentProfilePayload(
     retiredHolders: retiredHolders ?? new Map(),
   });
   const ownershipFindings = trackedGovernanceOwnershipFindings({ repoRoot });
-  const archiveFindings = trackedArchiveBoundaryFindings({ repoRoot });
+  const directionFindings = trackedReferenceDirectionFindings({ repoRoot });
   const findings = [
     ...result.findings,
     ...operationsFindings,
     ...incidentFindings,
     ...reuseResult.findings,
     ...ownershipFindings,
-    ...archiveFindings,
+    ...directionFindings,
   ];
   const execution =
     registry.package_contract.execution_owner === "task"

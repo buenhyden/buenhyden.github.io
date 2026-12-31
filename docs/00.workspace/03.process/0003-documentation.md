@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.6.4"
+version: "3.7.0"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -137,7 +137,8 @@ four types, each written once in the forward direction:
 | Navigation | README indexes, related-document lists and stage routers                        |
 
 Stages 02 and 03 are temporary, so a durable document links only to their stage
-root, `README.md` or `AGENTS.md`, without an anchor.
+root, `README.md` or `AGENTS.md`, without an anchor. Stage 90 evidence may link
+into them.
 `scripts/validation/validate-cross-links.mjs` refuses other links into them.
 
 ###### Diagram Rules

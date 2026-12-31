@@ -1,10 +1,10 @@
 ---
 title: "배포 Runbook"
-version: "2.4.5"
+version: "2.7.0"
 type: "operation/runbook"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-28"
+updated: "2026-12-31"
 artifact_id: "RUN-0003"
 layer: "operations"
 scope:
@@ -97,6 +97,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Next Owner
 
+공개 사이트가 열리지 않거나, 잘못된 내용이나 비공개 정보가 공개되었거나, 배포를 되돌려야 하면 사고다. 에이전트는 바로 운영자에게 알리고, 운영자가 사고를 선언하면 `incident-response-commander`가 [사고 기록](../04.incidents/README.md)을 시작한다.
+
 배포 실패나 불확실한 승인은 운영자와 `devops-engineer`에게 비밀 없는 실행 식별자와 오류 요약, 필요한 원격 복구 조건으로 전달한다.
 branch protection 변경, artifact 삭제, 교정 배포는 각각 별도 보호 작업이므로 추가 승인 없이 진행하지 않는다.
 
@@ -104,7 +106,7 @@ branch protection 변경, artifact 삭제, 교정 배포는 각각 별도 보호
 
 1. 승인이나 workflow 검증이 불확실하면 병합과 수동 실행을 멈춘다.
 2. 실패 시 비밀 없는 실행 식별자와 오류 요약을 보존한다. 권한을 넓히거나 secret을 추가해 우회하지 않는다.
-3. 배포를 되돌릴 때는 원인 커밋을 되돌리는 PR을 `main`에 병합해 다시 빌드·배포한다.
+3. 배포를 되돌릴 때는 원인 커밋을 되돌리는 PR을 `main`에 병합해 다시 빌드·배포한다. 코드와 설정은 `hotfix/*` 브랜치에서, 발행한 글과 그 자산은 `publication/revert-<slug>` 브랜치에서 되돌린다. 글을 되돌리는 PR은 운영자의 지시로 에이전트가 열 수 있고 발행 PR의 검사와 운영자의 병합을 거친다. 다음 발행이 되살리지 않도록 원본 저장소도 고친다. 되돌려도 내용은 공개된 Git 이력에 남는다. 비밀 값이면 운영자가 바로 폐기하고, 이력을 지우는 일은 보호 작업이므로 운영자가 따로 정한다.
 4. 디자인 시스템 갱신이 필요한 경우 [GDE-0001](../01.guides/0001-design-system-usage.md)의 갱신 절차에 따라 버전을 올리고 그 절차의 검사를 실행한다.
 
 ## 적용과 확인

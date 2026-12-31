@@ -141,7 +141,6 @@ function semanticClassForPath(filePath) {
     return "incident";
   if (filePath.startsWith("docs/05.operations/")) return "operations";
   if (filePath.startsWith("docs/90.references/")) return "reference";
-  if (filePath.startsWith("docs/98.archive/")) return "archive";
   if (filePath.startsWith("docs/99.templates/")) return "template";
   return filePath.startsWith("docs/") ? "documentation" : null;
 }

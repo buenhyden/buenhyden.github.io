@@ -1,6 +1,6 @@
 ---
 title: "Agent Scope and Ownership Policy"
-version: "5.1.4"
+version: "5.3.0"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
@@ -46,7 +46,7 @@ the path.
 | Scope          | Typical paths                                                                                                                                                                                                                                        | Focus                                                                      | Constraint                                                                                   |
 | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- |
 | Governance     | `AGENTS.md`, `CLAUDE.md`, `RTK.md`, `.claude/**`, `.codex/**`, `.agents/**`, `scripts/validation/**`, `scripts/ops/**`, `scripts/setup/**`, `scripts/lib/runtime/**`                                                                                 | Agent entries, policies, Roles, Skills, provider bindings and their checks | Changes keep the Stage 99 forms and pass the agent-import check                              |
-| Product        | `PRODUCT.md`, `docs/01.requirements/**`                                                                                                                                                                                                              | What readers get from the blog and its acceptance                          | Product changes start from a Requirement                                                     |
+| Product        | `PRODUCT.md`, `docs/01.requirements/**`                                                                                                                                                                                                              | What readers get from the blog and its acceptance                          | A durable product change starts from a Requirement                                           |
 | Architecture   | `docs/02.architecture/**`, `docs/00.workspace/02.architecture/**`                                                                                                                                                                                    | Site structure, decisions and their records                                | A structural change records its decision                                                     |
 | Documentation  | `docs/**`                                                                                                                                                                                                                                            | Governed documents and their lifecycle                                     | Every document follows its Registry profile                                                  |
 | Metadata       | `docs/99.templates/**`, `config/schemas/**`, `config/templates/**`                                                                                                                                                                                   | Document shapes, templates and JSON schemas                                | A profile and its template change together                                                   |
@@ -67,7 +67,9 @@ Product primary for what a page must do. `PRODUCT.md` is Product-primary.
 `content/**` holds no working-root entry file, because the site build reads
 every Markdown file under it as a published post. Published posts, their assets
 under `public/images/content/`, and `config/taxonomy/**` arrive together by a
-publication pull request; no Role here writes them. `publication-reviewer`,
+publication pull request; no Role here writes them, except the revert the
+deploy runbook (`RUN-0003`) of [Stage 05](../../docs/05.operations/README.md)
+describes. `publication-reviewer`,
 `content-package-auditor` and `public-boundary-guard` review such a pull
 request read-only, and a person merges it.
 

@@ -1,6 +1,6 @@
 ---
 title: "명세 패키지 색인"
-version: "2.22.0"
+version: "2.24.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -40,9 +40,15 @@ Task가 유일한 실행 기록이며 이 색인은 실행 상태를 복사하�
 
 ##### Paths
 
+Active Packages:
+
+| Path                                                           | Purpose                                                                      |
+| :------------------------------------------------------------- | :--------------------------------------------------------------------------- |
+| [0015-sdlc-walkthrough-fixes/](./0015-sdlc-walkthrough-fixes/) | SPEC-0015 — 문서만 읽고 일을 따라갈 때 멈추거나 추측해야 하는 곳을 없앱니다. |
+
 Retired Documents:
 
-| Identifier | Established                                                                                                                                                                                                                              | Current owner                                                                                                                                                                                                                                                                                          |
+| Identifier | Established                                                                                                                                                                                                                              | Current Owner                                                                                                                                                                                                                                                                                          |
 | :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | SPEC-0001  | Separation of the business site and `api/` Worker out of this repository into `hy-business.web`; completed and superseded by the standalone blog renewal on 2026-12-18                                                                   | `scripts/validation/validate-repository-boundary.mjs`, [WS-PRJ-0001](../00.workspace/01.project/0001-workspace.md), [PRODUCT.md](../../PRODUCT.md), and REQ-0006                                                                                                                                       |
 | SPEC-0002  | The document gate in pull request CI and the move of the site's product documents into this repository; completed and retired on 2026-12-16                                                                                              | `.github/workflows/ci.yml` job Document Governance Gate with the [quality policy](../00.workspace/04.quality/0002-quality.md); REQ-0006, WS-AD-0004, WS-AD-0005, WS-AD-0006, RUN-0003                                                                                                                  |
