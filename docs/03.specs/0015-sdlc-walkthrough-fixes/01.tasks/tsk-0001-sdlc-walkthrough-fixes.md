@@ -1,8 +1,8 @@
 ---
 title: "문서 절차의 빈칸 정리 실행"
-version: "0.6.0"
+version: "1.0.0"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "doc-governor"
 updated: "2026-12-31"
 artifact_id: "SPEC-0015-TSK-0001"
@@ -65,7 +65,7 @@ SPEC-0015의 실행, 증거, 수용 결정을 기록합니다. 리뷰어와 운�
 
 ##### Blockers and Decisions
 
-2026-12-31에 운영자가 Spec과 Plan을 승인했습니다. 막는 것은 없습니다.
+2026-12-31에 운영자가 Spec과 Plan을 승인했습니다. 같은 날 운영자가 PR #384의 변경 내용을 보고 커밋 `97fd8a02c1`의 병합을 승인했고, `cef0e1ffbc`로 `dev`에 병합됐습니다. 검토 댓글은 네트워크 오류로 병합 뒤에 올렸습니다. 막는 것은 없습니다.
 
 #### Verification Evidence
 
@@ -96,27 +96,36 @@ EV-0001부터 EV-0005까지는 초안 때의 `NOT_RUN` 행이며 EV-0008부터 E
 
 ##### Criterion Decisions
 
-| Criterion         | Intent    | Acceptance | Evidence                   | Decision | Accepted By | Current Owner | Reassigned To |
-| ----------------- | --------- | ---------- | -------------------------- | -------- | ----------- | ------------- | ------------- |
-| SPEC-0015-AC-0001 | undecided | pending    | SPEC-0015-TSK-0001-EV-0008 | none     | none        | doc-governor  | none          |
-| SPEC-0015-AC-0002 | undecided | pending    | SPEC-0015-TSK-0001-EV-0009 | none     | none        | doc-governor  | none          |
-| SPEC-0015-AC-0003 | undecided | pending    | SPEC-0015-TSK-0001-EV-0010 | none     | none        | doc-governor  | none          |
-| SPEC-0015-AC-0004 | undecided | pending    | SPEC-0015-TSK-0001-EV-0011 | none     | none        | doc-governor  | none          |
-| SPEC-0015-AC-0005 | undecided | pending    | SPEC-0015-TSK-0001-EV-0012 | none     | none        | doc-governor  | none          |
+| Criterion         | Intent | Acceptance | Evidence                   | Decision                                                                                                      | Accepted By | Current Owner      | Reassigned To |
+| ----------------- | ------ | ---------- | -------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------- | ------------------ | ------------- |
+| SPEC-0015-AC-0001 | accept | accepted   | SPEC-0015-TSK-0001-EV-0008 | operator 2026-12-31: "커밋 97fd8a02c1 기준으로 dev에 병합한 뒤, 다섯 기준을 수용한 것으로 로컬 브랜치에 기록" | operator    | SPEC-0015-TSK-0001 | none          |
+| SPEC-0015-AC-0002 | accept | accepted   | SPEC-0015-TSK-0001-EV-0009 | operator 2026-12-31: "커밋 97fd8a02c1 기준으로 dev에 병합한 뒤, 다섯 기준을 수용한 것으로 로컬 브랜치에 기록" | operator    | SPEC-0015-TSK-0001 | none          |
+| SPEC-0015-AC-0003 | accept | accepted   | SPEC-0015-TSK-0001-EV-0010 | operator 2026-12-31: "커밋 97fd8a02c1 기준으로 dev에 병합한 뒤, 다섯 기준을 수용한 것으로 로컬 브랜치에 기록" | operator    | SPEC-0015-TSK-0001 | none          |
+| SPEC-0015-AC-0004 | accept | accepted   | SPEC-0015-TSK-0001-EV-0011 | operator 2026-12-31: "커밋 97fd8a02c1 기준으로 dev에 병합한 뒤, 다섯 기준을 수용한 것으로 로컬 브랜치에 기록" | operator    | SPEC-0015-TSK-0001 | none          |
+| SPEC-0015-AC-0005 | accept | accepted   | SPEC-0015-TSK-0001-EV-0012 | operator 2026-12-31: "커밋 97fd8a02c1 기준으로 dev에 병합한 뒤, 다섯 기준을 수용한 것으로 로컬 브랜치에 기록" | operator    | SPEC-0015-TSK-0001 | none          |
 
 ##### Remaining Conditions
 
-운영자의 최종 diff 검토(SPEC-0015-CHK-0005)와 기준 다섯 개의 수용이 남아 있습니다. 소유자는 운영자입니다.
+- 운영자가 2026-12-31에 다섯 기준을 수용했습니다. 이 행은 이 기록을 담은 PR이 병합될 때 효력이 생깁니다.
+- 마지막에 고친 네 곳과 링크 문장 하나는 고친 뒤 다른 에이전트가 다시 읽지 않았습니다. 운영자에게 이 사실을 알린 뒤 수용을 받았습니다.
+- `devops-implementer`와 `agent-runtime-engineer`의 쓰기 범위에 Task가 없습니다. 운영자가 정합니다.
+- 앞머리의 `lifecycle` 칸을 설명하는 문서가 없습니다. 소유자는 `doc-governor`입니다.
 
 #### Handoff
 
 ##### Promotion Receipt
 
-이 Task가 묶음의 마지막 Task입니다. 완료할 때 Plan의 Promotion Map을 여기에 닫습니다.
+| Meaning                                            | Owner                                                                             | Disposition | Target            | Consumer Update                       | Verification            | Accepted By | Residual                 |
+| -------------------------------------------------- | --------------------------------------------------------------------------------- | ----------- | ----------------- | ------------------------------------- | ----------------------- | ----------- | ------------------------ |
+| 묶음이 필요한 변경과 필요 없는 변경                | [SDLC](../../../00.workspace/03.process/0001-sdlc.md)                             | promoted    | 커밋 `cef0e1ffbc` | Spec 양식과 역할 문서                 | `npm run validate:docs` | operator    | none                     |
+| 문서의 승인자, High 변경의 `dev` 병합 조건         | [승인 정책](../../../00.workspace/04.quality/0003-approval.md)                    | promoted    | 커밋 `cef0e1ffbc` | Git 정책과 PR 양식                    | `npm run validate:docs` | operator    | none                     |
+| 다시 검토하는 범위, 조사 자료와 묶음을 지우는 시점 | [문서 수명주기 정책](../../../00.workspace/03.process/0002-document-lifecycle.md) | promoted    | 커밋 `cef0e1ffbc` | 단계별 안내                           | `npm run validate:docs` | operator    | `lifecycle` 칸의 설명    |
+| 역할이 쓰는 경로와 멈추는 조건                     | [역할 안내](../../../../.agents/roles/README.md)                                  | promoted    | 커밋 `cef0e1ffbc` | 공급자별 역할 파일은 달라진 것이 없음 | `npm run validate:docs` | operator    | 두 역할의 Task 쓰기 범위 |
+| 사고의 기준과 선언하는 사람                        | [배포 절차](../../../05.operations/03.runbooks/0003-deploy.md)                    | promoted    | 커밋 `cef0e1ffbc` | 사고 색인과 역할 범위                 | `npm run validate:docs` | operator    | none                     |
 
 ##### Next Owner
 
-운영자가 최종 diff를 검토하고 기준을 수용하면 `doc-governor`가 승격 기록을 채우고 이 Task를 완료합니다.
+이 기록이 `dev`에 병합되면 `doc-governor`가 다음 PR에서 이 묶음을 지우고 명세 색인의 종료 목록에 적습니다.
 
 ## 적용과 확인
 
