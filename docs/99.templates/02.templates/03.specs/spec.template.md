@@ -51,11 +51,16 @@ the stage README and delete its body rather than treating execution evidence as 
 <!-- 작성 규칙: State the purpose of this one change and the value it
      gives. Link each upstream Requirement this Spec makes concrete, by its
      full qualified ID and current document link; say so when no durable
-     Requirement applies. Name a Stage 02 design by its ID only, because the
-     link check refuses a link to that stage. Cite a superseded or retired
+     Requirement applies. Cite a superseded or retired
      document by its ID and current owner in prose. -->
 
 {{GOAL}}
+
+##### Design
+
+<!-- 작성 안내: 설계가 필요한지 답한다. 필요하면 design.md를 링크하고 쓰는 결정의 번호를 적는다. 다른 묶음의 설계를 쓰면 그 번호 SPEC-####-DESIGN-0001만 적는다. 필요 없으면 None:과 이유를 적는다. 기준은 아키텍처 정책의 Decision Test다. -->
+
+{{DESIGN_ANSWER}}
 
 #### Behavior Contract
 

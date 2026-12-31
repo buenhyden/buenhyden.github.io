@@ -7203,6 +7203,252 @@
       }
     },
     {
+      "id": "sdlc/design",
+      "priority": 500,
+      "enforcement": "semantic-enforced",
+      "format": "markdown",
+      "match": {
+        "path_regexes": ["^docs/03\\.specs/[0-9]{4}-[^/]+/design\\.md$"],
+        "frontmatter_types": [],
+        "readme_profiles": []
+      },
+      "frontmatter": {
+        "required": [
+          "title",
+          "version",
+          "type",
+          "status",
+          "owner",
+          "updated",
+          "artifact_id",
+          "layer",
+          "parent_ids"
+        ],
+        "optional": ["supersedes", "superseded_by"],
+        "forbidden": ["stage", "spec_id"],
+        "order": [
+          "title",
+          "version",
+          "type",
+          "status",
+          "owner",
+          "updated",
+          "artifact_id",
+          "parent_ids",
+          "layer",
+          "supersedes",
+          "superseded_by"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in-review",
+              "approved",
+              "cancelled",
+              "superseded"
+            ]
+          },
+          "artifact_id": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string",
+            "format": "date"
+          },
+          "version": {
+            "type": "string",
+            "format": "semver",
+            "default": "0.1.0"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["sdlc/design"]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string",
+            "enum": ["specs"]
+          },
+          "supersedes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "superseded_by": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "parent_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "mode": "document"
+      },
+      "sections": {
+        "required": [
+          "Context and Boundaries",
+          "Structure",
+          "Runtime Behavior",
+          "Quality Scenarios",
+          "Decisions and Adoption"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "order": [
+          "Context and Boundaries",
+          "Structure",
+          "Runtime Behavior",
+          "Quality Scenarios",
+          "Decisions and Adoption"
+        ]
+      },
+      "lifecycle": {
+        "allowed": [
+          "draft",
+          "in-review",
+          "approved",
+          "cancelled",
+          "superseded"
+        ],
+        "entry": ["draft", "in-review", "approved"],
+        "transitions": [
+          {
+            "from": "draft",
+            "to": "in-review"
+          },
+          {
+            "from": "in-review",
+            "to": "approved"
+          },
+          {
+            "from": "in-review",
+            "to": "draft"
+          },
+          {
+            "from": "draft",
+            "to": "approved"
+          },
+          {
+            "from": "draft",
+            "to": "cancelled"
+          },
+          {
+            "from": "draft",
+            "to": "superseded"
+          },
+          {
+            "from": "in-review",
+            "to": "cancelled"
+          },
+          {
+            "from": "in-review",
+            "to": "superseded"
+          },
+          {
+            "from": "approved",
+            "to": "cancelled"
+          },
+          {
+            "from": "approved",
+            "to": "superseded"
+          },
+          {
+            "from": "approved",
+            "to": "in-review"
+          }
+        ],
+        "semantics": {
+          "approved": ["approved"],
+          "implementing": [],
+          "terminal": ["cancelled", "superseded"],
+          "completed": []
+        }
+      },
+      "identity": {
+        "mode": "stable",
+        "artifact_pattern": "^SPEC-[0-9]{4}-DESIGN-[0-9]{4}$",
+        "path_ordinal_parity": true,
+        "no_reuse": true,
+        "derivation": {
+          "kind": "path-template",
+          "package": {
+            "path_regex": "^docs/03\\.specs/(?<package>[0-9]{4})-[^/]+/design\\.md$",
+            "artifact_template": "SPEC-{package}-DESIGN-0001"
+          }
+        }
+      },
+      "template": "docs/99.templates/02.templates/03.specs/design.template.md",
+      "retention": {
+        "mode": "git-history-only",
+        "unit": "package",
+        "dispositions": {
+          "cancelled": "retired",
+          "superseded": "superseded",
+          "completed": "completed"
+        }
+      },
+      "language": {
+        "prose": "en"
+      },
+      "definition": {
+        "role": "Design",
+        "purpose": "Choose the structure that realizes one Spec and say why.",
+        "responsibility": "Owns the boundaries, structure, runtime behavior, quality trade-offs and decisions of a change that is not implemented yet.",
+        "non_goals": [
+          "Work order and Task state.",
+          "Structure that already exists."
+        ],
+        "policy_refs": [
+          "docs/00.workspace/03.process/0005-architecture.md",
+          "docs/00.workspace/03.process/0002-document-lifecycle.md"
+        ],
+        "vocabulary_refs": ["TERM-CONTRACT", "TERM-PROMOTION"],
+        "applicability": "docs/03.specs/####-*/design.md, when the Spec needs a design.",
+        "relationships": [
+          "structural: parent_ids names its Spec",
+          "promotion: its outcome moves to the current owners the Plan's Promotion Map names"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/registry.json",
+          "scripts/lib/docs/package-coherence.mjs",
+          "scripts/lib/docs/task-execution-state.mjs",
+          "scripts/validation/validate-document-profiles.mjs",
+          "docs/99.templates/02.templates/03.specs/design.template.md"
+        ]
+      },
+      "common_document": {
+        "kind": "architecture-description",
+        "output": "document",
+        "lifecycle_source": "status",
+        "lifecycle_map": {
+          "draft": "draft",
+          "in-review": "draft",
+          "approved": "active",
+          "cancelled": null,
+          "superseded": "deprecated"
+        }
+      }
+    },
+    {
       "id": "sdlc/plan",
       "priority": 500,
       "enforcement": "semantic-enforced",
@@ -9953,6 +10199,26 @@
                 "content": "부모 요구와 가치 중 Consumers에 해당하는 사실·규칙만 기록",
                 "required_content": [
                   "부모 요구와 가치 중 Consumers에 해당하는 사실·규칙만 기록에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": ["FORM-STRUCTURE", "FORM-CONTENT-REVIEW"],
+                "children": []
+              },
+              {
+                "section_id": "spec.intent.3",
+                "level": 3,
+                "parent_id": "spec.intent",
+                "title": "Design",
+                "order": 3,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "설계가 필요한지에 대한 답",
+                "required_content": [
+                  "design.md 링크와 쓰는 결정의 번호, 다른 묶음의 설계 번호, 또는 None:과 이유를 적는다."
                 ],
                 "prohibited_content": [
                   "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",

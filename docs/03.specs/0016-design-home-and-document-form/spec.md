@@ -1,6 +1,6 @@
 ---
 title: "설계의 자리와 문서 형식 통일"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "architect"
@@ -47,6 +47,10 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 ##### Goal
 
 설계와 그것을 만드는 Spec을 한곳에서 승인하고 함께 지우게 합니다. 지금은 단계가 달라 승인, 갱신, 제거를 두 곳에서 맞춰야 하고, 설계가 필요했는지 답하는 자리도 없습니다. 문서의 언어와 상태도 규칙과 실제가 다릅니다. 이 변경이 구체화하는 사이트 요구사항은 없습니다.
+
+##### Design
+
+None: `design.md`의 양식이 이 묶음에서 생기므로, 새 문서 종류를 만드는 설계의 선택은 아래 표에 적었습니다.
 
 #### Behavior Contract
 
@@ -147,7 +151,7 @@ Persistence: flow-forward-with-history. 오래 남을 의미는 완료 전에 �
 
 ### 적용 방법
 
-[Plan](plan.md)의 순서대로 적용합니다. 이 묶음은 새 양식이 생기기 전에 쓰므로 `design.md`가 없고, 새 문서 종류를 만드는 설계의 선택을 이 Spec에 적었습니다. `Design` 답은 다음 묶음부터 요구합니다.
+[Plan](plan.md)의 순서대로 적용합니다. `Design` 답은 양식이 생기는 때부터 모든 Spec에 요구합니다.
 
 ### 확인 기준
 

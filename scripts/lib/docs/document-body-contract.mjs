@@ -938,7 +938,7 @@ function validateUnfilledAuthorship(parsed, sourcePath) {
       unfilled = true;
     if (
       node.type === "html" &&
-      /<!--\s*(?:Author prompt|작성 규칙):/iu.test(node.value)
+      /<!--\s*(?:Author prompt|작성 안내|작성 규칙):/iu.test(node.value)
     )
       unfilled = true;
     for (const child of node.children ?? []) visit(child);

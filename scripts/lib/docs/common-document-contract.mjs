@@ -359,7 +359,7 @@ export function validateCommonDocument(
       if (node.type === "code" || node.type === "inlineCode") return;
       if (
         node.type === "html" &&
-        /<!--\s*(?:작성 규칙|Author prompt):/iu.test(node.value)
+        /<!--\s*(?:작성 규칙|작성 안내|Author prompt):/iu.test(node.value)
       )
         report(
           "Authored documents must remove template authoring instructions",
