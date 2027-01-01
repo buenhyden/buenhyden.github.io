@@ -1,6 +1,6 @@
 ---
 title: "네이티브 스택 진단, Zero-Bloat 슬림화 후보 및 124개 항목 추적 매트릭스"
-version: "0.4.1"
+version: "0.4.2"
 type: "reference/audit"
 status: "draft"
 owner: "doc-governor"
@@ -58,7 +58,7 @@ scope:
 | ZB-04      | 중복 정책 및 일회성 임시 폴더 정리     | `docs/00.workspace/03.process/0006-git-workflow.md`는 PR #388(`3ac1c9b`)에서 `0004-git.md`로 통합·은퇴 완료. 로컬 일회성 임시 폴더(`.workspace-tmp/` 등)는 작업 종료 시 삭제 필수                                                                                                             | Resolved / Partial | 세션 소유 임시 폴더(`.workspace-tmp/` 및 일회성 감사 임시 폴더)를 작업 종료 시 완전 삭제     | `doc-governor`           | `validate-cross-links.mjs` PASS 및 세션 임시 폴더 0건                               |
 | ZB-05      | 124개 원본 항목 1:1 전수 추적 매트릭스 | `m0001`~`m0006`에 걸쳐 공통 #1~#3, AI Agent #1~#67+확장, CI/CD #1~#6, QA #1~#4, SDLC #1~#5, 정책 #1~#3+클린업, 문서화 #1~#18 전 항목의 현황·갭·조치 소유자를 누락 없이 매핑 완료                                                                                                              | Complete           | 아래 1:1 추적 표를 후속 Spec·PR 구현 체크리스트의 기준선으로 활용                            | `doc-governor`           | 124개 항목 누락 0건                                                                 |
 
-- 근거 시점: 초기 기준선 2027-01-01(`feat/windows-portability-and-policy-sync` `3ac1c9b`), Phase 2A 갱신 행(`ZB-02`, `ZB-03`, 마스터 표 관련 행) 2027-01-02(`feat/phase2a-zero-bloat-and-model-routing`).
+- 근거 시점: 초기 기준선 2027-01-01(`3ac1c9b`), CI·보안·커버리지·야간 배치 해소 2027-01-01(PR #389 `a141aa6887`), Zero-Bloat 프루닝·모델 정렬 해소 2027-01-02(PR #390 `bfc9d57b91`), Stage 00 전 문서 한글 정렬 및 구조 차이 3건 확정 2027-01-02(`docs/stage00-d2a-korean-alignment`).
 
 ##### Conflicts and Gaps
 
@@ -66,7 +66,7 @@ scope:
 
 | 영역              | 원본 항목 번호                                                                                                               | 현재 판정                | 담당 감사 문서 및 Finding ID                              | 구현 구분 (공통 코어 vs 로컬 특이)                                                                      |
 | :---------------- | :--------------------------------------------------------------------------------------------------------------------------- | :----------------------- | :-------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
-| 워크스페이스 공통 | #1 (`00.workspace` vs `.agents` 분리)                                                                                        | Partial                  | `m0001` `COM-01`                                          | 로컬 언어 정렬 즉시 + 공통 코어 동기화                                                                  |
+| 워크스페이스 공통 | #1 (`00.workspace` vs `.agents` 분리)                                                                                        | Resolved                 | `m0001` `COM-01`                                          | Stage 00 전 문서 한국어 정렬 완료 + `.agents/` 영어 표면 분리 유지                                      |
 | 워크스페이스 공통 | #2 (문서 중복·상충 정리, `.gitattributes`/`.gitignore`)                                                                      | Resolved (PR #388)       | `m0001` `COM-02`                                          | 로컬 완료 (`31b4f99` + `3ac1c9b` `0004-git.md` 통합)                                                    |
 | 워크스페이스 공통 | #3 (`.workspace-tmp`/`.workspace-memory`/`.workspace-sessions` + 폴더 삭제)                                                  | Gap                      | `m0001` `COM-03`                                          | `.gitignore` 즉시 반영 + 공통 3대 폴더 코어 동기화                                                      |
 | AI Agent          | #1 (공통 `workspace-memory` 9대 대상)                                                                                        | Partial                  | `m0002` `AI-01`                                           | 영문화 완료(`7940313`) + 공통 9대 승격 게이트 동기화                                                    |
@@ -83,12 +83,12 @@ scope:
 | AI Agent          | #22, #23, #46, #64, #65 (병렬 worktree, 동시성 상한, 다중 예산 상한, 원자 Task 8대 필드, 독립 검수)                          | Gap                      | `m0002` `AI-08`, `m0003` `AI-45`/`AI-64`                  | `0004-git.md` worktree 규약 반영 완료(`3ac1c9b`) + 후속 런타임 가드                                     |
 | AI Agent          | #29, #30, #31 (Claude / Codex / Antigravity 네이티브 최신화)                                                                 | Partial (대부분 완료)    | `m0002` `AI-10`                                           | 로컬 즉시 완료(`31b4f99`, `1feaa6c`, `7940313`) + 모델 프로필 최종 정렬                                 |
 | AI Agent          | #33, #34 (`doc-hygiene-auditor`, `template-feedback`, 템플릿 전용 스킬 경계)                                                 | Met                      | `m0002` `AI-11`                                           | `docs-upkeep` 정식 명칭 유지·`doc-hygiene-auditor` 별칭 명시 완료, `template-feedback` #34 충족         |
-| AI Agent          | #58, #59 (네이티브 `verify:fast` 단일 검증 & 저소음 테스트 분리)                                                             | Gap                      | `m0003` `AI-58`                                           | 로컬 즉시 구현 (`package.json` `verify:fast`)                                                           |
-| CI/CD             | #1~#6 (AI-Native CI, QA/Commit 거버넌스, 티어드 실행, 중복 방지, 보안·야간 배치)                                             | Partial / Gap            | `m0004` `CI-01`~`CI-04`                                   | 로컬 즉시 구현 (`gitleaks`/`zizmor`/`actionlint`, 야간 배치)                                            |
-| QA & TEST         | #1~#4 (커버리지 전략·PR Diff Coverage, 중복 방지, 5대 시점, 도메인 특화 QA)                                                  | Partial / Gap            | `m0004` `QA-01`~`QA-03`                                   | 로컬 즉시 구현 (`@vitest/coverage-v8`, Diff Coverage 80%, 야간 배치)                                    |
-| 개발 및 SDLC      | #1~#5 (브랜치·워크트리, SDD+TDD+리뷰, 통합 리뷰, 병목 제거, `docs/` SDLC)                                                    | Partial / Resolved       | `m0005` `SDLC-01`~`SDLC-03`                               | `0004-git.md` 단일화 완료(`3ac1c9b`), `verify:fast` 즉시 구현                                           |
-| 정책              | #1~#3 + 임시 폴더 삭제 (시크릿, `High`/`Critical` 0일 즉시 예외, 파일명, 임시 폴더 삭제)                                     | Partial / Gap            | `m0005` `POL-01`~`POL-03`                                 | 로컬 즉시 구현 (`check-security-advisories.mjs`, `0001-maintenance.md`)                                 |
-| 문서화            | #1~#18 (`docs/` 트리, `02.architecture` 폐지 확인, Stage 99 템플릿·Lifecycle·언어·Header·링크·다이어그램)                    | Partial / Met            | `m0006` `DOC-01`~`DOC-09`                                 | `02.architecture` 폐지(`5339b17763`)·언어 정렬(`3ac1c9b`) 완료, 구조 차이 3건 운영자 조율               |
+| AI Agent          | #58, #59 (네이티브 `verify:fast` 단일 검증 & 저소음 테스트 분리)                                                             | Resolved (PR #389)       | `m0003` `AI-58`                                           | 로컬 구현 완료 (`package.json` `verify:fast`, `a141aa6887`)                                             |
+| CI/CD             | #1~#6 (AI-Native CI, QA/Commit 거버넌스, 티어드 실행, 중복 방지, 보안·야간 배치)                                             | Resolved (PR #389)       | `m0004` `CI-01`~`CI-04`                                   | 로컬 구현 완료 (`run-security-scanners.mjs` SHA-256 핀 스캐너, 야간 크론, `a141aa6887`)                 |
+| QA & TEST         | #1~#4 (커버리지 전략·PR Diff Coverage, 중복 방지, 5대 시점, 도메인 특화 QA)                                                  | Resolved (PR #389)       | `m0004` `QA-01`~`QA-03`                                   | 로컬 구현 완료 (`@vitest/coverage-v8`, Diff Coverage 80%, 야간 배치, `a141aa6887`)                      |
+| 개발 및 SDLC      | #1~#5 (브랜치·워크트리, SDD+TDD+리뷰, 통합 리뷰, 병목 제거, `docs/` SDLC)                                                    | Resolved (PR #388+#389)  | `m0005` `SDLC-01`~`SDLC-03`                               | `0004-git.md` 단일화(`3ac1c9b`) 및 `verify:fast`(`a141aa6887`) 완료                                     |
+| 정책              | #1~#3 + 임시 폴더 삭제 (시크릿, `High`/`Critical` 0일 즉시 예외, 파일명, 임시 폴더 삭제)                                     | Resolved (PR #389)       | `m0005` `POL-01`~`POL-03`                                 | 로컬 구현 완료 (`check-security-advisories.mjs`, `0001-maintenance.md`, `a141aa6887`)                   |
+| 문서화            | #1~#18 (`docs/` 트리, `02.architecture` 폐지 확인, Stage 99 템플릿·Lifecycle·언어·Header·링크·다이어그램)                    | Partial (원자 Task 잔여) | `m0006` `DOC-01`~`DOC-09`                                 | `02.architecture` 폐지(`5339b17763`), Stage 00 전 문서 한글화 및 구조 차이 3건 유지 확정; `DOC-03` 대기 |
 
 #### Actions
 
@@ -100,13 +100,13 @@ scope:
 
 ##### Acceptance Conditions
 
-- 로컬 개선(`0004-git.md` 통합, `verify:fast`, CI 보안·PR Diff 커버리지·야간 배치, `high`/`critical` 보안 0일 우회 게이트)과 후속 런타임 과제를 Node 26 ESM 네이티브로 구현·검증 완료해야 합니다.
+- 로컬 개선(`0004-git.md` 통합, `verify:fast`, CI 보안·PR Diff 커버리지·야간 배치, `high`/`critical` 0일 우회 게이트, Zero-Bloat 프루닝, Stage 00 전 문서 한글 정렬) 검증을 유지하며, 남은 공통 코어 과제(`COM-03`, `AI-01`~`AI-09`, `DOC-03`)는 후속 공통 표준 동기화 PR에서 Node 26 ESM 네이티브로 구현·검증합니다.
 
 ## 적용과 확인
 
 ### 적용 방법
 
-본 문서의 슬림화 항목(`ZB-02`, `ZB-03`)과 로컬 CI·보안·커버리지·야간 배치(`CI-01`~`CI-04`, `QA-01`~`QA-03`, `POL-01`~`POL-03`, `AI-58`)는 구현 완료되었으며, 남은 공통 코어 항목(`m0002`/`m0003`)은 후속 공통 표준 동기화 PR에서 Node 26 ESM 네이티브로 반영합니다.
+본 문서의 로컬 워크스트림(`ZB-02`, `ZB-03`, `COM-01`, `DOC-06`, `CI-01`~`CI-04`, `QA-01`~`QA-03`, `POL-01`~`POL-03`, `AI-58`) 및 구조 차이 3건(`m0006` `DOC-02`/`04`/`07`) 유지 확정은 완료되었습니다. 남은 공통 코어 항목(`m0001` `COM-03`, `m0002`/`m0003`, `m0006` `DOC-03`)은 후속 공통 표준 동기화 PR에서 Node 26 ESM 네이티브로 반영합니다.
 
 ### 확인 기준
 
