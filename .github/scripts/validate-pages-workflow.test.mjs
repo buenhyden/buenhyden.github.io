@@ -322,13 +322,38 @@ test("the contract workflow runs these tests and the checker on main PRs only", 
   assert.match(contract, /^ {2}pull_request:\n {4}branches:\n {6}- main$/m);
   assert.match(contract, /^permissions:\n {2}contents: read$/m);
   assert.doesNotMatch(contract, /^ {2}push:/m);
+  for (const m of contract.matchAll(/uses:\s*([^\s#]+)/g))
+    assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
 });
 
 test("the CI workflow routes non-duplicated 4-way tiers across dev and main, reads no secret and pins its actions", () => {
   const ci = read(path.resolve(scriptDir, "../workflows/ci.yml"));
-  assert.doesNotMatch(ci, /secrets\./);
+  const pkg = JSON.parse(read(path.resolve(scriptDir, "../../package.json")));
+  assert.doesNotMatch(ci, /\bsecrets\b\s*[.[]/);
   assert.doesNotMatch(ci, /pull_request_target/);
-  assert.match(ci, /^permissions:\n {2}contents: read\n {2}packages: read$/m);
+  assert.match(ci, /^permissions: \{\}\s*$/m);
+  const ciJobs = extractJobBlocks(ci);
+  assert.match(
+    ciJobs.get("changes") ?? "",
+    /^ {4}permissions:\n {6}contents: read\s*$/m,
+  );
+  assert.match(
+    ciJobs.get("security_and_lint") ?? "",
+    /^ {4}permissions:\n {6}contents: read\s*$/m,
+  );
+  assert.match(ciJobs.get("ci") ?? "", /^ {4}permissions: \{\}\s*$/m);
+  for (const jobName of [
+    "commit_and_boundary",
+    "content_contracts",
+    "code",
+    "documents",
+    "release_verification",
+  ]) {
+    assert.match(
+      ciJobs.get(jobName) ?? "",
+      /^ {4}permissions:\n {6}contents: read\n {6}packages: read\s*$/m,
+    );
+  }
   assert.match(ci, /branches: \[main, dev\]/);
   // Without `edited`, a pull request moved from dev to main keeps its dev result.
   for (const workflow of [ci, read(contractPath)])
@@ -336,8 +361,16 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
       workflow,
       /^ {4}types: \[opened, synchronize, reopened, edited\]$/m,
     );
-  for (const m of ci.matchAll(/uses:\s*([^\s#]+)/g))
-    assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
+  const ciUses = [...ci.matchAll(/uses:\s*([^\s#]+)/g)].map((m) => m[1]);
+  assert.ok(ciUses.length > 0);
+  for (const use of ciUses)
+    assert.match(use, /^actions\/[^@\s]+@[a-f0-9]{40}$/);
+  assert.match(ci, /\n {2}security_and_lint:\n/);
+  assert.match(
+    ci,
+    /node scripts\/audit\/run-security-scanners\.mjs --mode pr --base "\$\{BASE_SHA\}"/,
+  );
+  assert.match(ci, /\[\[ "\$\{SECURITY_AND_LINT\}" == "success" \]\]/);
   // A run that skips this job blocks the merge, even after `ci` passed before.
   assert.match(ci, /\n {4}name: ci\n[\s\S]*\n {4}if: always\(\)\n/);
   assert.doesNotMatch(ci, /github\.event\.(?:action|changes)/);
@@ -376,7 +409,7 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   );
   assert.equal(
     ci.split("BASE_SHA: ${{ needs.changes.outputs.base_sha }}").length - 1,
-    2,
+    4,
   );
   assert.match(ci, /npm run format:check/);
   assert.match(
@@ -384,8 +417,15 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
     /HEAD_REPO: \$\{\{ github\.event\.pull_request\.head\.repo\.full_name \}\}/,
     "a fork's dev branch must not pass as a promotion",
   );
-  assert.match(ci, /npm run test:unit/);
-  assert.match(ci, /npm run test:integration/);
+  assert.match(ci, /npm run test:coverage/);
+  assert.match(
+    ci,
+    /node scripts\/audit\/check-diff-coverage\.mjs --base "\$\{BASE_SHA\}"/,
+  );
+  assert.match(
+    pkg.scripts["test:coverage"],
+    /tests\/unit tests\/integration \.agents\/skills --coverage/,
+  );
   assert.equal(
     ci.split("npm run validate:config-contracts").length - 1,
     1,
@@ -408,6 +448,54 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
     /^\s*npm run prebuild\s*$/m,
     "ci.yml must not invoke npm run prebuild explicitly before npm run build",
   );
+});
+
+test("the nightly security and regression workflow enforces least privilege, full SHA pins, and advisory gate", () => {
+  const nightly = read(
+    path.resolve(scriptDir, "../workflows/nightly-security-and-regression.yml"),
+  );
+  assert.match(nightly, /^permissions: \{\}\s*$/m);
+  assert.doesNotMatch(nightly, /\bsecrets\b\s*[.[]/);
+  assert.doesNotMatch(nightly, /pull_request_target/);
+  assert.doesNotMatch(nightly, /^ {4}inputs:/m);
+  assert.match(nightly, /^ {2}schedule:\n(?: {4}#.*\n)* {4}- cron: /m);
+  assert.match(nightly, /^ {2}workflow_dispatch:\s*$/m);
+  const nightlyJobs = extractJobBlocks(nightly);
+  assert.deepEqual(
+    [...nightlyJobs.keys()],
+    ["security_audit", "governance_and_regression"],
+  );
+  assert.match(
+    nightlyJobs.get("security_audit") ?? "",
+    /^ {4}permissions:\n {6}contents: read\s*$/m,
+  );
+  assert.match(
+    nightlyJobs.get("governance_and_regression") ?? "",
+    /^ {4}permissions:\n {6}contents: read\n {6}packages: read\s*$/m,
+  );
+  assert.equal((nightly.match(/persist-credentials: false/g) ?? []).length, 2);
+  assert.match(
+    nightly,
+    /node scripts\/audit\/check-security-advisories\.mjs --run/,
+  );
+  assert.match(
+    nightly,
+    /node scripts\/audit\/run-security-scanners\.mjs --mode full/,
+  );
+  const nightlyUses = [...nightly.matchAll(/uses:\s*([^\s#]+)/g)].map(
+    (m) => m[1],
+  );
+  assert.ok(nightlyUses.length > 0);
+  for (const use of nightlyUses)
+    assert.match(use, /^actions\/[^@\s]+@[a-f0-9]{40}$/);
+  const curls = [
+    ...nightly.replace(/\\\n\s*/g, " ").matchAll(/curl\b[^\n]*/g),
+  ].map((m) => m[0]);
+  assert.ok(curls.length > 0);
+  for (const call of curls) {
+    assert.doesNotMatch(call, /\s(-L|--location)\b/);
+    assert.match(call, /--max-time/);
+  }
 });
 
 test("only a publication pull request leaves out the story matrix", () => {

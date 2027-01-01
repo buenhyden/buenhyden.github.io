@@ -26,5 +26,12 @@ export default defineConfig({
     ],
     exclude: ["tests/e2e/**"],
     globals: true,
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "json", "json-summary"],
+      reportsDirectory: "coverage",
+      include: ["src/**/*.{ts,tsx}", "scripts/**/*.mjs"],
+      exclude: ["src/generated/**", "**/*.d.ts", "**/*.test.*"],
+    },
   },
 });
