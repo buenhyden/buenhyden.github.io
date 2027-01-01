@@ -141,6 +141,40 @@ jobs:
             git show -s --format='%B' "${sha}" | COMMIT_MESSAGE_AUTHOR="${author}" npx --no-install commitlint
           done < <(git rev-list --no-merges "${BASE_SHA}..HEAD")
 
+  security_and_lint:
+    name: Security & Workflow Lint
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        # actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          show-progress: false
+
+      - name: Scan for leaked secrets with gitleaks
+        # gitleaks/gitleaks-action@v3.0.0
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Audit GitHub Actions workflows with zizmor
+        # zizmorcore/zizmor-action@v0.10.0
+        uses: zizmorcore/zizmor-action@1e39f8d373aa54ec2f761ee0c382a90848d21b38
+        with:
+          advanced-security: false
+          annotations: true
+          online-audits: false
+
+      - name: Lint GitHub Actions YAML with actionlint
+        # raven-actions/actionlint@v2.3.0
+        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816
+
   content_contracts:
     name: Content, Structure & Corpus Contracts
     needs: changes
@@ -193,7 +227,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 1
+          fetch-depth: 0
           show-progress: false
 
       - name: Setup Node
@@ -214,14 +248,24 @@ jobs:
           NODE_AUTH_TOKEN: ${{ github.token }}
         run: npm ci --no-audit --no-fund
 
-      - name: Lint, Typecheck, Unit & Integration Tests
+      - name: Lint, Typecheck, Unit & Integration Tests with Coverage
         if: needs.changes.outputs.app_code == 'true'
         run: |
           set -euo pipefail
           npm run lint
           npm run typecheck
-          npm run test:unit
-          npm run test:integration
+          npm run test:coverage
+
+      - name: Check PR diff line coverage
+        if: needs.changes.outputs.app_code == 'true'
+        shell: bash
+        env:
+          BASE_SHA: ${{ needs.changes.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
+            node scripts/audit/check-diff-coverage.mjs --base "${BASE_SHA}"
+          fi
 
       - name: Workflow policy contract tests (dev integration)
         if: needs.changes.outputs.workflows == 'true' && needs.changes.outputs.target_branch != 'main'
@@ -357,6 +401,7 @@ jobs:
       [
         changes,
         commit_and_boundary,
+        security_and_lint,
         content_contracts,
         code,
         documents,
@@ -372,6 +417,7 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           APP_CODE: ${{ needs.changes.outputs.app_code }}
           COMMIT_AND_BOUNDARY: ${{ needs.commit_and_boundary.result }}
+          SECURITY_AND_LINT: ${{ needs.security_and_lint.result }}
           CONTENT_CONTRACTS: ${{ needs.content_contracts.result }}
           CODE: ${{ needs.code.result }}
           DOCUMENTS: ${{ needs.documents.result }}
@@ -382,6 +428,7 @@ jobs:
           # Without an answer from the classifier every check below is skipped.
           [[ "${APP_CODE}" == "true" || "${APP_CODE}" == "false" ]]
           [[ "${COMMIT_AND_BOUNDARY}" == "success" ]]
+          [[ "${SECURITY_AND_LINT}" == "success" ]]
           for result in "${CONTENT_CONTRACTS}" "${CODE}" "${DOCUMENTS}" "${RELEASE_VERIFICATION}"; do
             [[ "${result}" == "success" || "${result}" == "skipped" ]]
           done

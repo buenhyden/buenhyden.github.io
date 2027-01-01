@@ -1,0 +1,128 @@
+---
+name: Nightly Security and Regression
+
+# Scheduled nightly security, governance, contract, and live-site regression checks.
+# Runs with zero repository secrets and default-deny permissions.
+# Dependency advisory gate enforces 0-day immediate remediation on high/critical
+# (or CVSS >= 7.0) advisories (automerge: false) while keeping 7/14-day cooldown
+# for low/moderate updates.
+on:
+  schedule:
+    # 03:00 KST daily (18:00 UTC)
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: nightly-security-and-regression-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  security_audit:
+    name: Security Advisories, Secrets & Workflow Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        # actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          show-progress: false
+
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: ".nvmrc"
+          package-manager-cache: false
+
+      - name: Check lockfile advisories (high/critical 0-day bypass gate)
+        shell: bash
+        run: node scripts/audit/check-security-advisories.mjs --run
+
+      - name: Scan full repository with gitleaks
+        # gitleaks/gitleaks-action@v3.0.0
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Audit GitHub Actions workflows with zizmor
+        # zizmorcore/zizmor-action@v0.10.0
+        uses: zizmorcore/zizmor-action@1e39f8d373aa54ec2f761ee0c382a90848d21b38
+        with:
+          advanced-security: false
+          annotations: true
+          online-audits: false
+
+      - name: Lint GitHub Actions YAML with actionlint
+        # raven-actions/actionlint@v2.3.0
+        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816
+
+  governance_and_regression:
+    name: Governance, Corpus Contracts & Live Health
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout
+        # actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          show-progress: false
+
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: ".nvmrc"
+          package-manager-cache: false
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@buenhyden"
+
+      - name: Install dependencies
+        shell: bash
+        env:
+          HUSKY: "0"
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate public boundary, documents, links, and agent contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run validate:boundary
+          npm run validate:docs
+          node scripts/validation/validate-cross-links.mjs
+          node scripts/validation/validate-document-diagrams.mjs
+          node scripts/validation/validate-agent-imports.mjs
+          node scripts/validation/audit-metadata-revision.mjs
+
+      - name: Run corpus and workflow contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run test:contracts
+          npm run test:workflows
+
+      - name: Check live public site health
+        shell: bash
+        run: |
+          set -euo pipefail
+          SITE_URL="https://buenhyden.github.io"
+          for route in "/" "/ko/" "/en/" "/sitemap.xml" "/rss.ko.xml" "/rss.en.xml"; do
+            STATUS="$(curl --fail --silent --show-error \
+              --connect-timeout 10 --max-time 30 \
+              -H "Cache-Control: no-cache" \
+              --output /dev/null \
+              --write-out "%{http_code}" "${SITE_URL}${route}")"
+            [[ "${STATUS}" == "200" ]]
+          done

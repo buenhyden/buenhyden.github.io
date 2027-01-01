@@ -1,6 +1,6 @@
 ---
 title: "검증 Runbook"
-version: "2.8.2"
+version: "2.9.0"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
@@ -70,7 +70,8 @@ Environment:
 
    | 관심사                    | 검사 명령                                                                                                                                                                                                                                                        |
    | :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | TypeScript·React·DS 코드  | `npm run lint` (`oxlint`, `hy-ds-guard --platform web`, `hy-ds-css ... --check`), `npm run typecheck`, `npm run test:unit`, `npm run test:integration`                                                                                                           |
+   | 에이전트 쾌속 사전 검증   | `npm run verify:fast` (`format:check`, `lint`, `typecheck`, `validate:boundary`, 빠른 단위 테스트 `--reporter=dot`)                                                                                                                                              |
+   | TypeScript·React·DS 코드  | `npm run lint` (`oxlint`, `hy-ds-guard --platform web`, `hy-ds-css ... --check`), `npm run typecheck`, `npm run test:coverage` (단위+통합+스킬 1회 커버리지), `node scripts/audit/check-diff-coverage.mjs --base <40자리-SHA>`                                   |
    | 디자인 시스템 CSS 목록    | `npm run ds:css` (`src/app/design-system.txt` 재생성 후 `npm run lint`로 동기화 확인)                                                                                                                                                                            |
    | 콘텐츠·분류·구조·코퍼스   | `npm run validate:config-contracts`, `npm run test:contracts`                                                                                                                                                                                                    |
    | 초안 차단·저장소 경계     | `npm run validate:config-contracts`, `npm run validate:boundary`                                                                                                                                                                                                 |
@@ -109,9 +110,11 @@ Environment:
 
 의존성 감사:
 
-의존성 조사가 필요하면 `npm run audit:deps`를 실행한다. 현재 lockfile만 감사하며 설치나 자동 수정을
-하지 않는다. 종료 코드와 심각도별 건수를 기록하며, 명령이 실행되었다는 사실을 취약점이 없다는
-PASS로 읽지 않는다.
+의존성 조사가 필요하면 `node scripts/audit/check-security-advisories.mjs --run`(또는 `npm run audit:deps`)을
+실행한다. 현재 lockfile만 감사하며 설치나 자동 수정을 하지 않는다. `high`/`critical`(또는 CVSS `>= 7.0`)
+취약점은 즉시 실패(0일 우회 업데이트 필요, `automerge: false`)로 보고하고, `low`/`moderate`는 일반 쿨다운
+권고로 출력한다. 종료 코드와 심각도별 건수를 기록하며, 명령이 실행되었다는 사실을 취약점이 없다는 PASS로
+읽지 않는다.
 
 #### 실패 처리 및 예외 기준
 
