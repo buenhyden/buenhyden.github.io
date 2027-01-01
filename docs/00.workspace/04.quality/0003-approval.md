@@ -1,6 +1,6 @@
 ---
 title: "승인 및 보호 작업 정책"
-version: "2.10.1"
+version: "2.10.2"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -45,7 +45,7 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | Merge to `dev`         | 검토된 `feature/*` PR의 `dev` 통합 브랜치 병합                                           | Fast Integration Tier(`ci`) 통과 후 승인된 작업 범위에서 허용; [품질 정책](0002-quality.md#review-evidence-grades)의 High 등급은 운영자의 최종 Diff 검토 대기 |
 | Merge to `main`        | `dev -> main` 승격 PR, `hotfix/*` PR, `publication/*` PR의 `main` 병합                   | Release/Promotion Tier(`ci` 및 `validate`) 통과 후 운영자의 명시적 승인 필요(GitHub Pages 배포 유발)                                                          |
 | Release and deployment | Release Please PR의 `dev` 병합 또는 수동 Pages 배포 트리거                               | 해당 릴리스 또는 배포에 대한 운영자의 명시적 승인 필요                                                                                                        |
-| Protected state        | 토큰·시크릿, 브랜치 보호 규칙, 저장소 설정 변경, 파괴적 삭제                             | 운영자의 정확한 범위 지정 승인 및 최소 권한 처리 필수                                                                                                         |
+| Protected state        | 토큰·시크릿, 브랜치 보호 규칙, 저장소 설정 변경, 삭제                                    | 운영자의 정확한 범위 지정 승인 및 최소 권한 처리 필수                                                                                                         |
 
 조사 승인은 구현 승인이 아니며, 구현 승인은 병합·릴리스·배포 승인이 아닙니다. 포괄적인 계획 문서는 명시하지 않은 보호 작업을 자동으로 허가하지 않습니다.
 

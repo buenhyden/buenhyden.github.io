@@ -1,6 +1,6 @@
 ---
 title: "문서 수명주기 정책"
-version: "4.12.1"
+version: "4.12.2"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -51,7 +51,7 @@ Stage 01, 03, 05, 90의 거버넌스 문서에 적용됩니다. Stage 00과 Stag
 
 ##### Maintenance
 
-메타데이터는 프로필의 상태 전이 그래프를 따릅니다. `approved` 상태의 Spec·Plan·Requirement 또는 `active` 상태의 아키텍처 기술서·Stage 05 Guide/Runbook/Policy의 의미를 변경할 때는 `in-review`로 되돌려 새 승인을 받아야 합니다. 해당 Requirement를 연결한 진행 중 Spec도 함께 `in-review`로 전환됩니다. 그 변경을 명시한 Spec의 승인이 곧 새 승인이 되며 대상 문서는 `active`를 유지할 수 있습니다. Stage 00 정책의 의미 역시 다른 경로로 임의 변경하지 않습니다.
+메타데이터는 프로필의 상태 전이 그래프를 따릅니다. `approved` 상태의 Spec·Plan·Requirement 또는 `active` 상태의 아키텍처 기술서·Stage 05 Guide/Runbook/Policy의 의미를 변경할 때는 `in-review`로 되돌려 새 승인을 받아야 합니다. 해당 Requirement를 연결한 진행 중 Spec도 함께 `in-review`로 전환됩니다. 그 변경을 명시한 Spec의 승인이 곧 새 승인이 되어 대상 문서는 `active`를 유지하며, Stage 00 정책의 의미는 그 밖의 어떤 경로로도 변경하지 않습니다.
 문구·포맷 교정은 현행 상태를 유지하며, 비교 검토를 통과해 [아키텍처 승격](#architecture-promotion)을 받은 기준선 기술서도 현행 상태를 유지합니다. `version`, `updated` 및 영향받는 단계 `README.md`는 같은 변경에서 함께 갱신합니다.
 
 승인된 Spec 또는 Plan이 `in-review`로 돌아갈 때는 다음 순서를 따릅니다:
@@ -147,7 +147,7 @@ Spec 패키지는 수용 행이 병합 전까지 제안 상태이므로 수용�
 
 1. 그 통제를 소유하는 정책(사유와 기각 대안 포함).
 2. 되돌리기 어렵거나, 여러 구성 요소를 묶거나, 신뢰 경계를 보호하거나, 서로 의존하는 부분을 가지는 결정은 `WS-ADR-####`.
-3. 그 밖의 결정은 기준선 기술서의 `현행 결정(Decisions in force)` 표 한 행(선택, 사유, 기각 대안, 재검토 시점).
+3. 그 밖의 결정은 기준선 기술서의 현행 결정(`Decisions in force`) 표 한 행(선택, 사유, 기각 대안, 재검토 시점).
 
 서술은 아래 세 질문에 모두 `예`일 때만 승격하며, 기각 대안은 뒤의 두 질문만 충족하면 됩니다:
 
