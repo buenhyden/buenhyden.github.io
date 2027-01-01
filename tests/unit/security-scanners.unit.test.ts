@@ -45,6 +45,9 @@ describe("SHA-256-pinned CI security scanners", () => {
     expect(() => parseScannerArgs(["--mode", "invalid"])).toThrow(
       "Unsupported --mode",
     );
+    expect(() => parseScannerArgs(["--mode"])).toThrow("Missing value");
+    expect(() => parseScannerArgs(["--base"])).toThrow("Missing value");
+    expect(() => parseScannerArgs(["--bogus"])).toThrow("Unknown argument");
 
     const prCmds = buildScannerCommands({
       binDir: "/bin",
@@ -172,6 +175,7 @@ describe("SHA-256-pinned CI security scanners", () => {
       expect(okCode).toBe(0);
       expect(readFileSync(summaryFile, "utf8")).toContain("PASS");
 
+      const errors: string[] = [];
       const failCode = await runSecurityScannersCli({
         argv: ["--mode", "full"],
         platform: "linux",
@@ -183,11 +187,14 @@ describe("SHA-256-pinned CI security scanners", () => {
           writeFileSync(path.join(dest, "gitleaks"), "bin");
         },
         execCommand: (_cmd: string) =>
-          ({ status: _cmd.includes("zizmor") ? 1 : 0 }) as never,
+          (_cmd.includes("actionlint")
+            ? { error: new Error("EACCES") }
+            : { status: _cmd.includes("zizmor") ? 1 : 0 }) as never,
         log: () => {},
-        error: () => {},
+        error: (m) => errors.push(m),
       });
       expect(failCode).toBe(1);
+      expect(errors[0]).toContain("EACCES");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

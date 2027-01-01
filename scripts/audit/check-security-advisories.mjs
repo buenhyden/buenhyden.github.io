@@ -14,33 +14,51 @@ import path from "node:path";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
 const BLOCKING_SEVERITIES = new Set(["high", "critical"]);
+const SEVERITY_KEYS = ["info", "low", "moderate", "high", "critical"];
 
-function maxCvssForVulnerability(vuln) {
-  let maxScore = 0;
-  const via = Array.isArray(vuln?.via) ? vuln.via : [];
-  for (const item of via) {
-    const score = Number(item?.cvss?.score ?? 0);
-    if (Number.isFinite(score) && score > maxScore) maxScore = score;
-  }
-  return maxScore;
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-function advisoryTitles(vuln) {
+function sanitizeCell(text) {
+  return String(text ?? "")
+    .replace(/\r?\n/gu, " ")
+    .replace(/\|/gu, "\\|")
+    .trim();
+}
+
+function collectViaInfo(pkgName, vulns, visited = new Set()) {
+  if (visited.has(pkgName)) return { maxCvss: 0, titles: [] };
+  visited.add(pkgName);
+  const vuln = vulns[pkgName];
   const via = Array.isArray(vuln?.via) ? vuln.via : [];
+  let maxCvss = 0;
   const titles = [];
+
   for (const item of via) {
-    if (typeof item === "object" && item !== null && item.title) {
-      titles.push(String(item.title));
+    if (typeof item === "string") {
+      if (item in vulns) {
+        const nested = collectViaInfo(item, vulns, visited);
+        if (nested.maxCvss > maxCvss) maxCvss = nested.maxCvss;
+        titles.push(...nested.titles);
+      }
+      continue;
+    }
+    if (isPlainObject(item)) {
+      const score = Number(item?.cvss?.score ?? 0);
+      if (Number.isFinite(score) && score > maxCvss) maxCvss = score;
+      if (item.title) titles.push(sanitizeCell(item.title));
     }
   }
-  return [...new Set(titles)];
+  return { maxCvss, titles: [...new Set(titles)] };
 }
 
 /**
- * Evaluate parsed `npm audit --package-lock-only --json` output.
+ * Evaluate parsed `npm audit --package-lock-only --json` v2 output (fail-closed
+ * on missing/malformed structure).
  */
 export function evaluateAuditReport(report) {
-  if (!report || typeof report !== "object") {
+  if (!isPlainObject(report)) {
     throw new Error("Invalid npm audit JSON report.");
   }
   if (report.error) {
@@ -48,28 +66,39 @@ export function evaluateAuditReport(report) {
       `npm audit returned an error: ${report.error.summary ?? JSON.stringify(report.error)}`,
     );
   }
-  const vulns = report.vulnerabilities ?? {};
-  const meta = report.metadata?.vulnerabilities ?? {};
-  const counts = {
-    info: Number(meta.info ?? 0),
-    low: Number(meta.low ?? 0),
-    moderate: Number(meta.moderate ?? 0),
-    high: Number(meta.high ?? 0),
-    critical: Number(meta.critical ?? 0),
-  };
+  if (
+    !isPlainObject(report.vulnerabilities) ||
+    !isPlainObject(report.metadata?.vulnerabilities)
+  ) {
+    throw new Error(
+      "Malformed npm audit v2 report: missing vulnerabilities or metadata.vulnerabilities map.",
+    );
+  }
+  const vulns = report.vulnerabilities;
+  const meta = report.metadata.vulnerabilities;
+  const counts = {};
+  for (const key of SEVERITY_KEYS) {
+    const value = meta[key];
+    if (!Number.isInteger(value) || value < 0) {
+      throw new Error(
+        `Malformed npm audit metadata count for ${key}: ${String(value)}`,
+      );
+    }
+    counts[key] = value;
+  }
 
   const blocking = [];
   const cooldownAdvisory = [];
   for (const [pkg, details] of Object.entries(vulns)) {
     const severity = String(details?.severity ?? "unknown").toLowerCase();
-    const cvss = maxCvssForVulnerability(details);
+    const { maxCvss: cvss, titles } = collectViaInfo(pkg, vulns);
     const entry = {
       package: pkg,
       severity,
       cvss,
       isDirect: Boolean(details?.isDirect),
       fixAvailable: Boolean(details?.fixAvailable),
-      titles: advisoryTitles(details),
+      titles,
     };
     if (BLOCKING_SEVERITIES.has(severity) || cvss >= 7.0) {
       blocking.push(entry);
@@ -78,7 +107,6 @@ export function evaluateAuditReport(report) {
     }
   }
 
-  // Also fail if metadata reports high/critical even when vulnerability map is omitted.
   const passed =
     blocking.length === 0 && counts.high === 0 && counts.critical === 0;
 
@@ -109,7 +137,7 @@ export function formatAuditSummary(result) {
     );
     for (const item of result.blocking) {
       lines.push(
-        `| \`${item.package}\` | \`${item.severity}\` | ${item.cvss ? item.cvss.toFixed(1) : "-"} | ${item.isDirect ? "yes" : "no"} | ${item.fixAvailable ? "yes" : "no"} | ${item.titles.join("; ") || "-"} |`,
+        `| \`${sanitizeCell(item.package)}\` | \`${sanitizeCell(item.severity)}\` | ${item.cvss ? item.cvss.toFixed(1) : "-"} | ${item.isDirect ? "yes" : "no"} | ${item.fixAvailable ? "yes" : "no"} | ${item.titles.join("; ") || "-"} |`,
       );
     }
   }
@@ -126,10 +154,18 @@ export function parseAdvisoryArgs(argv, repoRoot = REPO_ROOT) {
   let run = false;
   let inputFile = "";
   for (let i = 0; i < argv.length; i += 1) {
-    if (argv[i] === "--run") run = true;
-    else if (argv[i] === "--input" && argv[i + 1]) {
-      inputFile = path.resolve(repoRoot, argv[i + 1]);
+    const flag = argv[i];
+    if (flag === "--run") {
+      run = true;
+    } else if (flag === "--input") {
+      const value = argv[i + 1];
+      if (!value || value.startsWith("--")) {
+        throw new Error("Missing value for --input");
+      }
+      inputFile = path.resolve(repoRoot, value);
       i += 1;
+    } else {
+      throw new Error(`Unknown argument: ${flag}`);
     }
   }
   return { run, inputFile };
@@ -174,7 +210,13 @@ export function runSecurityAdvisoriesCli({
   log = console.log,
   error = console.error,
 } = {}) {
-  const args = parseAdvisoryArgs(argv, repoRoot);
+  let args;
+  try {
+    args = parseAdvisoryArgs(argv, repoRoot);
+  } catch (err) {
+    error(err.message);
+    return 2;
+  }
   const report = JSON.parse(readJson(args));
   const result = evaluateAuditReport(report);
   const summary = formatAuditSummary(result);

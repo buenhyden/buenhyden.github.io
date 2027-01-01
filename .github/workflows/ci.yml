@@ -20,9 +20,7 @@ on:
     types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  packages: read
+permissions: {}
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
@@ -33,6 +31,8 @@ jobs:
     name: Classify changes and target tier
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     outputs:
       app_code: ${{ steps.classify.outputs.app_code }}
       content_config: ${{ steps.classify.outputs.content_config }}
@@ -76,6 +76,9 @@ jobs:
     needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -176,6 +179,9 @@ jobs:
     if: needs.changes.outputs.is_promotion != 'true' && (needs.changes.outputs.content_config == 'true' || needs.changes.outputs.pins == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -216,6 +222,9 @@ jobs:
     if: (needs.changes.outputs.app_code == 'true' || needs.changes.outputs.workflows == 'true') && needs.changes.outputs.is_promotion != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -272,6 +281,9 @@ jobs:
     if: needs.changes.outputs.docs_gov == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -332,6 +344,9 @@ jobs:
     if: (needs.changes.outputs.target_branch == 'main' || github.event.pull_request.user.login == 'dependabot[bot]') && (needs.changes.outputs.site == 'true' || needs.changes.outputs.content_config == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -405,6 +420,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    permissions: {}
     steps:
       - name: Require every selected check to pass
         shell: bash

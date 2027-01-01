@@ -105,10 +105,14 @@ jobs:
           set -euo pipefail
           SITE_URL="https://buenhyden.github.io"
           for route in "/" "/ko/" "/en/" "/sitemap.xml" "/rss.ko.xml" "/rss.en.xml"; do
-            STATUS="$(curl --fail --silent --show-error \
+            STATUS="$(curl --silent --show-error \
+              --retry 2 --retry-delay 5 \
               --connect-timeout 10 --max-time 30 \
               -H "Cache-Control: no-cache" \
               --output /dev/null \
               --write-out "%{http_code}" "${SITE_URL}${route}")"
-            [[ "${STATUS}" == "200" ]]
+            if [[ "${STATUS}" != "200" ]]; then
+              echo "::error::Live site health check failed for ${SITE_URL}${route} (HTTP ${STATUS})"
+              exit 1
+            fi
           done

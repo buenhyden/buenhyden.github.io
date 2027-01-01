@@ -53,12 +53,22 @@ export function parseScannerArgs(argv) {
   let mode = "full";
   let base = "";
   for (let i = 0; i < argv.length; i += 1) {
-    if (argv[i] === "--mode" && argv[i + 1]) {
-      mode = argv[i + 1];
+    const flag = argv[i];
+    const value = argv[i + 1];
+    if (flag === "--mode") {
+      if (!value || value.startsWith("--")) {
+        throw new Error("Missing value for --mode");
+      }
+      mode = value;
       i += 1;
-    } else if (argv[i] === "--base" && argv[i + 1]) {
-      base = argv[i + 1];
+    } else if (flag === "--base") {
+      if (value === undefined || value.startsWith("--")) {
+        throw new Error("Missing value for --base");
+      }
+      base = value;
       i += 1;
+    } else {
+      throw new Error(`Unknown argument: ${flag}`);
     }
   }
   if (mode !== "pr" && mode !== "full") {
@@ -200,6 +210,9 @@ export async function runSecurityScannersCli({
     for (const item of commands) {
       log(`Running ${item.name}...`);
       const outcome = execCommand(item.command, item.args, repoRoot);
+      if (outcome?.error) {
+        error(`${item.name} failed to execute: ${outcome.error.message}`);
+      }
       const exitCode = outcome?.error ? 1 : (outcome?.status ?? 1);
       results.push({ name: item.name, passed: exitCode === 0, exitCode });
     }

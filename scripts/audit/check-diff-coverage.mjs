@@ -15,6 +15,7 @@ import { sanitizedGitEnv } from "../lib/git/git-env.mjs";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
 const COVERABLE_PATH = /^(?:src\/.+\.tsx?|scripts\/.+\.mjs)$/u;
 const EXCLUDED_PATH = /^src\/generated\/|\.d\.ts$|\.test\.[cm]?[jt]sx?$/u;
+const HUNK_HEADER = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/u;
 
 export function normalizeRepoRelativePath(filePath, repoRoot = REPO_ROOT) {
   const normalizedRoot = String(repoRoot ?? "")
@@ -43,18 +44,26 @@ export function isCoverableSourcePath(relativePath) {
 export function parseChangedLinesFromDiff(diffText) {
   const changedByFile = new Map();
   let currentFile = null;
+  let inHeader = false;
   for (const rawLine of String(diffText ?? "").split(/\r?\n/u)) {
-    if (rawLine.startsWith("+++ b/")) {
-      currentFile = rawLine.slice("+++ b/".length).trim();
-      continue;
-    }
-    if (rawLine.startsWith("+++ /dev/null")) {
+    if (rawLine.startsWith("diff --git ")) {
       currentFile = null;
+      inHeader = true;
       continue;
     }
-    if (!currentFile || !rawLine.startsWith("@@ ")) continue;
-    const match = /\+(\d+)(?:,(\d+))?/u.exec(rawLine);
-    if (!match) continue;
+    if (inHeader) {
+      if (rawLine.startsWith("+++ b/")) {
+        currentFile = rawLine.slice("+++ b/".length).trim();
+        continue;
+      }
+      if (rawLine.startsWith("+++ /dev/null")) {
+        currentFile = null;
+        continue;
+      }
+    }
+    const match = HUNK_HEADER.exec(rawLine);
+    if (!match || !currentFile) continue;
+    inHeader = false;
     const start = Number.parseInt(match[1], 10);
     const count = match[2] === undefined ? 1 : Number.parseInt(match[2], 10);
     if (count === 0) continue;
@@ -71,7 +80,10 @@ export function parseChangedLinesFromDiff(diffText) {
 }
 
 /**
- * Compute executable line hit counts for one file from an Istanbul coverage entry.
+ * Compute executable line hit counts for one file from an Istanbul coverage
+ * entry, mapping each statement strictly to its `start.line` (matching
+ * `istanbul-lib-coverage`'s `getLineCoverage()`) so enclosing compound
+ * statements never mask uncovered inner branch statements.
  */
 export function lineHitCounts(fileCoverage) {
   const hitsByLine = new Map();
@@ -79,14 +91,10 @@ export function lineHitCounts(fileCoverage) {
   const counts = fileCoverage?.s ?? {};
   for (const [id, location] of Object.entries(statementMap)) {
     const startLine = location?.start?.line;
-    const endLine = location?.end?.line ?? startLine;
-    if (!Number.isInteger(startLine) || !Number.isInteger(endLine)) continue;
+    if (!Number.isInteger(startLine)) continue;
     const hit = Number(counts[id] ?? 0);
-    // Mark statement start line authoritatively; also span short multi-line statements.
-    for (let line = startLine; line <= endLine; line += 1) {
-      const prev = hitsByLine.get(line);
-      hitsByLine.set(line, prev === undefined ? hit : Math.max(prev, hit));
-    }
+    const prev = hitsByLine.get(startLine);
+    hitsByLine.set(startLine, prev === undefined ? hit : Math.max(prev, hit));
   }
   return hitsByLine;
 }
@@ -198,15 +206,28 @@ export function parseDiffCoverageArgs(argv, repoRoot = REPO_ROOT) {
   let coverageFile = path.join(repoRoot, "coverage", "coverage-final.json");
   let threshold = 80;
   for (let i = 0; i < argv.length; i += 1) {
-    if (argv[i] === "--base" && argv[i + 1]) {
-      base = argv[i + 1];
+    const flag = argv[i];
+    const value = argv[i + 1];
+    if (flag === "--base") {
+      if (!value || value.startsWith("--")) {
+        throw new Error("Missing value for --base");
+      }
+      base = value;
       i += 1;
-    } else if (argv[i] === "--coverage" && argv[i + 1]) {
-      coverageFile = path.resolve(repoRoot, argv[i + 1]);
+    } else if (flag === "--coverage") {
+      if (!value || value.startsWith("--")) {
+        throw new Error("Missing value for --coverage");
+      }
+      coverageFile = path.resolve(repoRoot, value);
       i += 1;
-    } else if (argv[i] === "--threshold" && argv[i + 1]) {
-      threshold = Number(argv[i + 1]);
+    } else if (flag === "--threshold") {
+      if (!value || value.startsWith("--")) {
+        throw new Error("Missing value for --threshold");
+      }
+      threshold = Number(value);
       i += 1;
+    } else {
+      throw new Error(`Unknown argument: ${flag}`);
     }
   }
   return { base, coverageFile, threshold };
@@ -223,6 +244,12 @@ export function runDiffCoverageCli({
         [
           "-C",
           repoRoot,
+          "-c",
+          "core.quotepath=false",
+          "-c",
+          "diff.noprefix=false",
+          "-c",
+          "diff.mnemonicPrefix=false",
           "diff",
           "-U0",
           "--no-color",
@@ -241,10 +268,14 @@ export function runDiffCoverageCli({
   log = console.log,
   error = console.error,
 } = {}) {
-  const { base, coverageFile, threshold } = parseDiffCoverageArgs(
-    argv,
-    repoRoot,
-  );
+  let parsed;
+  try {
+    parsed = parseDiffCoverageArgs(argv, repoRoot);
+  } catch (err) {
+    error(err.message);
+    return 2;
+  }
+  const { base, coverageFile, threshold } = parsed;
   if (!Number.isFinite(threshold) || threshold < 0 || threshold > 100) {
     error(`Invalid --threshold value: ${threshold}`);
     return 2;

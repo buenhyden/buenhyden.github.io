@@ -97,11 +97,73 @@ describe("dependency security advisory gate", () => {
     expect(summary).toContain("7.5");
   });
 
-  it("throws on malformed or error npm audit responses", () => {
+  it("resolves transitive via string references, enforces exact 6.9 vs 7.0 CVSS boundary, and escapes table cells", () => {
+    const result = evaluateAuditReport({
+      vulnerabilities: {
+        "direct-app-dep": {
+          severity: "moderate",
+          isDirect: true,
+          fixAvailable: true,
+          via: ["leaf-high-cvss"],
+        },
+        "leaf-high-cvss": {
+          severity: "moderate",
+          isDirect: false,
+          fixAvailable: true,
+          via: [{ title: "Cell | Pipe\nTitle", cvss: { score: 7.0 } }],
+        },
+        "below-boundary": {
+          severity: "moderate",
+          isDirect: false,
+          fixAvailable: true,
+          via: [{ title: "Borderline", cvss: { score: 6.9 } }],
+        },
+      },
+      metadata: {
+        vulnerabilities: {
+          info: 0,
+          low: 0,
+          moderate: 3,
+          high: 0,
+          critical: 0,
+        },
+      },
+    });
+    expect(result.passed).toBe(false);
+    expect(result.blocking.map((b) => b.package)).toEqual([
+      "direct-app-dep",
+      "leaf-high-cvss",
+    ]);
+    expect(result.cooldownAdvisory.map((c) => c.package)).toEqual([
+      "below-boundary",
+    ]);
+    const summary = formatAuditSummary(result);
+    expect(summary).toContain("Cell \\| Pipe Title");
+  });
+
+  it("fails closed on malformed, empty, or error npm audit responses and unknown CLI flags", () => {
     expect(() => evaluateAuditReport(null)).toThrow("Invalid npm audit JSON");
+    expect(() => evaluateAuditReport({})).toThrow("Malformed npm audit v2");
+    expect(() =>
+      evaluateAuditReport({ statusCode: 503, message: "Service Unavailable" }),
+    ).toThrow("Malformed npm audit v2");
     expect(() =>
       evaluateAuditReport({ error: { summary: "Registry unreachable" } }),
     ).toThrow("Registry unreachable");
+    expect(
+      runSecurityAdvisoriesCli({
+        argv: ["--runs"],
+        log: () => {},
+        error: () => {},
+      }),
+    ).toBe(2);
+    expect(
+      runSecurityAdvisoriesCli({
+        argv: ["--input"],
+        log: () => {},
+        error: () => {},
+      }),
+    ).toBe(2);
   });
 
   it("reads --input files, writes step summaries, and returns exit 1 on blocking advisories", () => {

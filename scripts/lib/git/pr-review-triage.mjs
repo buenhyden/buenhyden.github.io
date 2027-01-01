@@ -101,6 +101,8 @@ export const HIGH_RISK_EXACT_PATHS = new Set([
   ".npmrc",
   ".nvmrc",
   "scripts/audit/verify-static-export.mjs",
+  "scripts/audit/check-security-advisories.mjs",
+  "scripts/audit/run-security-scanners.mjs",
   "scripts/validate/validate-config-contracts.mjs",
   "scripts/validation/validate-repository-boundary.mjs",
 ]);

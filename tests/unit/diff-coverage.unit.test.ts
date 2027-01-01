@@ -25,6 +25,7 @@ describe("PR diff line coverage gate", () => {
       "-deleted only",
       "@@ -30 +31 @@",
       "+single line",
+      "+ ++ b/src/lib/spoofed.ts",
       "diff --git a/src/lib/removed.ts b/src/lib/removed.ts",
       "--- a/src/lib/removed.ts",
       "+++ /dev/null",
@@ -36,7 +37,29 @@ describe("PR diff line coverage gate", () => {
     expect([...(parsed.get("src/lib/sample.ts") ?? [])]).toEqual([
       11, 12, 13, 31,
     ]);
+    expect(parsed.has("src/lib/spoofed.ts")).toBe(false);
     expect(parsed.has("src/lib/removed.ts")).toBe(false);
+  });
+
+  it("never lets an executed enclosing compound statement mask uncovered inner branch statements", () => {
+    const coverageMap = {
+      "/repo/src/lib/branch.ts": {
+        statementMap: {
+          "0": { start: { line: 10 }, end: { line: 20 } },
+          "1": { start: { line: 12 }, end: { line: 12 } },
+        },
+        s: { "0": 1, "1": 0 },
+      },
+    };
+    const res = evaluateDiffCoverage({
+      changedLinesByFile: new Map([["src/lib/branch.ts", new Set([10, 12])]]),
+      coverageMap,
+      repoRoot: "/repo",
+      threshold: 80,
+    });
+    expect(res.passed).toBe(false);
+    expect(res.pct).toBe(50);
+    expect(res.fileReports[0]?.uncoveredLines).toEqual([12]);
   });
 
   it("filters coverable source files and excludes generated, type, and test files", () => {
@@ -117,6 +140,24 @@ describe("PR diff line coverage gate", () => {
 
       expect(
         runDiffCoverageCli({
+          argv: ["--base-sha", sha],
+          repoRoot: dir,
+          log: (m) => logs.push(m),
+          error: (m) => errors.push(m),
+        }),
+      ).toBe(2);
+
+      expect(
+        runDiffCoverageCli({
+          argv: ["--base"],
+          repoRoot: dir,
+          log: (m) => logs.push(m),
+          error: (m) => errors.push(m),
+        }),
+      ).toBe(2);
+
+      expect(
+        runDiffCoverageCli({
           argv: ["--threshold", "120"],
           repoRoot: dir,
           log: (m) => logs.push(m),
@@ -157,8 +198,10 @@ describe("PR diff line coverage gate", () => {
         }),
       );
       const diff = [
+        "diff --git a/src/a.ts b/src/a.ts",
         "+++ b/src/a.ts",
         "@@ -0,0 +1,2 @@",
+        "diff --git a/src/untracked.ts b/src/untracked.ts",
         "+++ b/src/untracked.ts",
         "@@ -0,0 +1,1 @@",
       ].join("\n");
