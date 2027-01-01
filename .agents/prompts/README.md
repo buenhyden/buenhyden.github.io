@@ -1,10 +1,10 @@
 ---
 title: "공통 프롬프트 계약"
-version: "2.1.0"
+version: "2.1.1"
 type: "common/stage-readme"
 status: "active"
-owner: "prompt-engineer"
-updated: "2026-12-23"
+owner: "agent-runtime-engineer"
+updated: "2027-01-02"
 scope:
   subject: "workspace"
   layer: "workspace"

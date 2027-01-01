@@ -1,10 +1,10 @@
 ---
 title: "performance-analyst — Performance Analyst"
-version: "1.6.1"
+version: "1.6.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-PERFORMANCE-ANALYST"
 scope:
   subject: "workspace"
@@ -68,7 +68,7 @@ Apply the Performance Analyst responsibilities below as the authoritative contra
 - **From Style Inspector**: Receive list of high-complexity functions
 - **From Security Analyst**: Receive performance impact of security measures
 - **To Architecture Reviewer**: Deliver architecture-level performance bottlenecks
-- **To Review Synthesizer**: Deliver performance review results
+- **To Code Reviewer**: Deliver performance review results for synthesis
 
 #### Hard Stops
 
@@ -87,7 +87,7 @@ Apply the Performance Analyst responsibilities below as the authoritative contra
 
 Return the `handoff:performance-review` structured artifact to the
 orchestrator, and onward to `architecture-reviewer` for architecture-level
-bottlenecks and to `review-synthesizer` for the consolidated verdict.
+bottlenecks and to `code-reviewer` for the consolidated verdict.
 
 Every finding names a file and a line, quantifies its impact, and states its
 trade-off. A finding that could not be quantified is labelled as inferred from

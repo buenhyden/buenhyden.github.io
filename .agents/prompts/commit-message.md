@@ -1,10 +1,10 @@
 ---
 title: "Commit Message Contract"
-version: "1.2.0"
+version: "1.2.1"
 type: "governance/prompt-contract"
 status: "active"
-owner: "prompt-engineer"
-updated: "2026-12-23"
+owner: "agent-runtime-engineer"
+updated: "2027-01-02"
 artifact_id: "GOV-PROMPT-COMMIT-MESSAGE"
 scope:
   subject: "workspace"

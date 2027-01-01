@@ -1,10 +1,10 @@
 ---
 title: "Skill 라이브러리"
-version: "2.9.0"
+version: "2.10.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2027-01-01"
+updated: "2027-01-02"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -54,29 +54,27 @@ Skill 본문의 승인·수용·증거·Task 같은 거버넌스 용어는
 실제 폴더로 이동해 확인합니다. 폴더 내부 자원·명명·메타데이터의 정확한 계약은
 [하네스 정책](../governance/harness.md)과 [Stage 99](../../docs/99.templates/README.md)가 소유합니다.
 
-| Path                                                                   | Purpose               |
-| :--------------------------------------------------------------------- | :-------------------- |
-| [code-reviewer/](./code-reviewer/)                                     | 활성 오케스트레이터   |
-| [fullstack-website/](./fullstack-website/)                             | 활성 오케스트레이터   |
-| [technical-writer/](./technical-writer/)                               | 활성 오케스트레이터   |
-| [test-automation/](./test-automation/)                                 | 활성 오케스트레이터   |
-| [content-package-audit/](./content-package-audit/)                     | 공개 콘텐츠·발행 지원 |
-| [public-boundary-check/](./public-boundary-check/)                     | 공개 콘텐츠·발행 지원 |
-| [publication-pull-request-review/](./publication-pull-request-review/) | 공개 콘텐츠·발행 지원 |
-| [static-export-verification/](./static-export-verification/)           | 공개 콘텐츠·발행 지원 |
-| [api-doc-standards/](./api-doc-standards/)                             | 문서·운영 지원        |
-| [code-example-patterns/](./code-example-patterns/)                     | 문서·운영 지원        |
-| [diagram-patterns/](./diagram-patterns/)                               | 문서·운영 지원        |
-| [information-architecture/](./information-architecture/)               | 문서·운영 지원        |
-| [docs-upkeep/](./docs-upkeep/)                                         | 문서·운영 지원        |
-| [template-feedback/](./template-feedback/)                             | 문서·운영 지원        |
-| [context-handoff-validation/](./context-handoff-validation/)           | 개발·QA·보안 지원     |
-| [api-security-checklist/](./api-security-checklist/)                   | 개발·QA·보안 지원     |
-| [component-patterns/](./component-patterns/)                           | 개발·QA·보안 지원     |
-| [mocking-strategy/](./mocking-strategy/)                               | 개발·QA·보안 지원     |
-| [refactoring-catalog/](./refactoring-catalog/)                         | 개발·QA·보안 지원     |
-| [test-design-patterns/](./test-design-patterns/)                       | 개발·QA·보안 지원     |
-| [vulnerability-patterns/](./vulnerability-patterns/)                   | 개발·QA·보안 지원     |
+| Path                                                                   | Purpose                                     |
+| :--------------------------------------------------------------------- | :------------------------------------------ |
+| [code-reviewer/](./code-reviewer/)                                     | 활성 오케스트레이터                         |
+| [fullstack-website/](./fullstack-website/)                             | 활성 오케스트레이터                         |
+| [technical-writer/](./technical-writer/)                               | 활성 오케스트레이터                         |
+| [test-automation/](./test-automation/)                                 | 활성 오케스트레이터                         |
+| [content-package-audit/](./content-package-audit/)                     | 공개 콘텐츠·발행 지원                       |
+| [public-boundary-check/](./public-boundary-check/)                     | 공개 콘텐츠·발행 지원                       |
+| [publication-pull-request-review/](./publication-pull-request-review/) | 공개 콘텐츠·발행 지원                       |
+| [static-export-verification/](./static-export-verification/)           | 공개 콘텐츠·발행 지원                       |
+| [code-example-patterns/](./code-example-patterns/)                     | 문서·운영 지원                              |
+| [diagram-patterns/](./diagram-patterns/)                               | 문서·운영 지원                              |
+| [information-architecture/](./information-architecture/)               | 문서·운영 지원                              |
+| [docs-upkeep/](./docs-upkeep/)                                         | 문서·운영 지원 (`doc-hygiene-auditor` 별칭) |
+| [template-feedback/](./template-feedback/)                             | 문서·운영 지원                              |
+| [context-handoff-validation/](./context-handoff-validation/)           | 개발·QA·보안 지원                           |
+| [component-patterns/](./component-patterns/)                           | 개발·QA·보안 지원                           |
+| [mocking-strategy/](./mocking-strategy/)                               | 개발·QA·보안 지원                           |
+| [refactoring-catalog/](./refactoring-catalog/)                         | 개발·QA·보안 지원                           |
+| [test-design-patterns/](./test-design-patterns/)                       | 개발·QA·보안 지원                           |
+| [vulnerability-patterns/](./vulnerability-patterns/)                   | 개발·QA·보안 지원                           |
 
 초안(draft) Skill은 현재 없습니다.
 

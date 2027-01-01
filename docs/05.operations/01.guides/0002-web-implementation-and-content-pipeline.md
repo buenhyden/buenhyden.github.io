@@ -1,10 +1,10 @@
 ---
 title: "웹 애플리케이션 구현 및 콘텐츠 파이프라인 가이드"
-version: "1.10.12"
+version: "1.10.13"
 type: "operation/guide"
 status: "active"
 owner: "doc-writer"
-updated: "2026-12-31"
+updated: "2027-01-02"
 artifact_id: "GDE-0002"
 layer: "operations"
 scope:
@@ -21,7 +21,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 독자 목적: how-to
 
-공개 블로그(`https://buenhyden.github.io/`)의 Next.js App Router 정적 내보내기 애플리케이션(`src/`), 빌드 전 생성 파이프라인(`scripts/`), 타입화된 설정·분류 계약(`config/`), 게시 콘텐츠(`content/`)를 구현하거나 유지보수하는 `frontend-implementer`, `backend-implementer`, `qa-engineer`, `doc-writer` 및 저장소 운영자가 사용합니다.
+공개 블로그(`https://buenhyden.github.io/`)의 Next.js App Router 정적 내보내기 애플리케이션(`src/`), 빌드 전 생성 파이프라인(`scripts/`), 타입화된 설정·분류 계약(`config/`), 게시 콘텐츠(`content/`)를 구현하거나 유지보수하는 `frontend-implementer`, `qa-engineer`, `doc-writer` 및 저장소 운영자가 사용합니다.
 
 이 가이드를 따르면 새 라우트, 컴포넌트, 콘텐츠 로더 규칙, 검색·피드·SEO 메타데이터 또는 프로필 화면을 추가·수정할 때 저장소의 정적 내보내기(`output: "export"`, `trailingSlash: true`) 계약과 엄격한 `ko` / `en` 로케일 격리를 깨지 않고 일관되게 구현·검증할 수 있습니다.
 

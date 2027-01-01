@@ -1,10 +1,10 @@
 ---
 title: "문서화 아키텍처 전면 감사 (문서화 #1~#18)"
-version: "0.2.0"
+version: "0.2.1"
 type: "reference/audit"
 status: "draft"
 owner: "doc-governor"
-updated: "2027-01-01"
+updated: "2027-01-02"
 artifact_id: "AUD-0001-m0006"
 layer: "references"
 scope:
@@ -18,7 +18,7 @@ scope:
 
 ### 목적과 독자
 
-문서화 영역 18개 전 항목(Stage 99 템플릿 거버넌스·표준 형식·중복 섹션 금지, Lifecycle·Status·Archive·Header·작성 언어·작성 규칙, 원자적 Task, `docs/` 전체 구조 및 `docs/00.workspace/` 하위 구성, `docs/02.architecture` 폐지 확정 및 `03.specs/*/design.md` 이관, 임시 파일/폴더 거버넌스, 파일명·참조/링크 규칙, 다이어그램 경로·섹션 통일, 기존 문서 전수 최신화)을 감사한 증거입니다. 독자는 운영자, `doc-governor`, `info-architect`, `tech-reviewer`입니다.
+문서화 영역 18개 전 항목(Stage 99 템플릿 거버넌스·표준 형식·중복 섹션 금지, Lifecycle·Status·Archive·Header·작성 언어·작성 규칙, 원자적 Task, `docs/` 전체 구조 및 `docs/00.workspace/` 하위 구성, `docs/02.architecture` 폐지 확정 및 `03.specs/*/design.md` 이관, 임시 파일/폴더 거버넌스, 파일명·참조/링크 규칙, 다이어그램 경로·섹션 통일, 기존 문서 전수 최신화)을 감사한 증거입니다. 독자는 운영자, `doc-governor`, `tech-reviewer`입니다.
 
 ### 책임과 적용 범위
 

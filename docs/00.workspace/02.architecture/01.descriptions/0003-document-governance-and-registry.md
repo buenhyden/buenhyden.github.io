@@ -1,10 +1,10 @@
 ---
 title: "Registry-Driven Document Governance Architecture"
-version: "1.4.1"
+version: "1.4.2"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2027-01-01"
+updated: "2027-01-02"
 artifact_id: "WS-AD-0003"
 layer: "architecture"
 scope:
@@ -22,7 +22,7 @@ adoption: "Operator approval for workspace architecture baseline in PR #324 (202
 This description documents how governed Markdown and metadata contracts are
 defined, validated, indexed, transitioned, and retired across `docs/`,
 `.agents/`, and provider roots. It is written for maintainers, `doc-governor`,
-`architect`, `template-patcher`, and agents authoring or auditing governed
+`architect`, and agents authoring or auditing governed
 documents.
 
 ### 책임과 적용 범위
@@ -51,12 +51,11 @@ Published blog posts under `content/` follow `config/schemas/` and
 
 #### 이해관계자와 관심사
 
-| Stakeholder        | Primary Concerns                                                                               | Governance Surface                                                |
-| :----------------- | :--------------------------------------------------------------------------------------------- | :---------------------------------------------------------------- |
-| `doc-governor`     | Zero broken links, single current form per profile, exact index parity, honest revision dates  | Stage 99 Registry, `scripts/validation/*.mjs`, stage `README.md`s |
-| Authors & planners | Clear templates, unambiguous placement, no parallel owners or stale archive directories        | `docs/99.templates/02.templates/`, `WS-PRC-0002`, `WS-PRC-0003`   |
-| Reviewers & CI     | Automated enforcement of lifecycle graphs, Task-derived execution truth, and commit provenance | `.husky/pre-commit`, `ci.yml` `documents` job, range audits       |
-| `template-patcher` | Schema-validated form updates synchronized atomically with readers and validators              | `docs/99.templates/01.contracts/`, `scripts/lib/docs/`            |
+| Stakeholder        | Primary Concerns                                                                                                                 | Governance Surface                                                                                           |
+| :----------------- | :------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| `doc-governor`     | Zero broken links, single current form per profile, schema-validated template updates, exact index parity, honest revision dates | Stage 99 Registry, `docs/99.templates/`, `scripts/validation/*.mjs`, `scripts/lib/docs/`, stage `README.md`s |
+| Authors & planners | Clear templates, unambiguous placement, no parallel owners or stale archive directories                                          | `docs/99.templates/02.templates/`, `WS-PRC-0002`, `WS-PRC-0003`                                              |
+| Reviewers & CI     | Automated enforcement of lifecycle graphs, Task-derived execution truth, and commit provenance                                   | `.husky/pre-commit`, `ci.yml` `documents` job, range audits                                                  |
 
 #### 제어 평면 및 시스템 경계
 

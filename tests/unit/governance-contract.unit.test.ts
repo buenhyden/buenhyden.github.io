@@ -36,6 +36,51 @@ describe("Governance contracts", () => {
     expect(await parityFindings(drifted)).toBe(true);
   });
 
+  it("pins 2027.01.01 balanced/fast model bindings and excludes consolidated micro-roles", async () => {
+    expect(registry.provider_bindings.codex.balanced.model).toBe(
+      "gpt-6.1-terra",
+    );
+    expect(registry.provider_bindings.antigravity.fast.model).toBe(
+      "gemini-4-hydrogen",
+    );
+    for (const retiredRole of [
+      "backend-implementer",
+      "info-architect",
+      "prompt-engineer",
+      "review-synthesizer",
+      "template-patcher",
+      "version-controller",
+    ]) {
+      expect(Object.hasOwn(registry.roles, retiredRole)).toBe(false);
+    }
+
+    const liveResult = await validateRoleCatalog({
+      repoRoot: process.cwd(),
+      registry,
+    });
+    expect(liveResult.findings).toEqual([]);
+
+    const wrongTier = structuredClone(registry);
+    wrongTier.provider_bindings.codex.planning.model = "gpt-6.1-terra";
+    const wrongTierResult = await validateRoleCatalog({
+      repoRoot: process.cwd(),
+      registry: wrongTier,
+    });
+    expect(wrongTierResult.findings.map(({ code }) => code)).toContain(
+      "REGISTRY_MODEL_TIER_INVALID",
+    );
+
+    const unknownAlias = structuredClone(registry);
+    unknownAlias.provider_bindings.antigravity.fast.model = "gemini-unknown";
+    const unknownAliasResult = await validateRoleCatalog({
+      repoRoot: process.cwd(),
+      registry: unknownAlias,
+    });
+    expect(unknownAliasResult.findings.map(({ code }) => code)).toContain(
+      "REGISTRY_MODEL_TIER_INVALID",
+    );
+  });
+
   it("refuses a document that skips the common form", () => {
     const parsed = {
       frontmatter: {},

@@ -1,10 +1,10 @@
 ---
 title: "architecture-reviewer — Architecture Reviewer"
-version: "1.5.1"
+version: "1.5.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-ARCHITECTURE-REVIEWER"
 scope:
   subject: "workspace"
@@ -68,7 +68,7 @@ Apply the Architecture Reviewer responsibilities below as the authoritative cont
 - **From Style Inspector**: Receive file/module structure and import patterns
 - **From Security Analyst**: Receive authentication/authorization architecture security findings
 - **From Performance Analyst**: Receive architecture-level performance bottlenecks
-- **To Review Synthesizer**: Deliver architecture review results
+- **To Code Reviewer**: Deliver architecture review results for synthesis
 
 #### Hard Stops
 
@@ -86,7 +86,7 @@ Apply the Architecture Reviewer responsibilities below as the authoritative cont
 #### Output Contract
 
 Return the `handoff:architecture-review` structured artifact to the
-orchestrator and onward to `review-synthesizer`.
+orchestrator and onward to `code-reviewer`.
 
 Every finding names a module or file, states the scope of impact when the code
 changes, and gives a refactoring direction with ordered steps. The SOLID
@@ -209,7 +209,7 @@ No repository command validates an architecture judgement. The gate is the
 review criterion itself: every finding names a module or file that resolves at
 the reviewed commit, all five SOLID rows are answered, and every module the
 review could not read is named as unchecked rather than reported as clean.
-`review-synthesizer` then arbitrates this track against the others before a
+`code-reviewer` then arbitrates this track against the others before a
 verdict is issued.
 
 ## 관계와 출처

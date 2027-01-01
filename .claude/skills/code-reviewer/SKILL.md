@@ -3,11 +3,11 @@ name: "code-reviewer"
 description: "Full pipeline for automated code review. An agent team collaborates to systematically review 4 domains: style, security, performance, and architecture. Use this skill for any code review task including 'review this code', 'look at this code', 'code inspection', 'PR review', 'code quality analysis', 'security review', 'performance review', 'architecture review', 'code style check', etc. Also supports requests for specific domains only. Do NOT use for a publication pull request (use publication-pull-request-review). Note: actual CI/CD integration, auto-fix, and Git commit/merge operations are outside the scope of this skill."
 metadata:
   title: "Code Reviewer — Automated Code Review Pipeline"
-  version: "1.10.9"
+  version: "1.11.0"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2027-01-01"
+  updated: "2027-01-02"
   artifact_id: "GOV-SKILL-CODE-REVIEWER"
 ---
 
@@ -65,7 +65,7 @@ Every domain review states its findings and verdict through
 CRITICAL, HIGH, MEDIUM or LOW, a
 path and line that exist at the reviewed commit, the concrete failure predicted,
 and the criterion threatened, then an `approve`, `warn` or `block` verdict derived
-from them by that contract's rule. review-synthesizer combines those findings
+from them by that contract's rule. `code-reviewer` combines those findings
 without changing their severity; it does not introduce a verdict the findings
 do not support.
 
@@ -87,10 +87,10 @@ Execution Mode:
 | ------------------------------- | --------------------- | ----------------------------------------------------------------------- |
 | "Review this code", "PR review" | **Primary Review**    | One reviewer, plus the specialist for each dimension the change reaches |
 | "Full review", explicitly       | **Full Review**       | All 5 agents                                                            |
-| "Security review only"          | **Security Mode**     | security-analyst + review-synthesizer                                   |
-| "Analyze performance"           | **Performance Mode**  | performance-analyst + review-synthesizer                                |
-| "Architecture review"           | **Architecture Mode** | architecture-reviewer + review-synthesizer                              |
-| "Just check code style"         | **Style Mode**        | style-inspector + review-synthesizer                                    |
+| "Security review only"          | **Security Mode**     | security-analyst + code-reviewer                                        |
+| "Analyze performance"           | **Performance Mode**  | performance-analyst + code-reviewer                                     |
+| "Architecture review"           | **Architecture Mode** | architecture-reviewer + code-reviewer                                   |
+| "Just check code style"         | **Style Mode**        | style-inspector + code-reviewer                                         |
 
 **PR Review**: When a PR number is provided, extract the diff and focus review on changed code. Reference full file context but concentrate the review on the diff.
 
@@ -102,7 +102,7 @@ Agent Composition:
 | security-analyst      | `.agents/roles/security-analyst.md`      | Vulnerabilities, injection, authentication, data exposure                                               |
 | performance-analyst   | `.agents/roles/performance-analyst.md`   | Complexity, memory, concurrency, queries                                                                |
 | architecture-reviewer | `.agents/roles/architecture-reviewer.md` | Design patterns, SOLID, dependencies, coupling                                                          |
-| review-synthesizer    | `.agents/roles/review-synthesizer.md`    | Priority synthesis, conflict resolution, final verdict                                                  |
+| code-reviewer         | `.agents/roles/code-reviewer.md`         | Primary review, priority synthesis, conflict resolution, final verdict                                  |
 
 Workflow:
 
@@ -129,7 +129,7 @@ Phase 2: Team Assembly and Execution:
 | 1b    | Security Review      | security-analyst      | None         | `handoff:security-review`     |
 | 1c    | Performance Review   | performance-analyst   | None         | `handoff:performance-review`  |
 | 1d    | Architecture Review  | architecture-reviewer | None         | `handoff:architecture-review` |
-| 2     | Comprehensive Review | review-synthesizer    | Tasks 1a-1d  | `handoff:review-summary`      |
+| 2     | Comprehensive Review | code-reviewer         | Tasks 1a-1d  | `handoff:review-summary`      |
 
 Primary Review is the default. The required review follows the change's tier in
 [Review Evidence Grades](../../../docs/00.workspace/04.quality/0002-quality.md#review-evidence-grades):
@@ -150,7 +150,7 @@ selected reviewers still block acceptance.
 - From style-inspector: sensitive information in comments to security-analyst, complex functions to performance-analyst
 - From security-analyst: the cost of a security measure to performance-analyst, authentication structure to architecture-reviewer
 - From performance-analyst: structural bottlenecks to architecture-reviewer
-- review-synthesizer integrates all reviews and names any cross-domain conflict; the orchestrator asks the relevant analyst again
+- code-reviewer integrates all reviews and names any cross-domain conflict; the orchestrator asks the relevant analyst again
 
 Phase 3: Integration and Final Artifacts:
 
@@ -181,7 +181,7 @@ Existing File Flow:
 **Prompt**: "Review only the security of this PR" + PR diff
 **Expected Result**:
 
-- Security mode: deploy security-analyst + review-synthesizer
+- Security mode: deploy security-analyst + code-reviewer
 - Diff-focused review, full file context for reference
 - Skip style-inspector, performance-analyst, architecture-reviewer
 
@@ -201,7 +201,7 @@ Error Flow:
 | Language not identified | Auto-detect from file extensions + code patterns                                                           |
 | Large codebase          | Focus on changed or core files; note the scope in the review report                                        |
 | Agent failure           | Retry once within budget; a missing required domain review blocks acceptance and is reported as incomplete |
-| Cross-domain conflict   | review-synthesizer performs trade-off analysis and renders verdict                                         |
+| Cross-domain conflict   | code-reviewer performs trade-off analysis and renders verdict                                              |
 | Insufficient context    | Review based on code alone if no PR description or issue number; note limitations                          |
 
 Resume Boundary:
@@ -220,7 +220,7 @@ Retain the selected review domains and reviewed revision. Required reviewer fail
   `handoff:security-review`, `handoff:performance-review`,
   `handoff:architecture-review`), each with findings and a verdict under the
   [Change Review Contract](../../../.agents/prompts/review-change.md).
-- `handoff:review-summary` from review-synthesizer and the final summary with
+- `handoff:review-summary` from code-reviewer and the final summary with
   its `approve`, `warn` or `block` verdict, reported to the user. The existing
   writer receives the findings to act on.
 

@@ -3,11 +3,11 @@ name: "public-boundary-check"
 description: "Read-only check that a change is safe to make public: refuses drafts, private paths, personal addresses, secret-like values and terms that belong only to the source repository, in posts, code, configuration and documents. Runs the repository's boundary checks plus a search of the changed files and reports findings with redacted evidence. Does not fix, merge or release."
 metadata:
   title: "Public Boundary Check"
-  version: "0.1.7"
+  version: "0.2.0"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2027-01-01"
+  updated: "2027-01-02"
   artifact_id: "GOV-SKILL-PUBLIC-BOUNDARY-CHECK"
 ---
 
@@ -19,8 +19,10 @@ metadata:
 
 This shared skill contract owns the `public-boundary-check` procedure. `.claude/skills/public-boundary-check` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
-- **Agents**: [public-boundary-guard](../../roles/public-boundary-guard.md), and
-  [publication-reviewer](../../roles/publication-reviewer.md) for its boundary step.
+- **Agents**: [public-boundary-guard](../../roles/public-boundary-guard.md),
+  [publication-reviewer](../../roles/publication-reviewer.md) for its boundary step, and
+  [security-analyst](../../roles/security-analyst.md) when reviewing public static data
+  files (`search-index.{ko,en}.json`, RSS, sitemap) in `fullstack-website`.
 - **Paths**: `.agents/skills/public-boundary-check/SKILL.md`
 - **Tasks**: Use before a pull request is merged or a release is cut, when the change must be
   judged safe to publish.
@@ -76,7 +78,19 @@ its note-taking tool, its intake pipeline and its draft queue. These names are n
 file so that the file itself passes the check; take them from the operator or the publication pull
 request's head repository.
 
-4\. Judge each hit:
+4\. Check public static data artifacts and serialization boundaries (`next.config.ts` selects
+`output: "export"`, so this repository has no API server or per-user auth layer):
+
+- Review [generate-static-seo-and-search.mjs](../../../scripts/content/generate-static-seo-and-search.mjs),
+  `src/lib/content-loader.ts` (`rehype-sanitize` protocol allowlist), and
+  `src/lib/safe-json-ld.ts` (`<` escaping) whenever a change touches public static artifacts
+  (`public/search-index.{ko,en}.json`, `rss.{ko,en}.xml`, `feed.xml`, `sitemap.xml`).
+- Treat search indexes and feeds as unauthenticated public static artifacts: client-side
+  filtering or hidden UI is never authorization. Verify the public-data allowlist, strict
+  `ko`/`en` locale partitioning, anti-harvesting email assembly on About, and exclusion of
+  every `draft: true` entry before serialization.
+
+5\. Judge each hit:
 
 - `draft: true` in a post: refuse.
 - A private root, `.workspace/`, local absolute path or `file:` locator: refuse.
@@ -90,8 +104,11 @@ request's head repository.
   browser-storage key: refuse unless the conditions of POL-0001-R07 and R08 in the
   [operations policies](../../../docs/05.operations/02.policies/README.md)
   are met and recorded, because the published notice says what the site stores and loads.
+- A public static data artifact (`search-index.{ko,en}.json`, RSS, sitemap) that exposes private
+  fields, unpublished drafts, unescaped `<` in JSON-LD, unsafe Markdown URL schemes, or
+  cross-locale documents: refuse.
 
-5\. Report each refusal with its rule, path, line and redacted evidence, and the verdict.
+6\. Report each refusal with its rule, path, line and redacted evidence, and the verdict.
 
 ### Failure Handling
 
@@ -112,6 +129,7 @@ The change owner fixes the findings; the reviewer reruns this check on the new r
 
 - [public-boundary-guard](../../roles/public-boundary-guard.md)
 - `publication-pull-request-review`
+- `fullstack-website` — loads this check alongside `vulnerability-patterns` in its static data design and security review lanes
 
 ## Verification
 

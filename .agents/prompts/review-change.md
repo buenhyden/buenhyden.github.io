@@ -1,10 +1,10 @@
 ---
 title: "Change Review Contract"
-version: "1.7.0"
+version: "1.7.1"
 type: "governance/prompt-contract"
 status: "active"
-owner: "prompt-engineer"
-updated: "2026-12-23"
+owner: "agent-runtime-engineer"
+updated: "2027-01-02"
 artifact_id: "GOV-PROMPT-REVIEW-CHANGE"
 scope:
   subject: "workspace"

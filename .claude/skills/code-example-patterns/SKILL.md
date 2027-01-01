@@ -3,11 +3,11 @@ name: "code-example-patterns"
 description: "Patterns for writing short, correct, and traceable code examples in technical documentation. Use when adding or reviewing code examples in documentation or posts."
 metadata:
   title: "Code Example Patterns"
-  version: "1.6.5"
+  version: "1.6.6"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2027-01-01"
+  updated: "2027-01-02"
   artifact_id: "GOV-SKILL-CODE-EXAMPLE-PATTERNS"
 ---
 
@@ -29,7 +29,7 @@ Do not call an example verified because its syntax looks plausible or a
 governance lint passed, and do not recommend lexical normalization as a
 security guard. Do not install dependencies or change configuration just to
 validate a short example. Inside the `technical-writer` pipeline, doc-writer
-loads this skill with `api-doc-standards`; that pipeline keeps its phase order
+loads this skill when drafting code examples; that pipeline keeps its phase order
 and approvals.
 
 ## Procedure
