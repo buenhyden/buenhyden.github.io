@@ -1,10 +1,10 @@
 ---
 title: "감사 참조 색인"
-version: "2.2.0"
+version: "2.3.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-01"
 layer: "references"
 scope:
   subject: "workspace"
@@ -38,11 +38,11 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Paths
 
-현재 감사 패키지가 없습니다. 첫 패키지는 `AUD-0001`입니다.
-
 Active Documents:
 
-해당 문서가 없습니다.
+| Path                                                                                | Purpose                                                                                             |
+| :---------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
+| [0001-workspace-harness-full-audit/](./0001-workspace-harness-full-audit/README.md) | `AUD-0001` — draft — 워크스페이스 거버넌스·AI 하네스·CI/CD·QA·SDLC·정책·문서화 124개 항목 전수 감사 |
 
 ##### Owners
 
