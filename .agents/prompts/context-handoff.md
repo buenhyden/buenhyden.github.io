@@ -1,10 +1,10 @@
 ---
 title: "Context Handoff Contract"
-version: "1.4.0"
+version: "1.4.1"
 type: "governance/prompt-contract"
 status: "active"
-owner: "prompt-engineer"
-updated: "2026-12-23"
+owner: "agent-runtime-engineer"
+updated: "2027-01-02"
 artifact_id: "GOV-PROMPT-CONTEXT-HANDOFF"
 scope:
   subject: "workspace"

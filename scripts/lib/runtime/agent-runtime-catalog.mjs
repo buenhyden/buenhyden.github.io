@@ -47,13 +47,13 @@ const PROVIDERS = [...PROVIDER_NAMES];
 const MODEL_TIERS = {
   codex: {
     planning: ["gpt-6.3-astra"],
-    working: ["gpt-6.2-sol", "gpt-6-luna"],
+    working: ["gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"],
   },
   claude: { planning: ["fable"], working: ["opus", "sonnet", "haiku"] },
   // agy lists each model as <model>-<effort>, so these hold the part before it.
   antigravity: {
     planning: ["gemini-4-neon"],
-    working: ["gemini-4-carbon", "gemini-helium"],
+    working: ["gemini-4-carbon", "gemini-helium", "gemini-4-hydrogen"],
   },
 };
 

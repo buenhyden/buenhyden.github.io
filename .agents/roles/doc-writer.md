@@ -1,10 +1,10 @@
 ---
 title: "doc-writer — Technical Writer"
-version: "1.2.1"
+version: "1.2.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-DOC-WRITER"
 scope:
   subject: "workspace"
@@ -89,7 +89,7 @@ Two outputs, each with its own destination.
 
 2. **The `handoff:document-draft` structured artifact**, returned to
    `diagram-maker` when a visual would reduce ambiguity and to `tech-reviewer`
-   for correctness review, then to `version-controller` for revision metadata.
+   for correctness review, then to `doc-governor` for revision metadata.
    It carries the draft plus:
    - title and audience;
    - purpose and scope;
@@ -100,7 +100,7 @@ Two outputs, each with its own destination.
    - the source each executable command was read from, and whether it was run.
 
    Inbound, this Role consumes `handoff:document-structure` from
-   `info-architect` and returns to it any structural gap it could not fill.
+   `doc-governor` and returns to it any structural gap it could not fill.
 
 #### Success Metrics
 

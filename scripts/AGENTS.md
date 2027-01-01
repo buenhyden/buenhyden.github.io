@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — scripts"
-version: "1.1.0"
+version: "1.1.1"
 type: "common/agents-entry"
 status: "active"
 owner: "devops-implementer"
-updated: "2026-12-23"
+updated: "2027-01-02"
 scope:
   subject: "workspace"
   layer: "agent"
@@ -58,7 +58,7 @@ Skill's canonical `SKILL.md` before using it.
 
 Roles:
 
-- [backend-implementer](../.agents/roles/backend-implementer.md) — Claude [mirror](../.claude/agents/backend-implementer.md), Codex [projection](../.codex/agents/backend-implementer.toml)
+- [frontend-implementer](../.agents/roles/frontend-implementer.md) — Claude [mirror](../.claude/agents/frontend-implementer.md), Codex [projection](../.codex/agents/frontend-implementer.toml)
 - [qa-engineer](../.agents/roles/qa-engineer.md) — Claude [mirror](../.claude/agents/qa-engineer.md), Codex [projection](../.codex/agents/qa-engineer.toml)
 - [agent-runtime-engineer](../.agents/roles/agent-runtime-engineer.md) — Claude [mirror](../.claude/agents/agent-runtime-engineer.md), Codex [projection](../.codex/agents/agent-runtime-engineer.toml)
 - [code-reviewer](../.agents/roles/code-reviewer.md) — Claude [mirror](../.claude/agents/code-reviewer.md), Codex [projection](../.codex/agents/code-reviewer.toml)

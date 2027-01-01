@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — docs"
-version: "1.3.0"
+version: "1.3.1"
 type: "common/agents-entry"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-02"
 scope:
   subject: "workspace"
   layer: "agent"
@@ -60,7 +60,6 @@ Skill's canonical `SKILL.md` before using it.
 Roles:
 
 - [doc-governor](../.agents/roles/doc-governor.md) — Claude [mirror](../.claude/agents/doc-governor.md), Codex [projection](../.codex/agents/doc-governor.toml)
-- [info-architect](../.agents/roles/info-architect.md) — Claude [mirror](../.claude/agents/info-architect.md), Codex [projection](../.codex/agents/info-architect.toml)
 - [doc-writer](../.agents/roles/doc-writer.md) — Claude [mirror](../.claude/agents/doc-writer.md), Codex [projection](../.codex/agents/doc-writer.toml)
 
 Skills:

@@ -1,10 +1,10 @@
 ---
 title: "문서 템플릿 안내"
-version: "4.2.0"
+version: "4.2.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-02"
 scope:
   subject: "pages"
   layer: "template"
@@ -18,7 +18,7 @@ adoption: "Operator design request, 2026-11-20; execution and acceptance remain 
 ### 목적과 독자
 
 재사용할 수 있는 문서 틀과 기계 계약을 찾는 Stage 99 진입점입니다. 독자는 문서를 새로 만드는 사람과
-`doc-governor`, `template-patcher` 역할입니다.
+`doc-governor` 역할입니다.
 
 ### 책임과 적용 범위
 

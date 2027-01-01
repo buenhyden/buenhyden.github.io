@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — src"
-version: "1.1.1"
+version: "1.1.2"
 type: "common/agents-entry"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-30"
+updated: "2027-01-02"
 scope:
   subject: "workspace"
   layer: "agent"
@@ -60,7 +60,6 @@ Skill's canonical `SKILL.md` before using it.
 Roles:
 
 - [frontend-implementer](../.agents/roles/frontend-implementer.md) — Claude [mirror](../.claude/agents/frontend-implementer.md), Codex [projection](../.codex/agents/frontend-implementer.toml)
-- [backend-implementer](../.agents/roles/backend-implementer.md) — Claude [mirror](../.claude/agents/backend-implementer.md), Codex [projection](../.codex/agents/backend-implementer.toml)
 - [accessibility-auditor](../.agents/roles/accessibility-auditor.md) — Claude [mirror](../.claude/agents/accessibility-auditor.md), Codex [projection](../.codex/agents/accessibility-auditor.toml)
 - [performance-analyst](../.agents/roles/performance-analyst.md) — Claude [mirror](../.claude/agents/performance-analyst.md), Codex [projection](../.codex/agents/performance-analyst.toml)
 - [seo-aeo-strategist](../.agents/roles/seo-aeo-strategist.md) — Claude [mirror](../.claude/agents/seo-aeo-strategist.md), Codex [projection](../.codex/agents/seo-aeo-strategist.toml)

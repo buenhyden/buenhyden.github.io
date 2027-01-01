@@ -1,10 +1,10 @@
 ---
 title: "buenhyden.github.io"
-version: "3.3.5"
+version: "3.3.6"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
-updated: "2026-12-30"
+updated: "2027-01-02"
 scope:
   subject: "pages"
   layer: "product"
@@ -84,15 +84,14 @@ Playwright 정적 내보내기 E2E 검증에는 Chromium이 필요합니다. 비
 
 ##### Owners
 
-| 영역                         | 소유자                 |
-| :--------------------------- | :--------------------- |
-| 화면·구성요소·디자인         | `frontend-implementer` |
-| 로더·검색·prebuild 자동화    | `backend-implementer`  |
-| 테스트·정적 내보내기 감사    | `qa-engineer`          |
-| 공개 경계·보안·개인정보 정책 | `security-analyst`     |
-| 워크플로·배포·운영 Runbook   | `devops-engineer`      |
-| 문서·에이전트 거버넌스       | `doc-governor`         |
-| 게시본 병합·승격·배포 승인   | 운영자                 |
+| 영역                                      | 소유자                 |
+| :---------------------------------------- | :--------------------- |
+| 화면·구성요소·디자인·로더·prebuild 자동화 | `frontend-implementer` |
+| 테스트·정적 내보내기 감사                 | `qa-engineer`          |
+| 공개 경계·보안·개인정보 정책              | `security-analyst`     |
+| 워크플로·배포·운영 Runbook                | `devops-engineer`      |
+| 문서·에이전트 거버넌스                    | `doc-governor`         |
+| 게시본 병합·승격·배포 승인                | 운영자                 |
 
 #### Support
 

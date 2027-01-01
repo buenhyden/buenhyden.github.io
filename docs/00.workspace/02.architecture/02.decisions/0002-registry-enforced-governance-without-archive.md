@@ -1,10 +1,10 @@
 ---
 title: "Registry-Enforced Single-Form Document Governance Without an Archive Stage"
-version: "1.1.0"
+version: "1.1.1"
 type: "governance/workspace-architecture-decision"
 status: "active"
 owner: "architect"
-updated: "2026-12-31"
+updated: "2027-01-02"
 artifact_id: "WS-ADR-0002"
 layer: "architecture"
 scope:
@@ -24,7 +24,7 @@ provider roots follow a single machine-enforced current form defined by the
 Stage 99 Registry, derive Spec package execution exclusively from Tasks, and
 retire obsolete documents via in-stage `Retired Documents` tables and body
 deletion instead of keeping an archive directory. It is written for
-maintainers, `doc-governor`, `architect`, and `template-patcher`.
+maintainers, `doc-governor`, and `architect`.
 
 ### 책임과 적용 범위
 

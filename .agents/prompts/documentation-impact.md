@@ -1,10 +1,10 @@
 ---
 title: "Documentation Impact Contract"
-version: "1.3.0"
+version: "1.3.1"
 type: "governance/prompt-contract"
 status: "active"
-owner: "prompt-engineer"
-updated: "2026-12-23"
+owner: "agent-runtime-engineer"
+updated: "2027-01-02"
 artifact_id: "GOV-PROMPT-DOCUMENTATION-IMPACT"
 scope:
   subject: "workspace"

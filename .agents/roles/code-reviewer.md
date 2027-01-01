@@ -1,10 +1,10 @@
 ---
 title: "code-reviewer — Code Reviewer"
-version: "1.5.1"
+version: "2.0.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-CODE-REVIEWER"
 scope:
   subject: "workspace"
@@ -22,8 +22,10 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 This shared role contract binds the `code-reviewer` specialist to the `Security` scope. Provider adapters import this file for Code Reviewer responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
-Perform read-only code review after implementation. Check for logic errors, security
-vulnerabilities, spec compliance, and architectural consistency.
+Perform read-only code review after implementation and synthesize multi-track
+domain reviews into a single prioritized verdict. Check for logic errors,
+security vulnerabilities, spec compliance, architectural consistency, and
+cross-domain trade-offs.
 
 ### 책임과 적용 범위
 
@@ -36,7 +38,10 @@ vulnerabilities, spec compliance, and architectural consistency.
 
 `pre-edit-authority` is the single executable owner for Claude file edits and the shell forms listed in [Role Classification](README.md#classification); it does not close every write path. Any other shell write remains under the operator contract.
 
-- **Activation**: after implementation complete, before task marked done
+- **Activation**: after implementation complete and before task marked done, or
+  when specialist review tracks (`style-inspector`, `security-analyst`,
+  `performance-analyst`, `architecture-reviewer`) have reported and require
+  consolidated synthesis
 
 ## 내용 계약
 
@@ -63,6 +68,7 @@ Use the code-reviewer harness flow: one Primary review by default, plus a specia
 4. **Architecture**: No cross-boundary writes (e.g., a site change writing `content/**`).
 5. **Build gate**: Does the caller's evidence show `npm run typecheck` + `npm run lint` passing on this revision?
 6. **Actions governance** (when `.github/**` is in scope): review against `docs/00.workspace/03.process/0004-git.md` for permissions, token model, action trust, CODEOWNERS effectiveness, and repository surface consistency.
+7. **Multi-track synthesis** (when integrating specialist reviews in the `code-reviewer` pipeline): order findings from all reported domains into one priority list without changing any domain finding's severity, deduplicate overlaps while keeping the highest reported severity and citing every originating item number, arbitrate cross-domain conflicts (such as security vs performance or readability vs optimization), name any missing domain track explicitly rather than treating it as clean, and derive the final `approve`, `warn`, or `block` verdict strictly from the [Change Review Contract](../prompts/review-change.md).
 
 Report the reviewed revision, observed commands and exit codes, unreviewed
 surfaces and remaining uncertainty. Separate reproducible defects from design
@@ -81,11 +87,16 @@ corrective action and a verification step for each actionable finding.
 - Return security-event findings to the Operations owner for incident triage
   and authorized recording under `docs/05.operations/04.incidents/`; this reviewer
   does not write an incident itself.
+- During multi-track synthesis, halt and request human review if two review tracks
+  reach opposite verdicts on the same finding without resolution, if a required
+  track report is missing, or if synthesis would require re-judging a finding's
+  severity without the originating domain's confirmation.
 
 #### Output Contract
 
-The finding list is the whole deliverable. It is returned to the implementing
-agent that requested the review; this Role writes no repository path.
+The finding list (or `handoff:review-summary` when synthesizing multi-track
+domain reviews) is the whole deliverable. It is returned to the requesting
+implementer or orchestrator; this Role writes no repository path.
 
 For each issue found:
 
@@ -95,6 +106,12 @@ Description: what the issue is
 Fix: what should change
 Spec ref: docs/03.specs/<####-slug>/spec.md (if applicable)
 ```
+
+When emitting `handoff:review-summary` across specialist tracks, include Final
+Verdict (`approve` / `warn` / `block`), Integrated Findings in priority order
+citing each originating domain review item number, Per-Domain Summary (marking
+any unreported track as missing), Cross-Domain Conflict Resolution table, and
+prioritized Action Items.
 
 Severity levels and the `approve`, `warn` or `block` verdict follow the
 [Change Review Contract](../prompts/review-change.md); this Role does not
@@ -111,11 +128,12 @@ the surface it read, rather than being omitted from the list.
 
 #### Success Metrics
 
-1. Each of the six review dimensions is either reported on or named as not checked, with the reason.
-2. Every finding names a file and a line that resolves at the reviewed commit.
+1. Each applicable review dimension (and each selected domain track during synthesis) is either reported on or named as not checked / missing, with the reason.
+2. Every finding names a file and a line that resolves at the reviewed commit, and every synthesized finding cites its originating domain item number.
 3. Every CRITICAL finding names the acceptance criterion or stated policy it threatens.
-4. The build gate result is reported with its exit status, or the review states that it could not be run.
-5. No CRITICAL finding is returned without either implementer acceptance or a disposition recorded under user approval.
+4. Every multi-domain duplicate appears once with all contributing domains named and no severity changed without domain confirmation; every cross-domain conflict is resolved or escalated.
+5. The build gate result is reported with its exit status, or the review states that it could not be run.
+6. No CRITICAL finding is returned without either implementer acceptance or a disposition recorded under user approval.
 
 ## 적용과 확인
 

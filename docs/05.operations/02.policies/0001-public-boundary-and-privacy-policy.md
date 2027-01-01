@@ -1,10 +1,10 @@
 ---
 title: "공개 경계·보안·개인정보 운영 정책"
-version: "1.4.1"
+version: "1.4.2"
 type: "operation/policy"
 status: "active"
 owner: "security-analyst"
-updated: "2026-12-30"
+updated: "2027-01-02"
 artifact_id: "POL-0001"
 layer: "operations"
 scope:
@@ -30,7 +30,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ### 책임과 적용 범위
 
 - **적용 대상**: 이 저장소의 웹 애플리케이션(`src/`), 게시 콘텐츠(`content/`), 빌드 설정(`config/`), 공개 정적 자산(`public/`), 빌드·감사 스크립트(`scripts/`), 테스트(`tests/`), 정적 내보내기 산출물(`./out`) 및 GitHub Pages 배포 아카이브.
-- **적용 소비자**: `frontend-implementer`, `backend-implementer`, `security-analyst`, `public-boundary-guard`, `publication-reviewer`, `qa-engineer`, `devops-engineer` 및 저장소 운영자.
+- **적용 소비자**: `frontend-implementer`, `security-analyst`, `public-boundary-guard`, `publication-reviewer`, `qa-engineer`, `devops-engineer` 및 저장소 운영자.
 - **제외 범위**: 별도 비공개 저장소 `hy-business.web`(사업 사이트·API)의 내부 정책, 작업 공간 에이전트 권한([승인 정책](../../00.workspace/04.quality/0003-approval.md)), 브랜치·릴리스 전략([브랜치 정책](../../00.workspace/03.process/0004-git.md)), 구체적인 배포 명령 절차([RUN-0003](../03.runbooks/0003-deploy.md)).
 
 ## 내용 계약
@@ -82,7 +82,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 - **정책 소유자**: `security-analyst` — 공개 경계, 콘텐츠 정제, 개인정보 최소화 규범의 최신성과 기술적 정합성을 유지합니다.
 - **검토 및 거버넌스**: `public-boundary-guard`, `publication-reviewer`, `doc-governor` — 변경이 경계 규칙과 Stage 99 문서 계약에 부합하는지 검토합니다.
-- **집행 구현**: `frontend-implementer`, `backend-implementer`, `qa-engineer`, `devops-engineer` — 코드·스크립트·테스트·워크플로 강제 지점을 구현·유지합니다.
+- **집행 구현**: `frontend-implementer`, `qa-engineer`, `devops-engineer` — 코드·스크립트·테스트·워크플로 강제 지점을 구현·유지합니다.
 - **최종 승인**: 저장소 운영자 — 정책 개정, 예외 승인, 발행 PR 병합 및 공개 배포를 최종 승인합니다.
 
 ##### Review Triggers

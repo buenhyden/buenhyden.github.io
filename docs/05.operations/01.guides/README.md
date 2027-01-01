@@ -1,10 +1,10 @@
 ---
 title: "운영 안내 색인"
-version: "2.4.0"
+version: "2.4.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 layer: "operations"
 scope:
   subject: "workspace"
@@ -20,7 +20,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 사이트 운영의 목적, 독자, 전제, 정상 흐름을 설명하는 Guide를 찾는 곳입니다. 사람의 정책은
 [운영 정책](../02.policies/README.md), 명령 흐름은 [실행 절차](../03.runbooks/README.md), 사건 사실은
-[사고 기록](../04.incidents/README.md)에서 찾습니다. 독자는 운영 흐름을 이해하려는 사람과 `doc-writer`, `info-architect` 역할입니다.
+[사고 기록](../04.incidents/README.md)에서 찾습니다. 독자는 운영 흐름을 이해하려는 사람과 `doc-writer`, `doc-governor` 역할입니다.
 
 ### 책임과 적용 범위
 

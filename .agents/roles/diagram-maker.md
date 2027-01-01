@@ -1,10 +1,10 @@
 ---
 title: "diagram-maker — Diagram Maker"
-version: "1.5.0"
+version: "1.5.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-DIAGRAM-MAKER"
 scope:
   subject: "workspace"
@@ -104,9 +104,9 @@ Required fields per diagram:
 
 Lane routing:
 
-- Receive structure and placement guidance from the information architect.
+- Receive structure and placement guidance from `doc-governor`.
 - Send diagrams to the technical reviewer for correctness checks.
-- Send the final diagram inventory to `version-controller` for its consistency verdict.
+- Send the final diagram inventory to `doc-governor` for its consistency verdict.
 
 #### Success Metrics
 

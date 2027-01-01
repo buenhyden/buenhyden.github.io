@@ -36,6 +36,25 @@ describe("Governance contracts", () => {
     expect(await parityFindings(drifted)).toBe(true);
   });
 
+  it("pins 2027.01.01 balanced/fast model bindings and excludes consolidated micro-roles", () => {
+    expect(registry.provider_bindings.codex.balanced.model).toBe(
+      "gpt-6.1-terra",
+    );
+    expect(registry.provider_bindings.antigravity.fast.model).toBe(
+      "gemini-4-hydrogen",
+    );
+    for (const retiredRole of [
+      "backend-implementer",
+      "info-architect",
+      "prompt-engineer",
+      "review-synthesizer",
+      "template-patcher",
+      "version-controller",
+    ]) {
+      expect(Object.hasOwn(registry.roles, retiredRole)).toBe(false);
+    }
+  });
+
   it("refuses a document that skips the common form", () => {
     const parsed = {
       frontmatter: {},

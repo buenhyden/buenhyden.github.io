@@ -1,10 +1,10 @@
 ---
 title: "style-inspector — Style Inspector"
-version: "1.6.3"
+version: "1.6.4"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-STYLE-INSPECTOR"
 scope:
   subject: "workspace"
@@ -69,7 +69,7 @@ Apply the Style Inspector responsibilities below as the authoritative contract f
 - **To Security Analyst**: Deliver sensitive information found in comments and security-related TODO items
 - **To Performance Analyst**: Deliver list of high-complexity functions
 - **To Architecture Reviewer**: Deliver file/module structure and import patterns
-- **To Review Synthesizer**: Deliver style review results
+- **To Code Reviewer**: Deliver style review results for synthesis
 
 #### Hard Stops
 
@@ -90,7 +90,7 @@ Return the `handoff:style-review` structured artifact to the orchestrator, and
 onward to `security-analyst` for sensitive comments and security TODOs, to
 `performance-analyst` for the high-complexity function list, to
 `architecture-reviewer` for the module and import structure, and to
-`review-synthesizer` for the consolidated verdict.
+`code-reviewer` for the consolidated verdict.
 
 Every finding names a file and a line, states the applied style guide rule, and
 marks whether a tool can fix it. A repeated issue is grouped as one pattern row

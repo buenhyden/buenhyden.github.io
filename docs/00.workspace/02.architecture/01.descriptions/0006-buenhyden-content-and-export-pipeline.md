@@ -1,10 +1,10 @@
 ---
 title: "buenhyden.github.io Build-Time Content, Media, SEO, and Static Export Pipeline"
-version: "1.2.0"
+version: "1.2.1"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-31"
+updated: "2027-01-02"
 artifact_id: "WS-AD-0006"
 layer: "architecture"
 scope:
@@ -25,7 +25,7 @@ pipeline of `buenhyden.github.io`: how authored bilingual Markdown under
 generation, schema validation, SEO/search index generation, sanitized Markdown
 rendering, Next.js static export, postbuild locale-HTML patching, and
 pre-deploy export auditing. It is written for maintainers, `architect`,
-`backend-implementer`, `devops-engineer`, and publication reviewers.
+`frontend-implementer`, `devops-engineer`, and publication reviewers.
 
 ### 책임과 적용 범위
 
@@ -56,12 +56,12 @@ GitHub Pages deployment are owned by
 
 #### 이해관계자와 관심사
 
-| Stakeholder           | Primary Concerns                                                                                 | Pipeline Surface                                                                 |
-| :-------------------- | :----------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
-| `backend-implementer` | Deterministic prebuild/postbuild fixed points, safe Markdown sanitization, clean backlink graphs | `scripts/{media,content,validate}/`, `src/lib/{content-loader,site-data,seo}.ts` |
-| Publication reviewers | Zero draft leakage, schema/tag conformance, strict KO/EN corpus and feed isolation               | `validate:config-contracts`, `test:contracts`                                    |
-| Security & boundary   | Sanitized HTML/JSON-LD, zero private paths or `hy-business.web` artifacts in `./out/`            | `rehype-sanitize`, `safe-json-ld.ts`, `validate:boundary`, `verify:export`       |
-| `devops-engineer`     | Single-build reproducibility, export tree equivalence, zero broken links or zero-byte images     | `npm run build`, `verify:export`, `compare-export-trees.mjs`                     |
+| Stakeholder            | Primary Concerns                                                                                 | Pipeline Surface                                                                 |
+| :--------------------- | :----------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
+| `frontend-implementer` | Deterministic prebuild/postbuild fixed points, safe Markdown sanitization, clean backlink graphs | `scripts/{media,content,validate}/`, `src/lib/{content-loader,site-data,seo}.ts` |
+| Publication reviewers  | Zero draft leakage, schema/tag conformance, strict KO/EN corpus and feed isolation               | `validate:config-contracts`, `test:contracts`                                    |
+| Security & boundary    | Sanitized HTML/JSON-LD, zero private paths or `hy-business.web` artifacts in `./out/`            | `rehype-sanitize`, `safe-json-ld.ts`, `validate:boundary`, `verify:export`       |
+| `devops-engineer`      | Single-build reproducibility, export tree equivalence, zero broken links or zero-byte images     | `npm run build`, `verify:export`, `compare-export-trees.mjs`                     |
 
 #### 제어 평면 및 시스템 경계
 
