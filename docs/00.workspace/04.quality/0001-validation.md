@@ -1,10 +1,10 @@
 ---
 title: "검증 Runbook"
-version: "2.8.1"
+version: "2.8.2"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-30"
+updated: "2027-01-01"
 artifact_id: "WS-QUA-0001"
 scope:
   subject: "workspace"
@@ -148,7 +148,7 @@ PASS로 읽지 않는다.
 - `requires`: [품질 정책](0002-quality.md) — 위험별 검사 선택, 리뷰 등급, CI 검사 배치, 증거 규칙.
 - `requires`: [승인 정책](0003-approval.md) — 설치, 병합, 배포, 보호 행위의 승인 경계.
 - `requires`: [환경 정책](../05.environment/0002-environment-charter.md) — Node·도구 판본과 미관측 경계.
-- `related`: [Git 작업 Runbook](../03.process/0006-git-workflow.md) — 커밋 전후 Git·PR 절차.
+- `related`: [Git 및 저장소 거버넌스 정책](../03.process/0004-git.md) — 커밋 전후 Git·PR·릴리스 절차.
 - `related`: [Git·티어드 CI·릴리스 배포 아키텍처](../02.architecture/01.descriptions/0004-git-ci-and-release-delivery.md) — CI 단계별 검증 구조.
 
 ### 외부 근거

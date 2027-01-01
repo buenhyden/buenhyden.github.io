@@ -1,10 +1,10 @@
 ---
 title: "업무 흐름 기준 안내"
-version: "1.1.0"
+version: "1.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-01"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -38,16 +38,19 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 Active Documents:
 
-| Path                                                       | Purpose                                                                                                          |
-| :--------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
-| [0001-sdlc.md](./0001-sdlc.md)                             | `WS-PRC-0001` — 사이트 변경과 재설계의 단계, Spec 패키지, Task — `audit-package-coherence.mjs`                   |
-| [0002-document-lifecycle.md](./0002-document-lifecycle.md) | `WS-PRC-0002` — 문서의 생성, 유지, 완료, 종료 — `audit-lifecycle-transitions.mjs`, `audit-metadata-revision.mjs` |
-| [0003-documentation.md](./0003-documentation.md)           | `WS-PRC-0003` — 문서 소유권, 식별자, 언어, 링크 — `validate-document-profiles.mjs`, `validate-cross-links.mjs`   |
-| [0004-git.md](./0004-git.md)                               | `WS-PRC-0004` — 브랜치, PR, 병합, 호스트 러너, Release Please — `commit-msg` Hook, `ci.yml`                      |
-| [0005-architecture.md](./0005-architecture.md)             | `WS-PRC-0005` — 거버넌스 권위 사슬과 구조 결정 기준 — `validate-agent-imports.mjs`                               |
-| [0006-git-workflow.md](./0006-git-workflow.md)             | `WS-PRC-0006` — 로컬 커밋, PR, 발행 PR 확인, secret 설정 절차 — `commit-msg`·`pre-commit` Hook                   |
+| Path                                                       | Purpose                                                                                                                                   |
+| :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| [0001-sdlc.md](./0001-sdlc.md)                             | `WS-PRC-0001` — 사이트 변경과 재설계의 단계, Spec 패키지, Task — `audit-package-coherence.mjs`                                            |
+| [0002-document-lifecycle.md](./0002-document-lifecycle.md) | `WS-PRC-0002` — 문서의 생성, 유지, 완료, 종료 — `audit-lifecycle-transitions.mjs`, `audit-metadata-revision.mjs`                          |
+| [0003-documentation.md](./0003-documentation.md)           | `WS-PRC-0003` — 문서 소유권, 식별자, 언어, 링크 — `validate-document-profiles.mjs`, `validate-cross-links.mjs`                            |
+| [0004-git.md](./0004-git.md)                               | `WS-PRC-0004` — 브랜치, 병렬 worktree, 로컬 커밋·PR·릴리스·발행 PR·secret 절차, Release Please — `commit-msg`·`pre-commit` Hook, `ci.yml` |
+| [0005-architecture.md](./0005-architecture.md)             | `WS-PRC-0005` — 거버넌스 권위 사슬과 구조 결정 기준 — `validate-agent-imports.mjs`                                                        |
 
-정책 문서는 규칙과 결정 권한을, `WS-PRC-0006`은 그 규칙 안에서 실행하는 절차를 소유합니다.
+Retired Documents:
+
+| Artifact ID | Disposition          | Current Owner                | Notes                                                                                                               |
+| :---------- | :------------------- | :--------------------------- | :------------------------------------------------------------------------------------------------------------------ |
+| WS-PRC-0006 | retired (2027-01-01) | [WS-PRC-0004](./0004-git.md) | 중복 Git 작업 Runbook 절차를 단일 한글 Git 거버넌스 정책(`WS-PRC-0004`)으로 통합하고 본문 제거 (`git-history-only`) |
 
 ##### Owners
 

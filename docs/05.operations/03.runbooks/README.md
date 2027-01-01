@@ -1,10 +1,10 @@
 ---
 title: "운영 실행 절차 색인"
-version: "2.3.0"
+version: "2.3.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-01"
 layer: "operations"
 scope:
   subject: "workspace"
@@ -23,7 +23,7 @@ Pages 배포 확인, 정적 내보내기 검증, 복구처럼 반복하는 명�
 
 ### 책임과 적용 범위
 
-이 경로의 문서와 직접 자식을 안내합니다. Git 작업 절차는 [WS-PRC-0006](../../00.workspace/03.process/0006-git-workflow.md),
+이 경로의 문서와 직접 자식을 안내합니다. Git 작업 절차는 [WS-PRC-0004](../../00.workspace/03.process/0004-git.md),
 검증 절차는 [WS-QUA-0001](../../00.workspace/04.quality/0001-validation.md)이 소유합니다.
 
 ## 내용 계약

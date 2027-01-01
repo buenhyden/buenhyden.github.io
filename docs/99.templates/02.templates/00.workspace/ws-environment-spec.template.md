@@ -17,13 +17,13 @@ scope:
 
 ### 목적과 독자
 
-<!-- Author prompt: Specify the supported environments and execution boundaries of the workspace. Name the real readers and what they do with this document. -->
+<!-- 작성 안내: 워크스페이스의 지원 환경과 실행 경계를 명세합니다. 실제 독자와 이 문서로 수행하는 작업을 명시합니다. -->
 
 {{PURPOSE_AND_READERS}}
 
 ### 책임과 적용 범위
 
-<!-- Author prompt: Owns the OS and toolchain matrix, agent sandbox, runner and secret boundaries. State what it applies to and what it leaves out. -->
+<!-- 작성 안내: OS·툴체인 매트릭스, AI Agent 샌드박스, 러너 및 시크릿 경계를 소유합니다. 적용 범위와 제외 범위를 함께 명시합니다. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -31,13 +31,13 @@ scope:
 
 ### 입력과 전제
 
-<!-- Author prompt: Record the inputs, authority and preconditions it needs. When none applies, say why. -->
+<!-- 작성 안내: 필요한 입력, 권한 출처, 선행 조건을 기록합니다. 해당 사항이 없으면 그 이유를 밝힙니다. -->
 
 {{INPUTS_AND_PRECONDITIONS}}
 
 ### 본문과 규칙
 
-<!-- Author prompt: Subject and rules · enforcement owner · exceptions and who decides them · conditions for change and review. Keep the meaning and table contracts of the role sections below. -->
+<!-- 작성 안내: 대상과 규칙, 강제 소유자, 예외 및 결정권자, 변경·검토 조건을 작성합니다. 아래 역할 절의 의미와 표 계약을 유지합니다. -->
 
 #### 지원 OS 및 툴체인 매트릭스
 
@@ -59,13 +59,13 @@ scope:
 
 ### 적용 방법
 
-<!-- Author prompt: Explain the order in which it is applied and who consumes it. -->
+<!-- 작성 안내: 적용 순서와 이 문서를 소비하는 주체를 설명합니다. -->
 
 {{APPLICATION_METHOD}}
 
 ### 확인 기준
 
-<!-- Author prompt: Record the conditions of success and failure and the evidence of the check. Keep the document lifecycle apart from execution, verification and acceptance. -->
+<!-- 작성 안내: 성공·실패 조건과 검사 증거를 기록합니다. 문서 수명주기와 실행·검증·인수를 구분합니다. -->
 
 {{VERIFICATION_CRITERIA}}
 
@@ -73,12 +73,12 @@ scope:
 
 ### 관련 문서
 
-<!-- Author prompt: Name each relation as requires, designs, implements, verifies, operates or defines, with a relative link and its reason. When there is none, say why. -->
+<!-- 작성 안내: 각 관계를 `requires`, `designs`, `implements`, `verifies`, `operates`, `defines`로 표시하고 상대 링크와 이유를 적습니다. 없으면 그 이유를 밝힙니다. -->
 
 {{RELATED_DOCUMENTS}}
 
 ### 외부 근거
 
-<!-- Author prompt: Link each external source and state what it is used for. When there is no external source, say why. -->
+<!-- 작성 안내: 외부 출처 링크와 활용 목적을 적습니다. 외부 근거가 없으면 그 이유를 밝힙니다. -->
 
 {{EXTERNAL_SOURCES}}

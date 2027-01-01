@@ -7,6 +7,7 @@
  * A README that gains its first retired row is added here; a unit test fails until it is. */
 export const HISTORY_OWNERS = [
   "docs/00.workspace/02.architecture/README.md",
+  "docs/00.workspace/03.process/README.md",
   "docs/03.specs/README.md",
   "docs/05.operations/03.runbooks/README.md",
   "docs/90.references/03.data/README.md",
