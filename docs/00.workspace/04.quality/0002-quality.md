@@ -1,6 +1,6 @@
 ---
 title: "Quality and Verification Policy"
-version: "3.10.0"
+version: "3.10.1"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -145,7 +145,7 @@ change.
 | Class                                  | Checks                                                                                                                                                                                                                                                                                 |
 | :------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fast agent preflight                   | `verify:fast` (`format:check`, `lint`, `typecheck`, `validate:boundary`, fast unit suite `--reporter=dot`)                                                                                                                                                                             |
-| Static & workflow security             | `lint` (`oxlint`, `hy-ds-guard`, `hy-ds-css --check`), `format:check`, `typecheck`, `gitleaks`, `zizmor` (`advanced-security: false`), `actionlint`                                                                                                                                    |
+| Static & workflow security             | `lint` (`oxlint`, `hy-ds-guard`, `hy-ds-css --check`), `format:check`, `typecheck`, SHA-256-pinned `gitleaks`, `zizmor --offline`, `actionlint` (`scripts/audit/run-security-scanners.mjs`)                                                                                            |
 | Unit, integration, coverage & workflow | `test:unit`, `test:integration`, `test:coverage` (`@vitest/coverage-v8`), `check-diff-coverage.mjs` (80% PR diff line coverage), `test:contracts`, `test:workflows`                                                                                                                    |
 | Dependency advisory gate               | `check-security-advisories.mjs --run` (`high`/`critical` or CVSS `>= 7.0` fail immediately with `automerge: false`; `low`/`moderate` preserve 7/14-day cooldown)                                                                                                                       |
 | Content, copy and boundary             | `validate:config-contracts`, `validate:boundary`                                                                                                                                                                                                                                       |

@@ -339,16 +339,13 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
       workflow,
       /^ {4}types: \[opened, synchronize, reopened, edited\]$/m,
     );
-  const allowedCiAction =
-    /^(?:actions\/[^@\s]+|gitleaks\/gitleaks-action|zizmorcore\/zizmor-action|raven-actions\/actionlint)@[a-f0-9]{40}$/;
   for (const m of ci.matchAll(/uses:\s*([^\s#]+)/g))
-    assert.match(m[1], allowedCiAction);
+    assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
   assert.match(ci, /\n {2}security_and_lint:\n/);
-  assert.match(ci, /gitleaks\/gitleaks-action@[a-f0-9]{40}/);
-  assert.match(ci, /zizmorcore\/zizmor-action@[a-f0-9]{40}/);
-  assert.match(ci, /advanced-security: false/);
-  assert.match(ci, /online-audits: false/);
-  assert.match(ci, /raven-actions\/actionlint@[a-f0-9]{40}/);
+  assert.match(
+    ci,
+    /node scripts\/audit\/run-security-scanners\.mjs --mode pr --base "\$\{BASE_SHA\}"/,
+  );
   assert.match(ci, /\[\[ "\$\{SECURITY_AND_LINT\}" == "success" \]\]/);
   // A run that skips this job blocks the merge, even after `ci` passed before.
   assert.match(ci, /\n {4}name: ci\n[\s\S]*\n {4}if: always\(\)\n/);
@@ -388,7 +385,7 @@ test("the CI workflow routes non-duplicated 4-way tiers across dev and main, rea
   );
   assert.equal(
     ci.split("BASE_SHA: ${{ needs.changes.outputs.base_sha }}").length - 1,
-    3,
+    4,
   );
   assert.match(ci, /npm run format:check/);
   assert.match(
@@ -442,12 +439,12 @@ test("the nightly security and regression workflow enforces least privilege, ful
     nightly,
     /node scripts\/audit\/check-security-advisories\.mjs --run/,
   );
-  assert.match(nightly, /advanced-security: false/);
-  assert.match(nightly, /online-audits: false/);
-  const allowedNightlyAction =
-    /^(?:actions\/[^@\s]+|gitleaks\/gitleaks-action|zizmorcore\/zizmor-action|raven-actions\/actionlint)@[a-f0-9]{40}$/;
+  assert.match(
+    nightly,
+    /node scripts\/audit\/run-security-scanners\.mjs --mode full/,
+  );
   for (const m of nightly.matchAll(/uses:\s*([^\s#]+)/g))
-    assert.match(m[1], allowedNightlyAction);
+    assert.match(m[1], /^actions\/[^@\s]+@[a-f0-9]{40}$/);
   for (const call of nightly
     .replace(/\\\n\s*/g, " ")
     .matchAll(/curl\b[^\n]*/g)) {

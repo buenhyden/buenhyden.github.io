@@ -157,23 +157,18 @@ jobs:
           fetch-depth: 0
           show-progress: false
 
-      - name: Scan for leaked secrets with gitleaks
-        # gitleaks/gitleaks-action@v3.0.0
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-
-      - name: Audit GitHub Actions workflows with zizmor
-        # zizmorcore/zizmor-action@v0.10.0
-        uses: zizmorcore/zizmor-action@1e39f8d373aa54ec2f761ee0c382a90848d21b38
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          advanced-security: false
-          annotations: true
-          online-audits: false
+          node-version-file: ".nvmrc"
+          package-manager-cache: false
 
-      - name: Lint GitHub Actions YAML with actionlint
-        # raven-actions/actionlint@v2.3.0
-        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816
+      - name: Run SHA-256-pinned gitleaks, zizmor, and actionlint
+        shell: bash
+        env:
+          BASE_SHA: ${{ needs.changes.outputs.base_sha }}
+        run: node scripts/audit/run-security-scanners.mjs --mode pr --base "${BASE_SHA}"
 
   content_contracts:
     name: Content, Structure & Corpus Contracts
