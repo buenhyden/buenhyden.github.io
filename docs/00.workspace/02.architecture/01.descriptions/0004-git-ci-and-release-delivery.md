@@ -1,10 +1,10 @@
 ---
 title: "Condensed GitFlow, Tiered CI, and Release Delivery Architecture"
-version: "1.1.2"
+version: "1.1.3"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-31"
+updated: "2027-01-01"
 artifact_id: "WS-AD-0004"
 layer: "architecture"
 scope:
@@ -178,13 +178,12 @@ node scripts/validation/validate-document-profiles.mjs --check
 
 ### 관련 문서
 
-- `requires`: [Git and Repository Governance Policy](../../03.process/0004-git.md) — owns branch roles, protection table, and Release Please contract.
+- `requires`: [Git and Repository Governance Policy](../../03.process/0004-git.md) — owns branch roles, protection table, local Git/PR/release procedures, and Release Please contract.
 - `requires`: [Quality and Verification Policy](../../04.quality/0002-quality.md) — owns CI gate placement and risk-based check selection.
 - `requires`: [Approval and Protected Action Policy](../../04.quality/0003-approval.md) — owns merge, release, deployment, and protected-state approvals.
 - `requires`: [Environment Policy](../../05.environment/0002-environment-charter.md) — owns Node/runtime pins, hosted runners, and secret boundaries.
 - `designs`: [Dual-Lane Repository Intake and Non-Duplicating Tiered CI](../02.decisions/0003-dual-lane-intake-and-tiered-ci.md) — records why CI tiers avoid duplication across GitFlow stages.
 - `designs`: [Deployment from the Approved Commit](../02.decisions/0004-deployment-from-the-approved-commit.md) — records why a deployment never reuses an earlier artifact.
-- `operates`: [Git Workflow Runbook](../../03.process/0006-git-workflow.md) — provides step-by-step local Git, PR, release, and branch-protection checks.
 - `related`: [Workspace Control Plane and Repository Topology](0001-workspace-control-plane.md) — situates the `I` layer in the six-layer model.
 
 ### 외부 근거

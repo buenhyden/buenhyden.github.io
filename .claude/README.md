@@ -1,10 +1,10 @@
 ---
 title: "Claude 런타임 어댑터"
-version: "1.4.2"
+version: "1.5.0"
 type: "common/service-readme"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-28"
+updated: "2027-01-01"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -62,7 +62,7 @@ Skill 구성원은 [공통 색인](../.agents/skills/README.md)에서, 공유 �
 
 ### 적용 방법
 
-작업환경 정책은 `docs/00.workspace/**`, 공통 실행 규약과 Role·Skill 본문은 `.agents/**`에서 고치고 이 폴더에서는 네이티브 투영만 갱신합니다. 역할 미러는 생성기로 재생성하고, `.claude/skills/<name>`은 `../../.agents/skills/<name>`을 가리키는 상대 링크로 유지합니다. 개인 설정과 메모리는 공유 원본이 아니므로 변경 대상이 아닙니다.
+작업환경 정책은 `docs/00.workspace/**`, 공통 실행 규약과 Role·Skill 본문은 `.agents/**`에서 고치고 이 폴더에서는 네이티브 투영만 갱신합니다. 역할 미러는 생성기로 재생성하고, `.claude/skills/<name>`은 Windows 이식성을 위해 심볼릭 링크 대신 `scripts/setup/materialize-skill-provider-links.mjs --write`가 `.agents/skills/<name>`에서 렌더링하는 바이트 동일 미러 복사본으로 유지합니다. 개인 설정과 메모리는 공유 원본이 아니므로 변경 대상이 아닙니다.
 
 Adapter Surface:
 
@@ -71,7 +71,7 @@ Adapter Surface:
 | [CLAUDE.md](CLAUDE.md)         | 루트 `CLAUDE.md`가 가져오는 네이티브 시작 순서 |
 | [provider.md](provider.md)     | Claude 로딩·지원·신뢰 조건                     |
 | [agents/](./agents/README.md)  | 생성된 역할 투영                               |
-| [skills/](./skills/)           | 공통 Skill 폴더로 이어지는 상대 링크           |
+| [skills/](./skills/)           | 공통 Skill 폴더에서 렌더링된 미러 복사본       |
 | [settings.json](settings.json) | 네이티브 이벤트 등록                           |
 | [hooks/](./hooks/README.md)    | Claude 전송 계약                               |
 

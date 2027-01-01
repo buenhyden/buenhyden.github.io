@@ -149,7 +149,9 @@ function blobReader(runGit) {
 
 function governed(candidate) {
   return (
-    candidate.endsWith(".md") && !candidate.startsWith(TEMPLATE_SCAFFOLD_ROOT)
+    candidate.endsWith(".md") &&
+    !candidate.startsWith(TEMPLATE_SCAFFOLD_ROOT) &&
+    !candidate.startsWith(".claude/skills/")
   );
 }
 

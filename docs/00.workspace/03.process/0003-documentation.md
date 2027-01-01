@@ -1,10 +1,10 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.10.0"
+version: "3.11.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-01"
 artifact_id: "WS-PRC-0003"
 scope:
   subject: "workspace"
@@ -119,17 +119,19 @@ evidence, not policy.
 
 ##### Language and Link Rules
 
-One question decides the language of a document: does a person read it to decide
-or to learn, or does an agent read it to follow or to execute?
+One question decides the language of a document: is it read primarily by a person
+to decide, learn, or operate, or is it consumed directly by an AI agent runtime
+to follow or execute?
 
-| Language | Documents                                                                                                                                                                                |
-| :------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Korean   | Every README, Requirements, Specs, designs, Plans and data models, Stage 05, Stage 90, and `01.project` and `02.architecture` of `docs/00.workspace`                                     |
-| English  | The policies in `03.process` to `06.maintenance` of `docs/00.workspace`, Tasks, every `AGENTS.md` and the other documents in `.agents/`; the folder README sums up each policy in Korean |
+| Language | Documents                                                                                                                                                                                                                                                            |
+| :------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Korean   | Every README, every human-facing workspace document under `docs/00.workspace/` (including `01.project` through `06.maintenance`), Requirements, Specs, designs, Plans, Stage 05, and Stage 90 (technical terms, commands, paths, and rule IDs may remain in English) |
+| English  | Tasks (`03.specs/*/01.tasks/*`), every `AGENTS.md` and `CLAUDE.md`, and every AI-consumed runtime surface under `.agents/`, `.claude/`, and `.codex/`                                                                                                                |
 
-A document whose language differs changes it with its next change of meaning. A
-fix of a link, a state or the format does not ask for it, and a closed record is
-never translated. A policy is written once, not in two languages.
+Existing policies in `03.process` to `06.maintenance` adopt Korean progressively
+on their next change of meaning; a fix of a link, a state, or
+format does not force retroactive translation, and a closed record is never
+translated. A policy is written once, not in two languages.
 
 Links are relative Markdown links that resolve in this repository. Links have
 four types, each written once in the forward direction:

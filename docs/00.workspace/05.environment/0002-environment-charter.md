@@ -1,10 +1,10 @@
 ---
 title: "실행 환경 정책"
-version: "2.5.2"
+version: "2.5.3"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-31"
+updated: "2027-01-01"
 artifact_id: "WS-ENV-0002"
 scope:
   subject: "workspace"
@@ -92,7 +92,7 @@ Python 파일을 처음 추가하는 변경은 `.python-version`과 `pyproject.t
 빌드 단계는 repository secret을 쓰지 않는다. 디자인 시스템 설치에만 실행마다 발급되는 읽기 전용 `github.token`을 `NODE_AUTH_TOKEN`으로 넘긴다. 로컬 개발에 필요한 선택값은
 추적되지 않는 파일(예: `.env.local`)에 두고 커밋하지 않는다.
 
-비밀값의 생성, 교체, 폐기는 운영자가 하며 그 절차는 [Git 작업 Runbook](../03.process/0006-git-workflow.md)이 소유한다.
+비밀값의 생성, 교체, 폐기는 운영자가 하며 그 절차는 [Git 및 저장소 거버넌스 정책](../03.process/0004-git.md)이 소유한다.
 
 #### 미지원·미관측 경계
 

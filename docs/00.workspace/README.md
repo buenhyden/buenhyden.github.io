@@ -1,10 +1,10 @@
 ---
 title: "워크스페이스 공통 업무 기준 안내"
-version: "1.4.0"
+version: "1.4.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-01"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -45,7 +45,7 @@ Active Documents:
 | :---------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
 | [01.project/](./01.project/README.md)           | 저장소의 목적, 작업 루트, 발행 PR의 경계와 도메인 용어                                                                 |
 | [02.architecture/](./02.architecture/README.md) | 작업 시스템 및 구현된 `buenhyden.github.io` 웹 기준선 설명(`WS-AD-0001`~`0006`)과 지속 결정(`WS-ADR-0001`~`0005`) 색인 |
-| [03.process/](./03.process/README.md)           | SDLC, 문서 수명주기, 문서 작성, Git, 구조 결정과 Git 작업 절차                                                         |
+| [03.process/](./03.process/README.md)           | SDLC, 문서 수명주기, 문서 작성, Git 및 저장소 거버넌스, 구조 결정                                                      |
 | [04.quality/](./04.quality/README.md)           | 검증 절차, 품질과 검사 배치, 승인과 보호 행위                                                                          |
 | [05.environment/](./05.environment/README.md)   | Node, 호스트 러너, 비밀값 경계를 포함한 실행 환경 기준                                                                 |
 | [06.maintenance/](./06.maintenance/README.md)   | 의존성 갱신, 링크 점검, 작업 영역 정리                                                                                 |

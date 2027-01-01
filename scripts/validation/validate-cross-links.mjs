@@ -40,6 +40,7 @@ const scanRoots = [
   "docs",
   ".agents/governance",
   ".agents/roles",
+  ".agents/rules",
   ".agents/skills",
   ".agents/knowledge",
   ".agents/prompts",

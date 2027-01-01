@@ -3,11 +3,11 @@ name: "refactoring-catalog"
 description: "Small behavior-preserving refactoring directions. Use when asked to refactor or deduplicate code, or when a review finds a code quality issue."
 metadata:
   title: "Refactoring Catalog"
-  version: "1.5.3"
+  version: "1.5.4"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-REFACTORING-CATALOG"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `refactoring-catalog` procedure. `.claude/skills/refactoring-catalog` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `refactoring-catalog` procedure. `.claude/skills/refactoring-catalog` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/refactoring-catalog/SKILL.md`

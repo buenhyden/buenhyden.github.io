@@ -1,10 +1,10 @@
 ---
 title: "공통 에이전트 거버넌스"
-version: "3.2.0"
+version: "3.3.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-01"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -54,26 +54,29 @@ Authority:
 
 Native Projections and Configuration:
 
-| Path         | Purpose                                                           |
-| :----------- | :---------------------------------------------------------------- |
-| `hooks.json` | Antigravity Hook 바인딩. Hook 레지스트리에서 생성합니다           |
-| `agents/`    | Antigravity Role 투영. Role 계약과 모델 레지스트리에서 생성합니다 |
-| `config/`    | 공유 작업공간 저장소 계약과 이 저장소의 실행 profile              |
+| Path         | Purpose                                                                          |
+| :----------- | :------------------------------------------------------------------------------- |
+| `hooks.json` | Antigravity Hook 바인딩. Hook 레지스트리에서 생성합니다                          |
+| `agents/`    | Antigravity Role 투영. Role 계약과 모델 레지스트리에서 생성합니다                |
+| `rules/`     | Antigravity 네이티브 워크스페이스 규칙(`.agents/rules/antigravity-workspace.md`) |
+| `config/`    | 공유 작업공간 저장소 계약과 이 저장소의 실행 profile                             |
 
 Membership:
 
-이 루트는 실제 파일·폴더 10개(`README.md`, `governance`, `roles`, `skills`, `knowledge`,
-`prompts`, `evaluations`, `hooks.json`, `agents`, `config`)만 구성원으로 갖는 닫힌 집합이며,
-어느 것도 심볼릭 링크가 아닙니다. `hooks.json`과 `agents`는 지원 공급자인 Antigravity가 이
-루트에서 찾는 native 투영입니다. 생성기 `scripts/setup/materialize-agent-provider-adapters.mjs`가
+이 루트는 실제 파일·폴더 11개(`README.md`, `governance`, `roles`, `skills`, `knowledge`,
+`prompts`, `evaluations`, `hooks.json`, `agents`, `rules`, `config`)만 구성원으로 갖는 닫힌 집합이며,
+어느 것도 심볼릭 링크가 아닙니다. `hooks.json`, `agents`, `rules`는 지원 공급자인 Antigravity가 이
+루트에서 찾는 native 표면입니다. `hooks.json`과 `agents`는 생성기 `scripts/setup/materialize-agent-provider-adapters.mjs`가
 Hook 레지스트리(`governance/hook-capability-registry.json`)와
 모델 레지스트리(`roles/model-routing-registry.json`)에서 만들며 손으로 고치지 않습니다.
+`rules/antigravity-workspace.md`는 Antigravity 네이티브 규칙 로더가 읽는 경량 라우팅·경계 규칙이며
+Stage 99 `common/antigravity-rule` 프로필을 따릅니다.
 `config`의 소비자는 `scripts/lib/runtime/workspace-layout.mjs`와
 `scripts/lib/runtime/workspace-identity.mjs`입니다.
 `validate-agent-imports.mjs`는 빠지거나 연결이 잘못되거나 예상하지 않은 구성원을
 `SHARED_AUTHORITY_LAYOUT`으로 보고하고 멈춥니다. 새 구성원은 실제 소비자를 이름으로 밝힌
-별도 결정이 있을 때만 추가하며, 결정 전에 폴더를 먼저 만들지 않습니다. `rules`, `workflows`,
-`output-styles`와 Codex 전용 Skill 보기는 구성원이 아닙니다. 공통 행동 규칙은 `governance`,
+별도 결정이 있을 때만 추가하며, 결정 전에 폴더를 먼저 만들지 않습니다. `workflows`,
+`output-styles`와 Codex 전용 Skill 보기는 구성원이 아닙니다. 공통 행동 규칙 본문은 `governance`,
 재사용 절차는 `skills`가 맡고 Codex는 `.agents/skills`를 직접 읽습니다. 구성원 변경은 이 검사기,
 Stage 99 Registry, 이 라우터와 교차 링크 검사 범위를 한 변경에서 함께 고칩니다.
 

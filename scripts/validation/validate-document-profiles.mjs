@@ -183,11 +183,17 @@ export function trackedDocumentTargets(options = {}) {
   );
   // A working-root CLAUDE.md is a one-line `@AGENTS.md` import shim, not a
   // document; validate-agent-imports.mjs pins its location and exact bytes.
+  // `.claude/skills/**` is a deterministic rendered mirror of canonical
+  // `.agents/skills/**`, verified byte-for-byte by validate-agent-imports.mjs.
   const isClaudeEntryShim = (filePath) =>
     /(?:^|\/)CLAUDE\.md$/u.test(filePath) && filePath !== ".claude/CLAUDE.md";
+  const isClaudeSkillMirror = (filePath) =>
+    filePath.startsWith(".claude/skills/");
   const selected = [...new Set([...trackedPaths, ...filesystemPaths])].filter(
     (filePath) =>
-      !canonicalTemplates.has(filePath) && !isClaudeEntryShim(filePath),
+      !canonicalTemplates.has(filePath) &&
+      !isClaudeEntryShim(filePath) &&
+      !isClaudeSkillMirror(filePath),
   );
   const paths = (
     options.paths ? selected : existingWorktreePaths(repoRoot, selected)

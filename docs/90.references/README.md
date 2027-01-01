@@ -1,10 +1,10 @@
 ---
 title: "참조 자료 안내"
-version: "2.2.0"
+version: "2.2.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-01"
 layer: "references"
 scope:
   subject: "workspace"
@@ -39,11 +39,11 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 Active Documents:
 
-| Path                                    | Purpose                                                       |
-| :-------------------------------------- | :------------------------------------------------------------ |
-| [01.research/](./01.research/README.md) | `RES-####` — 출처 검토와 해석, 최종 결정 권한 없음(현재 없음) |
-| [02.audits/](./02.audits/README.md)     | `AUD-####` — 특정 시점의 증거, Task 상태 권한 없음(현재 없음) |
-| [03.data/](./03.data/README.md)         | `DATA-####` — 지속적인 조회 자료, 실행 권한 없음(현재 없음)   |
+| Path                                    | Purpose                                                             |
+| :-------------------------------------- | :------------------------------------------------------------------ |
+| [01.research/](./01.research/README.md) | `RES-####` — 출처 검토와 해석, 최종 결정 권한 없음(현재 없음)       |
+| [02.audits/](./02.audits/README.md)     | `AUD-####` — 특정 시점의 증거, Task 상태 권한 없음(`AUD-0001` 등록) |
+| [03.data/](./03.data/README.md)         | `DATA-####` — 지속적인 조회 자료, 실행 권한 없음(현재 없음)         |
 
 ##### Owners
 

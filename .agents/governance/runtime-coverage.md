@@ -1,10 +1,10 @@
 ---
 title: "Runtime Coverage Matrix"
-version: "2.2.0"
+version: "2.2.1"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2026-12-30"
+updated: "2027-01-01"
 artifact_id: "GOV-PROVIDER-RUNTIME-COVERAGE-MATRIX"
 scope:
   subject: "workspace"
@@ -38,15 +38,15 @@ The inputs are the hook registry, the model registry and the provider settings.
 
 #### Coverage
 
-| Capability                |               Claude                |                   Codex                   |                 Antigravity                  |
-| :------------------------ | :---------------------------------: | :---------------------------------------: | :------------------------------------------: |
-| Native root shim          |                 Yes                 |                    Yes                    | Session-context hook; native read unverified |
-| Native role manifests     |               Derived               |                  Derived                  |          Derived (`.agents/agents`)          |
-| Exact model binding       |           Registry-owned            |              Registry-owned               |                Registry-owned                |
-| Configured hook transport |           Native adapter            |              Native adapter               |      `scripts/ops/antigravity-hook.mjs`      |
-| Shared skills             |       Per-Skill native links        | Native Skill root; invocation unverified  |       Native read of `.agents/skills`        |
-| Shared policy             |           Native imports            |      Explicit read through root shim      |       Explicit read through root shim        |
-| Working-root `AGENTS.md`  | Lazy `CLAUDE.md` shim; hook context | Git root to start directory; hook context |                 Hook context                 |
+| Capability                |                   Claude                    |                   Codex                   |                 Antigravity                  |
+| :------------------------ | :-----------------------------------------: | :---------------------------------------: | :------------------------------------------: |
+| Native root shim          |                     Yes                     |                    Yes                    | Session-context hook; native read unverified |
+| Native role manifests     |                   Derived                   |                  Derived                  |          Derived (`.agents/agents`)          |
+| Exact model binding       |               Registry-owned                |              Registry-owned               |                Registry-owned                |
+| Configured hook transport |               Native adapter                |              Native adapter               |      `scripts/ops/antigravity-hook.mjs`      |
+| Shared skills             | Rendered regular-file mirrors (no symlinks) | Native Skill root; invocation unverified  |       Native read of `.agents/skills`        |
+| Shared policy             |               Native imports                |      Explicit read through root shim      |       Explicit read through root shim        |
+| Working-root `AGENTS.md`  |     Lazy `CLAUDE.md` shim; hook context     | Git root to start directory; hook context |                 Hook context                 |
 
 "Derived" is a repository property: the materializer and its parity checks
 decide that each live Role has a projection for the provider. Acceptance, that

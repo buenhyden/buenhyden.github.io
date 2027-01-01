@@ -1,0 +1,69 @@
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { auditRepositoryBoundary } from "../../scripts/validation/validate-repository-boundary.mjs";
+
+function initRepo(dir: string) {
+  execFileSync("git", ["init", "-q"], { cwd: dir });
+  execFileSync("git", ["config", "user.email", "test@example.com"], {
+    cwd: dir,
+  });
+  execFileSync("git", ["config", "user.name", "Test"], { cwd: dir });
+}
+
+function stageSymlink(dir: string, repoPath: string, target: string) {
+  const hash = execFileSync("git", ["hash-object", "-w", "--stdin"], {
+    cwd: dir,
+    input: target,
+    encoding: "utf8",
+  }).trim();
+  execFileSync(
+    "git",
+    ["update-index", "--add", "--cacheinfo", `120000,${hash},${repoPath}`],
+    { cwd: dir },
+  );
+}
+
+describe("repository boundary validator", () => {
+  it("flags tracked dangling symlinks under forbidden roots and symlinks under governed docs", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "boundary-test-"));
+    try {
+      initRepo(repoRoot);
+      mkdirSync(join(repoRoot, "docs"), { recursive: true });
+      writeFileSync(join(repoRoot, "docs", "clean.md"), "# Clean\n");
+      execFileSync("git", ["add", "docs/clean.md"], { cwd: repoRoot });
+
+      // Dangling symlinks tracked in git index under forbidden roots and symlinks under governed docs must be caught.
+      stageSymlink(repoRoot, "00_System/leak.md", "/nonexistent/target");
+      stageSymlink(repoRoot, "api/worker.ts", "/nonexistent/worker");
+      stageSymlink(repoRoot, "docs/leak.md", "../../outside.md");
+
+      const first = auditRepositoryBoundary({ repoRoot });
+      expect(first.findings).toEqual(
+        expect.arrayContaining([
+          expect.stringContaining("00_System/leak.md"),
+          expect.stringContaining("api/worker.ts"),
+          expect.stringContaining("docs/leak.md\tsymbolic link is forbidden"),
+        ]),
+      );
+
+      // A real symlink (or symlink entry when materialized) under docs/ is refused if present.
+      const cleanRoot = mkdtempSync(join(tmpdir(), "boundary-clean-"));
+      try {
+        initRepo(cleanRoot);
+        mkdirSync(join(cleanRoot, "docs"), { recursive: true });
+        writeFileSync(join(cleanRoot, "docs", "ok.md"), "# OK\n");
+        execFileSync("git", ["add", "docs/ok.md"], { cwd: cleanRoot });
+        expect(
+          auditRepositoryBoundary({ repoRoot: cleanRoot }).findings,
+        ).toEqual([]);
+      } finally {
+        rmSync(cleanRoot, { recursive: true, force: true });
+      }
+    } finally {
+      rmSync(repoRoot, { recursive: true, force: true });
+    }
+  });
+});

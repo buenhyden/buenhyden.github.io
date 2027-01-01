@@ -3,11 +3,11 @@ name: "api-security-checklist"
 description: "Security checklist for API design and implementation in the `fullstack-website` harness. This repository ships a static export with no API server, so use it when a change adds or reviews an endpoint, its authentication or its input handling, or a public static data file such as the search index."
 metadata:
   title: "API Security Checklist"
-  version: "1.6.6"
+  version: "1.6.7"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-30"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-API-SECURITY-CHECKLIST"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `api-security-checklist` procedure. `.claude/skills/api-security-checklist` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `api-security-checklist` procedure. `.claude/skills/api-security-checklist` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/api-security-checklist/SKILL.md`
