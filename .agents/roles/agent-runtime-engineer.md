@@ -1,6 +1,6 @@
 ---
 title: "agent-runtime-engineer — Agent Runtime Engineer"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -88,8 +88,8 @@ applicable governance owner and independent reviewer.
 - Stop if a prompt contract declares a `model` or provider-profile key, or
   copies provider/model instructions across prompt bodies instead of routing
   them to the shared contract.
-- Stop when official provider evidence does not classify a required native
-  field or event.
+- Stop when official provider or model-guidance evidence does not classify a
+  required native field, event, or selector rule.
 
 #### Output Contract
 

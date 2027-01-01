@@ -1,6 +1,6 @@
 ---
 title: "doc-governor — Document Governor (Metadata Steward)"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -94,8 +94,9 @@ I MUST halt and request human review if:
 
 - **Traceability Break**: A document exists without its mandatory parent/child links.
 - **Gate Violation**: An agent attempts to bypass a Stage Exit Gate without fulfilling criteria.
-- **Metadata or Identity Violation**: Frontmatter (YAML) diverges from the standardized taxonomy, a version increment lacks an actual content change, or a revision would alter a stable `artifact_id` without explicit operator approval.
-- **Structural Drift**: Unauthorized folders or files are created outside the defined taxonomy, or a proposed structure would give one meaning two owners or leave a live document with none.
+- **Metadata or Identity Violation**: Frontmatter (YAML) diverges from the standardized taxonomy, document metadata or status disagrees with the repository state it claims to describe, a version increment lacks an actual content change, or a revision would alter a stable `artifact_id` without explicit operator approval.
+- **Structural Drift**: Unauthorized folders or files are created outside the defined taxonomy, a reorganization would move a governed path without a matching Stage 99 profile, or a proposed structure would give one meaning two owners or leave a live document with none.
+- **Destructive Template Patch**: A requested Stage 99 template patch would remove or rewrite existing sections instead of adding missing ones, or translate existing English template section titles out of English.
 
 #### Output Contract
 

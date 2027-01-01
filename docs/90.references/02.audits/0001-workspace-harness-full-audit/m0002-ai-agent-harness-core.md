@@ -1,6 +1,6 @@
 ---
 title: "AI 에이전트 핵심 하네스 감사 (AI Agent #1~#34)"
-version: "0.3.0"
+version: "0.3.1"
 type: "reference/audit"
 status: "draft"
 owner: "agent-runtime-engineer"
@@ -28,7 +28,7 @@ AI Agent 영역 #1~#34 항목(공통 메모리·세션·`request-brief`, `.env`�
 
 ### 입력과 전제
 
-- 기준 커밋: `feat/windows-portability-and-policy-sync` (`7940313`).
+- 기준 커밋: 초기 감사 기준선 `feat/windows-portability-and-policy-sync` (`7940313`, 2027-01-01) 및 Phase 2A 갱신 `feat/phase2a-zero-bloat-and-model-routing` (2027-01-02, `AI-05`/`AI-09`/`AI-10`/`AI-11` 반영).
 - 검증기: `scripts/validation/validate-agent-imports.mjs`, `scripts/setup/materialize-skill-provider-links.mjs`, `tests/unit/governance-contract.unit.test.ts`, `tests/integration/session-capture.integration.test.ts`.
 
 ### 본문과 규칙
@@ -57,10 +57,10 @@ AI Agent #1~#34 전 항목의 구현 충족도, 미흡·누락·충돌·과잉 �
 | AI-07      | #11, #15, #18 4대 훅·코드 강제·`Stop` 자가 치유 루프                       | `PreToolUse`/`PermissionRequest` 차단(#18)과 `PostToolUse` 관찰/단일 파일 검사는 구현됨. 단, `Stop` 훅은 `turn-capture` 비동기 관찰만 수행하며 유계(최대 2회·동일 실패 해시 중단·`stop_hook_active` 가드) 자가 치유 루프(#11)와 opt-in 자동 포맷이 미구현                                                                                                                                                                                                                                           | Partial                  | 유계 `Stop` 자가 치유 루프(최대 2회·동일 실패 해시 중단·변경 범위 빠른 단위 테스트 `<=15s`)를 Node 26 ESM 훅 런타임에 구현 | `agent-runtime-engineer` | `Stop` 훅 루프 중단·재시도 상한 단위 테스트 PASS                      |
 | AI-08      | #16, #21, #22, #23 전역 지침·JIT 주입·병렬 워크트리·동시성 상한            | 루트 `AGENTS.md`(52줄)와 작업 루트 `AGENTS.md`/`CLAUDE.md` 체계가 간결히 동작 중. 단, 반복 리뷰 실수 환류 체크리스트, `tasks.md` 기반 병렬 `git worktree` 격리 절차(#22) 및 `max_parallel_agents` 자원 상한(#23) 설정 파일 부재                                                                                                                                                                                                                                                                     | Partial                  | `harness-routing.json`에 `max_parallel_agents` 선언, `0004-git.md`에 병렬 worktree 규약 통합                               | `doc-governor`           | 설정 스키마 검증 및 워크트리 가드 테스트 PASS                         |
 | AI-09      | #19, #20 지속적 평가(Continuous Evals) & 2027.01.01 모델 라우팅            | `.agents/evaluations/`가 비어 있어 회귀 Eval(#19) 미구현. `.agents/roles/model-routing-registry.json`의 2027.01.01 4계층 모델 바인딩(`codex.balanced` → `gpt-6.1-terra`, `antigravity.fast` → `gemini-4-hydrogen` — `agy models` 실측 기준) 정렬 완료                                                                                                                                                                                                                                               | Partial (모델 정렬 완료) | `harness-routing.json` 도입, PR 0토큰 결정론적 하네스 Eval + 야간 회귀 Eval 구축                                           | `agent-runtime-engineer` | 모델 라우팅 계약 테스트 및 Eval 러너 PASS                             |
-| AI-10      | #29, #30, #31 3대 공급자 네이티브 최신화                                   | Claude(`.claude/skills/*` 무심볼릭 미러, `onFailure: "block"`), Codex(`.codex/hooks.json` 경량화 및 하위 폴더 대응 `commandWindows`, 21개 `agents/openai.yaml`), Antigravity(`.agents/rules/antigravity-workspace.md` 추가, 11개 닫힌 루트; `GEMINI.md`는 `WS-AD-0002` 및 `provider-runtime-surface.mjs`에 따라 물리 부재 유지) 완료. 단, `.claude/rules/`·`.codex/config.toml` 모델 프로필/MCP 필터 정렬 잔여                                                                                      | Partial                  | 3대 공급자 최신 설정(2027.01.01 모델 프로필·자동 압축 임계치·MCP 지연 로딩)을 후속 런타임 PR에서 일괄 반영                 | `agent-runtime-engineer` | `validate-agent-imports.mjs` PASS                                     |
+| AI-10      | #29, #30, #31 3대 공급자 네이티브 최신화                                   | Claude(`.claude/skills/*` 무심볼릭 미러, `onFailure: "block"`), Codex(`.codex/hooks.json` 경량화 및 하위 폴더 대응 `commandWindows`, 19개 `agents/openai.yaml`), Antigravity(`.agents/rules/antigravity-workspace.md` 추가, 11개 닫힌 루트; `GEMINI.md`는 `WS-AD-0002` 및 `provider-runtime-surface.mjs`에 따라 물리 부재 유지) 완료. 단, `.claude/rules/`·`.codex/config.toml` 모델 프로필/MCP 필터 정렬 잔여                                                                                      | Partial                  | 3대 공급자 최신 설정(2027.01.01 모델 프로필·자동 압축 임계치·MCP 지연 로딩)을 후속 런타임 PR에서 일괄 반영                 | `agent-runtime-engineer` | `validate-agent-imports.mjs` PASS                                     |
 | AI-11      | #33 `doc-hygiene-auditor`, #34 `template-feedback`, 템플릿 이슈 스킬 경계  | `docs-upkeep` 스킬이 `active` 승격·병합(`a278608f89`)되었으며 정식 명칭 `docs-upkeep` 유지 및 `doc-hygiene-auditor` 별칭 명시 완료(중복 스킬 미생성). `template-feedback`은 스킬 내부 `scripts/references/assets/examples`만 사용(루트 `scripts`/`tests` 미사용 — #34 충족). 템플릿 저장소 전용 이슈 분류 스킬은 본 정적 블로그 대상 아님(제외 유지)                                                                                                                                                | Met                      | 현행 `docs-upkeep`(Node 26 ESM) 및 자급자족 `template-feedback` 유지                                                       | `doc-governor`           | 스킬 계약 테스트 및 `validate-agent-imports.mjs` PASS                 |
 
-- 근거 시점: 2027-01-01, 브랜치 `feat/windows-portability-and-policy-sync` (`7940313`).
+- 근거 시점: 초기 기준선 2027-01-01(`feat/windows-portability-and-policy-sync` `7940313`), Phase 2A 갱신 행(`AI-05`, `AI-09`, `AI-10`, `AI-11`) 2027-01-02(`feat/phase2a-zero-bloat-and-model-routing`).
 
 ##### Conflicts and Gaps
 

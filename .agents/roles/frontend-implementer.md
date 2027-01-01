@@ -1,6 +1,6 @@
 ---
 title: "frontend-implementer — Frontend and Static-Site Developer"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -102,7 +102,7 @@ I MUST halt and request human review if:
 - **Safety Violation**: Proposed changes threaten data integrity, break
   sanitization/XSS boundaries, or leak draft or private data into static output.
 - **Gate Violation**: The [change type](../../docs/00.workspace/03.process/0001-sdlc.md#change-types)
-  needs a Spec and none is approved, or the UI change has no design source.
+  needs a Spec and no approved Spec and Plan exist, or the UI change has no design source.
 
 #### Output Contract
 

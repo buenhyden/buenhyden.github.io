@@ -1,10 +1,10 @@
 ---
 title: "tech-reviewer — Technical Reviewer"
-version: "1.7.1"
+version: "1.7.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-TECH-REVIEWER"
 scope:
   subject: "workspace"
@@ -36,8 +36,8 @@ Review technical documentation for correctness, traceability, security posture, 
 `pre-edit-authority` is the single executable owner for Claude file edits and the shell forms listed in [Role Classification](README.md#classification); it does not close every write path. Any other shell write remains under the operator contract.
 
 - **Activation**: on `handoff:draft-with-diagrams`, before the document set
-  reaches the version controller. It does not require a diagram or authorize
-  any document change.
+  reaches `doc-governor` for final version and consistency verification. It does
+  not require a diagram or authorize any document change.
 
 ## 내용 계약
 
@@ -88,8 +88,8 @@ I MUST halt and request human review if:
 #### Output Contract
 
 The deliverable is the `handoff:technical-review` structured artifact returned to
-the responsible author, with the final review status forwarded to the version
-controller for the documentation lane. This Role writes no repository path.
+the responsible author, with the final review status forwarded to `doc-governor`
+for the documentation lane. This Role writes no repository path.
 
 Required fields:
 
@@ -103,7 +103,7 @@ Documentation-lane routing:
 
 - Receive drafts, diagrams, procedures, and checklists from the writing team.
 - Send required revisions to the responsible author.
-- Send final review status to the version controller.
+- Send final review status to `doc-governor`.
 
 #### Success Metrics
 
