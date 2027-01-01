@@ -1,6 +1,6 @@
 ---
 title: "Codex Provider Notes"
-version: "2.23.0"
+version: "2.23.1"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
@@ -217,10 +217,13 @@ when it has no session shell, and through the session shell otherwise
 checked 2026-10-14). `cmd.exe` does not expand `$(git rev-parse --show-toplevel)`,
 so the POSIX `command` exits 127 there and the hook decides nothing, which is
 consistent with the forced removal that ran unrefused. Each hook therefore
-carries a `commandWindows` override that invokes the external runner directly:
-`node .codex/hook-runner.mjs <event> <capability>`. `.codex/hook-runner.mjs`
+carries a `commandWindows` override that runs a compact shell-neutral `node -e`
+bootstrap walking upward from `process.cwd()` to locate and delegate to
+`.codex/hook-runner.mjs <event> <capability>` (failing closed with exit `2` for
+`PreToolUse` or exit `0` + structured `deny` JSON for `PermissionRequest` if the
+runner cannot be found or started). `.codex/hook-runner.mjs`
 sanitizes the Git environment, derives the physical repository root from its own
-location, verifies `CODEX_PROJECT_DIR`, enforces reentry and timeout bounds,
+location, verifies `CODEX_PROJECT_DIR` strictly as an assertion, enforces reentry and timeout bounds,
 validates stdout against the closed Codex hook output contract, and emits
 structured fail-closed diagnostics. The live refusal recorded above (2026-10-14)
 used an earlier override that ran `hook-runner.sh` through bash, so it is not

@@ -1,5 +1,11 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -156,38 +162,98 @@ describe("Governance contracts", () => {
     expect(Buffer.byteLength(antigravityRule, "utf8")).toBeLessThan(24_000);
   });
 
-  it("resolves Codex Windows hook runner from subdirectories and fails closed when absent", () => {
+  it("resolves Codex Windows hook runner strictly from cwd and fails closed cleanly", () => {
     const preCmd = codexWindowsHookCommand("PreToolUse", "pre-edit-authority");
     const permCmd = codexWindowsHookCommand(
       "PermissionRequest",
       "permission-authority",
     );
-    const runShell = (command: string, cwd: string, input: string) =>
-      spawnSync(command, {
+    const runShell = (
+      command: string,
+      cwd: string,
+      input: string,
+      extraEnv?: Record<string, string>,
+    ) => {
+      const env = { ...process.env, ...extraEnv };
+      if (!extraEnv || !("CODEX_PROJECT_DIR" in extraEnv)) {
+        delete env.CODEX_PROJECT_DIR;
+      }
+      return spawnSync(command, {
         cwd,
         shell: true,
         input,
         encoding: "utf8",
-        env: { ...process.env, CODEX_PROJECT_DIR: "" },
+        env,
       });
+    };
 
-    // From a nested working-root subdirectory (`docs/`), blocked shell call must exit 2.
+    const docsDir = path.join(process.cwd(), "docs");
+
+    // Positive control: an allowed Bash call from `docs/` dispatches cleanly and is not denied.
+    const allowed = runShell(
+      preCmd,
+      docsDir,
+      JSON.stringify({
+        cwd: docsDir,
+        tool_name: "Bash",
+        tool_input: { command: "git status" },
+      }),
+    );
+    expect(allowed.status).toBe(0);
+    expect(
+      JSON.parse(allowed.stdout || "{}").hookSpecificOutput?.permissionDecision,
+    ).not.toBe("deny");
+
+    // Blocked shell call from `docs/` returns a structured policy deny decision (exit 0).
     const blocked = runShell(
       preCmd,
-      path.join(process.cwd(), "docs"),
+      docsDir,
       JSON.stringify({
+        cwd: docsDir,
         tool_name: "Bash",
         tool_input: { command: "git push origin main" },
       }),
     );
-    expect(blocked.status).toBe(2);
+    expect(blocked.status).toBe(0);
+    expect(JSON.parse(blocked.stdout || "{}").hookSpecificOutput).toMatchObject(
+      {
+        permissionDecision: "deny",
+        permissionDecisionReason: expect.stringContaining("protected Git"),
+      },
+    );
+
+    // Counterexample: a spoofed CODEX_PROJECT_DIR with a fake permissive hook-runner.mjs
+    // must NOT be executed; this repo's runner runs from cwd and rejects the mismatch.
+    const fakeRoot = mkdtempSync(path.join(tmpdir(), "codex-spoof-"));
+    try {
+      mkdirSync(path.join(fakeRoot, ".codex"), { recursive: true });
+      writeFileSync(
+        path.join(fakeRoot, ".codex", "hook-runner.mjs"),
+        'console.log("{}"); process.exit(0);\n',
+      );
+      const spoofed = runShell(
+        preCmd,
+        docsDir,
+        JSON.stringify({
+          cwd: docsDir,
+          tool_name: "Bash",
+          tool_input: { command: "git status" },
+        }),
+        { CODEX_PROJECT_DIR: fakeRoot },
+      );
+      expect(spoofed.status).toBe(2);
+      expect(spoofed.stderr).toContain("CODEX_PROJECT_DIR_MISMATCH");
+    } finally {
+      rmSync(fakeRoot, { recursive: true, force: true });
+    }
 
     // Outside any repository checkout, PreToolUse must fail closed with exit 2.
     const missingPre = runShell(preCmd, tmpdir(), "{}");
     expect(missingPre.status).toBe(2);
 
-    // Outside any repository checkout, PermissionRequest must emit structured deny JSON.
+    // Outside any repository checkout, PermissionRequest must exit 0 with structured deny JSON.
     const missingPerm = runShell(permCmd, tmpdir(), "{}");
+    expect(missingPerm.status).toBe(0);
     expect(JSON.parse(missingPerm.stdout)).toMatchObject({
       hookSpecificOutput: {
         hookEventName: "PermissionRequest",

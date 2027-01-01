@@ -1,6 +1,6 @@
 ---
 title: "워크스페이스 거버넌스 및 AI 에이전트 하네스 124개 항목 전수 감사"
-version: "0.1.0"
+version: "0.2.0"
 type: "reference/audit-pack"
 status: "draft"
 owner: "doc-governor"
@@ -28,7 +28,7 @@ scope:
 
 ### 입력과 전제
 
-- 감사 기준 트리: `dev`(`a278608f89`) 및 작업 브랜치 `feat/windows-portability-and-policy-sync`(`7940313`)의 실제 추적 파일과 검증기 실행 결과.
+- 감사 기준 트리: `dev`(`a278608f89`) 및 작업 브랜치 `feat/windows-portability-and-policy-sync`(`3ac1c9b`·후속 리뷰 수정 반영)의 실제 추적 파일과 검증기 실행 결과.
 - 공개 저장소 경계: 본 묶음은 공개 저장소에 추적되므로 비공개 저장소명(허용된 `blog-data`, `hy-business.web`, `buenhyden/hy.design-system` 제외), 내부 호스트 주소, 시크릿, 원천 미게시 문맥을 일절 포함하지 않습니다.
 
 ### 본문과 규칙
