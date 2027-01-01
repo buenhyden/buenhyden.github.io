@@ -25,6 +25,8 @@ describe("document language", () => {
     ["docs/90.references/01.research/2026/m0001-a.md", "ko"],
     ["docs/03.specs/AGENTS.md", "en"],
     ["docs/AGENTS.md", "en"],
+    ["docs\\00.workspace\\03.process\\0001-a.md", "ko"],
+    ["docs\\03.specs\\0001-a\\01.tasks\\tsk-0001-a.md", "en"],
   ])("%s is %s", (sourcePath, language) => {
     expect(resolveDocumentLanguage({ sourcePath } as never)).toBe(language);
   });

@@ -1,4 +1,7 @@
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   envelopeSections,
@@ -7,6 +10,7 @@ import {
 import { validateDocumentAgainstProfile } from "../../scripts/lib/docs/document-body-contract.mjs";
 import { profileAt } from "../../scripts/lib/docs/package-form.mjs";
 import { validateRoleCatalog } from "../../scripts/lib/runtime/agent-runtime-catalog.mjs";
+import { codexWindowsHookCommand } from "../../scripts/lib/runtime/provider-runtime-surface.mjs";
 
 const registry = JSON.parse(
   readFileSync(".agents/roles/model-routing-registry.json", "utf8"),
@@ -150,5 +154,45 @@ describe("Governance contracts", () => {
     );
     expect(antigravityRule).not.toMatch(/[가-힣]/u);
     expect(Buffer.byteLength(antigravityRule, "utf8")).toBeLessThan(24_000);
+  });
+
+  it("resolves Codex Windows hook runner from subdirectories and fails closed when absent", () => {
+    const preCmd = codexWindowsHookCommand("PreToolUse", "pre-edit-authority");
+    const permCmd = codexWindowsHookCommand(
+      "PermissionRequest",
+      "permission-authority",
+    );
+    const runShell = (command: string, cwd: string, input: string) =>
+      spawnSync(command, {
+        cwd,
+        shell: true,
+        input,
+        encoding: "utf8",
+        env: { ...process.env, CODEX_PROJECT_DIR: "" },
+      });
+
+    // From a nested working-root subdirectory (`docs/`), blocked shell call must exit 2.
+    const blocked = runShell(
+      preCmd,
+      path.join(process.cwd(), "docs"),
+      JSON.stringify({
+        tool_name: "Bash",
+        tool_input: { command: "git push origin main" },
+      }),
+    );
+    expect(blocked.status).toBe(2);
+
+    // Outside any repository checkout, PreToolUse must fail closed with exit 2.
+    const missingPre = runShell(preCmd, tmpdir(), "{}");
+    expect(missingPre.status).toBe(2);
+
+    // Outside any repository checkout, PermissionRequest must emit structured deny JSON.
+    const missingPerm = runShell(permCmd, tmpdir(), "{}");
+    expect(JSON.parse(missingPerm.stdout)).toMatchObject({
+      hookSpecificOutput: {
+        hookEventName: "PermissionRequest",
+        decision: { behavior: "deny" },
+      },
+    });
   });
 });

@@ -1,6 +1,6 @@
 ---
 title: "워크스페이스 공통 영역 감사 (공통 #1~#3)"
-version: "0.1.0"
+version: "0.2.0"
 type: "reference/audit"
 status: "draft"
 owner: "doc-governor"
@@ -28,7 +28,7 @@ scope:
 
 ### 입력과 전제
 
-- 기준 커밋: `dev` `a278608f89` 및 `feat/windows-portability-and-policy-sync` `7940313`.
+- 기준 커밋: `dev` `a278608f89` 및 `feat/windows-portability-and-policy-sync` `3ac1c9b`.
 - 검증 도구: `validate-document-profiles.mjs`, `validate-cross-links.mjs`, `validate-agent-imports.mjs`, `validate-repository-boundary.mjs`.
 
 ### 본문과 규칙
@@ -48,19 +48,19 @@ scope:
 
 ##### Evidence
 
-| Finding ID | Requirement                                                                                     | Evidence                                                                                                                                                                                                                                                  | Classification | Action                                                                                                                                                                                   | Owner                    | Acceptance                                                       |
-| ---------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| COM-01     | 공통 #1 (`docs/00.workspace` vs `.agents` 분리)                                                 | `docs/00.workspace/README.md:57-66` 6계층 모델(W/P/R/A/I/T)과 `.agents/README.md:45-79` 닫힌 11개 구성원 구조가 역할을 분리함. 단, `docs/00.workspace/03.process`~`06.maintenance` 일부가 영문 본문을 유지하고 `.agents/README.md`·하위 README가 한글임   | Partial        | 사람 대상 `docs/00.workspace/` 정책은 한글 기본, AI 소비 표면(`.agents/**`, `.claude/`, `.codex/`)은 순수 영어로 일관 정렬(`document-language.mjs` 갱신)                                 | `doc-governor`           | `document-language.unit.test.ts` 및 `validate:docs` PASS         |
-| COM-02     | 공통 #2 (중복·상충 및 `.gitattributes`/`.gitignore`)                                            | `0004-git.md`(`WS-PRC-0004`)와 `0006-git-workflow.md`(`WS-PRC-0006`)가 브랜치·PR·릴리스 규칙을 이중 보유함. `.gitattributes`(LF 강제)와 `.gitignore` 확장(`.worktrees/`, `coverage/`, `.workspace-tmp/`, `.workspace-sessions/`)은 본 브랜치에서 보강 중  | Conflict / Gap | `0006-git-workflow.md`의 고유 절차를 `0004-git.md`(한글)로 통합하고 `WS-PRC-0006`을 은퇴 목록으로 이관. 중복 링크 전수 교체                                                              | `doc-governor`           | `validate-cross-links.mjs`, `document-history.unit.test.ts` PASS |
-| COM-03     | 공통 #3 (`.workspace-tmp`/`.workspace-memory`/`.workspace-sessions` 3대 분리 및 임시 폴더 삭제) | `.agents/config/shared-memory-contract.json:7-9`가 `.workspace-memory`와 `.workspace`를 정의하나 `.workspace-tmp/`와 `.workspace-sessions/` 물리 분리가 미구현. 현재 로컬 `.workspace/`에 과거 실행 산출물 수백 개와 `.ruff_cache/`, `debug.log`가 잔존함 | Gap            | `.gitignore`에 `.workspace-tmp/`, `.workspace-sessions/` 반영 완료. 공통 표준 확정 후 `workspace-layout.mjs`를 3대 폴더 계약으로 전환하고 작업 종료 훅에서 세션 임시 폴더 완전 삭제 강제 | `agent-runtime-engineer` | 3대 폴더 계약 테스트 PASS 및 종료 시 `.workspace-tmp/` 잔존 0건  |
+| Finding ID | Requirement                                                                                     | Evidence                                                                                                                                                                                                                                                | Classification     | Action                                                                                                                                                                           | Owner                    | Acceptance                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
+| COM-01     | 공통 #1 (`docs/00.workspace` vs `.agents` 분리)                                                 | `docs/00.workspace/README.md:57-66` 6계층 모델(W/P/R/A/I/T)과 `.agents/README.md:45-79` 닫힌 11개 구성원 구조가 역할을 분리함. `document-language.mjs`와 Stage 00 정책 프로필 4종을 사람 대상 한글 기본으로 정렬 완료(`3ac1c9b`)                        | Resolved (PR #388) | 기존 영문 Stage 00 정책 본문은 다음 의미 변경 시 점진적으로 한글화                                                                                                               | `doc-governor`           | `document-language.unit.test.ts` 및 `validate:docs` PASS         |
+| COM-02     | 공통 #2 (중복·상충 및 `.gitattributes`/`.gitignore`)                                            | `.gitattributes`(LF 강제)와 `.gitignore` 확장(`.worktrees/`, `coverage/`, `.workspace-tmp/`, `.workspace-sessions/`) 완료(`31b4f99`). `0006-git-workflow.md`를 한글 `0004-git.md`로 단일 통합하고 `WS-PRC-0006`을 은퇴 목록에 등록·삭제 완료(`3ac1c9b`) | Resolved (PR #388) | 참조 문서 7건 링크 갱신 및 `document-history.unit.test.ts` 통과 유지                                                                                                             | `doc-governor`           | `validate-cross-links.mjs`, `document-history.unit.test.ts` PASS |
+| COM-03     | 공통 #3 (`.workspace-tmp`/`.workspace-memory`/`.workspace-sessions` 3대 분리 및 임시 폴더 삭제) | `.agents/config/shared-memory-contract.json:7-9`가 `.workspace-memory`와 `.workspace`를 정의하나 `.workspace-tmp/`와 `.workspace-sessions/` 물리 분리가 미구현. 로컬 `.workspace/`에 과거 실행 산출물이 누적되어 있음                                   | Gap                | `.gitignore`에 `.workspace-tmp/`, `.workspace-sessions/` 반영 완료. 후속 단계에서 `workspace-layout.mjs`를 3대 폴더 계약으로 전환하고 작업 종료 시 세션 임시 폴더 완전 삭제 강제 | `agent-runtime-engineer` | 3대 폴더 계약 테스트 PASS 및 종료 시 `.workspace-tmp/` 잔존 0건  |
 
-- 근거 시점: 2027-01-01, 브랜치 `feat/windows-portability-and-policy-sync` (`7940313`).
+- 근거 시점: 2027-01-01, 브랜치 `feat/windows-portability-and-policy-sync` (`3ac1c9b`).
 
 ##### Conflicts and Gaps
 
-1. **언어 정책 충돌 해소 필요**: `scripts/lib/docs/document-language.mjs:8-9`가 `docs/00.workspace/03.process`~`06.maintenance`를 `"en"`으로 분류해 사람 대상 정책 한글화 기준과 상충합니다. 즉시 `"ko"`로 정렬합니다.
-2. **이중 Git 정책 충돌**: `0004-git.md`(영문)와 `0006-git-workflow.md`(한글)가 중복 소유합니다. 단일 한글 `0004-git.md`로 통합하고 `WS-PRC-0006`을 `docs/00.workspace/03.process/README.md`의 `Retired Documents`에 등록합니다.
-3. **세션·임시 공간 미분리**: 현재 `.workspace-memory/sessions.sqlite3`에 세션이 통합되어 있고 임시 스크립트가 `.workspace/`에 누적됩니다. `.workspace-tmp/`와 `.workspace-sessions/` 물리 분리 및 종료 시 임시 폴더 완전 삭제 규칙을 공통 코어 동기화 및 로컬 훅에 반영해야 합니다.
+1. **언어 정책 정렬 (PR #388 해소)**: `scripts/lib/docs/document-language.mjs`와 `docs/99.templates/registry.json`의 Stage 00 정책 프로필 4종을 `"ko"`로 정렬했습니다.
+2. **이중 Git 정책 충돌 (PR #388 해소)**: `0004-git.md`와 `0006-git-workflow.md`를 단일 한글 `0004-git.md`(`WS-PRC-0004` `4.0.0`)로 통합하고 `WS-PRC-0006`을 `docs/00.workspace/03.process/README.md`의 `Retired Documents`에 등록한 뒤 삭제했습니다.
+3. **세션·임시 공간 미분리 (잔여)**: 현재 `.workspace-memory/sessions.sqlite3`에 세션이 통합되어 있고 임시 스크립트가 `.workspace/`에 누적됩니다. `.workspace-tmp/`와 `.workspace-sessions/` 물리 분리 및 종료 시 임시 폴더 완전 삭제 규칙을 후속 런타임 작업에서 반영해야 합니다.
 
 #### Actions
 
@@ -77,7 +77,7 @@ scope:
 
 ### 적용 방법
 
-`COM-01`·`COM-02`는 현재 `feat/windows-portability-and-policy-sync` 브랜치에서 즉시 완료하고, `COM-03`의 SQLite/세션 물리 분리는 공통 표준 브리프 확정 후 Node 26 ESM 어댑터로 이관합니다.
+`COM-01`·`COM-02`는 PR #388에서 완료되었으며, `COM-03`의 SQLite/세션 물리 분리는 후속 런타임 Spec·PR에서 Node 26 ESM 어댑터로 이관합니다.
 
 ### 확인 기준
 

@@ -1,10 +1,10 @@
 ---
 title: "Registry-Driven Document Governance Architecture"
-version: "1.4.0"
+version: "1.4.1"
 type: "governance/workspace-architecture-description"
 status: "active"
 owner: "architect"
-updated: "2026-12-31"
+updated: "2027-01-01"
 artifact_id: "WS-AD-0003"
 layer: "architecture"
 scope:
@@ -144,9 +144,10 @@ Diagram review note: drawn, and compared with `WS-PRC-0002`, `WS-PRC-0003`, `scr
   or `Retired Documents` row holds them, and `artifact_id` matches filename
   ordinals (`path_ordinal_parity: true`).
 - **Deterministic language policy**: `scripts/lib/docs/document-language.mjs`
-  resolves reader language from path/profile identity (Korean for READMEs,
-  Stage 05 human docs, and the three migrated Stage 00 operator docs; English
-  for other `docs/` prose), never by heuristic character ratios.
+  resolves reader language from path/profile identity (Korean for every README
+  and human-facing `docs/` documents including `docs/00.workspace/` policies;
+  English for Stage 03 Tasks, `AGENTS.md`/`CLAUDE.md`, and `.agents/` runtime
+  surfaces), never by heuristic character ratios.
 - **Audit vs gate separation**: Lifecycle and revision audits support report
   mode (exit 0 over history) alongside `--staged` / `--range` blocking gates so
   historical drift never permanently jams unrelated commits.

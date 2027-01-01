@@ -3,10 +3,13 @@ import { isAbsolute, join, relative, sep } from "node:path";
 
 export const PROVIDER_NAMES = Object.freeze(["claude", "codex", "antigravity"]);
 
+const CODEX_WINDOWS_HOOK_BOOTSTRAP =
+  "import('node:fs').then(async f=>{const{dirname:u,join:j}=await import('node:path'),{spawnSync:s}=await import('node:child_process');const e=process.env.CODEX_PROJECT_DIR;let d=e&&f.existsSync(j(e,'.codex','hook-runner.mjs'))?e:process.cwd(),p;for(;;){p=j(d,'.codex','hook-runner.mjs');if(f.existsSync(p))break;const n=u(d);if(n===d){if(process.argv[1]==='PermissionRequest')console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'PermissionRequest',decision:{behavior:'deny',message:'Codex hook runner not found'}}}));process.exit(process.argv[1]==='PreToolUse'?2:1)}d=n}const r=s(process.execPath,[p,process.argv[1],process.argv[2]],{stdio:'inherit'});process.exit(r.status??(process.argv[1]==='PreToolUse'?2:1))})";
+
 export function codexWindowsHookCommand(event, capability) {
   if (!/^[A-Za-z]+$/u.test(event) || !/^[a-z]+(?:-[a-z]+)*$/u.test(capability))
     throw new Error("Invalid Codex event or capability");
-  return `node .codex/hook-runner.mjs ${event} ${capability}`;
+  return `node -e "${CODEX_WINDOWS_HOOK_BOOTSTRAP}" ${event} ${capability}`;
 }
 
 export const PROVIDER_ADAPTER_ROOTS = Object.freeze({

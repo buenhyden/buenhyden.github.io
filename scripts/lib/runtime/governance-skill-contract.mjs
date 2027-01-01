@@ -176,7 +176,8 @@ export function renderClaudeSkillMirrorFile({
   const mirrorDir = posix.dirname(
     `.claude/skills/${skillName}/${relativePath}`,
   );
-  const skillPrefix = `${GOVERNANCE_SKILL_ROOT}/${skillName}/`;
+  const skillRoot = `${GOVERNANCE_SKILL_ROOT}/${skillName}`;
+  const skillPrefix = `${skillRoot}/`;
   const rewriteTarget = (rawTarget) => {
     if (/^(?:https?:|mailto:|#)/iu.test(rawTarget)) return rawTarget;
     const suffixAt = rawTarget.search(/[?#]/u);
@@ -184,36 +185,82 @@ export function renderClaudeSkillMirrorFile({
     const suffix = suffixAt >= 0 ? rawTarget.slice(suffixAt) : "";
     if (!pathPart || pathPart.startsWith("/")) return rawTarget;
     const resolved = posix.normalize(posix.join(sourceDir, pathPart));
-    if (!resolved.startsWith(".agents/") || resolved.startsWith(skillPrefix)) {
+    if (
+      (resolved !== ".agents" && !resolved.startsWith(".agents/")) ||
+      resolved === skillRoot ||
+      resolved.startsWith(skillPrefix)
+    ) {
       return rawTarget;
     }
     return `${posix.relative(mirrorDir, resolved)}${suffix}`;
+  };
+  const rewriteOutsideInlineCode = (line) => {
+    let out = "";
+    let i = 0;
+    while (i < line.length) {
+      if (line[i] === "`") {
+        let ticks = 0;
+        while (i + ticks < line.length && line[i + ticks] === "`") ticks += 1;
+        const delimiter = "`".repeat(ticks);
+        const closeAt = line.indexOf(delimiter, i + ticks);
+        if (closeAt >= 0) {
+          out += line.slice(i, closeAt + ticks);
+          i = closeAt + ticks;
+          continue;
+        }
+        out += delimiter;
+        i += ticks;
+        continue;
+      }
+      const nextTick = line.indexOf("`", i);
+      const segment = nextTick >= 0 ? line.slice(i, nextTick) : line.slice(i);
+      out += segment.replace(
+        /(\]\(\s*<?)([^)\s>]+)(>?[^)]*\))/gu,
+        (_match, open, target, close) =>
+          `${open}${rewriteTarget(target)}${close}`,
+      );
+      if (nextTick < 0) break;
+      i = nextTick;
+    }
+    return out;
   };
   const text = bytes.toString("utf8");
   const lines = text.split("\n");
   let fence = null;
   const rendered = lines.map((line) => {
-    const fenceMatch = /^\s*(`{3,}|~{3,})/u.exec(line);
-    if (fenceMatch) {
-      if (!fence) fence = fenceMatch[1][0];
-      else if (fenceMatch[1][0] === fence) fence = null;
+    if (fence) {
+      const closeMatch = /^\s*(`{3,}|~{3,})\s*$/u.exec(line);
+      if (
+        closeMatch &&
+        closeMatch[1][0] === fence.marker &&
+        closeMatch[1].length >= fence.length
+      ) {
+        fence = null;
+      }
       return line;
     }
-    if (fence) return line;
-    const withInline = line.replace(
-      /(\]\()([^)\s]+)([^)]*\))/gu,
-      (match, open, target, close) => `${open}${rewriteTarget(target)}${close}`,
-    );
+    const openMatch = /^\s*(`{3,}|~{3,})(.*)$/u.exec(line);
+    if (openMatch) {
+      const marker = openMatch[1][0];
+      const rest = openMatch[2];
+      // A backtick fence info string cannot contain backticks (so ```foo``` is inline code).
+      if (marker !== "`" || !rest.includes("`")) {
+        fence = { marker, length: openMatch[1].length };
+        return line;
+      }
+    }
+    const withInline = rewriteOutsideInlineCode(line);
     return withInline.replace(
       /^(\s*\[[^\]]+\]:\s*<?)([^\s>]+)(>?.*)$/u,
-      (match, open, target, close) => `${open}${rewriteTarget(target)}${close}`,
+      (_match, open, target, close) =>
+        `${open}${rewriteTarget(target)}${close}`,
     );
   });
   return Buffer.from(rendered.join("\n"), "utf8");
 }
 
 /**
- * Render the expected `.claude/skills/<name>` file map from canonical files.
+ * Render the expected `.claude/skills/<name>` file and directory map from canonical files.
  */
 export function renderClaudeSkillMirrorTree({ skillName, canonicalTree }) {
   const files = new Map();
@@ -223,20 +270,25 @@ export function renderClaudeSkillMirrorTree({ skillName, canonicalTree }) {
       renderClaudeSkillMirrorFile({ skillName, relativePath, bytes }),
     );
   }
-  return { files, issues: [...canonicalTree.issues] };
+  return {
+    files,
+    directories: [...(canonicalTree.directories ?? [])],
+    issues: [...canonicalTree.issues],
+  };
 }
 
 /**
- * Collect regular files recursively under a Skill root as relative POSIX paths
- * mapped to raw Buffers. Rejects symbolic links and non-regular entries.
+ * Collect regular files and subdirectories recursively under a Skill root as
+ * relative POSIX paths. Rejects symbolic links and non-regular entries.
  */
 export async function collectSkillDirectoryFiles(directory) {
   const files = new Map();
+  const directories = [];
   const issues = [];
   const rootStat = await lstatIfPresent(directory);
   if (!rootStat || rootStat.isSymbolicLink() || !rootStat.isDirectory()) {
     issues.push("must be a real directory, not a symbolic link or file");
-    return { files, issues };
+    return { files, directories, issues };
   }
   const walk = async (current, prefix) => {
     const entries = (await readdir(current, { withFileTypes: true })).sort(
@@ -251,6 +303,7 @@ export async function collectSkillDirectoryFiles(directory) {
         continue;
       }
       if (stat.isDirectory()) {
+        directories.push(relativePath);
         await walk(absolutePath, relativePath);
       } else if (stat.isFile()) {
         files.set(relativePath, await readFile(absolutePath));
@@ -260,7 +313,7 @@ export async function collectSkillDirectoryFiles(directory) {
     }
   };
   await walk(directory, "");
-  return { files, issues };
+  return { files, directories, issues };
 }
 
 function governanceSkillProfiles(registry) {
@@ -590,6 +643,14 @@ export async function validateGovernanceSkillLayout({ repoRoot }) {
     const mirrorTree = await collectSkillDirectoryFiles(
       join(repoRoot, mirrorPath),
     );
+    if (expectedTree.issues.length > 0) {
+      add(
+        "SKILL_PROVIDER_LINK",
+        `${GOVERNANCE_SKILL_ROOT}/${name}`,
+        `Canonical Skill invalid: ${expectedTree.issues.join("; ")}.`,
+      );
+      continue;
+    }
     if (mirrorTree.issues.length > 0) {
       add(
         "SKILL_PROVIDER_LINK",
@@ -598,9 +659,13 @@ export async function validateGovernanceSkillLayout({ repoRoot }) {
       );
       continue;
     }
+    const expectedDirs = expectedTree.directories ?? [];
+    const mirrorDirs = mirrorTree.directories ?? [];
     const expectedKeys = [...expectedTree.files.keys()];
     const mirrorKeys = [...mirrorTree.files.keys()];
     const exactMatch =
+      expectedDirs.length === mirrorDirs.length &&
+      expectedDirs.every((dir, index) => dir === mirrorDirs[index]) &&
       expectedKeys.length === mirrorKeys.length &&
       expectedKeys.every(
         (key, index) =>

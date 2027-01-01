@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  renderClaudeSkillMirrorFile,
   validateCodexSkillInterface,
   validateGovernanceSkillLayout,
 } from "../../scripts/lib/runtime/governance-skill-contract.mjs";
@@ -160,6 +161,26 @@ describe("skill resource graph and provider mirrors", () => {
         ),
       ).toContain("[Op](../../../.agents/governance/agent-operation.md#rule)");
 
+      // Introduce an extra empty subdirectory and verify drift detection & cleanup.
+      mkdirSync(
+        join(repoRoot, ".claude", "skills", "demo-skill", "stale-empty"),
+        { recursive: true },
+      );
+      const extraDirLayout = await validateGovernanceSkillLayout({ repoRoot });
+      expect(extraDirLayout.findings.map(({ code }) => code)).toEqual([
+        "SKILL_PROVIDER_LINK",
+      ]);
+      const extraDirCheck = await materializeSkillProviderLinks({
+        repoRoot,
+        write: false,
+      });
+      expect(extraDirCheck.exitCode).toBe(1);
+      const extraDirRepaired = await materializeSkillProviderLinks({
+        repoRoot,
+        write: true,
+      });
+      expect(extraDirRepaired.exitCode).toBe(0);
+
       // Introduce byte drift in the mirror and verify detection.
       writeFileSync(
         join(repoRoot, ".claude", "skills", "demo-skill", "SKILL.md"),
@@ -172,5 +193,45 @@ describe("skill resource graph and provider mirrors", () => {
     } finally {
       rmSync(repoRoot, { recursive: true, force: true });
     }
+  });
+
+  it("handles angle-bracket destinations, exact root boundaries, fences, and inline code in Claude mirrors", () => {
+    const input = [
+      "See [Scopes](<../../governance/scopes.md#s>) and [Agents](../..).",
+      "Keep [Self](.) and inline `[NotRewritten](../../governance/scopes.md)`.",
+      "Inline triple ```code``` followed by [Real](../../roles/README.md).",
+      "````md",
+      "```",
+      "[InsideFourFence](../../governance/scopes.md)",
+      "```",
+      "````",
+      "After fence [After](../../governance/harness.md).",
+    ].join("\n");
+    const output = renderClaudeSkillMirrorFile({
+      skillName: "demo-skill",
+      relativePath: "SKILL.md",
+      bytes: Buffer.from(input, "utf8"),
+    }).toString("utf8");
+
+    expect(output).toContain(
+      "[Scopes](<../../../.agents/governance/scopes.md#s>)",
+    );
+    expect(output).toContain("[Agents](../../../.agents)");
+    expect(output).toContain("[Self](.)");
+    expect(output).toContain("`[NotRewritten](../../governance/scopes.md)`");
+    expect(output).toContain(
+      "Inline triple ```code``` followed by [Real](../../../.agents/roles/README.md).",
+    );
+    expect(output).toContain("[InsideFourFence](../../governance/scopes.md)");
+    expect(output).toContain(
+      "[After](../../../.agents/governance/harness.md).",
+    );
+
+    const nested = renderClaudeSkillMirrorFile({
+      skillName: "demo-skill",
+      relativePath: "references/guide.md",
+      bytes: Buffer.from("[SkillRoot](..)", "utf8"),
+    }).toString("utf8");
+    expect(nested).toBe("[SkillRoot](..)");
   });
 });

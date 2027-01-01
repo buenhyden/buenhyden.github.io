@@ -37,11 +37,12 @@ or running commands:
   `node scripts/setup/materialize-skill-provider-links.mjs --write` (zero
   symlinks). Edit canonical Roles only under `.agents/roles/` and regenerate
   native agent projections with
-  `node scripts/setup/materialize-agent-provider-adapters.mjs`.
+  `node scripts/setup/materialize-agent-provider-adapters.mjs --provider <claude|codex|antigravity>`.
 - **Language boundary**: Write human-facing workspace documents under `docs/` in
   Korean by default (technical terms, commands, paths, and rule IDs may remain
   in English). Keep AI-consumed runtime surfaces (`.agents/**`, `.claude/**`,
-  `.codex/**`, root/nested `AGENTS.md`, and `01.tasks/`) in English.
+  `.codex/**`, root/nested `AGENTS.md`, and `01.tasks/`, except human-facing
+  `README.md` indexes) in English.
 - **Verification and evidence**: Run the narrow checks selected by
   [`docs/00.workspace/04.quality/0002-quality.md`](../../docs/00.workspace/04.quality/0002-quality.md)
   on the Node 26 ESM toolchain (`.nvmrc`), and report exact commands and real

@@ -10,7 +10,7 @@ const ENGLISH_DOCUMENTS =
 
 /** Resolve reader-facing language from output identity, never from character ratios. */
 export function resolveDocumentLanguage({ sourcePath, profile, targetPath }) {
-  const target = targetPath ?? sourcePath;
+  const target = (targetPath ?? sourcePath).replaceAll("\\", "/");
   const expected = /^readme\.md$/iu.test(posix.basename(target))
     ? "ko"
     : ENGLISH_DOCUMENTS.test(target) || SCRATCH_REQUEST.test(target)

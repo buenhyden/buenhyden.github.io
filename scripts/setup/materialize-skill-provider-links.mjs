@@ -54,6 +54,14 @@ async function ensureRealDirectories(io, root, relativePaths) {
 
 function sameFileTree(left, right) {
   if (left.issues.length > 0 || right.issues.length > 0) return false;
+  const leftDirs = left.directories ?? [];
+  const rightDirs = right.directories ?? [];
+  if (
+    leftDirs.length !== rightDirs.length ||
+    !leftDirs.every((dir, index) => dir === rightDirs[index])
+  ) {
+    return false;
+  }
   const leftKeys = [...left.files.keys()];
   const rightKeys = [...right.files.keys()];
   if (leftKeys.length !== rightKeys.length) return false;
@@ -148,13 +156,12 @@ export async function materializeSkillProviderLinks({
     for (const plan of plans) {
       const existing = await statIfPresent(io, plan.mirrorDir);
       if (existing) {
-        if (existing.isSymbolicLink() || existing.isFile()) {
-          await io.unlink(plan.mirrorDir);
-        } else {
-          await io.rm(plan.mirrorDir, { recursive: true, force: true });
-        }
+        await io.rm(plan.mirrorDir, { recursive: true, force: true });
       }
       await io.mkdir(plan.mirrorDir, { recursive: true });
+      for (const relativeDir of plan.expectedTree.directories ?? []) {
+        await io.mkdir(join(plan.mirrorDir, relativeDir), { recursive: true });
+      }
       for (const [relativeFile, bytes] of plan.expectedTree.files.entries()) {
         const destination = join(plan.mirrorDir, relativeFile);
         await io.mkdir(dirname(destination), { recursive: true });

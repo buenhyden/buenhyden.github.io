@@ -1,6 +1,6 @@
 ---
 title: "Documentation Governance Policy"
-version: "3.11.0"
+version: "3.11.1"
 type: "governance/workspace-process-policy"
 status: "active"
 owner: "doc-governor"
@@ -129,7 +129,7 @@ to follow or execute?
 | English  | Tasks (`03.specs/*/01.tasks/*`), every `AGENTS.md` and `CLAUDE.md`, and every AI-consumed runtime surface under `.agents/`, `.claude/`, and `.codex/`                                                                                                                |
 
 Existing policies in `03.process` to `06.maintenance` adopt Korean progressively
-on their next change of meaning (following D2-A); a fix of a link, a state, or
+on their next change of meaning; a fix of a link, a state, or
 format does not force retroactive translation, and a closed record is never
 translated. A policy is written once, not in two languages.
 

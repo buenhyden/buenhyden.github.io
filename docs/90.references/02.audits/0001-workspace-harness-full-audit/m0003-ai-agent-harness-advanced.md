@@ -1,6 +1,6 @@
 ---
 title: "AI 에이전트 심화 하네스 감사 (AI Agent #35~#67 및 확장)"
-version: "0.1.0"
+version: "0.2.0"
 type: "reference/audit"
 status: "draft"
 owner: "agent-runtime-engineer"
@@ -84,7 +84,7 @@ AI Agent #35~#67 및 7대 안전장치(Anti-Tampering, Prompt Cache Prefix Pinni
 
 ### 적용 방법
 
-`AI-58`(`npm run verify:fast`)은 본 저장소의 CI/QA 강화 PR에서 즉시 구현하고, `AI-35`/`AI-36`/`AI-40`/`AI-45`/`AI-64`는 허브 공통 표준 확정 후 Node 26 ESM 네이티브 구현체로 통합합니다.
+`AI-58`(`npm run verify:fast`)은 본 저장소의 CI/QA 강화 PR에서 즉시 구현하고, `AI-35`/`AI-36`/`AI-40`/`AI-45`/`AI-64`는 후속 런타임 Spec·PR에서 Node 26 ESM 네이티브 구현체로 통합합니다.
 
 ### 확인 기준
 
