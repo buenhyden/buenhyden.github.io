@@ -75,13 +75,23 @@ export function canonicalWorkspaceRoot(checkoutRoot) {
   return real(path.dirname(common));
 }
 
-/** Every path the shared-memory contract names, under one W. */
+/** Every path the 3-folder shared-memory & session contract names, under one W. */
 export function workspaceLayout(checkoutRoot) {
   const root = canonicalWorkspaceRoot(checkoutRoot);
   const memory = path.join(root, ".workspace-memory");
+  const sessions = path.join(root, ".workspace-sessions");
+  const temporary = path.join(root, ".workspace-tmp");
   return Object.freeze({
     root,
     memory,
+    sessions,
+    temporary,
+    memoryFacts: path.join(memory, "facts"),
+    memoryShared: path.join(memory, "shared"),
+    memoryHandoffs: path.join(memory, "handoffs"),
+    memoryCaptures: path.join(memory, "captures"),
+    memoryDiagnostics: path.join(memory, "diagnostics"),
+    sessionLocks: path.join(sessions, "locks"),
     identity: path.join(memory, "identity.json"),
     memoryDb: path.join(memory, "memory.sqlite3"),
     sessionsDb: path.join(memory, "sessions.sqlite3"),
@@ -92,9 +102,9 @@ export function workspaceLayout(checkoutRoot) {
     logs: path.join(memory, "logs"),
     locks: path.join(memory, "locks"),
     tmp: path.join(memory, "tmp"),
-    // Read only by the layout migration; no new writer may use it.
-    legacySessions: path.join(root, ".workspace-sessions"),
-    temporary: path.join(root, ".workspace"),
+    // Read only by migration helpers; no new writer may target legacy .workspace/.
+    legacySessions: sessions,
+    legacyTemporary: path.join(root, ".workspace"),
     worktrees: path.join(root, ".worktrees"),
   });
 }

@@ -1,6 +1,6 @@
 ---
 title: "Skill 라이브러리"
-version: "2.10.0"
+version: "2.11.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
@@ -69,6 +69,7 @@ Skill 본문의 승인·수용·증거·Task 같은 거버넌스 용어는
 | [information-architecture/](./information-architecture/)               | 문서·운영 지원                              |
 | [docs-upkeep/](./docs-upkeep/)                                         | 문서·운영 지원 (`doc-hygiene-auditor` 별칭) |
 | [template-feedback/](./template-feedback/)                             | 문서·운영 지원                              |
+| [request-codification-review/](./request-codification-review/)         | 문서·운영 지원 (주간 요청→하네스 전환 검토) |
 | [context-handoff-validation/](./context-handoff-validation/)           | 개발·QA·보안 지원                           |
 | [component-patterns/](./component-patterns/)                           | 개발·QA·보안 지원                           |
 | [mocking-strategy/](./mocking-strategy/)                               | 개발·QA·보안 지원                           |

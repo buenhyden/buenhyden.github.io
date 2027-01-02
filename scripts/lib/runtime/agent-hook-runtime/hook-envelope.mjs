@@ -31,6 +31,7 @@ import { classifyWritePolicy } from "./path-policy.mjs";
 import { isForbiddenAgentSurface } from "../provider-runtime-surface.mjs";
 import { postEditFindings } from "./post-edit-check.mjs";
 import { extractShellWriteTargets } from "./shell-write-targets.mjs";
+import { cleanWorkspaceTmp } from "../../../ops/clean-workspace-tmp.mjs";
 
 // These access classes narrow what a Role may write. Removal, opaque-launcher
 // and secret-exposure checks run first for every caller; other command safety
@@ -499,6 +500,13 @@ function questionBudget(workspaceRoot) {
         "utf8",
       ),
     );
+    if (
+      policy?.clarification?.unlimited_per_request === true ||
+      policy?.clarification?.max_questions_per_task === null ||
+      policy?.clarification?.max_questions_per_request === null
+    ) {
+      return Number.POSITIVE_INFINITY;
+    }
     const max =
       policy?.clarification?.max_questions_per_task ??
       policy?.clarification?.max_questions_per_request;
@@ -510,6 +518,13 @@ function questionBudget(workspaceRoot) {
 
 function questionBudgetDecision({ envelope, workspaceRoot }) {
   const max = questionBudget(workspaceRoot);
+  if (max === Number.POSITIVE_INFINITY) {
+    return {
+      outcome: "allow",
+      code: "QUESTION_BUDGET",
+      message: "Per-request clarification questions are unlimited by policy.",
+    };
+  }
   let result;
   try {
     result = countQuestion({
@@ -680,6 +695,19 @@ function captureHandler(kind) {
           });
         } catch {
           // the ledger keeps the reservation
+        }
+      }
+      if (kind === "stop") {
+        // Best-effort cleanup of session-owned `.workspace-tmp/` on Stop.
+        try {
+          if (envelope.capture.sessionId) {
+            cleanWorkspaceTmp({
+              repoRoot: workspaceRoot,
+              sessionId: envelope.capture.sessionId,
+            });
+          }
+        } catch {
+          // Cleanup is best-effort and never breaks turn-capture observation.
         }
       }
       if (kind !== "prompt") return decision;

@@ -38,8 +38,17 @@ function ignoredByGit(workspaceRoot, files) {
   return new Set((child.stdout ?? "").split("\0"));
 }
 
-/** What Oxfmt and Oxlint say about the files one edit wrote, or an empty string. */
-export function postEditFindings({ cwd, paths, workspaceRoot }) {
+/**
+ * What Oxfmt and Oxlint say about the files one edit wrote, or an empty string.
+ * Default mode is read-only advisory (`oxfmt --check`); set `autoFormat: true`
+ * or `POST_EDIT_AUTOFORMAT=1` to opt into formatting edited files in place.
+ */
+export function postEditFindings({
+  cwd,
+  paths,
+  workspaceRoot,
+  autoFormat = process.env.POST_EDIT_AUTOFORMAT === "1",
+}) {
   const edited = paths
     .filter((file) => typeof file === "string")
     .map((file) =>
@@ -61,10 +70,20 @@ export function postEditFindings({ cwd, paths, workspaceRoot }) {
   if (files.length === 0) return "";
   const quiet = "--no-error-on-unmatched-pattern";
   const findings = [];
-  if (run(workspaceRoot, "oxfmt", ["--check", quiet, ...files]))
-    findings.push(
-      `Oxfmt: ${files.join(", ")} is not formatted. Run \`npm run format\` before committing.`,
-    );
+  if (run(workspaceRoot, "oxfmt", ["--check", quiet, ...files])) {
+    if (autoFormat) {
+      run(workspaceRoot, "oxfmt", [quiet, ...files]);
+      if (run(workspaceRoot, "oxfmt", ["--check", quiet, ...files])) {
+        findings.push(
+          `Oxfmt: ${files.join(", ")} remains unformatted after opt-in auto-format.`,
+        );
+      }
+    } else {
+      findings.push(
+        `Oxfmt: ${files.join(", ")} is not formatted. Run \`npm run format\` before committing.`,
+      );
+    }
+  }
   const code = files.filter((file) => CODE.test(file));
   if (code.length > 0) {
     const lint = run(workspaceRoot, "oxlint", ["-f", "unix", quiet, ...code]);

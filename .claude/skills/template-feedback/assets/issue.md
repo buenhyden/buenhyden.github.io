@@ -1,10 +1,10 @@
 ---
 title: "Issue Form: template-feedback"
-version: "0.1.3"
+version: "0.1.4"
 type: "governance/skill-reference"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-02"
 skill: "template-feedback"
 scope:
   subject: "workspace"
@@ -18,65 +18,64 @@ adoption: "Operator approval of the template-feedback Skill (2026-12-31)"
 
 ### 목적과 독자
 
-템플릿의 저장소에 이슈를 쓰는 세션이 복사해 채웁니다.
+Issue template copied and populated by sessions filing verified template-improvement reports.
 
 ### 책임과 적용 범위
 
-이슈의 모양만 정합니다. 무엇을 등록할지는 [SKILL.md](../SKILL.md)가 정합니다.
+Defines issue structure only; eligibility and filing rules live in [SKILL.md](../SKILL.md).
 
 ## 내용 계약
 
 ### 입력과 전제
 
-최신 배포본에서 확인했고 같은 이슈가 없는 원인 하나가 있어야 합니다.
+Requires one single root cause verified against the latest template release and confirmed not to duplicate an open issue.
 
 ### 본문과 규칙
 
 #### When To Read This
 
-[SKILL.md](../SKILL.md)의 4단계에서 읽습니다.
+Read at Step 4 of [SKILL.md](../SKILL.md).
 
-##### 양식
+##### Form
 
-제목은 `[TEMPLATE] <무엇이 잘못되는지 한 문장>`입니다. 본문은 다음과 같습니다.
+Title format: `[TEMPLATE] <one-sentence statement of the defect>`. Body format:
 
 ```markdown
-## 문제
+## Problem
 
-<누가 무엇을 할 때 무엇이 잘못되는지. 원인 하나만>
+<Who does what and what goes wrong. Single root cause only.>
 
-## 근거
+## Evidence
 
-<확인한 판과 날짜, 재현한 방법과 결과. 실행한 것과 읽기만 한 것을 나눠 적음. 이 저장소가 고친 방법이 있으면 배운 것>
+<Verified release/date, reproduction steps, and observed output. Distinguish executed commands from static reads. Include the fix learned in this repository when applicable.>
 
-## 제안
+## Proposal
 
-- <바꿀 것. 작은 방법이 있으면 그것부터>
-- <이 문제를 미리 잡았을 검사>
+- <Smallest concrete change first>
+- <Automated check that would have caught this defect>
 
-## 확인하지 않은 것
+## Not Verified
 
-- <시험하지 않은 환경이나 경우>
+- <Untested environments or edge cases>
 ```
 
 ## 적용과 확인
 
 ### 적용 방법
 
-네 제목을 모두 채웁니다. 확인하지 않은 것이 없으면 없다고 적습니다.
+Populate all four headings; state `none` under `Not Verified` only when every relevant case was tested.
 
 ### 확인 기준
 
-[SKILL.md](../SKILL.md)가 빼라고 한 내용이 없고, 근거를 다른 사람이 다시 해 볼 수
-있어야 합니다.
+Contains none of the prohibited items listed in [SKILL.md](../SKILL.md), and every claim is independently reproducible.
 
 ## 관계와 출처
 
 ### 관련 문서
 
 - [SKILL.md](../SKILL.md)
-- [이슈의 보기](../examples/issue.md)
+- [Issue Example](../examples/issue.md)
 
 ### 외부 근거
 
-외부 자료를 따르지 않습니다.
+No external source applies.
