@@ -28,8 +28,11 @@ import {
   supersedeCurrentRequest,
 } from "../request-brief.mjs";
 import { classifyWritePolicy } from "./path-policy.mjs";
+import { isForbiddenAgentSurface } from "../provider-runtime-surface.mjs";
 import { postEditFindings } from "./post-edit-check.mjs";
 import { extractShellWriteTargets } from "./shell-write-targets.mjs";
+import { cleanWorkspaceTmp } from "../../../ops/clean-workspace-tmp.mjs";
+import { resolveRuntimeRoot } from "../workspace-layout.mjs";
 
 // These access classes narrow what a Role may write. Removal, opaque-launcher
 // and secret-exposure checks run first for every caller; other command safety
@@ -196,32 +199,77 @@ function shellWriteDecision({
     classifyRemovalPolicy(command) ?? classifyExposurePolicy(command);
   if (removal !== undefined) return removal;
   const roleAuthority = roleAuthorityFor(envelope.agentType);
-  if (!RESTRICTED_ACCESS_CLASSES.has(roleAuthority?.accessClass)) {
+  const restricted = RESTRICTED_ACCESS_CLASSES.has(roleAuthority?.accessClass);
+  if (restricted && writes) return classifyWritePolicy({ paths: [] });
+  const paths = extractShellWriteTargets({
+    command,
+    cwd: envelope.cwd,
+    includeRemovals: restricted,
+    workspaceRoot,
+  });
+  if (paths.length === 0) {
+    return {
+      outcome: "allow",
+      code: restricted ? "SHELL_WRITE_NO_TARGET" : "SHELL_WRITE_UNJUDGED",
+      message: "Command may continue through native authorization.",
+    };
+  }
+  if (restricted) {
+    return classifyWritePolicy({
+      allowSyntheticWorkspace,
+      cwd: workspaceRoot,
+      paths,
+      workspaceRoot,
+      roleAuthority,
+    });
+  }
+  // For unrestricted sessions, still block writes targeting .git, NTFS ADS
+  // colons, or forbidden agent surfaces (including globs under .agent/*),
+  // while permitting benign shell globs (e.g. `sed -i ... src/*.ts`).
+  const isWinRoot = /^[A-Za-z]:[\\/]/u.test(workspaceRoot);
+  const api = isWinRoot ? path.win32 : path.posix;
+  const concretePaths = [];
+  for (const target of paths) {
+    const rel = api.relative(workspaceRoot, target).replaceAll("\\", "/");
+    const relLower = rel.toLowerCase();
+    if (
+      relLower === ".git" ||
+      relLower.startsWith(".git/") ||
+      relLower.includes("/.git/") ||
+      (isWinRoot && /:/u.test(rel))
+    ) {
+      return {
+        outcome: "deny",
+        code: "WRITE_BLOCKED",
+        message: "Write target is blocked by shared path safety policy.",
+      };
+    }
+    if (
+      isForbiddenAgentSurface(rel) ||
+      isForbiddenAgentSurface(rel.split(":", 1)[0])
+    ) {
+      return {
+        outcome: "deny",
+        code: "WRITE_BLOCKED",
+        message:
+          "Write target is a retired or forbidden agent surface; keep agent configuration under .agents, .claude, .codex and AGENTS.md/CLAUDE.md only.",
+      };
+    }
+    if (!/[*?]/u.test(rel)) concretePaths.push(target);
+  }
+  if (concretePaths.length === 0) {
     return {
       outcome: "allow",
       code: "SHELL_WRITE_UNJUDGED",
       message: "Command may continue through native authorization.",
     };
   }
-  if (writes) return classifyWritePolicy({ paths: [] });
-  const paths = extractShellWriteTargets({
-    command,
-    cwd: envelope.cwd,
-    workspaceRoot,
-  });
-  if (paths.length === 0) {
-    return {
-      outcome: "allow",
-      code: "SHELL_WRITE_NO_TARGET",
-      message: "Command may continue through native authorization.",
-    };
-  }
   return classifyWritePolicy({
     allowSyntheticWorkspace,
     cwd: workspaceRoot,
-    paths,
+    paths: concretePaths,
     workspaceRoot,
-    roleAuthority,
+    roleAuthority: undefined,
   });
 }
 
@@ -453,9 +501,18 @@ function questionBudget(workspaceRoot) {
         "utf8",
       ),
     );
+    const clarification = policy?.clarification;
+    if (
+      clarification?.unlimited_per_request === true ||
+      (clarification?.unlimited_per_request !== false &&
+        clarification?.max_questions_per_task === null &&
+        clarification?.max_questions_per_request === null)
+    ) {
+      return Number.POSITIVE_INFINITY;
+    }
     const max =
-      policy?.clarification?.max_questions_per_task ??
-      policy?.clarification?.max_questions_per_request;
+      clarification?.max_questions_per_task ??
+      clarification?.max_questions_per_request;
     return Number.isInteger(max) && max >= 0 ? max : DEFAULT_QUESTION_BUDGET;
   } catch {
     return DEFAULT_QUESTION_BUDGET;
@@ -495,7 +552,10 @@ function questionBudgetDecision({ envelope, workspaceRoot }) {
     return {
       outcome: "allow",
       code: "QUESTION_BUDGET",
-      message: `Question ${result.count} of ${max} for this ${result.scope ?? "request"}.`,
+      message:
+        max === Number.POSITIVE_INFINITY
+          ? `Question ${result.count} (unlimited per request) for this ${result.scope ?? "request"}.`
+          : `Question ${result.count} of ${max} for this ${result.scope ?? "request"}.`,
     };
   return {
     outcome: "deny",
@@ -634,6 +694,19 @@ function captureHandler(kind) {
           });
         } catch {
           // the ledger keeps the reservation
+        }
+      }
+      if (kind === "stop") {
+        // Best-effort cleanup of session-owned `.workspace-tmp/` under canonical root W on Stop.
+        try {
+          if (envelope.capture.sessionId) {
+            cleanWorkspaceTmp({
+              repoRoot: resolveRuntimeRoot(workspaceRoot),
+              sessionId: envelope.capture.sessionId,
+            });
+          }
+        } catch {
+          // Cleanup is best-effort and never breaks turn-capture observation.
         }
       }
       if (kind !== "prompt") return decision;

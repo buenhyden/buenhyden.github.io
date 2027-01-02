@@ -17,13 +17,13 @@ scope:
 
 ### 목적과 독자
 
-<!-- 작성 규칙: Tell an agent what applies in one working root. 실제 독자와 이 문서로 수행할 일을 설명한다. 사람은 같은 폴더의 `README.md`를 읽는다는 점, 저장소 `AGENTS.md`와 `.agents/README.md`가 먼저 적용된다는 점, 형제 `CLAUDE.md`에는 `@AGENTS.md`만 둔다는 점을 적는다. -->
+<!-- Author prompt: Tell an agent what applies in one working root. Name the real readers and what they do with this document. State that people read the `README.md` of the same folder, that the repository `AGENTS.md` and `.agents/README.md` apply first, and that the sibling `CLAUDE.md` holds only `@AGENTS.md`. -->
 
 {{PURPOSE_AND_READERS}}
 
 ### 책임과 적용 범위
 
-<!-- 작성 규칙: Owns the root's scope, Roles, Skills, policies and checks. 적용 대상과 제외 범위를 설명한다. 작업 루트의 목적, 다루는 디렉터리와 `.agents/governance/scopes.md`의 쓰기 범위를 적고, 그 밖의 작업은 별도 승인이 필요하다고 밝힌다. -->
+<!-- Author prompt: Owns the root's scope, Roles, Skills, policies and checks. State what it applies to and what it leaves out. State the purpose of the working root, the directories it covers and its write scope in `.agents/governance/scopes.md`, and say that other work needs its own approval. -->
 
 {{RESPONSIBILITY_AND_SCOPE}}
 
@@ -31,21 +31,19 @@ scope:
 
 ### 입력과 전제
 
-<!-- 작성 규칙: 필요한 입력, 권한, 선행 조건을 기록한다. 해당 없으면 이유를 설명한다. -->
+<!-- Author prompt: Record the inputs, authority and preconditions it needs. When none applies, say why. -->
 
 {{INPUTS_AND_PRECONDITIONS}}
 
 ### 본문과 규칙
 
-<!-- 작성 규칙: 공통 실행 규범의 소유자 · 현재 workspace 적용 순서 · 권한·상충 처리 · 실행 도구와 결과. 아래 역할별 본문의 의미와 표 계약을 보존한다. -->
+<!-- Author prompt: Owner of the shared execution rules · order in which they apply in this workspace · authority and conflicts · tools and results. Keep the meaning and table contracts of the role sections below. -->
 
-<!-- 작성 규칙: Write every path below as a relative Markdown link resolved
-     from the root folder, not from this template. -->
+<!-- Author prompt: Write every path below as a relative Markdown link resolved from the root folder, not from this template. -->
 
 #### Instruction Precedence
 
-<!-- 작성 규칙: Name the work outside this root and the instructions that
-     stay above this file, so an agent does not cross that boundary from here. -->
+<!-- Author prompt: Name the work outside this root and the instructions that stay above this file, so an agent does not cross that boundary from here. -->
 
 {{NON_GOALS}}
 
@@ -53,8 +51,7 @@ scope:
 
 ##### Intake
 
-<!-- 작성 규칙: Name the policies, Roles and Skills an agent reads before
-     changing this root. -->
+<!-- Author prompt: Name the policies, Roles and Skills an agent reads before changing this root. -->
 
 Read these policies first:
 
@@ -70,9 +67,7 @@ Skills:
 
 ##### Execution
 
-<!-- 작성 규칙: List only the rules specific to this root and state each
-     one in full. Name where execution is recorded and who receives work that
-     leaves this root. -->
+<!-- Author prompt: List only the rules specific to this root and state each one in full. Name where execution is recorded and who receives work that leaves this root. -->
 
 - {{RULE}}
 
@@ -82,21 +77,19 @@ Skills:
 
 ##### Authority
 
-<!-- 작성 규칙: State when to stop and whom to ask. -->
+<!-- Author prompt: State when to stop and whom to ask. -->
 
 {{STOP_AND_ESCALATE}}
 
 ##### Secrets and External Effects
 
-<!-- 작성 규칙: Name the actions in this root that need an owner's
-     explicit approval, including secrets and effects outside the repository. -->
+<!-- Author prompt: Name the actions in this root that need an owner's explicit approval, including secrets and effects outside the repository. -->
 
 {{PROTECTED_ACTIONS}}
 
 #### Reporting
 
-<!-- 작성 규칙: State where results are recorded and what a passing check
-     does not prove. -->
+<!-- Author prompt: State where results are recorded and what a passing check does not prove. -->
 
 {{EVIDENCE_AND_LIMITS}}
 
@@ -104,13 +97,13 @@ Skills:
 
 ### 적용 방법
 
-<!-- 작성 규칙: 실제 적용 순서와 소비자를 설명한다. -->
+<!-- Author prompt: Explain the order in which it is applied and who consumes it. -->
 
 {{APPLICATION_METHOD}}
 
 ### 확인 기준
 
-<!-- 작성 규칙: 성공·실패 조건과 실제 검증 근거를 기록한다. 문서 lifecycle과 실행·검증·인수를 구분한다. -->
+<!-- Author prompt: Record the conditions of success and failure and the evidence of the check. Keep the document lifecycle apart from execution, verification and acceptance. -->
 
 {{VERIFICATION_CRITERIA}}
 
@@ -122,12 +115,12 @@ Skills:
 
 ### 관련 문서
 
-<!-- 작성 규칙: 관계는 requires/designs/implements/verifies/operates/defines로 구분하고 실제 상대경로 링크와 관계 이유를 기록한다. 없으면 이유를 설명한다. -->
+<!-- Author prompt: Name each relation as requires, designs, implements, verifies, operates or defines, with a relative link and its reason. When there is none, say why. -->
 
 {{RELATED_DOCUMENTS}}
 
 ### 외부 근거
 
-<!-- 작성 규칙: 외부 원문 링크와 사용 범위를 기록한다. 외부 근거가 없으면 그 이유를 설명한다. -->
+<!-- Author prompt: Link each external source and state what it is used for. When there is no external source, say why. -->
 
 {{EXTERNAL_SOURCES}}

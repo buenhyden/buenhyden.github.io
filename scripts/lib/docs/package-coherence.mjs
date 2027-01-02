@@ -50,6 +50,23 @@ function hasCancellationReason(text) {
   return false;
 }
 
+/** The Spec's answer to whether it needs a design; the section tree owns its presence. */
+function designAnswerProblem(spec, design) {
+  const section =
+    /^#{3,5} Design[ \t]*\n([\s\S]*?)(?=^#{1,5} |(?![\s\S]))/mu.exec(
+      (spec.text ?? "").replaceAll("\r\n", "\n"),
+    );
+  if (!section) return null;
+  const answer = section[1].replace(/<!--[\s\S]*?-->/gu, "");
+  const linked = /\]\((?:\.\/)?design\.md(?:#[^)\s]*)?\)/u.test(answer);
+  if (design) return linked ? null : "Spec does not link its design.md";
+  return linked ||
+    /\bSPEC-[0-9]{4}-DESIGN-0001\b/u.test(answer) ||
+    /^None:[ \t]*.*[\p{L}\p{N}]/mu.test(answer)
+    ? null
+    : "Design must link design.md, name the design of another package by its ID, or say None: with the reason";
+}
+
 /** Report lifecycle disagreements; traceability separately decides required coverage. */
 export function auditPackageCoherence(
   packages,
@@ -85,6 +102,11 @@ export function auditPackageCoherence(
       )
     )
       add(plan.path, "Final Task requests closeout while Plan is not approved");
+    const design = members.find(
+      (member) => member.path === `${packagePath}/design.md`,
+    );
+    const answerProblem = designAnswerProblem(spec, design);
+    if (answerProblem) add(spec.path, answerProblem);
     // A Task an active package's history issued and the tree no longer holds
     // was removed; a plan row that still links it is not what makes that true.
     if (packagePath.startsWith("docs/03.specs/") && issuedTasks) {
@@ -210,6 +232,22 @@ export function auditPackageCoherence(
             taskOwned
               ? `${refusedByPlan} while Plan plan.md is not approved (${plan.status})`
               : `${refusedByPlan} while plan.md is not activated (${plan.status})`,
+          );
+      }
+      if (
+        !specStates.terminal.includes(spec.status) &&
+        design &&
+        member !== design &&
+        !profileAtPath(
+          registry,
+          design.path,
+        ).lifecycle.semantics.approved.includes(design.status)
+      ) {
+        const refusedByDesign = workRefusedBy(design);
+        if (refusedByDesign)
+          add(
+            member.path,
+            `${refusedByDesign} while design.md is not approved (${design.status})`,
           );
       }
     }

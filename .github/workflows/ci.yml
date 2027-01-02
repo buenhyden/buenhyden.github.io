@@ -20,9 +20,7 @@ on:
     types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  packages: read
+permissions: {}
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
@@ -33,6 +31,8 @@ jobs:
     name: Classify changes and target tier
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     outputs:
       app_code: ${{ steps.classify.outputs.app_code }}
       content_config: ${{ steps.classify.outputs.content_config }}
@@ -76,6 +76,9 @@ jobs:
     needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -141,12 +144,44 @@ jobs:
             git show -s --format='%B' "${sha}" | COMMIT_MESSAGE_AUTHOR="${author}" npx --no-install commitlint
           done < <(git rev-list --no-merges "${BASE_SHA}..HEAD")
 
+  security_and_lint:
+    name: Security & Workflow Lint
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        # actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          show-progress: false
+
+      - name: Setup Node
+        # actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: ".nvmrc"
+          package-manager-cache: false
+
+      - name: Run SHA-256-pinned gitleaks, zizmor, and actionlint
+        shell: bash
+        env:
+          BASE_SHA: ${{ needs.changes.outputs.base_sha }}
+        run: node scripts/audit/run-security-scanners.mjs --mode pr --base "${BASE_SHA}"
+
   content_contracts:
     name: Content, Structure & Corpus Contracts
     needs: changes
     if: needs.changes.outputs.is_promotion != 'true' && (needs.changes.outputs.content_config == 'true' || needs.changes.outputs.pins == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -187,13 +222,16 @@ jobs:
     if: (needs.changes.outputs.app_code == 'true' || needs.changes.outputs.workflows == 'true') && needs.changes.outputs.is_promotion != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout
         # actions/checkout@v6
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 1
+          fetch-depth: 0
           show-progress: false
 
       - name: Setup Node
@@ -214,14 +252,24 @@ jobs:
           NODE_AUTH_TOKEN: ${{ github.token }}
         run: npm ci --no-audit --no-fund
 
-      - name: Lint, Typecheck, Unit & Integration Tests
+      - name: Lint, Typecheck, Unit & Integration Tests with Coverage
         if: needs.changes.outputs.app_code == 'true'
         run: |
           set -euo pipefail
           npm run lint
           npm run typecheck
-          npm run test:unit
-          npm run test:integration
+          npm run test:coverage
+
+      - name: Check PR diff line coverage
+        if: needs.changes.outputs.app_code == 'true'
+        shell: bash
+        env:
+          BASE_SHA: ${{ needs.changes.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "${BASE_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
+            node scripts/audit/check-diff-coverage.mjs --base "${BASE_SHA}"
+          fi
 
       - name: Workflow policy contract tests (dev integration)
         if: needs.changes.outputs.workflows == 'true' && needs.changes.outputs.target_branch != 'main'
@@ -233,6 +281,9 @@ jobs:
     if: needs.changes.outputs.docs_gov == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -269,8 +320,8 @@ jobs:
           node scripts/validation/validate-cross-links.mjs
           node scripts/validation/validate-document-diagrams.mjs
           node scripts/validation/validate-document-index-parity.mjs --requirement-directory docs/01.requirements
-          node scripts/validation/validate-document-index-parity.mjs --architecture-description-directory docs/02.architecture/01.descriptions
-          node scripts/validation/validate-document-index-parity.mjs --adr-directory docs/02.architecture/02.decisions
+          node scripts/validation/validate-document-index-parity.mjs --architecture-description-directory docs/00.workspace/02.architecture/01.descriptions
+          node scripts/validation/validate-document-index-parity.mjs --adr-directory docs/00.workspace/02.architecture/02.decisions
           node scripts/validation/validate-document-index-parity.mjs --spec-directory docs/03.specs
           node scripts/validation/validate-document-index-parity.mjs --operations-directory docs/05.operations
           node scripts/validation/audit-package-coherence.mjs --check
@@ -293,6 +344,9 @@ jobs:
     if: (needs.changes.outputs.target_branch == 'main' || github.event.pull_request.user.login == 'dependabot[bot]') && (needs.changes.outputs.site == 'true' || needs.changes.outputs.content_config == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout
         # actions/checkout@v6
@@ -357,6 +411,7 @@ jobs:
       [
         changes,
         commit_and_boundary,
+        security_and_lint,
         content_contracts,
         code,
         documents,
@@ -365,6 +420,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    permissions: {}
     steps:
       - name: Require every selected check to pass
         shell: bash
@@ -372,6 +428,7 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           APP_CODE: ${{ needs.changes.outputs.app_code }}
           COMMIT_AND_BOUNDARY: ${{ needs.commit_and_boundary.result }}
+          SECURITY_AND_LINT: ${{ needs.security_and_lint.result }}
           CONTENT_CONTRACTS: ${{ needs.content_contracts.result }}
           CODE: ${{ needs.code.result }}
           DOCUMENTS: ${{ needs.documents.result }}
@@ -382,6 +439,7 @@ jobs:
           # Without an answer from the classifier every check below is skipped.
           [[ "${APP_CODE}" == "true" || "${APP_CODE}" == "false" ]]
           [[ "${COMMIT_AND_BOUNDARY}" == "success" ]]
+          [[ "${SECURITY_AND_LINT}" == "success" ]]
           for result in "${CONTENT_CONTRACTS}" "${CODE}" "${DOCUMENTS}" "${RELEASE_VERIFICATION}"; do
             [[ "${result}" == "success" || "${result}" == "skipped" ]]
           done

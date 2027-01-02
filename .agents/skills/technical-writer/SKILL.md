@@ -3,11 +3,11 @@ name: "technical-writer"
 description: "Full pipeline for producing technical documentation. An agent team collaborates to cover structure design, body writing, diagrams, technical review, and version management — all in sequence. Use for requests like 'write technical documentation', 'create an API guide', 'write a user manual', 'produce architecture documentation', 'update technical docs', or 'revise and version the guide'. Triggers on: technical docs, API docs, user guides, runbooks, architecture documents."
 metadata:
   title: "Technical Writer — Technical Documentation Pipeline"
-  version: "1.6.6"
+  version: "1.8.0"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2027-01-02"
   artifact_id: "GOV-SKILL-TECHNICAL-WRITER"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `technical-writer` procedure. `.claude/skills/technical-writer` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `technical-writer` procedure. `.claude/skills/technical-writer` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/technical-writer/SKILL.md`
@@ -28,7 +28,7 @@ This shared skill contract owns the `technical-writer` procedure. `.claude/skill
 Do not author a new document when the documentation-impact table shows that an
 existing owner already covers the meaning; update that owner instead. Within
 `docs/**`, do not invent a generic fallback path outside the matching owner:
-`docs/00.workspace` (workspace policy), Stage 01, 02, 03, 05 or 90, or
+`docs/00.workspace` (workspace policy), Stage 01, 03, 05 or 90, or
 `docs/99.templates` (templates). The
 [documentation policy](../../../docs/00.workspace/03.process/0003-documentation.md#stage-ownership)
 owns that table. Durable product rules are not left in a temporary `docs/02` or
@@ -48,23 +48,22 @@ owner, not to an agent in this team.
   still active in the current task, inspected in Phase 0.
 - The documents the change obliges and their current owners, from
   `../../prompts/documentation-impact.md`.
-- The selected profile and existing version that version-controller reads.
+- The selected profile and existing version that doc-governor reads.
 
 Each agent in this team loads its own skill when performing specialized sub-tasks:
 
-- info-architect → `information-architecture` skill
-- doc-writer → `api-doc-standards`, `code-example-patterns` skills
+- doc-governor (structure & version phases) → `information-architecture` skill and semantic versioning conventions
+- doc-writer → `code-example-patterns` skill
 - diagram-maker → `diagram-patterns` skill
 - tech-reviewer → reads source code or specs directly
-- version-controller → applies semantic versioning conventions
 
 | Artifact            | From → To                                        | Handoff                            |
 | ------------------- | ------------------------------------------------ | ---------------------------------- |
-| Structure outline   | info-architect → doc-writer                      | `handoff:document-structure`       |
+| Structure outline   | doc-governor → doc-writer                        | `handoff:document-structure`       |
 | Body draft          | doc-writer → diagram-maker                       | `handoff:document-draft`           |
 | Draft with diagrams | diagram-maker → tech-reviewer                    | `handoff:draft-with-diagrams`      |
 | Review findings     | tech-reviewer → (doc-writer if CRITICAL or HIGH) | `handoff:technical-review`         |
-| Final document      | version-controller → approved owner              | `handoff:final-technical-document` |
+| Final document      | doc-governor → approved owner                    | `handoff:final-technical-document` |
 
 Execution Mode:
 
@@ -83,18 +82,17 @@ communication that did not happen.
 
 Agent Composition:
 
-| Agent              | File                                  | Role                                    | Model    |
-| ------------------ | ------------------------------------- | --------------------------------------- | -------- |
-| info-architect     | `.agents/roles/info-architect.md`     | Document structure and hierarchy design | Registry |
-| doc-writer         | `.agents/roles/doc-writer.md`         | Body drafting and prose                 | Registry |
-| diagram-maker      | `.agents/roles/diagram-maker.md`      | Visual diagrams (Mermaid)               | Registry |
-| tech-reviewer      | `.agents/roles/tech-reviewer.md`      | Technical accuracy review               | Registry |
-| version-controller | `.agents/roles/version-controller.md` | Version metadata and change log         | Registry |
+| Agent         | File                             | Role                                                           | Model    |
+| ------------- | -------------------------------- | -------------------------------------------------------------- | -------- |
+| doc-governor  | `.agents/roles/doc-governor.md`  | Document structure, hierarchy design, version metadata verdict | Registry |
+| doc-writer    | `.agents/roles/doc-writer.md`    | Body drafting and prose                                        | Registry |
+| diagram-maker | `.agents/roles/diagram-maker.md` | Visual diagrams (Mermaid)                                      | Registry |
+| tech-reviewer | `.agents/roles/tech-reviewer.md` | Technical accuracy review                                      | Registry |
 
 Exact models and reasoning settings are selected by the shared model-routing
 registry; this composition table owns Role responsibilities only.
 
-Before info-architect designs a structure, resolve which documents the change
+Before doc-governor designs a structure, resolve which documents the change
 obliges and who currently owns each one through
 [`../../prompts/documentation-impact.md`](../../prompts/documentation-impact.md).
 A new document is authored only when that table shows no existing owner covers
@@ -111,7 +109,7 @@ canonical document, and any handoffs still active in the current task:
 - **Existing target + partial update** → invoke only the affected agent(s).
 - **New input supersedes current handoffs** → discard the superseded handoffs and run the required phases again; never create a backup scratch root.
 
-Phase 1: Structure Design (info-architect):
+Phase 1: Structure Design (doc-governor):
 
 Input: user request (document type, scope, audience, constraints).
 
@@ -173,7 +171,7 @@ Tasks:
 
 Output: `handoff:technical-review` + updated `handoff:draft-with-diagrams`
 
-Phase 5: Version Metadata (version-controller):
+Phase 5: Version Metadata (doc-governor):
 
 Input: approved `handoff:draft-with-diagrams` + `handoff:technical-review`.
 
@@ -183,7 +181,7 @@ Tasks:
 2. Generate a change log entry summarizing what was added, changed, or removed.
 3. Apply only profile-required metadata; never add an unsupported author placeholder.
 4. The controller persists the accepted final document at the router-selected owner. Within `docs/**`,
-   choose the matching Stage 01, 02, 03, 05, or 90 profile; do not invent a
+   choose the matching Stage 01, 03, 05, or 90 profile; do not invent a
    generic fallback path.
 
 Output: the approved canonical target plus `handoff:final-technical-document`
@@ -204,11 +202,11 @@ Expected: doc-writer marks all content-dependent sections as `[MISSING: ...]` an
 
 ### Failure Handling
 
-- **Structure ambiguity**: info-architect requests clarification from the user before proceeding. Do not guess the document type.
+- **Structure ambiguity**: doc-governor requests clarification from the user before proceeding. Do not guess the document type.
 - **Missing source material**: doc-writer notes gaps as `[MISSING: description]` placeholders rather than fabricating content.
 - **Diagram render failure**: the block does not enter the document. diagram-maker fixes it, or doc-writer states the same content as a list.
 - **CRITICAL or HIGH findings unresolved after 2 iterations**: tech-reviewer escalates to the user with a summary of outstanding issues.
-- **Version conflict**: version-controller reads the existing version header (if any) and increments rather than resetting.
+- **Version conflict**: doc-governor reads the existing version header (if any) and increments rather than resetting.
 
 Resume Boundary:
 
@@ -226,7 +224,7 @@ Retain Quick, Standard or Extended mode and the document owner. Missing source m
   `handoff:draft-with-diagrams` and `handoff:technical-review`, each consumed by
   the next agent in the handoff table.
 - The approved canonical target plus `handoff:final-technical-document`, passed
-  from version-controller to the approved owner and persisted by the controller.
+  from doc-governor to the approved owner and persisted by the controller.
 - `[MISSING: ...]` gaps and unresolved CRITICAL or HIGH findings reported to the
   user.
 

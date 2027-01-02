@@ -1,10 +1,10 @@
 ---
 title: "qa-engineer — QA Engineer"
-version: "2.6.1"
+version: "2.7.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 artifact_id: "GOV-ROLE-QA-ENGINEER"
 scope:
   subject: "workspace"
@@ -63,7 +63,7 @@ The inputs are the request and the change or paths it names. The
 
 This file is the canonical shared authority for QA execution. The Role may write
 tests and evidence inside its assigned scope, but it must not approve its own completion.
-Independent acceptance belongs to `qa-reviewer`.
+Independent review belongs to `qa-reviewer`, and acceptance to the operator.
 
 #### Working Rules
 

@@ -3,11 +3,11 @@ name: "content-package-audit"
 description: "Audit the content package (published posts, config/taxonomy dictionary, tag registry and rendering profile) against the site types and components that read it, then propose scope-approved patches to docs/99.templates. Use when they disagree - a LoadedEntry field the site reads that posts never carry, a static route that no component renders, a taxonomy term the site cannot label, or a rendering profile key no reader uses. It audits and patches Stage 99 contracts; it does not change posts or site code."
 metadata:
   title: "Content Package Audit Skill"
-  version: "1.9.4"
+  version: "1.10.0"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2027-01-02"
   artifact_id: "GOV-SKILL-CONTENT-PACKAGE-AUDIT"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `content-package-audit` procedure. `.claude/skills/content-package-audit` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `content-package-audit` procedure. `.claude/skills/content-package-audit` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/content-package-audit/SKILL.md`
@@ -56,7 +56,7 @@ Team Setup:
 | Agent                   | File                                       | Role              |
 | :---------------------- | :----------------------------------------- | :---------------- |
 | content-package-auditor | `.agents/roles/content-package-auditor.md` | Package audit     |
-| template-patcher        | `.agents/roles/template-patcher.md`        | Template patching |
+| doc-governor            | `.agents/roles/doc-governor.md`            | Template patching |
 | qa-engineer             | `.agents/roles/qa-engineer.md`             | Boundary QA       |
 
 Ordered Handoffs:
@@ -64,7 +64,7 @@ Ordered Handoffs:
 Follow the existing role output contracts: the read-only
 [content-package-auditor](../../roles/content-package-auditor.md) returns
 `handoff:auditor-findings` before
-[template-patcher](../../roles/template-patcher.md) proposes the approved
+[doc-governor](../../roles/doc-governor.md) proposes the approved
 Stage 99 patch. QA receives both the original boundary list and the actual
 patch, then returns check results to the controller.
 
@@ -98,7 +98,7 @@ does. Each symptom below is a message or finding code a named check actually emi
 ### Artifacts
 
 `handoff:auditor-findings` from `content-package-auditor`, the
-`template-patcher` patch handoff naming the exact template delta and unresolved
+`doc-governor` `handoff:patcher-report` naming the exact template delta and unresolved
 findings, the approved Stage 99 patch itself, and the QA check results returned
 to the controller.
 

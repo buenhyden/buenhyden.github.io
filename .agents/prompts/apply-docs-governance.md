@@ -1,10 +1,10 @@
 ---
 title: "Apply Portable Document Governance"
-version: "0.3.0"
+version: "0.3.1"
 type: "governance/prompt-contract"
 status: "active"
-owner: "prompt-engineer"
-updated: "2026-12-23"
+owner: "agent-runtime-engineer"
+updated: "2027-01-02"
 artifact_id: "GOV-PROMPT-APPLY-DOCS-GOVERNANCE"
 scope:
   subject: "workspace"

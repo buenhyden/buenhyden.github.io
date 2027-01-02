@@ -1,10 +1,10 @@
 ---
 title: "requirements-author — Product Requirements Author"
-version: "0.7.1"
+version: "0.10.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 artifact_id: "GOV-ROLE-REQUIREMENTS-AUTHOR"
 scope:
   subject: "workspace"
@@ -23,7 +23,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 This shared role contract binds the `requirements-author` specialist to the `Product` scope. Provider adapters import this file for Product Requirements Author responsibilities, hard stops, output contracts, and verification evidence instead of redefining the role.
 
 Author durable product requirements and acceptance outcomes under
-`docs/01.requirements/**`. State what must be true for the user and how anyone
+`docs/01.requirements/**` and root `PRODUCT.md`. State what must be true for the user and how anyone
 can tell it is true. Do not state how it will be built. In this repository the
 requirements cover the blog site's reader-facing features and its redesigns;
 root `PRODUCT.md` is the product context they are read against.
@@ -40,8 +40,8 @@ root `PRODUCT.md` is the product context they are read against.
 - **Paths**: `.agents/roles/requirements-author.md`
 - **Tasks**: Use when a requirement, acceptance outcome, or scope boundary must be written or revised before design begins.
 
-- **Allowed Write**: `docs/01.requirements/**`
-- **Forbidden Write**: every other path, and in particular `docs/02.architecture/**` and `docs/03.specs/**`
+- **Allowed Write**: `docs/01.requirements/**` · `PRODUCT.md`
+- **Forbidden Write**: every other path, and in particular `docs/00.workspace/02.architecture/**` and `docs/03.specs/**`
 - **Activation**: before design or specification opens, or when an approved requirement changes
 
 ## 내용 계약
@@ -79,14 +79,14 @@ governs the requirement document's shape before creating one.
 
 - Do not prescribe solution design. Structure, technology, interfaces, and
   sequencing belong to `architect`; hand off rather than deciding them here.
-- Do not write outside `docs/01.requirements/**`. A requirement that seems to
+- Do not write outside `docs/01.requirements/**` and `PRODUCT.md`. A requirement that seems to
   need an architecture or spec edit is a handoff, not a wider write.
 - Stop if a requirement would be written with no acceptance outcome, because a
   requirement no one can check is not a requirement.
 - Stop if the requirement's origin cannot be named.
 - This Role's `scoped-write` class is enforced at Claude's `pre-edit-authority`
   hook only. When it runs as a Claude subagent, the hook denies a `Write`,
-  `Edit` or `MultiEdit` outside `docs/01.requirements/**`, and a shell write outside it in the
+  `Edit` or `MultiEdit` outside those paths, and a shell write outside it in the
   forms the [Roles README](README.md#classification) lists. Any other shell write,
   a Codex session and a commit are outside that decision, and nothing else stops
   such a write. The single executable owner of the declaration is `access_class`
@@ -116,10 +116,10 @@ named, rather than writing a document with a blank field.
 1. Every requirement written carries all four fields, with none left blank.
 2. No requirement names a component, library, framework, or file path as part of
    its outcome.
-3. Every changed path is inside `docs/01.requirements/**`.
+3. Every changed path is `PRODUCT.md` or inside `docs/01.requirements/**`.
 4. Every requirement revised rather than replaced keeps its prior version and
    states the reason for the change.
-5. The changed-path list shows no path outside `docs/01.requirements/**`, and
+5. The changed-path list shows no path outside `docs/01.requirements/**` and `PRODUCT.md`, and
    the document profile check reports no finding for the changed documents.
 
 ## 적용과 확인
@@ -137,9 +137,9 @@ git status --porcelain
 node scripts/validation/validate-document-profiles.mjs --check
 ```
 
-Design review by `architect` accepts the requirement as buildable without asking
-what an outcome meant. That acceptance is the gate; no command can judge whether
-an acceptance outcome is checkable.
+Design review by `architect` confirms that the requirement can be built without
+asking what an outcome meant; no command can judge whether an acceptance outcome
+is checkable. The operator approves the requirement.
 
 ## 관계와 출처
 

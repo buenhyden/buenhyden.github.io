@@ -3,11 +3,11 @@ name: "static-export-verification"
 description: "Verify the static export of the site before a release: build it, then check routes, internal links, both languages and, when two builds are compared, that the exports are equal. Uses the repository's own build and verify commands and reports their exits. Records the source revision; the deploy workflow checks the build identity. Does not deploy, change content or run the full quality gate."
 metadata:
   title: "Static Export Verification"
-  version: "0.1.9"
+  version: "0.1.10"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-30"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-STATIC-EXPORT-VERIFICATION"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `static-export-verification` procedure. `.claude/skills/static-export-verification` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `static-export-verification` procedure. `.claude/skills/static-export-verification` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill; usually `qa-engineer` or `devops-engineer`.
 - **Paths**: `.agents/skills/static-export-verification/SKILL.md`

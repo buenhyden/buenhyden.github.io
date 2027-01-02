@@ -14,6 +14,8 @@ const NAME = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9._-]{1,100}$/u;
 const COMMIT = /^[0-9a-f]{40,64}$/u;
 
 const recordFile = (root) =>
+  path.join(root, ".workspace-memory", "template-feedback.json");
+const legacyRecordFile = (root) =>
   path.join(root, ".workspace", "template-feedback.json");
 const dayOf = (now) => new Date(now).toISOString().slice(0, 10);
 
@@ -21,7 +23,9 @@ const dayOf = (now) => new Date(now).toISOString().slice(0, 10);
 export function readTemplateFeedback(root, now = Date.now()) {
   let record;
   try {
-    record = JSON.parse(fs.readFileSync(recordFile(root), "utf8"));
+    const primary = recordFile(root);
+    const target = fs.existsSync(primary) ? primary : legacyRecordFile(root);
+    record = JSON.parse(fs.readFileSync(target, "utf8"));
   } catch {
     return null;
   }

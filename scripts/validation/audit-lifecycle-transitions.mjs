@@ -149,7 +149,9 @@ function blobReader(runGit) {
 
 function governed(candidate) {
   return (
-    candidate.endsWith(".md") && !candidate.startsWith(TEMPLATE_SCAFFOLD_ROOT)
+    candidate.endsWith(".md") &&
+    !candidate.startsWith(TEMPLATE_SCAFFOLD_ROOT) &&
+    !candidate.startsWith(".claude/skills/")
   );
 }
 
@@ -662,9 +664,86 @@ export function recordedHistories(context, base, { runGit = git } = {}) {
     }
   }
   blobs.prefetch(steps.flatMap(({ before, after }) => [...before, after]));
+  const registryCache = new Map();
+  const registryAt = (commit) => {
+    if (!registryCache.has(commit)) {
+      const registry = blobs.read(`${commit}:${REGISTRY_PATH}`, {
+        allowFailure: true,
+      });
+      registryCache.set(commit, registry ? JSON.parse(registry) : null);
+    }
+    return registryCache.get(commit);
+  };
+  const lifecycleAt = (commit, profileId) =>
+    registryAt(commit)?.profiles?.find(({ id }) => id === profileId)?.lifecycle;
+  const mergeBaseCache = new Map();
+  const mergeBaseOf = (commit, parents) => {
+    if (!mergeBaseCache.has(commit))
+      mergeBaseCache.set(
+        commit,
+        runGit(["merge-base", "--octopus", ...parents], {
+          allowFailure: true,
+        }).trim(),
+      );
+    return mergeBaseCache.get(commit);
+  };
+  const mergeRegistryRevisionsCache = new Map();
+  const mergeRegistryRevisions = (commit, parents) => {
+    if (!mergeRegistryRevisionsCache.has(commit)) {
+      const baseCommit = mergeBaseOf(commit, parents);
+      const historyCommits = baseCommit
+        ? runGit(
+            ["rev-list", `${baseCommit}..${commit}`, "--", REGISTRY_PATH],
+            { allowFailure: true },
+          )
+            .split("\n")
+            .filter(Boolean)
+        : parents;
+      const revisions = [
+        ...new Set([
+          commit,
+          ...historyCommits,
+          ...(baseCommit ? [baseCommit] : []),
+        ]),
+      ];
+      blobs.prefetch(
+        revisions.map((revision) => `${revision}:${REGISTRY_PATH}`),
+      );
+      mergeRegistryRevisionsCache.set(commit, revisions);
+    }
+    return mergeRegistryRevisionsCache.get(commit);
+  };
+  const mergedLifecycleFor = (commit, parents, profileId, baseLifecycle) => {
+    const graphs = mergeRegistryRevisions(commit, parents)
+      .map((revision) => lifecycleAt(revision, profileId))
+      .filter((graph) => graph?.allowed?.length);
+    if (!graphs.length) return baseLifecycle;
+    const transitions = [];
+    const seen = new Set();
+    const terminal = new Set(baseLifecycle.semantics?.terminal ?? []);
+    for (const graph of [baseLifecycle, ...graphs]) {
+      for (const step of graph?.transitions ?? []) {
+        const key = `${step.from}\0${step.to}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          transitions.push(step);
+        }
+      }
+      for (const state of graph?.semantics?.terminal ?? []) terminal.add(state);
+    }
+    return {
+      ...baseLifecycle,
+      transitions,
+      semantics: {
+        ...baseLifecycle.semantics,
+        terminal: [...terminal],
+      },
+    };
+  };
   const artifactOf = (text) => /^artifact_id:.*$/mu.exec(text)?.[0];
   const histories = [];
   for (const { path: filePath, before, after, merge, unseen } of steps) {
+    const commit = after.split(":", 1)[0];
     const text = blobs.read(after);
     const parentTexts = before
       .map((spec) => ({ spec, text: blobs.read(spec) }))
@@ -681,22 +760,44 @@ export function recordedHistories(context, base, { runGit = git } = {}) {
         (candidate) => candidate && profileIdOf(context, filePath, candidate),
       )
       .find(Boolean);
-    const lifecycle = lifecycles.get(profileId);
-    if (!lifecycle?.allowed?.length) continue;
     const read = (candidate) =>
       stateOf(context, filePath, profileId, candidate);
+    // The current graph decides every state it still has. A step that touches a
+    // state removed since is decided by the graph of the commit that made it.
+    // On a merge whose other parent still carries a state that a merged branch
+    // migrated and then retired before the merge, reachability reads the union
+    // of transitions along the merged history while the merge's own graph still
+    // governs the resulting state.
+    const current = lifecycles.get(profileId);
+    const removedState =
+      current?.allowed?.length &&
+      [text, ...parentTexts].some((candidate) => {
+        const { state } = read(candidate);
+        return state !== "(none)" && !current.allowed.includes(state);
+      });
+    const lifecycle =
+      (removedState && lifecycleAt(commit, profileId)) || current;
+    if (!lifecycle?.allowed?.length) continue;
+    const stepLifecycle =
+      merge &&
+      parentTexts.some((candidate) => {
+        const { state } = read(candidate);
+        return state !== "(none)" && !lifecycle.allowed.includes(state);
+      })
+        ? mergedLifecycleFor(commit, merge, profileId, lifecycle)
+        : lifecycle;
     const fork = () => {
-      const commit = runGit(["merge-base", "--octopus", ...merge], {
-        allowFailure: true,
-      }).trim();
+      const baseCommit = mergeBaseOf(commit, merge);
       const forkText =
-        commit && blobs.read(`${commit}:${filePath}`, { allowFailure: true });
+        baseCommit &&
+        blobs.read(`${baseCommit}:${filePath}`, { allowFailure: true });
       return forkText ? read(forkText) : undefined;
     };
     histories.push({
       path: filePath,
       profileId,
-      ...stepSequence(lifecycle, parentTexts.map(read), read(text), {
+      lifecycle,
+      ...stepSequence(stepLifecycle, parentTexts.map(read), read(text), {
         unseen,
         fork: merge ? fork : undefined,
       }),

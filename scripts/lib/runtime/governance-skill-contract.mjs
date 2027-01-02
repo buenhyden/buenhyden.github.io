@@ -1,6 +1,7 @@
+import { load as loadYaml } from "js-yaml";
 import { validateSkillResourceGraph } from "./skill-resource-graph.mjs";
-import { readdir, readlink, realpath } from "node:fs/promises";
-import { join } from "node:path";
+import { lstat, readdir, readFile } from "node:fs/promises";
+import { join, posix } from "node:path";
 import { lstatIfPresent } from "./provider-runtime-surface.mjs";
 import { parseMarkdownDocument } from "../docs/governed-markdown-parsing.mjs";
 import { projectSkillMetadata } from "../docs/skill-metadata.mjs";
@@ -8,6 +9,9 @@ import { projectSkillMetadata } from "../docs/skill-metadata.mjs";
 export const GOVERNANCE_SKILL_ROOT = ".agents/skills";
 export const GOVERNANCE_SKILL_PROFILE_ID = "governance/skill";
 export const GOVERNANCE_SKILL_FILENAME = "SKILL.md";
+export const GOVERNANCE_SKILL_METADATA_DIRECTORY = "agents";
+export const GOVERNANCE_SKILL_CODEX_INTERFACE_FILENAME = "openai.yaml";
+export const GOVERNANCE_SKILL_CODEX_INTERFACE_PATH = `${GOVERNANCE_SKILL_METADATA_DIRECTORY}/${GOVERNANCE_SKILL_CODEX_INTERFACE_FILENAME}`;
 
 /**
  * The bundled-resource directories from Anthropic's Skill guide. They exist so a
@@ -29,6 +33,13 @@ export const GOVERNANCE_SKILL_BUNDLE_DIRECTORIES = Object.freeze([
   "examples",
 ]);
 
+const CODEX_INTERFACE_TOP_KEYS = new Set([
+  "interface",
+  "policy",
+  "dependencies",
+]);
+const MAX_SHORT_DESCRIPTION_LENGTH = 140;
+
 const finding = (code, message) => ({ code, message });
 
 export function matchesSkillProviderTarget(
@@ -39,6 +50,270 @@ export function matchesSkillProviderTarget(
   return (
     (platform === "win32" ? target.replace(/\\/gu, "/") : target) === expected
   );
+}
+
+/**
+ * Validate OpenAI Codex `agents/openai.yaml` metadata for one Skill.
+ */
+export function validateCodexSkillInterface({ text, skillName } = {}) {
+  const findings = [];
+  if (typeof text !== "string" || text.trim().length === 0) {
+    return [
+      finding(
+        "SKILL_CODEX_INTERFACE",
+        `${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH} must be non-empty YAML.`,
+      ),
+    ];
+  }
+  let parsed;
+  try {
+    parsed = loadYaml(text);
+  } catch (error) {
+    return [
+      finding(
+        "SKILL_CODEX_INTERFACE",
+        `${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH} has invalid YAML: ${error.message}`,
+      ),
+    ];
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return [
+      finding(
+        "SKILL_CODEX_INTERFACE",
+        `${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH} must be a YAML mapping.`,
+      ),
+    ];
+  }
+  for (const key of Object.keys(parsed)) {
+    if (!CODEX_INTERFACE_TOP_KEYS.has(key)) {
+      findings.push(
+        finding(
+          "SKILL_CODEX_INTERFACE",
+          `${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH} contains unsupported top-level key '${key}'.`,
+        ),
+      );
+    }
+  }
+  const ui = parsed.interface;
+  if (!ui || typeof ui !== "object" || Array.isArray(ui)) {
+    findings.push(
+      finding(
+        "SKILL_CODEX_INTERFACE",
+        `${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH} must declare an interface mapping.`,
+      ),
+    );
+  } else {
+    if (
+      typeof ui.display_name !== "string" ||
+      ui.display_name.trim().length === 0
+    ) {
+      findings.push(
+        finding(
+          "SKILL_CODEX_INTERFACE",
+          `${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH} requires non-empty interface.display_name.`,
+        ),
+      );
+    }
+    if (
+      typeof ui.short_description !== "string" ||
+      ui.short_description.trim().length === 0 ||
+      ui.short_description.length > MAX_SHORT_DESCRIPTION_LENGTH
+    ) {
+      findings.push(
+        finding(
+          "SKILL_CODEX_INTERFACE",
+          `${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH} requires interface.short_description (1..${MAX_SHORT_DESCRIPTION_LENGTH} chars).`,
+        ),
+      );
+    }
+    if (
+      typeof ui.default_prompt !== "string" ||
+      ui.default_prompt.trim().length === 0 ||
+      (typeof skillName === "string" &&
+        !ui.default_prompt.includes(`$${skillName}`))
+    ) {
+      findings.push(
+        finding(
+          "SKILL_CODEX_INTERFACE",
+          `${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH} requires interface.default_prompt naming $${skillName}.`,
+        ),
+      );
+    }
+  }
+  const policy = parsed.policy;
+  if (
+    !policy ||
+    typeof policy !== "object" ||
+    Array.isArray(policy) ||
+    typeof policy.allow_implicit_invocation !== "boolean"
+  ) {
+    findings.push(
+      finding(
+        "SKILL_CODEX_INTERFACE",
+        `${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH} requires boolean policy.allow_implicit_invocation.`,
+      ),
+    );
+  }
+  return findings;
+}
+
+/**
+ * Deterministically render one file from canonical `.agents/skills/<name>` into
+ * `.claude/skills/<name>`. Non-Markdown files stay byte-identical; Markdown
+ * files re-base relative links targeting sibling `.agents/**` files outside the
+ * skill folder so every link resolves cleanly from `.claude/skills/<name>`
+ * without symlinks.
+ */
+export function renderClaudeSkillMirrorFile({
+  skillName,
+  relativePath,
+  bytes,
+}) {
+  if (!relativePath.endsWith(".md")) return bytes;
+  const sourceDir = posix.dirname(
+    `${GOVERNANCE_SKILL_ROOT}/${skillName}/${relativePath}`,
+  );
+  const mirrorDir = posix.dirname(
+    `.claude/skills/${skillName}/${relativePath}`,
+  );
+  const skillRoot = `${GOVERNANCE_SKILL_ROOT}/${skillName}`;
+  const skillPrefix = `${skillRoot}/`;
+  const rewriteTarget = (rawTarget) => {
+    if (/^(?:https?:|mailto:|#)/iu.test(rawTarget)) return rawTarget;
+    const suffixAt = rawTarget.search(/[?#]/u);
+    const pathPart = suffixAt >= 0 ? rawTarget.slice(0, suffixAt) : rawTarget;
+    const suffix = suffixAt >= 0 ? rawTarget.slice(suffixAt) : "";
+    if (!pathPart || pathPart.startsWith("/")) return rawTarget;
+    const resolved = posix.normalize(posix.join(sourceDir, pathPart));
+    if (
+      (resolved !== ".agents" && !resolved.startsWith(".agents/")) ||
+      resolved === skillRoot ||
+      resolved.startsWith(skillPrefix)
+    ) {
+      return rawTarget;
+    }
+    return `${posix.relative(mirrorDir, resolved)}${suffix}`;
+  };
+  const rewriteOutsideInlineCode = (line) => {
+    let out = "";
+    let i = 0;
+    while (i < line.length) {
+      if (line[i] === "`") {
+        let ticks = 0;
+        while (i + ticks < line.length && line[i + ticks] === "`") ticks += 1;
+        const delimiter = "`".repeat(ticks);
+        const closeAt = line.indexOf(delimiter, i + ticks);
+        if (closeAt >= 0) {
+          out += line.slice(i, closeAt + ticks);
+          i = closeAt + ticks;
+          continue;
+        }
+        out += delimiter;
+        i += ticks;
+        continue;
+      }
+      const nextTick = line.indexOf("`", i);
+      const segment = nextTick >= 0 ? line.slice(i, nextTick) : line.slice(i);
+      out += segment.replace(
+        /(\]\(\s*<?)([^)\s>]+)(>?[^)]*\))/gu,
+        (_match, open, target, close) =>
+          `${open}${rewriteTarget(target)}${close}`,
+      );
+      if (nextTick < 0) break;
+      i = nextTick;
+    }
+    return out;
+  };
+  const text = bytes.toString("utf8");
+  const lines = text.split("\n");
+  let fence = null;
+  const rendered = lines.map((line) => {
+    if (fence) {
+      const closeMatch = /^\s*(`{3,}|~{3,})\s*$/u.exec(line);
+      if (
+        closeMatch &&
+        closeMatch[1][0] === fence.marker &&
+        closeMatch[1].length >= fence.length
+      ) {
+        fence = null;
+      }
+      return line;
+    }
+    const openMatch = /^\s*(`{3,}|~{3,})(.*)$/u.exec(line);
+    if (openMatch) {
+      const marker = openMatch[1][0];
+      const rest = openMatch[2];
+      // A backtick fence info string cannot contain backticks (so ```foo``` is inline code).
+      if (marker !== "`" || !rest.includes("`")) {
+        fence = { marker, length: openMatch[1].length };
+        return line;
+      }
+    }
+    const withInline = rewriteOutsideInlineCode(line);
+    return withInline.replace(
+      /^(\s*\[[^\]]+\]:\s*<?)([^\s>]+)(>?.*)$/u,
+      (_match, open, target, close) =>
+        `${open}${rewriteTarget(target)}${close}`,
+    );
+  });
+  return Buffer.from(rendered.join("\n"), "utf8");
+}
+
+/**
+ * Render the expected `.claude/skills/<name>` file and directory map from canonical files.
+ */
+export function renderClaudeSkillMirrorTree({ skillName, canonicalTree }) {
+  const files = new Map();
+  for (const [relativePath, bytes] of canonicalTree.files.entries()) {
+    files.set(
+      relativePath,
+      renderClaudeSkillMirrorFile({ skillName, relativePath, bytes }),
+    );
+  }
+  return {
+    files,
+    directories: [...(canonicalTree.directories ?? [])],
+    issues: [...canonicalTree.issues],
+  };
+}
+
+/**
+ * Collect regular files and subdirectories recursively under a Skill root as
+ * relative POSIX paths. Rejects symbolic links and non-regular entries.
+ */
+export async function collectSkillDirectoryFiles(directory) {
+  const files = new Map();
+  const directories = [];
+  const issues = [];
+  const rootStat = await lstatIfPresent(directory);
+  if (!rootStat || rootStat.isSymbolicLink() || !rootStat.isDirectory()) {
+    issues.push("must be a real directory, not a symbolic link or file");
+    return { files, directories, issues };
+  }
+  const walk = async (current, prefix) => {
+    const entries = (await readdir(current, { withFileTypes: true })).sort(
+      (a, b) => a.name.localeCompare(b.name),
+    );
+    for (const entry of entries) {
+      const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
+      const absolutePath = join(current, entry.name);
+      const stat = await lstat(absolutePath);
+      if (stat.isSymbolicLink()) {
+        issues.push(`symbolic link forbidden at ${relativePath}`);
+        continue;
+      }
+      if (stat.isDirectory()) {
+        directories.push(relativePath);
+        await walk(absolutePath, relativePath);
+      } else if (stat.isFile()) {
+        files.set(relativePath, await readFile(absolutePath));
+      } else {
+        issues.push(`non-regular entry forbidden at ${relativePath}`);
+      }
+    }
+  };
+  await walk(directory, "");
+  return { files, directories, issues };
 }
 
 function governanceSkillProfiles(registry) {
@@ -228,8 +503,12 @@ export async function validateGovernanceSkillLayout({ repoRoot }) {
     const bundles = children.filter((child) =>
       GOVERNANCE_SKILL_BUNDLE_DIRECTORIES.includes(child.name),
     );
+    const metadataEntry = children.find(
+      (child) => child.name === GOVERNANCE_SKILL_METADATA_DIRECTORY,
+    );
     const allowed = [
       GOVERNANCE_SKILL_FILENAME,
+      ...(metadataEntry ? [GOVERNANCE_SKILL_METADATA_DIRECTORY] : []),
       ...bundles.map((child) => child.name),
     ];
     if (
@@ -242,9 +521,45 @@ export async function validateGovernanceSkillLayout({ repoRoot }) {
       add(
         "SKILL_LAYOUT",
         skillPath,
-        `Skill packages admit ${GOVERNANCE_SKILL_FILENAME} and the bundled directories ${GOVERNANCE_SKILL_BUNDLE_DIRECTORIES.join(", ")}.`,
+        `Skill packages admit ${GOVERNANCE_SKILL_FILENAME}, ${GOVERNANCE_SKILL_METADATA_DIRECTORY}/${GOVERNANCE_SKILL_CODEX_INTERFACE_FILENAME}, and the bundled directories ${GOVERNANCE_SKILL_BUNDLE_DIRECTORIES.join(", ")}.`,
       );
       continue;
+    }
+    const codexInterfacePath = `${skillPath}/${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH}`;
+    if (!metadataEntry?.isDirectory()) {
+      add(
+        "SKILL_CODEX_INTERFACE",
+        codexInterfacePath,
+        `Every Skill package must include ${GOVERNANCE_SKILL_CODEX_INTERFACE_PATH}.`,
+      );
+    } else {
+      const metadataChildren = await readdir(
+        join(root, entry.name, GOVERNANCE_SKILL_METADATA_DIRECTORY),
+        { withFileTypes: true },
+      );
+      if (
+        metadataChildren.length !== 1 ||
+        metadataChildren[0].name !==
+          GOVERNANCE_SKILL_CODEX_INTERFACE_FILENAME ||
+        !metadataChildren[0].isFile()
+      ) {
+        add(
+          "SKILL_CODEX_INTERFACE",
+          `${skillPath}/${GOVERNANCE_SKILL_METADATA_DIRECTORY}`,
+          `${GOVERNANCE_SKILL_METADATA_DIRECTORY}/ must contain only regular file ${GOVERNANCE_SKILL_CODEX_INTERFACE_FILENAME}.`,
+        );
+      } else {
+        const yamlText = await readFile(
+          join(repoRoot, codexInterfacePath),
+          "utf8",
+        );
+        for (const item of validateCodexSkillInterface({
+          text: yamlText,
+          skillName: entry.name,
+        })) {
+          add(item.code, codexInterfacePath, item.message);
+        }
+      }
     }
     // A bundled name that is a file, or a directory holding nothing, is the empty
     // symmetry these directories should avoid rather than create.
@@ -284,55 +599,86 @@ export async function validateGovernanceSkillLayout({ repoRoot }) {
       "Codex must discover canonical Skills without a redundant provider view.",
     );
   }
+  const claudeDirStat = await lstatIfPresent(join(repoRoot, ".claude"));
   const claudeRoot = join(repoRoot, ".claude/skills");
+  const claudeSkillsStat = await lstatIfPresent(claudeRoot);
   if (
-    !(await lstatIfPresent(join(repoRoot, ".claude")))?.isDirectory() ||
-    !(await lstatIfPresent(claudeRoot))?.isDirectory()
+    !claudeDirStat?.isDirectory() ||
+    claudeDirStat.isSymbolicLink() ||
+    !claudeSkillsStat?.isDirectory() ||
+    claudeSkillsStat.isSymbolicLink()
   ) {
     add(
       "SKILL_PROVIDER_LINK",
       ".claude/skills",
-      "Claude Skills require a real directory containing per-Skill links.",
+      "Claude Skills require a real directory containing per-Skill rendered mirror directories.",
     );
-    return { findings, skillNames };
+    return { findings, skillNames: skillNames.sort() };
   }
-  const links = await readdir(claudeRoot, { withFileTypes: true });
+  const mirrors = await readdir(claudeRoot, { withFileTypes: true });
   for (const name of new Set([
     ...skillNames,
-    ...links.map((entry) => entry.name),
+    ...mirrors.map((entry) => entry.name),
   ])) {
-    const linkPath = ".claude/skills/" + name;
-    const link = links.find((entry) => entry.name === name);
-    if (!skillNames.includes(name) || !link?.isSymbolicLink()) {
-      add(
-        "SKILL_PROVIDER_LINK",
-        linkPath,
-        "Claude Skill membership must equal the canonical packages through symbolic links.",
-      );
-      continue;
-    }
-    const target = "../../.agents/skills/" + name;
+    const mirrorPath = ".claude/skills/" + name;
+    const mirrorEntry = mirrors.find((entry) => entry.name === name);
     if (
-      !matchesSkillProviderTarget(
-        await readlink(join(repoRoot, linkPath)),
-        target,
-      )
+      !skillNames.includes(name) ||
+      !mirrorEntry ||
+      mirrorEntry.isSymbolicLink() ||
+      !mirrorEntry.isDirectory()
     ) {
       add(
         "SKILL_PROVIDER_LINK",
-        linkPath,
-        "Claude Skill link must target exactly " + target + ".",
+        mirrorPath,
+        "Claude Skill membership must equal the canonical packages as rendered regular-file directories without symlinks.",
       );
       continue;
     }
-    if (
-      (await realpath(join(repoRoot, linkPath))) !==
-      (await realpath(join(root, name)))
-    ) {
+    const canonicalTree = await collectSkillDirectoryFiles(join(root, name));
+    const expectedTree = renderClaudeSkillMirrorTree({
+      skillName: name,
+      canonicalTree,
+    });
+    const mirrorTree = await collectSkillDirectoryFiles(
+      join(repoRoot, mirrorPath),
+    );
+    if (expectedTree.issues.length > 0) {
       add(
         "SKILL_PROVIDER_LINK",
-        linkPath,
-        "Claude Skill link must resolve to its exact canonical package.",
+        `${GOVERNANCE_SKILL_ROOT}/${name}`,
+        `Canonical Skill invalid: ${expectedTree.issues.join("; ")}.`,
+      );
+      continue;
+    }
+    if (mirrorTree.issues.length > 0) {
+      add(
+        "SKILL_PROVIDER_LINK",
+        mirrorPath,
+        `Claude Skill mirror invalid: ${mirrorTree.issues.join("; ")}.`,
+      );
+      continue;
+    }
+    const expectedDirs = expectedTree.directories ?? [];
+    const mirrorDirs = mirrorTree.directories ?? [];
+    const expectedKeys = [...expectedTree.files.keys()];
+    const mirrorKeys = [...mirrorTree.files.keys()];
+    const exactMatch =
+      expectedDirs.length === mirrorDirs.length &&
+      expectedDirs.every((dir, index) => dir === mirrorDirs[index]) &&
+      expectedKeys.length === mirrorKeys.length &&
+      expectedKeys.every(
+        (key, index) =>
+          key === mirrorKeys[index] &&
+          expectedTree.files.get(key).equals(mirrorTree.files.get(key)),
+      );
+    if (!exactMatch) {
+      add(
+        "SKILL_PROVIDER_LINK",
+        mirrorPath,
+        "Claude Skill mirror must match rendered .agents/skills/" +
+          name +
+          " output exactly. Run scripts/setup/materialize-skill-provider-links.mjs --write.",
       );
     }
   }

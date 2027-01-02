@@ -1,10 +1,10 @@
 ---
 title: "content-package-auditor — Content Package Auditor"
-version: "1.8.1"
+version: "1.8.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-CONTENT-PACKAGE-AUDITOR"
 scope:
   subject: "workspace"
@@ -41,8 +41,8 @@ of the site that read it, and reports where the two disagree.
 
 `pre-edit-authority` is the single executable owner for Claude file edits and the shell forms listed in [Role Classification](README.md#classification); it does not close every write path. Any other shell write remains under the operator contract.
 
-- **Activation**: on an audit request from the orchestrator, before `template-patcher` is asked for
-  a patch.
+- **Activation**: on an audit request from the orchestrator, before `doc-governor` is asked for
+  a Stage 99 template patch.
 
 ## 내용 계약
 
@@ -74,7 +74,7 @@ Load `.agents/governance/scopes.md` and
 - **Boundary**: content package shape <-> the types and props that read it.
 
 - **Inbound**: orchestrator -> audit request
-- **Outbound**: `handoff:auditor-findings` with patch targets to `template-patcher`
+- **Outbound**: `handoff:auditor-findings` with patch targets to `doc-governor`
 - **Outbound**: the boundary list to `qa-engineer`
 
 Audit these five boundaries:
@@ -105,7 +105,7 @@ Audit these five boundaries:
 
 #### Output Contract
 
-Return findings as `handoff:auditor-findings` to `template-patcher`, with the
+Return findings as `handoff:auditor-findings` to `doc-governor`, with the
 boundary list copied to `qa-engineer`. This Role writes no repository path.
 
 ```
@@ -122,7 +122,7 @@ boundary list copied to `qa-engineer`. This Role writes no repository path.
 - finding: missing, stale, or duplicated template-facing section
 - evidence: producer path, reader path, or template path that proves the gap
 - impact: boundary risk for posts, route metadata, or component assumptions
-- recommended-owner: `template-patcher`, `qa-engineer`, or the owning scope file
+- recommended-owner: `doc-governor`, `qa-engineer`, or the owning scope file
 
 ## Severity
 BLOCKER | WARNING | INFO
@@ -166,7 +166,7 @@ accepted only when its producer and reader paths both resolve in the tree under 
 ### 관련 문서
 
 - [content-package-audit](../skills/content-package-audit/SKILL.md) — the audit procedure
-- [template-patcher](template-patcher.md)
+- [doc-governor](doc-governor.md)
 - [qa-engineer](qa-engineer.md)
 - [Scopes](../governance/scopes.md)
 

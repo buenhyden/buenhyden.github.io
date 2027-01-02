@@ -1,10 +1,10 @@
 ---
 title: "security-analyst — Security Analyst"
-version: "1.6.1"
+version: "1.6.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-SECURITY-ANALYST"
 scope:
   subject: "workspace"
@@ -78,7 +78,7 @@ Apply the Security Analyst responsibilities below as the authoritative contract 
 - **From Style Inspector**: Receive sensitive information in comments and security-related TODOs
 - **To Performance Analyst**: Share performance impact of security measures (encryption, validation)
 - **To Architecture Reviewer**: Deliver authentication/authorization architecture and data flow security findings
-- **To Review Synthesizer**: Deliver security review results
+- **To Code Reviewer**: Deliver security review results for synthesis
 
 #### Hard Stops
 
@@ -96,7 +96,7 @@ Apply the Security Analyst responsibilities below as the authoritative contract 
 #### Output Contract
 
 Return the `handoff:security-review` structured artifact to the orchestrator
-and onward to `review-synthesizer`. In the fullstack lane the same review is
+and onward to `code-reviewer`. In the fullstack lane the same review is
 emitted as `handoff:implementation-review`. Every finding is either resolved or explicitly
 dispositioned before completion is claimed.
 

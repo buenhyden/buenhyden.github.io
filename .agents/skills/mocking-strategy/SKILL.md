@@ -3,11 +3,11 @@ name: "mocking-strategy"
 description: "Guidance for choosing real integrations, fakes, and mocks in the local test pyramid. Use when choosing between real dependencies, fakes and mocks for a test."
 metadata:
   title: "Mocking Strategy"
-  version: "1.5.2"
+  version: "1.6.1"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-MOCKING-STRATEGY"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `mocking-strategy` procedure. `.claude/skills/mocking-strategy` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `mocking-strategy` procedure. `.claude/skills/mocking-strategy` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/mocking-strategy/SKILL.md`
@@ -27,7 +27,7 @@ This shared skill contract owns the `mocking-strategy` procedure. `.claude/skill
 
 This is a selection guide for test doubles, loaded by `qa-engineer` in the
 `test-automation` pipeline. It does not own the test strategy, test execution
-or independent acceptance; those stay with `test-automation`, `qa-engineer` and
+or independent review; those stay with `test-automation`, `qa-engineer` and
 `qa-reviewer`. It is not a reason to use live credentials or services in a local
 unit test, or to mock the subject under test until failures disappear.
 
@@ -95,5 +95,5 @@ boundary is real, which is substituted and what the tests cannot establish.
 
 Completion means every substituted boundary has passed the shared
 success/error contract against the actual local implementation, or is reported
-as not established. Test strategy, execution and independent acceptance stay
+as not established. Test strategy, execution and independent review stay
 with the `test-automation` pipeline (`qa-engineer`, then `qa-reviewer`).

@@ -1,10 +1,10 @@
 ---
 title: "Skill 라이브러리"
-version: "2.7.3"
+version: "2.11.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-02"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -54,28 +54,28 @@ Skill 본문의 승인·수용·증거·Task 같은 거버넌스 용어는
 실제 폴더로 이동해 확인합니다. 폴더 내부 자원·명명·메타데이터의 정확한 계약은
 [하네스 정책](../governance/harness.md)과 [Stage 99](../../docs/99.templates/README.md)가 소유합니다.
 
-| Path                                                                   | Purpose               |
-| :--------------------------------------------------------------------- | :-------------------- |
-| [code-reviewer/](./code-reviewer/)                                     | 활성 오케스트레이터   |
-| [fullstack-website/](./fullstack-website/)                             | 활성 오케스트레이터   |
-| [technical-writer/](./technical-writer/)                               | 활성 오케스트레이터   |
-| [test-automation/](./test-automation/)                                 | 활성 오케스트레이터   |
-| [content-package-audit/](./content-package-audit/)                     | 공개 콘텐츠·발행 지원 |
-| [public-boundary-check/](./public-boundary-check/)                     | 공개 콘텐츠·발행 지원 |
-| [publication-pull-request-review/](./publication-pull-request-review/) | 공개 콘텐츠·발행 지원 |
-| [static-export-verification/](./static-export-verification/)           | 공개 콘텐츠·발행 지원 |
-| [api-doc-standards/](./api-doc-standards/)                             | 문서·운영 지원        |
-| [code-example-patterns/](./code-example-patterns/)                     | 문서·운영 지원        |
-| [diagram-patterns/](./diagram-patterns/)                               | 문서·운영 지원        |
-| [information-architecture/](./information-architecture/)               | 문서·운영 지원        |
-| [template-feedback/](./template-feedback/)                             | 문서·운영 지원        |
-| [context-handoff-validation/](./context-handoff-validation/)           | 개발·QA·보안 지원     |
-| [api-security-checklist/](./api-security-checklist/)                   | 개발·QA·보안 지원     |
-| [component-patterns/](./component-patterns/)                           | 개발·QA·보안 지원     |
-| [mocking-strategy/](./mocking-strategy/)                               | 개발·QA·보안 지원     |
-| [refactoring-catalog/](./refactoring-catalog/)                         | 개발·QA·보안 지원     |
-| [test-design-patterns/](./test-design-patterns/)                       | 개발·QA·보안 지원     |
-| [vulnerability-patterns/](./vulnerability-patterns/)                   | 개발·QA·보안 지원     |
+| Path                                                                   | Purpose                                     |
+| :--------------------------------------------------------------------- | :------------------------------------------ |
+| [code-reviewer/](./code-reviewer/)                                     | 활성 오케스트레이터                         |
+| [fullstack-website/](./fullstack-website/)                             | 활성 오케스트레이터                         |
+| [technical-writer/](./technical-writer/)                               | 활성 오케스트레이터                         |
+| [test-automation/](./test-automation/)                                 | 활성 오케스트레이터                         |
+| [content-package-audit/](./content-package-audit/)                     | 공개 콘텐츠·발행 지원                       |
+| [public-boundary-check/](./public-boundary-check/)                     | 공개 콘텐츠·발행 지원                       |
+| [publication-pull-request-review/](./publication-pull-request-review/) | 공개 콘텐츠·발행 지원                       |
+| [static-export-verification/](./static-export-verification/)           | 공개 콘텐츠·발행 지원                       |
+| [code-example-patterns/](./code-example-patterns/)                     | 문서·운영 지원                              |
+| [diagram-patterns/](./diagram-patterns/)                               | 문서·운영 지원                              |
+| [information-architecture/](./information-architecture/)               | 문서·운영 지원                              |
+| [docs-upkeep/](./docs-upkeep/)                                         | 문서·운영 지원 (`doc-hygiene-auditor` 별칭) |
+| [template-feedback/](./template-feedback/)                             | 문서·운영 지원                              |
+| [request-codification-review/](./request-codification-review/)         | 문서·운영 지원 (주간 요청→하네스 전환 검토) |
+| [context-handoff-validation/](./context-handoff-validation/)           | 개발·QA·보안 지원                           |
+| [component-patterns/](./component-patterns/)                           | 개발·QA·보안 지원                           |
+| [mocking-strategy/](./mocking-strategy/)                               | 개발·QA·보안 지원                           |
+| [refactoring-catalog/](./refactoring-catalog/)                         | 개발·QA·보안 지원                           |
+| [test-design-patterns/](./test-design-patterns/)                       | 개발·QA·보안 지원                           |
+| [vulnerability-patterns/](./vulnerability-patterns/)                   | 개발·QA·보안 지원                           |
 
 초안(draft) Skill은 현재 없습니다.
 
@@ -86,9 +86,7 @@ Skill 본문의 승인·수용·증거·Task 같은 거버넌스 용어는
 
 Provider Discovery and Exposure:
 
-Codex는 이 실제 공통 루트를 사용하고 Claude는 공통 폴더를 가리키는 상대 심볼릭 링크를
-사용합니다. 공급자 전용 사본인 `.codex/skills`는 만들지 않습니다. 발견·실제 호출·승인은
-별도 증거이며 심볼릭 링크만으로 호출을 입증할 수 없습니다.
+Codex와 Antigravity는 이 실제 공통 루트를 직접 사용하며, 각 Skill은 Codex 네이티브 메타데이터 `agents/openai.yaml`을 포함합니다. Claude는 Windows 이식성을 위해 심볼릭 링크 대신 `scripts/setup/materialize-skill-provider-links.mjs`가 생성하고 검증하는 결정론적 렌더링 미러 복사본(`.claude/skills/<name>`)을 사용하며 미러를 직접 편집하지 않습니다. 공급자 전용 사본인 `.codex/skills`는 만들지 않습니다. 발견·실제 호출·승인은 별도 증거이며 파일 존재만으로 호출을 입증할 수 없습니다.
 
 공급자별 지원과 명시적 호출 조건은 [Codex](../../.codex/provider.md)와
 [Claude](../../.claude/provider.md)에서 확인합니다. 기존 `status`와 `artifact_id`는

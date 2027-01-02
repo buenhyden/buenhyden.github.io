@@ -837,8 +837,9 @@ export function validateDocument(input, templateMode) {
   if (
     !templateMode &&
     profile.id === "operation/incident" &&
-    parsed.frontmatter.status === "resolved" &&
-    profile.frontmatter.required_by_status?.resolved?.includes("resolved_at")
+    profile.frontmatter.required_by_status?.[
+      parsed.frontmatter.status
+    ]?.includes("resolved_at")
   ) {
     findings.push(
       ...incidentClosureProblems(parsed).map((message) =>
@@ -938,7 +939,7 @@ function validateUnfilledAuthorship(parsed, sourcePath) {
       unfilled = true;
     if (
       node.type === "html" &&
-      /<!--\s*(?:Author prompt|작성 규칙):/iu.test(node.value)
+      /<!--\s*(?:Author prompt|작성 안내):/iu.test(node.value)
     )
       unfilled = true;
     for (const child of node.children ?? []) visit(child);

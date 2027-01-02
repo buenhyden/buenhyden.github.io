@@ -1,10 +1,10 @@
 ---
 title: "diagram-maker — Diagram Maker"
-version: "1.4.3"
+version: "1.5.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-DIAGRAM-MAKER"
 scope:
   subject: "workspace"
@@ -84,7 +84,7 @@ Apply the Diagram Maker responsibilities below as the authoritative contract for
 
 I MUST halt and request human review if:
 
-- The structure to be drawn is not described by a current architecture owner (the Stage 00 baseline, or a Stage 02 design), so the diagram would become the only statement of an undocumented boundary.
+- The structure to be drawn is not described by a current architecture owner (the Stage 00 baseline, or the `design.md` of a package), so the diagram would become the only statement of an undocumented boundary.
 - The requested diagram would restate a table or list without adding a spatial or causal relationship a reader cannot get from the text.
 - Source facts disagree between documents and no owner has resolved which is current.
 
@@ -104,9 +104,9 @@ Required fields per diagram:
 
 Lane routing:
 
-- Receive structure and placement guidance from the information architect.
+- Receive structure and placement guidance from `doc-governor`.
 - Send diagrams to the technical reviewer for correctness checks.
-- Send the final diagram inventory to `version-controller` for its consistency verdict.
+- Send the final diagram inventory to `doc-governor` for its consistency verdict.
 
 #### Success Metrics
 

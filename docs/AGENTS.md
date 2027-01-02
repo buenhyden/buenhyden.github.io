@@ -1,10 +1,10 @@
 ---
 title: "AGENTS — docs"
-version: "1.2.0"
+version: "1.3.1"
 type: "common/agents-entry"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-30"
+updated: "2027-01-02"
 scope:
   subject: "workspace"
   layer: "agent"
@@ -23,7 +23,7 @@ file adds what is specific to this root.
 
 ### 책임과 적용 범위
 
-Governed SDLC documents for the site: workspace policies (`00.workspace`), requirements (`01`), architecture (`02`), change packages (`03`), operations (`05`), references (`90`) and the Registry and templates (`99`). Every document follows its Registry profile in its current form only.
+Governed SDLC documents for the site: workspace policies (`00.workspace`), requirements (`01`), change packages with their designs (`03`), operations (`05`), references (`90`) and the Registry and templates (`99`). Every document follows its Registry profile in its current form only.
 
 Documentation, Product, Architecture, Operations and Metadata scopes, as defined in [Scopes](../.agents/governance/scopes.md). Work outside it needs its own approval.
 
@@ -60,7 +60,6 @@ Skill's canonical `SKILL.md` before using it.
 Roles:
 
 - [doc-governor](../.agents/roles/doc-governor.md) — Claude [mirror](../.claude/agents/doc-governor.md), Codex [projection](../.codex/agents/doc-governor.toml)
-- [info-architect](../.agents/roles/info-architect.md) — Claude [mirror](../.claude/agents/info-architect.md), Codex [projection](../.codex/agents/info-architect.toml)
 - [doc-writer](../.agents/roles/doc-writer.md) — Claude [mirror](../.claude/agents/doc-writer.md), Codex [projection](../.codex/agents/doc-writer.toml)
 
 Skills:
@@ -70,7 +69,7 @@ Skills:
 
 ##### Execution
 
-- Each stage has its own entry; read it before working there: [01.requirements](01.requirements/AGENTS.md), [02.architecture](02.architecture/AGENTS.md), [03.specs](03.specs/AGENTS.md), [05.operations](05.operations/AGENTS.md), [90.references](90.references/AGENTS.md) and [99.templates](99.templates/AGENTS.md). `00.workspace` holds the shared work policies and has no stage entry.
+- Each stage has its own entry; read it before working there: [01.requirements](01.requirements/AGENTS.md), [03.specs](03.specs/AGENTS.md), [05.operations](05.operations/AGENTS.md), [90.references](90.references/AGENTS.md) and [99.templates](99.templates/AGENTS.md). `00.workspace` holds the shared work policies and has no stage entry.
 - A change to a route, workflow, content field or document state also updates the diagram that shows it; follow the [Diagram Rules](00.workspace/03.process/0003-documentation.md#diagram-rules).
 - Work inside the approved scope. The owning Task records execution, evidence
   and criterion decisions.

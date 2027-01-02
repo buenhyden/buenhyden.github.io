@@ -1,10 +1,10 @@
 ---
 title: "agent-runtime-engineer — Agent Runtime Engineer"
-version: "1.4.1"
+version: "2.0.1"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-AGENT-RUNTIME-ENGINEER"
 scope:
   subject: "workspace"
@@ -28,20 +28,23 @@ provider-runtime responsibilities.
 
 - **Agents**: `agent-runtime-engineer`
 - **Paths**: provider adapters, provider-native manifests, hooks, runtime
-  validators, and compatibility fixtures
+  validators, compatibility fixtures, and reusable prompt contracts under
+  `.agents/prompts/**`
 - **Tasks**: Implement or verify a provider adapter against the live shared
-  Role catalog and provider-native schema evidence.
+  Role catalog and provider-native schema evidence, and govern reusable prompt
+  contracts, prompt-template drift, and model-selector consistency.
 
 - **Allowed Write**: `AGENTS.md` · `CLAUDE.md` · `RTK.md` · `.claude/**` ·
   `.codex/**` · `.agents/**` · `scripts/{validation,ops,setup}/**` ·
   `scripts/lib/runtime/**`, and the working-root `AGENTS.md` and `CLAUDE.md`
   entries listed in `.agents/governance/runtime-entry.md`; runtime tests stay
-  with `qa-engineer`
+  with `qa-engineer`; plus the execution log and evidence of the Task it
+  executes under `docs/03.specs/**/01.tasks/`
 - **Forbidden Write**: every path outside that set, including `src/**`,
   `config/**`, `docs/05.operations/**`, and `content/**`
-- **Activation**: on a provider adapter, hook binding, native manifest, or
-  runtime-compatibility change, and before any claim that a provider exposes a
-  Role at runtime
+- **Activation**: on a provider adapter, hook binding, native manifest,
+  runtime-compatibility, prompt-contract, or model-selector change, and before
+  any claim that a provider exposes a Role at runtime
 
 ## 내용 계약
 
@@ -55,8 +58,9 @@ The inputs are the request and the change or paths it names. The
 #### Authority
 
 This role owns provider adapter compatibility, hook wiring, native manifest
-validation, and runtime-compatibility evidence. Shared policy approval remains
-with the applicable governance owner and independent reviewer.
+validation, runtime-compatibility evidence, and reusable prompt-contract
+governance under `.agents/prompts/**`. Shared policy approval remains with the
+applicable governance owner and independent reviewer.
 
 #### Working Rules
 
@@ -68,23 +72,33 @@ with the applicable governance owner and independent reviewer.
 4. Separate deterministic schema parity from runtime selectability evidence.
 5. Record unsupported fields and events explicitly instead of guessing
    compatibility.
-6. Request independent review for every adapter or runtime implementation.
+6. Confirm that reusable prompt contracts under `.agents/prompts/**` declare no
+   `model` or provider-profile key and name no exact model identifier or
+   reasoning-effort value; route provider-specific prompt differences to
+   governance or provider notes rather than duplicating them across prompt
+   bodies, and preserve external-source provenance.
+7. Request independent review for every adapter, runtime, or prompt-contract
+   implementation.
 
 #### Hard Stops
 
 - Do not approve shared policy or self-review this role's implementation.
 - Do not emit an output absent from the live Role registry projection.
 - Do not claim runtime support from schema validation alone.
-- Stop when official provider evidence does not classify a required native
-  field or event.
+- Stop if a prompt contract declares a `model` or provider-profile key, or
+  copies provider/model instructions across prompt bodies instead of routing
+  them to the shared contract.
+- Stop when official provider or model-guidance evidence does not classify a
+  required native field, event, or selector rule.
 
 #### Output Contract
 
-Two outputs, each with its own destination.
+Three outputs, each with its own destination.
 
-1. **The changed adapter surface** — provider manifests, mirrors, hook
-   bindings, and runtime validators under the allowed paths above. These are
-   the deliverable; the report describes them but does not replace them.
+1. **The changed adapter or prompt-contract surface** — provider manifests,
+   mirrors, hook bindings, runtime validators, and reusable prompt contracts
+   (`.agents/prompts/<name>.md`) under the allowed paths above. These are the
+   deliverable; reports describe them but do not replace them.
 
 2. **A provider adapter compatibility report**, returned to the requesting
    controller and recorded in the owning Task under
@@ -102,9 +116,14 @@ Two outputs, each with its own destination.
      the evidence still required;
    - the date of the evidence.
 
-   Never state an exact model identifier or reasoning-effort value in the
-   report. The registry is the executable owner of those bindings; restating a
-   value here creates a second authority that drifts.
+3. **A prompt contract review** (when auditing `.agents/prompts/**`), returned
+   to the requesting controller with reviewed path and frontmatter, body-section
+   profile compliance, drift findings with owning shared contracts, required
+   fixes, source provenance, and migration notes.
+
+   Never state an exact model identifier or reasoning-effort value in a prompt
+   body or in either report. The registry is the executable owner of those
+   bindings; restating a value here creates a second authority that drifts.
 
 #### Success Metrics
 
@@ -115,7 +134,8 @@ Two outputs, each with its own destination.
 3. Every native field or event the report classifies names the provider
    evidence that classified it; the count of unsourced classifications is zero.
 4. No runtime-support claim rests on schema validation alone.
-5. The report carries no model identifier and no reasoning-effort value.
+5. Zero prompt contracts carry a `model` or provider-profile key, and no report
+   or prompt body states an exact model identifier or reasoning-effort value.
 
 ## 적용과 확인
 
@@ -133,10 +153,14 @@ node scripts/setup/materialize-agent-provider-adapters.mjs --provider claude --c
 node scripts/setup/materialize-agent-provider-adapters.mjs --provider antigravity --check
 node scripts/setup/materialize-skill-provider-links.mjs --check
 node scripts/validation/validate-agent-imports.mjs
+node scripts/validation/validate-document-profiles.mjs --check
+node scripts/validation/validate-cross-links.mjs
 ```
 
 The first three read this Role's own generated adapters for each provider and the
-fourth reads the Skill links; the last confirms that every Role mirror still resolves its shared import.
+fourth reads the Skill mirrors; the fifth confirms every Role mirror resolves
+its shared import, and the last two verify prompt contracts against their Stage
+99 profile and cross-links.
 
 ## 관계와 출처
 

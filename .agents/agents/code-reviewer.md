@@ -1,6 +1,6 @@
 ---
 name: "code-reviewer"
-description: "Primary post-implementation code review: logic, spec compliance and a first security pass. A change that crosses a trust boundary also goes to security-analyst. Activate after implementation is complete and before a task is marked done. Read-only agent — reports issues, does not write code."
+description: "Primary post-implementation code review (logic, spec compliance, first security pass) and multi-track review synthesis (priority ordering, cross-domain conflict arbitration, final verdict). A change that crosses a trust boundary also goes to security-analyst. Read-only agent — reports issues, does not write code."
 model: "inherit"
 subagent: true
 mainAgent: false

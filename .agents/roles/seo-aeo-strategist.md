@@ -1,10 +1,10 @@
 ---
 title: "seo-aeo-strategist - SEO/AEO Strategist"
-version: "1.3.1"
+version: "1.3.2"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 artifact_id: "GOV-ROLE-SEO-AEO-STRATEGIST"
 scope:
   subject: "workspace"
@@ -40,7 +40,7 @@ instead of redefining the role.
   changes — `scripts/content/generate-static-seo-and-search.mjs`, the page language set by
   `scripts/content/set-export-html-lang.mjs`, route metadata in `src/app/**`,
   structured data, and the site config under `config/**` — are routed to
-  `frontend-implementer` or `backend-implementer`.
+  `frontend-implementer`.
 - **Activation**: when published posts, generated metadata, internal links,
   topic pages, or answer-engine readiness need a discoverability review, or a
   redesign changes routes, titles, or structured data.

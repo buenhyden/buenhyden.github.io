@@ -121,14 +121,17 @@ export function derivePackageExecutionSummary(
       state: null,
       findings: [{ path: pkg.path, reason: "Missing direct Spec/Plan owner" }],
     };
-  const documents = [pkg.spec, plan, ...tasks];
+  const design = pkg.members.find(
+    (document) => document.path === `${pkg.path}/design.md`,
+  );
+  const documents = [pkg.spec, ...(design ? [design] : []), plan, ...tasks];
   const ids = new Set();
   for (const document of documents) {
     if (!document.artifact_id || ids.has(document.artifact_id))
       add(document, "Missing or duplicate relationship identity");
     ids.add(document.artifact_id);
     if (document === pkg.spec) continue;
-    const owner = document === plan ? pkg.spec : plan;
+    const owner = [design, plan].includes(document) ? pkg.spec : plan;
     if (
       !Array.isArray(document.parent_ids) ||
       document.parent_ids.length !== 1 ||
@@ -165,8 +168,14 @@ export function derivePackageExecutionSummary(
   const planApproved = registry.profiles.find(
     (profile) => profile.id === "sdlc/plan",
   ).lifecycle.semantics.approved;
+  const designApproved = registry.profiles.find(
+    (profile) => profile.id === "sdlc/design",
+  )?.lifecycle.semantics.approved;
   const unapproved = [
     ...(approved.includes(pkg.spec.status) ? [] : [pkg.spec.status]),
+    ...(!design || designApproved?.includes(design.status)
+      ? []
+      : [design.status]),
     ...(planApproved.includes(plan.status) ? [] : [plan.status]),
   ];
   const authorized = !unapproved.length;
@@ -175,7 +184,10 @@ export function derivePackageExecutionSummary(
       states.some((state) => needsParentApproval(state, parentStatus)),
     )
   )
-    add(pkg.spec, "Task execution requires existing Spec and Plan approval");
+    add(
+      pkg.spec,
+      "Task execution requires existing Spec, design and Plan approval",
+    );
   let state;
   if (!authorized) state = pkg.spec.status;
   else if (

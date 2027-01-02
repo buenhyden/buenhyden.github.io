@@ -1,10 +1,10 @@
 ---
 title: "연구 참조 색인"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2026-12-31"
 layer: "references"
 scope:
   subject: "workspace"
@@ -19,7 +19,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 ### 목적과 독자
 
 사이트 기능과 재설계의 결정이 소비할 수 있는 외부 연구를 안내합니다. 연구는 비규범 증거이며
-Stage 00, 01, 02, 03, 05 원본을 대신하지 않습니다.
+Stage 00, 01, 03, 05 원본을 대신하지 않습니다.
 
 ### 책임과 적용 범위
 

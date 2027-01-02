@@ -1,10 +1,10 @@
 ---
 title: "참조 자료 안내"
-version: "2.1.0"
+version: "2.2.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-01"
 layer: "references"
 scope:
   subject: "workspace"
@@ -39,11 +39,11 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 Active Documents:
 
-| Path                                    | Purpose                                                       |
-| :-------------------------------------- | :------------------------------------------------------------ |
-| [01.research/](./01.research/README.md) | `RES-####` — 출처 검토와 해석, 최종 결정 권한 없음(현재 없음) |
-| [02.audits/](./02.audits/README.md)     | `AUD-####` — 특정 시점의 증거, Task 상태 권한 없음(현재 없음) |
-| [03.data/](./03.data/README.md)         | `DATA-####` — 지속적인 조회 자료, 실행 권한 없음(현재 없음)   |
+| Path                                    | Purpose                                                             |
+| :-------------------------------------- | :------------------------------------------------------------------ |
+| [01.research/](./01.research/README.md) | `RES-####` — 출처 검토와 해석, 최종 결정 권한 없음(현재 없음)       |
+| [02.audits/](./02.audits/README.md)     | `AUD-####` — 특정 시점의 증거, Task 상태 권한 없음(`AUD-0001` 등록) |
+| [03.data/](./03.data/README.md)         | `DATA-####` — 지속적인 조회 자료, 실행 권한 없음(현재 없음)         |
 
 ##### Owners
 
@@ -68,7 +68,7 @@ Active Documents:
 ### 확인 기준
 
 참조 자료는 현재 소유자가 인용하는 동안만 유지합니다. 패키지 프로필의 상태는 `draft`, `in-review`, `published`,
-`superseded`, `retired`이며 `published` 이후에는 `superseded`나 `retired`로만 전이합니다.
+`superseded`이며 `published` 이후에는 `superseded`로만 전이합니다. 더 인용하지 않는 자료는 지우고 색인에 종료 행을 남깁니다.
 
 ## 관계와 출처
 

@@ -1,10 +1,10 @@
 ---
 title: "배포 Runbook"
-version: "2.4.5"
+version: "2.7.1"
 type: "operation/runbook"
 status: "active"
 owner: "devops-engineer"
-updated: "2026-12-28"
+updated: "2027-01-01"
 artifact_id: "RUN-0003"
 layer: "operations"
 scope:
@@ -78,7 +78,7 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
   `prebuild`는 `scripts/media/build-content-media.mjs`, `scripts/validate/validate-config-contracts.mjs`, `scripts/content/generate-static-seo-and-search.mjs`를 순서대로 실행해 `public/{search-index.{ko,en}.json,rss.{ko,en}.xml,feed.xml,sitemap.xml,robots.txt,.nojekyll}`을 생성한다. `verify:export`는 `scripts/audit/verify-static-export.mjs`로 `./out/`의 `.nojekyll`, `404.html`, 실제 이미지 크기, 내부 링크, 글마다 정적 HTML의 `h1` 하나와 본문 글자, 언어 격리, JSON-LD 안전성, 비즈니스/개발 잔재 부재를 검증한다.
 
-- 4단계: `dev -> main` 승격 PR(또는 `hotfix/* -> main` PR)에서 Release/Promotion Tier(`build`[자동 `prebuild`], `verify:export`, `test:e2e`)가 통과한 뒤 `main`에 병합하거나 승인된 수동 실행을 한다. `pages-build-deploy.yml`은 문서·거버넌스·테스트 전용 푸시를 `paths-ignore`로 건너뛰며(수동 `workflow_dispatch`는 항상 실행), 중복 린트·단위·E2E·이중 `prebuild`를 반복하지 않고 `main`의 정확한 커밋에서 npm 캐시 없이 `npm ci` -> `npm run build` -> `npm run verify:export`를 수행한 뒤 `./out` 경계(`out/content/*` 및 `*.md` 차단, 공개 `out/images/content/*` 허용)와 `actions/upload-pages-artifact@v5`가 패키징하는 비-숨김 공개 파일(`! -path '*/.*'`) 매니페스트의 `diff`·SHA-256 양방향 아카이브 무결성을 검증하고 `actions/deploy-pages`로 배포한다. `hotfix/*` 또는 `publication/*`를 `main`에 병합한 뒤에는 `dev`에 역병합해 동기화한다. 버전을 올리는 승격은 [릴리스 절차](../../00.workspace/03.process/0006-git-workflow.md)대로 버전 PR을 먼저 `dev`에 병합하며, 태그와 GitHub Release는 승격 PR이 `main`에 병합될 때 생긴다.
+- 4단계: `dev -> main` 승격 PR(또는 `hotfix/* -> main` PR)에서 Release/Promotion Tier(`build`[자동 `prebuild`], `verify:export`, `test:e2e`)가 통과한 뒤 `main`에 병합하거나 승인된 수동 실행을 한다. `pages-build-deploy.yml`은 문서·거버넌스·테스트 전용 푸시를 `paths-ignore`로 건너뛰며(수동 `workflow_dispatch`는 항상 실행), 중복 린트·단위·E2E·이중 `prebuild`를 반복하지 않고 `main`의 정확한 커밋에서 npm 캐시 없이 `npm ci` -> `npm run build` -> `npm run verify:export`를 수행한 뒤 `./out` 경계(`out/content/*` 및 `*.md` 차단, 공개 `out/images/content/*` 허용)와 `actions/upload-pages-artifact@v5`가 패키징하는 비-숨김 공개 파일(`! -path '*/.*'`) 매니페스트의 `diff`·SHA-256 양방향 아카이브 무결성을 검증하고 `actions/deploy-pages`로 배포한다. `hotfix/*` 또는 `publication/*`를 `main`에 병합한 뒤에는 `dev`에 역병합해 동기화한다. 버전을 올리는 승격은 [릴리스 절차](../../00.workspace/03.process/0004-git.md#release-procedure)대로 버전 PR을 먼저 `dev`에 병합하며, 태그와 GitHub Release는 승격 PR이 `main`에 병합될 때 생긴다.
 - 5단계: 배포 완료 후 `smoke_post_deploy`가 `/`, `/ko/`, `/en/`, `/ko/archive/`, `/en/archive/`, `/ko/pages/about/`, `/en/pages/about/`, `/ko/pages/projects/`, `/ko/pages/skills/`, `/ko/privacy/`, 정적 피드/사이트맵 및 `404` 응답의 `data-site-signature`와 `data-source-sha`를 검증한다.
 
 ##### Stop Conditions
@@ -97,6 +97,8 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Next Owner
 
+공개 사이트가 열리지 않거나, 잘못된 내용이나 비공개 정보가 공개되었거나, 배포를 되돌려야 하면 사고다. 에이전트는 바로 운영자에게 알리고, 운영자가 사고를 선언하면 `incident-response-commander`가 [사고 기록](../04.incidents/README.md)을 시작한다.
+
 배포 실패나 불확실한 승인은 운영자와 `devops-engineer`에게 비밀 없는 실행 식별자와 오류 요약, 필요한 원격 복구 조건으로 전달한다.
 branch protection 변경, artifact 삭제, 교정 배포는 각각 별도 보호 작업이므로 추가 승인 없이 진행하지 않는다.
 
@@ -104,7 +106,7 @@ branch protection 변경, artifact 삭제, 교정 배포는 각각 별도 보호
 
 1. 승인이나 workflow 검증이 불확실하면 병합과 수동 실행을 멈춘다.
 2. 실패 시 비밀 없는 실행 식별자와 오류 요약을 보존한다. 권한을 넓히거나 secret을 추가해 우회하지 않는다.
-3. 배포를 되돌릴 때는 원인 커밋을 되돌리는 PR을 `main`에 병합해 다시 빌드·배포한다.
+3. 배포를 되돌릴 때는 원인 커밋을 되돌리는 PR을 `main`에 병합해 다시 빌드·배포한다. 코드와 설정은 `hotfix/*` 브랜치에서, 발행한 글과 그 자산은 `publication/revert-<slug>` 브랜치에서 되돌린다. 글을 되돌리는 PR은 운영자의 지시로 에이전트가 열 수 있고 발행 PR의 검사와 운영자의 병합을 거친다. 다음 발행이 되살리지 않도록 원본 저장소도 고친다. 되돌려도 내용은 공개된 Git 이력에 남는다. 비밀 값이면 운영자가 바로 폐기하고, 이력을 지우는 일은 보호 작업이므로 운영자가 따로 정한다.
 4. 디자인 시스템 갱신이 필요한 경우 [GDE-0001](../01.guides/0001-design-system-usage.md)의 갱신 절차에 따라 버전을 올리고 그 절차의 검사를 실행한다.
 
 ## 적용과 확인
@@ -123,7 +125,7 @@ branch protection 변경, artifact 삭제, 교정 배포는 각각 별도 보호
 
 - [디자인 시스템 활용 및 운영 가이드](../01.guides/0001-design-system-usage.md)
 - [에이전트 승인 정책](../../00.workspace/04.quality/0003-approval.md)
-- [Git Runbook](../../00.workspace/03.process/0006-git-workflow.md)
+- [Git 및 저장소 거버넌스 정책](../../00.workspace/03.process/0004-git.md)
 - [검증 Runbook](../../00.workspace/04.quality/0001-validation.md)
 
 ### 외부 근거

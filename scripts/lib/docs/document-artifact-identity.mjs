@@ -135,13 +135,11 @@ function semanticClassForPath(filePath) {
   }
   if (/^\.(?:agents|claude|codex)\//u.test(filePath)) return "agent-governance";
   if (filePath.startsWith("docs/01.requirements/")) return "requirement";
-  if (filePath.startsWith("docs/02.architecture/")) return "architecture";
   if (filePath.startsWith("docs/03.specs/")) return "specification";
   if (filePath.startsWith("docs/05.operations/04.incidents/"))
     return "incident";
   if (filePath.startsWith("docs/05.operations/")) return "operations";
   if (filePath.startsWith("docs/90.references/")) return "reference";
-  if (filePath.startsWith("docs/98.archive/")) return "archive";
   if (filePath.startsWith("docs/99.templates/")) return "template";
   return filePath.startsWith("docs/") ? "documentation" : null;
 }

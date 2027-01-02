@@ -3,11 +3,11 @@ name: "code-example-patterns"
 description: "Patterns for writing short, correct, and traceable code examples in technical documentation. Use when adding or reviewing code examples in documentation or posts."
 metadata:
   title: "Code Example Patterns"
-  version: "1.6.4"
+  version: "1.6.6"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2027-01-02"
   artifact_id: "GOV-SKILL-CODE-EXAMPLE-PATTERNS"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `code-example-patterns` procedure. `.claude/skills/code-example-patterns` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `code-example-patterns` procedure. `.claude/skills/code-example-patterns` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/code-example-patterns/SKILL.md`
@@ -29,7 +29,7 @@ Do not call an example verified because its syntax looks plausible or a
 governance lint passed, and do not recommend lexical normalization as a
 security guard. Do not install dependencies or change configuration just to
 validate a short example. Inside the `technical-writer` pipeline, doc-writer
-loads this skill with `api-doc-standards`; that pipeline keeps its phase order
+loads this skill when drafting code examples; that pipeline keeps its phase order
 and approvals.
 
 ## Procedure

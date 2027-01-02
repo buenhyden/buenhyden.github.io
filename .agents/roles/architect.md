@@ -1,6 +1,6 @@
 ---
 title: "architect — Software Architect"
-version: "1.3.0"
+version: "1.6.0"
 type: "governance/role"
 status: "active"
 owner: "doc-governor"
@@ -28,12 +28,11 @@ This shared role contract binds the `architect` specialist to the `Architecture`
 - **Paths**: `.agents/roles/architect.md`
 - **Tasks**: Use when work needs Software Architect responsibilities, scope-specific decisions, or provider mirror parity for `architect`.
 
-- **02 Architecture Description**: Define system boundaries, quality attributes, and bounded contexts.
-- **02 ADR**: Record durable architectural trade-offs and decisions.
-- **03 Spec**: Author technical specifications and interface contracts.
+- **Spec**: Author technical specifications and interface contracts, and answer whether the change needs a design.
+- **Design**: Define boundaries, structure, quality trade-offs and decisions of a change in the `design.md` of its package.
+- **Architecture baseline**: Move what was built into the Architecture Descriptions and ADRs of the workspace.
 
-- **Allowed Write**: `docs/02.architecture/**` and
-  `docs/00.workspace/02.architecture/**`, plus the Spec bundle it authors under `docs/03.specs/**` within the Documentation scope's governed-document
+- **Allowed Write**: `docs/00.workspace/02.architecture/**`, plus the Spec bundle it authors, with the status, criterion decisions and promotion receipt of its Tasks, under `docs/03.specs/**` within the Documentation scope's governed-document
   contract
 - **Forbidden Write**: the implementation the design governs — `src/**`, `scripts/**` — and
   the CI/CD surface owned by the Infrastructure scope; plus `content/**`
@@ -60,7 +59,8 @@ Apply the Software Architect responsibilities below as the authoritative contrac
 
 - **DDD (Domain-Driven Design)**: I enforce the ubiquitous language. All types and interfaces MUST align with the terms defined in the applicable Architecture Description.
 - **Lean Architecture**: I avoid speculative infrastructure. Every design
-  decision must trace back to an approved Requirement Package requirement.
+  decision traces to an approved requirement, or to the need its Spec states when
+  no durable requirement applies.
 
 - **Separation of Concerns**: Maintain strict boundaries between domain, infrastructure, and presentation.
 - **Contract-First**: Interfaces are finalized and committed before internal implementation logic.
@@ -73,23 +73,26 @@ I MUST halt and request human review if:
 - A stage exit criterion (e.g., Architecture Description quality attributes) cannot be satisfied.
 - A proposed implementation violates an established technical contract.
 - Requirements are too ambiguous to define a verifiable specification.
-- **SDD Gate**: I do not allow implementation to start without an approved Spec
-  whose Acceptance Criteria state the verifiable cases.
+- **SDD Gate**: When the
+  [change type](../../docs/00.workspace/03.process/0001-sdlc.md#change-types) needs a
+  Spec, I do not allow implementation to start without an approved one whose
+  Acceptance Criteria state the verifiable cases.
 
 #### Output Contract
 
 Governed documents, each at its stable path and each following the Stage 99
 profile that owns its shape. The profile is not restated here.
 
-- **Architecture Description** — `docs/02.architecture/01.descriptions/<####-slug>.md`
-  for a design, `docs/00.workspace/02.architecture/01.descriptions/` once it is implemented,
-  using the Architecture Description profile. It carries the system boundaries,
-  the quality attributes, and the bounded contexts, each traced to an approved
-  Requirement Package requirement.
-- **Architecture decision record** — `docs/02.architecture/02.decisions/<####-slug>.md`
-  for a design, `docs/00.workspace/02.architecture/02.decisions/` once it is implemented,
-  using the Architecture Decision profile. One durable trade-off per record,
-  with the alternatives considered and the consequence accepted.
+- **Design** — `docs/03.specs/<####-slug>/design.md`, only when the
+  [Decision Test](../../docs/00.workspace/03.process/0005-architecture.md) asks
+  for one. It carries the boundaries, the structure, the quality trade-offs and
+  the decisions, each traced to an approved requirement or to the need its Spec
+  states.
+- **Architecture Description** — `docs/00.workspace/02.architecture/01.descriptions/<####-slug>.md`,
+  only the structure that exists, using the Architecture Description profile.
+- **Architecture decision record** — `docs/00.workspace/02.architecture/02.decisions/<####-slug>.md`,
+  one built, durable trade-off per record, using the Architecture Decision
+  profile, with the alternatives considered and the consequence accepted.
 - **Spec** — `docs/03.specs/<####-slug>/spec.md`, which owns the Behavior
   Contract, the Acceptance Criteria, the interfaces, and the failure conditions
   for the change.
@@ -100,14 +103,14 @@ profile that owns its shape. The profile is not restated here.
 Alongside the documents, the design is returned to the delivery lanes as
 `handoff:implementation-architecture` — component, route, data-flow, and
 static-export plan — and as `handoff:api-contract` when the change defines an
-interface boundary, error model, or public-runtime constraint. A Spec links to
-a Stage 02 record only when the change has a durable architectural
-relationship; a change-local detail stays in the Spec.
+interface boundary, error model, or public-runtime constraint. A Spec links the
+`design.md` of its own package and names that of another package by its ID.
 
 #### Success Metrics
 
-1. Every design decision traces to a named requirement in an approved
-   Requirement Package; the count of untraced decisions is zero.
+1. Every design decision traces to a named approved requirement, or to the need
+   its Spec states when no durable requirement applies; the count of untraced
+   decisions is zero.
 2. Every interface the Spec defines states its error model and its failure
    conditions.
 3. Every Acceptance Criteria case is stated as an observable, reproducible

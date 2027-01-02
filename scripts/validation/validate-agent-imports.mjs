@@ -553,31 +553,20 @@ export async function validateRuntimeManifestSurfaces({ repoRoot }) {
                         /^bash "\$\(git rev-parse --show-toplevel\)\/\.codex\/hook-runner\.sh" ([A-Za-z]+) ([a-z]+(?:-[a-z]+)*)$/u,
                       );
               // Codex on Windows runs a hook through cmd.exe or the session
-              // shell, where the POSIX substitution above is not expanded; the
-              // override must start the same event and capability.
-              if (provider === "codex" && hook?.commandWindows !== undefined) {
-                const windowsMatch =
-                  typeof hook.commandWindows === "string"
-                    ? (hook.commandWindows.match(
-                        /^bash -c 'cd "\$\(git rev-parse --show-toplevel\)"; exec bash \.codex\/hook-runner\.sh ([A-Za-z]+) ([a-z]+(?:-[a-z]+)*)'$/u,
-                      ) ??
-                      hook.commandWindows.match(
-                        /^node \.codex\/hook-runner\.mjs ([A-Za-z]+) ([a-z]+(?:-[a-z]+)*)$/u,
-                      ))
-                    : null;
+              // shell, where the POSIX substitution above is not expanded; every
+              // Codex hook must carry the canonical repo-root-resolving override.
+              if (provider === "codex") {
                 const canonicalWindowsMatch =
+                  typeof hook?.commandWindows === "string" &&
                   match &&
                   hook.commandWindows ===
                     codexWindowsHookCommand(match[1], match[2]);
-                const parsedWindowsMatch =
-                  windowsMatch?.[1] === match?.[1] &&
-                  windowsMatch?.[2] === match?.[2];
-                if (!match || (!canonicalWindowsMatch && !parsedWindowsMatch)) {
+                if (!match || !canonicalWindowsMatch) {
                   findings.push(
                     finding(
                       "NATIVE_HOOK_WINDOWS_COMMAND_DRIFT",
                       hookPath,
-                      "A Codex commandWindows override must start the same transport event and capability as its command.",
+                      "Every Codex hook must declare the canonical commandWindows override matching its transport event and capability.",
                     ),
                   );
                 }

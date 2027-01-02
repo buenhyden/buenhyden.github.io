@@ -679,7 +679,7 @@ function broadRemovalCommandBlocked(
 // interpreter, and a write to global Git configuration. Like the removal check
 // this is a best-effort reading of command text, not a sandbox.
 const CREDENTIAL_PATH =
-  /(?:^|\/)(?:\.ssh(?:\/|$)|\.aws(?:\/|$)|\.config\/gh(?:\/|$)|\.git-credentials$|\.netrc$|\.gitconfig$|\.env(?:\.(?!(?:example|sample|template)$)[a-z0-9_-]+)?$)|^\/proc\/[^/]+\/environ$/u;
+  /(?:^|\/)(?:\.ssh(?:\/|$)|\.aws(?:\/|$)|\.config\/gh(?:\/|$)|secrets\/|\.git-credentials$|\.netrc$|\.gitconfig$|\.env(?:\.(?!(?:example|sample|template)$)[a-z0-9_-]+)?$|[^/]+\.(?:pem|key|p12|pfx)$|[^/]*credentials[^/]*\.(?:json|ya?ml|toml|ini|env|txt|xml|conf|cfg)$)|\/credentials$|^\/proc\/[^/]+\/environ$/u;
 // Names a glob or brace in one path component could reach. Bash never lets `*`
 // or `?` match a leading dot, so only a component that can start with one counts.
 const CREDENTIAL_COMPONENTS = [

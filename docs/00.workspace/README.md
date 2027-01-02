@@ -1,10 +1,10 @@
 ---
 title: "워크스페이스 공통 업무 기준 안내"
-version: "1.3.2"
+version: "1.4.1"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-31"
+updated: "2027-01-01"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -45,7 +45,7 @@ Active Documents:
 | :---------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
 | [01.project/](./01.project/README.md)           | 저장소의 목적, 작업 루트, 발행 PR의 경계와 도메인 용어                                                                 |
 | [02.architecture/](./02.architecture/README.md) | 작업 시스템 및 구현된 `buenhyden.github.io` 웹 기준선 설명(`WS-AD-0001`~`0006`)과 지속 결정(`WS-ADR-0001`~`0005`) 색인 |
-| [03.process/](./03.process/README.md)           | SDLC, 문서 수명주기, 문서 작성, Git, 구조 결정과 Git 작업 절차                                                         |
+| [03.process/](./03.process/README.md)           | SDLC, 문서 수명주기, 문서 작성, Git 및 저장소 거버넌스, 구조 결정                                                      |
 | [04.quality/](./04.quality/README.md)           | 검증 절차, 품질과 검사 배치, 승인과 보호 행위                                                                          |
 | [05.environment/](./05.environment/README.md)   | Node, 호스트 러너, 비밀값 경계를 포함한 실행 환경 기준                                                                 |
 | [06.maintenance/](./06.maintenance/README.md)   | 의존성 갱신, 링크 점검, 작업 영역 정리                                                                                 |
@@ -58,7 +58,7 @@ Active Documents:
 | :------------- | :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
 | W 워크스페이스 | 공통 업무 기준                            | 이 폴더                                                                                                                          |
 | P 현재 제품    | 지속 요구, 운영 절차, 제품·디자인 기준    | [요구](../01.requirements/README.md), [운영](../05.operations/README.md), [PRODUCT](../../PRODUCT.md), [DESIGN](../../DESIGN.md) |
-| R 요청·변경    | 범위, 수용 기준, 작업, 증거, 개발 중 구조 | [변경 패키지](../03.specs/README.md), [개발 중 구조](../02.architecture/README.md)                                               |
+| R 요청·변경    | 범위, 수용 기준, 작업, 증거, 개발 중 구조 | [변경 패키지](../03.specs/README.md). 개발 중 구조는 그 패키지의 `design.md`                                                     |
 | A 실행자       | 진입, 역할, 위임, 컨텍스트                | [에이전트 라우터](../../.agents/README.md), `.claude/`, `.codex/`                                                                |
 | I 실행 강제    | 검사기, Hook, CI, 시험                    | `scripts/`, `tests/`, `.github/`                                                                                                 |
 | T 작성 형식    | 프로필, 스키마, 템플릿, 안정 식별자       | [Registry와 템플릿](../99.templates/README.md)                                                                                   |

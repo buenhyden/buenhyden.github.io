@@ -379,14 +379,14 @@
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Workspace Maintenance Guide",
         "purpose": "State how one workspace asset is retained, checked and recovered.",
         "responsibility": "Owns retention, periodic checks, recovery and stop conditions of its assets.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -579,14 +579,14 @@
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Workspace Environment Specification",
         "purpose": "Specify the supported environments and execution boundaries of the workspace.",
         "responsibility": "Owns the OS and toolchain matrix, agent sandbox, runner and secret boundaries.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -778,14 +778,14 @@
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Workspace Quality Standard",
         "purpose": "State the quality attributes, risks and verification gates of the workspace.",
         "responsibility": "Owns quality attributes, the stage verification matrix and failure handling.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -977,14 +977,14 @@
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Workspace Process Policy",
         "purpose": "State the rules and procedure of one workspace process.",
         "responsibility": "Owns the normative rules, state transitions and exceptions of its process.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -1176,14 +1176,14 @@
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Workspace Project Document",
         "purpose": "State the identity, purpose and boundaries of the workspace.",
         "responsibility": "Owns the workspace identity, supported scope and directory responsibilities.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -1773,14 +1773,14 @@
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Workspace Glossary",
         "purpose": "Define the terms local to this workspace.",
         "responsibility": "Owns local term definitions and their boundary with the shared Repository Vocabulary.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -2722,6 +2722,96 @@
       }
     },
     {
+      "id": "common/antigravity-rule",
+      "priority": 600,
+      "enforcement": "classification-only",
+      "format": "markdown",
+      "match": {
+        "path_regexes": ["^\\.agents/rules/[^/]+\\.md$"],
+        "frontmatter_types": [],
+        "readme_profiles": []
+      },
+      "frontmatter": {
+        "required": ["description"],
+        "optional": ["trigger", "globs", "summary"],
+        "forbidden": ["stage"],
+        "order": ["description", "trigger", "globs", "summary"],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "string"
+          },
+          "globs": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "mode": "native"
+      },
+      "sections": {
+        "required": [],
+        "optional": [],
+        "forbidden": []
+      },
+      "lifecycle": {
+        "allowed": [],
+        "entry": [],
+        "transitions": [],
+        "semantics": {
+          "approved": [],
+          "implementing": [],
+          "terminal": [],
+          "completed": []
+        }
+      },
+      "identity": {
+        "mode": "absent"
+      },
+      "template": "docs/99.templates/02.templates/92.runtime/antigravity-rule.template.md",
+      "retention": {
+        "mode": "retain-in-place",
+        "unit": "document",
+        "dispositions": {}
+      },
+      "definition": {
+        "role": "Antigravity Workspace Rule",
+        "purpose": "Expose workspace routing and non-negotiable boundary reminders through Antigravity native rules.",
+        "responsibility": "Owns Antigravity native workspace rule frontmatter and concise routing pointers.",
+        "non_goals": [
+          "Policy bodies, which stay with their Stage 00 and .agents/governance owners."
+        ],
+        "policy_refs": [".agents/governance/runtime-entry.md"],
+        "vocabulary_refs": ["TERM-PROJECTION"],
+        "applicability": ".agents/rules/*.md.",
+        "relationships": [
+          "navigation: routes Antigravity sessions to .agents/README.md and workspace policies"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/registry.json",
+          "scripts/lib/docs/document-registry.mjs",
+          "scripts/validation/validate-document-profiles.mjs",
+          "docs/99.templates/02.templates/92.runtime/antigravity-rule.template.md",
+          "scripts/lib/runtime/provider-runtime-surface.mjs",
+          "scripts/validation/validate-agent-imports.mjs"
+        ]
+      },
+      "common_document": {
+        "kind": "native-asset",
+        "output": "native",
+        "lifecycle_source": "lifecycle",
+        "lifecycle_map": {
+          "draft": "draft",
+          "active": "active",
+          "deprecated": "deprecated"
+        },
+        "definition": "docs/99.templates/02.templates/92.runtime/antigravity-rule.template.md"
+      }
+    },
+    {
       "id": "common/codex-config",
       "priority": 600,
       "enforcement": "classification-only",
@@ -3493,7 +3583,7 @@
         "vocabulary_refs": ["TERM-CONTRACT", "TERM-VERIFICATION"],
         "applicability": ".agents/skills/<name>/SKILL.md.",
         "relationships": [
-          "projection: .claude/skills links to the package",
+          "projection: .claude/skills mirrors the package as regular files without symlinks",
           "navigation: listed by .agents/skills/README.md"
         ],
         "consumer_paths": [
@@ -3560,7 +3650,7 @@
           },
           "status": {
             "type": "string",
-            "enum": ["draft", "in-review", "published", "superseded", "retired"]
+            "enum": ["draft", "in-review", "published", "superseded"]
           },
           "artifact_id": {
             "type": "string"
@@ -3618,7 +3708,7 @@
         ]
       },
       "lifecycle": {
-        "allowed": ["draft", "in-review", "published", "superseded", "retired"],
+        "allowed": ["draft", "in-review", "published", "superseded"],
         "entry": ["draft"],
         "transitions": [
           {
@@ -3626,7 +3716,7 @@
             "to": "in-review"
           },
           {
-            "from": "in-review",
+            "from": "draft",
             "to": "published"
           },
           {
@@ -3634,30 +3724,18 @@
             "to": "draft"
           },
           {
-            "from": "draft",
-            "to": "published"
-          },
-          {
-            "from": "draft",
-            "to": "retired"
-          },
-          {
             "from": "in-review",
-            "to": "retired"
+            "to": "published"
           },
           {
             "from": "published",
             "to": "superseded"
-          },
-          {
-            "from": "published",
-            "to": "retired"
           }
         ],
         "semantics": {
           "approved": ["published"],
           "implementing": [],
-          "terminal": ["superseded", "retired"],
+          "terminal": ["published", "superseded"],
           "completed": []
         }
       },
@@ -3684,8 +3762,8 @@
         "mode": "git-history-only",
         "unit": "document",
         "dispositions": {
-          "superseded": "superseded",
-          "retired": "retired"
+          "published": "retired",
+          "superseded": "superseded"
         }
       },
       "navigation": {
@@ -3722,8 +3800,7 @@
           "draft": "draft",
           "in-review": "draft",
           "published": "active",
-          "superseded": "deprecated",
-          "retired": null
+          "superseded": "deprecated"
         }
       }
     },
@@ -3768,7 +3845,7 @@
           },
           "status": {
             "type": "string",
-            "enum": ["draft", "in-review", "published", "superseded", "retired"]
+            "enum": ["draft", "in-review", "published", "superseded"]
           },
           "artifact_id": {
             "type": "string"
@@ -3981,7 +4058,7 @@
         "contract_version": "4.0.0"
       },
       "lifecycle": {
-        "allowed": ["draft", "in-review", "published", "superseded", "retired"],
+        "allowed": ["draft", "in-review", "published", "superseded"],
         "entry": ["draft"],
         "transitions": [
           {
@@ -3989,7 +4066,7 @@
             "to": "in-review"
           },
           {
-            "from": "in-review",
+            "from": "draft",
             "to": "published"
           },
           {
@@ -3997,30 +4074,18 @@
             "to": "draft"
           },
           {
-            "from": "draft",
-            "to": "published"
-          },
-          {
-            "from": "draft",
-            "to": "retired"
-          },
-          {
             "from": "in-review",
-            "to": "retired"
+            "to": "published"
           },
           {
             "from": "published",
             "to": "superseded"
-          },
-          {
-            "from": "published",
-            "to": "retired"
           }
         ],
         "semantics": {
           "approved": ["published"],
           "implementing": [],
-          "terminal": ["superseded", "retired"],
+          "terminal": ["published", "superseded"],
           "completed": []
         }
       },
@@ -4047,12 +4112,12 @@
         "mode": "git-history-only",
         "unit": "document",
         "dispositions": {
-          "superseded": "superseded",
-          "retired": "retired"
+          "published": "retired",
+          "superseded": "superseded"
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Audit",
@@ -4153,8 +4218,7 @@
           "draft": "draft",
           "in-review": "draft",
           "published": "active",
-          "superseded": "deprecated",
-          "retired": null
+          "superseded": "deprecated"
         }
       }
     },
@@ -4199,7 +4263,7 @@
           },
           "status": {
             "type": "string",
-            "enum": ["draft", "in-review", "published", "superseded", "retired"]
+            "enum": ["draft", "in-review", "published", "superseded"]
           },
           "artifact_id": {
             "type": "string"
@@ -4257,7 +4321,7 @@
         ]
       },
       "lifecycle": {
-        "allowed": ["draft", "in-review", "published", "superseded", "retired"],
+        "allowed": ["draft", "in-review", "published", "superseded"],
         "entry": ["draft"],
         "transitions": [
           {
@@ -4265,7 +4329,7 @@
             "to": "in-review"
           },
           {
-            "from": "in-review",
+            "from": "draft",
             "to": "published"
           },
           {
@@ -4273,30 +4337,18 @@
             "to": "draft"
           },
           {
-            "from": "draft",
-            "to": "published"
-          },
-          {
-            "from": "draft",
-            "to": "retired"
-          },
-          {
             "from": "in-review",
-            "to": "retired"
+            "to": "published"
           },
           {
             "from": "published",
             "to": "superseded"
-          },
-          {
-            "from": "published",
-            "to": "retired"
           }
         ],
         "semantics": {
           "approved": ["published"],
           "implementing": [],
-          "terminal": ["superseded", "retired"],
+          "terminal": ["published", "superseded"],
           "completed": []
         }
       },
@@ -4323,8 +4375,8 @@
         "mode": "git-history-only",
         "unit": "document",
         "dispositions": {
-          "superseded": "superseded",
-          "retired": "retired"
+          "published": "retired",
+          "superseded": "superseded"
         }
       },
       "navigation": {
@@ -4358,8 +4410,7 @@
           "draft": "draft",
           "in-review": "draft",
           "published": "active",
-          "superseded": "deprecated",
-          "retired": null
+          "superseded": "deprecated"
         }
       }
     },
@@ -4404,7 +4455,7 @@
           },
           "status": {
             "type": "string",
-            "enum": ["draft", "in-review", "published", "superseded", "retired"]
+            "enum": ["draft", "in-review", "published", "superseded"]
           },
           "artifact_id": {
             "type": "string"
@@ -4617,7 +4668,7 @@
         "contract_version": "4.0.0"
       },
       "lifecycle": {
-        "allowed": ["draft", "in-review", "published", "superseded", "retired"],
+        "allowed": ["draft", "in-review", "published", "superseded"],
         "entry": ["draft"],
         "transitions": [
           {
@@ -4625,7 +4676,7 @@
             "to": "in-review"
           },
           {
-            "from": "in-review",
+            "from": "draft",
             "to": "published"
           },
           {
@@ -4633,30 +4684,18 @@
             "to": "draft"
           },
           {
-            "from": "draft",
-            "to": "published"
-          },
-          {
-            "from": "draft",
-            "to": "retired"
-          },
-          {
             "from": "in-review",
-            "to": "retired"
+            "to": "published"
           },
           {
             "from": "published",
             "to": "superseded"
-          },
-          {
-            "from": "published",
-            "to": "retired"
           }
         ],
         "semantics": {
           "approved": ["published"],
           "implementing": [],
-          "terminal": ["superseded", "retired"],
+          "terminal": ["published", "superseded"],
           "completed": []
         }
       },
@@ -4683,12 +4722,12 @@
         "mode": "git-history-only",
         "unit": "document",
         "dispositions": {
-          "superseded": "superseded",
-          "retired": "retired"
+          "published": "retired",
+          "superseded": "superseded"
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Data",
@@ -4759,8 +4798,7 @@
           "draft": "draft",
           "in-review": "draft",
           "published": "active",
-          "superseded": "deprecated",
-          "retired": null
+          "superseded": "deprecated"
         }
       }
     },
@@ -4805,7 +4843,7 @@
           },
           "status": {
             "type": "string",
-            "enum": ["draft", "in-review", "published", "superseded", "retired"]
+            "enum": ["draft", "in-review", "published", "superseded"]
           },
           "artifact_id": {
             "type": "string"
@@ -4863,7 +4901,7 @@
         ]
       },
       "lifecycle": {
-        "allowed": ["draft", "in-review", "published", "superseded", "retired"],
+        "allowed": ["draft", "in-review", "published", "superseded"],
         "entry": ["draft"],
         "transitions": [
           {
@@ -4871,7 +4909,7 @@
             "to": "in-review"
           },
           {
-            "from": "in-review",
+            "from": "draft",
             "to": "published"
           },
           {
@@ -4879,30 +4917,18 @@
             "to": "draft"
           },
           {
-            "from": "draft",
-            "to": "published"
-          },
-          {
-            "from": "draft",
-            "to": "retired"
-          },
-          {
             "from": "in-review",
-            "to": "retired"
+            "to": "published"
           },
           {
             "from": "published",
             "to": "superseded"
-          },
-          {
-            "from": "published",
-            "to": "retired"
           }
         ],
         "semantics": {
           "approved": ["published"],
           "implementing": [],
-          "terminal": ["superseded", "retired"],
+          "terminal": ["published", "superseded"],
           "completed": []
         }
       },
@@ -4929,8 +4955,8 @@
         "mode": "git-history-only",
         "unit": "document",
         "dispositions": {
-          "superseded": "superseded",
-          "retired": "retired"
+          "published": "retired",
+          "superseded": "superseded"
         }
       },
       "navigation": {
@@ -4964,8 +4990,7 @@
           "draft": "draft",
           "in-review": "draft",
           "published": "active",
-          "superseded": "deprecated",
-          "retired": null
+          "superseded": "deprecated"
         }
       }
     },
@@ -5010,7 +5035,7 @@
           },
           "status": {
             "type": "string",
-            "enum": ["draft", "in-review", "published", "superseded", "retired"]
+            "enum": ["draft", "in-review", "published", "superseded"]
           },
           "artifact_id": {
             "type": "string"
@@ -5291,7 +5316,7 @@
         "contract_version": "4.0.0"
       },
       "lifecycle": {
-        "allowed": ["draft", "in-review", "published", "superseded", "retired"],
+        "allowed": ["draft", "in-review", "published", "superseded"],
         "entry": ["draft"],
         "transitions": [
           {
@@ -5299,7 +5324,7 @@
             "to": "in-review"
           },
           {
-            "from": "in-review",
+            "from": "draft",
             "to": "published"
           },
           {
@@ -5307,30 +5332,18 @@
             "to": "draft"
           },
           {
-            "from": "draft",
-            "to": "published"
-          },
-          {
-            "from": "draft",
-            "to": "retired"
-          },
-          {
             "from": "in-review",
-            "to": "retired"
+            "to": "published"
           },
           {
             "from": "published",
             "to": "superseded"
-          },
-          {
-            "from": "published",
-            "to": "retired"
           }
         ],
         "semantics": {
           "approved": ["published"],
           "implementing": [],
-          "terminal": ["superseded", "retired"],
+          "terminal": ["published", "superseded"],
           "completed": []
         }
       },
@@ -5357,12 +5370,12 @@
         "mode": "git-history-only",
         "unit": "document",
         "dispositions": {
-          "superseded": "superseded",
-          "retired": "retired"
+          "published": "retired",
+          "superseded": "superseded"
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Research",
@@ -5457,210 +5470,7 @@
           "draft": "draft",
           "in-review": "draft",
           "published": "active",
-          "superseded": "deprecated",
-          "retired": null
-        }
-      }
-    },
-    {
-      "id": "sdlc/product-architecture-decision",
-      "priority": 550,
-      "enforcement": "semantic-enforced",
-      "format": "markdown",
-      "match": {
-        "path_regexes": [
-          "^docs/02\\.architecture/02\\.decisions/(?!README\\.md$)[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*\\.md$"
-        ],
-        "frontmatter_types": [],
-        "readme_profiles": []
-      },
-      "frontmatter": {
-        "required": [
-          "title",
-          "version",
-          "type",
-          "status",
-          "owner",
-          "updated",
-          "artifact_id",
-          "layer"
-        ],
-        "optional": ["supersedes", "superseded_by", "target_persistent_owner"],
-        "forbidden": ["stage"],
-        "order": [
-          "title",
-          "version",
-          "type",
-          "status",
-          "owner",
-          "updated",
-          "artifact_id",
-          "layer",
-          "supersedes",
-          "superseded_by",
-          "target_persistent_owner"
-        ],
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "proposed",
-              "accepted",
-              "rejected",
-              "superseded",
-              "retired"
-            ]
-          },
-          "artifact_id": {
-            "type": "string"
-          },
-          "supersedes": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {
-              "type": "string"
-            }
-          },
-          "superseded_by": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {
-              "type": "string"
-            }
-          },
-          "version": {
-            "type": "string",
-            "format": "semver",
-            "default": "0.1.0"
-          },
-          "type": {
-            "type": "string",
-            "enum": ["sdlc/product-architecture-decision"]
-          },
-          "owner": {
-            "type": "string"
-          },
-          "updated": {
-            "type": "string",
-            "format": "date"
-          },
-          "layer": {
-            "type": "string",
-            "enum": ["architecture"]
-          },
-          "target_persistent_owner": {
-            "type": "string"
-          }
-        },
-        "mode": "document"
-      },
-      "sections": {
-        "required": [
-          "개발 맥락과 제약",
-          "검토한 기술 대안",
-          "선택과 근거",
-          "운영 영향 및 이관 대상"
-        ],
-        "optional": [],
-        "forbidden": [],
-        "h2": "unbounded"
-      },
-      "lifecycle": {
-        "allowed": [
-          "proposed",
-          "accepted",
-          "rejected",
-          "superseded",
-          "retired"
-        ],
-        "entry": ["proposed"],
-        "transitions": [
-          {
-            "from": "proposed",
-            "to": "accepted"
-          },
-          {
-            "from": "proposed",
-            "to": "rejected"
-          },
-          {
-            "from": "accepted",
-            "to": "superseded"
-          },
-          {
-            "from": "accepted",
-            "to": "retired"
-          }
-        ],
-        "semantics": {
-          "approved": ["accepted"],
-          "implementing": [],
-          "terminal": ["rejected", "superseded", "retired"],
-          "completed": []
-        },
-        "index_sections": {
-          "Active Documents": ["accepted"],
-          "Review Documents": ["proposed"],
-          "Completed Documents": []
-        }
-      },
-      "identity": {
-        "mode": "stable",
-        "artifact_pattern": "^PROD-ADR-[0-9]{4}$",
-        "path_ordinal_parity": true,
-        "no_reuse": true
-      },
-      "template": "docs/99.templates/02.templates/02.architecture/product-architecture-decision.template.md",
-      "retention": {
-        "mode": "git-history-only",
-        "unit": "document",
-        "dispositions": {
-          "rejected": "retired",
-          "superseded": "superseded",
-          "retired": "retired"
-        }
-      },
-      "language": {
-        "prose": "en"
-      },
-      "definition": {
-        "role": "Product Architecture Decision",
-        "purpose": "Record one temporary development decision and where its outcome is promoted.",
-        "responsibility": "Owns the development context, options, choice and operating impact of one decision.",
-        "non_goals": [
-          "Persistent operating rules, which docs/05.operations or docs/00.workspace own after promotion."
-        ],
-        "policy_refs": [
-          "docs/00.workspace/03.process/0003-documentation.md",
-          "docs/00.workspace/03.process/0002-document-lifecycle.md"
-        ],
-        "vocabulary_refs": ["TERM-SUPERSESSION", "TERM-APPROVAL"],
-        "applicability": "New docs/02.architecture/02.decisions/ documents. Documents that existed before A02B keep their earlier profile.",
-        "relationships": [
-          "promotion: its durable outcome moves to docs/00.workspace, docs/05.operations, docs/01.requirements or a product contract file, as the Architecture promotion table of the lifecycle policy says",
-          "reference: persistent documents must not link to it"
-        ],
-        "consumer_paths": [
-          "docs/99.templates/registry.json",
-          "scripts/validation/validate-document-profiles.mjs",
-          "docs/99.templates/02.templates/02.architecture/product-architecture-decision.template.md"
-        ]
-      },
-      "common_document": {
-        "kind": "architecture-decision",
-        "output": "document",
-        "lifecycle_source": "status",
-        "lifecycle_map": {
-          "proposed": "draft",
-          "accepted": "active",
-          "rejected": null,
-          "superseded": "deprecated",
-          "retired": null
+          "superseded": "deprecated"
         }
       }
     },
@@ -5708,9 +5518,10 @@
           "status": {
             "type": "string",
             "enum": [
-              "proposed",
-              "accepted",
-              "rejected",
+              "draft",
+              "in-review",
+              "active",
+              "deprecated",
               "superseded",
               "retired"
             ]
@@ -5770,40 +5581,69 @@
       },
       "lifecycle": {
         "allowed": [
-          "proposed",
-          "accepted",
-          "rejected",
+          "draft",
+          "in-review",
+          "active",
+          "deprecated",
           "superseded",
           "retired"
         ],
-        "entry": ["proposed"],
+        "entry": ["draft"],
         "transitions": [
           {
-            "from": "proposed",
-            "to": "accepted"
+            "from": "draft",
+            "to": "in-review"
           },
           {
-            "from": "proposed",
-            "to": "rejected"
+            "from": "draft",
+            "to": "active"
           },
           {
-            "from": "accepted",
+            "from": "draft",
+            "to": "retired"
+          },
+          {
+            "from": "in-review",
+            "to": "draft"
+          },
+          {
+            "from": "in-review",
+            "to": "active"
+          },
+          {
+            "from": "in-review",
+            "to": "retired"
+          },
+          {
+            "from": "active",
+            "to": "deprecated"
+          },
+          {
+            "from": "active",
             "to": "superseded"
           },
           {
-            "from": "accepted",
+            "from": "active",
+            "to": "retired"
+          },
+          {
+            "from": "deprecated",
+            "to": "superseded"
+          },
+          {
+            "from": "deprecated",
             "to": "retired"
           }
         ],
         "semantics": {
-          "approved": ["accepted"],
+          "approved": ["active"],
           "implementing": [],
-          "terminal": ["rejected", "superseded", "retired"],
+          "terminal": ["deprecated", "superseded", "retired"],
           "completed": []
         },
         "index_sections": {
-          "Active Documents": ["accepted"],
-          "Review Documents": ["proposed"],
+          "Active Documents": ["active"],
+          "Review Documents": ["draft", "in-review"],
           "Completed Documents": []
         }
       },
@@ -5818,20 +5658,19 @@
         "mode": "git-history-only",
         "unit": "document",
         "dispositions": {
-          "rejected": "retired",
           "superseded": "superseded",
           "retired": "retired"
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Workspace Architecture Decision",
         "purpose": "Record one persistent workspace governance decision and its consequences.",
         "responsibility": "Owns the context, options, choice and consequences of one workspace decision.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -5851,218 +5690,10 @@
         "output": "document",
         "lifecycle_source": "status",
         "lifecycle_map": {
-          "proposed": "draft",
-          "accepted": "active",
-          "rejected": null,
-          "superseded": "deprecated",
-          "retired": null
-        }
-      }
-    },
-    {
-      "id": "sdlc/product-architecture-description",
-      "priority": 550,
-      "enforcement": "semantic-enforced",
-      "format": "markdown",
-      "match": {
-        "path_regexes": [
-          "^docs/02\\.architecture/01\\.descriptions/(?!README\\.md$)[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*\\.md$"
-        ],
-        "frontmatter_types": [],
-        "readme_profiles": []
-      },
-      "frontmatter": {
-        "required": [
-          "title",
-          "version",
-          "type",
-          "status",
-          "owner",
-          "updated",
-          "artifact_id",
-          "layer"
-        ],
-        "optional": ["supersedes", "superseded_by", "target_persistent_owner"],
-        "forbidden": ["stage"],
-        "order": [
-          "title",
-          "version",
-          "type",
-          "status",
-          "owner",
-          "updated",
-          "artifact_id",
-          "layer",
-          "supersedes",
-          "superseded_by",
-          "target_persistent_owner"
-        ],
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string",
-            "enum": ["draft", "in-review", "active", "superseded", "retired"]
-          },
-          "artifact_id": {
-            "type": "string"
-          },
-          "version": {
-            "type": "string",
-            "format": "semver",
-            "default": "0.1.0"
-          },
-          "type": {
-            "type": "string",
-            "enum": ["sdlc/product-architecture-description"]
-          },
-          "owner": {
-            "type": "string"
-          },
-          "updated": {
-            "type": "string",
-            "format": "date"
-          },
-          "layer": {
-            "type": "string",
-            "enum": ["architecture"]
-          },
-          "supersedes": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {
-              "type": "string"
-            }
-          },
-          "superseded_by": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {
-              "type": "string"
-            }
-          },
-          "target_persistent_owner": {
-            "type": "string"
-          }
-        },
-        "mode": "document"
-      },
-      "sections": {
-        "required": [
-          "설계 대상과 제품 경계",
-          "컴포넌트 및 데이터 흐름",
-          "배포·운영 토폴로지",
-          "지속 운영 문서 승격 계획"
-        ],
-        "optional": [],
-        "forbidden": [],
-        "h2": "unbounded"
-      },
-      "lifecycle": {
-        "allowed": ["draft", "in-review", "active", "superseded", "retired"],
-        "entry": ["draft"],
-        "transitions": [
-          {
-            "from": "draft",
-            "to": "in-review"
-          },
-          {
-            "from": "in-review",
-            "to": "active"
-          },
-          {
-            "from": "in-review",
-            "to": "draft"
-          },
-          {
-            "from": "draft",
-            "to": "active"
-          },
-          {
-            "from": "draft",
-            "to": "retired"
-          },
-          {
-            "from": "in-review",
-            "to": "retired"
-          },
-          {
-            "from": "active",
-            "to": "superseded"
-          },
-          {
-            "from": "active",
-            "to": "retired"
-          },
-          {
-            "from": "active",
-            "to": "in-review"
-          }
-        ],
-        "semantics": {
-          "approved": ["active"],
-          "implementing": [],
-          "terminal": ["superseded", "retired"],
-          "completed": []
-        },
-        "index_sections": {
-          "Active Documents": ["active"],
-          "Review Documents": ["draft", "in-review"],
-          "Completed Documents": []
-        }
-      },
-      "identity": {
-        "mode": "stable",
-        "artifact_pattern": "^PROD-AD-[0-9]{4}$",
-        "path_ordinal_parity": true,
-        "no_reuse": true
-      },
-      "template": "docs/99.templates/02.templates/02.architecture/product-architecture-description.template.md",
-      "retention": {
-        "mode": "git-history-only",
-        "unit": "document",
-        "dispositions": {
-          "superseded": "superseded",
-          "retired": "retired"
-        }
-      },
-      "language": {
-        "prose": "en"
-      },
-      "definition": {
-        "role": "Product Architecture Description",
-        "purpose": "Describe the temporary design of one product, service or infrastructure change.",
-        "responsibility": "Owns the design boundary, components, topology and promotion plan until the change ships.",
-        "non_goals": [
-          "Persistent operating rules, which docs/05.operations or docs/00.workspace own after promotion."
-        ],
-        "policy_refs": [
-          "docs/00.workspace/03.process/0003-documentation.md",
-          "docs/00.workspace/03.process/0002-document-lifecycle.md"
-        ],
-        "vocabulary_refs": ["TERM-CONTRACT", "TERM-CANONICAL"],
-        "applicability": "New docs/02.architecture/01.descriptions/ documents. Documents that existed before A02B keep their earlier profile.",
-        "relationships": [
-          "promotion: its durable outcome moves to docs/00.workspace, docs/05.operations, docs/01.requirements or a product contract file, as the Architecture promotion table of the lifecycle policy says",
-          "reference: persistent documents must not link to it"
-        ],
-        "consumer_paths": [
-          "docs/99.templates/registry.json",
-          "scripts/validation/validate-document-profiles.mjs",
-          "docs/99.templates/02.templates/02.architecture/product-architecture-description.template.md"
-        ]
-      },
-      "common_document": {
-        "kind": "architecture-description",
-        "output": "document",
-        "lifecycle_source": "status",
-        "lifecycle_map": {
           "draft": "draft",
           "in-review": "draft",
           "active": "active",
+          "deprecated": "deprecated",
           "superseded": "deprecated",
           "retired": null
         }
@@ -6111,7 +5742,14 @@
           },
           "status": {
             "type": "string",
-            "enum": ["draft", "in-review", "active", "superseded", "retired"]
+            "enum": [
+              "draft",
+              "in-review",
+              "active",
+              "deprecated",
+              "superseded",
+              "retired"
+            ]
           },
           "artifact_id": {
             "type": "string"
@@ -6168,7 +5806,14 @@
         "h2": "unbounded"
       },
       "lifecycle": {
-        "allowed": ["draft", "in-review", "active", "superseded", "retired"],
+        "allowed": [
+          "draft",
+          "in-review",
+          "active",
+          "deprecated",
+          "superseded",
+          "retired"
+        ],
         "entry": ["draft"],
         "transitions": [
           {
@@ -6176,24 +5821,32 @@
             "to": "in-review"
           },
           {
-            "from": "in-review",
+            "from": "draft",
             "to": "active"
+          },
+          {
+            "from": "draft",
+            "to": "retired"
           },
           {
             "from": "in-review",
             "to": "draft"
           },
           {
-            "from": "draft",
+            "from": "in-review",
             "to": "active"
-          },
-          {
-            "from": "draft",
-            "to": "retired"
           },
           {
             "from": "in-review",
             "to": "retired"
+          },
+          {
+            "from": "active",
+            "to": "in-review"
+          },
+          {
+            "from": "active",
+            "to": "deprecated"
           },
           {
             "from": "active",
@@ -6204,14 +5857,18 @@
             "to": "retired"
           },
           {
-            "from": "active",
-            "to": "in-review"
+            "from": "deprecated",
+            "to": "superseded"
+          },
+          {
+            "from": "deprecated",
+            "to": "retired"
           }
         ],
         "semantics": {
           "approved": ["active"],
           "implementing": [],
-          "terminal": ["superseded", "retired"],
+          "terminal": ["deprecated", "superseded", "retired"],
           "completed": []
         },
         "index_sections": {
@@ -6236,14 +5893,14 @@
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Workspace Architecture Description",
         "purpose": "Describe the persistent structure of the workspace control plane.",
         "responsibility": "Owns the stakeholders, boundaries, components and quality attributes of the workspace system.",
         "non_goals": [
-          "Temporary product design, which docs/02.architecture owns."
+          "A design that is not implemented yet, which the design.md of its Spec package owns."
         ],
         "policy_refs": [
           "docs/00.workspace/03.process/0003-documentation.md",
@@ -6266,6 +5923,7 @@
           "draft": "draft",
           "in-review": "draft",
           "active": "active",
+          "deprecated": "deprecated",
           "superseded": "deprecated",
           "retired": null
         }
@@ -6825,7 +6483,7 @@
           },
           "status": {
             "type": "string",
-            "enum": ["detected", "investigating", "mitigated", "resolved"]
+            "enum": ["open", "investigating", "mitigated", "resolved", "closed"]
           },
           "artifact_id": {
             "type": "string"
@@ -6878,7 +6536,8 @@
         },
         "mode": "document",
         "required_by_status": {
-          "resolved": ["resolved_at"]
+          "resolved": ["resolved_at"],
+          "closed": ["resolved_at"]
         }
       },
       "sections": {
@@ -7075,38 +6734,42 @@
         ]
       },
       "lifecycle": {
-        "allowed": ["detected", "investigating", "mitigated", "resolved"],
-        "entry": ["detected"],
+        "allowed": ["open", "investigating", "mitigated", "resolved", "closed"],
+        "entry": ["open"],
         "transitions": [
           {
-            "from": "detected",
+            "from": "open",
             "to": "investigating"
+          },
+          {
+            "from": "open",
+            "to": "resolved"
           },
           {
             "from": "investigating",
             "to": "mitigated"
           },
           {
-            "from": "mitigated",
-            "to": "resolved"
-          },
-          {
             "from": "investigating",
-            "to": "resolved"
-          },
-          {
-            "from": "detected",
             "to": "resolved"
           },
           {
             "from": "mitigated",
             "to": "investigating"
+          },
+          {
+            "from": "mitigated",
+            "to": "resolved"
+          },
+          {
+            "from": "resolved",
+            "to": "closed"
           }
         ],
         "semantics": {
           "approved": [],
-          "implementing": ["detected", "investigating", "mitigated"],
-          "terminal": ["resolved"],
+          "implementing": ["open", "investigating", "mitigated", "resolved"],
+          "terminal": ["closed"],
           "completed": []
         }
       },
@@ -7128,7 +6791,7 @@
         "mode": "git-history-only",
         "unit": "bundle",
         "dispositions": {
-          "resolved": "resolved"
+          "closed": "resolved"
         }
       },
       "language": {
@@ -7199,6 +6862,252 @@
           "draft": "draft",
           "active": "active",
           "deprecated": "deprecated"
+        }
+      }
+    },
+    {
+      "id": "sdlc/design",
+      "priority": 500,
+      "enforcement": "semantic-enforced",
+      "format": "markdown",
+      "match": {
+        "path_regexes": ["^docs/03\\.specs/[0-9]{4}-[^/]+/design\\.md$"],
+        "frontmatter_types": [],
+        "readme_profiles": []
+      },
+      "frontmatter": {
+        "required": [
+          "title",
+          "version",
+          "type",
+          "status",
+          "owner",
+          "updated",
+          "artifact_id",
+          "layer",
+          "parent_ids"
+        ],
+        "optional": ["supersedes", "superseded_by"],
+        "forbidden": ["stage", "spec_id"],
+        "order": [
+          "title",
+          "version",
+          "type",
+          "status",
+          "owner",
+          "updated",
+          "artifact_id",
+          "parent_ids",
+          "layer",
+          "supersedes",
+          "superseded_by"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in-review",
+              "approved",
+              "cancelled",
+              "superseded"
+            ]
+          },
+          "artifact_id": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string",
+            "format": "date"
+          },
+          "version": {
+            "type": "string",
+            "format": "semver",
+            "default": "0.1.0"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["sdlc/design"]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string",
+            "enum": ["specs"]
+          },
+          "supersedes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "superseded_by": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "parent_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "mode": "document"
+      },
+      "sections": {
+        "required": [
+          "Context and Boundaries",
+          "Structure",
+          "Runtime Behavior",
+          "Quality Scenarios",
+          "Decisions and Adoption"
+        ],
+        "optional": [],
+        "forbidden": [],
+        "order": [
+          "Context and Boundaries",
+          "Structure",
+          "Runtime Behavior",
+          "Quality Scenarios",
+          "Decisions and Adoption"
+        ]
+      },
+      "lifecycle": {
+        "allowed": [
+          "draft",
+          "in-review",
+          "approved",
+          "cancelled",
+          "superseded"
+        ],
+        "entry": ["draft", "in-review", "approved"],
+        "transitions": [
+          {
+            "from": "draft",
+            "to": "in-review"
+          },
+          {
+            "from": "in-review",
+            "to": "approved"
+          },
+          {
+            "from": "in-review",
+            "to": "draft"
+          },
+          {
+            "from": "draft",
+            "to": "approved"
+          },
+          {
+            "from": "draft",
+            "to": "cancelled"
+          },
+          {
+            "from": "draft",
+            "to": "superseded"
+          },
+          {
+            "from": "in-review",
+            "to": "cancelled"
+          },
+          {
+            "from": "in-review",
+            "to": "superseded"
+          },
+          {
+            "from": "approved",
+            "to": "cancelled"
+          },
+          {
+            "from": "approved",
+            "to": "superseded"
+          },
+          {
+            "from": "approved",
+            "to": "in-review"
+          }
+        ],
+        "semantics": {
+          "approved": ["approved"],
+          "implementing": [],
+          "terminal": ["cancelled", "superseded"],
+          "completed": []
+        }
+      },
+      "identity": {
+        "mode": "stable",
+        "artifact_pattern": "^SPEC-[0-9]{4}-DESIGN-[0-9]{4}$",
+        "path_ordinal_parity": true,
+        "no_reuse": true,
+        "derivation": {
+          "kind": "path-template",
+          "package": {
+            "path_regex": "^docs/03\\.specs/(?<package>[0-9]{4})-[^/]+/design\\.md$",
+            "artifact_template": "SPEC-{package}-DESIGN-0001"
+          }
+        }
+      },
+      "template": "docs/99.templates/02.templates/03.specs/design.template.md",
+      "retention": {
+        "mode": "git-history-only",
+        "unit": "package",
+        "dispositions": {
+          "cancelled": "retired",
+          "superseded": "superseded",
+          "completed": "completed"
+        }
+      },
+      "language": {
+        "prose": "ko"
+      },
+      "definition": {
+        "role": "Design",
+        "purpose": "Choose the structure that realizes one Spec and say why.",
+        "responsibility": "Owns the boundaries, structure, runtime behavior, quality trade-offs and decisions of a change that is not implemented yet.",
+        "non_goals": [
+          "Work order and Task state.",
+          "Structure that already exists."
+        ],
+        "policy_refs": [
+          "docs/00.workspace/03.process/0005-architecture.md",
+          "docs/00.workspace/03.process/0002-document-lifecycle.md"
+        ],
+        "vocabulary_refs": ["TERM-CONTRACT", "TERM-PROMOTION"],
+        "applicability": "docs/03.specs/####-*/design.md, when the Spec needs a design.",
+        "relationships": [
+          "structural: parent_ids names its Spec",
+          "promotion: its outcome moves to the current owners the Plan's Promotion Map names"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/registry.json",
+          "scripts/lib/docs/package-coherence.mjs",
+          "scripts/lib/docs/task-execution-state.mjs",
+          "scripts/validation/validate-document-profiles.mjs",
+          "docs/99.templates/02.templates/03.specs/design.template.md"
+        ]
+      },
+      "common_document": {
+        "kind": "architecture-description",
+        "output": "document",
+        "lifecycle_source": "status",
+        "lifecycle_map": {
+          "draft": "draft",
+          "in-review": "draft",
+          "approved": "active",
+          "cancelled": null,
+          "superseded": "deprecated"
         }
       }
     },
@@ -7716,7 +7625,7 @@
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Plan",
@@ -8305,7 +8214,7 @@
           },
           "status": {
             "type": "string",
-            "enum": ["draft", "in-review", "published"]
+            "enum": ["draft", "in-review", "published", "superseded"]
           },
           "artifact_id": {
             "type": "string"
@@ -8552,7 +8461,7 @@
         ]
       },
       "lifecycle": {
-        "allowed": ["draft", "in-review", "published"],
+        "allowed": ["draft", "in-review", "published", "superseded"],
         "entry": ["draft"],
         "transitions": [
           {
@@ -8560,7 +8469,7 @@
             "to": "in-review"
           },
           {
-            "from": "in-review",
+            "from": "draft",
             "to": "published"
           },
           {
@@ -8568,14 +8477,18 @@
             "to": "draft"
           },
           {
-            "from": "draft",
+            "from": "in-review",
             "to": "published"
+          },
+          {
+            "from": "published",
+            "to": "superseded"
           }
         ],
         "semantics": {
           "approved": [],
           "implementing": [],
-          "terminal": ["published"],
+          "terminal": ["published", "superseded"],
           "completed": []
         }
       },
@@ -8597,7 +8510,8 @@
         "mode": "git-history-only",
         "unit": "bundle",
         "dispositions": {
-          "published": "resolved"
+          "published": "resolved",
+          "superseded": "superseded"
         }
       },
       "language": {
@@ -8669,7 +8583,8 @@
         "lifecycle_map": {
           "draft": "draft",
           "in-review": "draft",
-          "published": "active"
+          "published": "active",
+          "superseded": "deprecated"
         }
       }
     },
@@ -9086,7 +9001,7 @@
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Requirement",
@@ -9961,6 +9876,26 @@
                 "empty_policy": "explain_none_or_not_applicable",
                 "validation_ids": ["FORM-STRUCTURE", "FORM-CONTENT-REVIEW"],
                 "children": []
+              },
+              {
+                "section_id": "spec.intent.3",
+                "level": 3,
+                "parent_id": "spec.intent",
+                "title": "Design",
+                "order": 3,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "설계가 필요한지에 대한 답",
+                "required_content": [
+                  "design.md 링크와 쓰는 결정의 번호, 다른 묶음의 설계 번호, 또는 None:과 이유를 적는다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": ["FORM-STRUCTURE", "FORM-CONTENT-REVIEW"],
+                "children": []
               }
             ]
           },
@@ -10233,7 +10168,7 @@
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Spec",
@@ -10882,7 +10817,13 @@
           },
           "status": {
             "type": "string",
-            "enum": ["draft", "approved", "active", "completed", "superseded"]
+            "enum": [
+              "draft",
+              "in-review",
+              "approved",
+              "cancelled",
+              "superseded"
+            ]
           },
           "artifact_id": {
             "type": "string"
@@ -10922,39 +10863,65 @@
         "forbidden": []
       },
       "lifecycle": {
-        "allowed": ["draft", "approved", "active", "completed", "superseded"],
-        "entry": ["draft"],
+        "allowed": [
+          "draft",
+          "in-review",
+          "approved",
+          "cancelled",
+          "superseded"
+        ],
+        "entry": ["draft", "in-review", "approved"],
         "transitions": [
+          {
+            "from": "draft",
+            "to": "in-review"
+          },
+          {
+            "from": "in-review",
+            "to": "approved"
+          },
+          {
+            "from": "in-review",
+            "to": "draft"
+          },
           {
             "from": "draft",
             "to": "approved"
           },
           {
+            "from": "draft",
+            "to": "cancelled"
+          },
+          {
+            "from": "draft",
+            "to": "superseded"
+          },
+          {
+            "from": "in-review",
+            "to": "cancelled"
+          },
+          {
+            "from": "in-review",
+            "to": "superseded"
+          },
+          {
             "from": "approved",
-            "to": "active"
-          },
-          {
-            "from": "active",
-            "to": "completed"
+            "to": "cancelled"
           },
           {
             "from": "approved",
             "to": "superseded"
           },
           {
-            "from": "active",
-            "to": "superseded"
-          },
-          {
-            "from": "completed",
-            "to": "superseded"
+            "from": "approved",
+            "to": "in-review"
           }
         ],
         "semantics": {
-          "approved": ["approved", "active", "completed"],
-          "implementing": ["active", "completed"],
-          "terminal": ["completed", "superseded"],
-          "completed": ["completed"]
+          "approved": ["approved"],
+          "implementing": [],
+          "terminal": ["cancelled", "superseded"],
+          "completed": []
         }
       },
       "identity": {
@@ -10968,12 +10935,13 @@
         "mode": "git-history-only",
         "unit": "package",
         "dispositions": {
-          "completed": "completed",
-          "superseded": "superseded"
+          "cancelled": "retired",
+          "superseded": "superseded",
+          "completed": "completed"
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Data Model",
@@ -10994,11 +10962,13 @@
       "common_document": {
         "kind": "data-model",
         "output": "document",
-        "lifecycle_source": "lifecycle",
+        "lifecycle_source": "status",
         "lifecycle_map": {
           "draft": "draft",
-          "active": "active",
-          "deprecated": "deprecated"
+          "in-review": "draft",
+          "approved": "active",
+          "cancelled": null,
+          "superseded": "deprecated"
         }
       }
     },
@@ -11041,7 +11011,13 @@
           },
           "status": {
             "type": "string",
-            "enum": ["draft", "approved", "active", "completed", "superseded"]
+            "enum": [
+              "draft",
+              "in-review",
+              "approved",
+              "cancelled",
+              "superseded"
+            ]
           },
           "updated": {
             "type": "string",
@@ -11072,39 +11048,65 @@
         "forbidden": []
       },
       "lifecycle": {
-        "allowed": ["draft", "approved", "active", "completed", "superseded"],
-        "entry": ["draft"],
+        "allowed": [
+          "draft",
+          "in-review",
+          "approved",
+          "cancelled",
+          "superseded"
+        ],
+        "entry": ["draft", "in-review", "approved"],
         "transitions": [
+          {
+            "from": "draft",
+            "to": "in-review"
+          },
+          {
+            "from": "in-review",
+            "to": "approved"
+          },
+          {
+            "from": "in-review",
+            "to": "draft"
+          },
           {
             "from": "draft",
             "to": "approved"
           },
           {
+            "from": "draft",
+            "to": "cancelled"
+          },
+          {
+            "from": "draft",
+            "to": "superseded"
+          },
+          {
+            "from": "in-review",
+            "to": "cancelled"
+          },
+          {
+            "from": "in-review",
+            "to": "superseded"
+          },
+          {
             "from": "approved",
-            "to": "active"
-          },
-          {
-            "from": "active",
-            "to": "completed"
+            "to": "cancelled"
           },
           {
             "from": "approved",
             "to": "superseded"
           },
           {
-            "from": "active",
-            "to": "superseded"
-          },
-          {
-            "from": "completed",
-            "to": "superseded"
+            "from": "approved",
+            "to": "in-review"
           }
         ],
         "semantics": {
-          "approved": ["approved", "active", "completed"],
-          "implementing": ["active", "completed"],
-          "terminal": ["completed", "superseded"],
-          "completed": ["completed"]
+          "approved": ["approved"],
+          "implementing": [],
+          "terminal": ["cancelled", "superseded"],
+          "completed": []
         }
       },
       "identity": {
@@ -11115,12 +11117,13 @@
         "mode": "git-history-only",
         "unit": "package",
         "dispositions": {
-          "completed": "completed",
-          "superseded": "superseded"
+          "cancelled": "retired",
+          "superseded": "superseded",
+          "completed": "completed"
         }
       },
       "language": {
-        "prose": "en"
+        "prose": "ko"
       },
       "definition": {
         "role": "Data Model Part",
@@ -11141,11 +11144,13 @@
       "common_document": {
         "kind": "data-model",
         "output": "document",
-        "lifecycle_source": "lifecycle",
+        "lifecycle_source": "status",
         "lifecycle_map": {
           "draft": "draft",
-          "active": "active",
-          "deprecated": "deprecated"
+          "in-review": "draft",
+          "approved": "active",
+          "cancelled": null,
+          "superseded": "deprecated"
         }
       }
     },
@@ -12798,7 +12803,6 @@
         ".agents/",
         "docs/00.workspace/",
         "docs/01.requirements/",
-        "docs/02.architecture/",
         "docs/05.operations/",
         "docs/99.templates/",
         "DESIGN.md",

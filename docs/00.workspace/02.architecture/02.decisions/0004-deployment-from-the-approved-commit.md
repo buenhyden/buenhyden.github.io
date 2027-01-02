@@ -1,10 +1,10 @@
 ---
-title: "Deployment from the Approved Commit"
-version: "1.0.0"
+title: "승인된 커밋 기준 배포 결정"
+version: "1.1.1"
 type: "governance/workspace-architecture-decision"
-status: "accepted"
+status: "active"
 owner: "architect"
-updated: "2026-12-31"
+updated: "2027-01-02"
 artifact_id: "WS-ADR-0004"
 layer: "architecture"
 scope:
@@ -13,85 +13,65 @@ scope:
 adoption: "Operator acceptance of WS-ADR-0004 (2026-12-31)"
 ---
 
-# Deployment from the Approved Commit
+# 승인된 커밋 기준 배포 결정
 
 ## 문서 개요
 
 ### 목적과 독자
 
-This decision records why every deployment builds the site again from the exact
-approved commit instead of deploying an artifact of an earlier run. It is written
-for maintainers, `devops-implementer` and reviewers who change
-`.github/workflows/pages-build-deploy.yml` or want to speed up a deployment.
+이 결정 기록은 모든 배포가 이전 실행의 아티팩트를 재사용하지 않고 승인된 정확한 커밋에서 사이트를 다시 빌드하는 이유를 기록합니다. `.github/workflows/pages-build-deploy.yml`을 수정하거나 배포 속도를 개선하려는 유지보수자, `devops-implementer`, 리뷰어가 읽습니다.
 
 ### 책임과 적용 범위
 
-It covers how a deployed artifact is bound to its source. The steps of a
-deployment belong to the [Deploy Runbook](../../../05.operations/03.runbooks/0003-deploy.md),
-and the place of each check to the [Quality Policy](../../04.quality/0002-quality.md#ci-gate-placement).
+배포 아티팩트가 원천 커밋에 어떻게 바인딩되는지를 다룹니다. 구체적인 배포 절차는 [배포 Runbook](../../../05.operations/03.runbooks/0003-deploy.md)이, 각 검사의 배치 위치는 [품질 정책](../../04.quality/0002-quality.md#ci-gate-placement)이 소유합니다.
 
 ## 내용 계약
 
 ### 입력과 전제
 
-A merge into `main` approves the deployment of that commit, as the
-[Approval Policy](../../04.quality/0003-approval.md) sets.
+[승인 정책](../../04.quality/0003-approval.md)에 따라 `main` 병합이 해당 커밋의 배포를 승인합니다.
 
 ### 본문과 규칙
 
 #### 현재 맥락과 결정 동인
 
-The pull request into `main` already builds and tests the site, so the
-deployment builds nearly the same content a second time. That looks like waste.
-But the pull request builds a temporary merge commit, not the commit on `main`,
-and a file name or a successful earlier run does not prove which source an
-artifact came from, or that its bytes are unchanged.
+`main` 대상 PR에서 이미 사이트를 빌드하고 테스트하므로 배포 단계에서 거의 같은 내용을 한 번 더 빌드하는 것이 낭비처럼 보일 수 있습니다. 그러나 PR은 `main`의 최종 커밋이 아니라 임시 병합 커밋을 빌드하며, 파일 이름이나 과거 실행의 성공만으로는 아티팩트의 원천 커밋과 바이트 무결성을 증명할 수 없습니다.
 
 #### 검토한 대안
 
-1. **Build whatever the branch points at.** A later push could be deployed
-   without its own approval. Rejected.
-2. **Deploy the artifact of an earlier run.** It saves one build, but nothing
-   proves its source, its builder and its bytes at the point of deployment.
-   Rejected.
-3. **Build again from the approved commit and deploy only that run's artifact
-   (chosen).**
+1. **브랜치가 현재 가리키는 커밋을 그대로 빌드**: 이후 추가된 푸시가 별도 승인 없이 배포될 수 있으므로 기각했습니다.
+2. **이전 실행의 아티팩트를 그대로 배포**: 빌드 1회는 절약되지만 배포 시점에 원천 커밋·빌더·바이트 무결성을 증명할 수 없으므로 기각했습니다.
+3. **승인된 커밋에서 다시 빌드하고 해당 실행의 아티팩트만 배포(채택)**.
 
 #### 선택된 결정과 이유
 
-The build stops unless `git rev-parse HEAD` equals `BLOG_SOURCE_SHA`, the commit
-of the run. The run records the SHA-256 of every file it packs (hidden files are not
-packed), compares the packed artifact with that record and deploys only that
-artifact.
+빌드는 `git rev-parse HEAD`가 해당 실행의 커밋인 `BLOG_SOURCE_SHA`와 일치하지 않으면 즉시 중단합니다. 실행은 패키징한 모든 파일(숨김 파일 제외)의 SHA-256을 기록하고, 패키징된 아티팩트를 그 기록과 대조한 뒤 오직 그 아티팩트만 배포합니다.
 
-The result of a passed check may be reused. An artifact may not.
+통과한 검사의 결과는 재사용할 수 있지만, 배포 아티팩트는 재사용하지 않습니다.
 
 #### 긍정적·부정적 영향 및 후속 조치
 
-- The deployed site can be traced to one approved commit.
-- Each deployment pays for one more build.
-- Look at this decision again only with a reviewed contract that proves the
-  source, the builder and the bytes of a reused artifact where it is consumed.
+- 배포된 사이트를 하나의 승인된 커밋으로 명확히 역추적할 수 있습니다.
+- 배포마다 1회의 추가 빌드 비용이 발생합니다.
+- 아티팩트 소비 시점에 원천 커밋·빌더·바이트 무결성을 증명하는 검토된 계약이 수립된 경우에만 이 결정을 재검토합니다.
 
 ## 적용과 확인
 
 ### 적용 방법
 
-Keep the source comparison before the build in every change of the workflow.
+워크플로를 수정할 때마다 빌드 직전의 원천 커밋 대조 단계를 유지합니다.
 
 ### 확인 기준
 
-`npm run test:workflows` rejects a workflow that drops, weakens or reorders the
-comparison. It reads the workflow text; only a hosted run shows the comparison
-itself.
+`npm run test:workflows`는 원천 커밋 대조를 제거·약화하거나 순서를 바꾸는 워크플로를 거부합니다. 이 검사는 워크플로 텍스트를 검증하며 실제 대조 실행 자체는 원격 호스트 실행에서 확인합니다.
 
 ## 관계와 출처
 
 ### 관련 문서
 
-- `requires`: [Git, CI and Release Delivery](../01.descriptions/0004-git-ci-and-release-delivery.md) — describes the delivery structure this decision binds.
-- `operates`: [Deploy Runbook](../../../05.operations/03.runbooks/0003-deploy.md) — carries out and checks a deployment.
+- `requires`: [축약 GitFlow·계층화 CI·릴리스 배포 아키텍처](../01.descriptions/0004-git-ci-and-release-delivery.md) — 이 결정이 구속하는 배포 구조 설명.
+- `operates`: [배포 Runbook](../../../05.operations/03.runbooks/0003-deploy.md) — 배포 실행과 배포 후 검증 수행.
 
 ### 외부 근거
 
-No external source; the decision rests on the implementation named above.
+별도 외부 표준은 없으며, 이 결정은 위에 명시한 구현에 근거합니다.

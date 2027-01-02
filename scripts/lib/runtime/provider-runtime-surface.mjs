@@ -1,34 +1,16 @@
+import { statSync, readdirSync } from "node:fs";
 import { lstat, readdir, realpath } from "node:fs/promises";
-import { isAbsolute, join, relative, sep } from "node:path";
-import { sanitizedGitEnv } from "../git/git-env.mjs";
-import { parseCodexHookOutput } from "./codex-hook-output.mjs";
+import { isAbsolute, join, posix, relative, sep } from "node:path";
 
 export const PROVIDER_NAMES = Object.freeze(["claude", "codex", "antigravity"]);
+
+const CODEX_WINDOWS_HOOK_BOOTSTRAP =
+  "const k=m=>{if(process.argv[1]==='PermissionRequest'){console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'PermissionRequest',decision:{behavior:'deny',message:m}}}));process.exit(0)}process.exit(process.argv[1]==='PreToolUse'?2:1)};import('node:fs').then(async f=>{const{dirname:u,join:j}=await import('node:path'),{spawnSync:s}=await import('node:child_process');let d=process.cwd(),p;for(;;){p=j(d,'.codex','hook-runner.mjs');if(f.existsSync(p))break;const n=u(d);if(n===d)k('Codex hook runner not found');d=n}const r=s(process.execPath,[p,process.argv[1],process.argv[2]],{stdio:'inherit'});if(r.status===null)k('Codex hook runner failed to start');process.exit(r.status)}).catch(()=>k('Codex hook bootstrap failed'))";
 
 export function codexWindowsHookCommand(event, capability) {
   if (!/^[A-Za-z]+$/u.test(event) || !/^[a-z]+(?:-[a-z]+)*$/u.test(capability))
     throw new Error("Invalid Codex event or capability");
-  const source = `import {execFileSync,spawnSync} from 'node:child_process';
-import {realpathSync} from 'node:fs';
-import path from 'node:path';
-const env=(${sanitizedGitEnv.toString()})();
-try {
-const root=realpathSync.native(execFileSync('git',['rev-parse','--show-toplevel'],{env,encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:1500}).trim());
-if(env.CODEX_PROJECT_DIR!==undefined&&realpathSync.native(env.CODEX_PROJECT_DIR)!==root)throw new Error('CODEX_PROJECT_DIR_MISMATCH');
-const child=spawnSync(process.execPath,[path.join(root,'.codex/hook-runner.mjs'),'${event}','${capability}'],{env,stdio:['inherit','pipe','pipe'],timeout:12000,killSignal:'SIGKILL'});
-if(child.error||child.status!==0)throw new Error('CODEX_HOOK_BOOTSTRAP_FAILURE');
-const output=(${parseCodexHookOutput.toString()})('${event}',child.stdout);
-process.stdout.write(JSON.stringify(output)+'\\n');
-let code='CODEX_HOOK_OK';
-try{const candidate=JSON.parse(child.stderr.toString('utf8').trim().split(/\\r?\\n/u)[0]).code;if(/^[A-Z][A-Z0-9_]{1,127}$/u.test(candidate))code=candidate;}catch{}
-process.stderr.write(JSON.stringify({code,provider:'codex',event:'${event}',capability:'${capability}',redaction_status:'applied'})+'\\n');
-} catch {
-process.stderr.write(JSON.stringify({code:'CODEX_HOOK_BOOTSTRAP_FAILURE',provider:'codex',event:'${event}',capability:'${capability}',redaction_status:'applied'})+'\\n');
-if('${event}'==='PermissionRequest')process.stdout.write(JSON.stringify({hookSpecificOutput:{hookEventName:'PermissionRequest',decision:{behavior:'deny',message:'Repository permission hook failed.'}}})+'\\n');
-else process.exitCode='${event}'==='PreToolUse'?2:1;
-}`;
-  // Encoding keeps parent shells from expanding the trusted bootstrap's variables or quotes.
-  return `node --input-type=module -e "await import('data:text/javascript;base64,${Buffer.from(source).toString("base64")}')"`;
+  return `node -e "${CODEX_WINDOWS_HOOK_BOOTSTRAP}" ${event} ${capability}`;
 }
 
 export const PROVIDER_ADAPTER_ROOTS = Object.freeze({
@@ -56,6 +38,7 @@ export const PROVIDER_RUNTIME_MANIFEST_MEMBERS = Object.freeze({
   antigravity: Object.freeze([
     "AGENTS.md",
     ".agents/hooks.json",
+    ".agents/rules/antigravity-workspace.md",
     "scripts/ops/antigravity-hook.mjs",
   ]),
 });
@@ -69,17 +52,121 @@ export async function lstatIfPresent(absolutePath) {
   }
 }
 
+export const FORBIDDEN_AGENT_DIRS = Object.freeze([
+  ".agent",
+  ".gemini",
+  ".cursor",
+  ".windsurf",
+]);
+
+export const FORBIDDEN_ROOT_DOCS_DIRS = Object.freeze([
+  "docs/00.agent-governance",
+  "docs/02.architecture",
+]);
+
+export const FORBIDDEN_AGENT_INSTRUCTION_FILES = Object.freeze([
+  "GEMINI.md",
+  "AGENTS.override.md",
+  "CLAUDE.local.md",
+  "CODEX.md",
+]);
+
+export const RETIRED_PROVIDER_SURFACES = Object.freeze([
+  ...FORBIDDEN_ROOT_DOCS_DIRS,
+  ...FORBIDDEN_AGENT_DIRS,
+  ...FORBIDDEN_AGENT_INSTRUCTION_FILES,
+]);
+
+const FORBIDDEN_AGENT_DIR_SET = new Set(
+  FORBIDDEN_AGENT_DIRS.map((name) => name.toLowerCase()),
+);
+const FORBIDDEN_INSTRUCTION_FILE_SET = new Set(
+  FORBIDDEN_AGENT_INSTRUCTION_FILES.map((name) => name.toLowerCase()),
+);
+const FORBIDDEN_ROOT_DOCS_SET = new Set(
+  FORBIDDEN_ROOT_DOCS_DIRS.map((name) => name.toLowerCase()),
+);
+const PHYSICAL_WALK_SKIP_DIRS = new Set([
+  ".git",
+  "node_modules",
+  ".next",
+  "out",
+  ".workspace",
+  ".workspace-tmp",
+  ".workspace-memory",
+  ".workspace-sessions",
+  ".worktrees",
+  "coverage",
+  "playwright-report",
+  "test-results",
+  "public",
+]);
+
+export function isForbiddenAgentSurface(relativePath) {
+  if (typeof relativePath !== "string" || relativePath === "") return false;
+  const canonical = relativePath
+    .replaceAll("\\", "/")
+    .replace(/^\.\//u, "")
+    .replace(/\/+$/u, "")
+    .toLowerCase();
+  if (canonical === "") return false;
+  for (const rootDir of FORBIDDEN_ROOT_DOCS_SET) {
+    if (canonical === rootDir || canonical.startsWith(`${rootDir}/`)) {
+      return true;
+    }
+  }
+  const segments = canonical.split("/");
+  return segments.some(
+    (segment) =>
+      FORBIDDEN_AGENT_DIR_SET.has(segment) ||
+      FORBIDDEN_INSTRUCTION_FILE_SET.has(segment),
+  );
+}
+
+export function findPhysicalForbiddenAgentSurfaces(repoRoot) {
+  const hits = [];
+  const walk = (absoluteDir, relativeDir) => {
+    let entries;
+    try {
+      entries = readdirSync(absoluteDir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      const rel = relativeDir
+        ? posix.join(relativeDir, entry.name)
+        : entry.name;
+      if (isForbiddenAgentSurface(rel)) {
+        hits.push(rel);
+        continue;
+      }
+      if (
+        entry.isDirectory() &&
+        !(
+          relativeDir === "" &&
+          PHYSICAL_WALK_SKIP_DIRS.has(entry.name.toLowerCase())
+        ) &&
+        !(entry.name === "node_modules" || entry.name === ".git")
+      ) {
+        walk(join(absoluteDir, entry.name), rel);
+      }
+    }
+  };
+  if (statSync(repoRoot, { throwIfNoEntry: false })?.isDirectory()) {
+    walk(repoRoot, "");
+  }
+  return hits.sort();
+}
+
 export async function validateSharedAuthoritySurface({ repoRoot }) {
   const findings = [];
   const add = (code, path, message) => findings.push({ code, path, message });
-  for (const retired of ["docs/00.agent-governance", ".gemini", "GEMINI.md"]) {
-    if (await lstatIfPresent(join(repoRoot, retired))) {
-      add(
-        "RETIRED_PROVIDER_SURFACE",
-        retired,
-        "Retired authority must remain physically absent, including symbolic links.",
-      );
-    }
+  for (const retired of findPhysicalForbiddenAgentSurfaces(repoRoot)) {
+    add(
+      "RETIRED_PROVIDER_SURFACE",
+      retired,
+      "Retired authority must remain physically absent, including symbolic links.",
+    );
   }
   const root = join(repoRoot, ".agents");
   if (!(await lstatIfPresent(root))?.isDirectory()) {
@@ -99,9 +186,10 @@ export async function validateSharedAuthoritySurface({ repoRoot }) {
     ["knowledge", "directory"],
     ["prompts", "directory"],
     ["evaluations", "directory"],
-    // Antigravity native discovery: workspace hooks and role projections (Q13).
+    // Antigravity native discovery: workspace hooks, role projections, and rules.
     ["hooks.json", "file"],
     ["agents", "directory"],
+    ["rules", "directory"],
     // Shared-memory contract and this workspace's runtime profile (A04A, D16).
     ["config", "directory"],
   ]);

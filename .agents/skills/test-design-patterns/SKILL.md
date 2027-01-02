@@ -3,11 +3,11 @@ name: "test-design-patterns"
 description: "Patterns for writing stable, purposeful tests with clear setup, assertions, and failure intent. Use when writing or reviewing tests for clarity and stability."
 metadata:
   title: "Test Design Patterns"
-  version: "1.5.2"
+  version: "1.5.3"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-TEST-DESIGN-PATTERNS"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `test-design-patterns` procedure. `.claude/skills/test-design-patterns` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `test-design-patterns` procedure. `.claude/skills/test-design-patterns` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/test-design-patterns/SKILL.md`

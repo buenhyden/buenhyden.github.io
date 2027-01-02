@@ -1,13 +1,13 @@
 ---
 name: "test-automation"
-description: "A test automation pipeline in which qa-engineer owns strategy, implementation, focused execution, integration and boundary checks, and risk-based coverage analysis while qa-reviewer provides independent read-only acceptance. Use this skill for requests like 'automate tests', 'write test code', 'create unit tests', 'write integration tests', 'analyze test coverage', 'create a test strategy', 'define the test commands CI should run', and 'design test pyramid'. CI workflow edits belong to devops-implementer; E2E/UI browser execution and load-test execution remain outside this skill."
+description: "A test automation pipeline in which qa-engineer owns strategy, implementation, focused execution, integration and boundary checks, and risk-based coverage analysis while qa-reviewer provides an independent read-only review. Use this skill for requests like 'automate tests', 'write test code', 'create unit tests', 'write integration tests', 'analyze test coverage', 'create a test strategy', 'define the test commands CI should run', and 'design test pyramid'. CI workflow edits belong to devops-implementer; E2E/UI browser execution and load-test execution remain outside this skill."
 metadata:
   title: "Test Automation — Test Automation Pipeline"
-  version: "2.7.7"
+  version: "2.8.1"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-TEST-AUTOMATION"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `test-automation` procedure. `.claude/skills/test-automation` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `test-automation` procedure. `.claude/skills/test-automation` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/test-automation/SKILL.md`
@@ -45,7 +45,7 @@ targets, CI platform, time) and existing tests or coverage reports, packaged as
 change and the gate the current acceptance criteria require.
 
 The `qa-engineer` executes the requested test lane and hands the resulting
-evidence to `qa-reviewer` for independent, read-only acceptance.
+evidence to `qa-reviewer` for an independent, read-only review.
 
 | Skill                | Path                                           | Executor    | Role                                                                                                     |
 | -------------------- | ---------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------- |
@@ -110,7 +110,7 @@ Phase 2: Execution and Independent Review:
 | Order | Task                                 | Assignee    | Dependency            | Deliverable           |
 | ----- | ------------------------------------ | ----------- | --------------------- | --------------------- |
 | 1     | Strategy, implementation, and checks | qa-engineer | `handoff:test-input`  | `handoff:qa-evidence` |
-| 2     | Independent read-only acceptance     | qa-reviewer | `handoff:qa-evidence` | `handoff:qa-review`   |
+| 2     | Independent read-only review         | qa-reviewer | `handoff:qa-evidence` | `handoff:qa-review`   |
 
 `qa-engineer` may execute unit and integration sub-lanes in parallel when their
 write scopes do not overlap. The Role still owns the combined strategy,
@@ -209,6 +209,6 @@ npm run test:integration
 
 Completion covers handoffs and test-source changes that pass the runtime/handoff
 acceptance contract, with every CRITICAL and HIGH finding addressed and
-independent acceptance from `qa-reviewer` recorded. Generated but unexecuted
+an independent review from `qa-reviewer` recorded. Generated but unexecuted
 cases, skipped required checks and unmeasured coverage stay open and return to
 `qa-engineer`.

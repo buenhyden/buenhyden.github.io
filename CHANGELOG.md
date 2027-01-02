@@ -1,5 +1,41 @@
 # Changelog
 
+## [0.26.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.25.0...buenhyden.github.io-v0.26.0) (2027-01-02)
+
+
+### Features
+
+* **agents:** activate docs-upkeep skill and reference bundle ([3e8b409](https://github.com/buenhyden/buenhyden.github.io/commit/3e8b4097e747246300e5e762cda1b468e36b7c5e))
+* **agents:** add and activate docs-upkeep skill ([a278608](https://github.com/buenhyden/buenhyden.github.io/commit/a278608f8943c502b6694513832069bcd3a2d72b))
+* **agents:** add Antigravity workspace rule and English memory contract ([7940313](https://github.com/buenhyden/buenhyden.github.io/commit/794031318a7b7e34e7609a5116bcd5e25b0fd051))
+* **agents:** add the docs-upkeep Skill ([ba10076](https://github.com/buenhyden/buenhyden.github.io/commit/ba100768467a483dc75e320860e03c31829b2baa))
+* **agents:** enforce forbidden agent surfaces and add 4-layer audit ([15e705e](https://github.com/buenhyden/buenhyden.github.io/commit/15e705ebc748c61296b28effb405d1f8ac4e6c6e))
+* **agents:** enforce forbidden agent surfaces and add 4-layer audit ([d9eeb31](https://github.com/buenhyden/buenhyden.github.io/commit/d9eeb3197345d7e9a2337c1c0f12374ac1498c21))
+* **agents:** mirror Claude skills without symlinks and add openai.yaml ([1feaa6c](https://github.com/buenhyden/buenhyden.github.io/commit/1feaa6c7691c420f0f4b1191b182972025ea2a33))
+* **agents:** update model routing and prune unused skills and micro-roles ([474a2db](https://github.com/buenhyden/buenhyden.github.io/commit/474a2dba00106ce487a88bd514c05c0205eea646))
+* **agents:** update model routing and prune unused skills and roles ([bfc9d57](https://github.com/buenhyden/buenhyden.github.io/commit/bfc9d57b910d709c1d4c81409182b455d7d1bba5))
+* **ci:** add security scans, diff coverage gate, verify:fast and nightly ([a141aa6](https://github.com/buenhyden/buenhyden.github.io/commit/a141aa6887061e66c58e9b3f3a39e654a24482b7))
+* **ci:** add security scans, diff coverage gate, verify:fast and nightly ([1de3a12](https://github.com/buenhyden/buenhyden.github.io/commit/1de3a127275d186868a2b65a6ef0236a5d3381c3))
+* **content:** publish 2 bilingual entries ([cdc4d0e](https://github.com/buenhyden/buenhyden.github.io/commit/cdc4d0e84a33ab10d49cd23a45f8d4362f402311))
+* **content:** publish 2 bilingual entries ([0799425](https://github.com/buenhyden/buenhyden.github.io/commit/079942545adcfd6a11cc8439754c7901adff144e))
+* **docs:** let a Spec package carry its own design ([f2688bd](https://github.com/buenhyden/buenhyden.github.io/commit/f2688bd7c8b8a6a70120a247aef6f50bb3927bf4))
+* **harness:** adopt 2027.01.3 common harness standards in Node ESM ([d547442](https://github.com/buenhyden/buenhyden.github.io/commit/d547442b44ec852cec36cc20e3b269fe0d761c73))
+* **harness:** adopt 2027.01.3 common harness standards in Node ESM ([f5aab75](https://github.com/buenhyden/buenhyden.github.io/commit/f5aab755e7ba0573c82431fd698a52abaf0f717d))
+* **skills:** promote request-codification-review skill to active ([132a31c](https://github.com/buenhyden/buenhyden.github.io/commit/132a31c3f815a3e21d67842cd12635e6f6ca1c26))
+* **workspace:** harden Windows portability, hooks and policy sync ([7ec2596](https://github.com/buenhyden/buenhyden.github.io/commit/7ec25961114bb07aa4bcbce1417ecc25c1568e40))
+
+
+### Bug Fixes
+
+* **agents:** address code review findings on handoffs, audits, and tests ([7d3afa9](https://github.com/buenhyden/buenhyden.github.io/commit/7d3afa90dcd67fa7387c5960528db35fc4af3064))
+* **agents:** allow benign shell globs and symlinked roots in guards ([ea61bb9](https://github.com/buenhyden/buenhyden.github.io/commit/ea61bb90ef17bc8d0f86558754cb62fe6029b0c5))
+* **agents:** unify forbidden surface SSOT and harden hook checks ([199ac88](https://github.com/buenhyden/buenhyden.github.io/commit/199ac88c331b02a3328002c912d6c3a31363d691))
+* **ci:** harden audit gates, ci permissions, contract tests and risk list ([93100ee](https://github.com/buenhyden/buenhyden.github.io/commit/93100eedc1c40c40394b0cb8ac53d94208deff3b))
+* **ci:** run SHA-256-pinned security scanners under actions/* allowlist ([05fef1e](https://github.com/buenhyden/buenhyden.github.io/commit/05fef1ed609ef21cddc2e1f36c591ef37adb315e))
+* **codex:** walk cwd strictly in Windows hook bootstrap and add tests ([3d8bf70](https://github.com/buenhyden/buenhyden.github.io/commit/3d8bf70544edfd8d9d5d877b07bf2acbd308852b))
+* **docs:** bridge retired states across merged lifecycle history ([bc0ff5e](https://github.com/buenhyden/buenhyden.github.io/commit/bc0ff5ecc3d7daed81edff0ec43916b7008ed70b))
+* **runtime:** harden Codex Windows hook, boundary check and review fixes ([0f122b1](https://github.com/buenhyden/buenhyden.github.io/commit/0f122b184b7ab24dff4ce03a8fc2bace4945b26f))
+
 ## [0.25.0](https://github.com/buenhyden/buenhyden.github.io/compare/buenhyden.github.io-v0.24.1...buenhyden.github.io-v0.25.0) (2026-12-31)
 
 

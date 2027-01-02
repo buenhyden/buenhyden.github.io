@@ -3,11 +3,11 @@ name: "component-patterns"
 description: "Frontend component composition and state patterns for the `fullstack-website` harness. Use when designing or changing frontend components or their state."
 metadata:
   title: "Component Patterns"
-  version: "1.6.4"
+  version: "1.6.5"
   type: "governance/skill"
   status: "active"
   owner: "doc-governor"
-  updated: "2026-12-22"
+  updated: "2027-01-01"
   artifact_id: "GOV-SKILL-COMPONENT-PATTERNS"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 ### When to Use
 
-This shared skill contract owns the `component-patterns` procedure. `.claude/skills/component-patterns` is a symlink to this folder, so this file is the only body and no provider copy exists.
+This shared skill contract owns the `component-patterns` procedure. `.claude/skills/component-patterns` is a rendered mirror generated from this folder by [materialize-skill-provider-links.mjs](../../../scripts/setup/materialize-skill-provider-links.mjs) without symlinks; never edit the mirror directly.
 
 - **Agents**: Agents routed to this Skill.
 - **Paths**: `.agents/skills/component-patterns/SKILL.md`

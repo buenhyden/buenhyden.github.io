@@ -19,7 +19,6 @@ const BLOCK =
 // The area of a document decides the folder of its pictures.
 const HOMES = {
   "docs/00.workspace/": "docs/00.workspace/02.architecture",
-  "docs/02.architecture/": "docs/02.architecture",
 };
 // The type of a diagram decides its section; the headings are those of the
 // architecture description templates.
@@ -29,12 +28,6 @@ const SECTIONS = {
     architecture: "구성 요소와 인터페이스",
     process: "실행·수명주기 관점",
     recovery: "실행·수명주기 관점",
-  },
-  "docs/02.architecture/01.descriptions/": {
-    context: "설계 대상과 제품 경계",
-    architecture: "컴포넌트 및 데이터 흐름",
-    process: "컴포넌트 및 데이터 흐름",
-    recovery: "배포·운영 토폴로지",
   },
 };
 const TYPES = ["context", "architecture", "process", "recovery"];
