@@ -1,4 +1,4 @@
-import { lstatSync, readdirSync } from "node:fs";
+import { statSync, readdirSync } from "node:fs";
 import { lstat, readdir, realpath } from "node:fs/promises";
 import { isAbsolute, join, posix, relative, sep } from "node:path";
 
@@ -92,9 +92,13 @@ const PHYSICAL_WALK_SKIP_DIRS = new Set([
   ".next",
   "out",
   ".workspace",
-  ".worktrees",
+  ".workspace-tmp",
   ".workspace-memory",
   ".workspace-sessions",
+  ".worktrees",
+  "coverage",
+  "playwright-report",
+  "test-results",
   "public",
 ]);
 
@@ -138,14 +142,17 @@ export function findPhysicalForbiddenAgentSurfaces(repoRoot) {
       }
       if (
         entry.isDirectory() &&
-        !(relativeDir === "" && PHYSICAL_WALK_SKIP_DIRS.has(entry.name)) &&
+        !(
+          relativeDir === "" &&
+          PHYSICAL_WALK_SKIP_DIRS.has(entry.name.toLowerCase())
+        ) &&
         !(entry.name === "node_modules" || entry.name === ".git")
       ) {
         walk(join(absoluteDir, entry.name), rel);
       }
     }
   };
-  if (lstatSync(repoRoot, { throwIfNoEntry: false })?.isDirectory()) {
+  if (statSync(repoRoot, { throwIfNoEntry: false })?.isDirectory()) {
     walk(repoRoot, "");
   }
   return hits.sort();

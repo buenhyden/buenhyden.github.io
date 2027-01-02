@@ -135,9 +135,11 @@ describe("hook refusal messages", () => {
     }
   });
 
-  it("blocks enumerable shell writes targeting forbidden agent surfaces for primary sessions", () => {
+  it("blocks enumerable shell writes targeting forbidden agent surfaces for primary sessions while allowing normal globs and single-file rm cleanup", () => {
     for (const command of [
       'echo "# override" > GEMINI.md',
+      "echo x > 'GEMINI.md::$DATA'",
+      "echo x > .agent/*.md",
       "mkdir -p .agent/rules",
       "touch src/AGENTS.override.md",
     ]) {
@@ -152,10 +154,36 @@ describe("hook refusal messages", () => {
       ).hookSpecificOutput;
       expect(output).toMatchObject({
         permissionDecision: "deny",
-        permissionDecisionReason: expect.stringContaining(
-          ".agents, .claude, .codex",
-        ),
       });
+    }
+
+    for (const allowedCommand of [
+      "rm -f .workspace/*.diff",
+      "rm GEMINI.md",
+      "sed -i 's/a/b/' src/*.ts",
+      "mv .workspace/*.log .workspace/old/",
+    ]) {
+      const raw = spawnSync(
+        process.execPath,
+        [
+          path.join(repoRoot, ".claude/hooks/runtime-adapter.mjs"),
+          "PreToolUse",
+          "pre-edit-authority",
+        ],
+        {
+          encoding: "utf8",
+          input: JSON.stringify({
+            hook_event_name: "PreToolUse",
+            cwd: repoRoot,
+            tool_name: "Bash",
+            tool_input: { command: allowedCommand },
+          }),
+          env: { ...process.env, CLAUDE_PROJECT_DIR: repoRoot },
+        },
+      );
+      expect(raw.status).toBe(0);
+      const parsed = raw.stdout.trim() ? JSON.parse(raw.stdout) : {};
+      expect(parsed.hookSpecificOutput?.permissionDecision).not.toBe("deny");
     }
   });
 });

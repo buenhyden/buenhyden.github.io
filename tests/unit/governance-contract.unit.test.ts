@@ -385,10 +385,17 @@ describe("Governance contracts", () => {
       mkdirSync(path.join(fakeRoot, ".agents"), { recursive: true });
       mkdirSync(path.join(fakeRoot, ".agent"), { recursive: true });
       mkdirSync(path.join(fakeRoot, "src", ".cursor"), { recursive: true });
+      mkdirSync(path.join(fakeRoot, ".workspace-tmp", "scratch"), {
+        recursive: true,
+      });
       writeFileSync(path.join(fakeRoot, "codex.md"), "# Legacy\n");
       writeFileSync(
         path.join(fakeRoot, "src", "AGENTS.override.md"),
         "# Nested\n",
+      );
+      writeFileSync(
+        path.join(fakeRoot, ".workspace-tmp", "scratch", "GEMINI.md"),
+        "# Ignored scratch\n",
       );
       const findings = await validateSharedAuthoritySurface({
         repoRoot: fakeRoot,
@@ -413,6 +420,10 @@ describe("Governance contracts", () => {
           }),
         ]),
       );
+      // Scratch artifacts inside .workspace-tmp/ must not produce false positives.
+      expect(
+        findings.some((finding) => finding.path.startsWith(".workspace-tmp")),
+      ).toBe(false);
     } finally {
       rmSync(fakeRoot, { recursive: true, force: true });
     }
