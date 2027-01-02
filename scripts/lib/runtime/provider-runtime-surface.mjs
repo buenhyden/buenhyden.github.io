@@ -51,10 +51,30 @@ export async function lstatIfPresent(absolutePath) {
   }
 }
 
+export const RETIRED_PROVIDER_SURFACES = Object.freeze([
+  "docs/00.agent-governance",
+  "docs/02.architecture",
+  ".agent",
+  ".gemini",
+  ".cursor",
+  ".windsurf",
+  "GEMINI.md",
+  "AGENTS.override.md",
+  "CLAUDE.local.md",
+  "CODEX.md",
+]);
+
+export const FORBIDDEN_AGENT_INSTRUCTION_FILES = Object.freeze([
+  "GEMINI.md",
+  "AGENTS.override.md",
+  "CLAUDE.local.md",
+  "CODEX.md",
+]);
+
 export async function validateSharedAuthoritySurface({ repoRoot }) {
   const findings = [];
   const add = (code, path, message) => findings.push({ code, path, message });
-  for (const retired of ["docs/00.agent-governance", ".gemini", "GEMINI.md"]) {
+  for (const retired of RETIRED_PROVIDER_SURFACES) {
     if (await lstatIfPresent(join(repoRoot, retired))) {
       add(
         "RETIRED_PROVIDER_SURFACE",

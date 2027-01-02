@@ -66,4 +66,35 @@ describe("repository boundary validator", () => {
       rmSync(repoRoot, { recursive: true, force: true });
     }
   });
+
+  it("blocks forbidden legacy agent directories and non-allowed instruction markdown files", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "boundary-agent-layout-"));
+    try {
+      initRepo(repoRoot);
+      mkdirSync(join(repoRoot, ".agent", "rules"), { recursive: true });
+      mkdirSync(join(repoRoot, "src"), { recursive: true });
+      writeFileSync(join(repoRoot, ".agent", "rules", "old.md"), "# Old\n");
+      writeFileSync(join(repoRoot, "GEMINI.md"), "# Legacy\n");
+      writeFileSync(
+        join(repoRoot, "src", "AGENTS.override.md"),
+        "# Override\n",
+      );
+      execFileSync("git", ["add", "src/AGENTS.override.md"], { cwd: repoRoot });
+
+      const result = auditRepositoryBoundary({ repoRoot });
+      expect(result.findings).toEqual(
+        expect.arrayContaining([
+          expect.stringContaining(".agent\tretired or forbidden agent surface"),
+          expect.stringContaining(
+            "GEMINI.md\tretired or forbidden agent surface",
+          ),
+          expect.stringContaining(
+            "src/AGENTS.override.md\tretired or forbidden agent surface",
+          ),
+        ]),
+      );
+    } finally {
+      rmSync(repoRoot, { recursive: true, force: true });
+    }
+  });
 });

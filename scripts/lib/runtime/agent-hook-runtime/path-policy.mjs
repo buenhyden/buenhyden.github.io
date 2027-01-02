@@ -90,6 +90,18 @@ function protectedRelativePath(relativePath, flavor) {
   );
 }
 
+const FORBIDDEN_AGENT_DIR_PREFIX =
+  /^(?:\.agent|\.gemini|\.cursor|\.windsurf|docs\/00\.agent-governance|docs\/02\.architecture)(?:\/|$)/iu;
+const FORBIDDEN_AGENT_INSTRUCTION_BASENAME =
+  /^(?:gemini\.md|agents\.override\.md|claude\.local\.md|codex\.md)$/iu;
+
+function forbiddenAgentSurface(relativePath) {
+  const canonical = canonicalRelativePath(relativePath);
+  if (FORBIDDEN_AGENT_DIR_PREFIX.test(canonical)) return true;
+  const basename = path.posix.basename(canonical);
+  return FORBIDDEN_AGENT_INSTRUCTION_BASENAME.test(basename);
+}
+
 function physicalPathSupported(flavor) {
   return (
     (flavor === "posix" && process.platform !== "win32") ||
@@ -303,6 +315,21 @@ export function classifyWritePolicy({
       outcome: "deny",
       code: "WRITE_BLOCKED",
       message: "Write target is blocked by shared path safety policy.",
+    };
+  }
+  if (
+    classifications.some(
+      (entry) =>
+        forbiddenAgentSurface(entry.relativePath) ||
+        (entry.physicalRelativePath !== undefined &&
+          forbiddenAgentSurface(entry.physicalRelativePath)),
+    )
+  ) {
+    return {
+      outcome: "deny",
+      code: "WRITE_BLOCKED",
+      message:
+        "Write target is a retired or forbidden agent surface; keep agent configuration under .agents, .claude, .codex and AGENTS.md/CLAUDE.md only.",
     };
   }
   if (declarationDenies(roleAuthority, classifications)) {

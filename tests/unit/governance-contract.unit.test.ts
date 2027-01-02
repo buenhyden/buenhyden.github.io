@@ -15,8 +15,12 @@ import {
 } from "../../scripts/lib/docs/common-document-contract.mjs";
 import { validateDocumentAgainstProfile } from "../../scripts/lib/docs/document-body-contract.mjs";
 import { profileAt } from "../../scripts/lib/docs/package-form.mjs";
+import { classifyWritePolicy } from "../../scripts/lib/runtime/agent-hook-runtime.mjs";
 import { validateRoleCatalog } from "../../scripts/lib/runtime/agent-runtime-catalog.mjs";
-import { codexWindowsHookCommand } from "../../scripts/lib/runtime/provider-runtime-surface.mjs";
+import {
+  codexWindowsHookCommand,
+  validateSharedAuthoritySurface,
+} from "../../scripts/lib/runtime/provider-runtime-surface.mjs";
 
 const registry = JSON.parse(
   readFileSync(".agents/roles/model-routing-registry.json", "utf8"),
@@ -305,5 +309,71 @@ describe("Governance contracts", () => {
         decision: { behavior: "deny" },
       },
     });
+  });
+
+  it("blocks writes and physical presence of forbidden agent directories and instruction files", async () => {
+    const fakeRoot = mkdtempSync(path.join(tmpdir(), "agent-surface-guard-"));
+    try {
+      for (const forbidden of [
+        ".agent/rules/old.md",
+        ".gemini/settings.json",
+        ".cursor/rules/r.md",
+        ".windsurf/rules/r.md",
+        "docs/02.architecture/old.md",
+        "GEMINI.md",
+        "src/AGENTS.override.md",
+        "CLAUDE.local.md",
+        "CODEX.md",
+      ]) {
+        const decision = classifyWritePolicy({
+          allowSyntheticWorkspace: true,
+          cwd: fakeRoot,
+          paths: [forbidden],
+          roleAuthority: undefined,
+          workspaceRoot: fakeRoot,
+        });
+        expect(decision.outcome).toBe("deny");
+        expect(decision.code).toBe("WRITE_BLOCKED");
+        expect(decision.message).toContain(".agents, .claude, .codex");
+      }
+
+      for (const allowed of [
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".agents/rules/antigravity-workspace.md",
+        ".claude/settings.json",
+        ".codex/config.toml",
+      ]) {
+        const decision = classifyWritePolicy({
+          allowSyntheticWorkspace: true,
+          cwd: fakeRoot,
+          paths: [allowed],
+          roleAuthority: undefined,
+          workspaceRoot: fakeRoot,
+        });
+        expect(decision.outcome).toBe("allow");
+      }
+
+      mkdirSync(path.join(fakeRoot, ".agents"), { recursive: true });
+      mkdirSync(path.join(fakeRoot, ".agent"), { recursive: true });
+      writeFileSync(path.join(fakeRoot, "CODEX.md"), "# Legacy\n");
+      const findings = await validateSharedAuthoritySurface({
+        repoRoot: fakeRoot,
+      });
+      expect(findings).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            code: "RETIRED_PROVIDER_SURFACE",
+            path: ".agent",
+          }),
+          expect.objectContaining({
+            code: "RETIRED_PROVIDER_SURFACE",
+            path: "CODEX.md",
+          }),
+        ]),
+      );
+    } finally {
+      rmSync(fakeRoot, { recursive: true, force: true });
+    }
   });
 });
