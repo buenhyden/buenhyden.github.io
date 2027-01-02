@@ -31,6 +31,8 @@ import { classifyWritePolicy } from "./path-policy.mjs";
 import { isForbiddenAgentSurface } from "../provider-runtime-surface.mjs";
 import { postEditFindings } from "./post-edit-check.mjs";
 import { extractShellWriteTargets } from "./shell-write-targets.mjs";
+import { cleanWorkspaceTmp } from "../../../ops/clean-workspace-tmp.mjs";
+import { resolveRuntimeRoot } from "../workspace-layout.mjs";
 
 // These access classes narrow what a Role may write. Removal, opaque-launcher
 // and secret-exposure checks run first for every caller; other command safety
@@ -499,9 +501,18 @@ function questionBudget(workspaceRoot) {
         "utf8",
       ),
     );
+    const clarification = policy?.clarification;
+    if (
+      clarification?.unlimited_per_request === true ||
+      (clarification?.unlimited_per_request !== false &&
+        clarification?.max_questions_per_task === null &&
+        clarification?.max_questions_per_request === null)
+    ) {
+      return Number.POSITIVE_INFINITY;
+    }
     const max =
-      policy?.clarification?.max_questions_per_task ??
-      policy?.clarification?.max_questions_per_request;
+      clarification?.max_questions_per_task ??
+      clarification?.max_questions_per_request;
     return Number.isInteger(max) && max >= 0 ? max : DEFAULT_QUESTION_BUDGET;
   } catch {
     return DEFAULT_QUESTION_BUDGET;
@@ -541,7 +552,10 @@ function questionBudgetDecision({ envelope, workspaceRoot }) {
     return {
       outcome: "allow",
       code: "QUESTION_BUDGET",
-      message: `Question ${result.count} of ${max} for this ${result.scope ?? "request"}.`,
+      message:
+        max === Number.POSITIVE_INFINITY
+          ? `Question ${result.count} (unlimited per request) for this ${result.scope ?? "request"}.`
+          : `Question ${result.count} of ${max} for this ${result.scope ?? "request"}.`,
     };
   return {
     outcome: "deny",
@@ -680,6 +694,19 @@ function captureHandler(kind) {
           });
         } catch {
           // the ledger keeps the reservation
+        }
+      }
+      if (kind === "stop") {
+        // Best-effort cleanup of session-owned `.workspace-tmp/` under canonical root W on Stop.
+        try {
+          if (envelope.capture.sessionId) {
+            cleanWorkspaceTmp({
+              repoRoot: resolveRuntimeRoot(workspaceRoot),
+              sessionId: envelope.capture.sessionId,
+            });
+          }
+        } catch {
+          // Cleanup is best-effort and never breaks turn-capture observation.
         }
       }
       if (kind !== "prompt") return decision;

@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { statSync } from "node:fs";
+import { lstatSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { sanitizedGitEnv } from "../../git/git-env.mjs";
 
@@ -38,8 +38,37 @@ function ignoredByGit(workspaceRoot, files) {
   return new Set((child.stdout ?? "").split("\0"));
 }
 
-/** What Oxfmt and Oxlint say about the files one edit wrote, or an empty string. */
-export function postEditFindings({ cwd, paths, workspaceRoot }) {
+/**
+ * What Oxfmt and Oxlint say about the files one edit wrote, or an empty string.
+ * Default mode is read-only advisory (`oxfmt --check`); set `autoFormat: true`
+ * or `POST_EDIT_AUTOFORMAT=1` to opt into formatting edited files in place.
+ */
+function isSafeWorkspaceFile(realWorkspaceRoot, candidatePath) {
+  const stat = lstatSync(candidatePath, { throwIfNoEntry: false });
+  if (!stat || stat.isSymbolicLink() || !stat.isFile()) return false;
+  try {
+    const realFile = realpathSync(candidatePath);
+    const rel = path.relative(realWorkspaceRoot, realFile);
+    if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) return false;
+    const segments = rel.split(/[\\/]/u);
+    return !segments.includes(".git");
+  } catch {
+    return false;
+  }
+}
+
+export function postEditFindings({
+  cwd,
+  paths,
+  workspaceRoot,
+  autoFormat = process.env.POST_EDIT_AUTOFORMAT === "1",
+}) {
+  let realWorkspaceRoot;
+  try {
+    realWorkspaceRoot = realpathSync(path.resolve(workspaceRoot));
+  } catch {
+    return "";
+  }
   const edited = paths
     .filter((file) => typeof file === "string")
     .map((file) =>
@@ -50,9 +79,7 @@ export function postEditFindings({ cwd, paths, workspaceRoot }) {
         file !== "" &&
         !file.startsWith("..") &&
         !path.isAbsolute(file) &&
-        statSync(path.join(workspaceRoot, file), {
-          throwIfNoEntry: false,
-        })?.isFile(),
+        isSafeWorkspaceFile(realWorkspaceRoot, path.join(workspaceRoot, file)),
     )
     .map((file) => `./${file.replaceAll("\\", "/")}`);
   if (edited.length === 0) return "";
@@ -61,10 +88,16 @@ export function postEditFindings({ cwd, paths, workspaceRoot }) {
   if (files.length === 0) return "";
   const quiet = "--no-error-on-unmatched-pattern";
   const findings = [];
-  if (run(workspaceRoot, "oxfmt", ["--check", quiet, ...files]))
+  if (autoFormat) {
+    const formatted = run(workspaceRoot, "oxfmt", [quiet, ...files]);
+    if (formatted) {
+      findings.push(`Oxfmt auto-format output:\n${formatted}`);
+    }
+  } else if (run(workspaceRoot, "oxfmt", ["--check", quiet, ...files])) {
     findings.push(
       `Oxfmt: ${files.join(", ")} is not formatted. Run \`npm run format\` before committing.`,
     );
+  }
   const code = files.filter((file) => CODE.test(file));
   if (code.length > 0) {
     const lint = run(workspaceRoot, "oxlint", ["-f", "unix", quiet, ...code]);

@@ -42,15 +42,15 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 Authority:
 
-| Path                                                | Purpose                                                    |
-| :-------------------------------------------------- | :--------------------------------------------------------- |
-| [governance/](./governance/README.md)               | 에이전트 실행 정책과 런타임 연결 계약                      |
-| [워크스페이스 기준](../docs/00.workspace/README.md) | 사람·에이전트 공통 업무 기준: SDLC·변경·승인·Git·문서·품질 |
-| [roles/](./roles/README.md)                         | 역할 책임과 인계, 모델·추론 설정의 레지스트리              |
-| [skills/](./skills/README.md)                       | 공통 Skill 구성원과 재사용 절차                            |
-| [knowledge/](./knowledge/README.md)                 | 저장소 지도와 Repository Vocabulary                        |
-| [prompts/](./prompts/README.md)                     | 재사용 프롬프트의 입력·출력·검증 계약                      |
-| [evaluations/](./evaluations/README.md)             | 대표 행동 평가 증거(런타임 권한 아님, 현재 비어 있음)      |
+| Path                                                | Purpose                                                                          |
+| :-------------------------------------------------- | :------------------------------------------------------------------------------- |
+| [governance/](./governance/README.md)               | 에이전트 실행 정책과 런타임 연결 계약                                            |
+| [워크스페이스 기준](../docs/00.workspace/README.md) | 사람·에이전트 공통 업무 기준: SDLC·변경·승인·Git·문서·품질                       |
+| [roles/](./roles/README.md)                         | 역할 책임과 인계, 모델·추론 설정의 레지스트리                                    |
+| [skills/](./skills/README.md)                       | 공통 Skill 구성원과 재사용 절차                                                  |
+| [knowledge/](./knowledge/README.md)                 | 저장소 지도와 Repository Vocabulary                                              |
+| [prompts/](./prompts/README.md)                     | 재사용 프롬프트의 입력·출력·검증 계약                                            |
+| [evaluations/](./evaluations/README.md)             | 결정론적 골든 데이터셋(`golden-dataset.json`)과 행동 평가 증거(런타임 권한 아님) |
 
 Native Projections and Configuration:
 

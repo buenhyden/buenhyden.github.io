@@ -14,7 +14,10 @@ const today = Date.parse("2026-12-31T09:00:00Z");
 const commit = "a".repeat(40);
 const later = "b".repeat(40);
 let root = "";
-const file = () => path.join(root, ".workspace", "template-feedback.json");
+const file = () =>
+  path.join(root, ".workspace-memory", "template-feedback.json");
+const legacyFile = () =>
+  path.join(root, ".workspace", "template-feedback.json");
 const write = (record) => {
   fs.mkdirSync(path.dirname(file()), { recursive: true });
   fs.writeFileSync(file(), JSON.stringify(record));
@@ -102,5 +105,25 @@ describe("template feedback reminder", () => {
           today,
         ),
       ).toThrow(/owner\/name/);
+  });
+
+  it("reads legacy .workspace/template-feedback.json as fallback until migrated", () => {
+    fs.mkdirSync(path.dirname(legacyFile()), { recursive: true });
+    fs.writeFileSync(
+      legacyFile(),
+      JSON.stringify({
+        enabled: true,
+        repository: "owner/name",
+        reported: "2026-12-01",
+        commit,
+      }),
+    );
+    expect(readTemplateFeedback(root, today)).toMatchObject({
+      enabled: true,
+      repository: "owner/name",
+      reported: "2026-12-01",
+    });
+    recordTemplateFeedback(root, later, today);
+    expect(fs.existsSync(file())).toBe(true);
   });
 });

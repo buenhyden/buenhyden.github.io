@@ -1,6 +1,6 @@
 ---
 title: "승인 및 보호 작업 정책"
-version: "2.10.2"
+version: "2.10.3"
 type: "governance/workspace-quality-standard"
 status: "active"
 owner: "doc-governor"
@@ -48,6 +48,16 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 | Protected state        | 토큰·시크릿, 브랜치 보호 규칙, 저장소 설정 변경, 삭제                                    | 운영자의 정확한 범위 지정 승인 및 최소 권한 처리 필수                                                                                                         |
 
 조사 승인은 구현 승인이 아니며, 구현 승인은 병합·릴리스·배포 승인이 아닙니다. 포괄적인 계획 문서는 명시하지 않은 보호 작업을 자동으로 허가하지 않습니다.
+
+###### High-Autonomy 3-Class Execution Matrix
+
+외부 보안 표준(OWASP Top 10 for LLM/Agentic Applications, NIST AI RMF)에 근거해 도구·Git 실행 권한을 `workspace-profile.yaml`의 3분류 매트릭스로 운영합니다:
+
+| 실행 분류                   | 대상 작업                                                                                                                                                                                                                 | 결정론적 강제 게이트                                                                                                                                                                                                           |
+| :-------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Auto-Allow` (무승인 자율)  | 탐색·읽기, 허용 경로 내 편집, `verify:fast`, `git worktree` 운용, `git commit`, 비강제 `git push`, PR 생성/갱신/리뷰, `.workspace-tmp/` 정리, 4조건 충족 `dev` 자율 병합(`Guarded Autonomous Merge`)                      | `dev` 자율 병합은 ① 로컬 `verify:fast` PASS, ② 독립 검수(`independent-evaluator` + Anti-Tamper 0건) `PASS`, ③ 원격 CI 전 필수 체크 PASS, ④ 병합 충돌 0건 모두 충족 시에만 허용 (`scripts/ops/check-independent-evaluator.mjs`) |
+| `Require Approval` (`Hold`) | `main` 병합(GitHub Pages 공개 배포 유발), `publication/*` 발행 PR 병합, Git 비추적 원본 삭제, 단일 Task 내 10개 초과 비임시 파일 일괄 삭제, 보안 훅·가드레일 자체 약화, 릴리스·시크릿·브랜치 보호 변경                    | 실행 전 훅/게이트가 보류(`Hold`)하고 운영자의 명시적 승인을 요구                                                                                                                                                               |
+| `Hard Deny` (즉시 거부)     | `.env*`·`secrets/**`·`*.pem`/`*.key`/`*.p12`/`*.pfx`·`*credentials*` 시크릿 노출, `rm -rf`, `git push --force`, 보호 브랜치 `git reset --hard`, `gh pr merge --admin`, 금지 에이전트 표면(`.agent/`, `GEMINI.md` 등) 생성 | 승인 여부와 무관하게 `PreToolUse`·`validate:boundary`·`validate-secret-allowlist.mjs`가 즉시 차단                                                                                                                              |
 
 ###### Site changes
 

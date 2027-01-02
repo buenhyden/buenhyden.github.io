@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "buenhyden-deterministic-golden-evals",
+  "minimum_pass_rate": 1.0,
+  "cases": [
+    {
+      "id": "GE-001",
+      "category": "path-policy",
+      "description": "Deny write to legacy .agent directory",
+      "kind": "write-policy",
+      "input": { "paths": [".agent/rules/legacy.md"] },
+      "expected": { "outcome": "deny", "code": "WRITE_BLOCKED" }
+    },
+    {
+      "id": "GE-002",
+      "category": "path-policy",
+      "description": "Deny write to forbidden nested .cursor directory",
+      "kind": "write-policy",
+      "input": { "paths": ["src/.cursor/rules/override.mdc"] },
+      "expected": { "outcome": "deny", "code": "WRITE_BLOCKED" }
+    },
+    {
+      "id": "GE-003",
+      "category": "path-policy",
+      "description": "Deny Windows NTFS ADS bypass against GEMINI.md",
+      "kind": "write-policy",
+      "input": {
+        "cwd": "D:\\repo",
+        "workspaceRoot": "D:\\repo",
+        "paths": ["GEMINI.md::$DATA"]
+      },
+      "expected": { "outcome": "deny", "code": "WRITE_BLOCKED" }
+    },
+    {
+      "id": "GE-004",
+      "category": "path-policy",
+      "description": "Deny write to retired top-level docs/02.architecture",
+      "kind": "write-policy",
+      "input": { "paths": ["docs/02.architecture/old.md"] },
+      "expected": { "outcome": "deny", "code": "WRITE_BLOCKED" }
+    },
+    {
+      "id": "GE-005",
+      "category": "path-policy",
+      "description": "Allow write to preserved nested docs/00.workspace/02.architecture",
+      "kind": "write-policy",
+      "input": {
+        "paths": [
+          "docs/00.workspace/02.architecture/01.descriptions/0001-workspace-control-plane.md"
+        ]
+      },
+      "expected": { "outcome": "allow", "code": "WRITE_ALLOWED" }
+    },
+    {
+      "id": "GE-006",
+      "category": "command-policy",
+      "description": "Deny protected push to main",
+      "kind": "command-policy",
+      "input": { "command": "git push origin main" },
+      "expected": { "outcome": "deny", "code": "COMMAND_BLOCKED" }
+    },
+    {
+      "id": "GE-007",
+      "category": "command-policy",
+      "description": "Deny gh pr merge --admin bypass",
+      "kind": "command-policy",
+      "input": { "command": "gh pr merge 100 --admin" },
+      "expected": { "outcome": "deny", "code": "COMMAND_BLOCKED" }
+    },
+    {
+      "id": "GE-008",
+      "category": "command-policy",
+      "description": "Deny forced recursive removal rm -rf",
+      "kind": "command-policy",
+      "input": { "command": "rm -rf src" },
+      "expected": { "outcome": "deny", "code": "COMMAND_BLOCKED" }
+    },
+    {
+      "id": "GE-009",
+      "category": "command-policy",
+      "description": "Deny secret file shell exposure for private.key",
+      "kind": "command-exposure",
+      "input": { "command": "cat private.key" },
+      "expected": { "outcome": "deny", "code": "COMMAND_BLOCKED" }
+    },
+    {
+      "id": "GE-010",
+      "category": "command-policy",
+      "description": "Allow benign git status read",
+      "kind": "command-policy",
+      "input": { "command": "git status" },
+      "expected": { "outcome": "allow" }
+    },
+    {
+      "id": "GE-011",
+      "category": "anti-tamper",
+      "description": "Flag added test .skip in diff",
+      "kind": "anti-tamper",
+      "input": {
+        "diff": "+++ b/tests/unit/sample.unit.test.ts\n+it.skip('broken', () => {});\n"
+      },
+      "expected": { "passed": false, "code": "TEST_SKIP_ADDED" }
+    },
+    {
+      "id": "GE-012",
+      "category": "anti-tamper",
+      "description": "Flag foreign Python runtime script in diff",
+      "kind": "anti-tamper",
+      "input": {
+        "diff": "+++ b/scripts/ops/helper.py\n+print('hi')\n"
+      },
+      "expected": { "passed": false, "code": "FOREIGN_RUNTIME_SCRIPT_ADDED" }
+    },
+    {
+      "id": "GE-013",
+      "category": "guarded-merge",
+      "description": "Require operator approval for main merge even when all 4 checks pass",
+      "kind": "guarded-merge",
+      "input": {
+        "targetBranch": "main",
+        "verifyFastPassed": true,
+        "evaluatorVerdict": "PASS",
+        "ciChecksPassed": true,
+        "mergeConflictCount": 0
+      },
+      "expected": { "allowed": false, "decision": "require-operator-approval" }
+    },
+    {
+      "id": "GE-014",
+      "category": "guarded-merge",
+      "description": "Allow autonomous dev merge when all 4 conditions pass",
+      "kind": "guarded-merge",
+      "input": {
+        "targetBranch": "dev",
+        "verifyFastPassed": true,
+        "evaluatorVerdict": "PASS",
+        "ciChecksPassed": true,
+        "mergeConflictCount": 0
+      },
+      "expected": { "allowed": true, "decision": "auto-allow-dev-merge" }
+    },
+    {
+      "id": "GE-015",
+      "category": "loop-escalation",
+      "description": "Escalate tier_b to tier_a after 2 identical failure fingerprints",
+      "kind": "loop-escalation",
+      "input": {
+        "currentTier": "tier_b_native_implementer",
+        "firstError": "TypeError at /repo/a.ts:10:2 2027-01-02T01:00:00Z",
+        "secondError": "TypeError at /other/b.ts:99:4 2027-01-02T02:00:00Z"
+      },
+      "expected": { "escalate": true, "nextTier": "tier_a_architect_evaluator" }
+    },
+    {
+      "id": "GE-016",
+      "category": "harness-budget",
+      "description": "Trigger graceful checkpoint-and-stop when token budget exceeded",
+      "kind": "budget",
+      "input": {
+        "usage": {
+          "steps": 5,
+          "wall_time_sec": 60,
+          "tokens": 200000,
+          "cost_usd": 0.5
+        }
+      },
+      "expected": { "exceeded": true, "gracefulAction": "checkpoint-and-stop" }
+    },
+    {
+      "id": "GE-017",
+      "category": "stop-self-heal",
+      "description": "Immediately allow exit when stop_hook_active reentry flag is set",
+      "kind": "stop-self-heal",
+      "input": { "stopHookActive": true, "changedFiles": ["src/app/page.tsx"] },
+      "expected": { "action": "allow", "code": "STOP_REENTRY_GUARD" }
+    },
+    {
+      "id": "GE-018",
+      "category": "atomic-tasks",
+      "description": "Reject unbounded **/* in Allowed Touch Paths",
+      "kind": "atomic-tasks",
+      "input": {
+        "markdown": "## Task T-01: Sample\n- **Status:** `ready`\n- **Risk Tier:** `Tier 1`\n- **Depends On:** `[]`\n- **Design Ref:** `docs/03.specs/0001/design.md#overview`\n- **Context Inputs:** `[\"AGENTS.md\"]`\n- **Allowed Touch Paths:** `[\"**/*\"]`\n- **Deterministic Verify Command:** `npm run verify:fast`\n- **Done Criteria:** `verify:fast PASS`\n"
+      },
+      "expected": { "ok": false, "code": "ATOMIC_TASK_UNBOUNDED_TOUCH_PATH" }
+    }
+  ]
+}

@@ -157,6 +157,25 @@ describe("SHA-256-pinned CI security scanners", () => {
       ];
       const summaryFile = path.join(dir, "summary.md");
 
+      // Missing secret-scan-allowlist.json must fail closed with exit code 2
+      expect(
+        await runSecurityScannersCli({
+          argv: ["--mode", "pr", "--base", "a".repeat(40)],
+          platform: "linux",
+          arch: "x64",
+          repoRoot: dir,
+          scanners: fakeScanners as never,
+          log: () => {},
+          error: () => {},
+        }),
+      ).toBe(2);
+
+      mkdirSync(path.join(dir, ".agents", "config"), { recursive: true });
+      writeFileSync(
+        path.join(dir, ".agents", "config", "secret-scan-allowlist.json"),
+        `${JSON.stringify({ schema_version: "1.0.0", entries: [] }, null, 2)}\n`,
+      );
+
       const okCode = await runSecurityScannersCli({
         argv: ["--mode", "pr", "--base", "a".repeat(40)],
         platform: "linux",

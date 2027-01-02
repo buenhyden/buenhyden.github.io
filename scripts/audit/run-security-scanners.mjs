@@ -12,6 +12,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { validateSecretAllowlist } from "../validation/validate-secret-allowlist.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
 
@@ -183,6 +184,13 @@ export async function runSecurityScannersCli({
   error = console.error,
 } = {}) {
   const { mode, base } = parseScannerArgs(argv);
+  const allowlistCheck = validateSecretAllowlist({ repoRoot });
+  if (!allowlistCheck.ok) {
+    for (const finding of allowlistCheck.findings) {
+      error(`SECRET_ALLOWLIST: ${finding}`);
+    }
+    return 2;
+  }
   if (platform !== "linux" || arch !== "x64") {
     error(
       `run-security-scanners.mjs pins Linux x64 binaries (current: ${platform}/${arch}).`,

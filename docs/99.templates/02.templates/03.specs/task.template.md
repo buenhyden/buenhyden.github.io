@@ -4,7 +4,7 @@ version: "0.1.0"
 type: "sdlc/task"
 status: "draft"
 owner: "{{OWNER}}"
-updated: "2026-11-22"
+updated: "2027-01-02"
 artifact_id: "{{ARTIFACT_ID}}"
 parent_ids: ["{{PARENT_ID}}"]
 layer: "specs"
@@ -47,6 +47,19 @@ scope:
 <!-- Author prompt: Name the parent Plan, the work unit and the criteria this Task serves, and what it does. -->
 
 {{OBJECTIVE_AND_PARENT}}
+
+<!-- Author prompt: Populate all 8 atomic execution fields below so a single session can execute and verify this Task without unbounded writes (`**/*` is forbidden; validated by `scripts/validation/validate-atomic-tasks.mjs`). -->
+
+| Field                        | Value                     |
+| :--------------------------- | :------------------------ |
+| Status                       | `{{ATOMIC_STATUS}}`       |
+| Risk Tier                    | `{{RISK_TIER}}`           |
+| Depends On                   | `{{DEPENDS_ON}}`          |
+| Design Ref                   | `{{DESIGN_REF}}`          |
+| Context Inputs               | `{{CONTEXT_INPUTS}}`      |
+| Allowed Touch Paths          | `{{ALLOWED_TOUCH_PATHS}}` |
+| Deterministic Verify Command | `{{VERIFY_COMMAND}}`      |
+| Done Criteria                | `{{DONE_CRITERIA}}`       |
 
 #### Execution Log
 
