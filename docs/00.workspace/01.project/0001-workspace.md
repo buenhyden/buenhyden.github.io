@@ -1,10 +1,10 @@
 ---
 title: "워크스페이스 목적 및 경계 정책"
-version: "3.4.1"
+version: "3.4.2"
 type: "governance/workspace-project"
 status: "active"
 owner: "doc-governor"
-updated: "2027-01-02"
+updated: "2027-01-03"
 artifact_id: "WS-PRJ-0001"
 scope:
   subject: "workspace"
@@ -58,7 +58,7 @@ Next.js 사이트 코드, 빌드 시점 설정 스키마와 분류 체계(`confi
 3. `content/`에는 게시된 글과 프로필 페이지(`entries/`, `topics/`, `series/`, `pages/`)만 보관합니다. 초안, 비공개 노트, 원천 자료는 이 저장소에 들어오지 않으며, 모든 문서의 프런트매터는 `config/schemas/*.schema.json`과 `config/taxonomy/*.json`을 통과해야 합니다.
 4. 빌드된 사이트에 영향을 줄 수 있는 모든 변경은 [품질 정책](../04.quality/0002-quality.md)이 지정한 콘텐츠 계약, 초안 차단 가드, 정적 내보내기 검사를 통해 공개 경계를 검증합니다.
 5. [승인 정책](../04.quality/0003-approval.md)이 지정한 승인 없이 배포, 발행, 병합, 릴리스 생성, 토큰 변경을 수행하지 않습니다.
-6. `.workspace/`는 로컬 진단과 미리보기를 위한 Git 무시 임시 영역입니다. 추적되지 않으며 어떤 권한도 부여하지 않고 Task 증거로 삼지 않습니다. 비밀값이나 개인정보는 여기에 저장하지 않습니다.
+6. 런타임 작업공간은 `.workspace-tmp/`(휘발성 임시 파일, 작업 종료 시 폴더 자체 삭제), `.workspace-memory/`(공용 SQLite 메모리·사실·진단), `.workspace-sessions/`(세션 체크포인트·요청 브리프·잠금·트레이스) 3대 Git 무시 폴더로 분리하며, 작업 격리는 `.worktrees/<id>`를 사용합니다. 레거시 `.workspace/` 경로에는 새 파일을 쓰지 않으며, 런타임 영역의 어떤 파일도 승인 권한이나 공식 Task 증거로 삼지 않고 비밀값이나 개인정보를 저장하지 않습니다.
 7. 설정을 점검할 때는 경로와 자격증명 유사 키 이름만 보고하며, 저장된 실제 값은 절대 노출하지 않습니다.
 
 #### 디렉터리 및 책임 경계

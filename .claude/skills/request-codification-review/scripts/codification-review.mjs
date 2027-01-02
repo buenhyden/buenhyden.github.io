@@ -9,6 +9,35 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DAY_MS = 86_400_000;
+export const INSTRUCTION_LINE_BUDGETS = Object.freeze({
+  "AGENTS.md": 120,
+  "CLAUDE.md": 25,
+});
+
+export function auditInstructionBudgets(repoRoot) {
+  const resolvedRoot = path.resolve(repoRoot);
+  const results = [];
+  for (const [fileName, maxLines] of Object.entries(INSTRUCTION_LINE_BUDGETS)) {
+    const abs = path.join(resolvedRoot, fileName);
+    if (!isRealFile(abs)) continue;
+    const lines = fs.readFileSync(abs, "utf8").split(/\r?\n/u).length;
+    results.push({
+      file: fileName,
+      lines,
+      maxLines,
+      withinBudget: lines <= maxLines,
+    });
+  }
+  return results;
+}
+
+export function recommendMergeTarget(layer) {
+  if (layer === "0-token-native-guard")
+    return "scripts/lib/runtime/agent-hook-runtime/";
+  if (layer === "skill-merge-or-new") return ".agents/skills/";
+  if (layer === "governance-policy") return "docs/00.workspace/";
+  return ".agents/rules/antigravity-workspace.md";
+}
 
 function isRealDir(dirPath) {
   const stat = fs.lstatSync(dirPath, { throwIfNoEntry: false });
@@ -132,10 +161,15 @@ export function analyzeCodification({
       (a, b) =>
         b.occurrences - a.occurrences || a.pattern.localeCompare(b.pattern),
     )
-    .map((item) => ({
-      ...item,
-      recommendedLayer: recommendTargetLayer(item.pattern),
-    }));
+    .map((item) => {
+      const recommendedLayer = recommendTargetLayer(item.pattern);
+      return {
+        ...item,
+        recommendedLayer,
+        mergeFirst: true,
+        mergeTarget: recommendMergeTarget(recommendedLayer),
+      };
+    });
 
   const effectiveRuleUsage = Array.isArray(ruleUsage)
     ? ruleUsage
@@ -153,6 +187,8 @@ export function analyzeCodification({
       action: "review-for-prune",
     }));
 
+  const instructionBudgets = auditInstructionBudgets(resolvedRoot);
+
   return {
     briefsScanned: briefFiles.length,
     rulesScanned: effectiveRuleUsage.length,
@@ -160,6 +196,7 @@ export function analyzeCodification({
     staleDays,
     promoted,
     staleRules,
+    instructionBudgets,
   };
 }
 

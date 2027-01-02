@@ -1,10 +1,10 @@
 ---
 title: "실행 환경 정책"
-version: "2.5.3"
+version: "2.6.0"
 type: "governance/workspace-environment-spec"
 status: "active"
 owner: "devops-engineer"
-updated: "2027-01-01"
+updated: "2027-01-03"
 artifact_id: "WS-ENV-0002"
 scope:
   subject: "workspace"
@@ -73,6 +73,14 @@ Python 파일을 처음 추가하는 변경은 `.python-version`과 `pyproject.t
 #### AI Agent 샌드박스 및 권한 경계
 
 지원 공급자는 Claude, Codex, Antigravity 세 가지다([구조 정책](../03.process/0005-architecture.md)).
+본 저장소는 4계층 AI Agent 샌드박스와 3대 런타임 폴더(`.workspace-tmp/`, `.workspace-memory/`, `.workspace-sessions/`)를
+Node 26 ESM 네이티브 코드와 공급자 설정으로 함께 강제한다(`workspace-profile.yaml` `2027.01.23`):
+
+1. **파일시스템 경계(Filesystem Boundary)**: 쓰기 대상은 활성 `.worktrees/<id>`와 승인된 런타임 하위 경로로 제한하며, 워크스페이스 루트 외부(`..`, `~`, 시스템 경로), `.git/config`, 금지 에이전트 표면(`.agent/`, `.gemini/`, `GEMINI.md` 등) 및 심볼릭 링크·NTFS 정션 탈출을 `scripts/lib/runtime/agent-hook-runtime/path-policy.mjs`와 `workspace-layout.mjs`에서 차단한다. 모든 Linked Worktree는 `git rev-parse --git-common-dir` 리졸버로 최상위 공통 루트의 단일 `.workspace-memory/`와 `.workspace-sessions/`를 공유한다.
+2. **네트워크 · 환경변수(`Secret-Blind`) · 프로세스 격리**: 실 시크릿 파일(`.env*`, `.env.example` 제외)과 개인키·자격증명 경로는 `PreToolUse`와 `.claude/settings.json` `deny`로 읽기·노출을 차단하고, `.env.example`로 Secret-Blind 스키마만 공개한다. `.codex/config.toml`은 `sandbox_mode = "workspace-write"` 및 `network_access = false`를 고정한다.
+3. **주문형 샌드박스 도구화(`Sandbox-as-a-Tool`)**: 비신뢰 스크립트나 격리 실행이 필요할 때 `scripts/ops/sandbox-runner.mjs`가 민감 환경변수를 제거한 화이트리스트 환경(`SANDBOX_SECRET_BLIND=1`), 비인가 네트워크 유출 명령 차단(`allowlist-only`), `.workspace-tmp/<session-id>/` 임시 격리 및 종료 시 자동 삭제, OS 격리 백엔드 감지(Linux `bwrap` / Windows 스코프 프로세스)를 적용한다.
+4. **샌드박스 셀프 테스트(`sandbox:check`) 및 비신뢰 입력 오염 격리(Taint Isolation)**: `npm run sandbox:check`(`scripts/validation/validate-sandbox.mjs`)가 4계층 양성·음성 경계를 `verify:fast`와 야간 배치에서 자동 검증한다. 발행 PR 본문이나 외부 데이터 등 비신뢰 입력을 검토할 때는 읽기 전용 Role(`publication-reviewer`, `public-boundary-guard`, `content-package-auditor`)로 권한을 제한하고 쓰기·푸시·하네스 수정을 금지한다. 훅 장애 정책은 `PreToolUse` 보안·샌드박스 `fail-closed`, `PostToolUse` 포맷·관측 `fail-safe-with-stop-gate`로 분리한다(`.agents/config/harness-routing.json`).
+
 읽기 전용 Role은 Claude에서 `Read`, `Glob`, `Grep` 도구만 노출한다. Codex 하위 에이전트는 부모 세션의
 권한을 물려받으므로 읽기 전용 검토는 읽기 전용 부모 세션에서 시작한다. Antigravity는 `.agents/hooks.json`과
 `.agents/agents/`를 발견하고 `scripts/ops/antigravity-hook.mjs`로 공용 훅 코어에 연결하지만, 훅 호출에
@@ -115,6 +123,7 @@ Python 파일을 처음 추가하는 변경은 `.python-version`과 `pyproject.t
 
 ```bash
 node --version
+npm run sandbox:check
 npm run test:workflows
 node scripts/validation/validate-document-profiles.mjs --check
 ```

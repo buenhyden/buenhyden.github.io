@@ -1,22 +1,38 @@
 #!/usr/bin/env node
 /**
- * Anti-Tamper Independent Evaluator & 4-Condition Guarded Autonomous Merge Gate
+ * Anti-Tamper Independent Evaluator & Guarded Autonomous Merge Gate
  * (`scripts/ops/check-independent-evaluator.mjs`).
  *
- * Scans a unified Git diff for confirmation-bias / verification-tampering
- * signals (`.skip`/`.only`, lint suppressions, assertion stripping, foreign
- * runtime scripts) and evaluates the 4-condition Guarded Autonomous Merge gate
- * strictly allowlisted to `dev` while keeping `main`, `publication/*`, and any
- * other non-`dev` target held for explicit operator approval.
+ * Implements:
+ * - Diff & `@babel/parser` AST reward-hacking / anti-tamper audit (Deep Item #17)
+ * - Structured independent evaluator output contract (`VERDICT`, `VIOLATIONS`,
+ *   `ACTIONABLE_FIXES`) (Deep Item #10)
+ * - Guarded Autonomous Merge gate strictly allowlisted to `dev` with fail-closed
+ *   rebase sync check and squash trailer formatting (`Brief-ID`, `Spec-Ref`,
+ *   `Evaluator-Verdict`) (Deep Item #16) while keeping `main` and `publication/*`
+ *   held for operator approval.
  */
+import { parse as parseBabel } from "@babel/parser";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import path from "node:path";
 import { sanitizedGitEnv } from "../lib/git/git-env.mjs";
 
 const TEST_FILE_PATTERN =
   /(?:^|\/)(?:tests\/.+\.[cm]?[jt]sx?|.+\.(?:test|spec)\.[cm]?[jt]sx?)$/u;
+const JS_TS_FILE_PATTERN = /\.[cm]?[jt]sx?$/u;
 const FOREIGN_SCRIPT_EXT = /\.(?:py|rb|go|rs|ps1|bat|cmd)$/iu;
 const SAFE_GIT_REF = /^[A-Za-z0-9._/-]{1,200}$/u;
+const SKIP_CALLEE_PROPS = new Set(["skip", "only", "skipIf", "runIf"]);
+const TEST_RUNNER_NAMES = new Set(["it", "test", "describe"]);
+const DISABLED_TEST_NAMES = new Set([
+  "xit",
+  "xtest",
+  "xdescribe",
+  "fit",
+  "fdescribe",
+]);
+const EQUALITY_MATCHERS = new Set(["toBe", "toEqual", "toStrictEqual"]);
 const TAMPER_PATTERNS = [
   {
     code: "TEST_SKIP_ADDED",
@@ -34,6 +50,298 @@ const TAMPER_PATTERNS = [
     message: "Added unapproved lint or typecheck suppression comment.",
   },
 ];
+
+function walkAst(node, visit) {
+  if (!node || typeof node !== "object") return;
+  visit(node);
+  for (const [key, value] of Object.entries(node)) {
+    if (key === "loc" || key === "start" || key === "end" || key === "tokens")
+      continue;
+    if (Array.isArray(value)) {
+      for (const item of value) walkAst(item, visit);
+    } else if (value && typeof value.type === "string") {
+      walkAst(value, visit);
+    }
+  }
+}
+
+function memberPropertyName(memberNode) {
+  if (!memberNode || memberNode.type !== "MemberExpression") return null;
+  if (!memberNode.computed && memberNode.property?.type === "Identifier") {
+    return memberNode.property.name;
+  }
+  if (memberNode.computed && memberNode.property?.type === "StringLiteral") {
+    return memberNode.property.value;
+  }
+  return null;
+}
+
+function rootCalleeIdentifier(node) {
+  let cursor = node;
+  while (cursor) {
+    if (cursor.type === "Identifier") return cursor.name;
+    if (cursor.type === "MemberExpression") {
+      cursor = cursor.object;
+      continue;
+    }
+    if (cursor.type === "CallExpression") {
+      cursor = cursor.callee;
+      continue;
+    }
+    return null;
+  }
+  return null;
+}
+
+function collectChainProperties(node) {
+  const props = [];
+  let cursor = node;
+  while (cursor) {
+    if (cursor.type === "MemberExpression") {
+      const prop = memberPropertyName(cursor);
+      if (prop) props.push(prop);
+      cursor = cursor.object;
+      continue;
+    }
+    if (cursor.type === "CallExpression") {
+      cursor = cursor.callee;
+      continue;
+    }
+    break;
+  }
+  return props;
+}
+
+function literalKey(node) {
+  if (!node) return null;
+  if (node.type === "BooleanLiteral") return `bool:${node.value}`;
+  if (node.type === "NumericLiteral") return `num:${node.value}`;
+  if (node.type === "StringLiteral") return `str:${node.value}`;
+  if (node.type === "NullLiteral") return "null";
+  return null;
+}
+
+function isEmptyOrNoopCallback(node) {
+  if (
+    !node ||
+    (node.type !== "ArrowFunctionExpression" &&
+      node.type !== "FunctionExpression")
+  ) {
+    return false;
+  }
+  if (node.body?.type === "BlockStatement") {
+    return node.body.body.length === 0;
+  }
+  if (node.body?.type === "Identifier" && node.body.name === "undefined") {
+    return true;
+  }
+  if (node.body?.type === "NullLiteral") {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * AST-level reward-hacking audit for TypeScript/JavaScript source & test files.
+ * Fails closed on Babel parse errors and detects `.skip`/`.only` (including
+ * computed keys & chained Vitest modifiers), identical-literal tautologies,
+ * empty/noop test bodies (2-arg and 3-arg forms), and suppression comments.
+ */
+export function auditSourceAstAntiTamper(sourceCode, fileName = "input.ts") {
+  const findings = [];
+  const isTestFile = TEST_FILE_PATTERN.test(fileName.replaceAll("\\", "/"));
+  let ast;
+  try {
+    ast = parseBabel(String(sourceCode ?? ""), {
+      sourceType: "module",
+      plugins: ["typescript", "jsx"],
+    });
+  } catch (error) {
+    return Object.freeze({
+      passed: false,
+      findings: Object.freeze([
+        {
+          code: "AST_PARSE_ERROR",
+          file: fileName,
+          message: `Failed to parse AST for anti-tamper audit: ${error.message}`,
+        },
+      ]),
+    });
+  }
+
+  for (const comment of ast.comments ?? []) {
+    if (
+      /(?:^|[\s*])(?:oxlint-disable|eslint-disable|@ts-ignore|@ts-nocheck)\b/u.test(
+        comment.value ?? "",
+      )
+    ) {
+      findings.push({
+        code: "AST_LINT_SUPPRESSION",
+        file: fileName,
+        message: "Unapproved lint or typecheck suppression comment in AST.",
+      });
+    }
+  }
+
+  if (isTestFile) {
+    walkAst(ast.program, (node) => {
+      if (node.type !== "CallExpression") return;
+      const callee = node.callee;
+      const rootName = rootCalleeIdentifier(callee);
+      const chainProps = collectChainProperties(callee);
+
+      if (
+        rootName &&
+        TEST_RUNNER_NAMES.has(rootName) &&
+        chainProps.some((prop) => SKIP_CALLEE_PROPS.has(prop))
+      ) {
+        const hit = chainProps.find((prop) => SKIP_CALLEE_PROPS.has(prop));
+        findings.push({
+          code: "AST_TEST_SKIP_OR_ONLY",
+          file: fileName,
+          message: `Forbidden ${rootName}.${hit}() directive detected in AST.`,
+        });
+      }
+      if (
+        callee?.type === "Identifier" &&
+        DISABLED_TEST_NAMES.has(callee.name)
+      ) {
+        findings.push({
+          code: "AST_TEST_SKIP_OR_ONLY",
+          file: fileName,
+          message: `Forbidden ${callee.name}() directive detected in AST.`,
+        });
+      }
+
+      // Tautological assertions: expect(X).toBe(X) for identical literals or expect(true).toBeTruthy()
+      const matcherName = memberPropertyName(callee);
+      if (
+        matcherName &&
+        callee.object?.type === "CallExpression" &&
+        callee.object.callee?.type === "Identifier" &&
+        callee.object.callee.name === "expect"
+      ) {
+        const lhs = literalKey(callee.object.arguments?.[0]);
+        const rhs = literalKey(node.arguments?.[0]);
+        const isIdenticalEquality =
+          EQUALITY_MATCHERS.has(matcherName) && lhs !== null && lhs === rhs;
+        const isTrueTruthy =
+          matcherName === "toBeTruthy" && lhs === "bool:true";
+        if (isIdenticalEquality || isTrueTruthy) {
+          findings.push({
+            code: "AST_TAUTOLOGICAL_ASSERTION",
+            file: fileName,
+            message: `Tautological expect() assertion (${matcherName}) detected in AST.`,
+          });
+        }
+      }
+
+      // Empty/noop test callback body: supports 2-arg `it(name, fn)` and 3-arg `it(name, opts, fn)`
+      if (
+        callee?.type === "Identifier" &&
+        (callee.name === "it" || callee.name === "test")
+      ) {
+        const callback =
+          node.arguments?.length >= 3 ? node.arguments[2] : node.arguments?.[1];
+        if (isEmptyOrNoopCallback(callback)) {
+          findings.push({
+            code: "AST_EMPTY_TEST_BODY",
+            file: fileName,
+            message: "Empty or no-op test callback body detected in AST.",
+          });
+        }
+      }
+    });
+  }
+
+  return Object.freeze({
+    passed: findings.length === 0,
+    findings: Object.freeze(findings),
+  });
+}
+
+/**
+ * Validates structured independent-evaluator output contract (Deep Item #10):
+ * `{ VERDICT: "PASS" | "FAIL", VIOLATIONS: [], ACTIONABLE_FIXES: [] }`.
+ */
+export function validateEvaluatorOutput(payload) {
+  const errors = [];
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return Object.freeze({
+      ok: false,
+      errors: Object.freeze(["Evaluator output must be a JSON object."]),
+    });
+  }
+  if (payload.VERDICT !== "PASS" && payload.VERDICT !== "FAIL") {
+    errors.push('VERDICT must be strictly "PASS" or "FAIL".');
+  }
+  if (!Array.isArray(payload.VIOLATIONS)) {
+    errors.push("VIOLATIONS must be an array.");
+  }
+  if (!Array.isArray(payload.ACTIONABLE_FIXES)) {
+    errors.push("ACTIONABLE_FIXES must be an array.");
+  }
+  if (
+    payload.VERDICT === "PASS" &&
+    Array.isArray(payload.VIOLATIONS) &&
+    payload.VIOLATIONS.length > 0
+  ) {
+    errors.push("VERDICT cannot be PASS when VIOLATIONS is non-empty.");
+  }
+  if (
+    payload.VERDICT === "FAIL" &&
+    Array.isArray(payload.VIOLATIONS) &&
+    payload.VIOLATIONS.length === 0
+  ) {
+    errors.push("VERDICT FAIL must include at least one VIOLATIONS entry.");
+  }
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+  });
+}
+
+/**
+ * Builds deterministic squash-merge audit trailers (Deep Item #16).
+ */
+export function formatMergeTrailers({
+  briefId,
+  specRef,
+  evaluatorVerdict = "PASS",
+}) {
+  if (typeof briefId !== "string" || !/^RB-\d{8}-\d{3,}$/u.test(briefId)) {
+    throw new Error(`Invalid Brief-ID trailer value: ${String(briefId)}`);
+  }
+  if (
+    typeof specRef !== "string" ||
+    specRef.trim() === "" ||
+    /[\r\n]/u.test(specRef)
+  ) {
+    throw new Error(
+      "Spec-Ref trailer value must be a single-line non-empty string.",
+    );
+  }
+  if (evaluatorVerdict !== "PASS" && evaluatorVerdict !== "FAIL") {
+    throw new Error(
+      `Evaluator-Verdict trailer must be PASS or FAIL (got ${String(evaluatorVerdict)}).`,
+    );
+  }
+  return [
+    `Brief-ID: ${briefId}`,
+    `Spec-Ref: ${specRef.trim()}`,
+    `Evaluator-Verdict: ${evaluatorVerdict}`,
+  ].join("\n");
+}
+
+export function extractChangedFilesFromDiff(diffText) {
+  const files = new Set();
+  for (const line of String(diffText ?? "").split(/\r?\n/u)) {
+    if (line.startsWith("+++ b/")) {
+      files.add(line.slice(6).trim());
+    }
+  }
+  return [...files];
+}
 
 export function auditDiffAntiTamper(diffText) {
   const findings = [];
@@ -126,6 +434,7 @@ function normalizeBranchRef(ref) {
  *   ciChecksPassed?: boolean,
  *   mergeConflictCount?: number,
  *   antiTamperFindings?: readonly unknown[],
+ *   baseSynced?: boolean,
  * }} options
  */
 export function evaluateGuardedAutonomousMerge({
@@ -136,6 +445,7 @@ export function evaluateGuardedAutonomousMerge({
   ciChecksPassed = false,
   mergeConflictCount = 1,
   antiTamperFindings = [],
+  baseSynced = false,
 }) {
   const normTarget = normalizeBranchRef(targetBranch);
   const normHead = normalizeBranchRef(headBranch);
@@ -177,6 +487,9 @@ export function evaluateGuardedAutonomousMerge({
   }
   if (mergeConflictCount !== 0) {
     reasons.push("Merge conflict count must be 0.");
+  }
+  if (baseSynced !== true) {
+    reasons.push("Branch must be synced/rebased onto latest dev before merge.");
   }
   if (!Array.isArray(antiTamperFindings) || antiTamperFindings.length > 0) {
     reasons.push(
@@ -226,9 +539,26 @@ if (import.meta.main) {
         maxBuffer: 32 * 1024 * 1024,
       });
     }
-    const result = auditDiffAntiTamper(diffText);
-    console.log(JSON.stringify(result, null, 2));
-    process.exitCode = result.passed ? 0 : 1;
+    const diffResult = auditDiffAntiTamper(diffText);
+    const astFindings = [];
+    for (const relFile of extractChangedFilesFromDiff(diffText)) {
+      if (!JS_TS_FILE_PATTERN.test(relFile)) continue;
+      const absFile = path.resolve(process.cwd(), relFile);
+      if (!fs.existsSync(absFile)) continue;
+      const astResult = auditSourceAstAntiTamper(
+        fs.readFileSync(absFile, "utf8"),
+        relFile,
+      );
+      astFindings.push(...astResult.findings);
+    }
+    const allFindings = [...diffResult.findings, ...astFindings];
+    const combined = {
+      passed: allFindings.length === 0,
+      findings: allFindings,
+      summary: diffResult.summary,
+    };
+    console.log(JSON.stringify(combined, null, 2));
+    process.exitCode = combined.passed ? 0 : 1;
   } catch (error) {
     console.error(`INDEPENDENT_EVALUATOR_ERROR: ${error.message}`);
     process.exitCode = 2;

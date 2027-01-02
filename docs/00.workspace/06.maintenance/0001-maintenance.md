@@ -1,10 +1,10 @@
 ---
 title: "워크스페이스 유지보수 정책"
-version: "3.0.0"
+version: "3.0.1"
 type: "governance/workspace-maintenance-guide"
 status: "active"
 owner: "doc-governor"
-updated: "2027-01-01"
+updated: "2027-01-03"
 artifact_id: "WS-MNT-0001"
 scope:
   subject: "workspace"
@@ -35,22 +35,22 @@ adoption: "operator Stage 00 migration approval (2026-12-14)"
 
 - 루트 `package.json`, `package-lock.json`, `.npmrc`가 npm 의존성을 정의합니다.
 - `.github/workflows/`와 `.github/dependabot.yml`이 고정 액션 및 자동 의존성 갱신 주기를 정의합니다.
-- `.workspace/`와 `.workspace-tmp/`는 [워크스페이스 정책](../01.project/0001-workspace.md)이
-  정한 Git-ignored 임시 작업 영역입니다.
+- `.workspace-tmp/`, `.workspace-memory/`, `.workspace-sessions/`는 [워크스페이스 정책](../01.project/0001-workspace.md)이
+  정한 3대 Git-ignored 런타임 영역입니다(레거시 `.workspace/`는 이관 후 폐기 대상).
 
 ### 본문과 규칙
 
 #### 대상 자산과 보존 기간
 
-| Asset                                                                         | Upkeep                                                                                                                                                                                                                        | Owner                |
-| :---------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------- |
-| npm dependencies                                                              | PR 경유 갱신; `low`/`moderate` 일반 업데이트는 patch·minor 7일, major 14일 쿨다운 유지; **`high`/`critical`(또는 CVSS `>= 7.0`, KEV/EPSS 우선) 보안 취약점은 쿨다운 미충족이어도 0일 즉시 우회 업데이트(`automerge: false`)** | `devops-implementer` |
-| First-party packages (`@buenhyden/design-system`, `@buenhyden/design-tokens`) | 운영자 직접 발행 패키지이므로 대기 기간 없이 수동 PR로 갱신(아래 해시 대조 및 High 리뷰 규칙 준수)                                                                                                                            | `devops-implementer` |
-| GitHub Actions                                                                | 모든 액션을 40자리 커밋 SHA에 고정하고 PR로 갱신(`high`/`critical` 취약점은 0일 즉시 우회)                                                                                                                                    | `devops-implementer` |
-| Generated artifacts                                                           | `src/generated/{image,story}-manifest.json`, 정적 검색 색인, RSS/사이트맵은 `npm run prebuild`로, `src/app/design-system.txt`는 `npm run ds:css`로 재생성                                                                     | Change author        |
-| Site links                                                                    | 내부 링크, 실제 이미지 크기, 정적 내보내기 불변식은 `npm run verify:export`로 검증                                                                                                                                            | `devops-engineer`    |
-| Document links                                                                | `docs/` 및 에이전트 루트 교차 링크는 `scripts/validation/validate-cross-links.mjs`로 검증                                                                                                                                     | `doc-governor`       |
-| `.workspace-tmp/` 및 `.workspace/` 임시 실행물                                | 작업 종료 시 일회성 파일과 실행 소유 임시 **폴더 자체**를 완전 삭제(영구 상태 파일 `.workspace/template-feedback.json` 제외)                                                                                                  | The run's owner      |
+| Asset                                                                         | Upkeep                                                                                                                                                                                                                           | Owner                |
+| :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------- |
+| npm dependencies                                                              | PR 경유 갱신; `low`/`moderate` 일반 업데이트는 patch·minor 7일, major 14일 쿨다운 유지; **`high`/`critical`(또는 CVSS `>= 7.0`, KEV/EPSS 우선) 보안 취약점은 쿨다운 미충족이어도 0일 즉시 우회 업데이트(`automerge: false`)**    | `devops-implementer` |
+| First-party packages (`@buenhyden/design-system`, `@buenhyden/design-tokens`) | 운영자 직접 발행 패키지이므로 대기 기간 없이 수동 PR로 갱신(아래 해시 대조 및 High 리뷰 규칙 준수)                                                                                                                               | `devops-implementer` |
+| GitHub Actions                                                                | 모든 액션을 40자리 커밋 SHA에 고정하고 PR로 갱신(`high`/`critical` 취약점은 0일 즉시 우회)                                                                                                                                       | `devops-implementer` |
+| Generated artifacts                                                           | `src/generated/{image,story}-manifest.json`, 정적 검색 색인, RSS/사이트맵은 `npm run prebuild`로, `src/app/design-system.txt`는 `npm run ds:css`로 재생성                                                                        | Change author        |
+| Site links                                                                    | 내부 링크, 실제 이미지 크기, 정적 내보내기 불변식은 `npm run verify:export`로 검증                                                                                                                                               | `devops-engineer`    |
+| Document links                                                                | `docs/` 및 에이전트 루트 교차 링크는 `scripts/validation/validate-cross-links.mjs`로 검증                                                                                                                                        | `doc-governor`       |
+| `.workspace-tmp/` 임시 실행물                                                 | 작업 종료 시 일회성 파일과 실행 소유 `.workspace-tmp/<session-id>/` 및 빈 `.workspace-tmp/` **폴더 자체**를 완전 삭제(`scripts/ops/clean-workspace-tmp.mjs`); 영구 상태는 `.workspace-memory/template-feedback.json`에 분리 보관 | The run's owner      |
 
 #### 정기 점검 및 분석 절차
 
@@ -103,11 +103,12 @@ lockfile 해시만으로는 패키지 내부 코드를 보장하지 못하므로
 ##### End-of-Run Cleanup
 
 로컬 작업이 끝나면 실행 중 생성한 일회성 파일과 스크립트뿐만 아니라 **실행이 소유한 임시
-폴더(`.workspace-tmp/<session-id>/` 및 비어 있거나 세션이 끝난 `.workspace-tmp/` 폴더 자체,
-실행 소유 `.workspace/<temp-dir>/`)까지 반드시 완전 삭제**합니다. Task가 인용할 증거는 먼저
-민감 정보를 제거한 뒤 소유 문서로 옮기며, `.workspace/` 또는 `.workspace-tmp/` 아래 파일은
-절대 공식 증거로 인용하지 않습니다. 다른 활성 세션의 파일이나 영구 상태 파일
-`.workspace/template-feedback.json`은 임의로 지우지 않습니다.
+폴더(`.workspace-tmp/<session-id>/` 및 비어 있거나 세션이 끝난 `.workspace-tmp/` 폴더 자체)까지
+반드시 완전 삭제**합니다(`scripts/ops/clean-workspace-tmp.mjs`). Task가 인용할 증거는 먼저
+민감 정보를 제거한 뒤 소유 문서로 옮기며, `.workspace-tmp/`·`.workspace-memory/`·`.workspace-sessions/`
+아래 파일은 절대 공식 증거로 인용하지 않습니다. 다른 활성 세션의 잠금·파일이나 영구 상태 파일
+`.workspace-memory/template-feedback.json`은 임의로 지우지 않으며, 비정상 종료로 남은 죽은 PID 잠금과
+고아 `.workspace-tmp/`는 `scripts/lib/runtime/session-recovery.mjs`로 회수합니다.
 
 #### 장애 복구 및 롤백 절차
 
@@ -142,7 +143,7 @@ node scripts/validation/validate-cross-links.mjs
 
 ### 관련 문서
 
-- `requires`: [워크스페이스 정책](../01.project/0001-workspace.md) — 저장소 루트와 `.workspace/` 임시 영역 경계.
+- `requires`: [워크스페이스 정책](../01.project/0001-workspace.md) — 저장소 루트와 3대 런타임 영역(`.workspace-tmp/`·`.workspace-memory/`·`.workspace-sessions/`) 경계.
 - `requires`: [SDLC](../03.process/0001-sdlc.md) — 퍼스트파티 갱신 PR 기록과 Spec 기준.
 - `requires`: [품질 정책](../04.quality/0002-quality.md) — 의존성·퍼스트파티 갱신 필수 검사와 야간 배치.
 - `operates`: [검증 Runbook](../04.quality/0001-validation.md) — 로컬 검증 및 보안 감사 명령.
