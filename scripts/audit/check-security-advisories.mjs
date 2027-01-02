@@ -13,7 +13,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
-const BLOCKING_SEVERITIES = new Set(["high", "critical"]);
+export const SECURITY_UPDATE_POLICY = Object.freeze({
+  security_min_severities: Object.freeze(["high", "critical"]),
+  security_automerge: false,
+  cooldown_days: Object.freeze({ minor: 7, major: 14 }),
+});
+const BLOCKING_SEVERITIES = new Set(
+  SECURITY_UPDATE_POLICY.security_min_severities,
+);
 const SEVERITY_KEYS = ["info", "low", "moderate", "high", "critical"];
 
 function isPlainObject(value) {

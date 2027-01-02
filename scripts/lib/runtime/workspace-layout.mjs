@@ -12,6 +12,8 @@ import path from "node:path";
 
 import { sanitizedGitEnv } from "../git/git-env.mjs";
 
+const SAFE_RUNTIME_ID = /^[A-Za-z0-9_-][A-Za-z0-9._-]{0,127}$/u;
+
 export class WorkspaceLayoutError extends Error {
   constructor(code, message) {
     super(message);
@@ -21,6 +23,70 @@ export class WorkspaceLayoutError extends Error {
 
 const unresolved = (message) =>
   new WorkspaceLayoutError("WORKSPACE_ROOT_UNRESOLVED", message);
+
+/**
+ * Validates runtime identifiers (`sessionId`, `resource`, etc.) against path
+ * traversal (`"."`, `".."`), trailing dots/spaces (Windows path quirks), and
+ * control/separator characters.
+ */
+export function assertSafeRuntimeId(label, value) {
+  if (
+    typeof value !== "string" ||
+    !SAFE_RUNTIME_ID.test(value) ||
+    value === "." ||
+    value === ".." ||
+    /[. ]$/u.test(value)
+  ) {
+    throw new Error(`Invalid ${label}: ${String(value)}`);
+  }
+}
+
+/**
+ * Resolves the canonical Git root W when inside a Git checkout, or falls back
+ * to `fs.realpathSync(path.resolve(checkoutRoot))` for synthetic/non-Git test
+ * directories.
+ */
+export function resolveRuntimeRoot(checkoutRoot) {
+  const resolved = path.resolve(checkoutRoot ?? process.cwd());
+  try {
+    return canonicalWorkspaceRoot(resolved);
+  } catch {
+    return fs.existsSync(resolved) ? fs.realpathSync(resolved) : resolved;
+  }
+}
+
+/**
+ * Verifies `targetPath` stays strictly inside `realBaseRoot` and that NO
+ * existing path segment between `realBaseRoot` and `targetPath` is a symlink or
+ * NTFS junction.
+ */
+export function assertContainedPath(realBaseRoot, targetPath) {
+  const base = fs.existsSync(realBaseRoot)
+    ? fs.realpathSync(path.resolve(realBaseRoot))
+    : path.resolve(realBaseRoot);
+  const resolvedTarget = path.resolve(targetPath);
+  const rel = path.relative(base, resolvedTarget);
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    throw new Error(`Path escapes workspace root: ${targetPath}`);
+  }
+  const segments = rel.split(/[\\/]/u).filter(Boolean);
+  let cursor = base;
+  for (const segment of segments) {
+    cursor = path.join(cursor, segment);
+    const stat = fs.lstatSync(cursor, { throwIfNoEntry: false });
+    if (!stat) break;
+    if (stat.isSymbolicLink()) {
+      throw new Error(
+        `Refusing to traverse symbolic link or junction: ${cursor}`,
+      );
+    }
+    const realCursor = fs.realpathSync(cursor);
+    const realRel = path.relative(base, realCursor);
+    if (!realRel || realRel.startsWith("..") || path.isAbsolute(realRel)) {
+      throw new Error(`Resolved path escapes workspace root: ${cursor}`);
+    }
+  }
+}
 
 /**
  * Real path, so a junction or symlink to the same checkout resolves to one W.
@@ -75,13 +141,23 @@ export function canonicalWorkspaceRoot(checkoutRoot) {
   return real(path.dirname(common));
 }
 
-/** Every path the shared-memory contract names, under one W. */
+/** Every path the 3-folder shared-memory & session contract names, under one W. */
 export function workspaceLayout(checkoutRoot) {
   const root = canonicalWorkspaceRoot(checkoutRoot);
   const memory = path.join(root, ".workspace-memory");
+  const sessions = path.join(root, ".workspace-sessions");
+  const temporary = path.join(root, ".workspace-tmp");
   return Object.freeze({
     root,
     memory,
+    sessions,
+    temporary,
+    memoryFacts: path.join(memory, "facts"),
+    memoryShared: path.join(memory, "shared"),
+    memoryHandoffs: path.join(memory, "handoffs"),
+    memoryCaptures: path.join(memory, "captures"),
+    memoryDiagnostics: path.join(memory, "diagnostics"),
+    sessionLocks: path.join(sessions, "locks"),
     identity: path.join(memory, "identity.json"),
     memoryDb: path.join(memory, "memory.sqlite3"),
     sessionsDb: path.join(memory, "sessions.sqlite3"),
@@ -92,9 +168,8 @@ export function workspaceLayout(checkoutRoot) {
     logs: path.join(memory, "logs"),
     locks: path.join(memory, "locks"),
     tmp: path.join(memory, "tmp"),
-    // Read only by the layout migration; no new writer may use it.
-    legacySessions: path.join(root, ".workspace-sessions"),
-    temporary: path.join(root, ".workspace"),
+    // Read only by migration helpers; no new writer may target legacy .workspace/.
+    legacyTemporary: path.join(root, ".workspace"),
     worktrees: path.join(root, ".worktrees"),
   });
 }

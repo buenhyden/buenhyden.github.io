@@ -1,10 +1,10 @@
 ---
 title: "에이전트 하네스 평가 증거"
-version: "2.1.0"
+version: "2.2.0"
 type: "common/stage-readme"
 status: "active"
 owner: "doc-governor"
-updated: "2026-12-23"
+updated: "2027-01-02"
 scope:
   subject: "workspace"
   layer: "workspace"
@@ -39,15 +39,17 @@ adoption: "Operator request to follow the common document contract (2026-12-23)"
 
 ##### Paths
 
-이 폴더에는 아직 평가가 없습니다. 이 저장소에서 실제로 관측한 평가 실행이 아직 없기 때문이며,
-다른 저장소에서 실행한 평가는 이 저장소의 증거가 아니므로 옮겨 오지 않습니다. 첫 평가를
-기록할 때 Stage 99 Registry의 `governance/evaluation-evidence` 프로필이 정한 배치를 따릅니다.
+이 폴더는 결정론적 0-토큰 회귀 골든 데이터셋(`golden-dataset.json`, 18개 사례,
+`npm run eval:golden` 실행)을 보유하며, 모델 기반 하네스 비교 평가(`results.md`,
+`harnesses/<name>/`)는 실제 관측 실행이 기록될 때 Stage 99 Registry의
+`governance/evaluation-evidence` 프로필 배치에 따라 추가합니다.
 
-| Path                | Purpose                                                             |
-| :------------------ | :------------------------------------------------------------------ |
-| `results.md`        | 대표 결과·점수·검토 증거의 집계 색인(미생성)                        |
-| `harnesses/<name>/` | 하네스별 `task.md`·`baseline.md`·`with-skill.md`·`score.md`(미생성) |
-| `templates/`        | 작업·점수 템플릿(미생성)                                            |
+| Path                  | Purpose                                                                     |
+| :-------------------- | :-------------------------------------------------------------------------- |
+| `golden-dataset.json` | 0-토큰 결정론적 하네스 회귀 평가 데이터셋(18개 사례, `npm run eval:golden`) |
+| `results.md`          | 대표 결과·점수·검토 증거의 집계 색인(미생성)                                |
+| `harnesses/<name>/`   | 하네스별 `task.md`·`baseline.md`·`with-skill.md`·`score.md`(미생성)         |
+| `templates/`          | 작업·점수 템플릿(미생성)                                                    |
 
 ##### Owners
 

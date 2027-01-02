@@ -1,0 +1,108 @@
+schema_version: "2027.01.3"
+repository:
+  name: "buenhyden.github.io"
+  role_purpose: "static-site"
+  native_languages:
+    - "TypeScript"
+    - "JavaScript (Node 26 ESM)"
+  frameworks_engines:
+    - "Next.js 16.5.3 Static Export"
+    - "React 19"
+    - "Vitest"
+    - "Playwright"
+    - "Oxlint"
+    - "Oxfmt"
+
+agent_layout_constraints:
+  allowed_directories:
+    - ".agents"
+    - ".claude"
+    - ".codex"
+  forbidden_legacy_directories:
+    - ".agent"
+    - ".gemini"
+    - ".cursor"
+    - ".windsurf"
+    - "docs/00.agent-governance"
+    - "docs/02.architecture"
+  allowed_instruction_files:
+    - "AGENTS.md"
+    - "CLAUDE.md"
+  forbidden_instruction_files:
+    - "GEMINI.md"
+    - "AGENTS.override.md"
+    - "CLAUDE.local.md"
+    - "CODEX.md"
+
+three_folder_runtime:
+  temporary_root: ".workspace-tmp"
+  memory_root: ".workspace-memory"
+  sessions_root: ".workspace-sessions"
+  delete_tmp_on_stop: true
+
+autonomy_policy:
+  minimize_approvals: true
+  autonomous_git_ops:
+    - "commit"
+    - "push"
+    - "pr"
+    - "review"
+    - "guarded-merge-dev"
+  guarded_merge_conditions:
+    - "local-verify-fast-pass"
+    - "independent-evaluator-pass"
+    - "hosted-ci-pass"
+    - "zero-merge-conflicts"
+  require_approval_only_for:
+    - "merge-to-main-or-publication-pr"
+    - "untracked-or-bulk-file-delete"
+    - "guardrail-self-modification"
+    - "production-or-external-irreversible-mutation"
+  hard_deny:
+    - "secrets-access"
+    - "rm-rf-destructive"
+    - "git-force-push"
+    - "git-hard-reset"
+    - "gh-pr-merge-admin"
+
+budgets:
+  max_parallel_agents: 4
+  max_steps: 30
+  max_wall_time_sec: 1200
+  max_tokens: 160000
+  max_cost_usd: 2.0
+  stop_self_heal_max_retries: 2
+  stop_self_heal_timeout_sec: 15
+
+periodic_request_codification:
+  cadence: "weekly"
+  min_recurrence_threshold: 2
+  stale_rule_prune_days: 30
+
+security_updates:
+  security_min_severities:
+    - "high"
+    - "critical"
+  security_automerge: false
+  standard_cooldown_days:
+    minor: 7
+    major: 14
+
+preserved_architecture:
+  git_history_only: true
+  nested_workspace_architecture: "docs/00.workspace/02.architecture"
+  stage99_core_keys:
+    - "artifact_id"
+    - "type"
+    - "updated"
+    - "owner"
+
+activated_packs:
+  common_skills:
+    - "docs-upkeep"
+    - "template-feedback"
+    - "request-codification-review"
+  hub_only_omitted:
+    - "template-governance-hub"
+    - "improvement-triage"
+  pruned_unused_packs_verified: true

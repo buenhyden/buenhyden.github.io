@@ -47,6 +47,13 @@ or running commands:
   [`docs/00.workspace/04.quality/0002-quality.md`](../../docs/00.workspace/04.quality/0002-quality.md)
   on the Node 26 ESM toolchain (`.nvmrc`), and report exact commands and real
   PASS/FAIL/NOT_RUN outcomes. Never fabricate approvals, reviews, or test runs.
+- **Agent layout boundary**: Keep AI agent directories strictly limited to
+  `.agents/`, `.claude/`, and `.codex/`, and agent instruction files strictly
+  limited to `AGENTS.md` and `CLAUDE.md`. Never create `.agent/`, `.gemini/`,
+  `.cursor/`, `.windsurf/`, `docs/02.architecture/`, `GEMINI.md`,
+  `AGENTS.override.md`, `CLAUDE.local.md`, or `CODEX.md`.
 - **Temporary files**: Place disposable scratch files only under the Git-ignored
-  `.workspace/` directory and remove run-owned temporary artifacts when the task
-  finishes.
+  `.workspace-tmp/<session-id>/` directory and remove both run-owned files and
+  `.workspace-tmp/` itself (`scripts/ops/clean-workspace-tmp.mjs`) when the task
+  finishes. Keep shared memory in `.workspace-memory/` and session briefs/traces
+  in `.workspace-sessions/`.
