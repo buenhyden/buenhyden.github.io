@@ -1,5 +1,6 @@
 import { lstatSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
+import { isForbiddenAgentSurface } from "../provider-runtime-surface.mjs";
 
 function malformedPathClassification() {
   return { blocked: true, protectedWrite: false };
@@ -10,15 +11,15 @@ function hasTraversalSegment(value) {
 }
 
 function hasAmbiguousWindowsComponent(value) {
-  return (
-    typeof value === "string" &&
-    value
-      .split(/[\\/]+/u)
-      .some(
-        (component) =>
-          component !== "" && component !== "." && /[. ]$/u.test(component),
-      )
-  );
+  if (typeof value !== "string") return false;
+  const drivePrefixed = /^[A-Za-z]:[\\/]/u.test(value);
+  return value.split(/[\\/]+/u).some((component, index) => {
+    if (component === "" || component === ".") return false;
+    if (index === 0 && drivePrefixed && /^[A-Za-z]:$/u.test(component)) {
+      return false;
+    }
+    return /[. ]$/u.test(component) || /[:*?"<>|]/u.test(component);
+  });
 }
 
 function describePath(value) {
@@ -88,18 +89,6 @@ function protectedRelativePath(relativePath, flavor) {
     compared.startsWith(".git/") ||
     compared.includes("/.git/")
   );
-}
-
-const FORBIDDEN_AGENT_DIR_PREFIX =
-  /^(?:\.agent|\.gemini|\.cursor|\.windsurf|docs\/00\.agent-governance|docs\/02\.architecture)(?:\/|$)/iu;
-const FORBIDDEN_AGENT_INSTRUCTION_BASENAME =
-  /^(?:gemini\.md|agents\.override\.md|claude\.local\.md|codex\.md)$/iu;
-
-function forbiddenAgentSurface(relativePath) {
-  const canonical = canonicalRelativePath(relativePath);
-  if (FORBIDDEN_AGENT_DIR_PREFIX.test(canonical)) return true;
-  const basename = path.posix.basename(canonical);
-  return FORBIDDEN_AGENT_INSTRUCTION_BASENAME.test(basename);
 }
 
 function physicalPathSupported(flavor) {
@@ -320,9 +309,9 @@ export function classifyWritePolicy({
   if (
     classifications.some(
       (entry) =>
-        forbiddenAgentSurface(entry.relativePath) ||
+        isForbiddenAgentSurface(entry.relativePath) ||
         (entry.physicalRelativePath !== undefined &&
-          forbiddenAgentSurface(entry.physicalRelativePath)),
+          isForbiddenAgentSurface(entry.physicalRelativePath)),
     )
   ) {
     return {

@@ -1,5 +1,6 @@
+import { lstatSync, readdirSync } from "node:fs";
 import { lstat, readdir, realpath } from "node:fs/promises";
-import { isAbsolute, join, relative, sep } from "node:path";
+import { isAbsolute, join, posix, relative, sep } from "node:path";
 
 export const PROVIDER_NAMES = Object.freeze(["claude", "codex", "antigravity"]);
 
@@ -51,17 +52,16 @@ export async function lstatIfPresent(absolutePath) {
   }
 }
 
-export const RETIRED_PROVIDER_SURFACES = Object.freeze([
-  "docs/00.agent-governance",
-  "docs/02.architecture",
+export const FORBIDDEN_AGENT_DIRS = Object.freeze([
   ".agent",
   ".gemini",
   ".cursor",
   ".windsurf",
-  "GEMINI.md",
-  "AGENTS.override.md",
-  "CLAUDE.local.md",
-  "CODEX.md",
+]);
+
+export const FORBIDDEN_ROOT_DOCS_DIRS = Object.freeze([
+  "docs/00.agent-governance",
+  "docs/02.architecture",
 ]);
 
 export const FORBIDDEN_AGENT_INSTRUCTION_FILES = Object.freeze([
@@ -71,17 +71,95 @@ export const FORBIDDEN_AGENT_INSTRUCTION_FILES = Object.freeze([
   "CODEX.md",
 ]);
 
+export const RETIRED_PROVIDER_SURFACES = Object.freeze([
+  ...FORBIDDEN_ROOT_DOCS_DIRS,
+  ...FORBIDDEN_AGENT_DIRS,
+  ...FORBIDDEN_AGENT_INSTRUCTION_FILES,
+]);
+
+const FORBIDDEN_AGENT_DIR_SET = new Set(
+  FORBIDDEN_AGENT_DIRS.map((name) => name.toLowerCase()),
+);
+const FORBIDDEN_INSTRUCTION_FILE_SET = new Set(
+  FORBIDDEN_AGENT_INSTRUCTION_FILES.map((name) => name.toLowerCase()),
+);
+const FORBIDDEN_ROOT_DOCS_SET = new Set(
+  FORBIDDEN_ROOT_DOCS_DIRS.map((name) => name.toLowerCase()),
+);
+const PHYSICAL_WALK_SKIP_DIRS = new Set([
+  ".git",
+  "node_modules",
+  ".next",
+  "out",
+  ".workspace",
+  ".worktrees",
+  ".workspace-memory",
+  ".workspace-sessions",
+  "public",
+]);
+
+export function isForbiddenAgentSurface(relativePath) {
+  if (typeof relativePath !== "string" || relativePath === "") return false;
+  const canonical = relativePath
+    .replaceAll("\\", "/")
+    .replace(/^\.\//u, "")
+    .replace(/\/+$/u, "")
+    .toLowerCase();
+  if (canonical === "") return false;
+  for (const rootDir of FORBIDDEN_ROOT_DOCS_SET) {
+    if (canonical === rootDir || canonical.startsWith(`${rootDir}/`)) {
+      return true;
+    }
+  }
+  const segments = canonical.split("/");
+  return segments.some(
+    (segment) =>
+      FORBIDDEN_AGENT_DIR_SET.has(segment) ||
+      FORBIDDEN_INSTRUCTION_FILE_SET.has(segment),
+  );
+}
+
+export function findPhysicalForbiddenAgentSurfaces(repoRoot) {
+  const hits = [];
+  const walk = (absoluteDir, relativeDir) => {
+    let entries;
+    try {
+      entries = readdirSync(absoluteDir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      const rel = relativeDir
+        ? posix.join(relativeDir, entry.name)
+        : entry.name;
+      if (isForbiddenAgentSurface(rel)) {
+        hits.push(rel);
+        continue;
+      }
+      if (
+        entry.isDirectory() &&
+        !(relativeDir === "" && PHYSICAL_WALK_SKIP_DIRS.has(entry.name)) &&
+        !(entry.name === "node_modules" || entry.name === ".git")
+      ) {
+        walk(join(absoluteDir, entry.name), rel);
+      }
+    }
+  };
+  if (lstatSync(repoRoot, { throwIfNoEntry: false })?.isDirectory()) {
+    walk(repoRoot, "");
+  }
+  return hits.sort();
+}
+
 export async function validateSharedAuthoritySurface({ repoRoot }) {
   const findings = [];
   const add = (code, path, message) => findings.push({ code, path, message });
-  for (const retired of RETIRED_PROVIDER_SURFACES) {
-    if (await lstatIfPresent(join(repoRoot, retired))) {
-      add(
-        "RETIRED_PROVIDER_SURFACE",
-        retired,
-        "Retired authority must remain physically absent, including symbolic links.",
-      );
-    }
+  for (const retired of findPhysicalForbiddenAgentSurfaces(repoRoot)) {
+    add(
+      "RETIRED_PROVIDER_SURFACE",
+      retired,
+      "Retired authority must remain physically absent, including symbolic links.",
+    );
   }
   const root = join(repoRoot, ".agents");
   if (!(await lstatIfPresent(root))?.isDirectory()) {

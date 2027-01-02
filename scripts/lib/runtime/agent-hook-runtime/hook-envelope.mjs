@@ -196,14 +196,8 @@ function shellWriteDecision({
     classifyRemovalPolicy(command) ?? classifyExposurePolicy(command);
   if (removal !== undefined) return removal;
   const roleAuthority = roleAuthorityFor(envelope.agentType);
-  if (!RESTRICTED_ACCESS_CLASSES.has(roleAuthority?.accessClass)) {
-    return {
-      outcome: "allow",
-      code: "SHELL_WRITE_UNJUDGED",
-      message: "Command may continue through native authorization.",
-    };
-  }
-  if (writes) return classifyWritePolicy({ paths: [] });
+  const restricted = RESTRICTED_ACCESS_CLASSES.has(roleAuthority?.accessClass);
+  if (restricted && writes) return classifyWritePolicy({ paths: [] });
   const paths = extractShellWriteTargets({
     command,
     cwd: envelope.cwd,
@@ -212,7 +206,7 @@ function shellWriteDecision({
   if (paths.length === 0) {
     return {
       outcome: "allow",
-      code: "SHELL_WRITE_NO_TARGET",
+      code: restricted ? "SHELL_WRITE_NO_TARGET" : "SHELL_WRITE_UNJUDGED",
       message: "Command may continue through native authorization.",
     };
   }
@@ -221,7 +215,7 @@ function shellWriteDecision({
     cwd: workspaceRoot,
     paths,
     workspaceRoot,
-    roleAuthority,
+    roleAuthority: restricted ? roleAuthority : undefined,
   });
 }
 

@@ -9,14 +9,15 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { sanitizedGitEnv } from "../lib/git/git-env.mjs";
-import { RETIRED_PROVIDER_SURFACES } from "../lib/runtime/provider-runtime-surface.mjs";
+import {
+  findPhysicalForbiddenAgentSurfaces,
+  isForbiddenAgentSurface,
+} from "../lib/runtime/provider-runtime-surface.mjs";
 
 const FOREIGN_ROOT =
   /^(?:00_System|10_Inbox|20_ZK|30_PARA|40_Journal|50_Calendar|60_Assets|99_Publish|site)\//u;
 const BUSINESS_ONLY_PATH =
   /^(?:api\/|business-content\/|config\/business\/|\.github\/workflows\/business-site-deploy\.yml$|src\/lib\/business\/|scripts\/build\/generate-business-public\.mjs$)|\.business\.tsx?$/u;
-const FORBIDDEN_AGENT_PATH =
-  /^(?:\.agent|\.gemini|\.cursor|\.windsurf|docs\/00\.agent-governance|docs\/02\.architecture)\/|(?:^|\/)(?:GEMINI\.md|AGENTS\.override\.md|CLAUDE\.local\.md|CODEX\.md)$/iu;
 const GOVERNANCE =
   /^(?:\.agents|\.claude|\.codex|docs)\/|^[^/]+\.md$|^[^/]+\/(?:AGENTS|README)\.md$/u;
 const FOREIGN_TERM =
@@ -44,12 +45,17 @@ export function auditRepositoryBoundary({ repoRoot = process.cwd() } = {}) {
   }
 
   const findings = [];
-  for (const retired of RETIRED_PROVIDER_SURFACES) {
-    if (fs.lstatSync(path.join(repoRoot, retired), { throwIfNoEntry: false })) {
-      findings.push(
-        `${retired}\tretired or forbidden agent surface must remain absent`,
-      );
-    }
+  const reportedForbidden = new Set();
+  const reportForbidden = (target) => {
+    const key = target.toLowerCase();
+    if (reportedForbidden.has(key)) return;
+    reportedForbidden.add(key);
+    findings.push(
+      `${target}\tretired or forbidden agent surface must remain absent`,
+    );
+  };
+  for (const retired of findPhysicalForbiddenAgentSurfaces(repoRoot)) {
+    reportForbidden(retired);
   }
   for (const [file, mode] of entries.entries()) {
     if (FOREIGN_ROOT.test(file)) {
@@ -62,10 +68,8 @@ export function auditRepositoryBoundary({ repoRoot = process.cwd() } = {}) {
       );
       continue;
     }
-    if (FORBIDDEN_AGENT_PATH.test(file)) {
-      findings.push(
-        `${file}\tretired or forbidden agent surface must remain absent`,
-      );
+    if (isForbiddenAgentSurface(file)) {
+      reportForbidden(file);
       continue;
     }
     // CHANGELOG.md is the release history and keeps its past wording.
