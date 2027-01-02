@@ -5,7 +5,7 @@ metadata:
   title: "Request Codification Review"
   version: "1.0.0"
   type: "governance/skill"
-  status: "draft"
+  status: "active"
   owner: "agent-runtime-engineer"
   updated: "2027-01-02"
   artifact_id: "GOV-SKILL-REQUEST-CODIFICATION-REVIEW"

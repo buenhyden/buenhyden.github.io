@@ -2,7 +2,7 @@
 title: "Report Example: request-codification-review"
 version: "1.0.0"
 type: "governance/skill-reference"
-status: "draft"
+status: "active"
 owner: "agent-runtime-engineer"
 updated: "2027-01-02"
 skill: "request-codification-review"
