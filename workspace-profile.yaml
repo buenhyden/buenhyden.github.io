@@ -1,7 +1,11 @@
-schema_version: "2027.01.3"
+schema_version: "2027.01.23"
+template_hub: "Project-Template"
+template_sync_version: "2027.01.23"
+template_manifest_path: ".agents/config/template-manifest.json"
 repository:
   name: "buenhyden.github.io"
   role_purpose: "static-site"
+  contracts_manifest: ".agents/config/public-contracts.json"
   native_languages:
     - "TypeScript"
     - "JavaScript (Node 26 ESM)"
@@ -33,26 +37,46 @@ agent_layout_constraints:
     - "AGENTS.override.md"
     - "CLAUDE.local.md"
     - "CODEX.md"
+  worktree_dir: ".worktrees"
+  root_permanent_folders_require_readme: true
+  root_readme_structural_exemptions:
+    - "content"
+    - "public"
+  directory_readme_template: "docs/99.templates/02.templates/93.common/readme.template.md"
 
 three_folder_runtime:
+  canonical_root_resolution: "git-common-dir"
   temporary_root: ".workspace-tmp"
   memory_root: ".workspace-memory"
   sessions_root: ".workspace-sessions"
   delete_tmp_on_stop: true
 
+sandbox:
+  mode: "workspace-write-scoped"
+  secret_blind: true
+  env_schema_path: ".env.example"
+  network_egress_policy: "allowlist-only"
+  on_demand_tool_runner: true
+  runner_path: "scripts/ops/sandbox-runner.mjs"
+  self_test_command: "npm run sandbox:check"
+
 autonomy_policy:
   minimize_approvals: true
+  provider_latest_model_and_guideline_sync: true
+  high_severity_security_immediate_update: true
   autonomous_git_ops:
     - "commit"
     - "push"
     - "pr"
     - "review"
     - "guarded-merge-dev"
+    - "worktree-cleanup"
   guarded_merge_conditions:
     - "local-verify-fast-pass"
     - "independent-evaluator-pass"
     - "hosted-ci-pass"
     - "zero-merge-conflicts"
+    - "rebased-and-serialized-lock"
   require_approval_only_for:
     - "merge-to-main-or-publication-pr"
     - "untracked-or-bulk-file-delete"

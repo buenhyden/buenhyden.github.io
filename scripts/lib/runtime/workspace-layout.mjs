@@ -12,7 +12,7 @@ import path from "node:path";
 
 import { sanitizedGitEnv } from "../git/git-env.mjs";
 
-const SAFE_RUNTIME_ID = /^[A-Za-z0-9_-][A-Za-z0-9._-]{0,127}$/u;
+const SAFE_RUNTIME_ID = /^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$/u;
 
 export class WorkspaceLayoutError extends Error {
   constructor(code, message) {

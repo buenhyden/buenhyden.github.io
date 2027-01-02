@@ -24,7 +24,15 @@ export default defineConfig({
       // A Skill keeps its helper and the helper's test in its own folder.
       ".agents/skills/*/scripts/*.test.mjs",
     ],
-    exclude: ["tests/e2e/**"],
+    exclude: [
+      "tests/e2e/**",
+      "node_modules/**",
+      ".worktrees/**",
+      ".workspace/**",
+      ".workspace-tmp/**",
+      ".workspace-memory/**",
+      ".workspace-sessions/**",
+    ],
     globals: true,
     coverage: {
       provider: "v8",

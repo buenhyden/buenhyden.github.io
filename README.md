@@ -1,10 +1,10 @@
 ---
 title: "buenhyden.github.io"
-version: "3.3.6"
+version: "3.3.7"
 type: "common/root-readme"
 status: "active"
 owner: "frontend-implementer"
-updated: "2027-01-02"
+updated: "2027-01-03"
 scope:
   subject: "pages"
   layer: "product"

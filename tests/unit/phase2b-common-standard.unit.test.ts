@@ -631,6 +631,7 @@ describe("Phase 2B common standard runtime, guards, and evals", () => {
         evaluatorVerdict: "PASS",
         ciChecksPassed: true,
         mergeConflictCount: 0,
+        baseSynced: true,
         antiTamperFindings: [],
       }),
     ).toMatchObject({ allowed: true, decision: "auto-allow-dev-merge" });

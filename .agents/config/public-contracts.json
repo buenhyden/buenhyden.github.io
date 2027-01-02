@@ -1,0 +1,50 @@
+{
+  "schema_version": "2027.01.23",
+  "repository": "buenhyden.github.io",
+  "role_purpose": "static-site",
+  "contracts": [
+    {
+      "id": "CONTRACT-PUBLICATION-PR",
+      "counterparty": "blog-data",
+      "direction": "inbound-pull-request-only",
+      "allowed_paths": [
+        "content/**",
+        "public/images/content/**",
+        "config/taxonomy/**"
+      ],
+      "validators": [
+        "scripts/validate/validate-config-contracts.mjs",
+        "scripts/validation/validate-repository-boundary.mjs",
+        "tests/contracts/content-and-boundary.contract.test.ts"
+      ],
+      "requires_human_merge": true
+    },
+    {
+      "id": "CONTRACT-DESIGN-SYSTEM",
+      "counterparty": "buenhyden/hy.design-system",
+      "direction": "npm-package-consumer",
+      "packages": ["@buenhyden/design-system", "@buenhyden/design-tokens"],
+      "validators": ["npm run lint", "npm run typecheck", "npm run test:e2e"],
+      "requires_human_merge": true
+    },
+    {
+      "id": "CONTRACT-STATIC-EXPORT",
+      "counterparty": "github-pages",
+      "direction": "outbound-static-artifact",
+      "artifact_dir": "out",
+      "required_routes": [
+        "/",
+        "/ko/",
+        "/en/",
+        "/sitemap.xml",
+        "/rss.ko.xml",
+        "/rss.en.xml"
+      ],
+      "validators": [
+        "scripts/audit/verify-static-export.mjs",
+        ".github/scripts/validate-pages-workflow.mjs"
+      ],
+      "requires_human_merge": true
+    }
+  ]
+}

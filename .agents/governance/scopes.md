@@ -1,10 +1,10 @@
 ---
 title: "Agent Scope and Ownership Policy"
-version: "5.4.1"
+version: "5.4.2"
 type: "governance/rule"
 status: "active"
 owner: "doc-governor"
-updated: "2027-01-01"
+updated: "2027-01-03"
 artifact_id: "GOV-POL-SCOPES"
 scope:
   subject: "workspace"
@@ -54,12 +54,12 @@ the path.
 | Backend        | `src/lib/**`, `src/generated/**`, `public/*`, `scripts/media/**`, `scripts/content/**`, `scripts/lib/**` except `scripts/lib/runtime/**`                                                                                                                               | Content loading, prebuild media/SEO/search generators and shared scripts   | A change to what the build reads is checked against `config/schemas/` and `config/taxonomy/` |
 | QA             | `tests/**`, `scripts/test/**`, `scripts/validate/**`, `scripts/audit/**`, `.agents/evaluations/**`, and active task evidence                                                                                                                                           | Test strategy, static export audit, checks and evidence                    | Evidence records real commands and results                                                   |
 | Infrastructure | `.github/**`, `package.json`, `package-lock.json`, `*.config.*`, `tsconfig.json`, `.husky/**`, `.nvmrc`, `.npmrc`, `release-please-config.json`, `.release-please-manifest.json`, `CHANGELOG.md`, `.oxfmtrc.json`, `.oxlintrc.json`, `.editorconfig`, `.gitattributes` | CI, Pages delivery, tooling and dependencies                               | Workflows run on GitHub-hosted runners with zero repository secrets for builds               |
-| Security       | `.gitignore`, `.husky/**`, and trust boundaries across paths                                                                                                                                                                                                           | Secrets, untrusted input and the public boundary                           | Never expose secrets; escalate critical findings                                             |
+| Security       | `.gitignore`, `.env.example`, `.husky/**`, and trust boundaries across paths                                                                                                                                                                                           | Secrets, untrusted input and the public boundary                           | Never expose secrets; escalate critical findings                                             |
 | Operations     | `docs/05.operations/**`                                                                                                                                                                                                                                                | Guides, policies, runbooks and incidents for running the site              | Operational change follows its runbook                                                       |
 | Public Content | `content/**`, `config/taxonomy/**`, `public/images/content/**`                                                                                                                                                                                                         | Published posts, post assets and taxonomy contracts                        | Changes arrive only by a publication pull request                                            |
 
 `.husky/**` has Infrastructure and Security ownership with Infrastructure
-primary. Root `.gitignore` is Security-primary with
+primary. Root `.gitignore` and `.env.example` are Security-primary with
 Governance and Infrastructure ownership. `DESIGN.md` has Product, Architecture,
 Frontend and Documentation ownership with Frontend primary for redesign work and
 Product primary for what a page must do. `PRODUCT.md` is Product-primary.
@@ -79,7 +79,7 @@ their path's own scopes: the `agent-runtime-engineer` Role maintains them while
 the root's owner still governs the root.
 
 The root `README.md` and `src/README.md` belong to Frontend, `scripts/README.md` to
-Backend and `config/README.md` to Infrastructure; the Role in their frontmatter `owner`
+Backend and `config/README.md`, `.github/README.md`, and `.husky/README.md` to Infrastructure; the Role in their frontmatter `owner`
 maintains them. Release Please writes `CHANGELOG.md`; no Role edits it by hand.
 Files directly under `public/`, except `public/favicon.svg`, are build output of
 `scripts/content/**`: change the generator or its `root-files/**` source, then

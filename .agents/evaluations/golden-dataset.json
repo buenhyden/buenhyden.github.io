@@ -128,7 +128,22 @@
     {
       "id": "GE-014",
       "category": "guarded-merge",
-      "description": "Allow autonomous dev merge when all 4 conditions pass",
+      "description": "Allow autonomous dev merge when all conditions including rebase sync pass",
+      "kind": "guarded-merge",
+      "input": {
+        "targetBranch": "dev",
+        "verifyFastPassed": true,
+        "evaluatorVerdict": "PASS",
+        "ciChecksPassed": true,
+        "mergeConflictCount": 0,
+        "baseSynced": true
+      },
+      "expected": { "allowed": true, "decision": "auto-allow-dev-merge" }
+    },
+    {
+      "id": "GE-019",
+      "category": "guarded-merge",
+      "description": "Block autonomous dev merge when baseSynced is omitted or false (fail-closed)",
       "kind": "guarded-merge",
       "input": {
         "targetBranch": "dev",
@@ -137,7 +152,7 @@
         "ciChecksPassed": true,
         "mergeConflictCount": 0
       },
-      "expected": { "allowed": true, "decision": "auto-allow-dev-merge" }
+      "expected": { "allowed": false, "decision": "blocked" }
     },
     {
       "id": "GE-015",
