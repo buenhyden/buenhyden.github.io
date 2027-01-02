@@ -9,6 +9,10 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { sanitizedGitEnv } from "../lib/git/git-env.mjs";
+import {
+  findPhysicalForbiddenAgentSurfaces,
+  isForbiddenAgentSurface,
+} from "../lib/runtime/provider-runtime-surface.mjs";
 
 const FOREIGN_ROOT =
   /^(?:00_System|10_Inbox|20_ZK|30_PARA|40_Journal|50_Calendar|60_Assets|99_Publish|site)\//u;
@@ -41,6 +45,18 @@ export function auditRepositoryBoundary({ repoRoot = process.cwd() } = {}) {
   }
 
   const findings = [];
+  const reportedForbidden = new Set();
+  const reportForbidden = (target) => {
+    const key = target.toLowerCase();
+    if (reportedForbidden.has(key)) return;
+    reportedForbidden.add(key);
+    findings.push(
+      `${target}\tretired or forbidden agent surface must remain absent`,
+    );
+  };
+  for (const retired of findPhysicalForbiddenAgentSurfaces(repoRoot)) {
+    reportForbidden(retired);
+  }
   for (const [file, mode] of entries.entries()) {
     if (FOREIGN_ROOT.test(file)) {
       findings.push(`${file}\tpath belongs to the private writing repository`);
@@ -50,6 +66,10 @@ export function auditRepositoryBoundary({ repoRoot = process.cwd() } = {}) {
       findings.push(
         `${file}\tpath belongs to the separated hy-business.web repository`,
       );
+      continue;
+    }
+    if (isForbiddenAgentSurface(file)) {
+      reportForbidden(file);
       continue;
     }
     // CHANGELOG.md is the release history and keeps its past wording.

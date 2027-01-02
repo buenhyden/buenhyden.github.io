@@ -417,7 +417,10 @@ function visitCommand(words, start, environment, state, depth, targets) {
       return;
     } else {
       const rule = WRITE_COMMANDS[executable];
-      if (rule !== undefined) {
+      if (
+        rule !== undefined &&
+        (state.includeRemovals || executable !== "rm")
+      ) {
         for (const word of rule(words.slice(cursor + 1), current)) {
           addTarget(word, current, state, targets);
         }
@@ -461,7 +464,12 @@ function extractFromCommand(command, state, depth, targets) {
 // one outside the workspace, is not returned, so it is never refused here.
 const WINDOWS_DRIVE_PATH = /^[A-Za-z]:[\\/]/u;
 
-export function extractShellWriteTargets({ command, cwd, workspaceRoot }) {
+export function extractShellWriteTargets({
+  command,
+  cwd,
+  includeRemovals = true,
+  workspaceRoot,
+}) {
   // A Windows root such as D:\repo is modelled as /D:/repo, and each target is
   // returned in the caller's form, so a drive-letter workspace is judged too.
   const windows =
@@ -482,6 +490,7 @@ export function extractShellWriteTargets({ command, cwd, workspaceRoot }) {
         ? path.posix.normalize(shellCwd)
         : undefined,
     environment: new ShellEnvironment(),
+    includeRemovals,
     workspaceRoot: path.posix.normalize(root),
   };
   const targets = new Set();

@@ -1,5 +1,6 @@
 import { lstatSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
+import { isForbiddenAgentSurface } from "../provider-runtime-surface.mjs";
 
 function malformedPathClassification() {
   return { blocked: true, protectedWrite: false };
@@ -10,15 +11,15 @@ function hasTraversalSegment(value) {
 }
 
 function hasAmbiguousWindowsComponent(value) {
-  return (
-    typeof value === "string" &&
-    value
-      .split(/[\\/]+/u)
-      .some(
-        (component) =>
-          component !== "" && component !== "." && /[. ]$/u.test(component),
-      )
-  );
+  if (typeof value !== "string") return false;
+  const drivePrefixed = /^[A-Za-z]:[\\/]/u.test(value);
+  return value.split(/[\\/]+/u).some((component, index) => {
+    if (component === "" || component === ".") return false;
+    if (index === 0 && drivePrefixed && /^[A-Za-z]:$/u.test(component)) {
+      return false;
+    }
+    return /[. ]$/u.test(component) || /[:*?"<>|]/u.test(component);
+  });
 }
 
 function describePath(value) {
@@ -303,6 +304,21 @@ export function classifyWritePolicy({
       outcome: "deny",
       code: "WRITE_BLOCKED",
       message: "Write target is blocked by shared path safety policy.",
+    };
+  }
+  if (
+    classifications.some(
+      (entry) =>
+        isForbiddenAgentSurface(entry.relativePath) ||
+        (entry.physicalRelativePath !== undefined &&
+          isForbiddenAgentSurface(entry.physicalRelativePath)),
+    )
+  ) {
+    return {
+      outcome: "deny",
+      code: "WRITE_BLOCKED",
+      message:
+        "Write target is a retired or forbidden agent surface; keep agent configuration under .agents, .claude, .codex and AGENTS.md/CLAUDE.md only.",
     };
   }
   if (declarationDenies(roleAuthority, classifications)) {

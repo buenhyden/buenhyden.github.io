@@ -1,10 +1,10 @@
 ---
 title: "Claude Provider Notes"
-version: "1.21.0"
+version: "1.21.1"
 type: "governance/provider"
 status: "active"
 owner: "agent-runtime-engineer"
-updated: "2027-01-01"
+updated: "2027-01-02"
 artifact_id: "GOV-PROVIDER-CLAUDE"
 scope:
   subject: "workspace"
@@ -139,7 +139,8 @@ enforcement. Fresh provider observations and required trust remain separate.
   the owner's approval under the Approval Policy still applies. Read-only Git
   runs without a rule; an explicit `git diff`/`log`/`show` rule would also allow
   `--output` writes. Deletion and the cost-guarded entrypoints stay outside it.
-  `deny` blocks force push, hard reset and credential files (`.env`, `~/.ssh`,
+  `deny` blocks force push, hard reset and credential files (`.env`, `secrets/**`,
+  `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*credentials*`, `~/.ssh`,
   `~/.aws`, `~/.config/gh`); `ask` keeps secrets prompting in every mode, and no
   `ask` rule names an allowed command, because `ask` outranks `allow`. The shared hook still judges every `Bash` and `PowerShell` call: a push to `main` or `dev`,
   a forced push, work-discarding Git commands and a forced merge
@@ -201,7 +202,7 @@ enforcement. Fresh provider observations and required trust remain separate.
   calls carry no folder rules. SessionStart context states the reading duty and,
   after `compact` or `resume`, asks for the router and the active Task. Add no other nested `CLAUDE.md` and no
   policy to a shim.
-- Use `CLAUDE.local.md` for personal overrides, not shared repository policy.
+- Do not create `CLAUDE.local.md`; repository policy restricts agent instruction files to `AGENTS.md` and `CLAUDE.md` only. Use `.claude/settings.local.json` for ignored personal Claude settings.
 - Do not edit or document `.claude/settings.local.json`; it is an ignored local
   override.
 
